@@ -166,6 +166,7 @@ Also ours (†): the canvas's name 도면 영역 (after acadres 7015:1861's 도�
 | Annotate | Baseline; Continue; Adjust space; Leader | 기준선; 연속; 공간 조정; 지시선 | X ID_RBN_CMDBTN_DIMBASELI, …DIMCONTIN, …DIMSPACE; P ax26res 297 |
 | 3D | Union; Subtract; Intersect; Box; Wedge; Pyramid; Cylinder; Cone; Sphere; Torus | 합집합; 차집합; 교집합; 상자; 쐐기; 피라미드; 원통; 원추; 구; 토러스 | X ACAD_374, ACAD_375, ACAD_376, ID_RBN_CMDBTN_BOX, …WEDGE, …PYRAMID, …CYLINDER, …CONE, …SPHERE, …TORUS |
 | 3D | Extrude; Revolve; Presspull; Slice; Section; Fillet Edge; Chamfer Edge | 돌출; 회전; 눌러 당기기; 슬라이스; 단면; 모서리 모깎기; 모서리 모따기 | X ID_RBN_8052, ID_RBN_CMDBTN_REVOLVE, …PRESSPULL, ACAD_305, ACAD_306, ID_RBN_0173, ID_RBN_0174 |
+| 3D | Sweep (the tool, the button, the solid type); its rows Profile rotation, Bank, Twist along path, Scale along path, Length | 스윕; 프로파일 회전, 뱅크, 경로를 따라 비틀기, 경로를 따라 축척, 길이 † | X ID_Sweep2 (the button and its tooltip); the rows ours: AcOpmExtRes 398, 339–342 not read (the pack is no longer opened) |
 | 3D | Solid Editing; Extrude, Move, Rotate, Offset, Taper, Delete, Copy faces | 솔리드 편집; 면 돌출, 면 이동, 면 회전, 면 간격띄우기, 면 테이퍼, 면 삭제, 면 복사 | X ID_PanelSolidEdit, ACAD_1947–1954 |
 | Tools | Undo; Multiple redo; System variables; Object snap modes; Snap mode | 명령 취소; 다중 명령 복구 †; 변수 설정; 객체 스냅 모드; 스냅 모드 | X ACAD_53, ACAD_754 (ID_Setvar); P acadres 21513, 20021 |
 | Tools | Color; Linetype; Lineweight; Linetype scale; Fill; Elevation; Angle precision | 색상; 선종류; 선가중치; 선종류 축척; 채우기; 고도; 각도 정밀도 | P acopmRes 136, 139; X ID_Fill, ID_Elev; P ax26res 220 |

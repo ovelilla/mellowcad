@@ -1356,6 +1356,20 @@ export type SolidSweep =
       readonly angle: number
       readonly axis: Vec3
     }
+  /**
+   * SWEEP's, as LIST shows it (sweeps/s06, s45, s56): the path's length (0
+   * for a closed one, s56, s57), the profile's rotation, the scale and the
+   * twist (radians) along the path, and whether it banks (off along a planar
+   * path, whatever was asked: s66).
+   */
+  | {
+      readonly kind: "sweep"
+      readonly length: number
+      readonly rotation: number
+      readonly scale: number
+      readonly twist: number
+      readonly bank: boolean
+    }
 
 export interface Solid3dEntity extends BaseEntity {
   readonly type: "solid3d"

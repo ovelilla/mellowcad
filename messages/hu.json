@@ -130,7 +130,7 @@
     "conceptualAlt": "Ugyanaz a szilárdtest „Látványtervi” stílusban: lapjai a fény felé melegen, attól elfelé hidegen árnyaltak, éleik rájuk rajzolva.",
     "todayTitle": "Már működik",
     "notYetTitle": "Még nincs",
-    "notYet": "Söprés és pásztázás, hálók és renderelés, valamint szilárdtestek mozgatása és forgatása 3D-ben."
+    "notYet": "Pásztázás, söprés spline-ok és csavarvonalak mentén, hálók és renderelés."
   },
   "LocalFirst": {
     "label": "04 · Ingyenes és privát",
@@ -182,10 +182,10 @@
     "notYet1": "DWG-fájlok",
     "notYet2": "Nyomtatás és PDF",
     "notYet3": "Elrendezések és papírtér",
-    "notYet4": "Söprés, pásztázás, hálók és renderelés 3D-ben",
+    "notYet4": "Pásztázás, söprés spline-ok mentén, hálók és renderelés 3D-ben",
     "notYet5": "Telefonok és táblagépek",
     "nextTitle": "Következik",
-    "next1": "3D szilárdtestek: söprés és pásztázás",
+    "next1": "3D szilárdtestek: pásztázás és söprés spline-ok mentén",
     "updated": "Frissítve: {date}",
     "contact": "Hiányzik valami, amire szüksége van? Írjon nekem."
   },
@@ -211,7 +211,7 @@
     "q9": "Mely parancsok támogatottak?",
     "a9": "{commands, number} parancs, köztük a VONAL, VLÁNC, KÖR, ÍV, ELLIPSZ, SRAFFOZ, PÁRH, METSZ, LEKEREKÍT és KIOSZT, a méretezés, a blokkok és a fóliák. A <reference>parancsok listája</reference> mindegyiket felsorolja, a rövidítéseivel és az első promptjával.",
     "q10": "Támogatja a 3D-t?",
-    "a10": "Részben. 3D szilárdtesteket hoz létre – primitíveket, kihúzásokat és megforgatásokat, egyesítéseket, kivonásokat és közös részeket, szeléseket és keresztmetszeteket, lekerekített és letört éleket, szerkesztett lapokat –, kiszámítja fizikai jellemzőiket, és keringtetve, a ViewCube segítségével és árnyalt látványstílusokban mutatja őket. Söprés, pásztázás, hálók és renderelés még nincs.",
+    "a10": "Részben. 3D szilárdtesteket hoz létre – primitíveket, kihúzásokat és megforgatásokat, vonalak, ívek és vonalláncok menti söpréseket, egyesítéseket, kivonásokat és közös részeket, szeléseket és keresztmetszeteket, lekerekített és letört éleket, szerkesztett lapokat –, kiszámítja fizikai jellemzőiket, és keringtetve, a ViewCube segítségével és árnyalt látványstílusokban mutatja őket. Pásztázás, söprés spline-ok mentén, hálók és renderelés még nincs.",
     "q11": "Gyakorolhatok vele az AutoCAD órára?",
     "a11": "Igen, ami a parancsokat illeti: nevük és rövidítéseik, promptjaik sorrendje és opcióik az AutoCAD-et követik, magyarul, angolul, spanyolul, brazíliai portugálul, franciául, olaszul, németül, oroszul, lengyelül vagy csehül, a <exercises>gyakorló feladatok</exercises> pedig rajzokat adnak a munkához, mindegyiket lépésről lépésre megoldva. DWG-fájlokat még nem tud megnyitni vagy menteni, így a DWG-ben vagy PDF-ben beadandó munkákhoz továbbra is másik program kell."
   },

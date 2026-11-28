@@ -55,6 +55,7 @@ import { RoundSolidTool } from "./tools/RoundSolidTool"
 import { solidDefaults } from "./tools/solidDefaults"
 import { ExtrudeTool } from "./tools/ExtrudeTool"
 import { RevolveTool } from "./tools/RevolveTool"
+import { SweepTool } from "./tools/SweepTool"
 import { PresspullTool } from "./tools/PresspullTool"
 import { PlaneCutTool } from "./tools/PlaneCutTool"
 import { EdgeBlendTool } from "./tools/EdgeBlendTool"
@@ -220,6 +221,7 @@ export function defaultTools(
     new PyramidTool(primitives),
     new ExtrudeTool(sweeps, primitives),
     new RevolveTool(sweeps),
+    new SweepTool(sweeps),
     new PresspullTool(),
     new PlaneCutTool("slice"),
     new PlaneCutTool("section"),

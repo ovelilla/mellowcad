@@ -48,9 +48,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * for the dynamic UCS (2026-11-27), to 516 KB for MOVE, ROTATE, SCALE and ERASE of a
  * solid's faces, edges and vertices (2026-11-27), to 519 KB for 3DMOVE and the 3D
  * gizmos (2026-11-27), to 520 KB for 3DROTATE (2026-11-27), to 521 KB for Hidden's
- * cuts where an edge crosses what hides it (2026-11-27).
+ * cuts where an edge crosses what hides it (2026-11-27), to 526 KB for SWEEP and its kernel
+ * of swept paths (2026-11-28).
  */
-const ENGINE_MAX_GZIP_BYTES = 521 * KB
+const ENGINE_MAX_GZIP_BYTES = 526 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

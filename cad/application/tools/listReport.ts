@@ -1356,6 +1356,19 @@ class Report {
         })
         break
       }
+      case "sweep":
+        // sweep/s06, s45, s56: the angles at AUPREC, the length and the
+        // scale at LUPREC; Bank `Off` along a planar path (s66).
+        this.say("listSweepLength", { length: this.length(sweep.length) })
+        this.say("listProfileRotation", {
+          angle: this.angle((sweep.rotation * 180) / Math.PI),
+        })
+        this.say("listScaleAlongPath", { scale: this.length(sweep.scale) })
+        this.say("listTwistAlongPath", {
+          angle: this.angle((sweep.twist * 180) / Math.PI),
+        })
+        this.say("listBank", { bank: sweep.bank ? "on" : "off" })
+        break
     }
     this.solidBounds(solid)
   }

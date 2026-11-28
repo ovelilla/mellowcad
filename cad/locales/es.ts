@@ -123,6 +123,7 @@ export const es: EngineLocale = {
       "intersect": "Intersección",
       "extrude": "Extruir",
       "revolve": "Revolución",
+      "sweep": "Barrer",
       "presspull": "Presionar/Tirar",
       "slice": "Corte",
       "section": "Sección",
@@ -647,6 +648,11 @@ export const es: EngineLocale = {
         "axisDirectionX": "Dirección eje X",
         "axisDirectionY": "Dirección eje Y",
         "axisDirectionZ": "Dirección eje Z",
+        "profileRotation": "Rotación de perfil",
+        "bank": "Peralte",
+        "twistAlongPath": "Torsión de trayectoria",
+        "scaleAlongPath": "Escala de trayectoria",
+        "sweepLength": "Longitud",
         "history": "Historial",
         "rotation": "Rotación",
         "lineSpaceFactor": "Factor de espacio de línea",
@@ -830,6 +836,7 @@ export const es: EngineLocale = {
         "outer": "Exterior",
         "extrusion": "Extrusión",
         "revolve": "Revolución",
+        "sweep": "Barrido",
         "lineWithNoArrow": "Línea sin flecha",
         "splineWithNoArrow": "Spline sin flecha",
         "lineWithArrow": "Línea con flecha",
@@ -1448,6 +1455,9 @@ export const es: EngineLocale = {
       "REVOLVE": [
         "REVOLUCION",
         "RV"
+      ],
+      "SWEEP": [
+        "BARRIDO"
       ],
       "PRESSPULL": [
         "PRESIONARTIRAR",
@@ -2304,6 +2314,21 @@ export const es: EngineLocale = {
         "EXpression": "EXpresión",
         "Yes": "Sí",
         "No": "No"
+      },
+      "SWEEP": {
+        "MOde": "MOdo",
+        "SOlid": "Sólido",
+        "SUrface": "SUperficie",
+        "Alignment": "Alineación",
+        "Base": "PUntobase",
+        "Scale": "Escala",
+        "Twist": "torsióN",
+        "Yes": "Sí",
+        "No": "No",
+        "Reference": "Referencia",
+        "Expression": "Expresión",
+        "Bank": "Peralte",
+        "EXpression": "EXpresión"
       },
       "PRESSPULL": {
         "Multiple": "Múltiple"
@@ -3258,6 +3283,15 @@ export const es: EngineLocale = {
       "revolveSelectAxis": "Designe un objeto",
       "revolveAngleOr": "Precise ángulo de revolución o",
       "revolveStartAngle": "Precise ángulo inicial",
+      "sweepSelectOr": "Designe objetos para barrer o",
+      "sweepPathOr": "Designe trayectoria de barrido o",
+      "sweepAlign": "Alinear objeto barrido perpendicular a la trayectoria antes de barrido",
+      "sweepBasePoint": "Precise punto base",
+      "sweepScaleOr": "Indique factor de escala o",
+      "sweepReferenceStart": "Precise longitud de referencia inicial",
+      "sweepReferenceEnd": "Precise longitud de referencia final",
+      "sweepTwistOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
+      "sweepTwistBankOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
       "presspullSelect": "Seleccione un objeto o un área delimitada",
       "presspullHeightOr": "Precise altura de extrusión o",
       "presspullOffsetOr": "Especifique la distancia de desfase o",
@@ -3388,7 +3422,11 @@ export const es: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepAlign": "spaced",
+      "sweepScaleOr": "spaced",
+      "sweepTwistOr": "spaced",
+      "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6252,6 +6290,7 @@ export const es: EngineLocale = {
             "oneObject": "Ventana/úLTimo/Captura/MArco/Todos/Borde/polígonOV/polígonOC",
             "singleSet": "Ventana/úLTimo/Captura/MArco/Todos/Borde/polígonOV/polígonOC/Grupo",
             "pathCurve": "Ventana/úLTimo/Captura/MArco/Todos/Borde/polígonOV/polígonOC/Grupo/Previo/AUto",
+            "sweepPath": "Ventana/úLTimo/Captura/MArco/Todos/Borde/polígonOV/polígonOC/Grupo/Previo/AUto/Subobjeto/Objeto",
             "crossingObjects": "Ventana/úLTimo/Captura/MArco/Todos/Borde/polígonOV/polígonOC/Añadir/Eliminar/Múltiple/Previo/desHacer/AUto/úNico",
             "wholeObjects": "Ventana/úLTimo/Captura/MArco/Todos/Borde/polígonOV/polígonOC/Grupo/Añadir/Eliminar/Múltiple/Previo/desHacer/AUto/úNico",
             "faceSet": "Captura/Borde/polígonOC",
@@ -8273,6 +8312,7 @@ export const es: EngineLocale = {
           {
             "extrusion": "Extrusión",
             "revolve": "Revolución",
+            "sweep": "Barrido",
             "wedge": "Cuña",
             "pyramid": "Pirámide",
             "cylinder": "Cilindro",
@@ -8578,6 +8618,52 @@ export const es: EngineLocale = {
       "revolveZeroAxis": "El eje no puede tener longitud cero.",
       "revolveClosedAxis": "No se puede obtener la dirección del eje a partir de una curva cerrada o una arista.",
       "revolveSelfIntersecting": "No se puede efectuar la revolución de una curva que interseca consigo misma.",
+      "sweepProfileAsPath": "La curva de perfil no se puede seleccionar como curva de trayectoria.",
+      "sweepPathInvalid": "La curva de trayectoria seleccionada no es válida.",
+      "sweepPathType": "El objeto de trayectoria no es de un tipo válido.",
+      "sweepCoplanar": "La curva de trayectoria es coplanar o tangente al plano de la curva de perfil.",
+      "sweepUnable": [
+        "No se pueden barrer ",
+        [
+          "count"
+        ],
+        " objetos seleccionados."
+      ],
+      "listSweepLength": [
+        "Longitud de barrido: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        "Rotación de perfil: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Escala de trayectoria: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Torsión de trayectoria: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "          Peralte: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "ACT",
+            "other": "DES"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "   Ángulo inicial: ",
         [
@@ -9448,6 +9534,9 @@ export const es: EngineLocale = {
         "Close": "Cerrar",
         "OFF": "DES",
         "Display": "Mostrar pero no trazar"
+      },
+      "SWEEP": {
+        "Base": "PUntobase"
       }
     },
     "promptKeywordLabels": {

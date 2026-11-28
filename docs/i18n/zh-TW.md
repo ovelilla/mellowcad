@@ -192,6 +192,7 @@ keeps the resource's corner brackets, `重複「%s」`.
 | Annotate | Baseline; Continue; Adjust space; Leader | 基線式; 連續式; 標註空間; 引線 | X ID_RBN_CMDBTN_DIMBASELI, …DIMCONTIN, …DIMSPACE; P ax26res 297 |
 | 3D | Union; Subtract; Intersect; Box; Wedge; Pyramid; Cylinder; Cone; Sphere; Torus | 聯集; 差集; 交集; 方塊; 楔形塊; 角錐; 圓柱; 圓錐; 圓球; 圓環 | X ACAD_374–376, ribbon |
 | 3D | Extrude; Revolve; Presspull; Slice; Section; Fillet Edge; Chamfer Edge | 擠出; 迴轉; 按拉; 切割; 剖面; 圓角邊; 倒角邊 | X ID_RBN_8052, ribbon, ACAD_305, ACAD_306 |
+| 3D | Sweep (the tool, the button, the solid type); its rows Profile rotation, Bank, Twist along path, Scale along path, Length | 掃掠; 輪廓旋轉, 傾斜, 沿路徑扭轉, 沿路徑比例, 長度 † | X ID_Sweep2 (the button and its tooltip); the rows ours: AcOpmExtRes 398, 339–342 not read (the pack is no longer opened) |
 | 3D | Solid Editing; Extrude, Move, Rotate, Offset, Taper, Delete, Copy faces | 實體編輯; 擠出面, 移動面, 旋轉面, 偏移面, 錐形面, 刪除面, 複製面 | X ID_PanelSolidEdit, ACAD_1947–1954 |
 | Tools | Undo; Multiple redo; System variables; Object snap modes; Snap mode | 退回; 多重重做 †; 設定變數; 物件鎖點模式; 鎖點模式 | X ACAD_53, ID_Setvar; P acadres 21513, 20021 |
 | Tools | Color; Linetype; Lineweight; Linetype scale; Fill; Elevation; Angle precision | 顏色; 線型; 線粗; 線型比例; 填滿; 高程; 角度精確度 | P acopmRes; X ID_Fill, ID_Elev; P ax26res 220 |

@@ -1,0 +1,296 @@
+import { describe, expect, it } from "vitest"
+
+import { type CadHarness, createHarness } from "../../test/harness"
+import { brepBox, brepIsClosed, brepVolume } from "../geometry/solids"
+import type { Solid3dEntity } from "../domain/entities"
+import {
+  parseDrawingFile,
+  serializeDrawing,
+} from "../serialization/drawingFile"
+import { snapshotOf } from "../../test/builders"
+import { es } from "../locales/es"
+
+function answer(cad: CadHarness, ...texts: string[]): CadHarness {
+  for (const text of texts) {
+    cad.runtime.setCommandLineText(text)
+    cad.runtime.submitCommandLine()
+  }
+  return cad
+}
+
+function written(cad: CadHarness, ...texts: string[]): string[] {
+  const from = cad.commandLog().length
+  answer(cad, ...texts)
+  return cad
+    .commandLog()
+    .slice(from)
+    .flatMap((line) => line.split("\n"))
+}
+
+const solids = (cad: CadHarness) =>
+  cad.entities().filter((e): e is Solid3dEntity => e.type === "solid3d")
+
+const last = (cad: CadHarness) => solids(cad).at(-1)!
+
+function console(locale?: typeof es): CadHarness {
+  const cad = createHarness(locale ? { locale } : {})
+  answer(cad, "LUPREC", "4")
+  cad.moveTo({ x: 289.98397, y: 116.30379 })
+  return cad
+}
+
+function listed(cad: CadHarness): string[] {
+  return written(cad, "_LIST", "_L", "")
+    .slice(4)
+    .flatMap((line) => line.split("\n"))
+    .slice(4)
+}
+
+const PATH = "Select sweep path or [Alignment/Base point/Scale/Twist]:"
+
+describe("SWEEP", () => {
+  it("sweeps a circle along a line into a cylinder, erasing both (sweep/s01)", () => {
+    const cad = console()
+    answer(cad, "LINE", "20,-30", "20,30", "", "CIRCLE", "0,0", "5")
+    expect(written(cad, "SWEEP", "_L", "", "20,0")).toEqual([
+      "SWEEP",
+      "Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid",
+      "Select objects to sweep or [MOde]: _L",
+      "1 found",
+      "Select objects to sweep or [MOde]:",
+      `${PATH} 20,0`,
+    ])
+    expect(brepIsClosed(last(cad).brep)).toBe(true)
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(4712.389, 3)
+    // DELOBJ 3: the profile and the path are gone (s28's db lines).
+    expect(cad.entities()).toHaveLength(1)
+    expect(listed(cad)).toEqual([
+      "      Solid type = Sweep",
+      "     Sweep length: 60.0000",
+      " Profile rotation: 0",
+      " Scale along path: 1.0000",
+      " Twist along path: 0",
+      "             Bank: Off",
+      "   Bounding Box: Lower Bound X = 15.0000  , Y = -30.0000 , Z = -5.0000",
+      "                 Upper Bound X = 25.0000  , Y = 30.0000  , Z = 5.0000",
+    ])
+  })
+
+  it("asks its options and refuses what they do not take, then says it cannot sweep a path in its profile's plane (s02)", () => {
+    const cad = console()
+    answer(cad, "LINE", "20,-30", "20,30", "", "RECTANG", "0,0", "4,2")
+    answer(cad, "SWEEP", "_L", "")
+    expect(
+      written(
+        cad,
+        "FOO",
+        "_A",
+        "FOO",
+        "_N",
+        "_B",
+        "FOO",
+        "1,1",
+        "_S",
+        "FOO",
+        "0",
+        "-1",
+        "2",
+        "_T",
+        "FOO",
+        "90",
+        "20,0"
+      )
+    ).toEqual([
+      `${PATH} FOO`,
+      "*Invalid selection*",
+      "Expects a point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUto/SUbobject/Object",
+      `${PATH} _A`,
+      "Align sweep object perpendicular to path before sweep [Yes/No]<Yes>: FOO",
+      "Invalid option keyword.",
+      "Align sweep object perpendicular to path before sweep [Yes/No]<Yes>: _N",
+      `${PATH} _B`,
+      "Specify base point: FOO",
+      "Invalid point.",
+      "Specify base point: 1,1",
+      `${PATH} _S`,
+      "Enter scale factor or [Reference/Expression]<1.0000>: FOO",
+      "Requires numeric value or option keyword.",
+      "Enter scale factor or [Reference/Expression]<1.0000>: 0",
+      "Value must be positive and nonzero.",
+      "Enter scale factor or [Reference/Expression]<1.0000>: -1",
+      "Value must be positive and nonzero.",
+      "Enter scale factor or [Reference/Expression]<1.0000>: 2",
+      `${PATH} _T`,
+      "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<0.0000>: FOO",
+      "Requires valid numeric angle, two points, or option keyword.",
+      "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<0.0000>: 90",
+      `${PATH} 20,0`,
+      "Path curve is coplanar with or tangent to the plane of the profile curve.",
+      "Unable to sweep 1 selected objects.",
+    ])
+    expect(solids(cad)).toHaveLength(0)
+    expect(cad.runtime.getState().commandLine.command).toBeNull()
+  })
+
+  it("takes Reference as the first length over the second, banks until an angle, each answer this run's default (s06, s45, s69)", () => {
+    const cad = console()
+    answer(cad, "LINE", "20,-30", "20,30", "", "CIRCLE", "0,0", "5")
+    answer(cad, "SWEEP", "_L", "")
+    expect(
+      written(
+        cad,
+        "_S",
+        "_R",
+        "2",
+        "10",
+        "_S",
+        "",
+        "_T",
+        "_B",
+        "_T",
+        "45",
+        "_T",
+        ""
+      )
+    ).toEqual([
+      `${PATH} _S`,
+      "Enter scale factor or [Reference/Expression]<1.0000>: _R",
+      "Specify start reference length <1.0000>: 2",
+      "Specify end reference length <1.0000>: 10",
+      `${PATH} _S`,
+      "Enter scale factor or [Reference/Expression]<0.2000>:",
+      `${PATH} _T`,
+      "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<0.0000>: _B",
+      `${PATH} _T`,
+      "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<Bank>: 45",
+      `${PATH} _T`,
+      "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<45.0000>:",
+    ])
+    // A scale and a twist are the brief's phase 7b: refused as AutoCAD
+    // refuses what it cannot sweep.
+    expect(written(cad, "20,0")).toEqual([
+      `${PATH} 20,0`,
+      "Unable to sweep 1 selected objects.",
+    ])
+    answer(cad, "CIRCLE", "0,0", "5", "SWEEP", "_L", "")
+    expect(written(cad, "_A", "", "_S", "", "_T", "")).toEqual([
+      `${PATH} _A`,
+      "Align sweep object perpendicular to path before sweep [Yes/No]<Yes>:",
+      `${PATH} _S`,
+      "Enter scale factor or [Reference/Expression]<1.0000>:",
+      `${PATH} _T`,
+      "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<0.0000>:",
+    ])
+  })
+
+  it("refuses the profile, a region and an XLINE as the path, and asks again (s15, s49, s67)", () => {
+    const cad = console()
+    answer(cad, "RECTANG", "20,0", "40,10", "REGION", "_L", "")
+    answer(cad, "XLINE", "60,0", "60,10", "", "CIRCLE", "0,0", "2")
+    answer(cad, "SWEEP", "_L", "")
+    expect(written(cad, "_L", "40,5", "60,5", "")).toEqual([
+      `${PATH} _L`,
+      "Profile curve may not be selected as path curve.",
+      `${PATH} 40,5`,
+      "The selected path curve is not valid.",
+      `${PATH} 60,5`,
+      "Path object is not a valid type.",
+      "The selected path curve is not valid.",
+      PATH,
+    ])
+    expect(solids(cad)).toHaveLength(0)
+  })
+
+  it("keeps the path at DELOBJ 1 and asks at -2 (s52, s54)", () => {
+    const cad = console()
+    answer(cad, "DELOBJ", "1", "LINE", "20,-30", "20,30", "")
+    answer(cad, "CIRCLE", "0,0", "5", "SWEEP", "_L", "", "20,0")
+    expect(cad.entities().map((e) => e.type)).toEqual(["line", "solid3d"])
+    answer(cad, "ERASE", "_ALL", "", "DELOBJ", "-2", "LINE", "20,-30", "20,30")
+    answer(cad, "", "CIRCLE", "0,0", "5", "SWEEP", "_L", "")
+    expect(written(cad, "20,0", "")).toEqual([
+      `${PATH} 20,0`,
+      "Erase defining objects? [Yes/No] <Yes>:",
+    ])
+    expect(cad.entities().map((e) => e.type)).toEqual(["solid3d"])
+  })
+
+  it("keeps a profile it could not sweep while it erases the one it did", () => {
+    const cad = console()
+    answer(cad, "ARC", "_C", "40,0", "60,0", "20,0")
+    answer(cad, "CIRCLE", "-20,0", "5", "CIRCLE", "20,0", "5")
+    answer(cad, "SWEEP", "-15,0", "25,0", "", "_B", "0,0")
+    // Laid from between them, one crosses the arc's axis.
+    expect(written(cad, "60,0")).toEqual([
+      `${PATH} 60,0`,
+      "Unable to sweep 1 selected objects.",
+    ])
+    expect(cad.entities().map((e) => e.type)).toEqual(["circle", "solid3d"])
+  })
+
+  it("starts Last's path at the end nearer the WCS's origin, a tie at its start (s23, s24, s28, s39)", () => {
+    const box = (from: string, to: string) => {
+      const cad = console()
+      answer(cad, "RECTANG", "0,0", "4,2", "LINE", from, to, "")
+      answer(cad, "ZOOM", "_E", "SWEEP", "2,0", "", "_L")
+      return brepBox(last(cad).brep)!
+    }
+    // s24 and s28: the same solid whichever way the line was drawn.
+    expect(box("50,50", "20,20")).toEqual(box("20,20", "50,50"))
+    // s23 and s39: equidistant ends, each from where it was drawn.
+    expect(box("30,20", "-30,20").max.y).toBeCloseTo(20 + 36 / 19, 9)
+    expect(box("-30,20", "30,20").max.y).toBeCloseTo(24 - 36 / 19, 9)
+  })
+
+  it("mitres a rectangle round a polyline's corner and runs on round a closed one (s55, s60)", () => {
+    const cad = console()
+    answer(cad, "PLINE", "20,0", "60,0", "60,40", "")
+    answer(cad, "RECTANG", "0,0", "4,2", "SWEEP", "_L", "", "30,0")
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(638.3158, 3)
+    expect(last(cad).brep.faces).toHaveLength(8)
+    answer(cad, "RECTANG", "20,100", "60,140", "RECTANG", "0,0", "4,2")
+    answer(cad, "SWEEP", "_L", "", "60,120")
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(1273.2632, 3)
+    expect(listed(cad)[1]).toBe("     Sweep length: 0.0000")
+  })
+
+  it("is one undo step, and its history survives the file (s01)", () => {
+    const cad = console()
+    answer(cad, "LINE", "20,-30", "20,30", "", "CIRCLE", "0,0", "5")
+    const before = snapshotOf(cad.entities())
+    answer(cad, "SWEEP", "_L", "", "20,0")
+    const document = cad.runtime.document
+    const file = parseDrawingFile(
+      serializeDrawing(
+        snapshotOf(document.getEntities(), { settings: document.getSettings() })
+      )
+    )
+    expect(file.entities.find((e) => e.type === "solid3d")).toEqual(last(cad))
+    expect(last(cad).sweep).toMatchObject({ kind: "sweep", length: 60 })
+    answer(cad, "U")
+    expect(snapshotOf(cad.entities())).toEqual(before)
+  })
+
+  it("speaks Spanish AutoCAD's words (sweep/s02, s06 es-ES)", () => {
+    const cad = console(es)
+    answer(cad, "LINEA", "20,-30", "20,30", "", "CIRCULO", "0,0", "5")
+    expect(written(cad, "BARRIDO", "_L", "", "_A", "", "20,0")).toEqual([
+      "BARRIDO",
+      "Densidad de estructura alámbrica actual: ISOLINES=4, Modo de creación de perfiles cerrados = Sólido",
+      "Designe objetos para barrer o [MOdo]: _L",
+      "1 encontrados",
+      "Designe objetos para barrer o [MOdo]:",
+      "Designe trayectoria de barrido o [Alineación/PUntobase/Escala/torsióN]: _A",
+      "Alinear objeto barrido perpendicular a la trayectoria antes de barrido [Sí/No] <Sí>:",
+      "Designe trayectoria de barrido o [Alineación/PUntobase/Escala/torsióN]: 20,0",
+    ])
+    expect(listed(cad).slice(0, 6)).toEqual([
+      "    Tipo de sólido = Barrido",
+      "Longitud de barrido: 60.0000",
+      "Rotación de perfil: 0",
+      "Escala de trayectoria: 1.0000",
+      "Torsión de trayectoria: 0",
+      "          Peralte: DES",
+    ])
+  })
+})

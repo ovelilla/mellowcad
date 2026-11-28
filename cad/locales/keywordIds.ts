@@ -806,6 +806,21 @@ export const KEYWORD_IDS: Readonly<Record<string, readonly string[]>> = {
     "Yes",
     "No"
   ],
+  "SWEEP": [
+    "MOde",
+    "SOlid",
+    "SUrface",
+    "Alignment",
+    "Base",
+    "Scale",
+    "Twist",
+    "Yes",
+    "No",
+    "Reference",
+    "Expression",
+    "Bank",
+    "EXpression"
+  ],
   "PRESSPULL": [
     "Multiple"
   ],

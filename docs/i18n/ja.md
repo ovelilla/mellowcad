@@ -98,6 +98,7 @@ style (`新しい図面ファイルを作成`). None of it was seen on the deskt
 | Block | MINSERT (the tool, the palette's MInsert Block); its Insertion point X; Columns, Column spacing, Rows, Row spacing | ブロック一括挿入 †; 挿入点 X †; 列, 列の間隔, 行, 行の間隔 † | the help's bracket name (GUID-A780A2FA, 20853); ax26res 299, 42 and 266–269 not read (the pack is no longer opened): the array's rows' words (1189–1195) |
 | Annotate | Linear; Aligned; Angular; Radius; Baseline; Continue; Rotated; Leader | 長さ寸法記入; 平行寸法記入; 角度寸法記入; 半径寸法記入; 並列寸法記入; 直列寸法記入; 回転寸法; 引出線記入 | X ID_RBN_CMDBTN_DIM*, XLS_0033, XLS_0203 |
 | 3D | Union; Subtract; Intersect; Box; Extrude; Presspull | 和; 差; 交差; 直方体; 押し出し; 境界引き伸ばし | X ID_Union, ID_Subtract, ID_Intersect, ID_RBN_CMDBTN_BOX, ID_RBN_8052, …PRESSPULL |
+| 3D | Sweep (the tool, the button, the solid type); its rows Profile rotation, Bank, Twist along path, Scale along path, Length | スイープ; プロファイルの回転, バンク, パスに沿ったねじれ, パスに沿った尺度, 長さ † | X ID_Sweep2 (the button and its tooltip); the rows ours: AcOpmExtRes 398, 339–342 not read (the pack is no longer opened) |
 | Tools | System variables; Viewpoint; Layer (command line) | 変数設定; 3D 視点; 画層(コマンド ライン) † | X ID_Setvar, MM_0539 |
 | Snaps | Endpoint; Midpoint; Center; Node; Quadrant; Intersection | 端点; 中点; 中心; 点; 四半円点; 交点 | P acadres 70–75 |
 | Snaps | Apparent Intersection; Perpendicular; Tangent; Nearest | 仮想交点; 垂線; 接線; 近接点 | P acadres 32997, 77, 78, 79 |

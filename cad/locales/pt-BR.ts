@@ -123,6 +123,7 @@ export const ptBR: EngineLocale = {
       "intersect": "Intersecção",
       "extrude": "Extrusão",
       "revolve": "Revolução",
+      "sweep": "Varredura",
       "presspull": "Pressionar/Puxar",
       "slice": "Fatiar",
       "section": "Corte",
@@ -647,6 +648,11 @@ export const ptBR: EngineLocale = {
         "axisDirectionX": "Direção eixo X",
         "axisDirectionY": "Direção eixo Y",
         "axisDirectionZ": "Direção eixo Z",
+        "profileRotation": "Rotação do perfil",
+        "bank": "Inclinação",
+        "twistAlongPath": "Girar ao longo do caminho",
+        "scaleAlongPath": "Escala ao longo do caminho",
+        "sweepLength": "Comprimento",
         "history": "Histórico",
         "rotation": "Rotação",
         "lineSpaceFactor": "Fator de espaçamento de linha",
@@ -830,6 +836,7 @@ export const ptBR: EngineLocale = {
         "outer": "Externa",
         "extrusion": "Extrusão",
         "revolve": "Revolução",
+        "sweep": "Varredura",
         "lineWithNoArrow": "Linha sem seta",
         "splineWithNoArrow": "Spline sem seta",
         "lineWithArrow": "Linha com seta",
@@ -1458,6 +1465,9 @@ export const ptBR: EngineLocale = {
       "REVOLVE": [
         "REVOLUCAO",
         "REV"
+      ],
+      "SWEEP": [
+        "VARREDURA"
       ],
       "PRESSPULL": [
         "PRESSIONARPUXAR"
@@ -2315,6 +2325,21 @@ export const ptBR: EngineLocale = {
         "EXpression": "EXpressão",
         "Yes": "Sim",
         "No": "Não"
+      },
+      "SWEEP": {
+        "MOde": "MOdo",
+        "SOlid": "SÓlido",
+        "SUrface": "SUperfície",
+        "Alignment": "Alinhamento",
+        "Base": "Base",
+        "Scale": "Escala",
+        "Twist": "GIrar",
+        "Yes": "Sim",
+        "No": "Não",
+        "Reference": "Referência",
+        "Expression": "Expressão",
+        "Bank": "Inclinar",
+        "EXpression": "EXpressão"
       },
       "PRESSPULL": {
         "Multiple": "Múltiplos"
@@ -3270,6 +3295,15 @@ export const ptBR: EngineLocale = {
       "revolveSelectAxis": "Selecionar um objeto",
       "revolveAngleOr": "Especifique um ângulo de revolução ou",
       "revolveStartAngle": "Especificar ângulo inicial",
+      "sweepSelectOr": "Selecione objetos para varredura ou",
+      "sweepPathOr": "Selecionar caminho de varredura ou",
+      "sweepAlign": "Alinhar objeto de varredura perpendicular ao caminho antes de varrer",
+      "sweepBasePoint": "Especificar ponto base",
+      "sweepScaleOr": "Insira um fator de escala ou",
+      "sweepReferenceStart": "Especificar comprimento de referência inicial",
+      "sweepReferenceEnd": "Especificar comprimento de referência final",
+      "sweepTwistOr": "Insira o ângulo de giro para permitir estabelecer para um caminho de varredura não plano",
+      "sweepTwistBankOr": "Insira o ângulo de giro ou permita estabelecer para um caminho de varredura não plano",
       "presspullSelect": "Selecione o objeto ou área delimitada",
       "presspullHeightOr": "Especifique a altura da extrusão ou",
       "presspullOffsetOr": "Especifique a distância de deslocamento ou",
@@ -3400,7 +3434,11 @@ export const ptBR: EngineLocale = {
       "sliceStartOr": "open",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "tight"
+      "patternAngleVaries": "tight",
+      "sweepAlign": "tight",
+      "sweepScaleOr": "tight",
+      "sweepTwistOr": "tight",
+      "sweepTwistBankOr": "tight"
     },
     "answerForms": {
       "dimStyleRedefine": "tight",
@@ -6260,6 +6298,7 @@ export const ptBR: EngineLocale = {
             "oneObject": "Janela/Último/Intersecção/CAIXA/TUDO/Cerca/PSeleção/PIntersecção",
             "singleSet": "Janela/Último/Intersecção/CAIXA/TUDO/Cerca/PSeleção/PIntersecção/Grupo",
             "pathCurve": "Janela/Último/Intersecção/CAIXA/TUDO/Cerca/PSeleção/PIntersecção/Grupo/ANterior/AUto",
+            "sweepPath": "Janela/Último/Intersecção/CAIXA/TUDO/Cerca/PSeleção/PIntersecção/Grupo/ANterior/AUto/SUbobjeto/Objeto",
             "crossingObjects": "Janela/Último/Intersecção/CAIXA/TUDO/Cerca/PSeleção/PIntersecção/Adicionar/Remover/Múltiplo/ANterior/Desfazer/AUto/ÚNico",
             "wholeObjects": "Janela/Último/Intersecção/CAIXA/TUDO/Cerca/PSeleção/PIntersecção/Grupo/Adicionar/Remover/Múltiplo/ANterior/Desfazer/AUto/ÚNico",
             "faceSet": "Intersecção/Cerca/PIntersecção",
@@ -8300,6 +8339,7 @@ export const ptBR: EngineLocale = {
           {
             "extrusion": "Extrusão",
             "revolve": "Revolução",
+            "sweep": "Varrredura",
             "wedge": "Cunha",
             "pyramid": "Pirâmide",
             "cylinder": "Cilindro",
@@ -8599,6 +8639,52 @@ export const ptBR: EngineLocale = {
       "revolveZeroAxis": "Não é permitido comprimento zero para o eixo.",
       "revolveClosedAxis": "Não é possível obter direção do eixo a partir de uma curva ou aresta.",
       "revolveSelfIntersecting": "Não é possível revolver uma curva de autointersecção.",
+      "sweepProfileAsPath": "A curva de perfil pode não estar selecionada como curva de caminho.",
+      "sweepPathInvalid": "A curva do caminho selecionado não é válida.",
+      "sweepPathType": "Objeto do caminho não é um tipo válido.",
+      "sweepCoplanar": "Curva do caminho é coplanar ou tangente ao plano da curva de perfil.",
+      "sweepUnable": [
+        "Não é possível varrer ",
+        [
+          "count"
+        ],
+        " objetos selecionados."
+      ],
+      "listSweepLength": [
+        "Comprimento da varredura: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        "Rotação do perfil: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Escala ao longo do caminho: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Girar ao longo do caminho: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "       Inclinação: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Ativado",
+            "other": "Desativado"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "   Ângulo inicial: ",
         [
@@ -9466,6 +9552,9 @@ export const ptBR: EngineLocale = {
         "Close": "Fechar",
         "OFF": "Desativado",
         "Display": "Exibir mas não plotar"
+      },
+      "SWEEP": {
+        "Base": "Ponto base"
       }
     },
     "promptKeywordLabels": {

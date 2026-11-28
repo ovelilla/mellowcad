@@ -81,6 +81,7 @@ export function promptRefusal(
     case "singleSet":
     case "faceSet":
     case "pathCurve":
+    case "sweepPath":
       return [
         text.message("invalidSelection"),
         text.message("expectsPointOr", {

@@ -179,6 +179,7 @@ Also ours (†): the canvas's name 绘图区域 (after acadres 7015:1861's 绘�
 | Annotate | Baseline; Continue; Adjust space; Leader | 基线; 连续; 调整间距; 引线 | X ID_RBN_CMDBTN_DIMBASELI, …DIMCONTIN, …DIMSPACE; P ax26res 297 |
 | 3D | Union; Subtract; Intersect; Box; Wedge; Pyramid; Cylinder; Cone; Sphere; Torus | 并集; 差集; 交集; 长方体; 楔体; 棱锥体; 圆柱体; 圆锥体; 球体; 圆环体 | X ACAD_374, ACAD_375, ACAD_376, ID_RBN_CMDBTN_BOX, …WEDGE, …PYRAMID, …CYLINDER, …CONE, …SPHERE, …TORUS |
 | 3D | Extrude; Revolve; Presspull; Slice; Section; Fillet Edge; Chamfer Edge | 拉伸; 旋转; 按住并拖动; 剖切; 截面; 圆角边; 倒角边 | X ID_RBN_8052, ID_RBN_CMDBTN_REVOLVE, …PRESSPULL, ACAD_305, ACAD_306, ID_RBN_0173, ID_RBN_0174 |
+| 3D | Sweep (the tool, the button, the solid type); its rows Profile rotation, Bank, Twist along path, Scale along path, Length | 扫掠; 轮廓旋转, 倾斜, 沿路径扭曲, 沿路径缩放, 长度 † | X ID_Sweep2 (the button and its tooltip); the rows ours: AcOpmExtRes 398, 339–342 not read (the pack is no longer opened) |
 | 3D | Solid Editing; Extrude, Move, Rotate, Offset, Taper, Delete, Copy faces | 实体编辑; 拉伸面, 移动面, 旋转面, 偏移面, 倾斜面, 删除面, 复制面 | X ID_PanelSolidEdit, ACAD_1947–1954 |
 | Tools | Undo; Multiple redo; System variables; Object snap modes; Snap mode | 放弃; 多重重做 †; 设置变量; 对象捕捉模式; 捕捉模式 | X ACAD_53, ID_Setvar; P acadres 21513, 20021 |
 | Tools | Color; Linetype; Lineweight; Linetype scale; Fill; Elevation; Angle precision | 颜色; 线型; 线宽; 线型比例; 填充; 标高; 角度精度 | P acopmRes 136, 138, 140, 139; X ID_Fill, ID_Elev; P ax26res 220 |

@@ -146,6 +146,7 @@ export const TIP_SOURCES = {
   torus: "ID_Torus",
   extrude: "ID_Extrude2",
   revolve: "ID_Revolve2",
+  sweep: "ID_Sweep2",
   presspull: "ID_Presspull",
   filletedge: "ID_FILLET_EDGE",
   chamferedge: "ID_CHAMFER_EDGE",

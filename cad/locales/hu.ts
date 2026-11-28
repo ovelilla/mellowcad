@@ -123,6 +123,7 @@ export const hu: EngineLocale = {
       "intersect": "Közösrész",
       "extrude": "Kihúzás",
       "revolve": "Megforgatás",
+      "sweep": "Söprés",
       "presspull": "Tolás-húzás",
       "slice": "Kettészelés",
       "section": "Keresztmetszet",
@@ -647,6 +648,11 @@ export const hu: EngineLocale = {
         "axisDirectionX": "Tengelyirány X",
         "axisDirectionY": "Tengelyirány Y",
         "axisDirectionZ": "Tengelyirány Z",
+        "profileRotation": "Profil elforgatása",
+        "bank": "Lejtés",
+        "twistAlongPath": "Elcsavarás útvonal mentén",
+        "scaleAlongPath": "Lépték megadása útvonal mentén",
+        "sweepLength": "Hossz",
         "history": "Előzmények",
         "rotation": "Elforgatás",
         "lineSpaceFactor": "Sorköz",
@@ -830,6 +836,7 @@ export const hu: EngineLocale = {
         "outer": "Külső",
         "extrusion": "Kihúzás",
         "revolve": "Megforgatás",
+        "sweep": "Söprés",
         "lineWithNoArrow": "Vonal, nyílfej nélkül",
         "splineWithNoArrow": "Spline, nyílfej nélkül",
         "lineWithArrow": "Vonal, nyílfejjel",
@@ -1458,6 +1465,9 @@ export const hu: EngineLocale = {
       "REVOLVE": [
         "MEGFORGAT",
         "MFR"
+      ],
+      "SWEEP": [
+        "SÖPÖR"
       ],
       "PRESSPULL": [
         "TOLHÚZ"
@@ -2313,6 +2323,21 @@ export const hu: EngineLocale = {
         "EXpression": "KIfejezés",
         "Yes": "Igen",
         "No": "Nem"
+      },
+      "SWEEP": {
+        "MOde": "MÓd",
+        "SOlid": "SZilárdtest",
+        "SUrface": "Felület",
+        "Alignment": "Illesztés",
+        "Base": "Bázispont",
+        "Scale": "Lépték",
+        "Twist": "cSavarás",
+        "Yes": "Igen",
+        "No": "Nem",
+        "Reference": "Hivatkozás",
+        "Expression": "KIfejezés",
+        "Bank": "Dőlés",
+        "EXpression": "KIfejezés"
       },
       "PRESSPULL": {
         "Multiple": "Több"
@@ -3268,6 +3293,15 @@ export const hu: EngineLocale = {
       "revolveSelectAxis": "Válasszon egy objektumot",
       "revolveAngleOr": "Adja meg a megforgatás szögét, vagy",
       "revolveStartAngle": "Adja meg a kezdő szöget",
+      "sweepSelectOr": "Jelölje ki az objektumokat a söpréshez, vagy",
+      "sweepPathOr": "Válassza ki a söprési útvonalat vagy",
+      "sweepAlign": "Illessze a söprés objektumot az útvonalra merőlegesen a söprés előtt",
+      "sweepBasePoint": "Adja meg a bázispontot",
+      "sweepScaleOr": "Adja meg a léptéktényezőt, vagy",
+      "sweepReferenceStart": "Adja meg a kezdő referenciahosszt",
+      "sweepReferenceEnd": "Adja meg a befejező referenciahosszt",
+      "sweepTwistOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
+      "sweepTwistBankOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
       "presspullSelect": "Válasszon objektumot vagy körülhatárolt területet",
       "presspullHeightOr": "Adja meg a kihúzás magasságát vagy",
       "presspullOffsetOr": "Adja meg az eltolási távolságot vagy",
@@ -3398,7 +3432,11 @@ export const hu: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepScaleOr": "tight",
+      "sweepTwistOr": "tight",
+      "sweepTwistBankOr": "tight",
+      "sweepAlign": "spaced"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6249,6 +6287,7 @@ export const hu: EngineLocale = {
             "oneObject": "Ablak/Utolsó/Metsző/DOBOZ/MIND/Felfűz/APoligon/MPoligon",
             "singleSet": "Ablak/Utolsó/Metsző/DOBOZ/MIND/Felfűz/APoligon/MPoligon/Csoport",
             "pathCurve": "Ablak/Utolsó/Metsző/DOBOZ/MIND/Felfűz/APoligon/MPoligon/Csoport/Előző/AUto",
+            "sweepPath": "Ablak/Utolsó/Metsző/DOBOZ/MIND/Felfűz/APoligon/MPoligon/Csoport/Előző/AUto/ALobjektum/Objektum",
             "crossingObjects": "Ablak/Utolsó/Metsző/DOBOZ/MIND/Felfűz/APoligon/MPoligon/Hozzáad/Kivesz/Többször/Előző/Vissza/AUto/eGyszerű",
             "wholeObjects": "Ablak/Utolsó/Metsző/DOBOZ/MIND/Felfűz/APoligon/MPoligon/Csoport/Hozzáad/Kivesz/Többször/Előző/Vissza/AUto/eGyszerű",
             "faceSet": "Metsző/Felfűz/MPoligon",
@@ -8264,6 +8303,7 @@ export const hu: EngineLocale = {
           {
             "extrusion": "Kihúzás",
             "revolve": "Megforgatás",
+            "sweep": "Söprés",
             "wedge": "Ék",
             "pyramid": "Gúla",
             "cylinder": "Henger",
@@ -8563,6 +8603,52 @@ export const hu: EngineLocale = {
       "revolveZeroAxis": "Nulla tengelyhossz nem megengedett.",
       "revolveClosedAxis": "Zárt görbéből vagy élből nem lehet megállapítani a tengelyirányt.",
       "revolveSelfIntersecting": "Önmagát metsző görbét nem lehet megforgatni.",
+      "sweepProfileAsPath": "Profilgörbe nem választható útvonalgörbének.",
+      "sweepPathInvalid": "A kiválasztott útvonalgörbe nem érvényes.",
+      "sweepPathType": "Nem érvényes típusú az útvonalobjektum.",
+      "sweepCoplanar": "Az útvonalgörbe egy síkban van vagy érintőleges a profilgörbe síkjával.",
+      "sweepUnable": [
+        "A ",
+        [
+          "count"
+        ],
+        " kijelölt objektumok nem söpörhetők."
+      ],
+      "listSweepLength": [
+        "    Söprés hossza: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        " Profilelforgatás: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Lépték megadása útvonal mentén: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Elcsavarás útvonal mentén: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "           Lejtés: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Be",
+            "other": "Ki"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "       Kezdő szög: ",
         [
@@ -9433,6 +9519,9 @@ export const hu: EngineLocale = {
         "Close": "Zár",
         "OFF": "KI",
         "Display": "Megjelenítés nyomtatás nélkül"
+      },
+      "SWEEP": {
+        "Base": "Bázispont"
       }
     },
     "promptKeywordLabels": {

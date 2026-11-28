@@ -75,6 +75,7 @@ SUBTRACT ["SU"] "Subtract"
 INTERSECT ["IN"] "Intersect"
 EXTRUDE ["EXT"] "Extrude"
 REVOLVE ["REV"] "Revolve"
+SWEEP [] "Sweep"
 PRESSPULL [] "Presspull"
 SLICE ["SL"] "Slice"
 SECTION ["SEC"] "Section"
@@ -253,6 +254,7 @@ torus "Torus" TOR
 pyramid "Pyramid" PYR
 extrude "Extrude" EXT
 revolve "Revolve" REV
+sweep "Sweep" SWEEP
 presspull "Presspull" PRESSPULL
 slice "Slice" SL
 section "Section" SEC
@@ -5734,6 +5736,82 @@ SECOND, Justify=Middle center, Text height=10.00 mm~, Rotation=0°~, Line space 
          Direction vector: X = 0.00      Y = -1.00     Z = 0.00
            Bounding Box: Lower Bound X = -75.00   , Y = 0.00     , Z = 50.00
                          Upper Bound X = 129.90   , Y = 50.00    , Z = 150.00
+
+## SWEEP
+> start
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  options: -
+  canvas: -
+  properties: -
+  cycling: -
+> RECTANG
+  command| LINE
+  prompt| Specify first point: 200,-30
+  prompt| Specify next point or [Undo]: 200,30
+  prompt| Specify next point or [Undo]:
+  command| RECTANG
+  prompt| Specify first corner point or [Chamfer/Elevation/Fillet/Thickness/Width]: 0,0
+  prompt| Specify other corner point or [Area/Dimensions/Rotation]: 4,2
+> SWEEP refused
+  command| SWEEP
+  info| Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid
+  prompt| Select objects to sweep or [MOde]: MO
+  prompt| Closed profiles creation mode [SOlid/SUrface] <Solid>: SO
+  prompt| Select objects to sweep or [MOde]: L
+  info| 1 found
+  prompt| Select objects to sweep or [MOde]:
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: FOO
+  error| *Invalid selection*
+  error| Expects a point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUto/SUbobject/Object
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: L
+  error| Profile curve may not be selected as path curve.
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: A
+  prompt| Align sweep object perpendicular to path before sweep [Yes/No]<Yes>: N
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: S
+  prompt| Enter scale factor or [Reference/Expression]<1.00>: R
+  prompt| Specify start reference length <1.00>: 2
+  prompt| Specify end reference length <1.00>: 10
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: T
+  prompt| Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<0.00>: B
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: T
+  prompt| Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<Bank>: FOO
+  error| Requires valid numeric angle, two points, or option keyword.
+  prompt| Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<Bank>: 45
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: 200,0
+  error| Path curve is coplanar with or tangent to the plane of the profile curve.
+        Unable to sweep 1 selected objects.
+> SWEEP along the line
+  command| RECTANG
+  prompt| Specify first corner point or [Chamfer/Elevation/Fillet/Thickness/Width]: 0,0
+  prompt| Specify other corner point or [Area/Dimensions/Rotation]: 4,2
+  command| SWEEP
+  info| Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid
+  prompt| Select objects to sweep or [MOde]: L
+  info| 1 found
+  prompt| Select objects to sweep or [MOde]:
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: B
+  prompt| Specify base point: 0,0
+  prompt| Select sweep path or [Alignment/Base point/Scale/Twist]: 200,0
+> LIST
+  command| LIST
+  prompt| Select objects: L
+  info| 1 found
+  prompt| Select objects:
+  info|                   3DSOLID   Layer: "0"
+                                    Space: Model space
+                 History = None
+            Show History = No
+              Solid type = Sweep
+             Sweep length: 60.00
+         Profile rotation: 0
+         Scale along path: 1.00
+         Twist along path: 0
+                     Bank: Off
+           Bounding Box: Lower Bound X = 200.00   , Y = -30.00   , Z = -2.00
+                         Upper Bound X = 204.00   , Y = 30.00    , Z = 0.00
 
 ## PRESSPULL
 > start

@@ -2500,6 +2500,29 @@ function singleEntityInfo(
             ),
           ]
         }
+        if (sweep.kind === "sweep") {
+          // In the desktop's order and words, the angles with no degree sign
+          // (sweep/d01: AcOpmExtRes 398, 339–342), the scale and the length as
+          // plain figures (`1`, `60` where LUPREC is 4; a fraction's digits
+          // **unverified**).
+          const figure = (value: number) =>
+            coord(value)
+              .replace(/(\.\d*?)0+$/, "$1")
+              .replace(/\.$/, "")
+          return [
+            row(
+              "profileRotation",
+              formatAngle((sweep.rotation * 180) / Math.PI, settings)
+            ),
+            row("bank", text.propertyValue(sweep.bank ? "yes" : "no")),
+            row(
+              "twistAlongPath",
+              formatAngle((sweep.twist * 180) / Math.PI, settings)
+            ),
+            row("scaleAlongPath", figure(sweep.scale)),
+            row("sweepLength", figure(sweep.length)),
+          ]
+        }
         const axis = worldDirectionToUcs(settings.ucs, sweep.axis)
         return [
           row("angleOfRevolution", degrees((sweep.angle * 180) / Math.PI)),

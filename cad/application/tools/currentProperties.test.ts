@@ -247,6 +247,26 @@ const FROM_SCRATCH: ReadonlyArray<
         .type("90")
         .enter(),
   ],
+  // As EXTRUDE's (x10): the current layer and properties, **unverified**
+  // for SWEEP (sweep/s01–s70 draw on layer 0 alone).
+  [
+    "SWEEP",
+    (c) =>
+      c
+        .command("LINE")
+        .click(p(300, -30))
+        .click(p(300, 30))
+        .enter()
+        .command("CIRCLE")
+        .click(p(100, 0))
+        .type("5")
+        .enter()
+        .command("SWEEP")
+        .type("L")
+        .enter()
+        .enter()
+        .click(p(300, 0)),
+  ],
   // probe extrude/x10: the circle on its layer, the solid on the current one.
   [
     "EXTRUDE",

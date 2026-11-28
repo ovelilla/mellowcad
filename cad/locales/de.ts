@@ -123,6 +123,7 @@ export const de: EngineLocale = {
       "intersect": "Schnittmenge",
       "extrude": "Extrusion",
       "revolve": "Rotation",
+      "sweep": "Sweep",
       "presspull": "Klicken und Ziehen",
       "slice": "Kappen",
       "section": "Querschnitt",
@@ -647,6 +648,11 @@ export const de: EngineLocale = {
         "axisDirectionX": "Achsenrichtung X",
         "axisDirectionY": "Achsenrichtung Y",
         "axisDirectionZ": "Achsenrichtung Z",
+        "profileRotation": "Profildrehung",
+        "bank": "Neigung",
+        "twistAlongPath": "Drehen längs des Pfads",
+        "scaleAlongPath": "Skalieren längs des Pfads",
+        "sweepLength": "Länge",
         "history": "Protokoll",
         "rotation": "Drehung",
         "lineSpaceFactor": "Textzeilenabstands-Faktor",
@@ -830,6 +836,7 @@ export const de: EngineLocale = {
         "outer": "Außen",
         "extrusion": "Extrusion",
         "revolve": "Rotation",
+        "sweep": "Sweeping",
         "lineWithNoArrow": "Linie ohne Pfeil",
         "splineWithNoArrow": "Spline ohne Pfeil",
         "lineWithArrow": "Linie mit Pfeil",
@@ -1456,6 +1463,9 @@ export const de: EngineLocale = {
       "REVOLVE": [
         "ROTATION",
         "ROT"
+      ],
+      "SWEEP": [
+        "SWEEP"
       ],
       "PRESSPULL": [
         "KLICKZIEHEN"
@@ -2310,6 +2320,21 @@ export const de: EngineLocale = {
         "EXpression": "Ausdruck",
         "Yes": "Ja",
         "No": "Nein"
+      },
+      "SWEEP": {
+        "MOde": "MOdus",
+        "SOlid": "Volumenkörper",
+        "SUrface": "Fläche",
+        "Alignment": "aUSrichten",
+        "Base": "Basispunkt",
+        "Scale": "Skalieren",
+        "Twist": "Drehen",
+        "Yes": "Ja",
+        "No": "Nein",
+        "Reference": "Referenz",
+        "Expression": "Ausdruck",
+        "Bank": "Neigung",
+        "EXpression": "Ausdruck"
       },
       "PRESSPULL": {
         "Multiple": "Mehrere"
@@ -3265,6 +3290,15 @@ export const de: EngineLocale = {
       "revolveSelectAxis": "Objekt wählen",
       "revolveAngleOr": "Rotationswinkel angeben oder",
       "revolveStartAngle": "Startwinkel angeben",
+      "sweepSelectOr": "Zu sweepende Objekte wählen oder",
+      "sweepPathOr": "Sweeping-Pfad auswählen oder",
+      "sweepAlign": "Sweeping-Objekt vor dem Sweeping senkrecht zum Pfad ausrichten",
+      "sweepBasePoint": "Basispunkt angeben",
+      "sweepScaleOr": "Skalierfaktor eingeben oder",
+      "sweepReferenceStart": "Anfangsbezugslänge angeben",
+      "sweepReferenceEnd": "Endbezugslänge angeben",
+      "sweepTwistOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
+      "sweepTwistBankOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -3395,7 +3429,11 @@ export const de: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "beforeTail",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepAlign": "tight",
+      "sweepScaleOr": "spaced",
+      "sweepTwistOr": "spaced",
+      "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6273,6 +6311,7 @@ export const de: EngineLocale = {
             "oneObject": "Fenster/Letztes/Kreuzen/QUADER/ALLE/ZAun/FPolygon/KPolygon",
             "singleSet": "Fenster/Letztes/Kreuzen/QUADER/ALLE/ZAun/FPolygon/KPolygon/Gruppe",
             "pathCurve": "Fenster/Letztes/Kreuzen/QUADER/ALLE/ZAun/FPolygon/KPolygon/Gruppe/Vorher/AUto",
+            "sweepPath": "Fenster/Letztes/Kreuzen/QUADER/ALLE/ZAun/FPolygon/KPolygon/Gruppe/Vorher/AUto/Unterobjekt/Objekt",
             "crossingObjects": "Fenster/Letztes/Kreuzen/QUADER/ALLE/ZAun/FPolygon/KPolygon/Hinzufügen/Entfernen/Mehrere/Vorher/ZUrück/AUto/EInzeln",
             "wholeObjects": "Fenster/Letztes/Kreuzen/QUADER/ALLE/ZAun/FPolygon/KPolygon/Gruppe/Hinzufügen/Entfernen/Mehrere/Vorher/ZUrück/AUto/EInzeln",
             "faceSet": "Kreuzen/ZAun/KPolygon",
@@ -8287,6 +8326,7 @@ export const de: EngineLocale = {
           {
             "extrusion": "Extrusion",
             "revolve": "Rotation",
+            "sweep": "Sweeping",
             "wedge": "Keil",
             "pyramid": "Pyramide",
             "cylinder": "Zylinder",
@@ -8586,6 +8626,52 @@ export const de: EngineLocale = {
       "revolveZeroAxis": "Achsenlänge von Null nicht zulässig.",
       "revolveClosedAxis": "Achsrichtung kann nicht aus einem/einer geschlossenen Bogen oder Kante abgerufen werden.",
       "revolveSelfIntersecting": "Drehen einer sich selbst schneidenden Kurve nicht möglich.",
+      "sweepProfileAsPath": "Profilkurve darf nicht als Pfadkurve ausgewählt werden.",
+      "sweepPathInvalid": "Die ausgewählte Pfadkurve ist nicht gültig.",
+      "sweepPathType": "Pfadobjekt ist kein gültiger Typ.",
+      "sweepCoplanar": "Grundlinie ist koplanar mit oder tangential zur Ebene der Profilkurve.",
+      "sweepUnable": [
+        "Sweeping von ",
+        [
+          "count"
+        ],
+        " ausgewählten Objekten nicht möglich."
+      ],
+      "listSweepLength": [
+        "   Sweeping-Länge: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        "    Profildrehung: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Skalieren längs des Pfads: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Drehen längs des Pfads: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "          Neigung: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Ein",
+            "other": "Aus"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "      Startwinkel: ",
         [
@@ -9450,6 +9536,9 @@ export const de: EngineLocale = {
         "Close": "Schließen",
         "OFF": "aUs",
         "Display": "Anzeigen aber nicht plotten"
+      },
+      "SWEEP": {
+        "Base": "Basispunkt"
       }
     },
     "promptKeywordLabels": {

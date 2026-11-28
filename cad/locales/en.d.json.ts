@@ -119,6 +119,7 @@ declare const source: {
       "intersect": string
       "extrude": string
       "revolve": string
+      "sweep": string
       "presspull": string
       "slice": string
       "section": string
@@ -395,6 +396,11 @@ declare const source: {
         "axisDirectionX": string
         "axisDirectionY": string
         "axisDirectionZ": string
+        "profileRotation": string
+        "bank": string
+        "twistAlongPath": string
+        "scaleAlongPath": string
+        "sweepLength": string
         "history": string
         "rotation": string
         "lineSpaceFactor": string
@@ -584,6 +590,7 @@ declare const source: {
         "outer": string
         "extrusion": string
         "revolve": string
+        "sweep": string
         "lineWithNoArrow": string
         "splineWithNoArrow": string
         "lineWithArrow": string
@@ -772,6 +779,7 @@ declare const source: {
       "INTERSECT": string[]
       "EXTRUDE": string[]
       "REVOLVE": string[]
+      "SWEEP": string[]
       "PRESSPULL": string[]
       "SLICE": string[]
       "SECTION": string[]
@@ -1592,6 +1600,21 @@ declare const source: {
         "EXpression": string
         "Yes": string
         "No": string
+      }
+      "SWEEP": {
+        "MOde": string
+        "SOlid": string
+        "SUrface": string
+        "Alignment": string
+        "Base": string
+        "Scale": string
+        "Twist": string
+        "Yes": string
+        "No": string
+        "Reference": string
+        "Expression": string
+        "Bank": string
+        "EXpression": string
       }
       "PRESSPULL": {
         "Multiple": string
@@ -2451,6 +2474,15 @@ declare const source: {
       "revolveSelectAxis": string
       "revolveAngleOr": string
       "revolveStartAngle": string
+      "sweepSelectOr": string
+      "sweepPathOr": string
+      "sweepAlign": string
+      "sweepBasePoint": string
+      "sweepScaleOr": string
+      "sweepReferenceStart": string
+      "sweepReferenceEnd": string
+      "sweepTwistOr": string
+      "sweepTwistBankOr": string
       "presspullSelect": string
       "presspullHeightOr": string
       "presspullOffsetOr": string
@@ -2576,6 +2608,10 @@ declare const source: {
       "viewOrthographic": string
       "sliceStartOr": string
       "solidHeightTopOr": string
+      "sweepAlign": string
+      "sweepScaleOr": string
+      "sweepTwistOr": string
+      "sweepTwistBankOr": string
     }
     "answerForms": {
       "patternScaleVaries": string
@@ -3336,6 +3372,16 @@ declare const source: {
       "revolveZeroAxis": string
       "revolveClosedAxis": string
       "revolveSelfIntersecting": string
+      "sweepProfileAsPath": string
+      "sweepPathInvalid": string
+      "sweepPathType": string
+      "sweepCoplanar": string
+      "sweepUnable": string
+      "listSweepLength": string
+      "listProfileRotation": string
+      "listScaleAlongPath": string
+      "listTwistAlongPath": string
+      "listBank": string
       "listRevolveStart": string
       "listRevolveAngle": string
       "listDirectionVector": string
@@ -3638,6 +3684,9 @@ declare const source: {
       }
       "REVOLVE": {
         "STart": string
+      }
+      "SWEEP": {
+        "Base": string
       }
       "SLICE": {
         "Object": string

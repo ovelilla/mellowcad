@@ -1735,6 +1735,51 @@ describe("the engine's English surface", () => {
         )
         .do("LIST", (c) => submit(c, "LIST", "L", ""))
     )
+    walk("SWEEP", createHarness(), (s) =>
+      s
+        .do("RECTANG", (c) =>
+          submit(c, "LINE", "200,-30", "200,30", "", "RECTANG", "0,0", "4,2")
+        )
+        .do("SWEEP refused", (c) =>
+          submit(
+            c,
+            "SWEEP",
+            "MO",
+            "SO",
+            "L",
+            "",
+            "FOO",
+            "L",
+            "A",
+            "N",
+            "S",
+            "R",
+            "2",
+            "10",
+            "T",
+            "B",
+            "T",
+            "FOO",
+            "45",
+            "200,0"
+          )
+        )
+        .do("SWEEP along the line", (c) =>
+          submit(
+            c,
+            "RECTANG",
+            "0,0",
+            "4,2",
+            "SWEEP",
+            "L",
+            "",
+            "B",
+            "0,0",
+            "200,0"
+          )
+        )
+        .do("LIST", (c) => submit(c, "LIST", "L", ""))
+    )
     walk("PRESSPULL", createHarness(), (s) =>
       s
         .do("RECTANG", (c) => submit(c, "RECTANG", "0,0", "100,50"))

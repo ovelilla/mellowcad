@@ -225,6 +225,7 @@ export type QuestionInput =
   | "singleSet"
   | "faceSet"
   | "pathCurve"
+  | "sweepPath"
   | "object"
   | "objectOrLast"
   | "objectOrGroup"

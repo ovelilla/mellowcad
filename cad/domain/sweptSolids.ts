@@ -233,5 +233,8 @@ export function sweepMapped(
         ...sweep,
         axis: unsigned0(scale3(direction(sweep.axis), scale)),
       }
+    case "sweep":
+      // Its length scaled as an extrusion's height is (**unverified**).
+      return { ...sweep, length: sweep.length * scale }
   }
 }

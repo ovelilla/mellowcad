@@ -130,7 +130,7 @@
     "conceptualAlt": "Le même solide en Conceptuel : ses faces ombrées en tons chauds vers la lumière et froids à l'opposé, ses arêtes dessinées par-dessus.",
     "todayTitle": "Fonctionne aujourd'hui",
     "notYetTitle": "Pas encore",
-    "notYet": "Balayages et lissages, maillages et rendu, et déplacer ou faire pivoter des solides en 3D."
+    "notYet": "Lissages, balayages le long de splines et d'hélices, maillages et rendu."
   },
   "LocalFirst": {
     "label": "04 · Gratuit et privé",
@@ -182,10 +182,10 @@
     "notYet1": "Fichiers DWG",
     "notYet2": "Impression et PDF",
     "notYet3": "Présentations et espace papier",
-    "notYet4": "Balayages, lissages, maillages et rendu en 3D",
+    "notYet4": "Lissages, balayages le long de splines, maillages et rendu en 3D",
     "notYet5": "Téléphones et tablettes",
     "nextTitle": "Prochainement",
-    "next1": "Solides 3D : balayages et lissages",
+    "next1": "Solides 3D : lissages et balayages le long de splines",
     "updated": "Mis à jour le {date}",
     "contact": "Il vous manque quelque chose ? Dites-le-moi."
   },
@@ -211,7 +211,7 @@
     "q9": "Quelles commandes sont disponibles ?",
     "a9": "{commands, number} commandes, dont LIGNE, POLYLIGNE, CERCLE, ARC, ELLIPSE, HACHURES, DECALER, AJUSTER, RACCORD, RESEAU, les cotes, les blocs et les calques. La <reference>liste des commandes</reference> les donne toutes, avec leurs alias et leur première invite.",
     "q10": "Fait-il de la 3D ?",
-    "a10": "En partie. Il crée des solides 3D — primitives, extrusions et révolutions, unions, soustractions et intersections, coupes et sections, arêtes raccordées et chanfreinées, faces modifiées —, calcule leurs propriétés de masse et les montre en orbite, depuis le ViewCube et dans des styles visuels ombrés. Balayages, lissages, maillages et rendu ne sont pas encore là.",
+    "a10": "En partie. Il crée des solides 3D — primitives, extrusions et révolutions, balayages le long de lignes, d'arcs et de polylignes, unions, soustractions et intersections, coupes et sections, arêtes raccordées et chanfreinées, faces modifiées —, calcule leurs propriétés de masse et les montre en orbite, depuis le ViewCube et dans des styles visuels ombrés. Lissages, balayages le long de splines, maillages et rendu ne sont pas encore là.",
     "q11": "Puis-je l'utiliser pour m'entraîner pour mon cours d'AutoCAD ?",
     "a11": "Oui, pour les commandes : leurs noms et alias, l'ordre de leurs invites et leurs options suivent AutoCAD, en anglais, en espagnol, en portugais du Brésil, en français, en italien, en allemand ou en russe, et <exercises>les exercices</exercises> vous donnent des dessins à faire, chacun corrigé pas à pas. Il n'ouvre ni n'enregistre encore de DWG : un travail à rendre en DWG ou en PDF demande un autre logiciel."
   },

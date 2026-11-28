@@ -122,6 +122,7 @@ export const en: EngineCatalog = {
       "intersect": "Intersect",
       "extrude": "Extrude",
       "revolve": "Revolve",
+      "sweep": "Sweep",
       "presspull": "Presspull",
       "slice": "Slice",
       "section": "Section",
@@ -644,6 +645,11 @@ export const en: EngineCatalog = {
         "axisDirectionX": "Axis direction X",
         "axisDirectionY": "Axis direction Y",
         "axisDirectionZ": "Axis direction Z",
+        "profileRotation": "Profile rotation",
+        "bank": "Bank",
+        "twistAlongPath": "Twist along path",
+        "scaleAlongPath": "Scale along path",
+        "sweepLength": "Length",
         "history": "History",
         "rotation": "Rotation",
         "lineSpaceFactor": "Line space factor",
@@ -833,6 +839,7 @@ export const en: EngineCatalog = {
         "outer": "Outer",
         "extrusion": "Extrusion",
         "revolve": "Revolve",
+        "sweep": "Sweep",
         "lineWithNoArrow": "Line with no arrow",
         "splineWithNoArrow": "Spline with no arrow",
         "lineWithArrow": "Line with arrow",
@@ -1462,6 +1469,9 @@ export const en: EngineCatalog = {
       "REVOLVE": [
         "REVOLVE",
         "REV"
+      ],
+      "SWEEP": [
+        "SWEEP"
       ],
       "PRESSPULL": [
         "PRESSPULL"
@@ -2520,6 +2530,15 @@ export const en: EngineCatalog = {
       "revolveSelectAxis": "Select an object",
       "revolveAngleOr": "Specify angle of revolution or",
       "revolveStartAngle": "Specify start angle",
+      "sweepSelectOr": "Select objects to sweep or",
+      "sweepPathOr": "Select sweep path or",
+      "sweepAlign": "Align sweep object perpendicular to path before sweep",
+      "sweepBasePoint": "Specify base point",
+      "sweepScaleOr": "Enter scale factor or",
+      "sweepReferenceStart": "Specify start reference length",
+      "sweepReferenceEnd": "Specify end reference length",
+      "sweepTwistOr": "Enter twist angle or allow banking for a non-planar sweep path",
+      "sweepTwistBankOr": "Enter twist angle or allow banking for a non-planar sweep path",
       "presspullSelect": "Select object or bounded area",
       "presspullHeightOr": "Specify extrusion height or",
       "presspullOffsetOr": "Specify offset distance or",
@@ -2650,7 +2669,11 @@ export const en: EngineCatalog = {
       "undoEverything": "open",
       "viewOrthographic": "tight",
       "sliceStartOr": "spaced",
-      "solidHeightTopOr": "spaced"
+      "solidHeightTopOr": "spaced",
+      "sweepAlign": "tight",
+      "sweepScaleOr": "tight",
+      "sweepTwistOr": "tight",
+      "sweepTwistBankOr": "tight"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -5455,6 +5478,7 @@ export const en: EngineCatalog = {
             "oneObject": "Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon",
             "singleSet": "Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group",
             "pathCurve": "Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUto",
+            "sweepPath": "Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUto/SUbobject/Object",
             "crossingObjects": "Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Add/Remove/Multiple/Previous/Undo/AUto/SIngle",
             "wholeObjects": "Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Add/Remove/Multiple/Previous/Undo/AUto/SIngle",
             "faceSet": "Crossing/Fence/CPolygon",
@@ -7521,6 +7545,7 @@ export const en: EngineCatalog = {
           {
             "extrusion": "Extrusion",
             "revolve": "Revolve",
+            "sweep": "Sweep",
             "wedge": "Wedge",
             "pyramid": "Pyramid",
             "cylinder": "Cylinder",
@@ -7820,6 +7845,52 @@ export const en: EngineCatalog = {
       "revolveZeroAxis": "Zero length axis is not permitted.",
       "revolveClosedAxis": "Cannot get axis direction from a closed curve or edge.",
       "revolveSelfIntersecting": "Cannot revolve a self-intersecting curve.",
+      "sweepProfileAsPath": "Profile curve may not be selected as path curve.",
+      "sweepPathInvalid": "The selected path curve is not valid.",
+      "sweepPathType": "Path object is not a valid type.",
+      "sweepCoplanar": "Path curve is coplanar with or tangent to the plane of the profile curve.",
+      "sweepUnable": [
+        "Unable to sweep ",
+        [
+          "count"
+        ],
+        " selected objects."
+      ],
+      "listSweepLength": [
+        "     Sweep length: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        " Profile rotation: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        " Scale along path: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        " Twist along path: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "             Bank: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "On",
+            "other": "Off"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "      Start angle: ",
         [
@@ -8678,6 +8749,9 @@ export const en: EngineCatalog = {
       },
       "REVOLVE": {
         "STart": "STart angle"
+      },
+      "SWEEP": {
+        "Base": "Base point"
       },
       "SLICE": {
         "Object": "planar Object",

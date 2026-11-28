@@ -123,6 +123,7 @@ export const cs: EngineLocale = {
       "intersect": "Průnik",
       "extrude": "Vytáhnout",
       "revolve": "Rotace",
+      "sweep": "Tažení",
       "presspull": "Klikněte a potáhněte",
       "slice": "Odříznout",
       "section": "Průřez",
@@ -707,6 +708,11 @@ export const cs: EngineLocale = {
         "axisDirectionX": "Směr osy X",
         "axisDirectionY": "Směr osy Y",
         "axisDirectionZ": "Směr osy Z",
+        "profileRotation": "Otočení profilu",
+        "bank": "Náklon",
+        "twistAlongPath": "Natočení podél trajektorie",
+        "scaleAlongPath": "Nastavení měřítka podél trajektorie",
+        "sweepLength": "Délka",
         "history": "Historie",
         "rotation": "Natočení",
         "lineSpaceFactor": "Faktor řádkování",
@@ -890,6 +896,7 @@ export const cs: EngineLocale = {
         "outer": "Vnější",
         "extrusion": "Vytažení",
         "revolve": "Otočení",
+        "sweep": "Tažení",
         "lineWithNoArrow": "Čára bez šipky",
         "splineWithNoArrow": "Spline bez šipky",
         "lineWithArrow": "Čára se šipkou",
@@ -1520,6 +1527,9 @@ export const cs: EngineLocale = {
       "REVOLVE": [
         "OROTUJ",
         "ORT"
+      ],
+      "SWEEP": [
+        "TAŽENÍ"
       ],
       "PRESSPULL": [
         "TLAČTÁHNI"
@@ -2374,6 +2384,21 @@ export const cs: EngineLocale = {
         "EXpression": "výrAZ",
         "Yes": "Ano",
         "No": "Ne"
+      },
+      "SWEEP": {
+        "MOde": "Režim",
+        "SOlid": "Těleso",
+        "SUrface": "Povrch",
+        "Alignment": "Vyrovnání",
+        "Base": "Základní",
+        "Scale": "Měřítko",
+        "Twist": "SToupání",
+        "Yes": "Ano",
+        "No": "Ne",
+        "Reference": "Reference",
+        "Expression": "Výraz",
+        "Bank": "Náklon",
+        "EXpression": "Výraz"
       },
       "PRESSPULL": {
         "Multiple": "Násobně"
@@ -3328,6 +3353,15 @@ export const cs: EngineLocale = {
       "revolveSelectAxis": "Vyberte objekt",
       "revolveAngleOr": "Určete úhel otočení nebo",
       "revolveStartAngle": "Určete počáteční úhel",
+      "sweepSelectOr": "Vyberte objekty, které chcete upravit tažením, nebo",
+      "sweepPathOr": "Vyberte dráhu tažení nebo",
+      "sweepAlign": "Před úpravou tažením nastavit tažené objekty kolmo k dráze",
+      "sweepBasePoint": "Určete základní bod",
+      "sweepScaleOr": "Zadejte faktor měřítka nebo",
+      "sweepReferenceStart": "Určete počáteční referenční délku",
+      "sweepReferenceEnd": "Určete koncovou referenční délku",
+      "sweepTwistOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
+      "sweepTwistBankOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
       "presspullSelect": "Vyberte objekt nebo ohraničenou oblast",
       "presspullHeightOr": "Určete výšku vysunutí nebo",
       "presspullOffsetOr": "Určete vzdálenost ekvidistanty nebo",
@@ -3458,7 +3492,11 @@ export const cs: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepAlign": "tight",
+      "sweepScaleOr": "tight",
+      "sweepTwistOr": "tight",
+      "sweepTwistBankOr": "tight"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6390,6 +6428,7 @@ export const cs: EngineLocale = {
             "oneObject": "OKno/posLední/Křížení/KVádr/VŠE/Napříč/OPolygon/KPolygon",
             "singleSet": "OKno/posLední/Křížení/KVádr/VŠE/Napříč/OPolygon/KPolygon/Skupina",
             "pathCurve": "OKno/posLední/Křížení/KVádr/VŠE/Napříč/OPolygon/KPolygon/Skupina/Předchozí/Auto",
+            "sweepPath": "OKno/posLední/Křížení/KVádr/VŠE/Napříč/OPolygon/KPolygon/Skupina/Předchozí/Auto/POdobjekt/Objekt",
             "crossingObjects": "OKno/posLední/Křížení/KVádr/VŠE/Napříč/OPolygon/KPolygon/přiDej/ODstraň/NKrát/Předchozí/Zpět/Auto/Jeden",
             "wholeObjects": "OKno/posLední/Křížení/KVádr/VŠE/Napříč/OPolygon/KPolygon/Skupina/přiDej/ODstraň/NKrát/Předchozí/Zpět/Auto/Jeden",
             "faceSet": "Křížení/Napříč/KPolygon",
@@ -8456,6 +8495,7 @@ export const cs: EngineLocale = {
           {
             "extrusion": "Vysunutí",
             "revolve": "Rotace",
+            "sweep": "Tažení",
             "wedge": "Klín",
             "pyramid": "Jehlan",
             "cylinder": "Válec",
@@ -8791,6 +8831,51 @@ export const cs: EngineLocale = {
       "revolveZeroAxis": "Osa s nulovou délkou není povolena.",
       "revolveClosedAxis": "Nelze stanovit směr osy z uzavřené křivky nebo hrany.",
       "revolveSelfIntersecting": "Nelze otočit křivku, která protíná sebe samu.",
+      "sweepProfileAsPath": "Křivku profilu nelze vybírat jako křivku dráhy.",
+      "sweepPathInvalid": "Vybraná vodicí křivka není platná.",
+      "sweepPathType": "Objekt trajektorie není objekt platného typu.",
+      "sweepCoplanar": "Křivka trajektorie je ve stejné rovině s rovinou křivky profilu nebo je její tečnou.",
+      "sweepUnable": [
+        [
+          "count"
+        ],
+        " vybraných objektů nelze upravit tažením."
+      ],
+      "listSweepLength": [
+        "      Délka tažení: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        "   Otočení profilu: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Nastavení měřítka podél trajektorie: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Natočení podél trajektorie: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "           Náklon: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Ano",
+            "other": "Ne"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "        Poč. úhel: ",
         [
@@ -9699,6 +9784,9 @@ export const cs: EngineLocale = {
         "Close": "Uzavři",
         "OFF": "Ne",
         "Display": "Zobrazit bez vykreslení"
+      },
+      "SWEEP": {
+        "Base": "Základní bod"
       }
     },
     "promptKeywordLabels": {

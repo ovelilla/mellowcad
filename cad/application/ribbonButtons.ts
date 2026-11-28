@@ -14,6 +14,7 @@ export type RibbonButton =
   | "viewCube"
   | "extrude"
   | "revolve"
+  | "sweep"
   | UcsButton
 
 /** The UCS's buttons, each `^C^C_ucs` and the option it answers. */

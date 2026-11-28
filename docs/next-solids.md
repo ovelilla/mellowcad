@@ -1,9 +1,10 @@
 # Sólidos 3D con núcleo propio — brief
 
 > **Estado:** la fase 7 (SWEEP, LOFT) está investigada y planeada en cinco entregas, 7a a 7e
-> (27/11/2026, §4); lo siguiente es la 7a, SWEEP sobre las superficies que ya hay. Las fases 1 a 6,
-> hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega
-> cerrada se marca aquí.
+> (27/11/2026, §4); la 7a, SWEEP sobre las superficies que ya hay, está hecha (28/11/2026); lo
+> siguiente es la 7b, la superficie de barrido general. Las fases 1 a 6, hechas (la 6c el
+> 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> aquí.
 
 ## 1. Objetivo
 
@@ -248,6 +249,23 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      objects.` hasta la 7b, anotado en su entrada. **Por qué cabe en una sesión:** no añade
      superficies; usa lo que MASSPROP, Hidden, las booleanas y los subobjetos ya saben de
      extrusiones y revoluciones, y su trabajo es el comando y su objeto, como EXTRUDE en la fase 3.
+     **Hecha** (28/11/2026): el núcleo en `cad/geometry/pathSweeps.ts` (el perfil llevado al
+     principio del recorrido y girado por el marco que viaja con él; extrusiones por los tramos
+     rectos y revoluciones por los arcos; en cada esquina, las paredes de los dos tramos prolongadas
+     hasta cruzarse —en el plano bisector entre rectas, sobre la superficie del arco junto a un
+     arco—, todo unido con las booleanas), los recorridos en `cad/domain/sweepPaths.ts` y SWEEP
+     (`SweepTool`) con todo su diálogo en los nueve idiomas de comandos, LIST, la paleta y el
+     fichero (versión 66), contrastados con la consola (sweep/s01–s74) y el escritorio (d01: sin
+     vista previa al pasar por el recorrido, los pinzamientos y la paleta). Lo cerrado antes de
+     construir: Last empieza por el extremo más cercano al origen del SCU (s40–s44; s28 era eso);
+     Reference da la primera longitud entre la segunda (s45–s47: el 0.5 de 5 → 10 era bueno); un
+     recorrido que no es curva dice `The selected path curve is not valid.` (una XLINE, antes,
+     `Path object is not a valid type.`) y se pregunta otra vez; DELOBJ 2 y 3 borran también el
+     recorrido, 1 no, y −3 pregunta; las esquinas con un perfil no circular funden sus caras
+     coplanares y un recorrido cerrado no lleva tapas. Lo que falta, en su entrada de
+     `docs/coverage/draw.md`: los recorridos de la 7b, Scale y Twist, un perfil curvo por un arco
+     con esquina (un toro contra un cilindro, 7d), un perfil fuera del recorrido en una esquina junto
+     a un arco (s78), los pinzamientos y la edición en la paleta.
    - **7b — la superficie de barrido general en el B-rep**: un perfil llevado por un recorrido
      cualquiera, con su marco (alineado, inclinado o no), su escala y su torsión, evaluado de forma
      exacta (no la NURBS ajustada de ACIS, cuya cifra es la de su aproximación: los tests comparan

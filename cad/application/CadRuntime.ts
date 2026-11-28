@@ -6991,11 +6991,13 @@ export class CadRuntime extends Observable {
           this.document.getSettings().viewCube.visible ? 1 : 3
         )
         return
-      // 3D Tools' Extrude and Revolve: ID_Extrude2 `^C^C^R_extrude;` and
-      // ID_Revolve2 `^C^C^R_revolve;`, which answer no MOde, where the
-      // tools' own macro is 3D Modeling's Home (`_MO _SO`, ID_Extrude).
+      // 3D Tools' Extrude, Revolve and Sweep: ID_Extrude2 `^C^C^R_extrude;`,
+      // ID_Revolve2 `^C^C^R_revolve;` and ID_Sweep2 `^C^C^R_sweep;`, which
+      // answer no MOde, where the tools' own macro is 3D Modeling's Home
+      // (`_MO _SO`, ID_Extrude).
       case "extrude":
       case "revolve":
+      case "sweep":
         this.runAccelerator(button.toUpperCase(), `_${button}`)
         return
       default:

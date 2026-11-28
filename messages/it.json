@@ -130,7 +130,7 @@
     "conceptualAlt": "Lo stesso solido in Concettuale: le facce sfumate in toni caldi verso la luce e freddi dalla parte opposta, con gli spigoli disegnati sopra.",
     "todayTitle": "Funziona oggi",
     "notYetTitle": "Non ancora",
-    "notYet": "Sweep e loft, mesh e rendering, e spostare o ruotare i solidi in 3D."
+    "notYet": "Loft, sweep lungo spline ed eliche, mesh e rendering."
   },
   "LocalFirst": {
     "label": "04 · Gratis e privato",
@@ -182,10 +182,10 @@
     "notYet1": "File DWG",
     "notYet2": "Stampa e PDF",
     "notYet3": "Layout e spazio carta",
-    "notYet4": "Sweep, loft, mesh e rendering in 3D",
+    "notYet4": "Loft, sweep lungo spline, mesh e rendering in 3D",
     "notYet5": "Telefoni e tablet",
     "nextTitle": "Prossimamente",
-    "next1": "Solidi 3D: sweep e loft",
+    "next1": "Solidi 3D: loft e sweep lungo spline",
     "updated": "Aggiornato il {date}",
     "contact": "Ti manca qualcosa? Scrivimi."
   },
@@ -211,7 +211,7 @@
     "q9": "Quali comandi sono supportati?",
     "a9": "{commands, number} comandi, tra cui LINEA, PLINEA, CERCHIO, ARCO, ELLISSE, TRATTEGGIO, OFFSET, TAGLIA, RACCORDO, SERIE, le quote, i blocchi e i layer. La <reference>lista dei comandi</reference> li riporta tutti, con alias e prima richiesta.",
     "q10": "Fa anche il 3D?",
-    "a10": "In parte. Crea solidi 3D — primitive, estrusioni e rivoluzioni, unioni, sottrazioni e intersezioni, trance e sezioni, spigoli raccordati e smussati, facce modificate —, ne calcola le proprietà di massa e li mostra in orbita, dal ViewCube e in stili di visualizzazione ombreggiati. Sweep, loft, mesh e rendering non ci sono ancora.",
+    "a10": "In parte. Crea solidi 3D — primitive, estrusioni e rivoluzioni, sweep lungo linee, archi e polilinee, unioni, sottrazioni e intersezioni, trance e sezioni, spigoli raccordati e smussati, facce modificate —, ne calcola le proprietà di massa e li mostra in orbita, dal ViewCube e in stili di visualizzazione ombreggiati. Loft, sweep lungo spline, mesh e rendering non ci sono ancora.",
     "q11": "Posso usarlo per esercitarmi per il corso di AutoCAD?",
     "a11": "Sì, per i comandi: nomi e alias, ordine delle richieste e opzioni seguono AutoCAD, in inglese, spagnolo, portoghese brasiliano, francese, italiano, tedesco o russo, e <exercises>gli esercizi</exercises> ti danno disegni da fare, ciascuno risolto passo passo. Non apre né salva ancora file DWG: un lavoro da consegnare in DWG o PDF richiede ancora un altro programma."
   },

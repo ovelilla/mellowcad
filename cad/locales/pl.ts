@@ -123,6 +123,7 @@ export const pl: EngineLocale = {
       "intersect": "Iloczyn",
       "extrude": "Wyciągnij",
       "revolve": "Przekręć",
+      "sweep": "Przeciągnięcie",
       "presspull": "Naciśnij i ciągnij",
       "slice": "Płat",
       "section": "Przekrój",
@@ -707,6 +708,11 @@ export const pl: EngineLocale = {
         "axisDirectionX": "X kierunku osi",
         "axisDirectionY": "Y kierunku osi",
         "axisDirectionZ": "Z kierunku osi",
+        "profileRotation": "Obrót profilu",
+        "bank": "Brzeg",
+        "twistAlongPath": "Skręt wzdłuż ścieżki",
+        "scaleAlongPath": "Skalowanie wzdłuż ścieżki",
+        "sweepLength": "Długość",
         "history": "Historia",
         "rotation": "Obrót",
         "lineSpaceFactor": "Współczynnik odstępu linii",
@@ -890,6 +896,7 @@ export const pl: EngineLocale = {
         "outer": "Skrajny",
         "extrusion": "Wyciągnięcie",
         "revolve": "Przekręć",
+        "sweep": "Przeciągnięcie",
         "lineWithNoArrow": "Linia bez strzałki",
         "splineWithNoArrow": "Splajn bez strzałki",
         "lineWithArrow": "Linia ze strzałką",
@@ -1508,6 +1515,9 @@ export const pl: EngineLocale = {
       "REVOLVE": [
         "PRZEKRĘĆ",
         "PRZK"
+      ],
+      "SWEEP": [
+        "SKOS"
       ],
       "PRESSPULL": [
         "NACIŚNIJCIĄG"
@@ -2363,6 +2373,21 @@ export const pl: EngineLocale = {
         "EXpression": "WYrażenie",
         "Yes": "Tak",
         "No": "Nie"
+      },
+      "SWEEP": {
+        "MOde": "TRyb",
+        "SOlid": "Bryła",
+        "SUrface": "Powierzchnia",
+        "Alignment": "Dopasowanie",
+        "Base": "Bazowy",
+        "Scale": "skaLa",
+        "Twist": "skręT",
+        "Yes": "Tak",
+        "No": "Nie",
+        "Reference": "Odniesienie",
+        "Expression": "Wyrażenie",
+        "Bank": "Brzeg",
+        "EXpression": "WYrażenie"
       },
       "PRESSPULL": {
         "Multiple": "Wiele"
@@ -3317,6 +3342,15 @@ export const pl: EngineLocale = {
       "revolveSelectAxis": "Wybierz obiekt",
       "revolveAngleOr": "Podaj kąt obrotu lub",
       "revolveStartAngle": "Określ kąt początkowy",
+      "sweepSelectOr": "Wybierz obiekty do przeciągnięcia lub",
+      "sweepPathOr": "Wybierz ścieżkę przeciągnięcia lub",
+      "sweepAlign": "Przed przeciągnięciem ustaw przeciągany obiekt prostopadle do ścieżki",
+      "sweepBasePoint": "Określ punkt bazowy",
+      "sweepScaleOr": "Podaj współczynnik skali lub",
+      "sweepReferenceStart": "Określ początek długości odniesienia",
+      "sweepReferenceEnd": "Określ koniec długości odniesienia",
+      "sweepTwistOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
+      "sweepTwistBankOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -3447,7 +3481,11 @@ export const pl: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepAlign": "tight",
+      "sweepScaleOr": "tight",
+      "sweepTwistOr": "tight",
+      "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6391,6 +6429,7 @@ export const pl: EngineLocale = {
             "oneObject": "okNo/oStatni/prZetnij/KOSTKA/WSzystko/KRAwędź/OWbok/ZWbok",
             "singleSet": "okNo/oStatni/prZetnij/KOSTKA/WSzystko/KRAwędź/OWbok/ZWbok/Grupa",
             "pathCurve": "okNo/oStatni/prZetnij/KOSTKA/WSzystko/KRAwędź/OWbok/ZWbok/Grupa/poprzEdni/Auto",
+            "sweepPath": "okNo/oStatni/prZetnij/KOSTKA/WSzystko/KRAwędź/OWbok/ZWbok/Grupa/poprzEdni/Auto/Podobiekt/Obiekt",
             "crossingObjects": "okNo/oStatni/prZetnij/KOSTKA/WSzystko/KRAwędź/OWbok/ZWbok/Dodaj/Usuń/Wiele/poprzEdni/Cofaj/Auto/Jeden",
             "wholeObjects": "okNo/oStatni/prZetnij/KOSTKA/WSzystko/KRAwędź/OWbok/ZWbok/Grupa/Dodaj/Usuń/Wiele/poprzEdni/Cofaj/Auto/Jeden",
             "faceSet": "prZetnij/KRAwędź/ZWbok",
@@ -8414,6 +8453,7 @@ export const pl: EngineLocale = {
           {
             "extrusion": "Wyciągnięcie",
             "revolve": "Przekręć",
+            "sweep": "Przeciągnięcie",
             "wedge": "Klin",
             "pyramid": "Ostrosłup",
             "cylinder": "Walec",
@@ -8701,6 +8741,52 @@ export const pl: EngineLocale = {
       "revolveZeroAxis": "Oś o zerowej długości nie jest dozwolona.",
       "revolveClosedAxis": "Nie można ustalić kierunku osi na podstawie krzywej zamkniętej lub krawędzi.",
       "revolveSelfIntersecting": "Nie można przekręcić krzywej samoprzecinającej się.",
+      "sweepProfileAsPath": "Nie można wybrać krzywej profilu jako krzywej definiującej.",
+      "sweepPathInvalid": "Wybrana krzywa definiująca jest nieprawidłowa.",
+      "sweepPathType": "Nieprawidłowy typ obiektu definiującego.",
+      "sweepCoplanar": "Krzywa definiująca jest współpłaszczyznowa z płaszczyzną krzywej profilu lub jest do niej styczna.",
+      "sweepUnable": [
+        "Nie można przeciągnąć ",
+        [
+          "count"
+        ],
+        " wybranych obiektów."
+      ],
+      "listSweepLength": [
+        "Długość przeciągnięcia: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        "    Obrót profilu: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Skalowanie wzdłuż ścieżki: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Skręt wzdłuż ścieżki: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "            Brzeg: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Włącz",
+            "other": "Wyłącz"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "   Kąt początkowy: ",
         [
@@ -9574,6 +9660,9 @@ export const pl: EngineLocale = {
         "Close": "Zamknij",
         "OFF": "Nie",
         "Display": "Wyświetl bez kreślenia"
+      },
+      "SWEEP": {
+        "Base": "punkt Bazowy"
       }
     },
     "promptKeywordLabels": {

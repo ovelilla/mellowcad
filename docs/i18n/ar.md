@@ -69,6 +69,7 @@ marks a choice between competing terms that a native review should settle first 
 |  | Start, Center, End · Center, Start, End | قوس: بداية، مركز، نهاية · مركز، بداية، نهاية (M) |
 |  | Rectangle, Polygon, Hatch | مستطيل، مضلع، تهشير (C) |
 |  | Spline, Spline Fit, Spline CV | منحنى شرائحي، منحنى شرائحي بالملاءمة، منحنى شرائحي برؤوس التحكم (L) |
+|  | Helix (the landing's "sweeps along splines and helices") | الحلزونات (L) † — ours: Arabic has no AutoCAD; against لولب |
 | Modify | Move, Copy, Stretch, Rotate, Mirror, Scale | نقل، نسخ، مطّ، تدوير، انعكاس، تحجيم (C) † |
 |  | Offset, Trim, Extend, Fillet, Chamfer | إزاحة متوازية، تشذيب، تمديد، تقويس، شطف (C) † |
 |  | Explode, Join, Break, Break at point | تفكيك، ضمّ، كسر، كسر عند نقطة (C) |
@@ -81,6 +82,7 @@ marks a choice between competing terms that a native review should settle first 
 |  | Cylinder, Cone, Elliptical, Base/Top major and minor radius | أسطوانة، مخروط، إهليلجي، نصف القطر الأكبر/الأصغر للقاعدة والعلوي (C) |
 |  | Extrude, Extrusion | بثق، بثق (C) |
 |  | Revolve | دوران (C) |
+|  | Sweep (the tool, the solid type; the button مسح على مسار); Profile rotation, Bank, Twist along path, Scale along path, Length (a swept solid's rows) | مسح؛ دوران المقطع، الميل، الالتواء على طول المسار، المقياس على طول المسار، الطول (L †: مسح against كنس, as Revolve's tooltip sweeps with بمسح) |
 |  | Presspull | ضغط/سحب (C) |
 |  | Fillet Edge, Chamfer Edge | تقويس الحافة، شطف الحافة (C) |
 |  | Extrude, Taper, Move, Copy, Offset, Delete, Rotate faces | بثق، تسليب، نقل، نسخ، إزاحة متوازية، حذف، تدوير الأوجه (C; تسليب L †) |

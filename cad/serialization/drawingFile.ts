@@ -172,7 +172,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 65
+export const DRAWING_FILE_VERSION = 66
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -942,6 +942,15 @@ function storedSweep(sweep: SolidSweep): SolidSweep {
         start: sweep.start,
         angle: sweep.angle,
         axis: storedVec3(sweep.axis),
+      }
+    case "sweep":
+      return {
+        kind: "sweep",
+        length: sweep.length,
+        rotation: sweep.rotation,
+        scale: sweep.scale,
+        twist: sweep.twist,
+        bank: sweep.bank,
       }
   }
 }
@@ -2674,6 +2683,14 @@ function parseSweep(raw: unknown): SolidSweep | null {
       const axis = parseVec3(raw.axis)
       if (!axis || !isFiniteNumber(start) || !isFiniteNumber(angle)) return null
       return angle !== 0 ? { kind: "revolve", start, angle, axis } : null
+    }
+    case "sweep": {
+      // Since 66: SWEEP's.
+      const { length, rotation, scale, twist, bank } = raw
+      if (!isFiniteNumber(length) || length < 0) return null
+      if (!isFiniteNumber(rotation) || !isFiniteNumber(twist)) return null
+      if (!positive(scale) || typeof bank !== "boolean") return null
+      return { kind: "sweep", length, rotation, scale, twist, bank }
     }
     default:
       return null

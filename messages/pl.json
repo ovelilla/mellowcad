@@ -130,7 +130,7 @@
     "conceptualAlt": "Ta sama bryła w stylu „Koncepcyjny”: ściany cieniowane ciepłymi barwami od strony światła i zimnymi po przeciwnej, a na nich narysowane krawędzie.",
     "todayTitle": "Działa już dziś",
     "notYetTitle": "Jeszcze nie",
-    "notYet": "Przeciąganie po ścieżce i wyciągnięcie po przekrojach, siatki i renderowanie oraz przesuwanie i obracanie brył w 3D."
+    "notYet": "Wyciągnięcie po przekrojach, przeciąganie wzdłuż splajnów i helis, siatki i renderowanie."
   },
   "LocalFirst": {
     "label": "04 · Za darmo i prywatnie",
@@ -182,10 +182,10 @@
     "notYet1": "Pliki DWG",
     "notYet2": "Drukowanie i PDF",
     "notYet3": "Arkusze i obszar papieru",
-    "notYet4": "Przeciąganie po ścieżce, wyciągnięcie po przekrojach, siatki i renderowanie w 3D",
+    "notYet4": "Wyciągnięcie po przekrojach, przeciąganie wzdłuż splajnów, siatki i renderowanie w 3D",
     "notYet5": "Telefony i tablety",
     "nextTitle": "Następne w kolejce",
-    "next1": "Bryły 3D: przeciąganie po ścieżce i wyciągnięcie po przekrojach",
+    "next1": "Bryły 3D: wyciągnięcie po przekrojach i przeciąganie wzdłuż splajnów",
     "updated": "Aktualizacja: {date}",
     "contact": "Brakuje ci czegoś, czego potrzebujesz? Napisz do mnie."
   },
@@ -211,7 +211,7 @@
     "q9": "Jakie polecenia są obsługiwane?",
     "a9": "{commands, plural, one {# polecenie} few {# polecenia} many {# poleceń} other {# polecenia}}, w tym LINIA, PLINIA, OKRĄG, ŁUK, ELIPSA, KRESKUJ, ODSUŃ, UTNIJ, ZAOKRĄGL, SZYK, wymiary, bloki i warstwy. <reference>Lista poleceń</reference> wymienia każde z nich, z aliasami i pierwszym monitem.",
     "q10": "Czy obsługuje 3D?",
-    "a10": "Częściowo. Tworzy bryły 3D – bryły podstawowe, wyciągnięcia i obroty, sumy, różnice i iloczyny, cięcia i przekroje, zaokrąglone i sfazowane krawędzie, edytowane ściany – oblicza ich parametry fizyczne i pokazuje je w Orbicie 3D, z ViewCube i w cieniowanych stylach wizualnych. Przeciągania po ścieżce, wyciągnięcia po przekrojach, siatek i renderowania jeszcze nie ma.",
+    "a10": "Częściowo. Tworzy bryły 3D – bryły podstawowe, wyciągnięcia i obroty, przeciągnięcia wzdłuż linii, łuków i polilinii, sumy, różnice i iloczyny, cięcia i przekroje, zaokrąglone i sfazowane krawędzie, edytowane ściany – oblicza ich parametry fizyczne i pokazuje je w Orbicie 3D, z ViewCube i w cieniowanych stylach wizualnych. Wyciągnięcia po przekrojach, przeciągania wzdłuż splajnów, siatek i renderowania jeszcze nie ma.",
     "q11": "Czy mogę na nim ćwiczyć do zajęć z AutoCADa?",
     "a11": "Tak, jeśli chodzi o polecenia: ich nazwy i aliasy, kolejność monitów i opcje odpowiadają AutoCADowi – po polsku, angielsku, hiszpańsku, portugalsku (Brazylia), francusku, włosku, niemiecku lub rosyjsku – a <exercises>ćwiczenia</exercises> dają rysunki do pracy, każdy rozwiązany krok po kroku. Nie otwiera jeszcze ani nie zapisuje plików DWG, więc do prac oddawanych w DWG lub PDF nadal potrzebny jest inny program."
   },

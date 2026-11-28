@@ -123,6 +123,7 @@ export const fr: EngineLocale = {
       "intersect": "Intersection",
       "extrude": "Extrusion",
       "revolve": "Révolution",
+      "sweep": "Balayage",
       "presspull": "Appuyer/tirer",
       "slice": "Section",
       "section": "Coupe",
@@ -647,6 +648,11 @@ export const fr: EngineLocale = {
         "axisDirectionX": "Direction X de l'axe",
         "axisDirectionY": "Direction Y de l'axe",
         "axisDirectionZ": "Direction Z de l'axe",
+        "profileRotation": "Rotation du profil",
+        "bank": "Inclinaison",
+        "twistAlongPath": "Basculement le long de la trajectoire",
+        "scaleAlongPath": "Echelle le long de la trajectoire",
+        "sweepLength": "Longueur",
         "history": "Historique",
         "rotation": "Rotation",
         "lineSpaceFactor": "Facteur d'espacement des lignes",
@@ -830,6 +836,7 @@ export const fr: EngineLocale = {
         "outer": "Extérieur",
         "extrusion": "Extrusion",
         "revolve": "Révolution",
+        "sweep": "Balayage",
         "lineWithNoArrow": "Ligne sans flèche",
         "splineWithNoArrow": "Spline sans flèche",
         "lineWithArrow": "Ligne avec flèche",
@@ -1461,6 +1468,9 @@ export const fr: EngineLocale = {
       "REVOLVE": [
         "REVOLUTION",
         "REV"
+      ],
+      "SWEEP": [
+        "BALAYAGE"
       ],
       "PRESSPULL": [
         "APPTIRER"
@@ -2315,6 +2325,21 @@ export const fr: EngineLocale = {
         "EXpression": "EXpression",
         "Yes": "Oui",
         "No": "Non"
+      },
+      "SWEEP": {
+        "MOde": "MOde",
+        "SOlid": "SOlide",
+        "SUrface": "SUrface",
+        "Alignment": "Alignement",
+        "Base": "Base",
+        "Scale": "Echelle",
+        "Twist": "baSculement",
+        "Yes": "Oui",
+        "No": "Non",
+        "Reference": "Référence",
+        "Expression": "Expression",
+        "Bank": "Inclinaison",
+        "EXpression": "EXpression"
       },
       "PRESSPULL": {
         "Multiple": "Multiple"
@@ -3269,6 +3294,15 @@ export const fr: EngineLocale = {
       "revolveSelectAxis": "Sélectionnez un objet",
       "revolveAngleOr": "Spécifiez un angle de révolution ou",
       "revolveStartAngle": "Spécifiez l'angle de départ",
+      "sweepSelectOr": "Sélectionnez des objets à balayer ou",
+      "sweepPathOr": "Sélectionnez la trajectoire de balayage ou",
+      "sweepAlign": "Aligner l'objet de balayage perpendiculaire à la trajectoire avant le balayage",
+      "sweepBasePoint": "Spécifiez le point de base",
+      "sweepScaleOr": "Entrez le facteur d'échelle ou",
+      "sweepReferenceStart": "Spécifiez la longueur de la référence de départ",
+      "sweepReferenceEnd": "Spécifiez la longueur de la référence de fin",
+      "sweepTwistOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
+      "sweepTwistBankOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
       "presspullSelect": "Sélectionnez un objet ou une zone délimitée",
       "presspullHeightOr": "Spécifiez la hauteur d'extrusion ou",
       "presspullOffsetOr": "Spécifiez la distance de décalage ou",
@@ -3399,7 +3433,11 @@ export const fr: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepAlign": "spaced",
+      "sweepScaleOr": "spaced",
+      "sweepTwistOr": "spaced",
+      "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6272,6 +6310,7 @@ export const fr: EngineLocale = {
             "oneObject": "Fenêtre/Dernier/Capture/BOîte/TOUT/TRajet/SPolygone/CPolygone",
             "singleSet": "Fenêtre/Dernier/Capture/BOîte/TOUT/TRajet/SPolygone/CPolygone/Groupe",
             "pathCurve": "Fenêtre/Dernier/Capture/BOîte/TOUT/TRajet/SPolygone/CPolygone/Groupe/Précédent/AUto",
+            "sweepPath": "Fenêtre/Dernier/Capture/BOîte/TOUT/TRajet/SPolygone/CPolygone/Groupe/Précédent/AUto/SOus-objet/Objet",
             "crossingObjects": "Fenêtre/Dernier/Capture/BOîte/TOUT/TRajet/SPolygone/CPolygone/Ajouter/Supprimer/Multiple/Précédent/annUler/AUto/uniQue",
             "wholeObjects": "Fenêtre/Dernier/Capture/BOîte/TOUT/TRajet/SPolygone/CPolygone/Groupe/Ajouter/Supprimer/Multiple/Précédent/annUler/AUto/uniQue",
             "faceSet": "Capture/TRajet/CPolygone",
@@ -8287,6 +8326,7 @@ export const fr: EngineLocale = {
           {
             "extrusion": "Extrusion",
             "revolve": "Tourner",
+            "sweep": "Balayer",
             "wedge": "Biseau",
             "pyramid": "Pyramide",
             "cylinder": "Cylindre",
@@ -8592,6 +8632,52 @@ export const fr: EngineLocale = {
       "revolveZeroAxis": "Un axe de longueur zéro n'est pas autorisé.",
       "revolveClosedAxis": "Impossible d'obtenir la direction de l'axe à partir d'une courbe fermée ou d'une arête.",
       "revolveSelfIntersecting": "Impossible de faire subir une révolution à une courbe auto-sécante.",
+      "sweepProfileAsPath": "Vous ne pouvez pas sélectionner la courbe du profil comme courbe de la trajectoire.",
+      "sweepPathInvalid": "La courbe de la trajectoire sélectionnée n'est pas correcte.",
+      "sweepPathType": "L'objet du chemin n'est pas d'un type valide.",
+      "sweepCoplanar": "La courbe de la trajectoire est co-planaire ou tangente par rapport au plan de la courbe du profil.",
+      "sweepUnable": [
+        "Impossible de balayer les ",
+        [
+          "count"
+        ],
+        " objets sélectionnés."
+      ],
+      "listSweepLength": [
+        "Longueur de balayage: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        "Rotation du profil: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Echelle le long de la trajectoire: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Basculement le long de la trajectoire: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "      Inclinaison: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Actif",
+            "other": "Inactif"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "  Angle de départ: ",
         [
@@ -9460,6 +9546,9 @@ export const fr: EngineLocale = {
         "Close": "Fermer",
         "OFF": "Inactif",
         "Display": "Afficher mais pas tracer"
+      },
+      "SWEEP": {
+        "Base": "point de Base"
       }
     },
     "promptKeywordLabels": {

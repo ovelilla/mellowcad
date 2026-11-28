@@ -123,6 +123,7 @@ export const ru: EngineLocale = {
       "intersect": "Пересечение",
       "extrude": "Выдавить",
       "revolve": "Вращать",
+      "sweep": "Сдвиг",
       "presspull": "Вытягивание",
       "slice": "Сечение",
       "section": "Сечение",
@@ -707,6 +708,11 @@ export const ru: EngineLocale = {
         "axisDirectionX": "Направление по оси X",
         "axisDirectionY": "Направление по оси Y",
         "axisDirectionZ": "Направление по оси Z",
+        "profileRotation": "Вращение профиля",
+        "bank": "Крен",
+        "twistAlongPath": "Закручивание вдоль траектории",
+        "scaleAlongPath": "Масштабирование вдоль траектории",
+        "sweepLength": "Длина",
         "history": "Журнал",
         "rotation": "Поворот",
         "lineSpaceFactor": "Межстрочный интервал",
@@ -890,6 +896,7 @@ export const ru: EngineLocale = {
         "outer": "Внешний",
         "extrusion": "Выдавливание",
         "revolve": "Вращать",
+        "sweep": "Сдвиг",
         "lineWithNoArrow": "Линейная без стрелки",
         "splineWithNoArrow": "Сплайн без стрелки",
         "lineWithArrow": "Линейная со стрелкой",
@@ -1502,6 +1509,9 @@ export const ru: EngineLocale = {
       "REVOLVE": [
         "ВРАЩАТЬ",
         "ВЩ"
+      ],
+      "SWEEP": [
+        "СДВИГ"
       ],
       "PRESSPULL": [
         "ВЫДАВГРАНЬ"
@@ -2356,6 +2366,21 @@ export const ru: EngineLocale = {
         "EXpression": "ВЫражение",
         "Yes": "Да",
         "No": "Нет"
+      },
+      "SWEEP": {
+        "MOde": "РEжим",
+        "SOlid": "Тело",
+        "SUrface": "Поверхность",
+        "Alignment": "вЫравнивание",
+        "Base": "Базовая",
+        "Scale": "Масштаб",
+        "Twist": "Закручивание",
+        "Yes": "Да",
+        "No": "Нет",
+        "Reference": "Опорный",
+        "Expression": "Выражение",
+        "Bank": "Перекос",
+        "EXpression": "ВЫражение"
       },
       "PRESSPULL": {
         "Multiple": "Несколько"
@@ -3310,6 +3335,15 @@ export const ru: EngineLocale = {
       "revolveSelectAxis": "Выберите объект",
       "revolveAngleOr": "Угол вращения или",
       "revolveStartAngle": "Начальный угол",
+      "sweepSelectOr": "Выберите объекты для сдвига или",
+      "sweepPathOr": "Выберите траекторию сдвига или",
+      "sweepAlign": "Перед сдвигом установить объект сдвига перпендикулярно траектории",
+      "sweepBasePoint": "Базовая точка",
+      "sweepScaleOr": "Введите масштаб или",
+      "sweepReferenceStart": "Длина начального опорного отрезка",
+      "sweepReferenceEnd": "Длина конечного опорного отрезка",
+      "sweepTwistOr": "Введите угол закручивания или разрешите перекос для неплоской траектории сдвига",
+      "sweepTwistBankOr": "Введите угол закручивания или разрешите перекос для неплоской траектории сдвига",
       "presspullSelect": "Выберите объект или ограниченную область",
       "presspullHeightOr": "Задайте высоту выдавливания или",
       "presspullOffsetOr": "Укажите расстояние для смещения или",
@@ -3440,7 +3474,11 @@ export const ru: EngineLocale = {
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
-      "patternAngleVaries": "spaced"
+      "patternAngleVaries": "spaced",
+      "sweepAlign": "tight",
+      "sweepScaleOr": "tight",
+      "sweepTwistOr": "tight",
+      "sweepTwistBankOr": "tight"
     },
     "answerForms": {
       "patternScaleVaries": "spaced",
@@ -6746,6 +6784,7 @@ export const ru: EngineLocale = {
             "oneObject": "Рамка/Последний/Секрамка/БОКС/Все/Линия/РМн-угол/СМн-угол",
             "singleSet": "Рамка/Последний/Секрамка/БОКС/Все/Линия/РМн-угол/СМн-угол/Группа",
             "pathCurve": "Рамка/Последний/Секрамка/БОКС/Все/Линия/РМн-угол/СМн-угол/Группа/Текущий/Авто",
+            "sweepPath": "Рамка/Последний/Секрамка/БОКС/Все/Линия/РМн-угол/СМн-угол/Группа/Текущий/Авто/ПОДобъект/ОБъект",
             "crossingObjects": "Рамка/Последний/Секрамка/БОКС/Все/Линия/РМн-угол/СМн-угол/Добавить/Исключить/Несколько/Текущий/Отменить/Авто/Единственный",
             "wholeObjects": "Рамка/Последний/Секрамка/БОКС/Все/Линия/РМн-угол/СМн-угол/Группа/Добавить/Исключить/Несколько/Текущий/Отменить/Авто/Единственный",
             "faceSet": "Секрамка/Линия/СМн-угол",
@@ -8834,6 +8873,7 @@ export const ru: EngineLocale = {
           {
             "extrusion": "Выдавливание",
             "revolve": "Вращать",
+            "sweep": "Сдвиг",
             "wedge": "Клин",
             "pyramid": "Пирамида",
             "cylinder": "Цилиндр",
@@ -9160,6 +9200,52 @@ export const ru: EngineLocale = {
       "revolveZeroAxis": "Нулевая длина оси не допускается.",
       "revolveClosedAxis": "Направление оси не определено замкнутой кривой или кромкой.",
       "revolveSelfIntersecting": "Нельзя вращать самопересекающуюся кривую.",
+      "sweepProfileAsPath": "Кривая профиля не может быть выбрана в качестве криволинейной траектории.",
+      "sweepPathInvalid": "Выбранная криволинейная траектория недействительна.",
+      "sweepPathType": "Объект, выбранный в качестве траектории, недопустимого типа.",
+      "sweepCoplanar": "Криволинейная траектория лежит в одной плоскости с кривой профиля или касается ее.",
+      "sweepUnable": [
+        "Сдвиг ",
+        [
+          "count"
+        ],
+        " выбранных объектов невозможен."
+      ],
+      "listSweepLength": [
+        "     Длина сдвига: ",
+        [
+          "length"
+        ]
+      ],
+      "listProfileRotation": [
+        " Вращение профиля: ",
+        [
+          "angle"
+        ]
+      ],
+      "listScaleAlongPath": [
+        "Масштабирование вдоль траектории: ",
+        [
+          "scale"
+        ]
+      ],
+      "listTwistAlongPath": [
+        "Закручивание вдоль траектории: ",
+        [
+          "angle"
+        ]
+      ],
+      "listBank": [
+        "             Крен: ",
+        [
+          "bank",
+          1,
+          {
+            "on": "Вкл",
+            "other": "Откл"
+          }
+        ]
+      ],
       "listRevolveStart": [
         "   Начальный угол: ",
         [
@@ -10085,6 +10171,9 @@ export const ru: EngineLocale = {
         "Close": "Замкнуть",
         "OFF": "Откл",
         "Display": "оТображать без печати"
+      },
+      "SWEEP": {
+        "Base": "Базовая точка"
       }
     },
     "promptKeywordLabels": {

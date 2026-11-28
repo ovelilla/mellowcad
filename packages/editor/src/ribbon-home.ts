@@ -254,6 +254,7 @@ export const ACTIONS: Readonly<Record<string, RibbonAction>> = {
   ucsFace: ucs("ucsFace"),
   extrude: { kind: "button", button: "extrude", tool: "extrude" },
   revolve: { kind: "button", button: "revolve", tool: "revolve" },
+  sweep: { kind: "button", button: "sweep", tool: "sweep" },
   pan: { kind: "navigate", command: "PAN" },
   orbit: { kind: "navigate", command: "3DORBIT" },
   zoomExtents: { kind: "zoom", option: "extents" },

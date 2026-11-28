@@ -432,6 +432,12 @@ export const LARGE_TOOL_ICONS: Readonly<Record<string, LargeIcon>> = {
     dashed: ["M10 3 V29"],
     tint: ["M15 6 H24 L20 18 H15 Z"],
   }),
+  // Sweep: a profile carried along a curving path.
+  sweep: largeIcon("Sweep", {
+    d: ["M4 8 H12 V16 H4 Z", "M12 8 C20 8 24 14 24 22 H16 C16 18 14 16 12 16"],
+    dashed: ["M8 12 C18 12 20 18 20 28"],
+    tint: ["M4 8 H12 V16 H4 Z"],
+  }),
   // Fillet Edge, Chamfer Edge: a box with one edge rounded, or bevelled.
   filletedge: largeIcon("FilletEdge", {
     d: [
