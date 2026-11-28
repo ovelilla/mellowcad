@@ -32,6 +32,9 @@ const solids = (cad: CadHarness) =>
 
 const last = (cad: CadHarness) => solids(cad).at(-1)!
 
+const sweepLength = (solid: Solid3dEntity) =>
+  solid.sweep?.kind === "sweep" ? solid.sweep.length : NaN
+
 function console(locale?: typeof es): CadHarness {
   const cad = createHarness(locale ? { locale } : {})
   answer(cad, "LUPREC", "4")
@@ -166,12 +169,15 @@ describe("SWEEP", () => {
       `${PATH} _T`,
       "Enter twist angle or allow banking for a non-planar sweep path [Bank/EXpression]<45.0000>:",
     ])
-    // A scale and a twist are the brief's phase 7b: refused as AutoCAD
-    // refuses what it cannot sweep.
-    expect(written(cad, "20,0")).toEqual([
-      `${PATH} 20,0`,
-      "Unable to sweep 1 selected objects.",
-    ])
+    // Scaled to a fifth along the line, a frustum; the twist turns a
+    // circle laid from its centre onto itself.
+    expect(written(cad, "20,0")).toEqual([`${PATH} 20,0`])
+    const made = last(cad)
+    expect(brepVolume(made.brep)).toBeCloseTo(
+      (Math.PI * 25 * 60 * (1 + 0.2 + 0.04)) / 3,
+      6
+    )
+    expect(made.sweep).toMatchObject({ scale: 0.2, bank: false })
     answer(cad, "CIRCLE", "0,0", "5", "SWEEP", "_L", "")
     expect(written(cad, "_A", "", "_S", "", "_T", "")).toEqual([
       `${PATH} _A`,
@@ -292,5 +298,142 @@ describe("SWEEP", () => {
       "Torsión de trayectoria: 0",
       "          Peralte: DES",
     ])
+  })
+})
+
+describe("SWEEP along the general sweep (phase 7b)", () => {
+  const sweepAlong = (cad: CadHarness, pick: string, ...options: string[]) =>
+    written(cad, "ZOOM", "_E", "SWEEP", "_L", "", ...options, pick)
+
+  it("runs a spline exactly where ACIS fits one (s05: 1221.8824 of the fit)", () => {
+    const cad = console()
+    answer(
+      cad,
+      "SPLINE",
+      "20,0",
+      "40,20",
+      "60,0",
+      "80,30",
+      "",
+      "CIRCLE",
+      "0,0",
+      "2"
+    )
+    expect(sweepAlong(cad, "40,20").at(-1)).toBe(`${PATH} 40,20`)
+    const made = last(cad)
+    expect(brepIsClosed(made.brep)).toBe(true)
+    // AutoCAD's spline (s114's MPDUMP: our knots and control points) is
+    // 97.2343093 long, which its LIST rounds from its own reckoning to
+    // 97.2344; ACIS's volume is 4π times that, 1221.8824, the exact 1221.8813.
+    expect(sweepLength(made)).toBeCloseTo(97.2343093, 6)
+    expect(brepVolume(made.brep)).toBeCloseTo(4 * Math.PI * 97.2343093, 5)
+    expect(brepVolume(made.brep)).toBeCloseTo(1221.8824, 2)
+  })
+
+  it("mitres a 3D polyline as the planar one, Bank changing nothing (s79, s80: 564.2882)", () => {
+    const volume = (...options: string[]) => {
+      const cad = console()
+      answer(cad, "3DPOLY", "20,0,0", "40,0,0", "40,20,10", "60,20,30", "")
+      answer(cad, "RECTANG", "-2,-1", "2,1")
+      sweepAlong(cad, "25,0", ...options)
+      expect(brepIsClosed(last(cad).brep)).toBe(true)
+      return { cad, v: brepVolume(last(cad).brep) }
+    }
+    const plain = volume()
+    expect(plain.v).toBeCloseTo(564.2882, 4)
+    const banked = volume("_T", "_B")
+    expect(banked.v).toBeCloseTo(plain.v, 9)
+    expect(listed(banked.cad)[5]).toBe("             Bank: On")
+    expect(listed(plain.cad)[5]).toBe("             Bank: Off")
+  })
+
+  it("carries the profile along a 3D spline by the rotation-minimizing frame; Bank there is refused (s83, s84)", () => {
+    const cad = console()
+    answer(cad, "SPLINE", "20,0,0", "40,0,10", "60,20,0", "80,20,20", "")
+    answer(cad, "RECTANG", "-2,-1", "2,1")
+    sweepAlong(cad, "21,0")
+    // ACIS's fit: 664.2852.
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(664.285, 3)
+    expect(sweepLength(last(cad))).toBeCloseTo(83.0727, 3)
+    answer(cad, "U")
+    expect(sweepAlong(cad, "21,0", "_T", "_B").at(-1)).toBe(
+      "Unable to sweep 1 selected objects."
+    )
+  })
+
+  it("closes round an ellipse with no caps, and runs an elliptical arc (s95: 1217.4863, s96: 239.7372)", () => {
+    const cad = console()
+    answer(cad, "ELLIPSE", "_C", "40,0", "60,0", "10", "CIRCLE", "0,0", "2")
+    sweepAlong(cad, "60,0")
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(1217.4863, 3)
+    expect(listed(cad)[1]).toBe("     Sweep length: 0.0000")
+    const arc = console()
+    answer(arc, "ELLIPSE", "_A", "_C", "40,0", "60,0", "10", "0", "120")
+    answer(arc, "RECTANG", "-2,-1", "2,1")
+    sweepAlong(arc, "60,0")
+    expect(sweepLength(last(arc))).toBeCloseTo(29.7867, 4)
+    expect(brepVolume(last(arc).brep)).toBeCloseTo(239.7372, 3)
+  })
+
+  it("spreads a twist along a polyline by its length, refusing one with a corner (s89, s92)", () => {
+    const cad = console()
+    answer(cad, "PLINE", "20,0", "30,0", "_A", "40,10", "")
+    answer(cad, "RECTANG", "-2,-1", "2,1")
+    sweepAlong(cad, "21,0", "_T", "90")
+    expect(brepIsClosed(last(cad).brep)).toBe(true)
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(205.6406, 3)
+    // A segment and its arc, four faces each, and the two caps (s92's MPDUMP).
+    expect(last(cad).brep.faces).toHaveLength(10)
+    const corner = console()
+    answer(corner, "PLINE", "20,0", "30,0", "30,30", "")
+    answer(corner, "RECTANG", "-2,-1", "2,1")
+    expect(sweepAlong(corner, "21,0", "_T", "90").at(-1)).toBe(
+      "Unable to sweep 1 selected objects."
+    )
+  })
+
+  it("scales and twists along a CV spline by its parameter, LIST writing the twist round a turn (s91, s99)", () => {
+    const cad = console()
+    answer(cad, "SPLINE", "_M", "_CV", "20,0", "21,0", "22,0", "50,0", "")
+    answer(cad, "RECTANG", "-2,-1", "2,1")
+    sweepAlong(cad, "21,0", "_T", "90", "_S", "0.5")
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(100.3505, 1)
+    const arc = console()
+    answer(arc, "ELLIPSE", "_A", "_C", "40,0", "60,0", "10", "0", "120")
+    answer(arc, "RECTANG", "-2,-1", "2,1")
+    sweepAlong(arc, "60,0", "_T", "-90")
+    expect(listed(arc)[4]).toBe(" Twist along path: 270")
+  })
+
+  it("sweeps a profile left unaligned round an arc, turning it with the arc (s110: 139.5773)", () => {
+    const cad = console()
+    answer(cad, "UCS", "_X", "90")
+    const a = "37.0710678118654752,-7.0710678118654752"
+    const b = "37.0710678118654752,7.0710678118654752"
+    answer(cad, "ARC", "_C", "30,0", a, b)
+    answer(cad, "UCS", "_W", "CIRCLE", "0,0", "2")
+    sweepAlong(cad, "37,0", "_A", "_N")
+    expect(sweepLength(last(cad))).toBeCloseTo(15.708, 4)
+    expect(brepIsClosed(last(cad).brep)).toBe(true)
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(139.5773, 3)
+  })
+
+  it("saves and reads its general sweep exactly", () => {
+    const cad = console()
+    answer(cad, "SPLINE", "20,0,0", "40,0,10", "60,20,0", "80,20,20", "")
+    answer(cad, "RECTANG", "-2,-1", "2,1")
+    sweepAlong(cad, "21,0", "_T", "45", "_S", "0.5")
+    const made = last(cad)
+    const document = cad.runtime.document
+    const file = parseDrawingFile(
+      serializeDrawing(
+        snapshotOf(document.getEntities(), { settings: document.getSettings() })
+      )
+    )
+    const read = file.entities.find(
+      (e) => e.type === "solid3d"
+    ) as Solid3dEntity
+    expect(read).toEqual(made)
+    expect(brepVolume(read.brep)).toBeCloseTo(brepVolume(made.brep), 9)
   })
 })

@@ -3,13 +3,15 @@ import { Vec3, dot3 } from "../../geometry/Vec3"
 import { axesToWorld, worldToAxes } from "../../geometry/ocs"
 import {
   SweepPath,
+  pathBanks,
   pathLength,
   pathStartTangent,
-  pathSweepBrep,
   profileMoved,
+  sweepAlongPath,
   sweepPlacement,
 } from "../../geometry/pathSweeps"
 import { PlanarProfile } from "../../geometry/sweeps"
+import type { Brep } from "../../geometry/solids"
 import { Entity, EntityId } from "../../domain/entities"
 import { WORLD_UCS } from "../../domain/ucs"
 import {
@@ -93,11 +95,11 @@ type SweepState =
  * 3), keeps them (0) or asks (negative: s52–s54). One undo step. The rail
  * runs 3D Tools' macro ({@link SweepTool.ribbonMacro}).
  *
- * WHY no SUrface, a path along a spline, an ellipse or a 3D polyline, a
- * scale other than 1 and a twist other than 0: AutoCAD makes a surface of
- * these or a NURBS surface this kernel does not hold yet (the brief's phase
- * 7b, s05, s08). The options are asked and kept as AutoCAD asks them; the
- * sweep then says it was unable, as AutoCAD says it of what it cannot sweep.
+ * WHY no SUrface, a spline-fit polyline as the path, and Bank along a curve
+ * in space: AutoCAD makes a surface of the first, and runs the others by
+ * laws no probe has pinned yet (s113; s84, s86, s88). The options are asked
+ * and kept as AutoCAD asks them; the sweep then says it was unable, as
+ * AutoCAD says it of what it cannot sweep.
  */
 export class SweepTool implements Tool {
   readonly id = "sweep"
@@ -597,7 +599,9 @@ export class SweepTool implements Tool {
         return { ...none, unable: [ctx.text.message("sweepCoplanar")] }
       }
     }
-    if (this.scale !== 1 || this.twist !== 0) return none
+    // WHY refused: banking along a curve in space follows a law no probe
+    // pinned (s84, s86, s88: the ends as without it, the middle tilted).
+    if (this.bank && pathBanks(path) === "unknown") return none
     const from = this.base
       ? onPlane(this.base, first)
       : commonBase(this.profiles)
@@ -607,7 +611,12 @@ export class SweepTool implements Tool {
     const swept: EntityId[] = []
     for (const { id, profile } of this.profiles) {
       const breps = sweptFaces(profile).map((face) =>
-        pathSweepBrep(profileMoved(face, turn, shift), path)
+        sweepAlongPath(
+          profileMoved(face, turn, shift),
+          path,
+          this.scale,
+          (this.twist * Math.PI) / 180
+        )
       )
       if (breps.some((brep) => brep === null)) {
         failed++
@@ -621,11 +630,7 @@ export class SweepTool implements Tool {
     return { solids, swept, unable: [], failed }
   }
 
-  private solid(
-    brep: NonNullable<ReturnType<typeof pathSweepBrep>>,
-    path: SweepPath,
-    ctx: ToolContext
-  ): Entity {
+  private solid(brep: Brep, path: SweepPath, ctx: ToolContext): Entity {
     const solid = createSweptSolid(
       brep,
       {
@@ -635,9 +640,9 @@ export class SweepTool implements Tool {
         rotation: 0,
         scale: this.scale,
         twist: (this.twist * Math.PI) / 180,
-        // Off along a planar path, whatever was asked (s66): every path
-        // this kernel sweeps along is one.
-        bank: false,
+        // Off along a planar path, whatever was asked (s66); on along a 3D
+        // polyline when asked, which changes nothing there (s80).
+        bank: this.bank && pathBanks(path) !== "planar",
       },
       ctx.document.getCurrentLayerId()
     )

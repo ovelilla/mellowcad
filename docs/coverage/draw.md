@@ -2215,7 +2215,7 @@ base: p305's 0, 2.5, 0; not stored here) and its Angle of revolution edited; a h
 
 ### `SWEEP` · es `BARRIDO` · pt-BR `VARREDURA` · fr `BALAYAGE` · it `SWEEP` · de `SWEEP` · ru `СДВИГ` · pl `SKOS` · cs `TAŽENÍ` · hu `SÖPÖR`
 
-**Implemented:** SWEEP as 2027's console asks it (sweep/s01–s74), in every command language:
+**Implemented:** SWEEP as 2027's console asks it (sweep/s01–s119), in every command language:
 EXTRUDE's first line, `Select objects to sweep or [MOde]:` (es `Designe objetos para barrer o [MOdo]`)
 sifted as EXTRUDE's set is (s68) and its MOde; its button, 3D Tools' Modeling after Loft (not
 built), runs `^C^C^R_sweep;` (acad.cuix ID_Sweep2), no MOde answered. Then `Select sweep path or
@@ -2225,8 +2225,8 @@ point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUt
 for FOO (s02), a pick on nothing AUto's window (s69), Enter ends it, nothing made. The cursor resting
 on a path highlights it and previews no solid, in plan or in a 3D view (desktop sweep/d01). Refused
 and asked again: the profile itself, `Profile curve may not be selected as path curve.` (s15); a
-region, a solid or a text, `The selected path curve is not valid.` (s49–s51); an XLINE, `Path object
-is not a valid type.` before it (s67; a RAY taken alike, the other objects as a text, **unverified**).
+region, a solid or a text, `The selected path curve is not valid.` (s49–s51); an XLINE or a RAY, `Path object
+is not a valid type.` before it (s67, s105; the other objects as a text, **unverified**).
 Alignment asks `Align sweep object perpendicular to path before sweep [Yes/No]<Yes>:` (`Invalid option
 keyword.` for FOO); Base point `Specify base point:` (`Invalid point.`); Scale `Enter scale factor or
 [Reference/Expression]<1.0000>:` (`Requires numeric value or option keyword.`, `Value must be positive
@@ -2240,20 +2240,22 @@ an angle turning it off (s06); each answer is this run's default, the next run s
 Expression's `Enter expression:` as EXTRUDE's. DELOBJ erases the profiles (1) and the path too (2, 3),
 keeps both (0), asks `Erase defining objects? [Yes/No] <Yes>:` when negative, -3 too where the help
 says it erases a solid's unasked (s52–s54, s71, s72); a profile that made no solid is kept
-(**unverified**). One undo step.
+(s108). One undo step.
 
 Where the profile goes (s13–s44, s55–s70): the path runs from its end nearer the point it was picked
 with, in plan (s36–s38); one a mode found (Last, s40–s44) from its end nearer the WCS's origin, a tie
-from its start (s23, s39; a window's or a fence's **unverified**); a closed one from where it was
+from its start (s23, s39), a window's alike (s102), a fence's from its end nearer where the fence
+crosses it (s103); a closed one from where it was
 drawn, wherever picked (s60, s61). The profile's base (EXTRUDE's, or Base point's point in its plane:
-s16, s17; off the plane **unverified**) goes to the path's start, the profile moved rigidly: aligned,
+s16, s17; a point off the plane taken onto it, s106) goes to the path's start, the profile moved rigidly: aligned,
 unless it already lies square to the path (its normal along the tangent either way: s25, s27, s29,
 s30), its own axes in the UCS's frame go to Z along the tangent T, X along Z × T if T.y ≤ 0, else T × Z
 (the UCS's X with T along its Z), Y = T × X (s13, s16–s26, s31–s35, s38, s59; the UCS's, not the
 WCS's, s70); not aligned, it is only moved and swept slanted (s58, s62), a path leaving it along its
 plane saying `Path curve is coplanar with or tangent to the plane of the profile curve.` and `Unable to
 sweep 1 selected objects.` (s02, s09). Several profiles move as one, from their bases weighed by their
-perimeters (s66; other weights **unverified**), the first one's plane setting the turn; a region's
+perimeters (s66, two circles; three of different shapes, s107's circle, rectangle and ellipse, were
+laid from −6.754, −0.019, which neither their perimeters nor their areas give: **unverified**), the first one's plane setting the turn; a region's
 faces each make a solid.
 
 The object, a 3D solid (file version 66) of the current layer and properties (as EXTRUDE's,
@@ -2268,25 +2270,56 @@ turn of 120°, s76's rectangle laid beside the path, s77), beside an arc on the 
 outside needs it (s63, s64) —, and faces of one surface merge (s55: one top across both legs, 8
 faces); a closed path has no caps (s56, s57, s60). Volume and MASSPROP exact (s01's 4712.3890, s03's torus
 789.5684, s04's 2261.9467, s14's 570.0046, s55's 638.3158, s56's 1010.6008, s57's 4523.8934, s59's
-339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720). LIST: `Solid type = Sweep`, `     Sweep length: 60.0000`
+339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720).
+
+Along a 3D polyline its legs run as a planar polyline's, extruded and mitred, the frame turned at
+each corner round the corner's normal (s79: the end face to 10⁻⁴, 564.2882). Along a spline, an
+ellipse or an elliptical arc, a chain of segments and arcs tangent to each other, or with a Scale or
+a Twist, the profile is carried by the general sweep (`geometry/railSweeps.ts`), exact where ACIS
+fits NurbSurfaces: its frame turns round the path's plane, and along a curve in space it is
+rotation-minimizing (s83: the end face within 10⁻⁴; s87: a circle's volume its area times the
+length, 1043.9232), the start's rule above read with the tangent in space too (s83). Scale and
+Twist run linearly in the path's own parameter — a spline's knots, an ellipse's angle (s91's CV
+spline: 0.777 of both at x = 35, half its length; s99: −50.9° of −90° at t = 60° of 106.1°) —, along
+a chain by its length (s92: 35° of 90° where a segment of 10 meets its arc of 15.708), the scale
+about the path, the twist right-handed about the tangent and on past a turn (s94: 720° has turned a
+quarter at an eighth); along a path with a corner either is refused, as AutoCAD refuses it (s89,
+s90: `Unable to sweep 1 selected objects.`). Round a closed ellipse or a closed planar spline there
+are no caps (s95). A profile not aligned along an arc turns with it (s110: 139.5773). A profile
+laid past the path's centre of curvature, which would fold the sweep over itself, is refused. Bank
+along a 3D polyline changes nothing (s80: one volume and end face, LIST `Bank: On`). Volumes: s05's
+spline 1221.8813, where ACIS's fit gives 1221.8824, 4π times its length 97.2344, its own reckoning
+of a curve 97.2343093 long (s114: AutoCAD's spline, our knots and control points; LIST says
+97.2343 here); s83's 664.2850 (ACIS 664.2852), s91's 100.3505, s92's 205.6406, s93's 140 (ACIS
+139.841), s95's 1217.4863, s96's 239.7372. LIST: `Solid type = Sweep`, `     Sweep length: 60.0000`
 (0 along a closed path: s56, s57), ` Profile rotation: 0`, ` Scale along path: 1.0000`, ` Twist along
-path: 0`, `             Bank: Off` (Off along a planar path whatever was asked, s66) and its box (es
-`Longitud de barrido`, `Rotación de perfil`, `Escala de trayectoria`, `Torsión de trayectoria`,
-`Peralte: DES`; `On`'s word in each language **unverified**, the console showing `Off` alone: 26245's,
-beside 26246's `Off`, pl `Włącz`). The palette's Geometry, read-only, in the desktop's order and words
+path: 0`, `             Bank: Off` (Off along a planar path whatever was asked, s66; On along a 3D polyline
+when asked, s80) and its box (es `Longitud de barrido`, `Rotación de perfil`, `Escala de
+trayectoria`, `Torsión de trayectoria`, `Peralte: DES`; `On` as each console writes it, s111: es
+`ACT`, pt-BR `Ativado`, fr `Actif`, it `On`, de `Ein`, ru `Вкл`, pl `Włącz`, cs `Ano`, hu `Be`), the
+twist round a turn (s93: 720 lists `0`; s99: −90 `270`). The palette's Geometry, read-only, in the desktop's order and words
 (d01; AcOpmExtRes 463, 398, 339–342): Solid type `Sweep`, `Profile rotation` `0`, `Bank` `No`,
 `Twist along path` `0`, `Scale along path` `1`, `Length` `60`, the figures with no trailing zeros
 (where LUPREC is 4) and no degree sign. It snaps, moves, turns, scales and mirrors as REVOLVE's does,
 its history kept (a length scaled with it, **unverified**).
 
-**Missing:** a path along a spline, an ellipse, a 3D polyline, a spline-fit polyline or a helix, a
-Scale other than 1 and a Twist other than 0, which AutoCAD sweeps into NURBS surfaces (s05, s08; the
-brief's phase 7b); a circle or any curved profile along an arc meeting a corner (s64: a
-torus crossing a cylinder), whose intersection has no closed form here (7d); a profile that is not one
-stretch across the path at every height along a corner beside an arc — laid off the path (s78, which
-AutoCAD sweeps to 668.4956), a ring —, whose walls this kernel cannot yet end where they cross; a
-profile not aligned along an arc, which turns out of its plane — each refused with `Unable to sweep 1
-selected objects.`, as AutoCAD refuses what it cannot sweep; Bank along a non-planar path (7b);
+**Missing:** a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
+chords (s113: `Sweep length` 69.4920, its eight) but sweeps a volume, 867.8850, that neither those
+chords mitred nor the spline itself give (873.27): what ACIS runs it along is not known; a helix (no
+HELIX here; the console hangs at its height prompt); Bank along a curve in space, which ACIS runs by
+a law no probe pinned (s84, s86, s88: the end face as without it, the volume 0.014 % more, the
+middle's section tilted some 1.4°); a Scale other than 1 or a Twist short of whole turns along a
+closed path, a closed curve in space (whose rotation-minimizing frame comes back turned), a spline
+that turns a corner inside (a CV spline of degree 1, a knot repeated as often as its degree) or at a
+closed one's seam (each **unverified** in AutoCAD); a circle or any curved profile along an arc meeting a
+corner (s64: a torus crossing a cylinder), whose intersection has no closed form here (7d); a
+profile that is not one stretch across the path at every height along a corner beside an arc —
+laid off the path (s78, which AutoCAD sweeps to 668.4956: the general sweep runs no corner), a ring
+—, whose walls this kernel cannot yet end where they cross — each refused with `Unable to sweep 1
+selected objects.`, as AutoCAD refuses what it cannot sweep; a boolean, SLICE or SECTION against
+the general sweep's faces (7d: `1 boolean operation(s) failed.`, the kernel finding no meeting in
+closed form); its isolines (ACIS's NurbSurface's, split as an extruded spline's both ways,
+**unverified**: none seen on the desktop) and Hidden's outline of it, some 0.6 s a solid to trace;
 SUrface and the open profiles AutoCAD makes a surface of (s68 keeps the line: EXTRUDE's), refused and
 sifted out; a solid's edge or face as the profile or the path (Ctrl+click); its grips (d01, MPGRIPDATA):
 the profile's at the path's start — a rectangle's corners and midpoints — and the path's own (a line's

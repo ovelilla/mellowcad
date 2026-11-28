@@ -6,6 +6,7 @@ import {
   PathPiece,
   SweepPath,
   pathEnd,
+  pathLength,
   pathReversed,
   pathStart,
 } from "../geometry/pathSweeps"
@@ -18,18 +19,23 @@ import {
 } from "./elevation"
 import { Entity } from "./entityTypes"
 import { regionCurvesOf } from "./regions"
+import { splineCurve } from "./splines"
+import { bsplineDomain } from "../geometry/nurbs"
+import { normalizeAngle } from "../geometry/primitives"
 
 /**
  * What SWEEP can carry a profile along of an object (sweeps/s49–s51, s67):
- * a line, an arc, a circle or a polyline of segments and arcs, as a path;
- * `"later"` for one AutoCAD sweeps along that this kernel cannot yet (an
- * ellipse, a spline, a 3D polyline, a spline-fit polyline: the brief's phase
- * 7b), which SWEEP refuses as one it could not sweep; `"type"` for a curve
- * of no valid type (an XLINE: `Path object is not a valid type.` before
- * `The selected path curve is not valid.`, s67; a RAY taken alike,
- * **unverified**); null for what is no curve (a region, a solid, a text:
- * `The selected path curve is not valid.` alone, s49–s51; the other objects
- * taken alike, **unverified**).
+ * a line, an arc, a circle, a polyline of segments and arcs, a 3D polyline
+ * (s79), an ellipse or an elliptical arc (s95, s96) or a spline (s05, s83),
+ * as a path; `"later"` for one AutoCAD sweeps along that this kernel cannot
+ * yet (a spline-fit polyline, 2D or 3D, whose sweep s113 measured at
+ * 867.8850 where its curve's would be 873.27: what ACIS runs it along is
+ * not known), which SWEEP refuses as one it could not sweep; `"type"` for a
+ * curve of no valid type (an XLINE or a RAY: `Path object is not a valid
+ * type.` before `The selected path curve is not valid.`, s67, s105); null
+ * for what is no curve (a region, a solid, a text: `The selected path curve
+ * is not valid.` alone, s49–s51; the other objects taken alike,
+ * **unverified**).
  */
 export function sweepPathOf(
   entity: Entity
@@ -81,10 +87,70 @@ export function sweepPathOf(
         length3(sub3(pathEnd(path), pathStart(path))) <= MODEL_TOLERANCE
       return { pieces, closed }
     }
-    case "ellipse":
-    case "spline":
-    case "polyline3d":
-      return "later"
+    case "ellipse": {
+      const axes = arbitraryAxis(entityNormal(entity))
+      if (!axes) return null
+      const elevation = entityElevation(entity)
+      const { center, majorAxis, ratio } = entity
+      const rail = {
+        kind: "ellipse" as const,
+        center: axesToWorld(axes, { ...center, z: elevation }),
+        majorAxis: axesToWorld(axes, { ...majorAxis, z: 0 }),
+        minorAxis: axesToWorld(axes, {
+          x: -majorAxis.y * ratio,
+          y: majorAxis.x * ratio,
+          z: 0,
+        }),
+      }
+      const { startParam, endParam } = entity
+      if (startParam === undefined || endParam === undefined) {
+        return {
+          pieces: [{ kind: "rail", rail, range: [0, 2 * Math.PI] }],
+          closed: true,
+        }
+      }
+      const sweep = normalizeAngle(endParam - startParam) || 2 * Math.PI
+      return {
+        pieces: [
+          { kind: "rail", rail, range: [startParam, startParam + sweep] },
+        ],
+        closed: false,
+      }
+    }
+    case "spline": {
+      const axes = arbitraryAxis(entityNormal(entity))
+      if (!axes) return null
+      const own = splineCurve(entity)
+      const curve = {
+        ...own,
+        controlPoints: own.controlPoints.map((p) => axesToWorld(axes, p)),
+      }
+      const { start, end } = bsplineDomain(curve)
+      if (!(end > start)) return null
+      const rail = { kind: "spline" as const, curve }
+      const path: SweepPath = {
+        pieces: [{ kind: "rail", rail, range: [start, end] }],
+        closed: false,
+      }
+      if (pathLength(path) <= MODEL_TOLERANCE) return null
+      const closed =
+        entity.closed ||
+        length3(sub3(pathEnd(path), pathStart(path))) <= MODEL_TOLERANCE
+      return { ...path, closed }
+    }
+    case "polyline3d": {
+      if (entity.fit) return "later"
+      const pieces: PathPiece[] = []
+      const ring = entity.closed
+        ? [...entity.vertices, entity.vertices[0]]
+        : entity.vertices
+      for (let i = 1; i < ring.length; i++) {
+        if (length3(sub3(ring[i], ring[i - 1])) <= MODEL_TOLERANCE) continue
+        pieces.push({ kind: "line", start: ring[i - 1], end: ring[i] })
+      }
+      if (pieces.length === 0) return null
+      return { pieces, closed: entity.closed }
+    }
     case "xline":
     case "ray":
       return "type"
