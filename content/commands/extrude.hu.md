@@ -3,7 +3,7 @@ title: "AutoCAD KIHÚZ (EXTRUDE) parancs"
 metaTitle: "Kihúzás az AutoCAD-ben: KIHÚZ (EXTRUDE)"
 description: "2D profilból 3D szilárdtest az AutoCAD KIHÚZ (EXTRUDE, KH) parancsával, promptról promptra: magasság, Irány, szűkítési szög. Próbálja ki ingyen, online."
 figure: "Egy zárt, L alakú vonallánc 20-szal szilárdtestté kihúzva, majd délkeletről nézve, Takartvonalas látványstílusban."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 A KIHÚZ (EXTRUDE) parancs zárt 2D profilokból 3D szilárdtesteket készít: mindegyiket egyenesen kihúzza a síkjából a megadott magasságig. Jelölje ki a profilokat – köröket, ellipsziseket, zárt vonalláncokat vagy spline-okat, lemezeket –, nyomja meg az Enter billentyűt, majd írja be a magasságot, vagy mutassa meg egy ponttal; az utolsó magasság lesz a következő futtatás alapértelmezése. Minden profilból külön szilárdtest lesz, az aktuális fólián, maga a profil pedig törlődik, ahogy a DELOBJ alapértelmezése előírja. A teljes parancs egyetlen lépés, amely a Vissza paranccsal visszavonható.
@@ -22,7 +22,7 @@ Magasság helyett két pont adja meg az irányt és a hosszt: a profilok ennek a
 
 ### Path
 
-A prompt felsorolja, ahogy az AutoCAD-ben, de nincs megvalósítva: a kiválasztását a parancs elutasítja, és újra a magasságot kéri.
+Útvonalat kér – vonalat, ívet, vonalláncot, 3D vonalláncot, ellipszist vagy spline-t –, és minden profilt ott söpör végig rajta, ahol a profil fekszik: az útvonal a profilhoz közelebbi végével a profilhoz kerül, a profil pedig nem fordul felé, így a profiltól ferdén induló útvonal ferde szilárdtestet ad. A profil síkjában fekvő útvonalra a válasz <Message id="sweepCoplanar" />, és a parancs véget ér; ugyanígy magára a profilra, vagy olyan objektumra, amely nem görbe. A <Keyword id="Taper" /> opció bekéri a szöget, majd ismét az útvonalat, de az útvonal menti szűkítés még nincs megvalósítva: erre a válasz <Message id="extrudeUnable" />. Ha a profilt előbb merőlegesre szeretné fordítani az útvonalra, futtassa a <Command id="SWEEP" /> parancsot.
 
 ### Taper
 
@@ -34,7 +34,7 @@ A magasság kifejezésként: a `2*3` értéke 6. Egyelőre csak aritmetika.
 
 ## Missing
 
-Az Útvonal, vagyis a pálya menti söprés. A Felület mód és a nyitott profilok, amelyekből az AutoCAD felületet készít: felületobjektumok még nincsenek. A szilárdtestek lapjai és az objektumokon belül kattintással talált területek, amelyeket a <Command id="PRESSPULL" /> parancs elfogad. Szűkítés ellipszisen, spline-on, vagy a következő szakasszal sarokban találkozó íven. A Kifejezés paraméterei és függvényei. Az ívelt oldalú kihúzott szilárdtest <Command id="EXPLODE" /> paranccsal történő szétvetése, amely az AutoCAD-ben felületeket és lemezeket ad. A fogói, valamint a magassága és a szűkítési szöge a Tulajdonságok palettán szerkesztve.
+Az útvonal menti szűkítés, és a spline-illesztett vonallánc mint útvonal. A Felület mód és a nyitott profilok, amelyekből az AutoCAD felületet készít: felületobjektumok még nincsenek. A szilárdtestek lapjai és az objektumokon belül kattintással talált területek, amelyeket a <Command id="PRESSPULL" /> parancs elfogad. Szűkítés ellipszisen, spline-on, vagy a következő szakasszal sarokban találkozó íven. A Kifejezés paraméterei és függvényei. Az ívelt oldalú kihúzott szilárdtest <Command id="EXPLODE" /> paranccsal történő szétvetése, amely az AutoCAD-ben felületeket és lemezeket ad. A fogói, valamint a magassága és a szűkítési szöge a Tulajdonságok palettán szerkesztve.
 
 ## Questions
 
@@ -56,4 +56,4 @@ Készítsen belőle egyetlen lemezt: a <Command id="REGION" /> paranccsal a kör
 
 ### Hogyan lehet útvonal mentén kihúzni?
 
-Egyelőre sehogy: az <Keyword id="Path" /> opció megjelenik, de a parancs elutasítja, a SÖPÖR (SWEEP) parancs pedig nincs megvalósítva. Az <Keyword id="Direction" /> opció két pont közötti egyenes mentén húz ki.
+A magasság promptjánál válassza az <Keyword id="Path" /> opciót, és jelölje ki az útvonalat: a profilt ott söpri végig rajta, ahol fekszik, ferdén, ha az útvonal ferdén indul belőle. A <Command id="SWEEP" /> parancs ugyanezt teszi, de előbb merőlegesre fordítja a profilt az útvonalra, és léptéket és csavarást is ad hozzá.

@@ -1692,6 +1692,7 @@
       }
     },
     "promptKeywords": {
+      "extrudePathOr": { "Taper": "verJüngung" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "AUSwählen",
         "Undo": "Zurück"
@@ -2425,6 +2426,7 @@
       "extrudeHeightOr": "Höhe der Extrusion angeben oder",
       "extrudeHeightDefaultOr": "Höhe der Extrusion angeben oder",
       "extrudeTaperOr": "Verjüngungswinkel für Extrusion angeben oder",
+      "extrudePathOr": "Extrusionspfad wählen oder",
       "enterExpression": "Ausdruck eingeben",
       "directionStart": "Startpunkt der Richtung angeben",
       "directionEnd": "Endpunkt der Richtung angeben",
@@ -3359,6 +3361,8 @@
       "sweepPathInvalid": "Die ausgewählte Pfadkurve ist nicht gültig.",
       "sweepPathType": "Pfadobjekt ist kein gültiger Typ.",
       "sweepCoplanar": "Grundlinie ist koplanar mit oder tangential zur Ebene der Profilkurve.",
+      "extrudeAlongPath": "Kann entlang dieses Pfads nicht extrudieren.",
+      "extrudeUnable": "Kann das gewählte Objekt nicht extrudieren.",
       "sweepUnable": "Sweeping von {count} ausgewählten Objekten nicht möglich.",
       "listSweepLength": "   Sweeping-Länge: {length}",
       "listProfileRotation": "    Profildrehung: {angle}",
@@ -3681,6 +3685,7 @@
       "SWEEP": { "Base": "Basispunkt" }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": { "Taper": "verJüngung" },
       "specifyMovePointOr": { "Base point": "BAsispunkt", "eXit": "Exit" },
       "ucsFaceFlip": { "Xflip": "Xumkehren", "Yflip": "Yumkehren" },
       "selectObjectsOrPickInternalPoint": { "Undo": "ZUrück" },

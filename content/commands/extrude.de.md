@@ -2,7 +2,7 @@
 title: "Befehl EXTRUSION (EXTRUDE) in AutoCAD"
 description: "Wie EXTRUSION (EXTRUDE, Alias EX) in AutoCAD ein geschlossenes 2D-Profil in einen 3D-Volumenkörper verwandelt: Höhe, Richtung, Verjüngungswinkel."
 figure: "Eine geschlossene L-förmige Polylinie, um 20 zu einem Volumenkörper extrudiert, dann von Südosten im visuellen Stil Verdeckt gesehen."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 EXTRUSION (EXTRUDE) verwandelt geschlossene 2D-Profile in 3D-Volumenkörper, jedes um die angegebene Höhe gerade aus seiner Ebene gezogen. Wählen Sie die Profile — Kreise, Ellipsen, geschlossene Polylinien oder Splines, Regionen — und drücken Sie die Eingabetaste, geben Sie dann die Höhe ein oder zeigen Sie sie mit einem Punkt; die letzte Höhe ist die Vorgabe des nächsten Aufrufs. Jedes Profil wird ein eigener Volumenkörper auf dem aktuellen Layer und wird gelöscht, wie DELOBJ es standardmäßig vorgibt. Der ganze Befehl ist ein Rückgängig-Schritt.
@@ -21,7 +21,7 @@ Anstelle einer Höhe geben zwei Punkte die Richtung und die Länge an: Die Profi
 
 ### Path
 
-Wie in AutoCAD aufgeführt, aber nicht umgesetzt: Die Wahl wird abgelehnt, und die Höhe wird erneut abgefragt.
+Fragt nach einem Pfad — einer Linie, einem Bogen, einer Polylinie, einer 3D-Polylinie, einer Ellipse oder einem Spline — und zieht jedes Profil dort, wo es liegt, an ihm entlang: Der Pfad wird mit seinem näheren Ende an das Profil versetzt, und das Profil wird nicht zu ihm gedreht, sodass ein Pfad, der das Profil schräg verlässt, einen schrägen Volumenkörper ergibt. Ein Pfad in der Ebene des Profils ergibt <Message id="sweepCoplanar" />, und der Befehl endet; ebenso das Profil selbst oder ein Objekt, das keine Kurve ist. <Keyword id="Taper" /> fragt erneut nach dem Winkel und dem Pfad, aber eine Verjüngung entlang eines Pfads ist noch nicht umgesetzt: Sie ergibt <Message id="extrudeUnable" />. Um das Profil zuerst rechtwinklig zum Pfad auszurichten, verwenden Sie <Command id="SWEEP" />.
 
 ### Taper
 
@@ -33,7 +33,7 @@ Die Höhe als Ausdruck: `2*3` ist 6. Bisher nur Arithmetik.
 
 ## Missing
 
-Path, das Sweepen entlang eines Pfads. Der Modus SUrface und offene Profile, aus denen AutoCAD Flächen macht: Es gibt noch keine Flächenobjekte. Die Flächen von Volumenkörpern und die Bereiche, die ein Klick innerhalb von Objekten findet, die <Command id="PRESSPULL" /> nimmt. Eine Verjüngung an einer Ellipse, einem Spline oder einem Bogen, der an einer Ecke auf das nächste Segment trifft. Parameter und Funktionen von Expression. <Command id="EXPLODE" /> eines extrudierten Volumenkörpers mit gekrümmten Seiten, den AutoCAD in Flächen und Regionen umwandelt. Seine Griffe sowie seine Höhe und sein Verjüngungswinkel, bearbeitet in der Eigenschaftenpalette.
+Eine Verjüngung entlang eines Pfads und eine Spline-passende Polylinie als Pfad. Der Modus SUrface und offene Profile, aus denen AutoCAD Flächen macht: Es gibt noch keine Flächenobjekte. Die Flächen von Volumenkörpern und die Bereiche, die ein Klick innerhalb von Objekten findet, die <Command id="PRESSPULL" /> nimmt. Eine Verjüngung an einer Ellipse, einem Spline oder einem Bogen, der an einer Ecke auf das nächste Segment trifft. Parameter und Funktionen von Expression. <Command id="EXPLODE" /> eines extrudierten Volumenkörpers mit gekrümmten Seiten, den AutoCAD in Flächen und Regionen umwandelt. Seine Griffe sowie seine Höhe und sein Verjüngungswinkel, bearbeitet in der Eigenschaftenpalette.
 
 ## Questions
 
@@ -55,4 +55,4 @@ Machen Sie eine Region daraus: <Command id="REGION" /> auf dem Umriss und dem Lo
 
 ### Wie extrudiere ich entlang eines Pfads?
 
-Noch nicht: <Keyword id="Path" /> wird aufgeführt, aber abgelehnt, und SWEEP ist nicht umgesetzt. <Keyword id="Direction" /> extrudiert entlang der geraden Linie zwischen zwei Punkten.
+Wählen Sie bei der Eingabeaufforderung für die Höhe <Keyword id="Path" /> und dann den Pfad: Das Profil wird von dort, wo es liegt, an ihm entlanggezogen, schräg, wenn der Pfad es schräg verlässt. <Command id="SWEEP" /> tut dasselbe, richtet das Profil aber zuerst rechtwinklig zum Pfad aus und bietet zusätzlich eine Skalierung und eine Verdrehung.

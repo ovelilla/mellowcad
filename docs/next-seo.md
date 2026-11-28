@@ -503,6 +503,10 @@ el dueño dio a las sesiones el 6/11).
    inicio, de atajos y `edit-dxf` en checo y en húngaro, de 2D a 3D en checo, `/hu/docs` y sus
    ejercicios, las coordenadas en polaco y en chino) hasta la cuota, en la duodécima
    (`/hu/docs/2d-to-3d`): 1.759 en la cola, rehecha del sitemap.
+   **28/11, 10:17 UTC (sesión de la 7b):** la tanda del día, 11 pedidas (de 2D a 3D en húngaro, las
+   coordenadas en checo y en húngaro, BLOCK en francés, italiano, ruso y alemán, TEXT en francés e
+   italiano, MTEXT en inglés y en español) hasta la cuota, en la duodécima
+   (`/ja/docs/commands/block`): 1.748 en la cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la

@@ -1616,6 +1616,7 @@
       }
     },
     "promptKeywords": {
+      "extrudePathOr": { "Taper": "Taper" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "picK",
         "Undo": "Undo"
@@ -2296,6 +2297,7 @@
       "extrudeHeightOr": "Specify height of extrusion or",
       "extrudeHeightDefaultOr": "Specify height of extrusion or",
       "extrudeTaperOr": "Specify angle of taper for extrusion or",
+      "extrudePathOr": "Select extrusion path or",
       "enterExpression": "Enter expression",
       "directionStart": "Specify start point of direction",
       "directionEnd": "Specify end point of direction",
@@ -3206,6 +3208,8 @@
       "sweepPathInvalid": "The selected path curve is not valid.",
       "sweepPathType": "Path object is not a valid type.",
       "sweepCoplanar": "Path curve is coplanar with or tangent to the plane of the profile curve.",
+      "extrudeAlongPath": "Cannot extrude along this path.",
+      "extrudeUnable": "Unable to extrude the selected object.",
       "sweepUnable": "Unable to sweep {count} selected objects.",
       "listSweepLength": "     Sweep length: {length}",
       "listProfileRotation": " Profile rotation: {angle}",
@@ -3458,6 +3462,7 @@
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": { "Taper": "Taper angle" },
       "specifyMovePointOr": { "Base point": "Base point", "eXit": "eXit" },
       "ucsFaceFlip": { "Xflip": "Xflip", "Yflip": "Yflip" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Undo" },

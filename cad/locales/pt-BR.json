@@ -1684,6 +1684,7 @@
       }
     },
     "promptKeywords": {
+      "extrudePathOr": { "Taper": "COnicidade" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Escolher",
         "Undo": "Desfazer"
@@ -2420,6 +2421,7 @@
       "extrudeHeightOr": "Especifique a altura ou extrusão ou",
       "extrudeHeightDefaultOr": "Especifique a altura da extrusão ou",
       "extrudeTaperOr": "Especifique o ângulo de conicidade para a extrusão ou",
+      "extrudePathOr": "Selecionar caminho de extrusão ou",
       "enterExpression": "Insira a expressão",
       "directionStart": "Especificar ponto inicial de direção",
       "directionEnd": "Especificar ponto final de direção",
@@ -3330,6 +3332,8 @@
       "sweepPathInvalid": "A curva do caminho selecionado não é válida.",
       "sweepPathType": "Objeto do caminho não é um tipo válido.",
       "sweepCoplanar": "Curva do caminho é coplanar ou tangente ao plano da curva de perfil.",
+      "extrudeAlongPath": "Não é possível efetuar extrusão por este caminho.",
+      "extrudeUnable": "Não é possível efetuar extrusão do objeto selecionado.",
       "sweepUnable": "Não é possível varrer {count} objetos selecionados.",
       "listSweepLength": "Comprimento da varredura: {length}",
       "listProfileRotation": "Rotação do perfil: {angle}",
@@ -3630,6 +3634,7 @@
       "SWEEP": { "Base": "Ponto base" }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": { "Taper": "ângulo de COnicidade" },
       "specifyMovePointOr": { "Base point": "Ponto base", "eXit": "Sair" },
       "ucsFaceFlip": { "Xflip": "inverterX", "Yflip": "inverterY" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Desfazer" },

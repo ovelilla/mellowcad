@@ -1689,6 +1689,7 @@
       }
     },
     "promptKeywords": {
+      "extrudePathOr": { "Taper": "ZEšikmení" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Vnitřní",
         "Undo": "Zpět"
@@ -2424,6 +2425,7 @@
       "extrudeHeightOr": "Určete výšku vytažení nebo",
       "extrudeHeightDefaultOr": "Určete výšku vytažení nebo",
       "extrudeTaperOr": "Určete úhel zešikmení pro vytažení nebo",
+      "extrudePathOr": "Vyberte trasu vysunutí nebo",
       "enterExpression": "Zadejte výraz",
       "directionStart": "Určete počáteční bod směru",
       "directionEnd": "Určete koncový bod směru",
@@ -3336,6 +3338,8 @@
       "sweepPathInvalid": "Vybraná vodicí křivka není platná.",
       "sweepPathType": "Objekt trajektorie není objekt platného typu.",
       "sweepCoplanar": "Křivka trajektorie je ve stejné rovině s rovinou křivky profilu nebo je její tečnou.",
+      "extrudeAlongPath": "Nelze vysunout podél této trajektorie.",
+      "extrudeUnable": "Nelze vysunout vybraný objekt.",
       "sweepUnable": "{count} vybraných objektů nelze upravit tažením.",
       "listSweepLength": "      Délka tažení: {length}",
       "listProfileRotation": "   Otočení profilu: {angle}",
@@ -3660,6 +3664,7 @@
       "SWEEP": { "Base": "Základní bod" }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": { "Taper": "úhel ZEšikmení" },
       "specifyMovePointOr": { "Base point": "Základní bod", "eXit": "kOnec" },
       "ucsFaceFlip": { "Xflip": "Xotočit", "Yflip": "Yotoč" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Zpět" },

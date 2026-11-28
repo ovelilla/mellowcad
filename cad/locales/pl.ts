@@ -2495,6 +2495,9 @@ export const pl: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "kąT"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "wSKaż",
         "Undo": "Cofnij"
@@ -3332,6 +3335,7 @@ export const pl: EngineLocale = {
       "extrudeHeightOr": "Określ wysokość wyciągnięcia lub",
       "extrudeHeightDefaultOr": "Określ wysokość wyciągnięcia lub",
       "extrudeTaperOr": "Określ kąt zwężania dla wyciągania prostego lub",
+      "extrudePathOr": "Wybierz ścieżkę wyciągnięcia lub",
       "enterExpression": "Wprowadź wyrażenie",
       "directionStart": "Określ początek kierunku",
       "directionEnd": "Określ koniec kierunku",
@@ -8745,6 +8749,8 @@ export const pl: EngineLocale = {
       "sweepPathInvalid": "Wybrana krzywa definiująca jest nieprawidłowa.",
       "sweepPathType": "Nieprawidłowy typ obiektu definiującego.",
       "sweepCoplanar": "Krzywa definiująca jest współpłaszczyznowa z płaszczyzną krzywej profilu lub jest do niej styczna.",
+      "extrudeAlongPath": "Nie można wyciągnąć wzdłuż tej ścieżki.",
+      "extrudeUnable": "Nie można wyciągnąć wybranego obiektu.",
       "sweepUnable": [
         "Nie można przeciągnąć ",
         [
@@ -9666,6 +9672,9 @@ export const pl: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "kąT zwężania"
+      },
       "specifyMovePointOr": {
         "Base point": "Baza",
         "eXit": "Zakończ"

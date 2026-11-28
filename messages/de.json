@@ -130,7 +130,7 @@
     "conceptualAlt": "Derselbe Volumenkörper in Konzeptuell: Flächen zum Licht hin warm, abgewandt kühl schattiert, die Kanten darübergezeichnet.",
     "todayTitle": "Heute möglich",
     "notYetTitle": "Noch nicht",
-    "notYet": "Lofts, Sweeps entlang von Splines und Spiralen, Netze und Rendern."
+    "notYet": "Lofts, Sweeps entlang von Spiralen, Netze und Rendern."
   },
   "LocalFirst": {
     "label": "04 · Kostenlos und privat",
@@ -182,10 +182,10 @@
     "notYet1": "DWG-Dateien",
     "notYet2": "Drucken und PDF",
     "notYet3": "Layouts und Papierbereich",
-    "notYet4": "Lofts, Sweeps entlang von Splines, Netze und Rendern in 3D",
+    "notYet4": "Lofts, Netze und Rendern in 3D",
     "notYet5": "Smartphones und Tablets",
     "nextTitle": "Als Nächstes",
-    "next1": "3D-Volumenkörper: Lofts und Sweeps entlang von Splines",
+    "next1": "3D-Volumenkörper: Lofts",
     "updated": "Aktualisiert am {date}",
     "contact": "Fehlt Ihnen etwas? Schreiben Sie mir."
   },
@@ -211,7 +211,7 @@
     "q9": "Welche Befehle werden unterstützt?",
     "a9": "{commands, number} Befehle, darunter LINIE, PLINIE, KREIS, BOGEN, ELLIPSE, SCHRAFF, VERSETZ, STUTZEN, ABRUNDEN, REIHE, Bemaßungen, Blöcke und Layer. Die <reference>Befehlsreferenz</reference> listet jeden auf, mit Aliasnamen und erster Eingabeaufforderung.",
     "q10": "Kann es auch 3D?",
-    "a10": "Teilweise. Es erstellt 3D-Volumenkörper — Grundkörper, Extrusionen und Rotationen, Sweeps entlang von Linien, Bögen und Polylinien, Vereinigungen, Differenzen, Schnittmengen, Schnitte, abgerundete und gefaste Kanten, bearbeitete Flächen —, misst ihre Masseneigenschaften und zeigt sie im Orbit, im ViewCube und in schattierten visuellen Stilen. Lofts, Sweeps entlang von Splines, Netze und Rendern fehlen noch.",
+    "a10": "Teilweise. Es erstellt 3D-Volumenkörper — Grundkörper, Extrusionen und Rotationen, Sweeps entlang von Linien, Bögen, Polylinien, Splines und Ellipsen, Vereinigungen, Differenzen, Schnittmengen, Schnitte, abgerundete und gefaste Kanten, bearbeitete Flächen —, misst ihre Masseneigenschaften und zeigt sie im Orbit, im ViewCube und in schattierten visuellen Stilen. Lofts, Netze und Rendern fehlen noch.",
     "q11": "Kann ich damit für meinen AutoCAD-Kurs üben?",
     "a11": "Ja, für die Befehle: Namen, Aliasnamen, Reihenfolge der Eingabeaufforderungen und Optionen folgen AutoCAD, auf Englisch, Spanisch, brasilianischem Portugiesisch, Französisch, Italienisch, Deutsch oder Russisch, und <exercises>die Übungen</exercises> geben Ihnen Zeichnungen zum Bearbeiten, jede Schritt für Schritt gelöst. DWG kann es noch nicht öffnen oder speichern: Was Sie als DWG oder PDF abgeben, braucht noch ein anderes Programm."
   },

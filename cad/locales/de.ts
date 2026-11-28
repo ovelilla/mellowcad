@@ -2442,6 +2442,9 @@ export const de: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "verJüngung"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "AUSwählen",
         "Undo": "Zurück"
@@ -3280,6 +3283,7 @@ export const de: EngineLocale = {
       "extrudeHeightOr": "Höhe der Extrusion angeben oder",
       "extrudeHeightDefaultOr": "Höhe der Extrusion angeben oder",
       "extrudeTaperOr": "Verjüngungswinkel für Extrusion angeben oder",
+      "extrudePathOr": "Extrusionspfad wählen oder",
       "enterExpression": "Ausdruck eingeben",
       "directionStart": "Startpunkt der Richtung angeben",
       "directionEnd": "Endpunkt der Richtung angeben",
@@ -8630,6 +8634,8 @@ export const de: EngineLocale = {
       "sweepPathInvalid": "Die ausgewählte Pfadkurve ist nicht gültig.",
       "sweepPathType": "Pfadobjekt ist kein gültiger Typ.",
       "sweepCoplanar": "Grundlinie ist koplanar mit oder tangential zur Ebene der Profilkurve.",
+      "extrudeAlongPath": "Kann entlang dieses Pfads nicht extrudieren.",
+      "extrudeUnable": "Kann das gewählte Objekt nicht extrudieren.",
       "sweepUnable": [
         "Sweeping von ",
         [
@@ -9542,6 +9548,9 @@ export const de: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "verJüngung"
+      },
       "specifyMovePointOr": {
         "Base point": "BAsispunkt",
         "eXit": "Exit"

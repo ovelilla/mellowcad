@@ -1691,6 +1691,7 @@
       }
     },
     "promptKeywords": {
+      "extrudePathOr": { "Taper": "sZűkítési" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "kiJelölés",
         "Undo": "Vissza"
@@ -2429,6 +2430,7 @@
       "extrudeHeightOr": "Adja meg a kihúzás magasságát, vagy",
       "extrudeHeightDefaultOr": "Adja meg a kihúzás magasságát, vagy",
       "extrudeTaperOr": "Adja meg a kihúzás kúpossági szögét, vagy",
+      "extrudePathOr": "Válasszon kihúzási útvonalgörbét vagy",
       "enterExpression": "Adja meg a kifejezést",
       "directionStart": "Adja meg az irány kezdőpontját",
       "directionEnd": "Adja meg az irány végpontját",
@@ -3341,6 +3343,8 @@
       "sweepPathInvalid": "A kiválasztott útvonalgörbe nem érvényes.",
       "sweepPathType": "Nem érvényes típusú az útvonalobjektum.",
       "sweepCoplanar": "Az útvonalgörbe egy síkban van vagy érintőleges a profilgörbe síkjával.",
+      "extrudeAlongPath": "A kihúzás nem hajtható végre ezen útvonalgörbe mentén.",
+      "extrudeUnable": "A kiválasztott objektum kihúzása nem lehetséges.",
       "sweepUnable": "A {count} kijelölt objektumok nem söpörhetők.",
       "listSweepLength": "    Söprés hossza: {length}",
       "listProfileRotation": " Profilelforgatás: {angle}",
@@ -3665,6 +3669,7 @@
       "SWEEP": { "Base": "Bázispont" }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": { "Taper": "sZűkítési szög" },
       "specifyMovePointOr": { "Base point": "Bázispont", "eXit": "Kilépés" },
       "ucsFaceFlip": { "Xflip": "Xfordít", "Yflip": "Yfordít" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Vissza" },

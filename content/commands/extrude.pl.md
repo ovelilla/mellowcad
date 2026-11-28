@@ -2,7 +2,7 @@
 title: "Polecenie WYCIĄGNIJ (EXTRUDE) w AutoCADzie"
 description: "Jak wyciągnąć kontur 2D w bryłę 3D w AutoCADzie poleceniem WYCIĄGNIJ (EXTRUDE, skrót WYC): wysokość, kierunek, kąt zwężania. Wypróbuj za darmo online."
 figure: "Zamknięta polilinia w kształcie litery L wyciągnięta o 20 w bryłę, potem widziana z południowego wschodu w stylu wizualnym Ukryty."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 Polecenie WYCIĄGNIJ (EXTRUDE) zamienia zamknięte profile 2D w bryły 3D, każdy wyciągnięty prosto ze swojej płaszczyzny na podaną wysokość. Wybierz profile – okręgi, elipsy, zamknięte polilinie lub splajny, regiony – i naciśnij Enter, a potem wpisz wysokość albo pokaż ją punktem; ostatnia wysokość jest domyślną przy następnym uruchomieniu. Każdy profil staje się osobną bryłą, na bieżącej warstwie, i jest wymazywany, jak domyślnie stanowi DELOBJ. Całe polecenie to jeden krok cofania.
@@ -21,7 +21,7 @@ Zamiast wysokości dwa punkty podają kierunek i długość: profile są wyciąg
 
 ### Path
 
-Jest na liście, jak w AutoCADzie, ale nie działa: jej wybór jest odrzucany, a pytanie o wysokość pada ponownie.
+Pyta o ścieżkę – linię, łuk, polilinię, polilinię 3D, elipsę albo splajn – i przeciąga każdy profil wzdłuż niej tam, gdzie profil leży: ścieżka zostaje przeniesiona do profilu bliższym mu końcem, a profil nie jest obracany przodem do niej, więc ścieżka, która odchodzi od profilu ukośnie, daje ukośną bryłę. Ścieżka leżąca w płaszczyźnie profilu dostaje <Message id="sweepCoplanar" /> i polecenie się kończy; tak samo sam profil albo obiekt, który nie jest krzywą. Opcja <Keyword id="Taper" /> pyta o kąt i ponownie o ścieżkę, ale zwężanie wzdłuż ścieżki jeszcze nie działa: dostaje <Message id="extrudeUnable" />. Aby najpierw ustawić profil prostopadle do ścieżki, uruchom polecenie <Command id="SWEEP" />.
 
 ### Taper
 
@@ -33,7 +33,7 @@ Wysokość jako wyrażenie: `2*3` to 6. Na razie tylko arytmetyka.
 
 ## Missing
 
-Ścieżka, czyli przeciągnięcie wzdłuż ścieżki. Tryb powierzchni i profile otwarte, z których AutoCAD robi powierzchnie: obiektów powierzchni jeszcze nie ma. Ściany brył i obszary, które kliknięcie znajduje wewnątrz obiektów, przyjmowane przez polecenie <Command id="PRESSPULL" />. Zwężanie na elipsie, splajnie albo łuku, który spotyka następny segment w narożniku. Parametry i funkcje opcji Wyrażenie. Polecenie <Command id="EXPLODE" /> wyciągniętej bryły o zakrzywionych bokach, którą AutoCAD zamienia w powierzchnie i regiony. Jej uchwyty oraz wysokość i kąt zwężania edytowane w palecie „Właściwości”.
+Zwężanie wzdłuż ścieżki oraz polilinia dopasowana do splajnu jako ścieżka. Tryb powierzchni i profile otwarte, z których AutoCAD robi powierzchnie: obiektów powierzchni jeszcze nie ma. Ściany brył i obszary, które kliknięcie znajduje wewnątrz obiektów, przyjmowane przez polecenie <Command id="PRESSPULL" />. Zwężanie na elipsie, splajnie albo łuku, który spotyka następny segment w narożniku. Parametry i funkcje opcji Wyrażenie. Polecenie <Command id="EXPLODE" /> wyciągniętej bryły o zakrzywionych bokach, którą AutoCAD zamienia w powierzchnie i regiony. Jej uchwyty oraz wysokość i kąt zwężania edytowane w palecie „Właściwości”.
 
 ## Questions
 
@@ -55,4 +55,4 @@ Zrób z niego jeden region: polecenie <Command id="REGION" /> na obrysie i otwor
 
 ### Jak wyciągnąć wzdłuż ścieżki?
 
-Na razie się nie da: opcja <Keyword id="Path" /> jest na liście, ale jest odrzucana, a polecenia SKOS nie ma. Opcja <Keyword id="Direction" /> wyciąga wzdłuż prostej między dwoma punktami.
+Wybierz opcję <Keyword id="Path" /> przy monicie o wysokość i wskaż ścieżkę: profil zostaje przeciągnięty wzdłuż niej z miejsca, w którym leży, ukośnie, jeśli ścieżka odchodzi od niego ukośnie. Polecenie <Command id="SWEEP" /> robi to samo, ale najpierw ustawia profil prostopadle do ścieżki, a do tego dodaje skalę i skręt.

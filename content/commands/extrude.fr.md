@@ -2,7 +2,7 @@
 title: "Commande EXTRUSION (EXTRUDE) dans AutoCAD"
 description: "Comment EXTRUSION (EXTRUDE, alias ES) d'AutoCAD en français fait d'un profil 2D fermé un solide 3D, invite par invite : hauteur, Direction, angle d'extrusion."
 figure: "Une polyligne fermée en L extrudée de 20 en un solide, puis vue du sud-est dans le style visuel Masqué."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 EXTRUSION (EXTRUDE) transforme des profils 2D fermés en solides 3D, chacun tiré tout droit hors de son plan sur la hauteur que vous donnez. Sélectionnez les profils (cercles, ellipses, polylignes ou splines fermées, régions) et appuyez sur Entrée, puis tapez la hauteur ou montrez-la d'un point ; la dernière hauteur devient la valeur par défaut de la fois suivante. Chaque profil devient un solide à part, sur le calque courant, et il est effacé, comme le veut DELOBJ par défaut. La commande entière est une seule étape, qu'Annuler défait.
@@ -21,7 +21,7 @@ Au lieu d'une hauteur, deux points donnent la direction et la longueur : les pr
 
 ### Path
 
-Proposé, comme dans AutoCAD, mais pas encore disponible : le choisir est refusé, et la hauteur est redemandée.
+Demande un chemin (une ligne, un arc, une polyligne, une polyligne 3D, une ellipse ou une spline) et balaye chaque profil le long de celui-ci là où se trouve le profil : le chemin est amené jusqu'au profil par son extrémité la plus proche, et le profil n'est pas tourné pour lui faire face, si bien qu'un chemin qui quitte le profil de biais donne un solide incliné. Un chemin couché dans le plan du profil reçoit <Message id="sweepCoplanar" />, et la commande se termine ; de même pour le profil lui-même, ou pour un objet qui n'est pas une courbe. <Keyword id="Taper" /> redemande l'angle puis le chemin, mais un angle d'extrusion le long d'un chemin n'est pas encore disponible : il reçoit <Message id="extrudeUnable" />. Pour d'abord placer le profil perpendiculairement au chemin, lancez <Command id="SWEEP" />.
 
 ### Taper
 
@@ -33,7 +33,7 @@ La hauteur sous forme d'expression : `2*3` vaut 6. Seulement l'arithmétique, p
 
 ## Missing
 
-L'option <Keyword id="Path" />, le balayage le long d'un chemin. Le mode <Keyword id="SUrface" /> et les profils ouverts, dont AutoCAD fait des surfaces : il n'y a pas encore de surfaces. Les faces des solides et les zones qu'un clic trouve à l'intérieur d'objets, que prend <Command id="PRESSPULL" />. Un angle d'extrusion sur une ellipse, une spline, ou un arc qui rejoint le segment suivant en angle vif. Les paramètres et fonctions de l'option <Keyword id="Expression" />. <Command id="EXPLODE" /> d'un solide extrudé à côtés courbes, qu'AutoCAD transforme en surfaces et en régions. Ses poignées, et sa hauteur et son angle d'extrusion modifiés dans la palette Propriétés.
+Un angle d'extrusion le long d'un chemin, et une polyligne lissée en spline comme chemin. Le mode <Keyword id="SUrface" /> et les profils ouverts, dont AutoCAD fait des surfaces : il n'y a pas encore de surfaces. Les faces des solides et les zones qu'un clic trouve à l'intérieur d'objets, que prend <Command id="PRESSPULL" />. Un angle d'extrusion sur une ellipse, une spline, ou un arc qui rejoint le segment suivant en angle vif. Les paramètres et fonctions de l'option <Keyword id="Expression" />. <Command id="EXPLODE" /> d'un solide extrudé à côtés courbes, qu'AutoCAD transforme en surfaces et en régions. Ses poignées, et sa hauteur et son angle d'extrusion modifiés dans la palette Propriétés.
 
 ## Questions
 
@@ -55,4 +55,4 @@ Faites-en une seule région : <Command id="REGION" /> sur le contour et le trou
 
 ### Comment extruder le long d'un chemin ?
 
-Pas encore : <Keyword id="Path" /> est proposé, mais refusé, et BALAYAGE (SWEEP) n'existe pas. <Keyword id="Direction" /> extrude le long de la droite qui joint deux points.
+Choisissez <Keyword id="Path" /> à l'invite de la hauteur et désignez le chemin : le profil est balayé le long de celui-ci depuis là où il se trouve, incliné si le chemin le quitte de biais. <Command id="SWEEP" /> fait de même, mais place d'abord le profil perpendiculairement au chemin, et ajoute une échelle et une torsion.

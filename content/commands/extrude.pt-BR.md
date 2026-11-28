@@ -2,7 +2,7 @@
 title: "Comando EXTRUDE (EXTRUSAO) no AutoCAD"
 description: "Como funciona o EXTRUDE do AutoCAD em português, EXTRUSAO (alias EX): a extrusão de um perfil 2D fechado em sólido 3D, Direção e COnicidade. Experimente grátis."
 figure: "Uma polilinha fechada em forma de L extrudada 20 até virar um sólido, vista depois do sudeste no estilo visual Oculto."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 O EXTRUDE, EXTRUSAO no AutoCAD em português, transforma perfis 2D fechados em sólidos 3D: puxa cada um em linha reta para fora do seu plano, na altura que você dá. Selecione os perfis — círculos, elipses, polilinhas ou splines fechadas, regiões — e pressione Enter; depois digite a altura ou indique-a com um ponto. A última altura é o padrão da execução seguinte. Cada perfil vira um sólido próprio, na camada atual, e é apagado, como DELOBJ diz por padrão. O comando inteiro é um passo que o Desfazer reverte.
@@ -21,7 +21,7 @@ Em vez de uma altura, dois pontos dão a direção e o comprimento: os perfis s�
 
 ### Path
 
-Listado, como no AutoCAD, mas não implementado: escolhê-lo é recusado, e a altura é pedida de novo.
+Pede um caminho — uma linha, um arco, uma polilinha, uma polilinha 3D, uma elipse ou uma spline — e varre cada perfil ao longo dele onde o perfil está: o caminho é levado até o perfil pela extremidade mais próxima dele, e o perfil não é girado para ficar de frente para ele, então um caminho que sai do perfil enviesado gera um sólido inclinado. Um caminho contido no plano do perfil recebe <Message id="sweepCoplanar" />, e o comando termina; o mesmo acontece com o próprio perfil ou com um objeto que não é uma curva. <Keyword id="Taper" /> pede o ângulo e o caminho de novo, mas a conicidade ao longo de um caminho ainda não foi implementada: recebe <Message id="extrudeUnable" />. Para deixar antes o perfil perpendicular ao caminho, execute o <Command id="SWEEP" />.
 
 ### Taper
 
@@ -33,7 +33,7 @@ A altura como expressão: `2*3` é 6. Por enquanto, só aritmética.
 
 ## Missing
 
-<Keyword id="Path" />, a varredura ao longo de um caminho. O modo <Keyword id="SUrface" /> e os perfis abertos, dos quais o AutoCAD faz superfícies: ainda não há objetos de superfície. As faces de sólidos e as áreas que um clique encontra dentro de objetos, que o <Command id="PRESSPULL" /> aceita. A conicidade numa elipse, numa spline ou num arco que encontra o segmento seguinte num canto. Os parâmetros e as funções de <Keyword id="Expression" />. O <Command id="EXPLODE" /> de um sólido extrudado com lados curvos, que o AutoCAD transforma em superfícies e regiões. Suas alças, e a altura e o ângulo de conicidade editados na paleta Propriedades.
+A conicidade ao longo de um caminho, e uma polilinha ajustada por spline como caminho. O modo <Keyword id="SUrface" /> e os perfis abertos, dos quais o AutoCAD faz superfícies: ainda não há objetos de superfície. As faces de sólidos e as áreas que um clique encontra dentro de objetos, que o <Command id="PRESSPULL" /> aceita. A conicidade numa elipse, numa spline ou num arco que encontra o segmento seguinte num canto. Os parâmetros e as funções de <Keyword id="Expression" />. O <Command id="EXPLODE" /> de um sólido extrudado com lados curvos, que o AutoCAD transforma em superfícies e regiões. Suas alças, e a altura e o ângulo de conicidade editados na paleta Propriedades.
 
 ## Questions
 
@@ -55,4 +55,4 @@ Faça dela uma só região: <Command id="REGION" /> no contorno e no furo, depoi
 
 ### Como fazer extrusão ao longo de um caminho?
 
-Ainda não dá: <Keyword id="Path" /> aparece, mas é recusado, e a varredura ainda não existe. <Keyword id="Direction" /> faz a extrusão ao longo da linha reta entre dois pontos.
+Escolha <Keyword id="Path" /> no prompt da altura e selecione o caminho: o perfil é varrido ao longo dele a partir de onde está, inclinado se o caminho sair dele enviesado. O <Command id="SWEEP" /> faz o mesmo, mas antes deixa o perfil perpendicular ao caminho, e acrescenta uma escala e uma torção.

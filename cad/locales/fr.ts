@@ -2447,6 +2447,9 @@ export const fr: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "Angle"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "cHoisir",
         "Undo": "annUler"
@@ -3284,6 +3287,7 @@ export const fr: EngineLocale = {
       "extrudeHeightOr": "Spécifiez la hauteur de l'extrusion ou",
       "extrudeHeightDefaultOr": "Spécifiez la hauteur de l'extrusion ou",
       "extrudeTaperOr": "Spécifiez l'angle d'extrusion ou",
+      "extrudePathOr": "Sélectionnez le chemin d'extrusion ou",
       "enterExpression": "Entrez l'expression",
       "directionStart": "Spécifiez le point de départ de la direction",
       "directionEnd": "Spécifiez l'extrémité de la direction",
@@ -8636,6 +8640,8 @@ export const fr: EngineLocale = {
       "sweepPathInvalid": "La courbe de la trajectoire sélectionnée n'est pas correcte.",
       "sweepPathType": "L'objet du chemin n'est pas d'un type valide.",
       "sweepCoplanar": "La courbe de la trajectoire est co-planaire ou tangente par rapport au plan de la courbe du profil.",
+      "extrudeAlongPath": "Ne peut pas extruder le long de ce chemin.",
+      "extrudeUnable": "Impossible d'extruder l'objet sélectionné.",
       "sweepUnable": [
         "Impossible de balayer les ",
         [
@@ -9552,6 +9558,9 @@ export const fr: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "Angle d'extrusion"
+      },
       "specifyMovePointOr": {
         "Base point": "point de Base",
         "eXit": "Quitter"

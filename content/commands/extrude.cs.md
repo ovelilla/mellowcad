@@ -2,7 +2,7 @@
 title: "Příkaz VYTÁHNI (EXTRUDE) v AutoCADu"
 description: "Jak v AutoCADu vytáhnout 2D profil do 3D tělesa příkazem VYTÁHNI (EXTRUDE, zkratka VYT): výška, směr, úhel zešikmení. Vyzkoušejte zdarma online."
 figure: "Uzavřená křivka ve tvaru písmene L vytažená o 20 do tělesa, pak viděná od jihovýchodu ve vizuálním stylu Skrytý."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 Příkaz VYTÁHNI (EXTRUDE) mění uzavřené 2D profily v 3D tělesa, každý vytažený kolmo ze své roviny do zadané výšky. Vyberte profily – kružnice, elipsy, uzavřené křivky nebo spline, oblasti – a stiskněte Enter, pak zadejte výšku nebo ji ukažte bodem; poslední výška je výchozí při dalším spuštění. Každý profil se stane samostatným tělesem v aktuální hladině a vymaže se, jak ve výchozím nastavení určuje DELOBJ. Celý příkaz je jeden krok, který lze vrátit zpět.
@@ -21,7 +21,7 @@ Místo výšky určí směr a délku dva body: profily se vytáhnou podél této
 
 ### Path
 
-V seznamu je, jako v AutoCADu, ale nefunguje: její volba se odmítne a otázka na výšku se zopakuje.
+Zeptá se na trajektorii – úsečku, oblouk, křivku, 3D křivku, elipsu nebo spline – a táhne každý profil po ní tam, kde profil leží: trajektorie se k profilu přenese svým bližším koncem a profil se k ní nenatočí, takže trajektorie, která od profilu vychází šikmo, vytvoří šikmé těleso. Trajektorie ležící v rovině profilu dostane <Message id="sweepCoplanar" /> a příkaz skončí; stejně tak samotný profil nebo objekt, který není čarou. <Keyword id="Taper" /> se znovu zeptá na úhel a na trajektorii, ale zešikmení po trajektorii zatím nefunguje: dostane <Message id="extrudeUnable" />. Chcete-li profil nejdřív natočit kolmo k trajektorii, spusťte <Command id="SWEEP" />.
 
 ### Taper
 
@@ -33,7 +33,7 @@ Výška jako výraz: `2*3` je 6. Zatím jen aritmetika.
 
 ## Missing
 
-Trajektorie, tažení po trajektorii. Režim povrchu a otevřené profily, ze kterých AutoCAD vytváří povrchy: povrchové objekty zatím nejsou. Plochy těles a oblasti, které kliknutí najde uvnitř objektů, jež přijímá příkaz <Command id="PRESSPULL" />. Zešikmení na elipse, spline nebo oblouku, který na další segment navazuje v rohu. Parametry a funkce možnosti Výraz. Příkaz <Command id="EXPLODE" /> vytaženého tělesa se zakřivenými boky, které AutoCAD rozloží na povrchy a oblasti. Jeho uzly a výška a úhel zešikmení upravované v paletě Vlastnosti.
+Zešikmení po trajektorii a křivka vyhlazená na spline jako trajektorie. Režim povrchu a otevřené profily, ze kterých AutoCAD vytváří povrchy: povrchové objekty zatím nejsou. Plochy těles a oblasti, které kliknutí najde uvnitř objektů, jež přijímá příkaz <Command id="PRESSPULL" />. Zešikmení na elipse, spline nebo oblouku, který na další segment navazuje v rohu. Parametry a funkce možnosti Výraz. Příkaz <Command id="EXPLODE" /> vytaženého tělesa se zakřivenými boky, které AutoCAD rozloží na povrchy a oblasti. Jeho uzly a výška a úhel zešikmení upravované v paletě Vlastnosti.
 
 ## Questions
 
@@ -55,4 +55,4 @@ Udělejte z něj jednu oblast: příkaz <Command id="REGION" /> na obrys a otvor
 
 ### Jak vytáhnout po trajektorii?
 
-Zatím nelze: <Keyword id="Path" /> je v seznamu, ale odmítne se, a příkaz TAŽENÍ zatím není. <Keyword id="Direction" /> vytáhne podél přímky mezi dvěma body.
+Na výzvu k výšce zvolte <Keyword id="Path" /> a vyberte trajektorii: profil se po ní táhne z místa, kde leží, šikmo, pokud z něj trajektorie vychází šikmo. <Command id="SWEEP" /> dělá totéž, ale profil nejdřív natočí kolmo k trajektorii a přidává měřítko a zkroucení.

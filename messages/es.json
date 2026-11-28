@@ -130,7 +130,7 @@
     "conceptualAlt": "El mismo sólido en Conceptual: sus caras sombreadas en tonos cálidos hacia la luz y fríos lejos de ella, con las aristas por encima.",
     "todayTitle": "Ya funciona",
     "notYetTitle": "Todavía no",
-    "notYet": "Solevaciones, barridos a lo largo de splines y hélices, mallas y renderizado."
+    "notYet": "Solevaciones, barridos a lo largo de hélices, mallas y renderizado."
   },
   "LocalFirst": {
     "label": "04 · Gratis y privado",
@@ -182,10 +182,10 @@
     "notYet1": "Archivos DWG",
     "notYet2": "Impresión y PDF",
     "notYet3": "Presentaciones y espacio papel",
-    "notYet4": "Solevaciones, barridos a lo largo de splines, mallas y renderizado en 3D",
+    "notYet4": "Solevaciones, mallas y renderizado en 3D",
     "notYet5": "Móviles y tabletas",
     "nextTitle": "Lo siguiente",
-    "next1": "Sólidos 3D: solevaciones y barridos a lo largo de splines",
+    "next1": "Sólidos 3D: solevaciones",
     "updated": "Actualizado el {date}",
     "contact": "¿Echas algo en falta? Cuéntamelo."
   },
@@ -211,7 +211,7 @@
     "q9": "¿Qué comandos incluye?",
     "a9": "{commands, number} comandos, entre ellos LINEA, POL, CIRCULO, ARCO, ELIPSE, SOMBREA, DESFASE, RECORTA, EMPALME, MATRIZ, las cotas, los bloques y las capas. La <reference>referencia de comandos</reference> los recoge todos, con sus alias y su primera solicitud.",
     "q10": "¿Sirve para 3D?",
-    "a10": "En parte. Construye sólidos 3D —primitivas, extrusiones y revoluciones, barridos a lo largo de líneas, arcos y polilíneas, uniones, diferencias e intersecciones, cortes y secciones, aristas empalmadas y achaflanadas, caras editadas—, calcula sus propiedades físicas y los muestra en órbita, desde el ViewCube y con estilos visuales sombreados. Todavía no hay solevaciones, barridos a lo largo de splines, mallas ni renderizado.",
+    "a10": "En parte. Construye sólidos 3D —primitivas, extrusiones y revoluciones, barridos a lo largo de líneas, arcos, polilíneas, splines y elipses, uniones, diferencias e intersecciones, cortes y secciones, aristas empalmadas y achaflanadas, caras editadas—, calcula sus propiedades físicas y los muestra en órbita, desde el ViewCube y con estilos visuales sombreados. Todavía no hay solevaciones, mallas ni renderizado.",
     "q11": "¿Puedo usarlo para practicar para mi clase de AutoCAD?",
     "a11": "Sí, para los comandos: sus nombres y alias, el orden de sus solicitudes y sus opciones siguen a AutoCAD, en inglés, español, portugués de Brasil, francés, italiano, alemán o ruso, y los <exercises>ejercicios para practicar</exercises> te dan planos con los que trabajar, cada uno resuelto paso a paso. Aún no abre ni guarda archivos DWG, así que lo que entregues en DWG o PDF todavía necesita otro programa."
   },

@@ -2104,6 +2104,21 @@ ID_Extrude2): `_extrude`, no MOde answered, U `EXTRUDE GROUP`; 3D Modeling's `^C
 _SO;` (ID_Extrude, p400: MOde answered `_MO` and `_SO` on the prompt's line, Enter afterwards the
 bare EXTRUDE) is the tool's own, for the day that workspace's Home is built.
 
+Path asks `Select extrusion path or [Taper angle]:` (22301; es `Seleccione trayectoria de extrusión
+o [ángulo Inclinación]`, the Taper keyword the path prompt's own in fr `Angle`, de `verJüngung`, cs
+`ZEšikmení`, hu `sZűkítési`, listed ru `Угол сужения`: s119's trace), a single object's pick with
+the modes (`*Invalid selection*` for FOO, s115), and sweeps each profile along it as SWEEP does
+unaligned, where the profile lies: the path carried to the profile's base from its end nearer it,
+whatever the pick (s100, s112), slanted where it leaves the profile askew (x12: 100.5310; s101 along
+a 3D spline: 604.9497), a solid of `Solid type = Sweep` with SWEEP's LIST and palette (x12), DELOBJ
+2 and 3 erasing the path too (s112). What it cannot take ends the command, said: the profile itself
+`Profile curve may not be selected as path curve.` (s116), what is no curve `Cannot extrude along
+this path.` (22248, s117), an XLINE or a RAY `Path object is not a valid type.` first (s118), a path
+along the profile's plane `Path curve is coplanar with or tangent to the plane of the profile curve.`
+and `Unable to extrude the selected object.` (22252, s97, s98); Enter ends it, nothing made (s115).
+Its Taper angle asks `Specify angle of taper for extrusion or [Expression] <0>:` and the path again
+(s115).
+
 The object, a 3D solid (file version 47), as ACIS builds it (x01, x09's MPDUMP): a side face for
 each edge, from the profile's last edge back (p316, p319: −X, +Y, +X, −Y for `RECTANG 0,0 10,20`;
 x08: a hole's wall before its outline's), collinear segments and arcs of one circle or ellipse
@@ -2124,8 +2139,11 @@ region's are other: p329, p311); the palette's Solid type `Extrusion`, `Height` 
 as BOX does, MOVE, ROTATE, SCALE and MIRROR keeping its history (p310); with planar sides it
 explodes into a region of each face in that order (p316, p319).
 
-**Missing:** Path, which sweeps the profile along a path (x12's `Solid type = Sweep`, SWEEP's
-solid, phase 7), refused as an option not built; SUrface and the open profiles AutoCAD makes a
+**Missing:** a taper along the path, which AutoCAD drafts the profile by (s115: a circle's cone closing
+at 28.3564 of a path of 30, 742.3691), refused as `Unable to extrude the selected object.`; a path
+whose two ends lie as far from the profile (x12's arc ran from its end, this from its start:
+**unverified**); several profiles along one path, each carried its own way here (**unverified**);
+what SWEEP lacks of its paths (a spline-fit polyline, Bank, which Path never asks); SUrface and the open profiles AutoCAD makes a
 surface of (x02's EXTRUDEDSURFACE: this engine has no surface object), refused and sifted out; the
 faces of solids and the areas a click inside bounded objects finds (Ctrl+click, PRESSPULL's); a
 taper on an ellipse, a spline or an arc meeting its neighbour at a corner, whose edges are conics

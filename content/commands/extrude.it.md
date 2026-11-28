@@ -2,7 +2,7 @@
 title: "Comando ESTRUDI (EXTRUDE) in AutoCAD"
 description: "Come funziona ESTRUDI (EXTRUDE, alias EU) di AutoCAD in italiano: da un profilo 2D chiuso a un solido 3D, con altezza, Direzione e Rastremazione. Provalo."
 figure: "Una polilinea chiusa a L estrusa di 20 in un solido, poi vista da sud-est nello stile di visualizzazione Nascosto."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 ESTRUDI (EXTRUDE in inglese) trasforma profili 2D chiusi in solidi 3D, ciascuno tirato dritto fuori dal suo piano per l'altezza che indichi. Seleziona i profili, cerchi, ellissi, polilinee o spline chiuse, regioni, e premi Invio, poi digita l'altezza o indicala con un punto; l'ultima altezza è il valore predefinito della volta successiva. Ogni profilo diventa un solido a sé, sul layer corrente, e viene cancellato, come stabilisce DELOBJ per impostazione predefinita. L'intero comando è un solo passo che Annulla ripristina.
@@ -21,7 +21,7 @@ Al posto di un'altezza, due punti danno la direzione e la lunghezza: i profili v
 
 ### Path
 
-Elencata, come in AutoCAD, ma non realizzata: se la scegli, viene rifiutata e l'altezza viene chiesta di nuovo.
+Chiede una traiettoria — una linea, un arco, una polilinea, una polilinea 3D, un'ellisse o una spline — ed esegue lo sweep di ogni profilo lungo di essa dove il profilo si trova: la traiettoria viene portata al profilo dalla sua estremità più vicina, e il profilo non viene ruotato per mettersi di fronte a essa, quindi una traiettoria che lascia il profilo di sbieco crea un solido inclinato. Una traiettoria che giace nel piano del profilo riceve <Message id="sweepCoplanar" /> e il comando termina; lo stesso vale per il profilo stesso o per un oggetto che non è una curva. <Keyword id="Taper" /> chiede di nuovo l'angolo e la traiettoria, ma una rastremazione lungo una traiettoria non è ancora realizzata: riceve <Message id="extrudeUnable" />. Per mettere prima il profilo perpendicolare alla traiettoria, esegui <Command id="SWEEP" />.
 
 ### Taper
 
@@ -33,7 +33,7 @@ L'altezza come espressione: `2*3` fa 6. Per ora solo aritmetica.
 
 ## Missing
 
-Path, lo sweep lungo una traiettoria. La modalità SUrface e i profili aperti, di cui AutoCAD fa superfici: non esistono ancora oggetti superficie. Le facce dei solidi e le aree che un clic trova dentro gli oggetti, di cui si occupa <Command id="PRESSPULL" />. Una rastremazione su un'ellisse, una spline o un arco che incontra il segmento successivo in uno spigolo. I parametri e le funzioni di Expression. <Command id="EXPLODE" /> di un solido estruso con lati curvi, che AutoCAD trasforma in superfici e regioni. I suoi grip, e la sua altezza e il suo angolo di rastremazione modificati nella tavolozza Proprietà.
+Una rastremazione lungo una traiettoria, e una polilinea di adattamento spline come traiettoria. La modalità SUrface e i profili aperti, di cui AutoCAD fa superfici: non esistono ancora oggetti superficie. Le facce dei solidi e le aree che un clic trova dentro gli oggetti, di cui si occupa <Command id="PRESSPULL" />. Una rastremazione su un'ellisse, una spline o un arco che incontra il segmento successivo in uno spigolo. I parametri e le funzioni di Expression. <Command id="EXPLODE" /> di un solido estruso con lati curvi, che AutoCAD trasforma in superfici e regioni. I suoi grip, e la sua altezza e il suo angolo di rastremazione modificati nella tavolozza Proprietà.
 
 ## Questions
 
@@ -55,4 +55,4 @@ Ricavane una sola regione: <Command id="REGION" /> sul contorno e sul foro, poi 
 
 ### Come si estrude lungo una traiettoria?
 
-Non ancora: <Keyword id="Path" /> è elencata ma rifiutata, e SWEEP non esiste. <Keyword id="Direction" /> estrude lungo la retta tra due punti.
+Scegli <Keyword id="Path" /> alla richiesta dell'altezza e seleziona la traiettoria: viene eseguito lo sweep del profilo lungo di essa da dove si trova, inclinato se la traiettoria lo lascia di sbieco. <Command id="SWEEP" /> fa lo stesso, ma prima mette il profilo perpendicolare alla traiettoria, e aggiunge una scala e una torsione.

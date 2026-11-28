@@ -1722,6 +1722,9 @@ declare const source: {
       }
     }
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": string
+      }
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": string
         "Undo": string
@@ -2464,6 +2467,7 @@ declare const source: {
       "extrudeHeightOr": string
       "extrudeHeightDefaultOr": string
       "extrudeTaperOr": string
+      "extrudePathOr": string
       "enterExpression": string
       "directionStart": string
       "directionEnd": string
@@ -3376,6 +3380,8 @@ declare const source: {
       "sweepPathInvalid": string
       "sweepPathType": string
       "sweepCoplanar": string
+      "extrudeAlongPath": string
+      "extrudeUnable": string
       "sweepUnable": string
       "listSweepLength": string
       "listProfileRotation": string
@@ -3702,6 +3708,9 @@ declare const source: {
       }
     }
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": string
+      }
       "specifyMovePointOr": {
         "Base point": string
         "eXit": string

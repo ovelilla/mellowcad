@@ -4,7 +4,7 @@ metaTitle: "EXTRUDE in AutoCAD: command, taper and alias"
 description: "How AutoCAD's EXTRUDE (EXT) turns a closed 2D profile into a 3D solid, prompt by prompt: the height, Direction, Taper angle. Try it free in your browser."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"What is the shortcut for EXTRUDE in AutoCAD?","answer":"EXT, then Enter or Space. The full name works too, and _EXTRUDE in any language of AutoCAD."},{"question":"How do I extrude a 2D drawing into 3D?","answer":"Draw the outline as one closed object — a closed polyline, a circle, or a region — run EXTRUDE, select it, press Enter and type the height. From above, a solid looks like its outline: turn the view with the ViewCube, or -VIEW and SEIso, to see it in 3D."},{"question":"Why does EXTRUDE not make a solid?","answer":"The profile is open, or crosses itself. A line, an arc or an open polyline makes a surface in AutoCAD, and MellowCAD has none yet: EXTRUDE says “Cannot sweep or extrude an object of this type.” and removes them from the selection; a profile that crosses itself gets “Cannot sweep or extrude a self-intersecting curve.”, and is removed too. Join the pieces with JOIN, make a region of them with REGION, or click inside them with PRESSPULL."},{"question":"How do I extrude a shape with a hole?","answer":"Make one region of it: REGION on the outline and the hole, then SUBTRACT the hole's region from the outline's. Extrude that region, and the hole runs through the solid. Or run PRESSPULL and click between the outline and the hole."},{"question":"How do I extrude along a path?","answer":"Not yet: Path is listed but refused, and SWEEP is not built. Direction extrudes along the straight line between two points."}]
+faq: [{"question":"What is the shortcut for EXTRUDE in AutoCAD?","answer":"EXT, then Enter or Space. The full name works too, and _EXTRUDE in any language of AutoCAD."},{"question":"How do I extrude a 2D drawing into 3D?","answer":"Draw the outline as one closed object — a closed polyline, a circle, or a region — run EXTRUDE, select it, press Enter and type the height. From above, a solid looks like its outline: turn the view with the ViewCube, or -VIEW and SEIso, to see it in 3D."},{"question":"Why does EXTRUDE not make a solid?","answer":"The profile is open, or crosses itself. A line, an arc or an open polyline makes a surface in AutoCAD, and MellowCAD has none yet: EXTRUDE says “Cannot sweep or extrude an object of this type.” and removes them from the selection; a profile that crosses itself gets “Cannot sweep or extrude a self-intersecting curve.”, and is removed too. Join the pieces with JOIN, make a region of them with REGION, or click inside them with PRESSPULL."},{"question":"How do I extrude a shape with a hole?","answer":"Make one region of it: REGION on the outline and the hole, then SUBTRACT the hole's region from the outline's. Extrude that region, and the hole runs through the solid. Or run PRESSPULL and click between the outline and the hole."},{"question":"How do I extrude along a path?","answer":"Choose Path at the height's prompt and pick the path: the profile is swept along it from where it lies, slanted if the path leaves it askew. SWEEP does the same but turns the profile square to the path first, and adds a scale and a twist."}]
 ---
 
 EXTRUDE turns closed 2D profiles into 3D solids, each pulled straight out of its plane by the height you give. Select the profiles — circles, ellipses, closed polylines or splines, regions — and press Enter, then type the height or show it with a point; the last height is the next run's default. Each profile becomes a solid of its own, on the current layer, and is erased, as DELOBJ says by default. The whole command is one step that Undo takes back.
@@ -34,7 +34,7 @@ Instead of a height, two points give the direction and the length: the profiles 
 
 ### `Path` (`P`) [#path]
 
-Listed, as in AutoCAD, but not built: choosing it is refused, and the height is asked again.
+Asks for a path — a line, an arc, a polyline, a 3D polyline, an ellipse or a spline — and sweeps each profile along it where the profile lies: the path is carried to the profile from its end nearer it, and the profile is not turned to face it, so a path leaving the profile askew makes a slanted solid. A path lying in the profile's plane gets `Path curve is coplanar with or tangent to the plane of the profile curve.`, and the command ends; so does the profile itself, or an object that is no curve. `Taper` asks the angle and the path again, but a taper along a path is not built yet: it gets `Unable to extrude the selected object.`. To turn the profile square to the path first, run `SWEEP`.
 
 ### `Taper angle` (`T`) [#taper]
 
@@ -46,7 +46,7 @@ The height as an expression: `2*3` is 6. Only arithmetic so far.
 
 ## What it does not do yet [#missing]
 
-Path, the sweep along a path. SUrface mode and open profiles, which AutoCAD makes surfaces of: there are no surface objects yet. The faces of solids and the areas a click finds inside objects, which [`PRESSPULL`](/docs/commands/presspull) takes. A taper on an ellipse, a spline, or an arc meeting the next segment at a corner. Expression's parameters and functions. [`EXPLODE`](/docs/commands/explode) of an extruded solid with curved sides, which AutoCAD turns into surfaces and regions. Its grips, and its height and taper angle edited in the Properties palette.
+A taper along a path, and a spline-fit polyline as the path. SUrface mode and open profiles, which AutoCAD makes surfaces of: there are no surface objects yet. The faces of solids and the areas a click finds inside objects, which [`PRESSPULL`](/docs/commands/presspull) takes. A taper on an ellipse, a spline, or an arc meeting the next segment at a corner. Expression's parameters and functions. [`EXPLODE`](/docs/commands/explode) of an extruded solid with curved sides, which AutoCAD turns into surfaces and regions. Its grips, and its height and taper angle edited in the Properties palette.
 
 [What it does and still lacks, in detail (in English)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#extrude--ext--es-extrusion--ext--pt-br-extrusao--ex--fr-extrusion--es--it-estrudi--eu--de-extrusion--ex--ru-выдавить--выд--pl-wyciągnij--wyc--cs-vytáhni--vyt--hu-kihúz--kh)
 
@@ -70,7 +70,7 @@ Make one region of it: [`REGION`](/docs/commands/region) on the outline and the 
 
 ### How do I extrude along a path?
 
-Not yet: `Path` is listed but refused, and SWEEP is not built. `Direction` extrudes along the straight line between two points.
+Choose `Path` at the height's prompt and pick the path: the profile is swept along it from where it lies, slanted if the path leaves it askew. `SWEEP` does the same but turns the profile square to the path first, and adds a scale and a twist.
 
 ## Practise it [#practice]
 

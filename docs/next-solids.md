@@ -1,8 +1,9 @@
 # Sólidos 3D con núcleo propio — brief
 
 > **Estado:** la fase 7 (SWEEP, LOFT) está investigada y planeada en cinco entregas, 7a a 7e
-> (27/11/2026, §4); la 7a, SWEEP sobre las superficies que ya hay, está hecha (28/11/2026); lo
-> siguiente es la 7b, la superficie de barrido general. Las fases 1 a 6, hechas (la 6c el
+> (27/11/2026, §4); la 7a, SWEEP sobre las superficies que ya hay, y la 7b, la superficie de
+> barrido general con SWEEP por splines, elipses y polilíneas 3D, Scale, Twist y EXTRUDE Path, están
+> hechas (28/11/2026); lo siguiente es la 7c, LOFT. Las fases 1 a 6, hechas (la 6c el
 > 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -275,6 +276,35 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      (subdivisión y Newton), la clasificación punto–sólido, MASSPROP por cuadratura de Gauss sobre
      el dominio recortado, las transformaciones y el fichero. Con ella, SWEEP por splines,
      polilíneas 3D y elipses, Scale y Twist, y EXTRUDE Path.
+     **Hecha** (28/11/2026): la superficie `sweep` del B-rep y la arista `swept` (la trayectoria de
+     un punto del perfil) en `cad/geometry/railSweeps.ts`, exactas: el perfil llevado por el marco
+     del recorrido (girado en su plano; de rotación mínima en el espacio, integrado por RK4 con el
+     giro de la tangente acotado a 1/256 rad por paso), escalado y torcido linealmente en el
+     parámetro del recorrido; su evaluación y derivadas, la inversión (Gauss–Newton desde una
+     rejilla guardada), el nivel, la malla, las isolíneas, el contorno de Hidden, los cortes de un
+     rayo (Newton desde los triángulos de la rejilla), la clasificación punto–sólido, MASSPROP por
+     Gauss sobre el dominio, las transformaciones, la caja y el fichero (versión 67); las
+     booleanas contra ellas dicen `unsupported` enseguida (7d). Con ella, SWEEP por splines,
+     elipses y arcos elípticos, polilíneas 3D (las de la 7a, a inglete en el espacio), cadenas
+     tangentes con Scale y Twist y un perfil sin alinear a lo largo de un arco, y EXTRUDE Path,
+     contrastados con la consola (sweep/s79–s119). Lo cerrado antes de construir: sin Bank el marco
+     en el espacio es el de rotación mínima (s83, s87), y la regla de la 7a vale con la tangente en
+     3D; Bank no cambia nada en una polilínea 3D (s80) y a lo largo de una curva en el espacio sigue
+     una ley no identificada (s84, s86, s88: a Missing); Scale y Twist son lineales en el parámetro
+     del recorrido (s91, s99), por longitud en una cadena (s92), y AutoCAD los rehúsa con una
+     esquina (s89, s90); el Twist pasa de una vuelta (s94) y LIST lo escribe módulo 360; Reference
+     no admite 0; la palabra `On` de Bank en los nueve idiomas (s111); s05 da 1221.8824 por la
+     longitud aproximada de ACIS (97.2344), la exacta 1221.8813 (s114); EXTRUDE Path no alinea el
+     perfil y lleva el recorrido a su base desde su extremo más cercano (x12, s100, s112), con sus
+     propias negativas, que acaban el comando (s116–s118), y su Taper angle hace un ahusamiento a
+     lo largo del recorrido (s115: a Missing); Window toma el extremo como Last y Fence el de su
+     cruce (s102, s103); una RAY es `Path object is not a valid type.` (s105); un Base point fuera
+     del plano se proyecta (s106); DELOBJ conserva un perfil que falló (s108). Lo que falta, en sus
+     entradas de `draw.md`: la polilínea ajustada a spline (s113: 867.8850, sin explicar), la hélice
+     (no hay HELIX; la consola se cuelga en su altura), Bank en el espacio, el ahusamiento por
+     recorrido, s78 (la superficie general no hace esquinas), los pesos de tres perfiles (s107) y
+     las booleanas, SLICE y SECTION contra estas caras (7d). Con ella, la revolución de un tramo de arco
+     toma solo un perfil en un plano que contiene el eje; uno a su lado va al barrido general.
    - **7c — LOFT** sobre una superficie NURBS de verdad (la de 7b para los métodos numéricos): el
      paso por las secciones (Smooth fit, Ruled, Normal to, Draft angles), Cross sections only,
      Guides, Path, POint, Join multiple edges, MOde, el cuadro Loft Settings y sus variables

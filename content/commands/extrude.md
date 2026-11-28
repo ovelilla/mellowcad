@@ -4,7 +4,7 @@ metaTitle: "EXTRUDE in AutoCAD: command, taper and alias"
 description: "How AutoCAD's EXTRUDE (EXT) turns a closed 2D profile into a 3D solid, prompt by prompt: the height, Direction, Taper angle. Try it free in your browser."
 figure: "A closed L-shaped polyline extruded 20 into a solid, then seen from the south-east in the Hidden visual style."
 related: ["PRESSPULL", "REVOLVE", "REGION", "SUBTRACT"]
-coverage: "870020bf2a80"
+coverage: "9798630badd1"
 ---
 
 EXTRUDE turns closed 2D profiles into 3D solids, each pulled straight out of its plane by the height you give. Select the profiles — circles, ellipses, closed polylines or splines, regions — and press Enter, then type the height or show it with a point; the last height is the next run's default. Each profile becomes a solid of its own, on the current layer, and is erased, as DELOBJ says by default. The whole command is one step that Undo takes back.
@@ -23,7 +23,7 @@ Instead of a height, two points give the direction and the length: the profiles 
 
 ### Path
 
-Listed, as in AutoCAD, but not built: choosing it is refused, and the height is asked again.
+Asks for a path — a line, an arc, a polyline, a 3D polyline, an ellipse or a spline — and sweeps each profile along it where the profile lies: the path is carried to the profile from its end nearer it, and the profile is not turned to face it, so a path leaving the profile askew makes a slanted solid. A path lying in the profile's plane gets <Message id="sweepCoplanar" />, and the command ends; so does the profile itself, or an object that is no curve. <Keyword id="Taper" /> asks the angle and the path again, but a taper along a path is not built yet: it gets <Message id="extrudeUnable" />. To turn the profile square to the path first, run <Command id="SWEEP" />.
 
 ### Taper
 
@@ -35,7 +35,7 @@ The height as an expression: `2*3` is 6. Only arithmetic so far.
 
 ## Missing
 
-Path, the sweep along a path. SUrface mode and open profiles, which AutoCAD makes surfaces of: there are no surface objects yet. The faces of solids and the areas a click finds inside objects, which <Command id="PRESSPULL" /> takes. A taper on an ellipse, a spline, or an arc meeting the next segment at a corner. Expression's parameters and functions. <Command id="EXPLODE" /> of an extruded solid with curved sides, which AutoCAD turns into surfaces and regions. Its grips, and its height and taper angle edited in the Properties palette.
+A taper along a path, and a spline-fit polyline as the path. SUrface mode and open profiles, which AutoCAD makes surfaces of: there are no surface objects yet. The faces of solids and the areas a click finds inside objects, which <Command id="PRESSPULL" /> takes. A taper on an ellipse, a spline, or an arc meeting the next segment at a corner. Expression's parameters and functions. <Command id="EXPLODE" /> of an extruded solid with curved sides, which AutoCAD turns into surfaces and regions. Its grips, and its height and taper angle edited in the Properties palette.
 
 ## Questions
 
@@ -57,4 +57,4 @@ Make one region of it: <Command id="REGION" /> on the outline and the hole, then
 
 ### How do I extrude along a path?
 
-Not yet: <Keyword id="Path" /> is listed but refused, and SWEEP is not built. <Keyword id="Direction" /> extrudes along the straight line between two points.
+Choose <Keyword id="Path" /> at the height's prompt and pick the path: the profile is swept along it from where it lies, slanted if the path leaves it askew. <Command id="SWEEP" /> does the same but turns the profile square to the path first, and adds a scale and a twist.

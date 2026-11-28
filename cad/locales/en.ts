@@ -1683,6 +1683,9 @@ export const en: EngineCatalog = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "Taper"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "picK",
         "Undo": "Undo"
@@ -2520,6 +2523,7 @@ export const en: EngineCatalog = {
       "extrudeHeightOr": "Specify height of extrusion or",
       "extrudeHeightDefaultOr": "Specify height of extrusion or",
       "extrudeTaperOr": "Specify angle of taper for extrusion or",
+      "extrudePathOr": "Select extrusion path or",
       "enterExpression": "Enter expression",
       "directionStart": "Specify start point of direction",
       "directionEnd": "Specify end point of direction",
@@ -7849,6 +7853,8 @@ export const en: EngineCatalog = {
       "sweepPathInvalid": "The selected path curve is not valid.",
       "sweepPathType": "Path object is not a valid type.",
       "sweepCoplanar": "Path curve is coplanar with or tangent to the plane of the profile curve.",
+      "extrudeAlongPath": "Cannot extrude along this path.",
+      "extrudeUnable": "Unable to extrude the selected object.",
       "sweepUnable": [
         "Unable to sweep ",
         [
@@ -8767,6 +8773,9 @@ export const en: EngineCatalog = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "Taper angle"
+      },
       "specifyMovePointOr": {
         "Base point": "Base point",
         "eXit": "eXit"

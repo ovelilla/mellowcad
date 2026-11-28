@@ -2447,6 +2447,9 @@ export const ptBR: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "COnicidade"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Escolher",
         "Undo": "Desfazer"
@@ -3285,6 +3288,7 @@ export const ptBR: EngineLocale = {
       "extrudeHeightOr": "Especifique a altura ou extrusão ou",
       "extrudeHeightDefaultOr": "Especifique a altura da extrusão ou",
       "extrudeTaperOr": "Especifique o ângulo de conicidade para a extrusão ou",
+      "extrudePathOr": "Selecionar caminho de extrusão ou",
       "enterExpression": "Insira a expressão",
       "directionStart": "Especificar ponto inicial de direção",
       "directionEnd": "Especificar ponto final de direção",
@@ -8643,6 +8647,8 @@ export const ptBR: EngineLocale = {
       "sweepPathInvalid": "A curva do caminho selecionado não é válida.",
       "sweepPathType": "Objeto do caminho não é um tipo válido.",
       "sweepCoplanar": "Curva do caminho é coplanar ou tangente ao plano da curva de perfil.",
+      "extrudeAlongPath": "Não é possível efetuar extrusão por este caminho.",
+      "extrudeUnable": "Não é possível efetuar extrusão do objeto selecionado.",
       "sweepUnable": [
         "Não é possível varrer ",
         [
@@ -9558,6 +9564,9 @@ export const ptBR: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "ângulo de COnicidade"
+      },
       "specifyMovePointOr": {
         "Base point": "Ponto base",
         "eXit": "Sair"

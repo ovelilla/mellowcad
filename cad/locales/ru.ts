@@ -2488,6 +2488,9 @@ export const ru: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "Угол"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Указать",
         "Undo": "Отменить"
@@ -3325,6 +3328,7 @@ export const ru: EngineLocale = {
       "extrudeHeightOr": "Высота выдавливания или",
       "extrudeHeightDefaultOr": "Высота выдавливания или",
       "extrudeTaperOr": "Угол конусности для выдавливания или",
+      "extrudePathOr": "Выберите траекторию выдавливания или",
       "enterExpression": "Введите выражение",
       "directionStart": "Начальная точка направления",
       "directionEnd": "Конечная точка направления",
@@ -9204,6 +9208,8 @@ export const ru: EngineLocale = {
       "sweepPathInvalid": "Выбранная криволинейная траектория недействительна.",
       "sweepPathType": "Объект, выбранный в качестве траектории, недопустимого типа.",
       "sweepCoplanar": "Криволинейная траектория лежит в одной плоскости с кривой профиля или касается ее.",
+      "extrudeAlongPath": "Выдавливание по данной траектории невозможно.",
+      "extrudeUnable": "Не удается выдавить выбранный объект.",
       "sweepUnable": [
         "Сдвиг ",
         [
@@ -10177,6 +10183,9 @@ export const ru: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "Угол сужения"
+      },
       "specifyMovePointOr": {
         "Base point": "Базовая точка",
         "eXit": "выХод"

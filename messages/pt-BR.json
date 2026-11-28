@@ -130,7 +130,7 @@
     "conceptualAlt": "O mesmo sólido em Conceitual: as faces sombreadas em tons quentes na direção da luz e frios longe dela, com as arestas por cima.",
     "todayTitle": "Já funciona",
     "notYetTitle": "Ainda não",
-    "notYet": "Lofts, varreduras ao longo de splines e hélices, malhas e renderização."
+    "notYet": "Lofts, varreduras ao longo de hélices, malhas e renderização."
   },
   "LocalFirst": {
     "label": "04 · Grátis e privado",
@@ -182,10 +182,10 @@
     "notYet1": "Arquivos DWG",
     "notYet2": "Impressão e PDF",
     "notYet3": "Layouts e espaço do papel",
-    "notYet4": "Lofts, varreduras ao longo de splines, malhas e renderização em 3D",
+    "notYet4": "Lofts, malhas e renderização em 3D",
     "notYet5": "Celulares e tablets",
     "nextTitle": "A seguir",
-    "next1": "Sólidos 3D: lofts e varreduras ao longo de splines",
+    "next1": "Sólidos 3D: lofts",
     "updated": "Atualizado em {date}",
     "contact": "Sente falta de algo de que precisa? Me conte."
   },
@@ -211,7 +211,7 @@
     "q9": "Quais comandos estão incluídos?",
     "a9": "{commands, number} comandos, entre eles LINHA, PLINHA, CIRCULO, ARCO, ELIPSE, HACHURA, DESLOCAMENTO, APARAR, CONCORD, MATRIZ, as cotas, os blocos e as camadas. A <reference>referência de comandos</reference> traz todos, com seus aliases e o primeiro prompt.",
     "q10": "Faz 3D?",
-    "a10": "Em parte. Ele constrói sólidos 3D — primitivas, extrusões e revoluções, varreduras ao longo de linhas, arcos e polilinhas, uniões, subtrações e intersecções, fatias e cortes, arestas com concordância e chanfro, faces editadas —, calcula suas propriedades de massa e os mostra em órbita, pelo ViewCube e em estilos visuais sombreados. Ainda não há lofts, varreduras ao longo de splines, malhas nem renderização.",
+    "a10": "Em parte. Ele constrói sólidos 3D — primitivas, extrusões e revoluções, varreduras ao longo de linhas, arcos, polilinhas, splines e elipses, uniões, subtrações e intersecções, fatias e cortes, arestas com concordância e chanfro, faces editadas —, calcula suas propriedades de massa e os mostra em órbita, pelo ViewCube e em estilos visuais sombreados. Ainda não há lofts, malhas nem renderização.",
     "q11": "Posso usá-lo para praticar para a minha aula de AutoCAD?",
     "a11": "Sim, para os comandos: os nomes e aliases, a ordem dos prompts e as opções seguem o AutoCAD, em inglês, espanhol, português do Brasil, francês, italiano, alemão ou russo, e os <exercises>exercícios para praticar</exercises> dão desenhos para trabalhar, cada um resolvido passo a passo. Ainda não abre nem salva arquivos DWG, então o que você entregar em DWG ou PDF ainda precisa de outro programa."
   },

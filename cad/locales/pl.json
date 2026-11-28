@@ -1689,6 +1689,7 @@
       }
     },
     "promptKeywords": {
+      "extrudePathOr": { "Taper": "kąT" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "wSKaż",
         "Undo": "Cofnij"
@@ -2424,6 +2425,7 @@
       "extrudeHeightOr": "Określ wysokość wyciągnięcia lub",
       "extrudeHeightDefaultOr": "Określ wysokość wyciągnięcia lub",
       "extrudeTaperOr": "Określ kąt zwężania dla wyciągania prostego lub",
+      "extrudePathOr": "Wybierz ścieżkę wyciągnięcia lub",
       "enterExpression": "Wprowadź wyrażenie",
       "directionStart": "Określ początek kierunku",
       "directionEnd": "Określ koniec kierunku",
@@ -3336,6 +3338,8 @@
       "sweepPathInvalid": "Wybrana krzywa definiująca jest nieprawidłowa.",
       "sweepPathType": "Nieprawidłowy typ obiektu definiującego.",
       "sweepCoplanar": "Krzywa definiująca jest współpłaszczyznowa z płaszczyzną krzywej profilu lub jest do niej styczna.",
+      "extrudeAlongPath": "Nie można wyciągnąć wzdłuż tej ścieżki.",
+      "extrudeUnable": "Nie można wyciągnąć wybranego obiektu.",
       "sweepUnable": "Nie można przeciągnąć {count} wybranych obiektów.",
       "listSweepLength": "Długość przeciągnięcia: {length}",
       "listProfileRotation": "    Obrót profilu: {angle}",
@@ -3660,6 +3664,7 @@
       "SWEEP": { "Base": "punkt Bazowy" }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": { "Taper": "kąT zwężania" },
       "specifyMovePointOr": { "Base point": "Baza", "eXit": "Zakończ" },
       "ucsFaceFlip": { "Xflip": "odwróćX", "Yflip": "odwróćY" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Cofnij" },

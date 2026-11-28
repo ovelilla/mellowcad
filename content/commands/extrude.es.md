@@ -3,7 +3,7 @@ title: "Extruir en AutoCAD: EXTRUSION (EXTRUDE)"
 metaTitle: "Extruir en AutoCAD: comando EXTRUSION (EXTRUDE)"
 description: "Cómo funciona EXTRUSION (EXTRUDE, alias EXT) de AutoCAD en español: de un perfil 2D cerrado a un sólido 3D, altura, Dirección e Inclinación. Pruébalo gratis."
 figure: "Una polilínea cerrada en forma de L extruida 20 hasta un sólido, vista después desde el sureste con el estilo visual Oculto."
-sourceHash: "53bfe3dd1e9c"
+sourceHash: "ef16737682ff"
 ---
 
 EXTRUSION (EXTRUDE en inglés) convierte perfiles 2D cerrados en sólidos 3D: saca cada uno en línea recta de su plano, a la altura que le das. Designa los perfiles —círculos, elipses, polilíneas o splines cerradas, regiones— y pulsa Intro; después escribe la altura o precísala con un punto. La última altura es la opción por defecto de la siguiente ejecución. Cada perfil se convierte en un sólido propio, en la capa actual, y se borra, como indica DELOBJ por defecto. El comando entero es un paso que Deshacer revierte.
@@ -22,7 +22,7 @@ En lugar de una altura, dos puntos dan la dirección y la longitud: los perfiles
 
 ### Path
 
-Aparece en la lista, como en AutoCAD, pero no está hecha: elegirla se rechaza y se vuelve a pedir la altura.
+Pide una trayectoria —una línea, un arco, una polilínea, una polilínea 3D, una elipse o una spline— y barre cada perfil a lo largo de ella allí donde está el perfil: la trayectoria se lleva hasta el perfil desde su extremo más cercano a él, y el perfil no se gira para quedar de cara a ella, así que una trayectoria que sale del perfil en oblicuo da un sólido inclinado. Una trayectoria contenida en el plano del perfil recibe <Message id="sweepCoplanar" />, y el comando termina; lo mismo ocurre con el propio perfil o con un objeto que no es una curva. <Keyword id="Taper" /> pide el ángulo y otra vez la trayectoria, pero una inclinación a lo largo de una trayectoria aún no está hecha: recibe <Message id="extrudeUnable" />. Para poner antes el perfil perpendicular a la trayectoria, ejecuta <Command id="SWEEP" />.
 
 ### Taper
 
@@ -34,7 +34,7 @@ La altura como expresión: `2*3` es 6. Por ahora, solo aritmética.
 
 ## Missing
 
-<Keyword id="Path" />, el barrido a lo largo de una trayectoria. El modo <Keyword id="SUrface" /> y los perfiles abiertos, de los que AutoCAD hace superficies: aún no hay objetos de superficie. Las caras de los sólidos y las áreas que un clic encuentra dentro de unos objetos, que toma <Command id="PRESSPULL" />. Una inclinación sobre una elipse, una spline o un arco que se une al segmento siguiente en una esquina. Los parámetros y las funciones de <Keyword id="Expression" />. <Command id="EXPLODE" /> de un sólido extruido con lados curvos, que AutoCAD convierte en superficies y regiones. Sus pinzamientos, y su altura y su ángulo de inclinación editados en la paleta Propiedades.
+Una inclinación a lo largo de una trayectoria, y una polilínea de ajuste de spline como trayectoria. El modo <Keyword id="SUrface" /> y los perfiles abiertos, de los que AutoCAD hace superficies: aún no hay objetos de superficie. Las caras de los sólidos y las áreas que un clic encuentra dentro de unos objetos, que toma <Command id="PRESSPULL" />. Una inclinación sobre una elipse, una spline o un arco que se une al segmento siguiente en una esquina. Los parámetros y las funciones de <Keyword id="Expression" />. <Command id="EXPLODE" /> de un sólido extruido con lados curvos, que AutoCAD convierte en superficies y regiones. Sus pinzamientos, y su altura y su ángulo de inclinación editados en la paleta Propiedades.
 
 ## Questions
 
@@ -56,4 +56,4 @@ Haz de ella una sola región: <Command id="REGION" /> sobre el contorno y el agu
 
 ### ¿Cómo extruir a lo largo de una trayectoria?
 
-Todavía no se puede: <Keyword id="Path" /> aparece, pero se rechaza, y el barrido aún no existe. <Keyword id="Direction" /> extruye a lo largo de la línea recta entre dos puntos.
+Elige <Keyword id="Path" /> en la solicitud de la altura y designa la trayectoria: el perfil se barre a lo largo de ella desde donde está, inclinado si la trayectoria sale de él en oblicuo. <Command id="SWEEP" /> hace lo mismo, pero antes pone el perfil perpendicular a la trayectoria, y añade una escala y una torsión.

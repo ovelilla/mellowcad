@@ -4,6 +4,15 @@ import { axesToWorld } from "../../geometry/ocs"
 import { worldPointToUcs } from "../../domain/ucs"
 import { MODEL_TOLERANCE, curveStart } from "../../geometry/planarCurves"
 import { PlanarProfile, extrusionBrep } from "../../geometry/sweeps"
+import { brepMapped } from "../../geometry/solids"
+import {
+  pathLength,
+  pathStartTangent,
+  profileMoved,
+  sweepAlongPath,
+  sweepPlacement,
+} from "../../geometry/pathSweeps"
+import { pathFrom, sweepPathOf } from "../../domain/sweepPaths"
 import { Entity, EntityId } from "../../domain/entities"
 import {
   createSweptSolid,
@@ -22,6 +31,7 @@ import {
   parseCoordinate,
 } from "../input/coordinateInput"
 import type { PromptId } from "../../locales/types"
+import type { MessageId } from "../EngineText"
 import { ScenePrimitive } from "../../scene/types"
 import { entityScenePrimitive } from "../SceneBuilder"
 import {
@@ -37,7 +47,7 @@ import {
 } from "./Tool"
 import { currentColor, withCurrentProperties } from "./currentProperties"
 import { pickedHeight, pointAsCursor } from "./heightPick"
-import { ObjectSelector } from "./objectSelection"
+import { ONE_OBJECT_MODES, ObjectSelector } from "./objectSelection"
 import { SolidDefaults, solidDefaults } from "./solidDefaults"
 import { SweepSettings, sweepSettings } from "./sweepSettings"
 
@@ -56,6 +66,7 @@ type ExtrudeState =
   | { readonly phase: "expression"; readonly of: "height" | "taper" }
   | { readonly phase: "directionStart" }
   | { readonly phase: "directionEnd"; readonly start: Vec3 }
+  | { readonly phase: "path" }
   | {
       readonly phase: "erase"
       readonly made: readonly Entity[]
@@ -82,10 +93,26 @@ const PREVIEW_ID = "extrude-preview"
  * asks (negative, x07). One undo step. The rail runs the ribbon's macro
  * ({@link ExtrudeTool.ribbonMacro}).
  *
- * WHY no Path and no SUrface: a path sweeps the profile (x12's `Solid type =
- * Sweep`), and a surface is an object this engine has none of; both stay
- * refused, and an open profile, which AutoCAD makes a surface of, is sifted
- * out with the objects it cannot sweep.
+ * Path asks `Select extrusion path or [Taper angle]:` (22301), a single
+ * object's pick, and sweeps each profile along it as SWEEP does unaligned,
+ * where it lies: the path carried to the profile's base from its end nearer
+ * it, whatever the pick (s100, s112; x12's arc, equidistant, from its end:
+ * **unverified** here, which starts it then from its start), slanted where
+ * it leaves the profile askew (x12: 100.5310), `Solid type = Sweep` (x12).
+ * What it cannot take ends the command: the profile itself (`Profile curve
+ * may not be selected as path curve.`, s116), what is no curve (`Cannot
+ * extrude along this path.`, s117), an XLINE or a RAY (`Path object is not a
+ * valid type.` first, s118), a path along the profile's plane (`Path curve
+ * is coplanar with or tangent to the plane of the profile curve.` and
+ * `Unable to extrude the selected object.`, s97, s98); Enter ends it, nothing
+ * made (s115). Its Taper angle asks the taper and the path again (s115).
+ *
+ * WHY no SUrface and no taper along a path: a surface is an object this
+ * engine has none of, and AutoCAD drafts the profile along the path by a law
+ * this kernel does not hold (s115: a circle's cone closing at 28.3564 of a
+ * path of 30), said as it says what it cannot extrude; an open profile,
+ * which AutoCAD makes a surface of, is sifted out with the objects it cannot
+ * sweep.
  */
 export class ExtrudeTool implements Tool {
   readonly id = "extrude"
@@ -103,6 +130,23 @@ export class ExtrudeTool implements Tool {
     done: (ctx) => this.closeSet(ctx),
     question: () => "extrudeSelectOr",
     noneFound: "sweepNothingSelected",
+  })
+  /** Whether Taper angle was asked at the path's prompt, which it asks again. */
+  private taperForPath = false
+  private readonly pathPick = new ObjectSelector({
+    takes: () => "sweepPath",
+    done: () => {},
+    question: () => "extrudePathOr",
+    modes: ONE_OBJECT_MODES,
+    one: {
+      take: (entity, ctx) => this.takePath(entity, ctx),
+      newest: true,
+      pick: (point, ctx) => {
+        const hit = ctx.pick(point)
+        if (hit) this.takePath(hit, ctx)
+        else this.pathPick.startWindow(point, ctx)
+      },
+    },
   })
 
   constructor(
@@ -135,6 +179,7 @@ export class ExtrudeTool implements Tool {
     ctx.setCursor("crosshair")
     this.profiles = []
     this.taper = 0
+    this.taperForPath = false
     this.state = { phase: "select" }
     ctx.report(
       ctx.text.message("sweepDensity", {
@@ -174,6 +219,8 @@ export class ExtrudeTool implements Tool {
         return "directionStart"
       case "directionEnd":
         return "directionEnd"
+      case "path":
+        return this.pathPick.question()
       case "erase":
         return "eraseDefiningObjects"
     }
@@ -200,6 +247,8 @@ export class ExtrudeTool implements Tool {
       case "directionStart":
       case "directionEnd":
         return { refusal: "invalidPoint" }
+      case "path":
+        return this.pathPick.takes()
       case "expression":
         return null
     }
@@ -232,6 +281,10 @@ export class ExtrudeTool implements Tool {
         ]
       case "taper":
         return [{ id: "Expression" }]
+      case "path":
+        return this.pathPick.inMode()
+          ? this.pathPick.commandOptions()
+          : [{ id: "Taper" }, ...this.pathPick.commandOptions()]
       case "erase":
         return [{ id: "Yes" }, { id: "No" }]
       default:
@@ -262,8 +315,13 @@ export class ExtrudeTool implements Tool {
         }
         if (id === "Taper") {
           this.taperRise = this.rise
+          this.taperForPath = false
           this.state = { phase: "taper" }
           this.openValue(ctx, "extrudeTaperOr")
+          return "continue"
+        }
+        if (id === "Path") {
+          this.askPath(ctx)
           return "continue"
         }
         if (id === "Expression") {
@@ -277,6 +335,14 @@ export class ExtrudeTool implements Tool {
         this.state = { phase: "expression", of: "taper" }
         this.openExpression(ctx)
         return "continue"
+      case "path":
+        if (id === "Taper" && !this.pathPick.inMode()) {
+          this.taperForPath = true
+          this.state = { phase: "taper" }
+          this.openValue(ctx, "extrudeTaperOr")
+          return "continue"
+        }
+        return this.pathPick.invokeOption(id, ctx) ? "continue" : "unhandled"
       case "erase":
         if (id !== "Yes" && id !== "No") return "unhandled"
         this.settings.erase = id === "Yes"
@@ -290,6 +356,11 @@ export class ExtrudeTool implements Tool {
   onEnter(ctx: ToolContext): boolean {
     const state = this.state
     if (state.phase === "select") return this.selector.onEnter(ctx)
+    if (state.phase === "path") {
+      if (this.pathPick.inMode()) return this.pathPick.onEnter(ctx)
+      // Enter ends EXTRUDE, nothing made (s115).
+      return false
+    }
     if (state.phase === "mode") {
       this.state = { phase: "select" }
       ctx.dynamicInput.close()
@@ -304,6 +375,7 @@ export class ExtrudeTool implements Tool {
   }
 
   answerTyped(text: string, ctx: ToolContext): boolean {
+    if (this.state.phase === "path") return this.pathPick.answerTyped(text, ctx)
     return this.state.phase === "select" && this.selector.answerTyped(text, ctx)
   }
 
@@ -315,6 +387,8 @@ export class ExtrudeTool implements Tool {
     switch (this.state.phase) {
       case "select":
         return this.selector.wantsSnap()
+      case "path":
+        return this.pathPick.wantsSnap()
       case "height":
       case "taper":
       case "directionStart":
@@ -338,6 +412,10 @@ export class ExtrudeTool implements Tool {
       this.selector.onPointerMove(input, ctx)
       return
     }
+    if (this.state.phase === "path") {
+      this.pathPick.onPointerMove(input, ctx)
+      return
+    }
     if (this.state.phase === "height") {
       this.state = { phase: "height", cursor: input.point }
       this.rise = this.heightAt(input, ctx)
@@ -351,6 +429,10 @@ export class ExtrudeTool implements Tool {
       this.selector.onPointerDown(input, ctx)
       return
     }
+    if (this.state.phase === "path") {
+      this.pathPick.onPointerDown(input, ctx)
+      return
+    }
     if (input.button !== 0) return
     if (this.state.phase === "height") {
       this.takeHeight(this.heightAt(input, ctx), ctx)
@@ -361,12 +443,14 @@ export class ExtrudeTool implements Tool {
 
   onPointerUp(input: PointerInput, ctx: ToolContext): void {
     if (this.state.phase === "select") this.selector.onPointerUp(input, ctx)
+    else if (this.state.phase === "path") this.pathPick.onPointerUp(input, ctx)
   }
 
   /** The set as it closes, then the solids the cursor's height makes. */
   buildOverlay(ctx: ToolContext): ScenePrimitive[] {
     const state = this.state
     if (state.phase === "select") return this.selector.buildOverlay(ctx)
+    if (state.phase === "path") return this.pathPick.buildOverlay(ctx)
     if (state.phase !== "height" || this.rise === 0) return []
     const stroke = { color: currentColor(ctx), width: 1 }
     return this.solids(this.rise, null, ctx).flatMap((solid) =>
@@ -520,7 +604,88 @@ export class ExtrudeTool implements Tool {
     }
     this.settings.taper = degrees
     this.taper = degrees
-    this.askHeight(ctx)
+    if (this.taperForPath) this.askPath(ctx)
+    else this.askHeight(ctx)
+  }
+
+  private askPath(ctx: ToolContext): void {
+    this.state = { phase: "path" }
+    this.pathPick.start()
+    ctx.dynamicInput.close()
+    ctx.requestRender()
+  }
+
+  /** What ends the command at the path's prompt, said: the solid made nothing. */
+  private refusePath(ctx: ToolContext, ...ids: MessageId[]): void {
+    ctx.report(ids.map((id) => ctx.text.message(id)).join("\n"), "error")
+    this.state = { phase: "select" }
+    ctx.dynamicInput.close()
+    ctx.endCommand()
+  }
+
+  /**
+   * The path picked: each profile swept along it unaligned where the
+   * profile lies, the path carried to its base from its end nearer it.
+   */
+  private takePath(entity: Entity, ctx: ToolContext): void {
+    if (this.profiles.some(({ id }) => id === entity.id)) {
+      this.refusePath(ctx, "sweepProfileAsPath")
+      return
+    }
+    const path = sweepPathOf(entity)
+    if (path === null) {
+      this.refusePath(ctx, "extrudeAlongPath")
+      return
+    }
+    if (path === "type") {
+      this.refusePath(ctx, "sweepPathType", "extrudeAlongPath")
+      return
+    }
+    if (path === "later" || this.taper !== 0) {
+      this.refusePath(ctx, "extrudeUnable")
+      return
+    }
+    const made: Entity[] = []
+    for (const { profile, base } of this.profiles) {
+      const run = pathFrom(path, base, false)
+      if (Math.abs(dot3(pathStartTangent(run), profile.axes.z)) <= 1e-9) {
+        this.refusePath(ctx, "sweepCoplanar", "extrudeUnable")
+        return
+      }
+      const { turn, shift } = sweepPlacement(profile.axes, base, run, false)
+      for (const face of sweptFaces(profile)) {
+        const brep = sweepAlongPath(profileMoved(face, turn, shift), run, 1, 0)
+        if (!brep) {
+          this.refusePath(ctx, "extrudeUnable")
+          return
+        }
+        const back = (p: Vec3) => sub3(p, shift)
+        const solid = createSweptSolid(
+          brepMapped(brep, back, (d) => d, false),
+          {
+            kind: "sweep",
+            length: run.closed ? 0 : pathLength(run),
+            rotation: 0,
+            scale: 1,
+            twist: 0,
+            bank: false,
+          },
+          ctx.document.getCurrentLayerId()
+        )
+        made.push(withCurrentProperties(solid, ctx))
+      }
+    }
+    // DELOBJ 2 and 3 erase the path too, as SWEEP's (s112: the solid alone left).
+    const delobj = this.settings.delobj
+    const used = this.profiles.map(({ id }) => id)
+    const erased = Math.abs(delobj) >= 2 ? [...used, entity.id] : used
+    if (delobj < 0) {
+      this.state = { phase: "erase", made, used: erased }
+      this.openKeywords(ctx)
+      return
+    }
+    this.finish(made, delobj !== 0 ? erased : [], ctx)
+    ctx.endCommand()
   }
 
   /**

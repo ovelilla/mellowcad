@@ -4,7 +4,7 @@ metaTitle: "CAD 三维拉伸命令（EXTRUDE）用法与快捷键 EXT"
 description: "CAD 三维拉伸怎么用：按提示顺序讲解 AutoCAD 的 EXTRUDE（快捷键 EXT）如何将闭合的二维轮廓拉伸为三维实体：高度、方向和倾斜角。在浏览器中免费试用。"
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"CAD 拉伸的快捷键是什么？","answer":"输入 EXT，然后按 Enter 键或空格键。也可以输入完整命令名，在任何语言版本的 AutoCAD 中都可以输入 _EXTRUDE。"},{"question":"CAD 二维图怎么拉伸成三维？","answer":"将轮廓画成一个闭合对象（闭合多段线、圆或面域），执行 EXTRUDE，选择它，按 Enter 键并输入高度。从上方看，实体与其轮廓一样：请用 ViewCube，或 -VIEW 和 SEIso 转动视图，以三维方式查看。"},{"question":"CAD 拉伸为什么不能生成实体？","answer":"轮廓是开放的，或自相交。直线、圆弧或开放多段线在 AutoCAD 中会生成曲面，而 MellowCAD 还没有曲面：EXTRUDE 显示 “Cannot sweep or extrude an object of this type.”，并将它们从选择集中删除；自相交的轮廓显示 “Cannot sweep or extrude a self-intersecting curve.”，同样被删除。请用 JOIN 将各段合并，用 REGION 将它们创建为面域，或用 PRESSPULL 在其内部单击。"},{"question":"CAD 带孔的图形怎么拉伸？","answer":"先将它创建为一个面域：对外轮廓和孔执行 REGION，再用 SUBTRACT 从外轮廓的面域中减去孔的面域。拉伸该面域，孔就贯穿整个实体。也可以执行 PRESSPULL，在外轮廓和孔之间单击。"},{"question":"CAD 怎么沿路径拉伸？","answer":"目前还不行：Path 会列出，但会被拒绝，SWEEP 也尚未实现。Direction 沿两点之间的直线拉伸。"}]
+faq: [{"question":"CAD 拉伸的快捷键是什么？","answer":"输入 EXT，然后按 Enter 键或空格键。也可以输入完整命令名，在任何语言版本的 AutoCAD 中都可以输入 _EXTRUDE。"},{"question":"CAD 二维图怎么拉伸成三维？","answer":"将轮廓画成一个闭合对象（闭合多段线、圆或面域），执行 EXTRUDE，选择它，按 Enter 键并输入高度。从上方看，实体与其轮廓一样：请用 ViewCube，或 -VIEW 和 SEIso 转动视图，以三维方式查看。"},{"question":"CAD 拉伸为什么不能生成实体？","answer":"轮廓是开放的，或自相交。直线、圆弧或开放多段线在 AutoCAD 中会生成曲面，而 MellowCAD 还没有曲面：EXTRUDE 显示 “Cannot sweep or extrude an object of this type.”，并将它们从选择集中删除；自相交的轮廓显示 “Cannot sweep or extrude a self-intersecting curve.”，同样被删除。请用 JOIN 将各段合并，用 REGION 将它们创建为面域，或用 PRESSPULL 在其内部单击。"},{"question":"CAD 带孔的图形怎么拉伸？","answer":"先将它创建为一个面域：对外轮廓和孔执行 REGION，再用 SUBTRACT 从外轮廓的面域中减去孔的面域。拉伸该面域，孔就贯穿整个实体。也可以执行 PRESSPULL，在外轮廓和孔之间单击。"},{"question":"CAD 怎么沿路径拉伸？","answer":"在高度提示下选择 Path，然后选择路径：轮廓从所在位置沿路径扫掠，路径斜着离开轮廓时实体是倾斜的。SWEEP 的效果相同，但会先将轮廓转到与路径垂直，并且还能设置比例和扭曲。"}]
 ---
 
 EXTRUDE（拉伸）命令将闭合的二维轮廓转换为三维实体，每个轮廓沿垂直于其平面的方向按指定高度拉出。选择轮廓（圆、椭圆、闭合多段线或样条曲线、面域），按 Enter 键，然后输入高度或用一个点指定高度；上一次的高度是下一次执行的默认值。每个轮廓各自成为一个实体，位于当前图层上，轮廓本身被删除，与 DELOBJ 的默认设置相同。整个命令是一步，可以一次放弃。
@@ -34,7 +34,7 @@ MellowCAD 的三维只有实体，且仍是部分支持：开放轮廓在 AutoCA
 
 ### `Path` (`P`) [#path]
 
-与 AutoCAD 相同，该选项会列出，但尚未实现：选择它会被拒绝，并再次询问高度。
+询问一条路径（直线、圆弧、多段线、三维多段线、椭圆或样条曲线），并在轮廓所在位置沿该路径扫掠每个轮廓：路径从离轮廓较近的一端移到轮廓处，轮廓不会转向路径，因此斜着离开轮廓的路径会生成倾斜的实体。路径位于轮廓平面内时显示 `Path curve is coplanar with or tangent to the plane of the profile curve.`，命令结束；选择轮廓本身或非曲线对象时也是如此。`Taper` 会询问角度并再次询问路径，但沿路径的倾斜角尚未实现：会显示 `Unable to extrude the selected object.`。要先将轮廓转到与路径垂直，请使用 `SWEEP`。
 
 ### `Taper angle` (`T`) [#taper]
 
@@ -46,7 +46,7 @@ MellowCAD 的三维只有实体，且仍是部分支持：开放轮廓在 AutoCA
 
 ## 尚不支持的功能 [#missing]
 
-路径，即沿路径扫掠。曲面模式和开放轮廓（AutoCAD 会将其生成曲面）：目前还没有曲面对象。实体的面，以及在对象内部单击找到的区域，这些由 [`PRESSPULL`](/docs/commands/presspull) 处理。对椭圆、样条曲线或与下一段成角相交的圆弧使用倾斜角。表达式的参数和函数。对带曲面侧面的拉伸实体执行 [`EXPLODE`](/docs/commands/explode)（AutoCAD 会将其分解为曲面和面域）。拉伸实体的夹点，以及在“特性”选项板中编辑其高度和倾斜角。
+沿路径的倾斜角，以及用样条曲线拟合多段线作为路径。曲面模式和开放轮廓（AutoCAD 会将其生成曲面）：目前还没有曲面对象。实体的面，以及在对象内部单击找到的区域，这些由 [`PRESSPULL`](/docs/commands/presspull) 处理。对椭圆、样条曲线或与下一段成角相交的圆弧使用倾斜角。表达式的参数和函数。对带曲面侧面的拉伸实体执行 [`EXPLODE`](/docs/commands/explode)（AutoCAD 会将其分解为曲面和面域）。拉伸实体的夹点，以及在“特性”选项板中编辑其高度和倾斜角。
 
 [功能及尚缺部分详解（英文）](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#extrude--ext--es-extrusion--ext--pt-br-extrusao--ex--fr-extrusion--es--it-estrudi--eu--de-extrusion--ex--ru-выдавить--выд--pl-wyciągnij--wyc--cs-vytáhni--vyt--hu-kihúz--kh)
 
@@ -70,7 +70,7 @@ MellowCAD 的三维只有实体，且仍是部分支持：开放轮廓在 AutoCA
 
 ### CAD 怎么沿路径拉伸？
 
-目前还不行：`Path` 会列出，但会被拒绝，SWEEP 也尚未实现。`Direction` 沿两点之间的直线拉伸。
+在高度提示下选择 `Path`，然后选择路径：轮廓从所在位置沿路径扫掠，路径斜着离开轮廓时实体是倾斜的。`SWEEP` 的效果相同，但会先将轮廓转到与路径垂直，并且还能设置比例和扭曲。
 
 ## 练习 [#practice]
 

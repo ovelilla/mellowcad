@@ -2506,6 +2506,9 @@ export const cs: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "ZEšikmení"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Vnitřní",
         "Undo": "Zpět"
@@ -3343,6 +3346,7 @@ export const cs: EngineLocale = {
       "extrudeHeightOr": "Určete výšku vytažení nebo",
       "extrudeHeightDefaultOr": "Určete výšku vytažení nebo",
       "extrudeTaperOr": "Určete úhel zešikmení pro vytažení nebo",
+      "extrudePathOr": "Vyberte trasu vysunutí nebo",
       "enterExpression": "Zadejte výraz",
       "directionStart": "Určete počáteční bod směru",
       "directionEnd": "Určete koncový bod směru",
@@ -8835,6 +8839,8 @@ export const cs: EngineLocale = {
       "sweepPathInvalid": "Vybraná vodicí křivka není platná.",
       "sweepPathType": "Objekt trajektorie není objekt platného typu.",
       "sweepCoplanar": "Křivka trajektorie je ve stejné rovině s rovinou křivky profilu nebo je její tečnou.",
+      "extrudeAlongPath": "Nelze vysunout podél této trajektorie.",
+      "extrudeUnable": "Nelze vysunout vybraný objekt.",
       "sweepUnable": [
         [
           "count"
@@ -9790,6 +9796,9 @@ export const cs: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "úhel ZEšikmení"
+      },
       "specifyMovePointOr": {
         "Base point": "Základní bod",
         "eXit": "kOnec"

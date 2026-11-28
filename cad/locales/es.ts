@@ -2436,6 +2436,9 @@ export const es: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "Inclinación"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Designar",
         "Undo": "desHacer"
@@ -3273,6 +3276,7 @@ export const es: EngineLocale = {
       "extrudeHeightOr": "Precise altura de extrusión o",
       "extrudeHeightDefaultOr": "Precise altura de extrusión o",
       "extrudeTaperOr": "Precise ángulo de inclinación para extrusión o",
+      "extrudePathOr": "Seleccione trayectoria de extrusión o",
       "enterExpression": "Introduzca expresión",
       "directionStart": "Precise punto inicial de dirección",
       "directionEnd": "Precise punto final de dirección",
@@ -8622,6 +8626,8 @@ export const es: EngineLocale = {
       "sweepPathInvalid": "La curva de trayectoria seleccionada no es válida.",
       "sweepPathType": "El objeto de trayectoria no es de un tipo válido.",
       "sweepCoplanar": "La curva de trayectoria es coplanar o tangente al plano de la curva de perfil.",
+      "extrudeAlongPath": "Imposible extruir a lo largo de esta trayectoria.",
+      "extrudeUnable": "Imposible extruir el objeto designado.",
       "sweepUnable": [
         "No se pueden barrer ",
         [
@@ -9540,6 +9546,9 @@ export const es: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "ángulo Inclinación"
+      },
       "specifyMovePointOr": {
         "Base point": "punto Base",
         "eXit": "Salir"

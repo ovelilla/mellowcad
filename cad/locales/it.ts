@@ -2444,6 +2444,9 @@ export const it: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "extrudePathOr": {
+        "Taper": "Angolo"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "SCegli",
         "Undo": "Annulla"
@@ -3281,6 +3284,7 @@ export const it: EngineLocale = {
       "extrudeHeightOr": "Specificare altezza di estrusione o",
       "extrudeHeightDefaultOr": "Specificare altezza di estrusione o",
       "extrudeTaperOr": "Specificare angolo di rastremazione per l'estrusione o",
+      "extrudePathOr": "Selezionare traiettoria di estrusione o",
       "enterExpression": "Immettere espressione",
       "directionStart": "Specificare punto iniziale della direzione",
       "directionEnd": "Specificare punto finale della direzione",
@@ -8624,6 +8628,8 @@ export const it: EngineLocale = {
       "sweepPathInvalid": "La curva della traiettoria selezionata non è valida.",
       "sweepPathType": "Tipo di oggetto percorso non valido.",
       "sweepCoplanar": "La curva della traiettoria è complanare o tangente al piano della curva del profilo.",
+      "extrudeAlongPath": "Impossibile eseguire l'estrusione lungo questa traiettoria.",
+      "extrudeUnable": "Impossibile estrudere l'oggetto selezionato.",
       "sweepUnable": [
         "Impossibile eseguire lo sweep degli oggetti ",
         [
@@ -9537,6 +9543,9 @@ export const it: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "extrudePathOr": {
+        "Taper": "Angolo di rastremazione"
+      },
       "specifyMovePointOr": {
         "Base point": "Punto base",
         "eXit": "ESci"
