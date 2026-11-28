@@ -18,6 +18,14 @@ import {
   conicArcCurve,
 } from "./nurbs"
 import { MODEL_TOLERANCE, PlanarCurve } from "./planarCurves"
+import {
+  motionCloses,
+  motionPoint,
+  railDomain,
+  railSweepExtremes,
+  sweptPoint,
+  trajectoryCurve,
+} from "./railSweeps"
 import { RegionFace, facesArea } from "./planarRegions"
 import {
   FaceRegion,
@@ -66,6 +74,9 @@ export interface BrepEdge {
  * - `spline`: the NURBS over its whole domain, from its start to its end: a
  *   profile's spline swept, or its copy (x09: ACIS's edge of an extruded
  *   spline is the spline itself).
+ * - `swept`: where a general sweep's `motion` carries the profile's `point`
+ *   over its range (a side edge of SWEEP's along a spline: sweep/s83),
+ *   exact where ACIS fits a NurbCurve to it.
  */
 export type BrepCurve =
   | { readonly kind: "line" }
@@ -84,6 +95,11 @@ export type BrepCurve =
     }
   | { readonly kind: "point" }
   | { readonly kind: "spline"; readonly curve: BSplineCurve }
+  | {
+      readonly kind: "swept"
+      readonly motion: SweepMotion
+      readonly point: Vec3
+    }
 
 /** A face's use of an edge: along it, or against it when `reversed`. */
 export interface Coedge {
@@ -119,6 +135,9 @@ export type BrepLoop = readonly Coedge[]
  *   EXTRUDE's, or a spline's: x02, x09's NurbSurface).
  * - `revolution`: the profile turned round the unit `axis` through
  *   `origin`, right-handed (an ellipse's or a spline's REVOLVE).
+ * - `sweep`: the profile, laid at the start of the motion's rail, carried
+ *   along it (`railSweeps.ts`): `u` the profile's own parameter, `v` the
+ *   rail's — SWEEP's general sweep, which ACIS fits a NurbSurface to.
  */
 export type BrepSurface =
   | {
@@ -168,6 +187,33 @@ export type BrepSurface =
       readonly origin: Vec3
       readonly axis: Vec3
     }
+  | {
+      readonly kind: "sweep"
+      readonly profile: SweptCurve
+      readonly motion: SweepMotion
+    }
+
+/**
+ * The curve a general sweep carries its profile along (`railSweeps.ts`): a
+ * segment from `start` to `end` on `[0, 1]`, or an ellipse or a spline by
+ * their own parameter, as a swept profile is read.
+ */
+export type RailCurve =
+  | { readonly kind: "line"; readonly start: Vec3; readonly end: Vec3 }
+  | SweptCurve
+
+/**
+ * How a general sweep carries its profile, laid at the rail's point at
+ * `range[0]`, to `range[1]` (`range[0] < range[1]`): by the rail's frame,
+ * scaled from 1 to `scale` and twisted from 0 to `twist` radians round the
+ * tangent, right-handed, both linear in the rail's parameter.
+ */
+export interface SweepMotion {
+  readonly rail: RailCurve
+  readonly range: readonly [number, number]
+  readonly scale: number
+  readonly twist: number
+}
 
 /**
  * A profile a swept surface carries, by its own parameter: an ellipse's
@@ -628,9 +674,30 @@ export function brepMapped(
         }
       case "spline":
         return { kind: "spline", curve: splineMapped(c.curve, at) }
+      case "swept":
+        return { kind: "swept", motion: motion(c.motion), point: at(c.point) }
     }
   }
   const vector = (v: Vec3) => unsigned0(scale3(direction(v), scale))
+  // One motion mapped once, so a face and its edges keep sharing it (its
+  // frame's table is made once): mirrored, the twist turns the other way.
+  const motions = new Map<SweepMotion, SweepMotion>()
+  const motion = (m: SweepMotion): SweepMotion => {
+    const found = motions.get(m)
+    if (found) return found
+    const rail: RailCurve =
+      m.rail.kind === "line"
+        ? { kind: "line", start: at(m.rail.start), end: at(m.rail.end) }
+        : profile(m.rail)
+    const mapped: SweepMotion = {
+      rail,
+      range: [m.range[0], m.range[1]],
+      scale: m.scale,
+      twist: reflects ? -m.twist : m.twist,
+    }
+    motions.set(m, mapped)
+    return mapped
+  }
   const profile = (c: SweptCurve): SweptCurve =>
     c.kind === "ellipse"
       ? {
@@ -692,6 +759,15 @@ export function brepMapped(
           origin: at(s.origin),
           axis: unit(s.axis),
         }
+      case "sweep": {
+        // Mirrored, the profile runs backwards so `∂u × ∂v` still points out.
+        const mapped = profile(s.profile)
+        return {
+          kind: "sweep",
+          profile: reflects ? sweptReversed(mapped) : mapped,
+          motion: motion(s.motion),
+        }
+      }
     }
   }
   return {
@@ -736,7 +812,8 @@ function sweptReversed(c: SweptCurve): SweptCurve {
  * A face's domain through a similarity: lengths along an axis or a
  * direction scale; a reflection turns every angle round the other way (the
  * surface's Y is its axis × its X, mapped: `S'(u, v) = M S(−u, v)`), and an
- * extrusion's profile, run backwards, takes its parameter from the other end.
+ * extrusion's or a general sweep's profile, run backwards, takes its
+ * parameter from the other end (a sweep's rail keeps its own).
  */
 function domainMapped(
   s: BrepSurface,
@@ -750,7 +827,7 @@ function domainMapped(
       ? [d.v[0] * scale, d.v[1] * scale]
       : [d.v[0], d.v[1]]
   if (!reflects) return { u: [d.u[0], d.u[1]], v }
-  if (s.kind === "extrusion") {
+  if (s.kind === "extrusion" || s.kind === "sweep") {
     const c =
       s.profile.kind === "ellipse"
         ? 0
@@ -805,9 +882,18 @@ export function planarFace(
       if (curve.kind === "line" || curve.kind === "point") {
         return { kind: "line", start: a, end: b }
       }
-      if (curve.kind === "spline") {
-        const { start: lo, end: hi } = bsplineDomain(curve.curve)
-        const flatCurve = splineMapped(curve.curve, (p) => ({
+      if (curve.kind === "spline" || curve.kind === "swept") {
+        const nurbs =
+          curve.kind === "spline"
+            ? curve.curve
+            : trajectoryCurve(
+                curve.motion,
+                curve.point,
+                curve.motion.range[0],
+                curve.motion.range[1]
+              )
+        const { start: lo, end: hi } = bsplineDomain(nurbs)
+        const flatCurve = splineMapped(nurbs, (p) => ({
           ...flat(p),
           z: 0,
         }))
@@ -931,6 +1017,7 @@ function faceMeasures(
   switch (s.kind) {
     case "extrusion":
     case "revolution":
+    case "sweep":
       // Never without its domain (brepIsClosed).
       return { area: 0, flux: 0 }
     case "plane": {
@@ -1100,6 +1187,13 @@ function measuredBrepBox(brep: Brep): Box3 | null {
       points.push(...curveExtremes((t) => bsplinePoint(c.curve, t), start, end))
       continue
     }
+    if (c.kind === "swept") {
+      const [a, b] = c.motion.range
+      points.push(
+        ...curveExtremes((t) => motionPoint(c.motion, c.point, t), a, b)
+      )
+      continue
+    }
     if (c.kind !== "circle" && c.kind !== "ellipse") continue
     const start = brep.vertices[edge.start]
     const end = brep.vertices[edge.end]
@@ -1192,6 +1286,7 @@ const GOLDEN = (1 + Math.sqrt(5)) / 2
  * own furthest. Its edges hold the rest.
  */
 function domainExtremes(s: Curved, d: FaceDomain): Vec3[] {
+  if (s.kind === "sweep") return railSweepExtremes(s.profile, s.motion, d)
   if (s.kind !== "sphere" && s.kind !== "torus" && s.kind !== "revolution") {
     return []
   }
@@ -1318,7 +1413,13 @@ export function brepIsolines(brep: Brep, count: number): Wire[] {
       out.push(...domainIsolines(s, face.domain, count, runs, region))
       continue
     }
-    if (s.kind === "extrusion" || s.kind === "revolution") continue
+    if (
+      s.kind === "extrusion" ||
+      s.kind === "revolution" ||
+      s.kind === "sweep"
+    ) {
+      continue
+    }
     const y = cross3(s.axis, s.xAxis)
     const way = (theta: number) =>
       add3(scale3(s.xAxis, Math.cos(theta)), scale3(y, Math.sin(theta)))
@@ -1496,7 +1597,8 @@ function profileWire(
  * its surface draws there within the face; a revolution's and an extrusion's
  * of a spline or an ellipse by {@link splitIsolines} both ways (sweeps/d02,
  * d03) — the profile's copies round the axis and circles along it; rulings
- * along the profile and its copies across.
+ * along the profile and its copies across; a general sweep's likewise, its
+ * points' trajectories along the rail and the profile's copies across.
  */
 function domainIsolines(
   s: Curved,
@@ -1635,6 +1737,29 @@ function domainIsolines(
       }
       break
     }
+    case "sweep": {
+      // ACIS's NurbSurface, split as an extruded spline's both ways
+      // (**unverified** for a sweep: the desktop showed none).
+      const m = s.motion
+      const railClosed =
+        motionCloses(m, MODEL_TOLERANCE) &&
+        Math.abs(Math.abs(d.v[1] - d.v[0]) - (m.range[1] - m.range[0])) <= 1e-9
+      for (const u of splitIsolines(d.u, count, closedOver(s.profile, d.u))) {
+        const p = sweptPoint(s.profile, u)
+        for (const [a, b] of runs("v", u, d.v[0], d.v[1])) {
+          add({
+            kind: "curve",
+            curve: splineMapped(trajectoryCurve(m, p, a, b), unsigned0),
+          })
+        }
+      }
+      for (const v of splitIsolines(d.v, count, railClosed)) {
+        for (const [a, b] of runs("u", v, d.u[0], d.u[1])) {
+          add(profileWire(s.profile, a, b, (p) => motionPoint(m, p, v)))
+        }
+      }
+      break
+    }
   }
   return out
 }
@@ -1726,6 +1851,7 @@ function onSurface(s: BrepSurface, p: Vec3, tolerance: number): boolean {
       return Math.abs(length3(sub3(p, s.center)) - s.radius) <= tolerance
     case "extrusion":
     case "revolution":
+    case "sweep":
       // Its vertices are its profile's ends, swept: what brepIsClosed reads
       // of them is that its edges meet there.
       return true
@@ -1745,6 +1871,11 @@ function onSurface(s: BrepSurface, p: Vec3, tolerance: number): boolean {
 /** Whether `p` lies on the curve, within `tolerance`. */
 function onCurve(c: BrepCurve, p: Vec3, tolerance: number): boolean {
   if (c.kind === "line" || c.kind === "point") return true
+  if (c.kind === "swept") {
+    return [c.motion.range[0], c.motion.range[1]].some(
+      (t) => length3(sub3(motionPoint(c.motion, c.point, t), p)) <= tolerance
+    )
+  }
   if (c.kind === "spline") {
     const { start, end } = bsplineDomain(c.curve)
     return [start, end].some(
@@ -1815,6 +1946,14 @@ export function brepIsClosed(brep: Brep): boolean {
         if (!near(a, start) || !near(b, end)) return false
         continue
       }
+      case "swept": {
+        if (!isMotion(c.motion) || !isFinitePoint(c.point)) return false
+        const [t0, t1] = c.motion.range
+        const near = (p: Vec3, t: number) =>
+          length3(sub3(motionPoint(c.motion, c.point, t), p)) <= tolerance
+        if (!near(a, t0) || !near(b, t1)) return false
+        continue
+      }
       default:
         return false
     }
@@ -1830,7 +1969,11 @@ export function brepIsClosed(brep: Brep): boolean {
         r.every(Number.isFinite) &&
         r[0] !== r[1]
       if (s.kind === "plane" || !range(d.u) || !range(d.v)) return false
-    } else if (s.kind === "extrusion" || s.kind === "revolution") {
+    } else if (
+      s.kind === "extrusion" ||
+      s.kind === "revolution" ||
+      s.kind === "sweep"
+    ) {
       return false
     }
     switch (s.kind) {
@@ -1842,6 +1985,9 @@ export function brepIsClosed(brep: Brep): boolean {
         break
       case "revolution":
         if (!isUnit(s.axis) || !isSweptCurve(s.profile)) return false
+        break
+      case "sweep":
+        if (!isSweptCurve(s.profile) || !isMotion(s.motion)) return false
         break
       case "cylinder":
       case "cone":
@@ -1916,6 +2062,34 @@ function isSpline(curve: BSplineCurve): boolean {
   return controlPoints.every(
     (p) => Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)
   )
+}
+
+function isFinitePoint(p: Vec3): boolean {
+  return (
+    !!p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z)
+  )
+}
+
+/** A general sweep's motion well formed: its rail a curve, its range forwards and inside a spline's domain, its scale positive. */
+function isMotion(m: SweepMotion): boolean {
+  if (!m || !m.rail || !Array.isArray(m.range) || m.range.length !== 2) {
+    return false
+  }
+  const rail = m.rail
+  if (rail.kind === "line") {
+    if (!isFinitePoint(rail.start) || !isFinitePoint(rail.end)) return false
+    if (!(length3(sub3(rail.end, rail.start)) > 0)) return false
+  } else if (!isSweptCurve(rail)) {
+    return false
+  }
+  const [a, b] = m.range
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !(b > a)) return false
+  if (rail.kind !== "ellipse") {
+    const [lo, hi] = railDomain(rail)
+    const slack = 1e-9 * Math.max(1, hi - lo)
+    if (a < lo - slack || b > hi + slack) return false
+  }
+  return Number.isFinite(m.scale) && m.scale > 0 && Number.isFinite(m.twist)
 }
 
 function isSweptCurve(c: SweptCurve): boolean {

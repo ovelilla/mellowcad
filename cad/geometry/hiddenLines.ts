@@ -28,6 +28,7 @@ import {
   isoRuns,
   regionContains,
   surfaceParams,
+  surfacePeriods,
 } from "./faceRegions"
 import {
   faceBox,
@@ -40,6 +41,7 @@ import {
 import { MODEL_TOLERANCE } from "./planarCurves"
 import { surfaceLevel } from "./surfaces"
 import type { Box3, Brep, BrepFace, Wire } from "./solids"
+import { railSweepLineHits, trajectoryCurve } from "./railSweeps"
 
 /**
  * What the Hidden visual style draws of solids (docs/next-solids.md §2):
@@ -211,6 +213,11 @@ function edgeCurve(
           curve: whole ? c.curve : bsplineSegment(c.curve, from, to),
         }
       }
+      case "swept":
+        return {
+          kind: "curve",
+          curve: trajectoryCurve(c.motion, c.point, from, to),
+        }
     }
   }
   return { trace, piece, angular: trace.angular, straight: c.kind === "line" }
@@ -264,8 +271,8 @@ const EDGE_ON = 1e-12
  * The outline of a curved face seen along `w`: where its surface turns
  * edge-on, within the face. A cylinder's, a cone's and an extrusion's are
  * rulings (`(du × dv) · w` keeps its sign along one), a sphere's the great
- * circle square to `w`; a torus' and a revolution's are traced through a grid
- * of their parameters. A plane has none.
+ * circle square to `w`; a torus', a revolution's and a general sweep's are
+ * traced through a grid of their parameters. A plane has none.
  */
 export function faceOutlines(brep: Brep, face: BrepFace, w: Vec3): ViewCurve[] {
   const s = face.surface
@@ -349,7 +356,8 @@ export function faceOutlines(brep: Brep, face: BrepFace, w: Vec3): ViewCurve[] {
       return out
     }
     case "torus":
-    case "revolution": {
+    case "revolution":
+    case "sweep": {
       const inside = (uv: UV) => regionContains(region, uv)
       for (const line of contour(
         (x, y) => facing(s, w, x, y),
@@ -610,6 +618,17 @@ function rayHits(
     case "cone":
     case "sphere":
       return lineSurfaceHits(o, w, from, to, s, MODEL_TOLERANCE) ?? []
+    case "sweep":
+      return railSweepLineHits(
+        s.profile,
+        s.motion,
+        o,
+        w,
+        from,
+        to,
+        MODEL_TOLERANCE,
+        surfacePeriods(s)
+      )
     case "torus": {
       // Sampled where the ray is in the face's box, not along all of it.
       const span = rayInBox(o, w, faceBox(brep, face))

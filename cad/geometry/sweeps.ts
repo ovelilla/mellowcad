@@ -39,10 +39,17 @@ import {
   BrepLoop,
   BrepSurface,
   FaceDomain,
+  SweepMotion,
   SweptCurve,
   unsigned0,
 } from "./solids"
 import { turnedAbout } from "./faceDomains"
+import {
+  motionCloses,
+  motionDirection,
+  motionPoint,
+  railTangent,
+} from "./railSweeps"
 import { normalizeAngle } from "./primitives"
 
 /**
@@ -304,6 +311,8 @@ function unsignedCurve(c: BrepCurve): BrepCurve {
         kind: "spline",
         curve: unsignedNurbs(c.curve),
       }
+    case "swept":
+      return { ...c, point: unsigned0(c.point) }
   }
 }
 
@@ -346,6 +355,8 @@ function unsignedSurface(s: BrepSurface): BrepSurface {
         origin: unsigned0(s.origin),
         axis: unsigned0(s.axis),
       }
+    case "sweep":
+      return { ...s, profile: unsignedSwept(s.profile) }
   }
 }
 
@@ -699,6 +710,164 @@ export function extrusionBrep(
       loops
     )
   })
+  return b.brep()
+}
+
+/** A profile's edge as the curve a general sweep carries: a segment as a spline of degree 1 on `[0, 1]`. */
+function sweptOf(e: SpaceEdge): { curve: SweptCurve; u: [number, number] } {
+  switch (e.kind) {
+    case "line":
+      return {
+        curve: {
+          kind: "spline",
+          curve: {
+            degree: 1,
+            knots: [0, 0, 1, 1],
+            controlPoints: [e.start, e.end],
+          },
+        },
+        u: [0, 1],
+      }
+    case "conic":
+      return { curve: e.curve, u: [e.from, e.to] }
+    case "spline": {
+      const { start, end } = bsplineDomain(e.curve)
+      return { curve: { kind: "spline", curve: e.curve }, u: [start, end] }
+    }
+  }
+}
+
+/**
+ * The solid a general sweep makes of a profile laid at the start of its
+ * rails (`railSweeps.ts`; SWEEP along a spline, an ellipse, or with a scale
+ * or a twist: sweep/s83, s91, s92, s95), as ACIS builds it with NurbSurfaces
+ * where this kernel keeps the sweep itself: along each rail in turn, the
+ * next starting where the last left the profile (s92: a segment and the arc
+ * tangent to it, four faces each), a face for each of the profile's curves
+ * after EXTRUDE's merging, on the surface the curve sweeps, bounded by the
+ * curve at the rail's start, its copy at its end and the trajectories of its
+ * ends; the profile at the start and its copy at the end as caps, which a
+ * single motion closing on itself (a closed path in a plane: s95) has none
+ * of, its faces running round to their own start edges. Null where the
+ * first rail leaves along the profile's plane (`Path curve is coplanar with
+ * or tangent to the plane of the profile curve.`, s02).
+ */
+export function railSweepBrep(
+  swept: PlanarProfile,
+  motions: readonly SweepMotion[]
+): Brep | null {
+  if (motions.length === 0) return null
+  const profile = mergedProfile(swept)
+  const normal = profile.axes.z
+  const first = motions[0]
+  const rise = dot3(railTangent(first.rail, first.range[0]), normal)
+  if (Math.abs(rise) <= 1e-9) return null
+  const flip = rise < 0
+  const up = flip ? scale3(normal, -1) : normal
+  const closes = motions.length === 1 && motionCloses(first, MODEL_TOLERANCE)
+  const b = new Builder()
+  const sides: (() => void)[] = []
+  const topLoops: BrepLoop[][] = profile.faces.map(() => [])
+  const bottomLoops: BrepLoop[][] = profile.faces.map(() => [])
+  let capNormal = up
+  for (const { loops, face } of spaceLoops(profile, flip)) {
+    const loop = loops[0]
+    const n = loop.length
+    const closedOne = n === 1 && isClosedEdge(loop[0])
+    // A whole circle or ellipse swept along an open rail is a tube with no
+    // seam, as an extrusion's cylinder; round a closed rail it keeps one, as
+    // a revolution turned whole does (revolve/r04).
+    const seamless = closedOne && loop[0].kind === "conic" && !closes
+    let edges = loop
+    let vertices = loop.map((e) => b.vertex(edgeStart(e)))
+    let lower = loop.map((e, i) =>
+      b.edge(vertices[i], vertices[(i + 1) % n], brepCurve(e))
+    )
+    bottomLoops[face].push(
+      [...lower].reverse().map((edge) => ({ edge, reversed: true }))
+    )
+    let direction = up
+    for (const motion of motions) {
+      const [v0, v1] = motion.range
+      const toEnd = (p: Vec3) => motionPoint(motion, p, v1)
+      const turnToEnd = (d: Vec3) => motionDirection(motion, d, v1)
+      const ended = edges.map((e) => edgeMapped(e, toEnd, turnToEnd))
+      const upper = closes
+        ? vertices
+        : edges.map((e) => b.vertex(toEnd(edgeStart(e))))
+      const top = closes
+        ? lower
+        : ended.map((e, i) =>
+            b.edge(upper[i], upper[(i + 1) % n], brepCurve(e))
+          )
+      const rails = seamless
+        ? []
+        : edges.map((e, i) =>
+            b.edge(vertices[i], upper[i], {
+              kind: "swept",
+              motion,
+              point: unsigned0(edgeStart(e)),
+            })
+          )
+      const bottom = lower
+      edges.forEach((e, i) => {
+        const faceLoops: BrepLoop[] = seamless
+          ? [
+              [{ edge: bottom[i], reversed: false }],
+              [{ edge: top[i], reversed: true }],
+            ]
+          : [
+              [
+                { edge: bottom[i], reversed: false },
+                { edge: rails[(i + 1) % n], reversed: false },
+                { edge: top[i], reversed: true },
+                { edge: rails[i], reversed: true },
+              ],
+            ]
+        const { curve, u } = sweptOf(e)
+        sides.push(() =>
+          b.face({ kind: "sweep", profile: curve, motion }, faceLoops, {
+            u,
+            v: [v0, v1],
+          })
+        )
+      })
+      direction = turnToEnd(direction)
+      edges = ended
+      vertices = upper
+      lower = top
+    }
+    capNormal = normalize3(direction) ?? up
+    if (!closes) {
+      topLoops[face].push(lower.map((edge) => ({ edge, reversed: false })))
+    }
+  }
+  // In EXTRUDE's order: the sides from the last edge back, the top, the bottom.
+  for (const side of sides.reverse()) side()
+  topLoops.forEach((loops) => {
+    if (loops.length === 0) return
+    b.face(
+      {
+        kind: "plane",
+        origin: b.vertices[b.edges[loops[0][0].edge].start],
+        normal: capNormal,
+      },
+      loops
+    )
+  })
+  if (!closes) {
+    bottomLoops.forEach((loops) => {
+      if (loops.length === 0) return
+      b.face(
+        {
+          kind: "plane",
+          origin: b.vertices[b.edges[loops[0][0].edge].start],
+          normal: scale3(up, -1),
+        },
+        loops
+      )
+    })
+  }
   return b.brep()
 }
 

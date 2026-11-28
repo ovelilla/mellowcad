@@ -3,6 +3,8 @@ import { BSplineCurve, bsplineBreakpoints, bsplineDomain } from "./nurbs"
 import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
 import { relaxedOnBoth } from "./surfaces"
+import { motionCloses, railSweepParams } from "./railSweeps"
+import { MODEL_TOLERANCE } from "./planarCurves"
 import {
   Curved,
   FaceSample,
@@ -63,6 +65,13 @@ export function surfacePeriods(s: Curved): Periods {
       return { u: TURN, v: profilePeriod(s.profile) }
     case "extrusion":
       return { u: profilePeriod(s.profile), v: null }
+    case "sweep":
+      return {
+        u: profilePeriod(s.profile),
+        v: motionCloses(s.motion, MODEL_TOLERANCE)
+          ? s.motion.range[1] - s.motion.range[0]
+          : null,
+      }
   }
 }
 
@@ -238,6 +247,18 @@ export function surfaceParams(s: Curved, p: Vec3, near?: UV): UV {
         sub3(x, scale3(s.direction, dot3(x, s.direction)))
       u = closestOnProfile(s.profile, flat, flat(p), near?.u ?? null, periods.u)
       v = dot3(sub3(p, sweptCurvePoint(s.profile, u)), s.direction)
+      break
+    }
+    case "sweep": {
+      const found = railSweepParams(
+        s.profile,
+        s.motion,
+        p,
+        near ?? null,
+        periods
+      )
+      u = found.u
+      v = found.v
       break
     }
   }
@@ -834,7 +855,7 @@ function cutCrossings(
   return out
 }
 
-/** A spline's rule on `[a, b]`, either inside its domain or, round a closed one, folded into it. */
+/** A spline's or a rail's rule on `[a, b]`, either inside its domain or, round a closed one, folded into it. */
 function foldedRule(
   param: Param,
   a: number,
@@ -849,7 +870,10 @@ function foldedRule(
   ) {
     return ruleOf(param, a, b, exact)
   }
-  const { start } = bsplineDomain(param.curve)
+  const start =
+    param.kind === "rail"
+      ? param.motion.range[0]
+      : bsplineDomain(param.curve).start
   if (b < a) {
     return foldedRule(param, b, a, exact, period).map(({ t, w }) => ({
       t,

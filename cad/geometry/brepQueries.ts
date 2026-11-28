@@ -3,7 +3,13 @@ import { Vec2 } from "./Vec2"
 import { worldToAxes } from "./ocs"
 import { EdgeTrace, edgeTrace, traceNearest } from "./brepCurves"
 import { surfaceFrame } from "./faceDomains"
-import { faceRegion, regionContains, surfaceParams } from "./faceRegions"
+import {
+  faceRegion,
+  regionContains,
+  surfaceParams,
+  surfacePeriods,
+} from "./faceRegions"
+import { railSweepLineHits } from "./railSweeps"
 import { pointInFaces } from "./planarRegions"
 import { surfaceLevel } from "./surfaces"
 import {
@@ -307,6 +313,17 @@ export function lineSurfaceHits(
             dot3(sub3(add3(o, scale3(d, t)), s.apex), s.axis) >= 0)
       )
     }
+    case "sweep":
+      return railSweepLineHits(
+        s.profile,
+        s.motion,
+        o,
+        d,
+        t0,
+        t1,
+        tolerance,
+        surfacePeriods(s)
+      )
     default: {
       const hits = rootsAlong(o, d, t0, t1, s, tolerance)
       if (hits === null) return null

@@ -2,6 +2,7 @@ import { Vec2 } from "./Vec2"
 import { Vec3, cross3, dot3, normalize3, scale3, sub3 } from "./Vec3"
 import { axesToWorld } from "./ocs"
 import { Param, parameters, surfaceFrame } from "./faceDomains"
+import { railBreaks } from "./railSweeps"
 import { UV, faceRegion, regionContains } from "./faceRegions"
 import { Box2, curveBox, curveTessellation } from "./planarCurves"
 import { RegionFace, pointInFaces, regionBoolean } from "./planarRegions"
@@ -310,8 +311,17 @@ function cellsAlong(param: Param, span: number): number {
       Math.ceil((Math.abs(span) * CELLS_PER_TURN) / (2 * Math.PI))
     )
   }
+  if (param !== "linear" && param.kind === "rail") {
+    // Each smooth piece of a rail as finely as a whole profile.
+    const { motion } = param
+    const pieces = railBreaks(motion.rail, motion.range[0], motion.range[1])
+    return Math.max(CELLS_PROFILE, (pieces.length - 1) * RAIL_CELLS)
+  }
   return param === "linear" ? CELLS_LINEAR : CELLS_PROFILE
 }
+
+/** Cells along each smooth piece of a general sweep's rail. */
+const RAIL_CELLS = 12
 
 export function faceMesh(brep: Brep, face: BrepFace): MeshCell[] {
   const s = face.surface

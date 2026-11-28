@@ -10,7 +10,13 @@ import {
   toDrawingFile,
 } from "./drawingFile"
 import { createSweptSolid } from "../domain/sweptSolids"
-import { revolutionBrep, revolveSide } from "../geometry/sweeps"
+import {
+  PlanarProfile,
+  railSweepBrep,
+  revolutionBrep,
+  revolveSide,
+} from "../geometry/sweeps"
+import type { RailCurve } from "../geometry/solids"
 import type { Vec3 } from "../geometry/Vec3"
 import { DEFAULT_LAYER_ID } from "../domain/layers"
 import {
@@ -1078,6 +1084,111 @@ describe("tolerates damaged and legacy content", () => {
       height: 5,
       taper: 0.1,
     })
+  })
+
+  it("reads a general sweep back exactly, and loses a solid whose motion it cannot read", () => {
+    const square: PlanarProfile = {
+      axes: {
+        x: { x: 0, y: 1, z: 0 },
+        y: { x: 0, y: 0, z: 1 },
+        z: { x: 1, y: 0, z: 0 },
+      },
+      elevation: 0,
+      faces: [
+        {
+          loops: [
+            [
+              { kind: "line", start: { x: -1, y: -1 }, end: { x: 1, y: -1 } },
+              { kind: "line", start: { x: 1, y: -1 }, end: { x: 1, y: 1 } },
+              { kind: "line", start: { x: 1, y: 1 }, end: { x: -1, y: 1 } },
+              { kind: "line", start: { x: -1, y: 1 }, end: { x: -1, y: -1 } },
+            ],
+          ],
+        },
+      ],
+    }
+    const along = (rail: RailCurve) =>
+      createSweptSolid(
+        railSweepBrep(square, [{ rail, range: [0, 1], scale: 0.5, twist: 1 }])!,
+        {
+          kind: "sweep",
+          length: 10,
+          rotation: 0,
+          scale: 0.5,
+          twist: 1,
+          bank: false,
+        },
+        DEFAULT_LAYER_ID,
+        "swept"
+      )
+    const read = (raw: unknown) => parseDrawingFile(fileWith([raw])).entities
+    const line = along({
+      kind: "line",
+      start: { x: 0, y: 0, z: 0 },
+      end: { x: 10, y: 0, z: 0 },
+    })
+    const spline = along({
+      kind: "spline",
+      curve: {
+        degree: 2,
+        knots: [0, 0, 0, 1, 1, 1],
+        controlPoints: [
+          { x: 0, y: 0, z: 0 },
+          { x: 5, y: 0, z: 2 },
+          { x: 10, y: 3, z: 0 },
+        ],
+      },
+    })
+    for (const solid of [line, spline]) {
+      const stored = JSON.parse(serializeDrawing(snapshotOf([solid])))
+        .entities[0]
+      expect(read(stored)).toEqual([solid])
+    }
+    const stored = JSON.parse(serializeDrawing(snapshotOf([line]))).entities[0]
+    const at = stored.brep.faces.findIndex(
+      (f: { surface: { kind: string } }) => f.surface.kind === "sweep"
+    )
+    const motion = stored.brep.faces[at].surface.motion
+    const face = (surface: object) => ({
+      ...stored,
+      brep: {
+        ...stored.brep,
+        faces: stored.brep.faces.map((f: object, i: number) =>
+          i === at ? { ...f, surface } : f
+        ),
+      },
+    })
+    const sweepOf = (patch: object) =>
+      face({
+        ...stored.brep.faces[at].surface,
+        motion: { ...motion, ...patch },
+      })
+    const at2 = stored.brep.edges.findIndex(
+      (e: { curve: { kind: string } }) => e.curve.kind === "swept"
+    )
+    const edge = (curve: object) => ({
+      ...stored,
+      brep: {
+        ...stored.brep,
+        edges: stored.brep.edges.map((e: object, i: number) =>
+          i === at2 ? { ...e, curve } : e
+        ),
+      },
+    })
+    for (const raw of [
+      face({ kind: "sweep", profile: stored.brep.faces[at].surface.profile }),
+      sweepOf({ range: [1, 0] }),
+      sweepOf({ range: [0] }),
+      sweepOf({ scale: 0 }),
+      sweepOf({ twist: "1" }),
+      sweepOf({ rail: { kind: "helix" } }),
+      sweepOf({ rail: { kind: "line", start: { x: 0, y: 0, z: 0 } } }),
+      sweepOf({ rail: null }),
+      edge({ kind: "swept", motion }),
+      edge({ kind: "swept", motion: null, point: { x: 0, y: 0, z: 0 } }),
+    ]) {
+      expect(read(raw)).toEqual([])
+    }
   })
 
   it("drops malformed vertices but keeps a usable polyline", () => {

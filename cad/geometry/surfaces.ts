@@ -12,13 +12,14 @@ import { EdgeTrace } from "./brepCurves"
 import { surfaceFrame } from "./faceDomains"
 import { surfaceParams, surfacePeriods } from "./faceRegions"
 import { bsplineDomain } from "./nurbs"
+import { sweptDomain } from "./railSweeps"
 import type { BrepSurface } from "./solids"
 
 /**
  * A surface as a level set: a value that is its signed distance there (or
  * close to it, an elliptical one's), positive on its outside — a plane's
  * normal side, away from an axis, out of a sphere or a tube, `∂u × ∂v` of a
- * swept one — and its gradient. What a curve is cut by and a point measured
+ * swept one (a general sweep's too) — and its gradient. What a curve is cut by and a point measured
  * against.
  */
 export function surfaceLevel(
@@ -88,6 +89,24 @@ export function surfaceLevel(
           ? bsplineDomain(c.curve)
           : null
       if (ends && (t <= ends.start || t >= ends.end)) {
+        return { value: (along < 0 ? -1 : 1) * length3(off), gradient: n }
+      }
+      return { value: along, gradient: n }
+    }
+    case "sweep": {
+      const uv = surfaceParams(s, p)
+      const { p: foot, du, dv } = surfaceFrame(s, uv.u, uv.v)
+      const n = normalize3(cross3(du, dv)) ?? { x: 0, y: 0, z: 1 }
+      const off = sub3(p, foot)
+      const along = dot3(off, n)
+      // Past an end of either parameter, as an extrusion's past its profile's.
+      const periods = surfacePeriods(s)
+      const [u0, u1] = sweptDomain(s.profile)
+      const [v0, v1] = s.motion.range
+      const past =
+        (periods.u === null && (uv.u <= u0 || uv.u >= u1)) ||
+        (periods.v === null && (uv.v <= v0 || uv.v >= v1))
+      if (past) {
         return { value: (along < 0 ? -1 : 1) * length3(off), gradient: n }
       }
       return { value: along, gradient: n }

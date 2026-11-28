@@ -70,6 +70,7 @@ import type { RegionFace } from "../cad/geometry/planarRegions"
 import { arbitraryAxis, axesToWorld } from "../cad/geometry/ocs"
 import { Vec3, add3, dot3, scale3, sub3 } from "../cad/geometry/Vec3"
 import { curveBox, curveMapped } from "../cad/geometry/planarCurves"
+import { railTangent } from "../cad/geometry/railSweeps"
 import {
   type Brep,
   boxBrep,
@@ -1696,7 +1697,9 @@ const boolSolid = fc
           ? s.normal
           : s.kind === "extrusion"
             ? s.direction
-            : s.axis
+            : s.kind === "sweep"
+              ? railTangent(s.motion.rail, s.motion.range[0])
+              : s.axis
       if (own.every((m) => Math.abs(dot3(m, n)) < 1 - 1e-9)) own.push(n)
     }
     return own.every((n) => {

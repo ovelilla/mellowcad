@@ -1,0 +1,402 @@
+import { describe, expect, it } from "vitest"
+import { Vec3, add3, length3, scale3, sub3 } from "./Vec3"
+import { arbitraryAxis, axesToWorld, worldToAxes } from "./ocs"
+import { PlanarCurve } from "./planarCurves"
+import { PlanarProfile, railSweepBrep } from "./sweeps"
+import {
+  RailCurve,
+  SweepMotion,
+  boxBrep,
+  brepArea,
+  brepBox,
+  brepIsolines,
+  brepIsClosed,
+  brepMapped,
+  brepVolume,
+} from "./solids"
+import {
+  SweepPath,
+  alignedAxes,
+  profileMoved,
+  sweepAlongPath,
+} from "./pathSweeps"
+import { periodicUniformCurve } from "./nurbs"
+import { brepMesh, meshArea } from "./faceMesh"
+import { pointInSolid } from "./brepQueries"
+import { viewLines } from "./hiddenLines"
+import { SolidBooleanError, brepBoolean } from "./solidBooleans"
+import {
+  motionPoint,
+  railDomain,
+  railPoint,
+  railSweepFrame,
+  railSweepParams,
+  railTangent,
+} from "./railSweeps"
+
+const Z: Vec3 = { x: 0, y: 0, z: 1 }
+const level = arbitraryAxis(Z)!
+const p = (x: number, y: number, z = 0): Vec3 => ({ x, y, z })
+
+function circle(r: number): PlanarProfile {
+  return {
+    axes: level,
+    elevation: 0,
+    faces: [
+      {
+        loops: [
+          [
+            {
+              kind: "arc",
+              center: { x: 0, y: 0 },
+              radius: r,
+              startAngle: 0,
+              sweep: 2 * Math.PI,
+            },
+          ],
+        ],
+      },
+    ],
+  }
+}
+
+/** RECTANG −2,−1 2,1: its base the mean of 20 points along it from (−2, −1), as SWEEP lays it (s79). */
+const CENTRED_BASE: Vec3 = { x: -2 / 19, y: -1 / 19, z: 0 }
+
+function rectangle(): PlanarProfile {
+  const c = [p(-2, -1), p(2, -1), p(2, 1), p(-2, 1)]
+  const loop: PlanarCurve[] = c.map((start, i) => ({
+    kind: "line",
+    start,
+    end: c[(i + 1) % 4],
+  }))
+  return { axes: level, elevation: 0, faces: [{ loops: [loop] }] }
+}
+
+/** The profile laid as SWEEP lays it, aligned: its base on the rail's start, its axes by `alignedAxes`. */
+function laid(
+  profile: PlanarProfile,
+  base: Vec3,
+  m: SweepMotion
+): PlanarProfile {
+  const start = railPoint(m.rail, m.range[0])
+  const to = alignedAxes(railTangent(m.rail, m.range[0]))
+  const turn = (d: Vec3) => axesToWorld(to, worldToAxes(profile.axes, d))
+  return profileMoved(profile, turn, sub3(start, turn(base)))
+}
+
+function sweep(
+  profile: PlanarProfile,
+  base: Vec3,
+  rail: RailCurve,
+  range: readonly [number, number],
+  scale = 1,
+  twist = 0
+) {
+  const m: SweepMotion = { rail, range, scale, twist }
+  return railSweepBrep(laid(profile, base, m), [m])
+}
+
+/** sweep/s83's path: SPLINE 20,0,0 40,0,10 60,20,0 80,20,20 as MPDUMP read it. */
+const L = 80.6449510224598
+const S83: RailCurve = {
+  kind: "spline",
+  curve: {
+    degree: 3,
+    knots: [0, 0, 0, 0, 22.360679774997898, 52.3606797749979, L, L, L, L],
+    controlPoints: [
+      p(20, 0, 0),
+      p(27.075887869291222, -1.44026551268548, 5.13454916116973),
+      p(43.64507550472323, -4.812849980578951, 17.157818897253485),
+      p(58.79670724552923, 26.48296003096352, -9.959311354178642),
+      p(73.07231395697853, 22.118157412815147, 10.211487171815996),
+      p(80, 20, 20),
+    ],
+  },
+}
+
+describe("railSweepBrep, against the console", () => {
+  it("carries a rectangle along a spline in space by the rotation-minimizing frame (s83)", () => {
+    const brep = sweep(rectangle(), CENTRED_BASE, S83, [0, L])!
+    expect(brepIsClosed(brep)).toBe(true)
+    // ACIS's fitted NurbSurfaces give 664.2852; the exact sweep's 664.2850.
+    expect(brepVolume(brep)).toBeCloseTo(664.285, 3)
+    // Its end face's corners where MPDUMP put them, within ACIS's fit.
+    const end = [
+      p(80.76922160920756, 18.25481883519802, 19.077950411318724),
+      p(80.79010792911153, 22.167310190785344, 19.90980085105854),
+      p(79.14530932310271, 21.93909018311331, 21.024499542979193),
+      p(79.12442300319874, 18.026598827525987, 20.192649103239376),
+    ]
+    for (const q of end) {
+      const nearest = Math.min(...brep.vertices.map((v) => length3(sub3(v, q))))
+      expect(nearest).toBeLessThan(2e-4)
+    }
+  })
+
+  it("makes a tube of a circle, its volume the area times the length (s87: 1043.9232)", () => {
+    const brep = sweep(circle(2), p(0, 0), S83, [0, L])!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(brepVolume(brep)).toBeCloseTo(1043.9232, 3)
+    const box = brepBox(brep)!
+    // The tube bulges past its two end circles.
+    expect(box.max.z).toBeGreaterThan(21)
+  })
+
+  it("scales and twists linearly in the rail's parameter (s91's CV spline, 100.3505)", () => {
+    const rail: RailCurve = {
+      kind: "spline",
+      curve: {
+        degree: 3,
+        knots: [0, 0, 0, 0, 1, 1, 1, 1],
+        controlPoints: [p(20, 0), p(21, 0), p(22, 0), p(50, 0)],
+      },
+    }
+    const brep = sweep(
+      rectangle(),
+      CENTRED_BASE,
+      rail,
+      [0, 1],
+      0.5,
+      Math.PI / 2
+    )!
+    expect(brepIsClosed(brep)).toBe(true)
+    // Exact: ∫ A s(t)² |C'(t)| dt, s(t) = 1 − t/2, which no twist changes.
+    const exact = 8 * integrate((t) => (1 - t / 2) ** 2 * bezierSpeed(t), 0, 1)
+    expect(brepVolume(brep)).toBeCloseTo(exact, 6)
+    expect(brepVolume(brep)).toBeCloseTo(100.3505, 1)
+    // Where x = 35 the rectangle is 0.777 of the way: 69.9° turned, 0.6115 its size (s91's SLICE).
+    const m: SweepMotion = {
+      rail,
+      range: [0, 1],
+      scale: 0.5,
+      twist: Math.PI / 2,
+    }
+    const t = 0.777
+    expect(railPoint(rail, t).x).toBeCloseTo(35, 2)
+    const start = laid(rectangle(), CENTRED_BASE, m)
+    const at = (x: number, y: number) =>
+      motionPoint(m, axesToWorld(start.axes, { x, y, z: start.elevation }), t)
+    // The side that ran along Y, from (−2, −1) to (2, −1).
+    const side = sub3(at(2, -1), at(-2, -1))
+    expect(length3(side) / 4).toBeCloseTo(0.6115, 3)
+    expect((Math.atan2(side.z, side.y) * 180) / Math.PI).toBeCloseTo(69.9, 0)
+  })
+
+  it("turns twice for a twist of 720° along a line (s93's 139.841 is ACIS's fit of 140)", () => {
+    const rail: RailCurve = { kind: "line", start: p(20, 0), end: p(50, 0) }
+    const brep = sweep(
+      rectangle(),
+      CENTRED_BASE,
+      rail,
+      [0, 1],
+      0.5,
+      4 * Math.PI
+    )!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(brepVolume(brep)).toBeCloseTo(140, 6)
+    // At an eighth of the way it has turned a quarter (s94's SLICE at 23.75).
+    const m: SweepMotion = { rail, range: [0, 1], scale: 1, twist: 4 * Math.PI }
+    const start = laid(rectangle(), CENTRED_BASE, m)
+    const at = (x: number, y: number) =>
+      motionPoint(
+        m,
+        axesToWorld(start.axes, { x, y, z: start.elevation }),
+        1 / 8
+      )
+    // The side that ran along +Y now runs up +Z: right-handed round +X.
+    const side = sub3(at(2, -1), at(-2, -1))
+    expect(side.y).toBeCloseTo(0, 9)
+    expect(side.z).toBeCloseTo(4, 9)
+  })
+
+  it("closes round a whole ellipse with no caps (s95: 1217.4863)", () => {
+    const rail: RailCurve = {
+      kind: "ellipse",
+      center: p(40, 0),
+      majorAxis: p(20, 0),
+      minorAxis: p(0, 10),
+    }
+    const brep = sweep(circle(2), p(0, 0), rail, [0, 2 * Math.PI])!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(brep.faces.every((f) => f.surface.kind !== "plane")).toBe(true)
+    expect(brepVolume(brep)).toBeCloseTo(1217.4863, 3)
+  })
+
+  it("keeps its volume moved, turned, scaled and mirrored", () => {
+    const brep = sweep(rectangle(), CENTRED_BASE, S83, [0, L], 0.8, 1)!
+    const v = brepVolume(brep)
+    const c = Math.cos(0.7)
+    const s = Math.sin(0.7)
+    const turn = (d: Vec3) => p(c * d.x - s * d.y, s * d.x + c * d.y, d.z)
+    const turned = brepMapped(
+      brep,
+      (q) => add3(scale3(turn(q), 2), p(3, -4, 5)),
+      (d) => turn(d),
+      false,
+      2
+    )
+    expect(brepIsClosed(turned)).toBe(true)
+    expect(brepVolume(turned)).toBeCloseTo(v * 8, 4)
+    const mirror = (d: Vec3) => p(-d.x, d.y, d.z)
+    const mirrored = brepMapped(brep, mirror, mirror, true)
+    expect(brepIsClosed(mirrored)).toBe(true)
+    expect(brepVolume(mirrored)).toBeCloseTo(v, 6)
+  })
+})
+
+describe("a general sweep's solid in the rest of the kernel", () => {
+  const tube = () => sweep(circle(2), p(0, 0), S83, [0, L])!
+  const bar = () => sweep(rectangle(), CENTRED_BASE, S83, [0, L], 0.6, 1.5)!
+
+  it("meshes to its own area", () => {
+    for (const brep of [tube(), bar()]) {
+      const mesh = brepMesh(brep)
+      expect(mesh.length).toBeGreaterThan(0)
+      // Chords of a drawing, within a hundredth of the exact area.
+      expect(Math.abs(meshArea(mesh) / brepArea(brep) - 1)).toBeLessThan(0.01)
+    }
+  })
+
+  it("knows a point inside from one outside", () => {
+    const brep = tube()
+    const on = railPoint(S83, 30)
+    expect(pointInSolid(brep, on, 1e-6)).toBe("inside")
+    const off = add3(on, scale3(alignedAxes(railTangent(S83, 0)).y, 0))
+    expect(pointInSolid(brep, add3(off, p(0, 0, 9)), 1e-6)).toBe("outside")
+  })
+
+  it("draws its isolines and its outline in Hidden", () => {
+    const brep = bar()
+    // ISOLINES 4 leaves one part each way, no line inside (an extruded spline's rule).
+    expect(brepIsolines(brep, 4)).toEqual([])
+    expect(brepIsolines(brep, 8).length).toBeGreaterThan(0)
+    const [lines] = viewLines([brep], p(-1, -2, 1.5))
+    expect(lines.length).toBeGreaterThan(0)
+  })
+
+  it("says it cannot cut one where its faces meet another's (the brief's 7d)", () => {
+    const brep = tube()
+    const box = boxBrep(p(30, -5, -5), p(10, 0, 0), p(0, 10, 0), p(0, 0, 10))
+    expect(() => brepBoolean("subtract", brep, box)).toThrow(
+      new SolidBooleanError("unsupported")
+    )
+  })
+})
+
+describe("sweepAlongPath, what the general sweep refuses or must get right", () => {
+  const along = (rail: RailCurve, closed = false) => {
+    const range = railDomain(rail)
+    const m: SweepMotion = { rail, range, scale: 1, twist: 0 }
+    const path: SweepPath = {
+      pieces: [{ kind: "rail", rail, range }],
+      closed,
+    }
+    return sweepAlongPath(laid(circle(1), p(0, 0), m), path, 1, 0)
+  }
+  const spline = (
+    degree: number,
+    points: Vec3[],
+    knots: number[]
+  ): RailCurve => ({
+    kind: "spline",
+    curve: { degree, knots, controlPoints: points },
+  })
+
+  it("refuses a spline with a corner inside, which would tear its faces", () => {
+    expect(
+      along(spline(1, [p(0, 0), p(10, 0), p(10, 10)], [0, 0, 1, 2, 2]))
+    ).toBeNull()
+    const triple = spline(
+      3,
+      [p(0, 0), p(3, 0), p(7, 0), p(10, 0), p(10, 3), p(10, 7), p(10, 10)],
+      [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2]
+    )
+    expect(along(triple)).toBeNull()
+  })
+
+  it("refuses a closed path cornered at its seam, or one in space whose frame comes back turned", () => {
+    const seam = spline(
+      1,
+      [p(0, 0), p(10, 0), p(10, 10), p(0, 10), p(0, 0)],
+      [0, 0, 1, 2, 3, 4, 4]
+    )
+    expect(along(seam, true)).toBeNull()
+    const inSpace: RailCurve = {
+      kind: "spline",
+      curve: periodicUniformCurve(
+        [p(20, 0, 0), p(0, 20, 8), p(-20, 0, 0), p(0, -20, 8)],
+        3
+      ),
+    }
+    expect(along(inSpace, true)).toBeNull()
+  })
+
+  it("finds a point inside a tube round a closed spline, by its seam too", () => {
+    const loop: RailCurve = {
+      kind: "spline",
+      curve: periodicUniformCurve(
+        [p(20, 0), p(8, 14), p(-12, 9), p(-18, -6), p(-2, -15), p(14, -10)],
+        3
+      ),
+    }
+    const brep = along(loop, true)!
+    expect(brepIsClosed(brep)).toBe(true)
+    const [lo, hi] = railDomain(loop)
+    for (const t of [lo + 0.001, (lo + hi) / 2, 3]) {
+      expect(pointInSolid(brep, railPoint(loop, t), 1e-6)).toBe("inside")
+    }
+  })
+
+  it("leaves a start with no speed along where the curve goes", () => {
+    const rail = spline(
+      3,
+      [p(0, 0), p(0, 0), p(0, 10), p(5, 20)],
+      [0, 0, 0, 0, 1, 1, 1, 1]
+    )
+    const t = railTangent(rail, 0)
+    expect(t.y).toBeCloseTo(1, 6)
+  })
+})
+
+describe("railSweepParams", () => {
+  it("finds a point's own parameters again", () => {
+    const m: SweepMotion = { rail: S83, range: [0, L], scale: 0.7, twist: 2 }
+    const profile = {
+      kind: "ellipse" as const,
+      center: p(20, 0, 0),
+      majorAxis: scale3(alignedAxes(railTangent(S83, 0)).x, 2),
+      minorAxis: scale3(alignedAxes(railTangent(S83, 0)).y, 2),
+    }
+    for (const [u, v] of [
+      [0.3, 5],
+      [2, 40],
+      [5, 70],
+    ]) {
+      const q = railSweepFrame(profile, m, u, v).p
+      const found = railSweepParams(profile, m, q, null, {
+        u: 2 * Math.PI,
+        v: null,
+      })
+      const back = railSweepFrame(profile, m, found.u, found.v).p
+      expect(length3(sub3(back, q))).toBeLessThan(1e-9)
+    }
+  })
+})
+
+function bezierSpeed(t: number): number {
+  const x = [20, 21, 22, 50]
+  const d =
+    3 * (1 - t) ** 2 * (x[1] - x[0]) +
+    6 * (1 - t) * t * (x[2] - x[1]) +
+    3 * t * t * (x[3] - x[2])
+  return Math.abs(d)
+}
+
+function integrate(f: (t: number) => number, a: number, b: number): number {
+  const n = 2000
+  const h = (b - a) / n
+  let s = f(a) + f(b)
+  for (let i = 1; i < n; i++) s += f(a + i * h) * (i % 2 ? 4 : 2)
+  return (s * h) / 3
+}

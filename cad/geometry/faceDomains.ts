@@ -6,13 +6,14 @@ import {
   bsplinePoint,
 } from "./nurbs"
 import { Rule, gaussRule, polynomialRule, trigRule } from "./quadrature"
-import type { BrepSurface, FaceDomain, SweptCurve } from "./solids"
+import type { BrepSurface, FaceDomain, SweepMotion, SweptCurve } from "./solids"
+import { railBreaks, railSweepFrame } from "./railSweeps"
 
 /**
  * The faces a sweep makes, by their surface's own parameters: where a point
  * of one lies, its normal there, and the rules that integrate over it. A
  * cylinder, a cone, a sphere and a torus are read as their primitives are; a
- * revolution and an extrusion through the profile they carry.
+ * revolution, an extrusion and a general sweep through the profile they carry.
  */
 
 export type Curved = Exclude<BrepSurface, { kind: "plane" }>
@@ -130,6 +131,8 @@ export function surfaceFrame(
         du: sweptCurveDerivative(s.profile, u),
         dv: s.direction,
       }
+    case "sweep":
+      return railSweepFrame(s.profile, s.motion, u, v)
   }
 }
 
@@ -137,8 +140,12 @@ export function surfacePoint(s: Curved, u: number, v: number): Vec3 {
   return surfaceFrame(s, u, v).p
 }
 
-/** How each parameter of a surface runs: round a turn, along a line, or along a profile. */
-export type Param = "angle" | "linear" | SweptCurve
+/** How each parameter of a surface runs: round a turn, along a line, along a profile, or along a general sweep's rail. */
+export type Param =
+  | "angle"
+  | "linear"
+  | SweptCurve
+  | { readonly kind: "rail"; readonly motion: SweepMotion }
 
 export function parameters(s: Curved): [Param, Param] {
   switch (s.kind) {
@@ -152,6 +159,8 @@ export function parameters(s: Curved): [Param, Param] {
       return ["angle", s.profile]
     case "extrusion":
       return [s.profile, "linear"]
+    case "sweep":
+      return [s.profile, { kind: "rail", motion: s.motion }]
   }
 }
 
@@ -181,6 +190,20 @@ function splineRule(
   return cuts.slice(1).flatMap((b, i) => gaussRule(cuts[i], b, parts))
 }
 
+/** Gauss pieces to each smooth piece of a rail: what no rule is exact for, past the double's precision. */
+const RAIL_PARTS = 4
+
+/**
+ * Along a general sweep's rail, where the frame turns by no polynomial nor
+ * trigonometric law: Gauss on {@link RAIL_PARTS} pieces of each of the
+ * rail's smooth pieces (`railBreaks`), its knots' spans or eighths of a turn.
+ */
+function railRule(m: SweepMotion, a: number, b: number): Rule {
+  if (b < a) return railRule(m, b, a).map(({ t, w }) => ({ t, w: -w }))
+  const cuts = railBreaks(m.rail, a, b)
+  return cuts.slice(1).flatMap((y, k) => gaussRule(cuts[k], y, RAIL_PARTS))
+}
+
 /** A quarter turn's worth of Gauss pieces: an integrand no rule is exact for. */
 const AREA_PIECE = Math.PI / 4
 
@@ -191,6 +214,9 @@ export function ruleOf(
   exact: boolean
 ): Rule {
   if (param === "linear") return polynomialRule(a, b)
+  if (param !== "angle" && param.kind === "rail") {
+    return railRule(param.motion, a, b)
+  }
   if (param === "angle" || param.kind === "ellipse") {
     return exact
       ? trigRule(a, b)

@@ -155,6 +155,8 @@ import {
   BrepFace,
   BrepSurface,
   FaceDomain,
+  RailCurve,
+  SweepMotion,
   SweptCurve,
   brepIsClosed,
 } from "../geometry/solids"
@@ -172,7 +174,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 66
+export const DRAWING_FILE_VERSION = 67
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -1004,6 +1006,23 @@ function storedSwept(c: SweptCurve): SweptCurve {
 
 const storedVec3 = (v: Vec3): Vec3 => ({ x: v.x, y: v.y, z: v.z })
 
+function storedMotion(m: SweepMotion): SweepMotion {
+  const rail: RailCurve =
+    m.rail.kind === "line"
+      ? {
+          kind: "line",
+          start: storedVec3(m.rail.start),
+          end: storedVec3(m.rail.end),
+        }
+      : storedSwept(m.rail)
+  return {
+    rail,
+    range: [m.range[0], m.range[1]],
+    scale: m.scale,
+    twist: m.twist,
+  }
+}
+
 function storedCurve(c: BrepCurve): BrepCurve {
   switch (c.kind) {
     case "line":
@@ -1026,6 +1045,12 @@ function storedCurve(c: BrepCurve): BrepCurve {
       }
     case "spline":
       return { kind: "spline", curve: storedNurbs(c.curve) }
+    case "swept":
+      return {
+        kind: "swept",
+        motion: storedMotion(c.motion),
+        point: storedVec3(c.point),
+      }
   }
 }
 
@@ -1084,6 +1109,12 @@ function storedSurface(s: BrepSurface): BrepSurface {
         profile: storedSwept(s.profile),
         origin: storedVec3(s.origin),
         axis: storedVec3(s.axis),
+      }
+    case "sweep":
+      return {
+        kind: "sweep",
+        profile: storedSwept(s.profile),
+        motion: storedMotion(s.motion),
       }
   }
 }
@@ -2563,7 +2594,27 @@ function parseSwept(raw: unknown): SweptCurve | null {
     : null
 }
 
-/** An edge's curve; a circle or an ellipse since 45, a spline 47. */
+/** A general sweep's motion (since 67): its rail, its range forwards, a positive scale. */
+function parseMotion(raw: unknown): SweepMotion | null {
+  if (!isRecord(raw) || !isRecord(raw.rail)) return null
+  let rail: RailCurve | null
+  if (raw.rail.kind === "line") {
+    const start = parseVec3(raw.rail.start)
+    const end = parseVec3(raw.rail.end)
+    rail = start && end ? { kind: "line", start, end } : null
+  } else {
+    rail = parseSwept(raw.rail)
+  }
+  const range = parseNumbers(raw.range)
+  const { scale, twist } = raw
+  if (!rail || !range || range.length !== 2 || !(range[1] > range[0])) {
+    return null
+  }
+  if (!positive(scale) || !isFiniteNumber(twist)) return null
+  return { rail, range: [range[0], range[1]], scale, twist }
+}
+
+/** An edge's curve; a circle or an ellipse since 45, a spline 47, a general sweep's trajectory 67. */
 function parseCurve(raw: unknown): BrepCurve | null {
   if (!isRecord(raw)) return null
   switch (raw.kind) {
@@ -2589,6 +2640,11 @@ function parseCurve(raw: unknown): BrepCurve | null {
       const curve = parseNurbs(raw.curve)
       return curve ? { kind: "spline", curve } : null
     }
+    case "swept": {
+      const motion = parseMotion(raw.motion)
+      const point = parseVec3(raw.point)
+      return motion && point ? { kind: "swept", motion, point } : null
+    }
     default:
       return null
   }
@@ -2596,11 +2652,16 @@ function parseCurve(raw: unknown): BrepCurve | null {
 
 /**
  * A face's surface; a cylinder or a cone since 45, a sphere or a torus 46,
- * an extrusion or a revolution 47.
+ * an extrusion or a revolution 47, a general sweep 67.
  */
 function parseSurface(raw: unknown): BrepSurface | null {
   if (!isRecord(raw)) return null
   switch (raw.kind) {
+    case "sweep": {
+      const profile = parseSwept(raw.profile)
+      const motion = parseMotion(raw.motion)
+      return profile && motion ? { kind: "sweep", profile, motion } : null
+    }
     case "extrusion": {
       const profile = parseSwept(raw.profile)
       const direction = parseVec3(raw.direction)

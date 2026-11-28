@@ -1,0 +1,14 @@
+_QAFLAGS
+2
+_SPLINE
+20,0
+40,20
+60,0
+80,30
+
+MPDUMP
+-
+_LIST
+_L
+
+(vlax-curve-getDistAtParam (entlast) (vlax-curve-getEndParam (entlast)))

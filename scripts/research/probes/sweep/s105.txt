@@ -1,0 +1,19 @@
+_QAFLAGS
+2
+_RAY
+20,0
+20,10
+
+(setq p (entlast))
+_CIRCLE
+0,0
+5
+_ZOOM
+_E
+_SWEEP
+_L
+
+!p
+!p
+
+(sslength (ssget "X"))

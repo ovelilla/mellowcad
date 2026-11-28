@@ -20,6 +20,7 @@ import {
 } from "../geometry/solids"
 import { arbitraryAxis, worldToAxes } from "../geometry/ocs"
 import { viewLines } from "../geometry/hiddenLines"
+import { trajectoryCurve } from "../geometry/railSweeps"
 import { createRegion, regionEdgeEntities } from "./regions"
 import { sweepMapped } from "./sweptSolids"
 import {
@@ -274,6 +275,10 @@ function edgeEntity(solid: Solid3dEntity, edge: BrepEdge): Entity | null {
     return dressed(solid, createLine(from, to, layerId, id))
   }
   if (curve.kind === "spline") return splinePiece(solid, curve.curve)
+  if (curve.kind === "swept") {
+    const [a, b] = curve.motion.range
+    return splinePiece(solid, trajectoryCurve(curve.motion, curve.point, a, b))
+  }
   const axes = arbitraryAxis(curve.normal)
   if (!axes) return null
   const c = worldToAxes(axes, curve.center)

@@ -296,6 +296,9 @@ function planeMeets(
       }
       return "unsupported"
     }
+    case "sweep":
+      // No closed form: the marching intersection of the brief's phase 7d.
+      return "unsupported"
   }
 }
 

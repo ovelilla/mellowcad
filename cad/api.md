@@ -5696,6 +5696,35 @@ export interface Brep {
 
 // geometry/solids.ts
 /**
+ * How a general sweep carries its profile, laid at the rail's point at
+ * `range[0]`, to `range[1]` (`range[0] < range[1]`): by the rail's frame,
+ * scaled from 1 to `scale` and twisted from 0 to `twist` radians round the
+ * tangent, right-handed, both linear in the rail's parameter.
+ */
+export interface SweepMotion {
+    readonly rail: RailCurve;
+    readonly range: readonly [
+        number,
+        number
+    ];
+    readonly scale: number;
+    readonly twist: number;
+}
+
+// geometry/solids.ts
+/**
+ * The curve a general sweep carries its profile along (`railSweeps.ts`): a
+ * segment from `start` to `end` on `[0, 1]`, or an ellipse or a spline by
+ * their own parameter, as a swept profile is read.
+ */
+export type RailCurve = {
+    readonly kind: "line";
+    readonly start: Vec3;
+    readonly end: Vec3;
+} | SweptCurve;
+
+// geometry/solids.ts
+/**
  * The curve an edge lies on, which it runs from its start round to its end
  * counter-clockwise about the curve's `normal`; a whole circle or ellipse
  * starts and ends at one vertex (ACIS's, solid/c01). `point` is a cone's
@@ -5707,6 +5736,9 @@ export interface Brep {
  * - `spline`: the NURBS over its whole domain, from its start to its end: a
  *   profile's spline swept, or its copy (x09: ACIS's edge of an extruded
  *   spline is the spline itself).
+ * - `swept`: where a general sweep's `motion` carries the profile's `point`
+ *   over its range (a side edge of SWEEP's along a spline: sweep/s83),
+ *   exact where ACIS fits a NurbCurve to it.
  */
 export type BrepCurve = {
     readonly kind: "line";
@@ -5726,6 +5758,10 @@ export type BrepCurve = {
 } | {
     readonly kind: "spline";
     readonly curve: BSplineCurve;
+} | {
+    readonly kind: "swept";
+    readonly motion: SweepMotion;
+    readonly point: Vec3;
 };
 
 // geometry/solids.ts
@@ -5750,6 +5786,9 @@ export type BrepCurve = {
  *   EXTRUDE's, or a spline's: x02, x09's NurbSurface).
  * - `revolution`: the profile turned round the unit `axis` through
  *   `origin`, right-handed (an ellipse's or a spline's REVOLVE).
+ * - `sweep`: the profile, laid at the start of the motion's rail, carried
+ *   along it (`railSweeps.ts`): `u` the profile's own parameter, `v` the
+ *   rail's — SWEEP's general sweep, which ACIS fits a NurbSurface to.
  */
 export type BrepSurface = {
     readonly kind: "plane";
@@ -5791,6 +5830,10 @@ export type BrepSurface = {
     readonly profile: SweptCurve;
     readonly origin: Vec3;
     readonly axis: Vec3;
+} | {
+    readonly kind: "sweep";
+    readonly profile: SweptCurve;
+    readonly motion: SweepMotion;
 };
 
 // geometry/solids.ts
