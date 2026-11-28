@@ -17,6 +17,13 @@ import {
   bsplinePoint,
 } from "./nurbs"
 import type { Brep, RailCurve, SweepMotion, SweptCurve } from "./solids"
+import {
+  PatchPeriods,
+  SurfacePatch,
+  patchExtremes,
+  patchLineHits,
+  patchParams,
+} from "./surfacePatches"
 
 /**
  * The general sweep (SWEEP's, sweep/s79–s113): a profile laid at the start
@@ -565,230 +572,48 @@ export function sweptDomain(c: SweptCurve): readonly [number, number] {
   return [start, end]
 }
 
-/** Samples each way the nearest point of a general sweep is first looked for among. */
-const PARAM_SEEDS = 24
-
-interface SeedGrid {
-  readonly motion: SweepMotion
-  /** Row by row along the profile, `columns` points along the rail in each. */
-  readonly points: readonly Vec3[]
-  readonly uv: readonly (readonly [number, number])[]
-  readonly columns: number
-}
-
-const seedGrids = new WeakMap<SweptCurve, SeedGrid>()
-
-/**
- * The surface's points on a grid of {@link PARAM_SEEDS} steps along the
- * profile and as many along each smooth piece of the rail, made once per
- * surface: a point is first sought among them, as each costs the frame.
- */
-function seedGrid(profile: SweptCurve, m: SweepMotion): SeedGrid {
-  const found = seedGrids.get(profile)
-  if (found && found.motion === m) return found
-  const [u0, u1] = sweptDomain(profile)
-  const [v0, v1] = m.range
-  const vs = railBreaks(m.rail, v0, v1)
-  const along: number[] = []
-  for (let k = 1; k < vs.length; k++) {
-    for (let i = k === 1 ? 0 : 1; i <= PARAM_SEEDS; i++) {
-      along.push(vs[k - 1] + ((vs[k] - vs[k - 1]) * i) / PARAM_SEEDS)
-    }
+/** The general sweep as a patch of its parameters: one piece along the profile, the rail's own along it. */
+function railPatch(profile: SweptCurve, m: SweepMotion): SurfacePatch {
+  const found = patches.get(profile)
+  if (found && found.motion === m) return found.patch
+  const u = sweptDomain(profile)
+  const patch: SurfacePatch = {
+    frame: (pu, pv) => railSweepFrame(profile, m, pu, pv),
+    u,
+    v: m.range,
+    uBreaks: u,
+    vBreaks: railBreaks(m.rail, m.range[0], m.range[1]),
   }
-  const points: Vec3[] = []
-  const uv: [number, number][] = []
-  for (let i = 0; i <= PARAM_SEEDS; i++) {
-    const su = u0 + ((u1 - u0) * i) / PARAM_SEEDS
-    for (const sv of along) {
-      points.push(railSweepFrame(profile, m, su, sv).p)
-      uv.push([su, sv])
-    }
-  }
-  const grid = { motion: m, points, uv, columns: along.length }
-  seedGrids.set(profile, grid)
-  return grid
+  patches.set(profile, { motion: m, patch })
+  return patch
 }
 
-/**
- * `x` brought into `[lo, lo + period)`: a closed profile's or rail's
- * parameter, which a spline is evaluated only inside of (past its domain it
- * runs on as a polynomial, not round again).
- */
-function wrapped(x: number, lo: number, period: number): number {
-  return lo + ((((x - lo) % period) + period) % period)
-}
-
-/** Gauss–Newton steps that close in on it from there: a handful from a near seed. */
-const PARAM_STEPS = 60
-
-/** Halvings a step is cut by until it brings the point nearer, as `closestOnProfile`'s. */
-const PARAM_HALVINGS = 30
+const patches = new WeakMap<
+  SweptCurve,
+  { motion: SweepMotion; patch: SurfacePatch }
+>()
 
 /**
- * The parameters of the general sweep's point nearest `q`: from `near`, or
- * the nearest of a grid of samples, by Gauss–Newton on `|S(u, v) − q|²`, a
- * step halved until it brings the point nearer, each parameter kept in its
- * range unless it closes (`periods`).
+ * The parameters of the general sweep's point nearest `q`, from `near` or
+ * its seed grid (`patchParams`), each kept in its range unless it closes.
  */
 export function railSweepParams(
   profile: SweptCurve,
   m: SweepMotion,
   q: Vec3,
   near: { u: number; v: number } | null,
-  periods: { u: number | null; v: number | null }
+  periods: PatchPeriods
 ): { u: number; v: number } {
-  const [u0, u1] = sweptDomain(profile)
-  const [v0, v1] = m.range
-  const placeU = (u: number) =>
-    periods.u === null
-      ? Math.min(u1, Math.max(u0, u))
-      : wrapped(u, u0, periods.u)
-  const placeV = (v: number) =>
-    periods.v === null
-      ? Math.min(v1, Math.max(v0, v))
-      : wrapped(v, v0, periods.v)
-  const gap = (u: number, v: number) => {
-    const r = sub3(railSweepFrame(profile, m, u, v).p, q)
-    return dot3(r, r)
-  }
-  let u: number
-  let v: number
-  if (near) {
-    u = placeU(near.u)
-    v = placeV(near.v)
-  } else {
-    const grid = seedGrid(profile, m)
-    let best = Infinity
-    u = u0
-    v = v0
-    for (let k = 0; k < grid.points.length; k++) {
-      const r = sub3(grid.points[k], q)
-      const d = dot3(r, r)
-      if (d < best) {
-        best = d
-        u = grid.uv[k][0]
-        v = grid.uv[k][1]
-      }
-    }
-  }
-  let e = gap(u, v)
-  for (let step = 0; step < PARAM_STEPS; step++) {
-    const { p, du, dv } = railSweepFrame(profile, m, u, v)
-    const r = sub3(p, q)
-    const uu = dot3(du, du)
-    const uv = dot3(du, dv)
-    const vv = dot3(dv, dv)
-    const det = uu * vv - uv * uv
-    if (!(Math.abs(det) > 1e-300)) break
-    const ru = dot3(r, du)
-    const rv = dot3(r, dv)
-    let su = (ru * vv - rv * uv) / det
-    let sv = (uu * rv - uv * ru) / det
-    let nu = placeU(u - su)
-    let nv = placeV(v - sv)
-    let f = gap(nu, nv)
-    for (let k = 0; f > e && k < PARAM_HALVINGS; k++) {
-      su /= 2
-      sv /= 2
-      nu = placeU(u - su)
-      nv = placeV(v - sv)
-      f = gap(nu, nv)
-    }
-    if (f > e) break
-    const moved = Math.abs(nu - u) + Math.abs(nv - v)
-    u = nu
-    v = nv
-    e = f
-    if (moved <= 1e-15 * (1 + Math.abs(u) + Math.abs(v))) break
-  }
-  return { u, v }
+  return patchParams(railPatch(profile, m), profile, m, q, near, periods)
 }
 
-/** Samples each way a general sweep's face is searched by for where a world coordinate is greatest. */
-const EXTREME_GRID = 24
-
-/** Rounds of golden sections, along `u` then `v`, that close in on it from the best sample. */
-const EXTREME_ROUNDS = 12
-
-const EXTREME_STEPS = 50
-
-const GOLDEN = (1 + Math.sqrt(5)) / 2
-
-/**
- * Where the general sweep's face over `domain` reaches furthest along each
- * world axis, either way: the best of a grid of samples, closed in by golden
- * sections along each parameter in turn. A tube bulges past its edges
- * between them (a circle swept along a spline), which its edges' own
- * extremes miss.
- */
+/** Where the general sweep's face over `domain` reaches furthest along each world axis (`patchExtremes`). */
 export function railSweepExtremes(
   profile: SweptCurve,
   m: SweepMotion,
   domain: { u: readonly [number, number]; v: readonly [number, number] }
 ): Vec3[] {
-  const ulo = Math.min(...domain.u)
-  const uhi = Math.max(...domain.u)
-  const vlo = Math.min(...domain.v)
-  const vhi = Math.max(...domain.v)
-  const at = (u: number, v: number) => railSweepFrame(profile, m, u, v).p
-  const us = Array.from(
-    { length: EXTREME_GRID + 1 },
-    (_, i) => ulo + ((uhi - ulo) * i) / EXTREME_GRID
-  )
-  const breaks = railBreaks(m.rail, vlo, vhi)
-  const vs: number[] = [vlo]
-  for (let k = 1; k < breaks.length; k++) {
-    for (let i = 1; i <= 8; i++) {
-      vs.push(breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * i) / 8)
-    }
-  }
-  const grid = us.map((u) => vs.map((v) => at(u, v)))
-  const out: Vec3[] = []
-  const section = (
-    f: (x: number) => number,
-    lo: number,
-    hi: number,
-    x: number,
-    step: number
-  ) => {
-    let a = Math.max(lo, x - step)
-    let b = Math.min(hi, x + step)
-    for (let i = 0; i < EXTREME_STEPS; i++) {
-      const m1 = b - (b - a) / GOLDEN
-      const m2 = a + (b - a) / GOLDEN
-      if (f(m1) > f(m2)) b = m2
-      else a = m1
-    }
-    const y = (a + b) / 2
-    return f(y) >= f(x) ? y : x
-  }
-  for (const k of ["x", "y", "z"] as const) {
-    for (const sign of [1, -1]) {
-      let bi = 0
-      let bj = 0
-      for (let i = 0; i < us.length; i++) {
-        for (let j = 0; j < vs.length; j++) {
-          if (sign * grid[i][j][k] > sign * grid[bi][bj][k]) {
-            bi = i
-            bj = j
-          }
-        }
-      }
-      let u = us[bi]
-      let v = vs[bj]
-      const du = (uhi - ulo) / EXTREME_GRID
-      const dv = Math.max(
-        Math.abs(vs[Math.min(bj + 1, vs.length - 1)] - vs[bj]),
-        Math.abs(vs[bj] - vs[Math.max(bj - 1, 0)])
-      )
-      for (let r = 0; r < EXTREME_ROUNDS; r++) {
-        u = section((x) => sign * at(x, v)[k], ulo, uhi, u, du)
-        v = section((y) => sign * at(u, y)[k], vlo, vhi, v, dv)
-      }
-      out.push(at(u, v))
-    }
-  }
-  return out
+  return patchExtremes(railPatch(profile, m), domain)
 }
 
 /** Samples each way a general sweep's face is read at for a fold. */
@@ -822,21 +647,7 @@ export function railSweepFolds(brep: Brep): boolean {
   return false
 }
 
-/** How far past a grid cell's triangles a line is still tried there, as a share of the cell. */
-const CELL_SLACK = 0.25
-
-/** Newton steps on `S(u, v) = o + t w` from a cell's crossing. */
-const LINE_STEPS = 30
-
-/**
- * Where the line `o + t w`, `t` from `from` to `to`, meets the general
- * sweep's surface over its whole domain: each cell of the seed grid crossed
- * (its two triangles, widened by {@link CELL_SLACK}) gives a start, closed
- * in by Newton on `S(u, v) − (o + t w)`; a start that leaves the domain or
- * meets nothing is dropped, and meetings within the tolerance are one. What
- * Hidden's rays and a point's place in a solid ask, which a sampled level
- * along the line answered a thousand times slower.
- */
+/** Where the line `o + t w` meets the general sweep's surface over its whole domain (`patchLineHits`). */
 export function railSweepLineHits(
   profile: SweptCurve,
   m: SweepMotion,
@@ -845,72 +656,17 @@ export function railSweepLineHits(
   from: number,
   to: number,
   tolerance: number,
-  periods: { u: number | null; v: number | null }
+  periods: PatchPeriods
 ): number[] {
-  const grid = seedGrid(profile, m)
-  const { points, uv, columns } = grid
-  const rows = points.length / columns
-  const [u0, u1] = sweptDomain(profile)
-  const [v0, v1] = m.range
-  const ww = dot3(w, w)
-  if (!(ww > 0)) return []
-  const out: number[] = []
-  const tryFrom = (u: number, v: number, t: number) => {
-    for (let k = 0; k < LINE_STEPS; k++) {
-      const { p, du, dv } = railSweepFrame(profile, m, u, v)
-      const r = sub3(p, add3(o, scale3(w, t)))
-      if (length3(r) <= tolerance * 1e-3) break
-      // Solve [du dv −w] (δu, δv, δt) = −r by Cramer's rule.
-      const nw = scale3(w, -1)
-      const det = dot3(du, cross3(dv, nw))
-      if (!(Math.abs(det) > 1e-300)) return
-      const du1 = -dot3(r, cross3(dv, nw)) / det
-      const dv1 = -dot3(du, cross3(r, nw)) / det
-      const dt1 = -dot3(du, cross3(dv, r)) / det
-      u += du1
-      v += dv1
-      t += dt1
-      if (!Number.isFinite(u + v + t)) return
-      if (periods.u !== null) u = wrapped(u, u0, periods.u)
-      if (periods.v !== null) v = wrapped(v, v0, periods.v)
-    }
-    if (periods.u === null && (u < u0 - 1e-9 || u > u1 + 1e-9)) return
-    if (periods.v === null && (v < v0 - 1e-9 || v > v1 + 1e-9)) return
-    const p = railSweepFrame(profile, m, u, v).p
-    if (length3(sub3(p, add3(o, scale3(w, t)))) > tolerance) return
-    if (t < from - tolerance || t > to + tolerance) return
-    if (!out.some((x) => Math.abs(x - t) * Math.sqrt(ww) <= tolerance)) {
-      out.push(t)
-    }
-  }
-  const triangle = (a: number, b: number, c: number) => {
-    const pa = points[a]
-    const e1 = sub3(points[b], pa)
-    const e2 = sub3(points[c], pa)
-    const h = cross3(w, e2)
-    const det = dot3(e1, h)
-    if (!(Math.abs(det) > 1e-300)) return
-    const s = sub3(o, pa)
-    const bu = dot3(s, h) / det
-    const q = cross3(s, e1)
-    const bv = dot3(w, q) / det
-    const lo = -CELL_SLACK
-    const hi = 1 + CELL_SLACK
-    if (bu < lo || bv < lo || bu + bv > hi) return
-    const t = dot3(e2, q) / det
-    const lerp = (i: 0 | 1) =>
-      uv[a][i] + (uv[b][i] - uv[a][i]) * bu + (uv[c][i] - uv[a][i]) * bv
-    tryFrom(lerp(0), lerp(1), t)
-  }
-  for (let i = 0; i + 1 < rows; i++) {
-    for (let j = 0; j + 1 < columns; j++) {
-      const a = i * columns + j
-      const b = a + 1
-      const c = a + columns
-      const d = c + 1
-      triangle(a, b, d)
-      triangle(a, d, c)
-    }
-  }
-  return out.sort((x, y) => x - y)
+  return patchLineHits(
+    railPatch(profile, m),
+    profile,
+    m,
+    o,
+    w,
+    from,
+    to,
+    tolerance,
+    periods
+  )
 }

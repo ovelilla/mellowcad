@@ -450,7 +450,7 @@ namespace MellowProbe
                     Curve3d c = null;
                     try { c = x.Curve; } catch (System.Exception ex) { return Err(ex); }
                     var native = c is ExternalCurve3d ext && ext.IsNativeCurve ? ext.NativeCurve : c;
-                    return native == null ? "null" : Log.Props(native, "kind", Log.Q(native.GetType().Name));
+                    return native == null ? "null" : Log.Props(native, Nurbs(native, "kind", Log.Q(native.GetType().Name)));
                 }
                 string Surface(Autodesk.AutoCAD.BoundaryRepresentation.Face f)
                 {
@@ -460,9 +460,9 @@ namespace MellowProbe
                     {
                         Autodesk.AutoCAD.Geometry.Surface b = null;
                         try { b = eb.BaseSurface; } catch { }
-                        if (b != null) return Log.Props(b, "kind", Log.Q(b.GetType().Name));
+                        if (b != null) return Log.Props(b, Nurbs(b, "kind", Log.Q(b.GetType().Name)));
                     }
-                    return s == null ? "null" : Log.Props(s, "kind", Log.Q(s.GetType().Name));
+                    return s == null ? "null" : Log.Props(s, Nurbs(s, "kind", Log.Q(s.GetType().Name)));
                 }
                 string Edge(Autodesk.AutoCAD.BoundaryRepresentation.Edge x)
                 {
@@ -509,6 +509,41 @@ namespace MellowProbe
                     ",\"faces\":[" + faces + "]" +
                     ",\"shells\":" + shells + ",\"volume\":" + volume + ",\"surfaceArea\":" + surfaceArea + "}";
             }
+        }
+
+        // A NURBS curve's or surface's definition (knots, control points, weights) is in
+        // collections the one-line dump skips: LOFT's surface law is only read off them.
+        static string[] Nurbs(object g, params string[] extra)
+        {
+            var o = new List<string>(extra);
+            if (!(g is Autodesk.AutoCAD.Geometry.NurbSurface || g is NurbCurve3d)) return o.ToArray();
+            foreach (var name in new[] { "UKnots", "VKnots", "Knots", "ControlPoints", "Weights" })
+            {
+                var p = g.GetType().GetProperty(name);
+                if (p == null) continue;
+                try
+                {
+                    var v = p.GetValue(g);
+                    if (v is System.Collections.IEnumerable en && !(v is string))
+                    {
+                        o.Add(name);
+                        o.Add("[" + string.Join(",", en.Cast<object>().Select(Log.V)) + "]");
+                    }
+                }
+                catch (System.Exception ex) { o.Add(name); o.Add(Log.Q(ex.GetType().Name)); }
+            }
+            if (g is NurbCurve3d nc)
+            {
+                try
+                {
+                    o.Add("ControlPointList");
+                    o.Add("[" + string.Join(",", Enumerable.Range(0, nc.NumberOfControlPoints).Select(i => Log.V(nc.ControlPointAt(i)))) + "]");
+                    o.Add("KnotList");
+                    o.Add("[" + string.Join(",", Enumerable.Range(0, nc.NumberOfKnots).Select(i => Log.V(nc.KnotAt(i)))) + "]");
+                }
+                catch (System.Exception ex) { o.Add("ControlPointList"); o.Add(Log.Q(ex.Message)); }
+            }
+            return o.ToArray();
         }
 
         // An edge is told from another with the same ends (two arcs of a circle) by its midpoint.

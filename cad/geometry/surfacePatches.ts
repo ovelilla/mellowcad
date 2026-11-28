@@ -1,0 +1,359 @@
+import { Vec3, add3, cross3, dot3, length3, scale3, sub3 } from "./Vec3"
+
+/**
+ * A surface the kernel reads only through its points and first derivatives
+ * over a rectangle of its parameters: a general sweep's (`railSweeps.ts`) or
+ * a NURBS's (`nurbsSurfaces.ts`). What no closed form answers for them —
+ * the nearest point, where a line meets them, how far they reach — is found
+ * here, the same way for both.
+ */
+export interface SurfacePatch {
+  readonly frame: (u: number, v: number) => { p: Vec3; du: Vec3; dv: Vec3 }
+  readonly u: readonly [number, number]
+  readonly v: readonly [number, number]
+  /** Where each parameter's smooth pieces meet, its ends included, in order. */
+  readonly uBreaks: readonly number[]
+  readonly vBreaks: readonly number[]
+}
+
+/** A parameter's period where the surface closes on itself that way, else null. */
+export interface PatchPeriods {
+  readonly u: number | null
+  readonly v: number | null
+}
+
+/** Samples along each smooth piece of a parameter that a point is first sought among. */
+const PARAM_SEEDS = 24
+
+interface SeedGrid {
+  readonly tag: object
+  /** Row by row along `u`, `columns` points along `v` in each. */
+  readonly points: readonly Vec3[]
+  readonly uv: readonly (readonly [number, number])[]
+  readonly columns: number
+}
+
+const seedGrids = new WeakMap<object, SeedGrid>()
+
+/** `breaks` cut into `steps` equal parts each, the cuts shared once. */
+function along(breaks: readonly number[], steps: number): number[] {
+  const out: number[] = []
+  for (let k = 1; k < breaks.length; k++) {
+    for (let i = k === 1 ? 0 : 1; i <= steps; i++) {
+      out.push(breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * i) / steps)
+    }
+  }
+  return out
+}
+
+/**
+ * The surface's points on a grid of {@link PARAM_SEEDS} steps along each
+ * smooth piece of each parameter, made once per surface (`key`, remade when
+ * `tag` changes): a point is first sought among them, as each costs a
+ * frame.
+ */
+function seedGrid(key: object, tag: object, patch: SurfacePatch): SeedGrid {
+  const found = seedGrids.get(key)
+  if (found && found.tag === tag) return found
+  const us = along(patch.uBreaks, PARAM_SEEDS)
+  const vs = along(patch.vBreaks, PARAM_SEEDS)
+  const points: Vec3[] = []
+  const uv: [number, number][] = []
+  for (const su of us) {
+    for (const sv of vs) {
+      points.push(patch.frame(su, sv).p)
+      uv.push([su, sv])
+    }
+  }
+  const grid = { tag, points, uv, columns: vs.length }
+  seedGrids.set(key, grid)
+  return grid
+}
+
+/**
+ * `x` brought into `[lo, lo + period)`: a closed parameter, which a spline
+ * is evaluated only inside of (past its domain it runs on as a polynomial,
+ * not round again).
+ */
+function wrapped(x: number, lo: number, period: number): number {
+  return lo + ((((x - lo) % period) + period) % period)
+}
+
+/** Gauss–Newton steps that close in on it from there: a handful from a near seed. */
+const PARAM_STEPS = 60
+
+/** Halvings a step is cut by until it brings the point nearer, as `closestOnProfile`'s. */
+const PARAM_HALVINGS = 30
+
+/**
+ * The parameters of the surface's point nearest `q`: from `near`, or the
+ * nearest of the seed grid, by Gauss–Newton on `|S(u, v) − q|²`, a step
+ * halved until it brings the point nearer, each parameter kept in its range
+ * unless it closes (`periods`).
+ */
+export function patchParams(
+  patch: SurfacePatch,
+  key: object,
+  tag: object,
+  q: Vec3,
+  near: { u: number; v: number } | null,
+  periods: PatchPeriods
+): { u: number; v: number } {
+  const [u0, u1] = patch.u
+  const [v0, v1] = patch.v
+  const placeU = (u: number) =>
+    periods.u === null
+      ? Math.min(u1, Math.max(u0, u))
+      : wrapped(u, u0, periods.u)
+  const placeV = (v: number) =>
+    periods.v === null
+      ? Math.min(v1, Math.max(v0, v))
+      : wrapped(v, v0, periods.v)
+  const gap = (u: number, v: number) => {
+    const r = sub3(patch.frame(u, v).p, q)
+    return dot3(r, r)
+  }
+  let u: number
+  let v: number
+  if (near) {
+    u = placeU(near.u)
+    v = placeV(near.v)
+  } else {
+    const grid = seedGrid(key, tag, patch)
+    let best = Infinity
+    u = u0
+    v = v0
+    for (let k = 0; k < grid.points.length; k++) {
+      const r = sub3(grid.points[k], q)
+      const d = dot3(r, r)
+      if (d < best) {
+        best = d
+        u = grid.uv[k][0]
+        v = grid.uv[k][1]
+      }
+    }
+  }
+  let e = gap(u, v)
+  for (let step = 0; step < PARAM_STEPS; step++) {
+    const { p, du, dv } = patch.frame(u, v)
+    const r = sub3(p, q)
+    const uu = dot3(du, du)
+    const uv = dot3(du, dv)
+    const vv = dot3(dv, dv)
+    const det = uu * vv - uv * uv
+    if (!(Math.abs(det) > 1e-300)) break
+    const ru = dot3(r, du)
+    const rv = dot3(r, dv)
+    let su = (ru * vv - rv * uv) / det
+    let sv = (uu * rv - uv * ru) / det
+    let nu = placeU(u - su)
+    let nv = placeV(v - sv)
+    let f = gap(nu, nv)
+    for (let k = 0; f > e && k < PARAM_HALVINGS; k++) {
+      su /= 2
+      sv /= 2
+      nu = placeU(u - su)
+      nv = placeV(v - sv)
+      f = gap(nu, nv)
+    }
+    if (f > e) break
+    const moved = Math.abs(nu - u) + Math.abs(nv - v)
+    u = nu
+    v = nv
+    e = f
+    if (moved <= 1e-15 * (1 + Math.abs(u) + Math.abs(v))) break
+  }
+  return { u, v }
+}
+
+/** Samples a parameter whose surface runs in one piece is searched at for where a world coordinate is greatest. */
+const EXTREME_GRID = 24
+
+/** Samples to each smooth piece of a parameter cut in several. */
+const EXTREME_PIECE = 8
+
+/** Rounds of golden sections, along `u` then `v`, that close in on it from the best sample. */
+const EXTREME_ROUNDS = 12
+
+const EXTREME_STEPS = 50
+
+const GOLDEN = (1 + Math.sqrt(5)) / 2
+
+/** The breaks of `breaks` inside `[lo, hi]`, its ends at `lo` and `hi`. */
+function breaksWithin(
+  breaks: readonly number[],
+  lo: number,
+  hi: number
+): number[] {
+  return [lo, ...breaks.filter((b) => b > lo + 1e-12 && b < hi - 1e-12), hi]
+}
+
+/**
+ * Where the surface over `domain` reaches furthest along each world axis,
+ * either way: the best of a grid of samples, closed in by golden sections
+ * along each parameter in turn. A tube bulges past its edges between them
+ * (a circle swept along a spline, a loft through a wider section), which its
+ * edges' own extremes miss.
+ */
+export function patchExtremes(
+  patch: SurfacePatch,
+  domain: { u: readonly [number, number]; v: readonly [number, number] }
+): Vec3[] {
+  const ulo = Math.min(...domain.u)
+  const uhi = Math.max(...domain.u)
+  const vlo = Math.min(...domain.v)
+  const vhi = Math.max(...domain.v)
+  const at = (u: number, v: number) => patch.frame(u, v).p
+  const uCuts = breaksWithin(patch.uBreaks, ulo, uhi)
+  const us =
+    uCuts.length === 2
+      ? Array.from(
+          { length: EXTREME_GRID + 1 },
+          (_, i) => ulo + ((uhi - ulo) * i) / EXTREME_GRID
+        )
+      : along(uCuts, EXTREME_PIECE)
+  const vs = along(breaksWithin(patch.vBreaks, vlo, vhi), EXTREME_PIECE)
+  const grid = us.map((u) => vs.map((v) => at(u, v)))
+  const out: Vec3[] = []
+  const section = (
+    f: (x: number) => number,
+    lo: number,
+    hi: number,
+    x: number,
+    step: number
+  ) => {
+    let a = Math.max(lo, x - step)
+    let b = Math.min(hi, x + step)
+    for (let i = 0; i < EXTREME_STEPS; i++) {
+      const m1 = b - (b - a) / GOLDEN
+      const m2 = a + (b - a) / GOLDEN
+      if (f(m1) > f(m2)) b = m2
+      else a = m1
+    }
+    const y = (a + b) / 2
+    return f(y) >= f(x) ? y : x
+  }
+  const spacing = (xs: readonly number[], j: number) =>
+    Math.max(
+      Math.abs(xs[Math.min(j + 1, xs.length - 1)] - xs[j]),
+      Math.abs(xs[j] - xs[Math.max(j - 1, 0)])
+    )
+  for (const k of ["x", "y", "z"] as const) {
+    for (const sign of [1, -1]) {
+      let bi = 0
+      let bj = 0
+      for (let i = 0; i < us.length; i++) {
+        for (let j = 0; j < vs.length; j++) {
+          if (sign * grid[i][j][k] > sign * grid[bi][bj][k]) {
+            bi = i
+            bj = j
+          }
+        }
+      }
+      let u = us[bi]
+      let v = vs[bj]
+      const du = spacing(us, bi)
+      const dv = spacing(vs, bj)
+      for (let r = 0; r < EXTREME_ROUNDS; r++) {
+        u = section((x) => sign * at(x, v)[k], ulo, uhi, u, du)
+        v = section((y) => sign * at(u, y)[k], vlo, vhi, v, dv)
+      }
+      out.push(at(u, v))
+    }
+  }
+  return out
+}
+
+/** How far past a grid cell's triangles a line is still tried there, as a share of the cell. */
+const CELL_SLACK = 0.25
+
+/** Newton steps on `S(u, v) = o + t w` from a cell's crossing. */
+const LINE_STEPS = 30
+
+/**
+ * Where the line `o + t w`, `t` from `from` to `to`, meets the surface over
+ * its whole patch: each cell of the seed grid crossed (its two triangles,
+ * widened by {@link CELL_SLACK}) gives a start, closed in by Newton on
+ * `S(u, v) − (o + t w)`; a start that leaves the patch or meets nothing is
+ * dropped, and meetings within the tolerance are one. What Hidden's rays and
+ * a point's place in a solid ask, which a sampled level along the line
+ * answered a thousand times slower.
+ */
+export function patchLineHits(
+  patch: SurfacePatch,
+  key: object,
+  tag: object,
+  o: Vec3,
+  w: Vec3,
+  from: number,
+  to: number,
+  tolerance: number,
+  periods: PatchPeriods
+): number[] {
+  const grid = seedGrid(key, tag, patch)
+  const { points, uv, columns } = grid
+  const rows = points.length / columns
+  const [u0, u1] = patch.u
+  const [v0, v1] = patch.v
+  const ww = dot3(w, w)
+  if (!(ww > 0)) return []
+  const out: number[] = []
+  const tryFrom = (u: number, v: number, t: number) => {
+    for (let k = 0; k < LINE_STEPS; k++) {
+      const { p, du, dv } = patch.frame(u, v)
+      const r = sub3(p, add3(o, scale3(w, t)))
+      if (length3(r) <= tolerance * 1e-3) break
+      // Solve [du dv −w] (δu, δv, δt) = −r by Cramer's rule.
+      const nw = scale3(w, -1)
+      const det = dot3(du, cross3(dv, nw))
+      if (!(Math.abs(det) > 1e-300)) return
+      const du1 = -dot3(r, cross3(dv, nw)) / det
+      const dv1 = -dot3(du, cross3(r, nw)) / det
+      const dt1 = -dot3(du, cross3(dv, r)) / det
+      u += du1
+      v += dv1
+      t += dt1
+      if (!Number.isFinite(u + v + t)) return
+      if (periods.u !== null) u = wrapped(u, u0, periods.u)
+      if (periods.v !== null) v = wrapped(v, v0, periods.v)
+    }
+    if (periods.u === null && (u < u0 - 1e-9 || u > u1 + 1e-9)) return
+    if (periods.v === null && (v < v0 - 1e-9 || v > v1 + 1e-9)) return
+    const p = patch.frame(u, v).p
+    if (length3(sub3(p, add3(o, scale3(w, t)))) > tolerance) return
+    if (t < from - tolerance || t > to + tolerance) return
+    if (!out.some((x) => Math.abs(x - t) * Math.sqrt(ww) <= tolerance)) {
+      out.push(t)
+    }
+  }
+  const triangle = (a: number, b: number, c: number) => {
+    const pa = points[a]
+    const e1 = sub3(points[b], pa)
+    const e2 = sub3(points[c], pa)
+    const h = cross3(w, e2)
+    const det = dot3(e1, h)
+    if (!(Math.abs(det) > 1e-300)) return
+    const s = sub3(o, pa)
+    const bu = dot3(s, h) / det
+    const q = cross3(s, e1)
+    const bv = dot3(w, q) / det
+    const lo = -CELL_SLACK
+    const hi = 1 + CELL_SLACK
+    if (bu < lo || bv < lo || bu + bv > hi) return
+    const t = dot3(e2, q) / det
+    const lerp = (i: 0 | 1) =>
+      uv[a][i] + (uv[b][i] - uv[a][i]) * bu + (uv[c][i] - uv[a][i]) * bv
+    tryFrom(lerp(0), lerp(1), t)
+  }
+  for (let i = 0; i + 1 < rows; i++) {
+    for (let j = 0; j + 1 < columns; j++) {
+      const a = i * columns + j
+      const b = a + 1
+      const c = a + columns
+      const d = c + 1
+      triangle(a, b, d)
+      triangle(a, d, c)
+    }
+  }
+  return out.sort((x, y) => x - y)
+}

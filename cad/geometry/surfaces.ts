@@ -13,6 +13,7 @@ import { surfaceFrame } from "./faceDomains"
 import { surfaceParams, surfacePeriods } from "./faceRegions"
 import { bsplineDomain } from "./nurbs"
 import { sweptDomain } from "./railSweeps"
+import { nurbsSurfaceDomain } from "./nurbsSurfaces"
 import type { BrepSurface } from "./solids"
 
 /**
@@ -93,7 +94,8 @@ export function surfaceLevel(
       }
       return { value: along, gradient: n }
     }
-    case "sweep": {
+    case "sweep":
+    case "nurbs": {
       const uv = surfaceParams(s, p)
       const { p: foot, du, dv } = surfaceFrame(s, uv.u, uv.v)
       const n = normalize3(cross3(du, dv)) ?? { x: 0, y: 0, z: 1 }
@@ -101,8 +103,12 @@ export function surfaceLevel(
       const along = dot3(off, n)
       // Past an end of either parameter, as an extrusion's past its profile's.
       const periods = surfacePeriods(s)
-      const [u0, u1] = sweptDomain(s.profile)
-      const [v0, v1] = s.motion.range
+      const domain =
+        s.kind === "sweep"
+          ? { u: sweptDomain(s.profile), v: s.motion.range }
+          : nurbsSurfaceDomain(s.surface)
+      const [u0, u1] = domain.u
+      const [v0, v1] = domain.v
       const past =
         (periods.u === null && (uv.u <= u0 || uv.u >= u1)) ||
         (periods.v === null && (uv.v <= v0 || uv.v >= v1))

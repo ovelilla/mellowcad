@@ -272,9 +272,15 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     if (op === "intersect") return null
     return a
   }
-  // A general sweep's faces meet nothing in closed form (the brief's phase
-  // 7d): said at once, rather than after a search that finds no meeting.
-  if (solids.some((s) => s.faces.some((f) => f.surface.kind === "sweep"))) {
+  // A general sweep's or a NURBS's faces meet nothing in closed form (phase
+  // 7d of the brief): said at once, not after a search that finds no meeting.
+  if (
+    solids.some((s) =>
+      s.faces.some(
+        (f) => f.surface.kind === "sweep" || f.surface.kind === "nurbs"
+      )
+    )
+  ) {
     throw new SolidBooleanError("unsupported")
   }
   const pool = new Points(tolerance)

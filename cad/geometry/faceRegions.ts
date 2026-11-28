@@ -4,6 +4,7 @@ import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
 import { relaxedOnBoth } from "./surfaces"
 import { motionCloses, railSweepParams } from "./railSweeps"
+import { nurbsSurfaceParams, nurbsSurfacePeriods } from "./nurbsSurfaces"
 import { MODEL_TOLERANCE } from "./planarCurves"
 import {
   Curved,
@@ -72,6 +73,8 @@ export function surfacePeriods(s: Curved): Periods {
           ? s.motion.range[1] - s.motion.range[0]
           : null,
       }
+    case "nurbs":
+      return nurbsSurfacePeriods(s.surface, MODEL_TOLERANCE)
   }
 }
 
@@ -257,6 +260,12 @@ export function surfaceParams(s: Curved, p: Vec3, near?: UV): UV {
         near ?? null,
         periods
       )
+      u = found.u
+      v = found.v
+      break
+    }
+    case "nurbs": {
+      const found = nurbsSurfaceParams(s.surface, p, near ?? null, periods)
       u = found.u
       v = found.v
       break
@@ -873,7 +882,9 @@ function foldedRule(
   const start =
     param.kind === "rail"
       ? param.motion.range[0]
-      : bsplineDomain(param.curve).start
+      : param.kind === "knots"
+        ? param.breaks[0]
+        : bsplineDomain(param.curve).start
   if (b < a) {
     return foldedRule(param, b, a, exact, period).map(({ t, w }) => ({
       t,

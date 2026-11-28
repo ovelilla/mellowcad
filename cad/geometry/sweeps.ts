@@ -235,7 +235,7 @@ function brepCurve(e: SpaceEdge): BrepCurve {
 }
 
 /** Vertices, edges and faces gathered as a sweep makes them. */
-class Builder {
+export class Builder {
   readonly vertices: Vec3[] = []
   readonly edges: { start: number; end: number; curve: BrepCurve }[] = []
   readonly faces: BrepFace[] = []
@@ -357,6 +357,16 @@ function unsignedSurface(s: BrepSurface): BrepSurface {
       }
     case "sweep":
       return { ...s, profile: unsignedSwept(s.profile) }
+    case "nurbs":
+      return {
+        ...s,
+        surface: {
+          ...s.surface,
+          knotsU: s.surface.knotsU.map((k) => k + 0),
+          knotsV: s.surface.knotsV.map((k) => k + 0),
+          points: s.surface.points.map((row) => row.map(unsigned0)),
+        },
+      }
   }
 }
 

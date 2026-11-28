@@ -5603,6 +5603,24 @@ export interface BSplineCurve {
 /** AutoCAD's knot parameterizations (SPLKNOTS 0, 1, 2). */
 export type KnotParameterization = "chord" | "sqrtChord" | "uniform";
 
+// geometry/nurbsSurfaces.ts
+/**
+ * A tensor-product NURBS surface: `points[i][j]` the i-th control point
+ * along `u` and the j-th along `v`, `weights` likewise (absent, all 1).
+ * `knotsU.length === points.length + degreeU + 1`, and as many along `v`;
+ * its domain is each knot vector's `[knots[degree], knots[length − degree −
+ * 1]]`, as a curve's (`BSplineCurve`). The face's outside is where `∂u × ∂v`
+ * points, as every swept surface's.
+ */
+export interface NurbsSurface {
+    readonly degreeU: number;
+    readonly degreeV: number;
+    readonly knotsU: readonly number[];
+    readonly knotsV: readonly number[];
+    readonly points: readonly (readonly Vec3[])[];
+    readonly weights?: readonly (readonly number[])[];
+}
+
 // geometry/planarCurves.ts
 /**
  * An edge of a planar region in its plane's coordinates, with a direction of
@@ -5789,6 +5807,8 @@ export type BrepCurve = {
  * - `sweep`: the profile, laid at the start of the motion's rail, carried
  *   along it (`railSweeps.ts`): `u` the profile's own parameter, `v` the
  *   rail's — SWEEP's general sweep, which ACIS fits a NurbSurface to.
+ * - `nurbs`: a tensor-product NURBS (`nurbsSurfaces.ts`), its outside where
+ *   `∂u × ∂v` points: LOFT's between its sections (`lofts.ts`).
  */
 export type BrepSurface = {
     readonly kind: "plane";
@@ -5834,6 +5854,9 @@ export type BrepSurface = {
     readonly kind: "sweep";
     readonly profile: SweptCurve;
     readonly motion: SweepMotion;
+} | {
+    readonly kind: "nurbs";
+    readonly surface: NurbsSurface;
 };
 
 // geometry/solids.ts

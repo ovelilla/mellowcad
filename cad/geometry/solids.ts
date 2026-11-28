@@ -28,6 +28,15 @@ import {
 } from "./railSweeps"
 import { RegionFace, facesArea } from "./planarRegions"
 import {
+  NurbsSurface,
+  isNurbsSurface,
+  nurbsIsoCurve,
+  nurbsSurfaceExtremes,
+  nurbsSurfaceMapped,
+  nurbsSurfacePeriods,
+  nurbsSurfaceReversedU,
+} from "./nurbsSurfaces"
+import {
   FaceRegion,
   faceRegion,
   faceRegionMeasures,
@@ -138,6 +147,8 @@ export type BrepLoop = readonly Coedge[]
  * - `sweep`: the profile, laid at the start of the motion's rail, carried
  *   along it (`railSweeps.ts`): `u` the profile's own parameter, `v` the
  *   rail's — SWEEP's general sweep, which ACIS fits a NurbSurface to.
+ * - `nurbs`: a tensor-product NURBS (`nurbsSurfaces.ts`), its outside where
+ *   `∂u × ∂v` points: LOFT's between its sections (`lofts.ts`).
  */
 export type BrepSurface =
   | {
@@ -192,6 +203,7 @@ export type BrepSurface =
       readonly profile: SweptCurve
       readonly motion: SweepMotion
     }
+  | { readonly kind: "nurbs"; readonly surface: NurbsSurface }
 
 /**
  * The curve a general sweep carries its profile along (`railSweeps.ts`): a
@@ -768,6 +780,14 @@ export function brepMapped(
           motion: motion(s.motion),
         }
       }
+      case "nurbs": {
+        // Mirrored, it runs backwards along `u`, as a sweep's profile does.
+        const mapped = nurbsSurfaceMapped(s.surface, at)
+        return {
+          kind: "nurbs",
+          surface: reflects ? nurbsSurfaceReversedU(mapped) : mapped,
+        }
+      }
     }
   }
   return {
@@ -833,6 +853,11 @@ function domainMapped(
         ? 0
         : s.profile.curve.knots[0] +
           s.profile.curve.knots[s.profile.curve.knots.length - 1]
+    return { u: [c - d.u[1], c - d.u[0]], v }
+  }
+  if (s.kind === "nurbs") {
+    const k = s.surface.knotsU
+    const c = k[0] + k[k.length - 1]
     return { u: [c - d.u[1], c - d.u[0]], v }
   }
   return { u: [-d.u[1], -d.u[0]], v }
@@ -1018,6 +1043,7 @@ function faceMeasures(
     case "extrusion":
     case "revolution":
     case "sweep":
+    case "nurbs":
       // Never without its domain (brepIsClosed).
       return { area: 0, flux: 0 }
     case "plane": {
@@ -1287,6 +1313,7 @@ const GOLDEN = (1 + Math.sqrt(5)) / 2
  */
 function domainExtremes(s: Curved, d: FaceDomain): Vec3[] {
   if (s.kind === "sweep") return railSweepExtremes(s.profile, s.motion, d)
+  if (s.kind === "nurbs") return nurbsSurfaceExtremes(s.surface, d)
   if (s.kind !== "sphere" && s.kind !== "torus" && s.kind !== "revolution") {
     return []
   }
@@ -1416,7 +1443,8 @@ export function brepIsolines(brep: Brep, count: number): Wire[] {
     if (
       s.kind === "extrusion" ||
       s.kind === "revolution" ||
-      s.kind === "sweep"
+      s.kind === "sweep" ||
+      s.kind === "nurbs"
     ) {
       continue
     }
@@ -1760,6 +1788,32 @@ function domainIsolines(
       }
       break
     }
+    case "nurbs": {
+      // Split as ACIS's other NurbSurfaces are, both ways (**unverified**
+      // for a loft: no desktop pass drew one).
+      const periods = nurbsSurfacePeriods(s.surface, MODEL_TOLERANCE)
+      const whole = (r: readonly [number, number], period: number | null) =>
+        period !== null && Math.abs(Math.abs(r[1] - r[0]) - period) <= 1e-9
+      const piece = (curve: BSplineCurve, a: number, b: number) => {
+        const lo = Math.min(a, b)
+        const hi = Math.max(a, b)
+        const { start, end } = bsplineDomain(curve)
+        const cut =
+          lo <= start + 1e-12 && hi >= end - 1e-12
+            ? curve
+            : bsplineSegment(curve, lo, hi)
+        add({ kind: "curve", curve: splineMapped(cut, unsigned0) })
+      }
+      for (const u of splitIsolines(d.u, count, whole(d.u, periods.u))) {
+        const iso = nurbsIsoCurve(s.surface, "v", u)
+        for (const [a, b] of runs("v", u, d.v[0], d.v[1])) piece(iso, a, b)
+      }
+      for (const v of splitIsolines(d.v, count, whole(d.v, periods.v))) {
+        const iso = nurbsIsoCurve(s.surface, "u", v)
+        for (const [a, b] of runs("u", v, d.u[0], d.u[1])) piece(iso, a, b)
+      }
+      break
+    }
   }
   return out
 }
@@ -1852,6 +1906,7 @@ function onSurface(s: BrepSurface, p: Vec3, tolerance: number): boolean {
     case "extrusion":
     case "revolution":
     case "sweep":
+    case "nurbs":
       // Its vertices are its profile's ends, swept: what brepIsClosed reads
       // of them is that its edges meet there.
       return true
@@ -1972,7 +2027,8 @@ export function brepIsClosed(brep: Brep): boolean {
     } else if (
       s.kind === "extrusion" ||
       s.kind === "revolution" ||
-      s.kind === "sweep"
+      s.kind === "sweep" ||
+      s.kind === "nurbs"
     ) {
       return false
     }
@@ -1988,6 +2044,9 @@ export function brepIsClosed(brep: Brep): boolean {
         break
       case "sweep":
         if (!isSweptCurve(s.profile) || !isMotion(s.motion)) return false
+        break
+      case "nurbs":
+        if (!isNurbsSurface(s.surface)) return false
         break
       case "cylinder":
       case "cone":

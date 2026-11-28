@@ -42,6 +42,7 @@ import { MODEL_TOLERANCE } from "./planarCurves"
 import { surfaceLevel } from "./surfaces"
 import type { Box3, Brep, BrepFace, Wire } from "./solids"
 import { railSweepLineHits, trajectoryCurve } from "./railSweeps"
+import { nurbsSurfaceLineHits } from "./nurbsSurfaces"
 
 /**
  * What the Hidden visual style draws of solids (docs/next-solids.md §2):
@@ -357,7 +358,8 @@ export function faceOutlines(brep: Brep, face: BrepFace, w: Vec3): ViewCurve[] {
     }
     case "torus":
     case "revolution":
-    case "sweep": {
+    case "sweep":
+    case "nurbs": {
       const inside = (uv: UV) => regionContains(region, uv)
       for (const line of contour(
         (x, y) => facing(s, w, x, y),
@@ -622,6 +624,16 @@ function rayHits(
       return railSweepLineHits(
         s.profile,
         s.motion,
+        o,
+        w,
+        from,
+        to,
+        MODEL_TOLERANCE,
+        surfacePeriods(s)
+      )
+    case "nurbs":
+      return nurbsSurfaceLineHits(
+        s.surface,
         o,
         w,
         from,

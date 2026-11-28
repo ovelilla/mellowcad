@@ -10,6 +10,7 @@ import {
   surfacePeriods,
 } from "./faceRegions"
 import { railSweepLineHits } from "./railSweeps"
+import { nurbsSurfaceLineHits } from "./nurbsSurfaces"
 import { pointInFaces } from "./planarRegions"
 import { surfaceLevel } from "./surfaces"
 import {
@@ -313,6 +314,16 @@ export function lineSurfaceHits(
             dot3(sub3(add3(o, scale3(d, t)), s.apex), s.axis) >= 0)
       )
     }
+    case "nurbs":
+      return nurbsSurfaceLineHits(
+        s.surface,
+        o,
+        d,
+        t0,
+        t1,
+        tolerance,
+        surfacePeriods(s)
+      )
     case "sweep":
       return railSweepLineHits(
         s.profile,

@@ -8,6 +8,7 @@ import {
 import { Rule, gaussRule, polynomialRule, trigRule } from "./quadrature"
 import type { BrepSurface, FaceDomain, SweepMotion, SweptCurve } from "./solids"
 import { railBreaks, railSweepFrame } from "./railSweeps"
+import { nurbsSurfaceBreaks, nurbsSurfaceFrame } from "./nurbsSurfaces"
 
 /**
  * The faces a sweep makes, by their surface's own parameters: where a point
@@ -133,6 +134,8 @@ export function surfaceFrame(
       }
     case "sweep":
       return railSweepFrame(s.profile, s.motion, u, v)
+    case "nurbs":
+      return nurbsSurfaceFrame(s.surface, u, v)
   }
 }
 
@@ -146,6 +149,11 @@ export type Param =
   | "linear"
   | SweptCurve
   | { readonly kind: "rail"; readonly motion: SweepMotion }
+  | {
+      readonly kind: "knots"
+      readonly breaks: readonly number[]
+      readonly rational: boolean
+    }
 
 export function parameters(s: Curved): [Param, Param] {
   switch (s.kind) {
@@ -161,6 +169,14 @@ export function parameters(s: Curved): [Param, Param] {
       return [s.profile, "linear"]
     case "sweep":
       return [s.profile, { kind: "rail", motion: s.motion }]
+    case "nurbs": {
+      const breaks = nurbsSurfaceBreaks(s.surface)
+      const rational = !!s.surface.weights
+      return [
+        { kind: "knots", breaks: breaks.u, rational },
+        { kind: "knots", breaks: breaks.v, rational },
+      ]
+    }
   }
 }
 
@@ -204,6 +220,23 @@ function railRule(m: SweepMotion, a: number, b: number): Rule {
   return cuts.slice(1).flatMap((y, k) => gaussRule(cuts[k], y, RAIL_PARTS))
 }
 
+/**
+ * Gauss on each knot span of a NURBS surface's parameter from `a` to `b`,
+ * `parts` to a span: as a spline profile's (`splineRule`).
+ */
+function knotsRule(
+  breaks: readonly number[],
+  a: number,
+  b: number,
+  parts: number
+): Rule {
+  if (b < a) {
+    return knotsRule(breaks, b, a, parts).map(({ t, w }) => ({ t, w: -w }))
+  }
+  const cuts = [a, ...breaks.filter((k) => k > a && k < b), b]
+  return cuts.slice(1).flatMap((y, k) => gaussRule(cuts[k], y, parts))
+}
+
 /** A quarter turn's worth of Gauss pieces: an integrand no rule is exact for. */
 const AREA_PIECE = Math.PI / 4
 
@@ -216,6 +249,9 @@ export function ruleOf(
   if (param === "linear") return polynomialRule(a, b)
   if (param !== "angle" && param.kind === "rail") {
     return railRule(param.motion, a, b)
+  }
+  if (param !== "angle" && param.kind === "knots") {
+    return knotsRule(param.breaks, a, b, exact && !param.rational ? 1 : 4)
   }
   if (param === "angle" || param.kind === "ellipse") {
     return exact

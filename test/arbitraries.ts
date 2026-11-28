@@ -1699,7 +1699,9 @@ const boolSolid = fc
             ? s.direction
             : s.kind === "sweep"
               ? railTangent(s.motion.rail, s.motion.range[0])
-              : s.axis
+              : s.kind === "nurbs"
+                ? { x: 0, y: 0, z: 1 }
+                : s.axis
       if (own.every((m) => Math.abs(dot3(m, n)) < 1 - 1e-9)) own.push(n)
     }
     return own.every((n) => {

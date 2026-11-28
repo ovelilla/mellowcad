@@ -149,6 +149,7 @@ import { Vec2 } from "../geometry/Vec2"
 import { BSplineCurve, bsplineDomain } from "../geometry/nurbs"
 import { PlanarCurve } from "../geometry/planarCurves"
 import { RegionFace } from "../geometry/planarRegions"
+import type { NurbsSurface } from "../geometry/nurbsSurfaces"
 import {
   Brep,
   BrepCurve,
@@ -174,7 +175,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 67
+export const DRAWING_FILE_VERSION = 68
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -1116,6 +1117,20 @@ function storedSurface(s: BrepSurface): BrepSurface {
         profile: storedSwept(s.profile),
         motion: storedMotion(s.motion),
       }
+    case "nurbs": {
+      const n = s.surface
+      return {
+        kind: "nurbs",
+        surface: {
+          degreeU: n.degreeU,
+          degreeV: n.degreeV,
+          knotsU: [...n.knotsU],
+          knotsV: [...n.knotsV],
+          points: n.points.map((row) => row.map(storedVec3)),
+          ...(n.weights ? { weights: n.weights.map((row) => [...row]) } : {}),
+        },
+      }
+    }
   }
 }
 
@@ -2579,6 +2594,41 @@ function parseNurbs(raw: unknown): BSplineCurve | null {
   }
 }
 
+/** A face's NURBS surface (since 68): its rows of points and weights; brepIsClosed checks the rest. */
+function parseNurbsSurface(raw: unknown): NurbsSurface | null {
+  if (!isRecord(raw) || !Array.isArray(raw.points)) return null
+  const { degreeU, degreeV } = raw
+  const knotsU = parseNumbers(raw.knotsU)
+  const knotsV = parseNumbers(raw.knotsV)
+  if (!isFiniteNumber(degreeU) || !isFiniteNumber(degreeV)) return null
+  if (!knotsU || !knotsV) return null
+  const points: Vec3[][] = []
+  for (const row of raw.points) {
+    if (!Array.isArray(row)) return null
+    const parsed = row.map(parseVec3)
+    if (parsed.some((p) => p === null)) return null
+    points.push(parsed as Vec3[])
+  }
+  let weights: number[][] | undefined
+  if (raw.weights !== undefined) {
+    if (!Array.isArray(raw.weights)) return null
+    weights = []
+    for (const row of raw.weights) {
+      const parsed = parseNumbers(row)
+      if (!parsed) return null
+      weights.push(parsed)
+    }
+  }
+  return {
+    degreeU,
+    degreeV,
+    knotsU,
+    knotsV,
+    points,
+    ...(weights ? { weights } : {}),
+  }
+}
+
 function parseSwept(raw: unknown): SweptCurve | null {
   if (!isRecord(raw)) return null
   if (raw.kind === "spline") {
@@ -2652,11 +2702,15 @@ function parseCurve(raw: unknown): BrepCurve | null {
 
 /**
  * A face's surface; a cylinder or a cone since 45, a sphere or a torus 46,
- * an extrusion or a revolution 47, a general sweep 67.
+ * an extrusion or a revolution 47, a general sweep 67, a NURBS 68.
  */
 function parseSurface(raw: unknown): BrepSurface | null {
   if (!isRecord(raw)) return null
   switch (raw.kind) {
+    case "nurbs": {
+      const surface = parseNurbsSurface(raw.surface)
+      return surface ? { kind: "nurbs", surface } : null
+    }
     case "sweep": {
       const profile = parseSwept(raw.profile)
       const motion = parseMotion(raw.motion)

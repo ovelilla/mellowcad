@@ -17,6 +17,7 @@ import {
   revolveSide,
 } from "../geometry/sweeps"
 import type { RailCurve } from "../geometry/solids"
+import { loftBrep } from "../geometry/lofts"
 import type { Vec3 } from "../geometry/Vec3"
 import { DEFAULT_LAYER_ID } from "../domain/layers"
 import {
@@ -1186,6 +1187,70 @@ describe("tolerates damaged and legacy content", () => {
       sweepOf({ rail: null }),
       edge({ kind: "swept", motion }),
       edge({ kind: "swept", motion: null, point: { x: 0, y: 0, z: 0 } }),
+    ]) {
+      expect(read(raw)).toEqual([])
+    }
+  })
+
+  it("reads a NURBS face back exactly, and loses a solid whose surface it cannot read", () => {
+    const circle = (z: number, r: number) => ({
+      kind: "ellipse" as const,
+      center: { x: 0, y: 0, z },
+      majorAxis: { x: r, y: 0, z: 0 },
+      minorAxis: { x: 0, y: r, z: 0 },
+    })
+    const brep = loftBrep([circle(0, 10), circle(20, 5), circle(40, 10)], {
+      law: "smooth",
+      noTwist: true,
+      alignDirection: true,
+      simplify: true,
+    }).brep!
+    const solid: Entity = {
+      id: "lofted",
+      type: "solid3d",
+      layerId: DEFAULT_LAYER_ID,
+      brep,
+    }
+    const read = (raw: unknown) => parseDrawingFile(fileWith([raw])).entities
+    const stored = JSON.parse(serializeDrawing(snapshotOf([solid]))).entities[0]
+    expect(read(stored)).toEqual([solid])
+    const at = stored.brep.faces.findIndex(
+      (f: { surface: { kind: string } }) => f.surface.kind === "nurbs"
+    )
+    const surface = stored.brep.faces[at].surface.surface
+    const face = (patch: object) => ({
+      ...stored,
+      brep: {
+        ...stored.brep,
+        faces: stored.brep.faces.map((f: object, i: number) =>
+          i === at
+            ? {
+                ...f,
+                surface: { kind: "nurbs", surface: { ...surface, ...patch } },
+              }
+            : f
+        ),
+      },
+    })
+    for (const raw of [
+      face({ degreeU: "2" }),
+      face({ knotsU: null }),
+      face({ knotsV: [0, 1] }),
+      face({ points: "net" }),
+      face({ points: [[{ x: 0 }]] }),
+      face({ points: [null] }),
+      face({ weights: "w" }),
+      face({ weights: [null] }),
+      face({
+        weights: surface.weights.map((row: number[]) => row.map(() => -1)),
+      }),
+      {
+        ...stored,
+        brep: {
+          ...stored.brep,
+          faces: [{ surface: { kind: "nurbs" }, loops: [] }],
+        },
+      },
     ]) {
       expect(read(raw)).toEqual([])
     }
