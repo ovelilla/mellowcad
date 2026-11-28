@@ -1,0 +1,17 @@
+_QAFLAGS
+2
+_CIRCLE
+0,0
+2
+_-TEXT
+20,0
+5
+0
+HELLO
+_ZOOM
+_E
+_SWEEP
+2,0
+
+_L
+

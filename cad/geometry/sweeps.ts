@@ -760,7 +760,9 @@ function sideFace(
     const xAxis = normalize3(majorAxis)!
     // θ round `up`: the conic's own angle where its minor axis lies on up × X, against it otherwise.
     const turns = dot3(cross3(up, xAxis), minorAxis) > 0 ? 1 : -1
-    const ratio = length3(minorAxis) / a
+    // A circle turned any way keeps a ratio of exactly 1, which the
+    // intersections of cylinders ask for (a sweep's legs met at a corner).
+    const ratio = e.circle ? 1 : length3(minorAxis) / a
     // A circle's seam is its arc's start (x09's ReferenceAxis).
     const x = e.circle ? normalize3(sub3(edgeStart(e), center))! : xAxis
     const u: [number, number] = e.circle
