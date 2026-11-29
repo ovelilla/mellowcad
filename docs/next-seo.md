@@ -507,6 +507,10 @@ el dueño dio a las sesiones el 6/11).
    coordenadas en checo y en húngaro, BLOCK en francés, italiano, ruso y alemán, TEXT en francés e
    italiano, MTEXT en inglés y en español) hasta la cuota, en la duodécima
    (`/ja/docs/commands/block`): 1.748 en la cola, rehecha del sitemap.
+   **29/11, 12:14 UTC (sesión de la 7d):** la tanda del día, 11 pedidas (BLOCK en japonés y en
+   coreano, SCALE y HATCH en francés y en italiano, PLINE en inglés y en español, LAYER en francés,
+   LINE en inglés, MTEXT en portugués) hasta la cuota, en la duodécima (`/ru/docs/commands/text`):
+   1.726 en la cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la

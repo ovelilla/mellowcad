@@ -4,8 +4,10 @@
 > (27/11/2026, §4); la 7a, SWEEP sobre las superficies que ya hay, y la 7b, la superficie de
 > barrido general con SWEEP por splines, elipses y polilíneas 3D, Scale, Twist y EXTRUDE Path, están
 > hechas (28/11/2026); la 7c, en parte (29/11/2026): la superficie NURBS del B-rep y LOFT por
-> secciones cerradas de un mismo tipo, Ruled y Smooth fit; lo siguiente es la 7c-2, lo que queda
-> de LOFT, o la 7d (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> secciones cerradas de un mismo tipo, Ruled y Smooth fit; la 7d, en gran parte (29/11/2026): la
+> intersección general de dos superficies por marcha, y con ella las booleanas, SLICE, SECTION y
+> PRESSPULL contra barridos, NURBS y los pares analíticos sin forma cerrada; lo siguiente es la
+> 7d-2, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -295,7 +297,8 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      del recorrido (s91, s99), por longitud en una cadena (s92), y AutoCAD los rehúsa con una
      esquina (s89, s90); el Twist pasa de una vuelta (s94) y LIST lo escribe módulo 360; Reference
      no admite 0; la palabra `On` de Bank en los nueve idiomas (s111); s05 da 1221.8824 por la
-     longitud aproximada de ACIS (97.2344), la exacta 1221.8813 (s114); EXTRUDE Path no alinea el
+     longitud aproximada de ACIS (97.2344), la exacta 1221.8813 (s114; corregido en la 7d: 4π por
+     97.2343093 es 1221.8823671, la del B-rep de ACIS, ssi/i14); EXTRUDE Path no alinea el
      perfil y lleva el recorrido a su base desde su extremo más cercano (x12, s100, s112), con sus
      propias negativas, que acaban el comando (s116–s118), y su Taper angle hace un ahusamiento a
      lo largo del recorrido (s115: a Missing); Window toma el extremo como Last y Fence el de su
@@ -361,6 +364,59 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los
      pares analíticos sin forma cerrada que `modify.md` deja aquí (cilindros cruzados, conos, toros,
      extrusiones), y PRESSPULL sobre ellas.
+     **Hecha en gran parte** (29/11/2026; lo demás, la 7d-2): `cad/geometry/surfaceMeetings.ts`
+     lee cada superficie por su nivel (`surfaceLevel`), así que un solo método sirve para todo par
+     sin forma cerrada: semillas por subdivisión del espacio de la caja donde los dos niveles pueden
+     anularse (los pares analíticos, de nivel barato) o por la rejilla de parámetros de un barrido o
+     una NURBS (cambios de signo del nivel de la otra: dos tubos casi coincidentes, i30, llevaban la
+     subdivisión al fondo en toda la caja, 22 s, ahora 0,9); marcha predictor–corrector en el plano
+     normal a la tangente, el paso partido por giro y por fallo del corrector, hasta salir de la
+     caja o del parche o cerrar el lazo; la curva, una cúbica C1 de nudos dobles por los puntos con
+     su tangente, como la de ACIS, partida hasta quedar a un cuarto de la tolerancia (una centésima
+     junto a un plano, cuya cara Green mide sobre la spline); los nodos donde las superficies se
+     tocan (i26, el ocho de dos cilindros tangentes por dentro) puestos en cada pasada y el lazo
+     partido en ellos. MASSPROP mide la cara sobre la intersección exacta, no sobre el ajuste
+     (`faceSamples` corrige cada punto de Gauss sobre las dos superficies, ahora por grupos de
+     tramos y también contra un plano). **Lo cerrado antes de construir** (ssi/i01–i32, consola
+     trazada con MPDUMP y MASSPROP): ACIS guarda la intersección como NurbCurve3d cúbica no
+     racional de nudos dobles (66 puntos de control en los lazos de i01, 90 en el toro de i07), a
+     1e-4–4e-4 de las superficies: un ajuste; MASSPROP da la cifra de ese ajuste (i01 1882.6729), el
+     volumen del B-rep (MPDUMP) se acerca a la exacta pero se aparta hasta 6e-5 (i03, i05, i30), y
+     el AREA de las regiones de SECTION es la de sus curvas ajustadas (i08 120.4603, i18 85.5216
+     contra 120.4580632 y 85.4521112). Cada cifra de los tests es la exacta, contrastada con una
+     integral propia (cilindros, cono, lente de i30, sección del toro y del LOFT por su meridiano).
+     AutoCAD acaba la booleana en todos los casos límite probados: tangencia exterior en un punto
+     (i19), contacto de una esfera (i22), tangencia interior (i26), caras planas coincidentes con el
+     borde de la NURBS (i21), tubos casi coincidentes (i30), un cilindro tangente a las caras de una
+     caja en sus aristas (i32: 1589.0486); ninguno dio `1 boolean operation(s) failed.` ni un
+     Modeling Operation Error. Arreglos que salieron por el camino: la NURBS y el barrido de perfil
+     spline se evaluaban fuera de su dominio como polinomio en vez de dar la vuelta (un agujero
+     que cruza la costura de un LOFT daba 0,6 de más); la cifra exacta de s05 (7b) es 1221.8823671,
+     no 1221.8813. La segunda lectura encontró volúmenes erróneos sin aviso (la integración por
+     grupos de tramos junto al polo de una esfera, a 0,02; la fusión de caras de cualquier tipo que
+     comparten superficie; un lazo pequeño entre las líneas de la rejilla de un LOFT, la unión
+     como si no se tocaran) y un coste cuadrático en los nodos: arreglados y con su test. La
+     propiedad de pares al azar encontró después un anillo que atraviesa una caja inclinada cuya
+     unión salía 4e-4 corta, cerrada y con Euler bien: la cara de un toro con agujeros se
+     desenrollaba por un corte elegido entre los primeros puntos de sus aristas, a través de los
+     agujeros (un fallo anterior a la 7d, que ahora elige el mayor hueco entre todas sus muestras).
+     Lo que falta, en sus entradas de `modify.md` y `draw.md`.
+   - **7d-2 — lo que queda de la intersección general**, cada cosa con su investigación: la
+     tangencia a lo largo de una arista (i32, s04: el núcleo dice `1 boolean operation(s) failed.`
+     donde AutoCAD une); caras generales que yacen una sobre otra donde se encuentran (dos barridos
+     o NURBS que coinciden en parte; un cilindro sobre una spline circular extruida); una
+     intersección marchada que pasa por el polo de una esfera o el ápice de un cono (hoy rehusada:
+     la cara pliega allí sus parámetros); los lazos menores que una casilla de las semillas (1/96
+     de la caja) o entre dos líneas de las rejillas de las dos superficies; la esquina de SWEEP
+     junto a un arco con perfil curvo (s64, s78), que la 7a sigue rehusando aunque su intersección
+     ya exista; el tiempo (un par con una NURBS o un barrido tarda alrededor de un segundo, y
+     MASSPROP otro; un muelle de cinco espiras cortado por un plano, casi un minuto en medirse;
+     Hidden, un segundo por vista para el tubo de s05 unido a una caja, y la malla de Conceptual,
+     cinco segundos la primera vez: `pointInFaces` sobre aristas spline de cientos de tramos).
+     Dos fallos anteriores a la 7d que encontró su segunda lectura, en el corte de una extrusión de
+     spline: un plano casi a escuadra con su eje (normal (0.3, 0.1, 1)) deja una mitad de volumen
+     negativo, y un perfil de spline periódica lanza un `TypeError` en `bsplineInsertKnot` en vez de
+     `1 boolean operation(s) failed.`.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
