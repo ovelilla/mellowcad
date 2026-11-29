@@ -119,6 +119,7 @@
       "intersect": "Schnittmenge",
       "extrude": "Extrusion",
       "revolve": "Rotation",
+      "loft": "Anheben",
       "sweep": "Sweep",
       "presspull": "Klicken und Ziehen",
       "slice": "Kappen",
@@ -563,6 +564,7 @@
         "outer": "Außen",
         "extrusion": "Extrusion",
         "revolve": "Rotation",
+        "loft": "Erhebung",
         "sweep": "Sweeping",
         "lineWithNoArrow": "Linie ohne Pfeil",
         "splineWithNoArrow": "Spline ohne Pfeil",
@@ -759,6 +761,7 @@
       "INTERSECT": ["SCHNITTMENGE", "SM"],
       "EXTRUDE": ["EXTRUSION", "EX"],
       "REVOLVE": ["ROTATION", "ROT"],
+      "LOFT": ["ANHEBEN"],
       "SWEEP": ["SWEEP"],
       "PRESSPULL": ["KLICKZIEHEN"],
       "SLICE": ["KAPPEN", "KA"],
@@ -1586,6 +1589,17 @@
         "Bank": "Neigung",
         "EXpression": "Ausdruck"
       },
+      "LOFT": {
+        "POint": "Punkt",
+        "Join": "VErbinden",
+        "MOde": "MOdus",
+        "SOlid": "Volumenkörper",
+        "SUrface": "Fläche",
+        "Guides": "Führungen",
+        "Path": "Pfad",
+        "Cross": "Querschnitte",
+        "Settings": "Einstellungen"
+      },
       "PRESSPULL": {
         "Multiple": "Mehrere"
       },
@@ -1692,6 +1706,7 @@
       }
     },
     "promptKeywords": {
+      "loftOption": { "MOde": "MOdus" },
       "extrudePathOr": { "Taper": "verJüngung" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "AUSwählen",
@@ -2446,6 +2461,8 @@
       "sweepReferenceEnd": "Endbezugslänge angeben",
       "sweepTwistOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
       "sweepTwistBankOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
+      "loftSelectOr": "Querschnitte in Reihenfolge der Erhebung wählen oder",
+      "loftOption": "Option eingeben",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -3311,7 +3328,7 @@
       "solidTangentRequired": "{typed, select, yes {*Verlangt Objektfang mit TAN und die Wahl von Kreis, Bogen oder Linie.} other {Erfordert den Ofangmodus TAN und die Wahl von KREIS, BOGEN oder LINIE.}}",
       "torusTubeTooSmall": "Wenn der Torusradius {radius} ist, muss der Rohrradius größer als {minimum} sein.",
       "listSolidHistory": "       Protokoll = Kein\nProtokoll anzeigen = Nein",
-      "listSolidType": "Volumenkörpertyp = {type, select, extrusion {Extrusion} revolve {Rotation} sweep {Sweeping} wedge {Keil} pyramid {Pyramide} cylinder {Zylinder} cone {Kegel} sphere {Kugel} torus {Torus} other {Quader}}",
+      "listSolidType": "Volumenkörpertyp = {type, select, extrusion {Extrusion} revolve {Rotation} sweep {Sweeping} loft {Erhebung} wedge {Keil} pyramid {Pyramide} cylinder {Zylinder} cone {Kegel} sphere {Kugel} torus {Torus} other {Quader}}",
       "listBoxPosition": "         Position, X = {x} Y = {y} Z = {z}",
       "listBoxNormal": "          Normale: X = {x} Y = {y} Z = {z}",
       "listBoxLength": "            Länge: {length}",
@@ -3364,6 +3381,14 @@
       "extrudeAlongPath": "Kann entlang dieses Pfads nicht extrudieren.",
       "extrudeUnable": "Kann das gewählte Objekt nicht extrudieren.",
       "sweepUnable": "Sweeping von {count} ausgewählten Objekten nicht möglich.",
+      "loftSelected": " {count} Querschnitte gewählt",
+      "loftTwoProfiles": "Mindestens zwei Profile müssen ausgewählt werden.",
+      "loftInvalidType": "Der ausgewählte Querschnitt ist kein gültiger Typ.",
+      "loftOpenOrClosed": "Sämtliche Querschnittkurven müssen entweder offen oder geschlossen sein.",
+      "loftInvalid": "Die ausgewählten Objekte sind nicht gültig.",
+      "listLoftSections": "     Querschnitte: {count}",
+      "listLoftPath": "       Grundlinie: {count}",
+      "listLoftGuides": "   Führungskurven: {count}",
       "listSweepLength": "   Sweeping-Länge: {length}",
       "listProfileRotation": "    Profildrehung: {angle}",
       "listScaleAlongPath": "Skalieren längs des Pfads: {scale}",
@@ -3681,6 +3706,10 @@
         "Close": "Schließen",
         "OFF": "aUs",
         "Display": "Anzeigen aber nicht plotten"
+      },
+      "LOFT": {
+        "Join": "mehrere kurven VErbinden",
+        "Cross": "nur Querschnitte"
       },
       "SWEEP": { "Base": "Basispunkt" }
     },

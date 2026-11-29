@@ -123,6 +123,7 @@ export const pl: EngineLocale = {
       "intersect": "Iloczyn",
       "extrude": "Wyciągnij",
       "revolve": "Przekręć",
+      "loft": "Wyciągnięcie złożone",
       "sweep": "Przeciągnięcie",
       "presspull": "Naciśnij i ciągnij",
       "slice": "Płat",
@@ -896,6 +897,7 @@ export const pl: EngineLocale = {
         "outer": "Skrajny",
         "extrusion": "Wyciągnięcie",
         "revolve": "Przekręć",
+        "loft": "Wyciąganie złożone",
         "sweep": "Przeciągnięcie",
         "lineWithNoArrow": "Linia bez strzałki",
         "splineWithNoArrow": "Splajn bez strzałki",
@@ -1515,6 +1517,9 @@ export const pl: EngineLocale = {
       "REVOLVE": [
         "PRZEKRĘĆ",
         "PRZK"
+      ],
+      "LOFT": [
+        "WYCIĄGNIĘCIE"
       ],
       "SWEEP": [
         "SKOS"
@@ -2389,6 +2394,17 @@ export const pl: EngineLocale = {
         "Bank": "Brzeg",
         "EXpression": "WYrażenie"
       },
+      "LOFT": {
+        "POint": "PUnkt",
+        "Join": "POŁącz",
+        "MOde": "TRyb",
+        "SOlid": "Bryła",
+        "SUrface": "Powierzchnia",
+        "Guides": "Prowadnice",
+        "Path": "śCieżka",
+        "Cross": "Tylko",
+        "Settings": "Ustawienia"
+      },
       "PRESSPULL": {
         "Multiple": "Wiele"
       },
@@ -2495,6 +2511,9 @@ export const pl: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "TRyb"
+      },
       "extrudePathOr": {
         "Taper": "kąT"
       },
@@ -3355,6 +3374,8 @@ export const pl: EngineLocale = {
       "sweepReferenceEnd": "Określ koniec długości odniesienia",
       "sweepTwistOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
       "sweepTwistBankOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
+      "loftSelectOr": "Wybierz przekroje poprzeczne w kolejności wyciągnięcia lub",
+      "loftOption": "Wprowadź opcję",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -8458,6 +8479,7 @@ export const pl: EngineLocale = {
             "extrusion": "Wyciągnięcie",
             "revolve": "Przekręć",
             "sweep": "Przeciągnięcie",
+            "loft": "Wyciąganie złożone",
             "wedge": "Klin",
             "pyramid": "Ostrosłup",
             "cylinder": "Walec",
@@ -8757,6 +8779,34 @@ export const pl: EngineLocale = {
           "count"
         ],
         " wybranych obiektów."
+      ],
+      "loftSelected": [
+        " Wybranych przekrojów poprzecznych: ",
+        [
+          "count"
+        ]
+      ],
+      "loftTwoProfiles": "Należy wybrać przynajmniej dwa profile.",
+      "loftInvalidType": "Nieprawidłowy typ wybranego przekroju poprzecznego.",
+      "loftOpenOrClosed": "Krzywe przekroju poprzecznego muszą być wszystkie otwarte lub wszystkie zamknięte.",
+      "loftInvalid": "Wybrano niewłaściwe elementy.",
+      "listLoftSections": [
+        "Przekroje poprzeczne: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "  Krzywa definiująca: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "   Krzywe prowadzące: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "Długość przeciągnięcia: ",
@@ -9666,6 +9716,10 @@ export const pl: EngineLocale = {
         "Close": "Zamknij",
         "OFF": "Nie",
         "Display": "Wyświetl bez kreślenia"
+      },
+      "LOFT": {
+        "Join": "POŁącz wiele krawędzi",
+        "Cross": "Tylko przekroje poprzeczne"
       },
       "SWEEP": {
         "Base": "punkt Bazowy"

@@ -148,7 +148,7 @@ export const TOOLS_3D: readonly RibbonPanel[] = [
       },
       tool("extrude", "large"),
       tool("revolve", "large"),
-      // Loft, before it, is not built.
+      tool("loft", "large"),
       tool("sweep", "large"),
     ],
   },

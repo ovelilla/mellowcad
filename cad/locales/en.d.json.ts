@@ -119,6 +119,7 @@ declare const source: {
       "intersect": string
       "extrude": string
       "revolve": string
+      "loft": string
       "sweep": string
       "presspull": string
       "slice": string
@@ -590,6 +591,7 @@ declare const source: {
         "outer": string
         "extrusion": string
         "revolve": string
+        "loft": string
         "sweep": string
         "lineWithNoArrow": string
         "splineWithNoArrow": string
@@ -779,6 +781,7 @@ declare const source: {
       "INTERSECT": string[]
       "EXTRUDE": string[]
       "REVOLVE": string[]
+      "LOFT": string[]
       "SWEEP": string[]
       "PRESSPULL": string[]
       "SLICE": string[]
@@ -1616,6 +1619,17 @@ declare const source: {
         "Bank": string
         "EXpression": string
       }
+      "LOFT": {
+        "POint": string
+        "Join": string
+        "MOde": string
+        "SOlid": string
+        "SUrface": string
+        "Guides": string
+        "Path": string
+        "Cross": string
+        "Settings": string
+      }
       "PRESSPULL": {
         "Multiple": string
       }
@@ -1722,6 +1736,9 @@ declare const source: {
       }
     }
     "promptKeywords": {
+      "loftOption": {
+        "MOde": string
+      }
       "extrudePathOr": {
         "Taper": string
       }
@@ -2487,6 +2504,8 @@ declare const source: {
       "sweepReferenceEnd": string
       "sweepTwistOr": string
       "sweepTwistBankOr": string
+      "loftSelectOr": string
+      "loftOption": string
       "presspullSelect": string
       "presspullHeightOr": string
       "presspullOffsetOr": string
@@ -3383,6 +3402,14 @@ declare const source: {
       "extrudeAlongPath": string
       "extrudeUnable": string
       "sweepUnable": string
+      "loftSelected": string
+      "loftTwoProfiles": string
+      "loftInvalidType": string
+      "loftOpenOrClosed": string
+      "loftInvalid": string
+      "listLoftSections": string
+      "listLoftPath": string
+      "listLoftGuides": string
       "listSweepLength": string
       "listProfileRotation": string
       "listScaleAlongPath": string
@@ -3693,6 +3720,10 @@ declare const source: {
       }
       "SWEEP": {
         "Base": string
+      }
+      "LOFT": {
+        "Join": string
+        "Cross": string
       }
       "SLICE": {
         "Object": string

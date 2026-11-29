@@ -821,6 +821,17 @@ export const KEYWORD_IDS: Readonly<Record<string, readonly string[]>> = {
     "Bank",
     "EXpression"
   ],
+  "LOFT": [
+    "POint",
+    "Join",
+    "MOde",
+    "SOlid",
+    "SUrface",
+    "Guides",
+    "Path",
+    "Cross",
+    "Settings"
+  ],
   "PRESSPULL": [
     "Multiple"
   ],

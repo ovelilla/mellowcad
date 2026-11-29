@@ -123,6 +123,7 @@ export const fr: EngineLocale = {
       "intersect": "Intersection",
       "extrude": "Extrusion",
       "revolve": "Révolution",
+      "loft": "Lissage",
       "sweep": "Balayage",
       "presspull": "Appuyer/tirer",
       "slice": "Section",
@@ -836,6 +837,7 @@ export const fr: EngineLocale = {
         "outer": "Extérieur",
         "extrusion": "Extrusion",
         "revolve": "Révolution",
+        "loft": "Lissage",
         "sweep": "Balayage",
         "lineWithNoArrow": "Ligne sans flèche",
         "splineWithNoArrow": "Spline sans flèche",
@@ -1468,6 +1470,9 @@ export const fr: EngineLocale = {
       "REVOLVE": [
         "REVOLUTION",
         "REV"
+      ],
+      "LOFT": [
+        "LISSAGE"
       ],
       "SWEEP": [
         "BALAYAGE"
@@ -2341,6 +2346,17 @@ export const fr: EngineLocale = {
         "Bank": "Inclinaison",
         "EXpression": "EXpression"
       },
+      "LOFT": {
+        "POint": "POint",
+        "Join": "Joindre",
+        "MOde": "MOde",
+        "SOlid": "SOlide",
+        "SUrface": "SUrface",
+        "Guides": "Guidages",
+        "Path": "Chemin",
+        "Cross": "cOUpes",
+        "Settings": "paramèTres"
+      },
       "PRESSPULL": {
         "Multiple": "Multiple"
       },
@@ -2447,6 +2463,9 @@ export const fr: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "MOde"
+      },
       "extrudePathOr": {
         "Taper": "Angle"
       },
@@ -3307,6 +3326,8 @@ export const fr: EngineLocale = {
       "sweepReferenceEnd": "Spécifiez la longueur de la référence de fin",
       "sweepTwistOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
       "sweepTwistBankOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
+      "loftSelectOr": "Sélectionnez les coupes dans l'ordre de lissage ou",
+      "loftOption": "Entrez une option",
       "presspullSelect": "Sélectionnez un objet ou une zone délimitée",
       "presspullHeightOr": "Spécifiez la hauteur d'extrusion ou",
       "presspullOffsetOr": "Spécifiez la distance de décalage ou",
@@ -8331,6 +8352,7 @@ export const fr: EngineLocale = {
             "extrusion": "Extrusion",
             "revolve": "Tourner",
             "sweep": "Balayer",
+            "loft": "Lissage",
             "wedge": "Biseau",
             "pyramid": "Pyramide",
             "cylinder": "Cylindre",
@@ -8648,6 +8670,35 @@ export const fr: EngineLocale = {
           "count"
         ],
         " objets sélectionnés."
+      ],
+      "loftSelected": [
+        " ",
+        [
+          "count"
+        ],
+        " coupes transversales sélectionnées"
+      ],
+      "loftTwoProfiles": "Vous devez sélectionner au moins deux profils.",
+      "loftInvalidType": "La coupe sélectionnée n'est pas d'un type correct.",
+      "loftOpenOrClosed": "Toutes les courbes de coupe doivent être ouvertes ou fermées.",
+      "loftInvalid": "Les entités sélectionnées ne sont pas correctes.",
+      "listLoftSections": [
+        "           Coupes: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "Courbe de la trajectoire: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "Courbes de guidage: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "Longueur de balayage: ",
@@ -9552,6 +9603,10 @@ export const fr: EngineLocale = {
         "Close": "Fermer",
         "OFF": "Inactif",
         "Display": "Afficher mais pas tracer"
+      },
+      "LOFT": {
+        "Join": "Joindre plusieurs arêtes",
+        "Cross": "cOUpes uniquement"
       },
       "SWEEP": {
         "Base": "point de Base"

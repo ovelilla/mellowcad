@@ -1619,7 +1619,7 @@ export type { RibbonButton }
  * host's id for it (`CadEngine.runRibbonButton`): each is acad.cuix's macro
  * or, for a toggle with none, what the desktop's does.
  */
-export type RibbonButton = "textStyle" | "dimensionStyle" | "manageTextStyles" | "manageDimensionStyles" | "properties" | "dimensionUpdate" | "ucsIcon" | "viewCube" | "extrude" | "revolve" | "sweep" | UcsButton;
+export type RibbonButton = "textStyle" | "dimensionStyle" | "manageTextStyles" | "manageDimensionStyles" | "properties" | "dimensionUpdate" | "ucsIcon" | "viewCube" | "extrude" | "revolve" | "loft" | "sweep" | UcsButton;
 
 export type { RibbonUi }
 /**
@@ -5123,6 +5123,11 @@ export type SolidSweep = {
     readonly scale: number;
     readonly twist: number;
     readonly bank: boolean;
+}
+/** LOFT's, as LIST shows it (loft/l01): how many cross sections made it. */
+ | {
+    readonly kind: "loft";
+    readonly sections: number;
 };
 
 // domain/entityTypes.ts
@@ -5523,6 +5528,19 @@ export interface DocumentSettings {
     readonly imageFrame: 0 | 1 | 2;
     /** FILLETRAD3D: the radius FILLETEDGE rounds with, the last one it made. */
     readonly filletRadius3d: number;
+    /**
+     * LOFT's settings, saved in the drawing (the help; loft/l28, l31): LOFTNORMALS
+     * 0 Ruled, 1 Smooth Fit, 2–5 normal to the start, end, both or all sections,
+     * 6 the draft angles; LOFTANG1 and LOFTANG2 the draft angles (radians, in
+     * `[0, 2π)`), LOFTMAG1 and LOFTMAG2 their magnitudes (≥ 0); LOFTPARAM's bits
+     * 1 no twist, 2 align direction, 4 simplify, 8 close, 16 periodic.
+     */
+    readonly loftNormals: number;
+    readonly loftAngle1: number;
+    readonly loftAngle2: number;
+    readonly loftMagnitude1: number;
+    readonly loftMagnitude2: number;
+    readonly loftParam: number;
     /** CHAMFERA: CHAMFER's first distance. */
     readonly chamferDistance1: number;
     /** CHAMFERB: CHAMFER's second distance. */

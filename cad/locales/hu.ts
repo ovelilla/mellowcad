@@ -123,6 +123,7 @@ export const hu: EngineLocale = {
       "intersect": "Közösrész",
       "extrude": "Kihúzás",
       "revolve": "Megforgatás",
+      "loft": "Pásztázás",
       "sweep": "Söprés",
       "presspull": "Tolás-húzás",
       "slice": "Kettészelés",
@@ -836,6 +837,7 @@ export const hu: EngineLocale = {
         "outer": "Külső",
         "extrusion": "Kihúzás",
         "revolve": "Megforgatás",
+        "loft": "Pásztázás",
         "sweep": "Söprés",
         "lineWithNoArrow": "Vonal, nyílfej nélkül",
         "splineWithNoArrow": "Spline, nyílfej nélkül",
@@ -1465,6 +1467,9 @@ export const hu: EngineLocale = {
       "REVOLVE": [
         "MEGFORGAT",
         "MFR"
+      ],
+      "LOFT": [
+        "PÁSZTÁZ"
       ],
       "SWEEP": [
         "SÖPÖR"
@@ -2339,6 +2344,17 @@ export const hu: EngineLocale = {
         "Bank": "Dőlés",
         "EXpression": "KIfejezés"
       },
+      "LOFT": {
+        "POint": "POnt",
+        "Join": "EGyesít",
+        "MOde": "MÓd",
+        "SOlid": "SZilárdtest",
+        "SUrface": "Felület",
+        "Guides": "Vezetők",
+        "Path": "úTVonal",
+        "Cross": "Keresztmetszetek",
+        "Settings": "Beállítások"
+      },
       "PRESSPULL": {
         "Multiple": "Több"
       },
@@ -2445,6 +2461,9 @@ export const hu: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "MÓd"
+      },
       "extrudePathOr": {
         "Taper": "sZűkítési"
       },
@@ -3306,6 +3325,8 @@ export const hu: EngineLocale = {
       "sweepReferenceEnd": "Adja meg a befejező referenciahosszt",
       "sweepTwistOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
       "sweepTwistBankOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
+      "loftSelectOr": "Válasszon keresztmetszeteket a pásztázási sorrendnek megfelelően, vagy",
+      "loftOption": "Válasszon az opciók közül",
       "presspullSelect": "Válasszon objektumot vagy körülhatárolt területet",
       "presspullHeightOr": "Adja meg a kihúzás magasságát vagy",
       "presspullOffsetOr": "Adja meg az eltolási távolságot vagy",
@@ -8308,6 +8329,7 @@ export const hu: EngineLocale = {
             "extrusion": "Kihúzás",
             "revolve": "Megforgatás",
             "sweep": "Söprés",
+            "loft": "Pásztázás",
             "wedge": "Ék",
             "pyramid": "Gúla",
             "cylinder": "Henger",
@@ -8619,6 +8641,35 @@ export const hu: EngineLocale = {
           "count"
         ],
         " kijelölt objektumok nem söpörhetők."
+      ],
+      "loftSelected": [
+        " ",
+        [
+          "count"
+        ],
+        " keresztmetszet kijelölve"
+      ],
+      "loftTwoProfiles": "Legalább két profilt ki kell választani.",
+      "loftInvalidType": "A kijelölt keresztmetszet nem érvényes típusú.",
+      "loftOpenOrClosed": "A keresztmetszeti görbéknek vagy mind nyitottnak, vagy mind zártnak kell lenniük.",
+      "loftInvalid": "A kiválasztott elemek nem érvényesek.",
+      "listLoftSections": [
+        " Keresztmetszetek: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "     Útvonalgörbe: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "      Vezérgörbék: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "    Söprés hossza: ",
@@ -9525,6 +9576,10 @@ export const hu: EngineLocale = {
         "Close": "Zár",
         "OFF": "KI",
         "Display": "Megjelenítés nyomtatás nélkül"
+      },
+      "LOFT": {
+        "Join": "több él EGyesítése",
+        "Cross": "csak Keresztmetszetek"
       },
       "SWEEP": {
         "Base": "Bázispont"

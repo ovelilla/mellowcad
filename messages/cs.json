@@ -130,7 +130,7 @@
     "conceptualAlt": "Totéž těleso ve stylu „Koncepční“: plochy stínované teple ke světlu a chladně od něj, hrany nakreslené přes ně.",
     "todayTitle": "Funguje už dnes",
     "notYetTitle": "Zatím ne",
-    "notYet": "Šablonování, tažení po šroubovicích, sítě a\u00a0renderování."
+    "notYet": "Šablonování mezi různými průřezy nebo po trajektorii, tažení po šroubovicích, sítě a\u00a0renderování."
   },
   "LocalFirst": {
     "label": "04 · Zdarma a\u00a0soukromě",
@@ -182,10 +182,10 @@
     "notYet1": "Soubory DWG",
     "notYet2": "Tisk a\u00a0PDF",
     "notYet3": "Rozvržení a\u00a0výkresový prostor",
-    "notYet4": "Šablonování, sítě a\u00a0renderování ve 3D",
+    "notYet4": "Šablonování mezi různými průřezy, sítě a\u00a0renderování ve 3D",
     "notYet5": "Telefony a\u00a0tablety",
     "nextTitle": "Na řadě",
-    "next1": "3D tělesa: šablonování",
+    "next1": "3D tělesa: booleovské operace s\u00a0tažením a\u00a0šablonováním",
     "updated": "Aktualizováno {date}",
     "contact": "Chybí vám něco, co potřebujete? Napište mi."
   },
@@ -211,7 +211,7 @@
     "q9": "Které příkazy jsou podporované?",
     "a9": "{commands, plural, one {# příkaz} few {# příkazy} many {# příkazu} other {# příkazů}}, mezi nimi ÚSEČKA, KŘIVKA, KRUŽNICE, OBLOUK, ELIPSA, ŠRAFY, EKVID, OŘEŽ, ZAOBLI, POLE, kóty, bloky a hladiny. <reference>Přehled příkazů</reference> uvádí každý z nich, s aliasy a první výzvou.",
     "q10": "Umí 3D?",
-    "a10": "Zčásti. Vytváří 3D tělesa (základní tělesa, vytažení a rotace, tažení po úsečkách, obloucích, křivkách, splinech a elipsách, sjednocení, rozdíly a průniky, odříznutí a řezy, zaoblené a zkosené hrany, upravené plochy), měří jejich hmotové vlastnosti a ukazuje je ve 3D orbitu, z ViewCube a ve stínovaných vizuálních stylech. Šablonování, sítě a renderování zatím nejsou.",
+    "a10": "Zčásti. Vytváří 3D tělesa (základní tělesa, vytažení a rotace, tažení po úsečkách, obloucích, křivkách, splinech a elipsách, šablonování mezi kružnicemi, elipsami a mnohoúhelníky, sjednocení, rozdíly a průniky, odříznutí a řezy, zaoblené a zkosené hrany, upravené plochy), měří jejich hmotové vlastnosti a ukazuje je ve 3D orbitu, z ViewCube a ve stínovaných vizuálních stylech. Šablonování mezi různými průřezy, sítě a renderování zatím nejsou.",
     "q11": "Mohu se v\u00a0něm připravovat na kurz AutoCADu?",
     "a11": "Ano, co se týče příkazů: jejich názvy a aliasy, pořadí výzev a možnosti odpovídají AutoCADu – česky, anglicky, polsky, španělsky, portugalsky (Brazílie), francouzsky, italsky, německy nebo rusky – a <exercises>cvičení</exercises> vám dají výkresy k práci, každý vyřešený krok za krokem. Zatím neotevírá ani neukládá soubory DWG, takže na práce odevzdávané v DWG nebo PDF stále potřebujete jiný program."
   },

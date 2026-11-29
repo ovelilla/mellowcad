@@ -1369,6 +1369,12 @@ class Report {
         })
         this.say("listBank", { bank: sweep.bank ? "on" : "off" })
         break
+      case "loft":
+        // loft/l01: its sections, and no path or guides (Missing).
+        this.say("listLoftSections", { count: sweep.sections })
+        this.say("listLoftPath", { count: 0 })
+        this.say("listLoftGuides", { count: 0 })
+        break
     }
     this.solidBounds(solid)
   }

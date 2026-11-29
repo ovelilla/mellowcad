@@ -432,6 +432,16 @@ export const LARGE_TOOL_ICONS: Readonly<Record<string, LargeIcon>> = {
     dashed: ["M10 3 V29"],
     tint: ["M15 6 H24 L20 18 H15 Z"],
   }),
+  // Loft: a square below, a circle above, the side passing between them.
+  loft: largeIcon("Loft", {
+    d: [
+      "M6 24 H22 L26 28 H10 Z",
+      "M16 4 A6 2.5 0 1 0 16.01 4",
+      "M6 24 L10 6",
+      "M26 28 L22 6",
+    ],
+    tint: ["M6 24 H22 L26 28 H10 Z"],
+  }),
   // Sweep: a profile carried along a curving path.
   sweep: largeIcon("Sweep", {
     d: ["M4 8 H12 V16 H4 Z", "M12 8 C20 8 24 14 24 22 H16 C16 18 14 16 12 16"],

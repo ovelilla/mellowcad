@@ -549,7 +549,7 @@ the Reference, Import, Data, Linking & Extraction and Location panels; Annotate'
 Text Align, Justify, Find Text, Text Height, Scale, the text and dimension layer lists,
 Dimension (DIM), Break, Jog Line, Inspect, Reassociate, Quick, Arc Length, Jogged, Ordinate, the
 slide-out's DIMTEDIT and DIMEDIT tools, Tolerance and Override, Revision Cloud, Centerlines,
-Leaders, Tables and Annotation Scaling; 3D Tools' Solid History, Polysolid, Loft, Sweep, the mesh
+Leaders, Tables and Annotation Scaling; 3D Tools' Solid History, Polysolid, the mesh
 primitives and surfaces, Offset Edge, Interfere, the body edits (Shell, Separate, Clean, Check), the
 edges' Extract, Imprint, Copy and Color and Color faces (SOLIDEDIT's Edge and Body), Surfaces,
 Mesh, Section and Selection, and Coordinates' UCS dialog launcher; View's Navigation Bar and Show

@@ -2231,12 +2231,72 @@ profile and a triangle (sweeps/d04), none here; the palette's `Axis position X/Y
 base: p305's 0, 2.5, 0; not stored here) and its Angle of revolution edited; a half disc turned
 180°, whose isolines AutoCAD draws round the profile plane's normal, a hemisphere's (d02 s180).
 
+### `LOFT` · es `SOLEVACION` · pt-BR `ELEVAR` · fr `LISSAGE` · it `LOFT` · de `ANHEBEN` · ru `ПОСЕЧЕНИЯМ` · pl `WYCIĄGNIĘCIE` · cs `ŠABLONOVÁNÍ` · hu `PÁSZTÁZ`
+
+**Implemented:** LOFT as 2027's console asks it (loft/l01–l31), in every command language:
+`Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid`, then `Select cross
+sections in lofting order or [POint/Join multiple edges/MOde]:` (es `Designe secciones transversales
+en orden de solevado o [PUnto/Unir varias aristas/MOdo]`), the set in the order picked, MOde asking
+SWEEP's `Closed profiles creation mode [SOlid/SUrface] <Solid>:`; its button, 3D Tools' Modeling
+between Revolve and Sweep, runs `^C^C^R_loft;` (acad.cuix ID_Loft2). As each object is found: a
+solid or another object LOFT takes no curve of says `Selected cross section is not a valid type.`
+(l27), one open where the set's sections are closed, or the other way round, `Cross-section curves
+must be all open or all closed.`, each above the count and `n were filtered out` under it; with no
+section in the set yet, the newest section a find holds decides (l26: a line drawn after two circles
+keeps them out; l32, l33: one drawn before them is kept out; l34). Enter says ` 2 cross sections selected`; with one,
+`At least two profiles must be selected.` and the command ends (l04), with none that line alone (l27,
+l29). Then `Enter an option [Guides/Path/Cross sections only/Settings] <Cross sections only>:`
+(34735; MOde hidden, `Invalid option keyword.` for FOO), Enter or Cross lofting. DELOBJ erases the
+sections (3 at first, l01), keeps them (0) or asks, as EXTRUDE's and SWEEP's. One undo step.
+
+The solid, of the current layer and properties (as EXTRUDE's, **unverified** for LOFT), through
+closed sections — circles, whole ellipses, polygons of straight sides (a closed polyline, RECTANG's,
+POLYGON's, a planar closed 3D polyline, a region of one such loop) — on the kernel's NURBS faces
+(`geometry/lofts.ts`, `geometry/nurbsSurfaces.ts`; file version 68). MPDUMP's NurbSurface is ACIS's
+fit (a circle in 21 cubic pieces, l02), and MASSPROP the exact surface's to 10⁻¹², which this one is:
+with LOFTNORMALS 1 (Smooth Fit) the cubic Hermite through the sections, C1 at each, Bessel's tangents
+at chord-length parameters (l05's seam knots 0.19791, 0.78302; l02 5864.3063, l05 6979.2219, l06
+6302.3650, l07 5105.0881, l08 6310.6959); two sections joined straight (l03); with 0 (Ruled) each
+two straight, a face to each gap, an edge at each section (l23: two cones, 7330.3829). Along each
+section its own parameter, linear: a circle's angle, an ellipse's (l12: 3885.5827), a polygon's sides
+one to one. The first section starts where it does (a circle at its OCS's X, an ellipse at its major
+axis, a polygon at its first corner: l19), each other one, with LOFTPARAM's no twist, where its centre
+sees the first's start (l12, l19), a polygon at the turn of its corners nearest the last one's (l11,
+l21: turned 60° matches as turned −30°, 1910.6836); each runs the first's way round (align direction).
+Simplify makes coaxial similar sections a cone or a cylinder (l01's 3665.1914, l25's 15707.9633) and
+coplanar sides planes (l13: 2750). LIST: `Solid type = Loft`, `   Cross sections: 2`, `       Path
+curve: 0`, `     Guide curves: 0` and its box (es `Tipo de sólido = Solevado`, `Secciones
+transversales`, `Curva de trayectoria`, `Curvas guía`). The palette's Solid type `Loft`. The
+variables, saved in the drawing (l28, l31): LOFTNORMALS (0–6, 1 at first), LOFTANG1 and LOFTANG2
+(90 at first, brought into a turn: 360 is 0, −10 is 350), LOFTMAG1 and LOFTMAG2 (0, not negative:
+`Cannot set LOFTMAG1 to that value.`, l34), LOFTPARAM (0–31, 7 at first: `Requires an integer between 0
+and 31.`).
+
+**Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),
+a square and a pentagon (l10) —, which ACIS matches by splitting the one with fewer vertices at points
+one of which no rule reproduces (l09: three where the centre sees the corners, the fourth 7.92° off);
+three or more sections smooth whose corresponding points lie unequally far apart (circles off one
+axis of other sizes: l14, where ACIS spaces them 0.63747 and the mean distance gives 0.63546); a
+closed spline (l20: matched by its own parameter, its start seen from a centre within 0.001° of its
+points' mean, not pinned), a polyline with arcs, a 3D polyline off a plane (l27, lofted by AutoCAD), a
+region with holes; open sections, which AutoCAD lofts into a surface, SUrface (no surfaces here),
+POint (`Specify loft start point:`), Join multiple edges, Guides, Path; Settings and the Loft
+Settings dialog, LOFTNORMALS 2–6 (Normal to and the draft angles: the variables are kept, the loft
+refused) and LOFTPARAM's Close and Periodic, and LOFTPARAM without no twist or align direction (each
+**unverified**) — each saying AutoCAD's last line of a loft it cannot make, `The selected entities are
+not valid.` (l30, 33622), and ending; the preview of the solid AutoCAD shows at the option prompt and
+its grips (desktop, **unverified**); its isolines (ACIS's NurbSurface's, split as an extruded
+spline's, **unverified**); a boolean, SLICE or SECTION against its NURBS faces (7d); the palette's
+Surface rows; the second line AutoCAD says filtering an open curve out of closed ones when it is the
+oldest of the find, `Cannot create a solid from open cross sections.` (l32, l34; not l33, the line
+between the circles), not reproduced; French's default, which its console writes `<COUpes uniquement>` beside its list's
+`cOUpes uniquement` (l01), written here as the list's.
+
 ### `SWEEP` · es `BARRIDO` · pt-BR `VARREDURA` · fr `BALAYAGE` · it `SWEEP` · de `SWEEP` · ru `СДВИГ` · pl `SKOS` · cs `TAŽENÍ` · hu `SÖPÖR`
 
 **Implemented:** SWEEP as 2027's console asks it (sweep/s01–s119), in every command language:
 EXTRUDE's first line, `Select objects to sweep or [MOde]:` (es `Designe objetos para barrer o [MOdo]`)
-sifted as EXTRUDE's set is (s68) and its MOde; its button, 3D Tools' Modeling after Loft (not
-built), runs `^C^C^R_sweep;` (acad.cuix ID_Sweep2), no MOde answered. Then `Select sweep path or
+sifted as EXTRUDE's set is (s68) and its MOde; its button, 3D Tools' Modeling after Loft, runs `^C^C^R_sweep;` (acad.cuix ID_Sweep2), no MOde answered. Then `Select sweep path or
 [Alignment/Base point/Scale/Twist]:` (es `Designe trayectoria de barrido o
 [Alineación/PUntobase/Escala/torsióN]`), a single object's pick: `*Invalid selection*` and `Expects a
 point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUto/SUbobject/Object`

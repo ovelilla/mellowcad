@@ -1370,6 +1370,8 @@ export type SolidSweep =
       readonly twist: number
       readonly bank: boolean
     }
+  /** LOFT's, as LIST shows it (loft/l01): how many cross sections made it. */
+  | { readonly kind: "loft"; readonly sections: number }
 
 export interface Solid3dEntity extends BaseEntity {
   readonly type: "solid3d"

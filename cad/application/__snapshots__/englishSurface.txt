@@ -75,6 +75,7 @@ SUBTRACT ["SU"] "Subtract"
 INTERSECT ["IN"] "Intersect"
 EXTRUDE ["EXT"] "Extrude"
 REVOLVE ["REV"] "Revolve"
+LOFT [] "Loft"
 SWEEP [] "Sweep"
 PRESSPULL [] "Presspull"
 SLICE ["SL"] "Slice"
@@ -254,6 +255,7 @@ torus "Torus" TOR
 pyramid "Pyramid" PYR
 extrude "Extrude" EXT
 revolve "Revolve" REV
+loft "Loft" LOFT
 sweep "Sweep" SWEEP
 presspull "Presspull" PRESSPULL
 slice "Slice" SL
@@ -5812,6 +5814,71 @@ SECOND, Justify=Middle center, Text height=10.00 mm~, Rotation=0°~, Line space 
                      Bank: Off
            Bounding Box: Lower Bound X = 200.00   , Y = -30.00   , Z = -2.00
                          Upper Bound X = 204.00   , Y = 30.00    , Z = 0.00
+
+## LOFT
+> start
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  options: -
+  canvas: -
+  properties: -
+  cycling: -
+> circles
+  command| CIRCLE
+  prompt| Specify center point for circle or [3P/2P/Ttr (tan tan radius)]: 0,0,0
+  prompt| Specify radius of circle or [Diameter]: 10
+  command| CIRCLE
+  prompt| Specify center point for circle or [3P/2P/Ttr (tan tan radius)]: 0,0,20
+  prompt| Specify radius of circle or [Diameter] <10.00>: 5
+> LOFT refused
+  command| LOFT
+  info| Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]: MO
+  prompt| Closed profiles creation mode [SOlid/SUrface] <Solid>: SO
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]: FOO
+  error| *Invalid selection*
+  error| Expects a point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Add/Remove/Multiple/Previous/Undo/AUto/SIngle/SUbobject/Object
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]: L
+  info| 1 found
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]:
+  info|  1 cross sections selected
+  error| At least two profiles must be selected.
+> LOFT through both
+  command| LOFT
+  info| Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]: ALL
+  info| 2 found
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]:
+  info|  2 cross sections selected
+  prompt| Enter an option [Guides/Path/Cross sections only/Settings] <Cross sections only>: FOO
+  error| Invalid option keyword.
+  prompt| Enter an option [Guides/Path/Cross sections only/Settings] <Cross sections only>:
+> LIST
+  command| LIST
+  prompt| Select objects: L
+  info| 1 found
+  prompt| Select objects:
+  info|                   3DSOLID   Layer: "0"
+                                    Space: Model space
+                 History = None
+            Show History = No
+              Solid type = Loft
+           Cross sections: 2
+               Path curve: 0
+             Guide curves: 0
+           Bounding Box: Lower Bound X = -10.00   , Y = -10.00   , Z = 0.00
+                         Upper Bound X = 10.00    , Y = 10.00    , Z = 20.00
+> LOFT of the solid
+  command| LOFT
+  info| Current wire frame density:  ISOLINES=4, Closed profiles creation mode = Solid
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]: L
+  error| Selected cross section is not a valid type.
+  info| 1 found
+  info| 1 was filtered out
+  prompt| Select cross sections in lofting order or [POint/Join multiple edges/MOde]:
+  info| At least two profiles must be selected.
 
 ## PRESSPULL
 > start

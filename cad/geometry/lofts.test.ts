@@ -229,6 +229,43 @@ describe("loftBrep", () => {
     expect(brepIsolines(brep, 4).length).toBeGreaterThan(0)
   })
 
+  it("turns a section a quarter round the way the loft goes, whichever way it was drawn", () => {
+    // The second circle's normal along −X or +X, square to the first's.
+    const square = (x: number) =>
+      loftBrep(
+        [
+          circle(0, 0, 0, 5),
+          {
+            kind: "ellipse",
+            center: { x: 20, y: 0, z: 20 },
+            majorAxis: { x: 0, y: 5, z: 0 },
+            minorAxis: { x: 0, y: 0, z: 5 * x },
+          },
+        ],
+        SMOOTH
+      )
+    const plus = square(1).brep!
+    const minus = square(-1).brep!
+    expect(brepVolume(minus)).toBeCloseTo(brepVolume(plus), 9)
+    expect(brepVolume(plus)).toBeGreaterThan(1000)
+  })
+
+  it("lofts coaxial similar sections Simplify makes a cone of, however they are spaced", () => {
+    const ellipse = (z: number, k: number): LoftSection => ({
+      kind: "ellipse",
+      center: { x: 0, y: 0, z },
+      majorAxis: { x: 10 * k, y: 0, z: 0 },
+      minorAxis: { x: 0, y: 4 * k, z: 0 },
+    })
+    const brep = lofted([ellipse(0, 1), ellipse(5, 0.9), ellipse(20, 0.6)])
+    expect(brep.faces[0].surface.kind).toBe("cone")
+    // A frustum of an elliptical cone: πab h (1 + k + k²) / 3.
+    expect(brepVolume(brep)).toBeCloseTo(
+      (Math.PI * 40 * 20 * (1 + 0.6 + 0.36)) / 3,
+      8
+    )
+  })
+
   it("is the same solid whichever way round the sections are drawn", () => {
     const up = lofted([
       circle(0, 0, 0, 10),

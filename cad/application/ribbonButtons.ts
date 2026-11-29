@@ -14,6 +14,7 @@ export type RibbonButton =
   | "viewCube"
   | "extrude"
   | "revolve"
+  | "loft"
   | "sweep"
   | UcsButton
 

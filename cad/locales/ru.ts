@@ -123,6 +123,7 @@ export const ru: EngineLocale = {
       "intersect": "Пересечение",
       "extrude": "Выдавить",
       "revolve": "Вращать",
+      "loft": "Лофт",
       "sweep": "Сдвиг",
       "presspull": "Вытягивание",
       "slice": "Сечение",
@@ -896,6 +897,7 @@ export const ru: EngineLocale = {
         "outer": "Внешний",
         "extrusion": "Выдавливание",
         "revolve": "Вращать",
+        "loft": "Лофт",
         "sweep": "Сдвиг",
         "lineWithNoArrow": "Линейная без стрелки",
         "splineWithNoArrow": "Сплайн без стрелки",
@@ -1509,6 +1511,9 @@ export const ru: EngineLocale = {
       "REVOLVE": [
         "ВРАЩАТЬ",
         "ВЩ"
+      ],
+      "LOFT": [
+        "ПОСЕЧЕНИЯМ"
       ],
       "SWEEP": [
         "СДВИГ"
@@ -2382,6 +2387,17 @@ export const ru: EngineLocale = {
         "Bank": "Перекос",
         "EXpression": "ВЫражение"
       },
+      "LOFT": {
+        "POint": "ТОчка",
+        "Join": "СОединить",
+        "MOde": "реЖим",
+        "SOlid": "Тело",
+        "SUrface": "Поверхность",
+        "Guides": "Направляющие",
+        "Path": "Траектория",
+        "Cross": "Сечения",
+        "Settings": "ПАраметры"
+      },
       "PRESSPULL": {
         "Multiple": "Несколько"
       },
@@ -2488,6 +2504,9 @@ export const ru: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "РЕжим"
+      },
       "extrudePathOr": {
         "Taper": "Угол"
       },
@@ -3348,6 +3367,8 @@ export const ru: EngineLocale = {
       "sweepReferenceEnd": "Длина конечного опорного отрезка",
       "sweepTwistOr": "Введите угол закручивания или разрешите перекос для неплоской траектории сдвига",
       "sweepTwistBankOr": "Введите угол закручивания или разрешите перекос для неплоской траектории сдвига",
+      "loftSelectOr": "Выберите поперечные сечения в порядке, требуемом для лофтинга, или",
+      "loftOption": "Задайте параметр",
       "presspullSelect": "Выберите объект или ограниченную область",
       "presspullHeightOr": "Задайте высоту выдавливания или",
       "presspullOffsetOr": "Укажите расстояние для смещения или",
@@ -8878,6 +8899,7 @@ export const ru: EngineLocale = {
             "extrusion": "Выдавливание",
             "revolve": "Вращать",
             "sweep": "Сдвиг",
+            "loft": "Лофт",
             "wedge": "Клин",
             "pyramid": "Пирамида",
             "cylinder": "Цилиндр",
@@ -9216,6 +9238,34 @@ export const ru: EngineLocale = {
           "count"
         ],
         " выбранных объектов невозможен."
+      ],
+      "loftSelected": [
+        " Выбрано поперечных сечений: ",
+        [
+          "count"
+        ]
+      ],
+      "loftTwoProfiles": "Следует выбрать как минимум два профиля.",
+      "loftInvalidType": "Выбранное поперечное сечение недопустимого типа.",
+      "loftOpenOrClosed": "Все кривые поперечных сечений должны быть или незамкнутыми или замкнутыми.",
+      "loftInvalid": "Выбранные объекты недействительны.",
+      "listLoftSections": [
+        "Поперечные сечения: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "Криволинейная траектория: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "     Направляющие: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "     Длина сдвига: ",
@@ -10177,6 +10227,10 @@ export const ru: EngineLocale = {
         "Close": "Замкнуть",
         "OFF": "Откл",
         "Display": "оТображать без печати"
+      },
+      "LOFT": {
+        "Join": "СОединить несколько кромок",
+        "Cross": "только поперечные Сечения"
       },
       "SWEEP": {
         "Base": "Базовая точка"

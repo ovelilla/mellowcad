@@ -15,6 +15,7 @@ import {
   BrepCurve,
   BrepLoop,
   BrepSurface,
+  brepBox,
   brepIsClosed,
   brepVolume,
 } from "./solids"
@@ -164,9 +165,11 @@ function frameOf(s: LoftSection): { center: Vec3; normal: Vec3 } | null {
 
 /**
  * The sections run the loft's way round and from their starts: each turned
- * to agree with the one before (Align direction), the first the way that
- * rises towards the second; each started where it meets the last's start
- * (No twist).
+ * to face the way the loft goes on from it (Align direction) — towards the
+ * next section, the last from the one before —, or, where its plane holds
+ * that way, as the one before faces; an ellipse started where its centre
+ * sees the first's start, a polygon at the turn of its corners nearest the
+ * last's (No twist).
  */
 function placed(
   sections: readonly LoftSection[],
@@ -175,17 +178,30 @@ function placed(
   const frames = sections.map(frameOf)
   if (frames.some((f) => f === null)) return null
   const fs = frames as { center: Vec3; normal: Vec3 }[]
-  const rise = sub3(fs[1].center, fs[0].center)
   const out: Placed[] = []
-  let way = dot3(fs[0].normal, rise) < 0 ? -1 : 1
+  const last = sections.length - 1
   for (let k = 0; k < sections.length; k++) {
     const s = sections[k]
     const own = fs[k].normal
     const previous = k === 0 ? null : out[k - 1]
-    if (previous) {
-      way = dot3(own, previous.normal) < 0 ? -1 : 1
-      if (way < 0 && !options.alignDirection) return null
-    }
+    // WHY the way it goes, not the last's normal: a section turned a
+    // quarter or more from the last would run round backwards, the side
+    // folded flat onto itself.
+    const goes =
+      k < last
+        ? sub3(fs[k + 1].center, fs[k].center)
+        : sub3(fs[k].center, fs[k - 1].center)
+    const along = dot3(own, normalize3(goes) ?? { x: 0, y: 0, z: 0 })
+    let way =
+      Math.abs(along) > 1e-9
+        ? Math.sign(along)
+        : previous
+          ? dot3(own, previous.normal) < 0
+            ? -1
+            : 1
+          : 1
+    if (way === 0) way = 1
+    if (previous && way < 0 && !options.alignDirection) return null
     const normal = scale3(own, way)
     if (s.kind === "ellipse") {
       const minor = scale3(s.minorAxis, way)
@@ -482,8 +498,17 @@ export function loftBrep(
   const at = placed(sections, options)
   if (!at) return { refusal: "unable" }
   const smooth = options.law === "smooth" && at.length > 2
-  const t = smooth ? chordParameters(at) : null
-  if (smooth && !t) return { refusal: "spacing" }
+  let t = smooth ? chordParameters(at) : null
+  if (smooth && !t) {
+    // Simplify's cone or cylinder takes no spacing: sections that make one
+    // are lofted whatever the law that spaces the rest.
+    const round =
+      options.simplify &&
+      at.every((s) => s.kind === "ellipse") &&
+      roundThrough(at as Extract<Placed, { kind: "ellipse" }>[])
+    if (!round) return { refusal: "spacing" }
+    t = at.map((_, k) => k / (at.length - 1))
+  }
   // The gaps each face spans: all at once when smooth, one by one when ruled.
   const spans: [number, number][] = smooth
     ? [[0, at.length - 1]]
@@ -604,7 +629,17 @@ export function loftBrep(
     [lastEdges.map((edge) => ({ edge, reversed: false }))]
   )
   const brep = b.brep()
-  if (!brepIsClosed(brep) || !(brepVolume(brep) > 0)) {
+  // A side folded onto itself still closes, its volume a hair over 0: the
+  // volume is weighed against the box the solid spans.
+  const box = brep.vertices.length > 0 ? brepBox(brep) : null
+  const size = box
+    ? Math.max(
+        box.max.x - box.min.x,
+        box.max.y - box.min.y,
+        box.max.z - box.min.z
+      )
+    : 0
+  if (!brepIsClosed(brep) || !(brepVolume(brep) > 1e-9 * size ** 3)) {
     return { refusal: "unable" }
   }
   return { brep }

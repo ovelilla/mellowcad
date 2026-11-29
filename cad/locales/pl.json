@@ -119,6 +119,7 @@
       "intersect": "Iloczyn",
       "extrude": "Wyciągnij",
       "revolve": "Przekręć",
+      "loft": "Wyciągnięcie złożone",
       "sweep": "Przeciągnięcie",
       "presspull": "Naciśnij i ciągnij",
       "slice": "Płat",
@@ -563,6 +564,7 @@
         "outer": "Skrajny",
         "extrusion": "Wyciągnięcie",
         "revolve": "Przekręć",
+        "loft": "Wyciąganie złożone",
         "sweep": "Przeciągnięcie",
         "lineWithNoArrow": "Linia bez strzałki",
         "splineWithNoArrow": "Splajn bez strzałki",
@@ -752,6 +754,7 @@
       "INTERSECT": ["ILOCZYN", "IL"],
       "EXTRUDE": ["WYCIĄGNIJ", "WYC"],
       "REVOLVE": ["PRZEKRĘĆ", "PRZK"],
+      "LOFT": ["WYCIĄGNIĘCIE"],
       "SWEEP": ["SKOS"],
       "PRESSPULL": ["NACIŚNIJCIĄG"],
       "SLICE": ["PŁAT", "PAT"],
@@ -1583,6 +1586,17 @@
         "Bank": "Brzeg",
         "EXpression": "WYrażenie"
       },
+      "LOFT": {
+        "POint": "PUnkt",
+        "Join": "POŁącz",
+        "MOde": "TRyb",
+        "SOlid": "Bryła",
+        "SUrface": "Powierzchnia",
+        "Guides": "Prowadnice",
+        "Path": "śCieżka",
+        "Cross": "Tylko",
+        "Settings": "Ustawienia"
+      },
       "PRESSPULL": {
         "Multiple": "Wiele"
       },
@@ -1689,6 +1703,7 @@
       }
     },
     "promptKeywords": {
+      "loftOption": { "MOde": "TRyb" },
       "extrudePathOr": { "Taper": "kąT" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "wSKaż",
@@ -2445,6 +2460,8 @@
       "sweepReferenceEnd": "Określ koniec długości odniesienia",
       "sweepTwistOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
       "sweepTwistBankOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
+      "loftSelectOr": "Wybierz przekroje poprzeczne w kolejności wyciągnięcia lub",
+      "loftOption": "Wprowadź opcję",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -3288,7 +3305,7 @@
       "solidTangentRequired": "{typed, select, yes {Wymaga trybu lokalizacji STY i dokonania wyboru okręgu, łuku albo linii.} other {Wymagana lokalizacja względem obiektu STY i wybór okręgu, łuku lub linii.}}",
       "torusTubeTooSmall": "Jeśli promień torusa wynosi {radius}, to promień rury musi być większy niż {minimum}.",
       "listSolidHistory": "        Historia = Brak\n  Pokaż historię = Nie",
-      "listSolidType": "    Rodzaj bryły = {type, select, extrusion {Wyciągnięcie} revolve {Przekręć} sweep {Przeciągnięcie} wedge {Klin} pyramid {Ostrosłup} cylinder {Walec} cone {Stożek} sphere {Sfera} torus {Torus} other {Kostka}}",
+      "listSolidType": "    Rodzaj bryły = {type, select, extrusion {Wyciągnięcie} revolve {Przekręć} sweep {Przeciągnięcie} loft {Wyciąganie złożone} wedge {Klin} pyramid {Ostrosłup} cylinder {Walec} cone {Stożek} sphere {Sfera} torus {Torus} other {Kostka}}",
       "listBoxPosition": "        Położenie, X = {x} Y = {y} Z = {z}",
       "listBoxNormal": "         Normalny: X = {x} Y = {y} Z = {z}",
       "listBoxLength": "          Długość: {length}",
@@ -3341,6 +3358,14 @@
       "extrudeAlongPath": "Nie można wyciągnąć wzdłuż tej ścieżki.",
       "extrudeUnable": "Nie można wyciągnąć wybranego obiektu.",
       "sweepUnable": "Nie można przeciągnąć {count} wybranych obiektów.",
+      "loftSelected": " Wybranych przekrojów poprzecznych: {count}",
+      "loftTwoProfiles": "Należy wybrać przynajmniej dwa profile.",
+      "loftInvalidType": "Nieprawidłowy typ wybranego przekroju poprzecznego.",
+      "loftOpenOrClosed": "Krzywe przekroju poprzecznego muszą być wszystkie otwarte lub wszystkie zamknięte.",
+      "loftInvalid": "Wybrano niewłaściwe elementy.",
+      "listLoftSections": "Przekroje poprzeczne: {count}",
+      "listLoftPath": "  Krzywa definiująca: {count}",
+      "listLoftGuides": "   Krzywe prowadzące: {count}",
       "listSweepLength": "Długość przeciągnięcia: {length}",
       "listProfileRotation": "    Obrót profilu: {angle}",
       "listScaleAlongPath": "Skalowanie wzdłuż ścieżki: {scale}",
@@ -3660,6 +3685,10 @@
         "Close": "Zamknij",
         "OFF": "Nie",
         "Display": "Wyświetl bez kreślenia"
+      },
+      "LOFT": {
+        "Join": "POŁącz wiele krawędzi",
+        "Cross": "Tylko przekroje poprzeczne"
       },
       "SWEEP": { "Base": "punkt Bazowy" }
     },

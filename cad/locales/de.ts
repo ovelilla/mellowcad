@@ -123,6 +123,7 @@ export const de: EngineLocale = {
       "intersect": "Schnittmenge",
       "extrude": "Extrusion",
       "revolve": "Rotation",
+      "loft": "Anheben",
       "sweep": "Sweep",
       "presspull": "Klicken und Ziehen",
       "slice": "Kappen",
@@ -836,6 +837,7 @@ export const de: EngineLocale = {
         "outer": "Außen",
         "extrusion": "Extrusion",
         "revolve": "Rotation",
+        "loft": "Erhebung",
         "sweep": "Sweeping",
         "lineWithNoArrow": "Linie ohne Pfeil",
         "splineWithNoArrow": "Spline ohne Pfeil",
@@ -1463,6 +1465,9 @@ export const de: EngineLocale = {
       "REVOLVE": [
         "ROTATION",
         "ROT"
+      ],
+      "LOFT": [
+        "ANHEBEN"
       ],
       "SWEEP": [
         "SWEEP"
@@ -2336,6 +2341,17 @@ export const de: EngineLocale = {
         "Bank": "Neigung",
         "EXpression": "Ausdruck"
       },
+      "LOFT": {
+        "POint": "Punkt",
+        "Join": "VErbinden",
+        "MOde": "MOdus",
+        "SOlid": "Volumenkörper",
+        "SUrface": "Fläche",
+        "Guides": "Führungen",
+        "Path": "Pfad",
+        "Cross": "Querschnitte",
+        "Settings": "Einstellungen"
+      },
       "PRESSPULL": {
         "Multiple": "Mehrere"
       },
@@ -2442,6 +2458,9 @@ export const de: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "MOdus"
+      },
       "extrudePathOr": {
         "Taper": "verJüngung"
       },
@@ -3303,6 +3322,8 @@ export const de: EngineLocale = {
       "sweepReferenceEnd": "Endbezugslänge angeben",
       "sweepTwistOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
       "sweepTwistBankOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
+      "loftSelectOr": "Querschnitte in Reihenfolge der Erhebung wählen oder",
+      "loftOption": "Option eingeben",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -8331,6 +8352,7 @@ export const de: EngineLocale = {
             "extrusion": "Extrusion",
             "revolve": "Rotation",
             "sweep": "Sweeping",
+            "loft": "Erhebung",
             "wedge": "Keil",
             "pyramid": "Pyramide",
             "cylinder": "Zylinder",
@@ -8642,6 +8664,35 @@ export const de: EngineLocale = {
           "count"
         ],
         " ausgewählten Objekten nicht möglich."
+      ],
+      "loftSelected": [
+        " ",
+        [
+          "count"
+        ],
+        " Querschnitte gewählt"
+      ],
+      "loftTwoProfiles": "Mindestens zwei Profile müssen ausgewählt werden.",
+      "loftInvalidType": "Der ausgewählte Querschnitt ist kein gültiger Typ.",
+      "loftOpenOrClosed": "Sämtliche Querschnittkurven müssen entweder offen oder geschlossen sein.",
+      "loftInvalid": "Die ausgewählten Objekte sind nicht gültig.",
+      "listLoftSections": [
+        "     Querschnitte: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "       Grundlinie: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "   Führungskurven: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "   Sweeping-Länge: ",
@@ -9542,6 +9593,10 @@ export const de: EngineLocale = {
         "Close": "Schließen",
         "OFF": "aUs",
         "Display": "Anzeigen aber nicht plotten"
+      },
+      "LOFT": {
+        "Join": "mehrere kurven VErbinden",
+        "Cross": "nur Querschnitte"
       },
       "SWEEP": {
         "Base": "Basispunkt"

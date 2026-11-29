@@ -130,7 +130,7 @@
     "conceptualAlt": "The same solid in Conceptual: its faces shaded warm towards the light and cool away from it, its edges drawn over them.",
     "todayTitle": "Works today",
     "notYetTitle": "Not yet",
-    "notYet": "Lofts, sweeps along helices, meshes and rendering."
+    "notYet": "Lofts between unlike sections or along a path, sweeps along helices, meshes and rendering."
   },
   "LocalFirst": {
     "label": "04 · Free and private",
@@ -182,10 +182,10 @@
     "notYet1": "DWG files",
     "notYet2": "Printing and PDF",
     "notYet3": "Layouts and paper space",
-    "notYet4": "Lofts, meshes and rendering in 3D",
+    "notYet4": "Lofts between unlike sections, meshes and rendering in 3D",
     "notYet5": "Phones and tablets",
     "nextTitle": "Next up",
-    "next1": "3D solids: lofts",
+    "next1": "3D solids: booleans on sweeps and lofts",
     "updated": "Updated {date}",
     "contact": "Missing something you need? Tell me."
   },
@@ -211,7 +211,7 @@
     "q9": "Which commands are supported?",
     "a9": "{commands, number} commands, including LINE, PLINE, CIRCLE, ARC, ELLIPSE, HATCH, OFFSET, TRIM, FILLET, ARRAY, dimensions, blocks and layers. The <reference>command reference</reference> lists every one, with its aliases and first prompt.",
     "q10": "Does it do 3D?",
-    "a10": "In part. It builds 3D solids — primitives, extrusions and revolutions, sweeps along lines, arcs, polylines, splines and ellipses, unions, subtractions and intersections, slices and sections, filleted and chamfered edges, edited faces — measures their mass properties, and shows them in orbit, from the ViewCube and in shaded visual styles. Lofts, meshes and rendering are not there yet.",
+    "a10": "In part. It builds 3D solids — primitives, extrusions and revolutions, sweeps along lines, arcs, polylines, splines and ellipses, lofts through circles, ellipses and polygons, unions, subtractions and intersections, slices and sections, filleted and chamfered edges, edited faces — measures their mass properties, and shows them in orbit, from the ViewCube and in shaded visual styles. Lofts between unlike sections, meshes and rendering are not there yet.",
     "q11": "Can I use it to practise for my AutoCAD class?",
     "a11": "Yes, for the commands: their names and aliases, the order of their prompts and their options follow AutoCAD, in English, Spanish, Brazilian Portuguese, French, Italian, German or Russian, and <exercises>the practice exercises</exercises> give you drawings to work on, each solved step by step. It cannot open or save DWG files yet, so work you hand in as DWG or PDF still needs another program."
   },

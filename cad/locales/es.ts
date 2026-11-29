@@ -123,6 +123,7 @@ export const es: EngineLocale = {
       "intersect": "Intersección",
       "extrude": "Extruir",
       "revolve": "Revolución",
+      "loft": "Solevar",
       "sweep": "Barrer",
       "presspull": "Presionar/Tirar",
       "slice": "Corte",
@@ -836,6 +837,7 @@ export const es: EngineLocale = {
         "outer": "Exterior",
         "extrusion": "Extrusión",
         "revolve": "Revolución",
+        "loft": "Solevado",
         "sweep": "Barrido",
         "lineWithNoArrow": "Línea sin flecha",
         "splineWithNoArrow": "Spline sin flecha",
@@ -1455,6 +1457,9 @@ export const es: EngineLocale = {
       "REVOLVE": [
         "REVOLUCION",
         "RV"
+      ],
+      "LOFT": [
+        "SOLEVACION"
       ],
       "SWEEP": [
         "BARRIDO"
@@ -2330,6 +2335,17 @@ export const es: EngineLocale = {
         "Bank": "Peralte",
         "EXpression": "EXpresión"
       },
+      "LOFT": {
+        "POint": "PUnto",
+        "Join": "Unión",
+        "MOde": "MOdo",
+        "SOlid": "Sólido",
+        "SUrface": "SUperficie",
+        "Guides": "Guías",
+        "Path": "Trayectoria",
+        "Cross": "Secciones",
+        "Settings": "Parámetros"
+      },
       "PRESSPULL": {
         "Multiple": "Múltiple"
       },
@@ -2436,6 +2452,9 @@ export const es: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "MOdo"
+      },
       "extrudePathOr": {
         "Taper": "Inclinación"
       },
@@ -3296,6 +3315,8 @@ export const es: EngineLocale = {
       "sweepReferenceEnd": "Precise longitud de referencia final",
       "sweepTwistOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
       "sweepTwistBankOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
+      "loftSelectOr": "Designe secciones transversales en orden de solevado o",
+      "loftOption": "Indique una opción",
       "presspullSelect": "Seleccione un objeto o un área delimitada",
       "presspullHeightOr": "Precise altura de extrusión o",
       "presspullOffsetOr": "Especifique la distancia de desfase o",
@@ -8317,6 +8338,7 @@ export const es: EngineLocale = {
             "extrusion": "Extrusión",
             "revolve": "Revolución",
             "sweep": "Barrido",
+            "loft": "Solevado",
             "wedge": "Cuña",
             "pyramid": "Pirámide",
             "cylinder": "Cilindro",
@@ -8634,6 +8656,35 @@ export const es: EngineLocale = {
           "count"
         ],
         " objetos seleccionados."
+      ],
+      "loftSelected": [
+        " ",
+        [
+          "count"
+        ],
+        " secciones transversales seleccionadas"
+      ],
+      "loftTwoProfiles": "Se deben seleccionar al menos dos perfiles.",
+      "loftInvalidType": "La sección transversal seleccionada no es de un tipo válido.",
+      "loftOpenOrClosed": "Las curvas de sección transversal deben ser todas abiertas o cerradas.",
+      "loftInvalid": "Las entidades seleccionadas no son válidas.",
+      "listLoftSections": [
+        "Secciones transversales: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "Curva de trayectoria: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "      Curvas guía: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "Longitud de barrido: ",
@@ -9540,6 +9591,10 @@ export const es: EngineLocale = {
         "Close": "Cerrar",
         "OFF": "DES",
         "Display": "Mostrar pero no trazar"
+      },
+      "LOFT": {
+        "Join": "Unir varias aristas",
+        "Cross": "sólo Secciones transversales"
       },
       "SWEEP": {
         "Base": "PUntobase"

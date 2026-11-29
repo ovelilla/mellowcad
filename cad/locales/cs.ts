@@ -123,6 +123,7 @@ export const cs: EngineLocale = {
       "intersect": "Průnik",
       "extrude": "Vytáhnout",
       "revolve": "Rotace",
+      "loft": "Šablonování",
       "sweep": "Tažení",
       "presspull": "Klikněte a potáhněte",
       "slice": "Odříznout",
@@ -896,6 +897,7 @@ export const cs: EngineLocale = {
         "outer": "Vnější",
         "extrusion": "Vytažení",
         "revolve": "Otočení",
+        "loft": "Šablonování",
         "sweep": "Tažení",
         "lineWithNoArrow": "Čára bez šipky",
         "splineWithNoArrow": "Spline bez šipky",
@@ -1527,6 +1529,9 @@ export const cs: EngineLocale = {
       "REVOLVE": [
         "OROTUJ",
         "ORT"
+      ],
+      "LOFT": [
+        "ŠABLONOVÁNÍ"
       ],
       "SWEEP": [
         "TAŽENÍ"
@@ -2400,6 +2405,17 @@ export const cs: EngineLocale = {
         "Bank": "Náklon",
         "EXpression": "Výraz"
       },
+      "LOFT": {
+        "POint": "Bod",
+        "Join": "SPojit",
+        "MOde": "Režim",
+        "SOlid": "Těleso",
+        "SUrface": "Povrch",
+        "Guides": "Vodicí",
+        "Path": "Trajektorie",
+        "Cross": "Průřezy",
+        "Settings": "naStavení"
+      },
       "PRESSPULL": {
         "Multiple": "Násobně"
       },
@@ -2506,6 +2522,9 @@ export const cs: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "režiM"
+      },
       "extrudePathOr": {
         "Taper": "ZEšikmení"
       },
@@ -3366,6 +3385,8 @@ export const cs: EngineLocale = {
       "sweepReferenceEnd": "Určete koncovou referenční délku",
       "sweepTwistOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
       "sweepTwistBankOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
+      "loftSelectOr": "Vyberte průřezy v pořadí šablonování nebo",
+      "loftOption": "Zadejte možnost",
       "presspullSelect": "Vyberte objekt nebo ohraničenou oblast",
       "presspullHeightOr": "Určete výšku vysunutí nebo",
       "presspullOffsetOr": "Určete vzdálenost ekvidistanty nebo",
@@ -8500,6 +8521,7 @@ export const cs: EngineLocale = {
             "extrusion": "Vysunutí",
             "revolve": "Rotace",
             "sweep": "Tažení",
+            "loft": "Šablonování",
             "wedge": "Klín",
             "pyramid": "Jehlan",
             "cylinder": "Válec",
@@ -8846,6 +8868,35 @@ export const cs: EngineLocale = {
           "count"
         ],
         " vybraných objektů nelze upravit tažením."
+      ],
+      "loftSelected": [
+        " Vybráno ",
+        [
+          "count"
+        ],
+        " průřezů"
+      ],
+      "loftTwoProfiles": "Musí být vybrány alespoň dva profily.",
+      "loftInvalidType": "Vybraný průřez platného typu.",
+      "loftOpenOrClosed": "Křivky průřezu musí být všechny otevřené nebo všechny zavřené.",
+      "loftInvalid": "Vybrané entity nejsou platné.",
+      "listLoftSections": [
+        "          průřezy: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "Křivka trajektorie: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "    Vodicí křivky: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "      Délka tažení: ",
@@ -9790,6 +9841,10 @@ export const cs: EngineLocale = {
         "Close": "Uzavři",
         "OFF": "Ne",
         "Display": "Zobrazit bez vykreslení"
+      },
+      "LOFT": {
+        "Join": "SPojit více hran",
+        "Cross": "pouze Průřezy"
       },
       "SWEEP": {
         "Base": "Základní bod"

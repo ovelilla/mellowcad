@@ -248,6 +248,27 @@ const FROM_SCRATCH: ReadonlyArray<
         .enter(),
   ],
   // As EXTRUDE's (x10): the current layer and properties, **unverified**
+  // for LOFT (loft/l01–l31 draw on layer 0 alone).
+  [
+    "LOFT",
+    (c) =>
+      c
+        .command("CIRCLE")
+        .click(p(0, 0))
+        .type("10")
+        .enter()
+        .command("CIRCLE")
+        .type("0,0,20")
+        .enter()
+        .type("5")
+        .enter()
+        .command("LOFT")
+        .type("ALL")
+        .enter()
+        .enter()
+        .enter(),
+  ],
+  // As EXTRUDE's (x10): the current layer and properties, **unverified**
   // for SWEEP (sweep/s01–s70 draw on layer 0 alone).
   [
     "SWEEP",

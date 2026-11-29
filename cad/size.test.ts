@@ -51,9 +51,9 @@ const ISLAND_MAX_BYTES = 1 * KB
  * cuts where an edge crosses what hides it (2026-11-27), to 526 KB for SWEEP and its kernel
  * of swept paths (2026-11-28), to 531 KB for the general sweep, its surface and edges, and
  * EXTRUDE Path (2026-11-28), to 534 KB for the NURBS surface and the loft through
- * closed sections (2026-11-28).
+ * closed sections (2026-11-28), to 539 KB for LOFT and its variables (2026-11-29).
  */
-const ENGINE_MAX_GZIP_BYTES = 534 * KB
+const ENGINE_MAX_GZIP_BYTES = 539 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

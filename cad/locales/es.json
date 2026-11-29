@@ -119,6 +119,7 @@
       "intersect": "Intersección",
       "extrude": "Extruir",
       "revolve": "Revolución",
+      "loft": "Solevar",
       "sweep": "Barrer",
       "presspull": "Presionar/Tirar",
       "slice": "Corte",
@@ -558,6 +559,7 @@
         "outer": "Exterior",
         "extrusion": "Extrusión",
         "revolve": "Revolución",
+        "loft": "Solevado",
         "sweep": "Barrido",
         "lineWithNoArrow": "Línea sin flecha",
         "splineWithNoArrow": "Spline sin flecha",
@@ -747,6 +749,7 @@
       "INTERSECT": ["INTERSEC", "INT"],
       "EXTRUDE": ["EXTRUSION", "EXT"],
       "REVOLVE": ["REVOLUCION", "RV"],
+      "LOFT": ["SOLEVACION"],
       "SWEEP": ["BARRIDO"],
       "PRESSPULL": ["PRESIONARTIRAR", "PULSARTIRAR"],
       "SLICE": ["CORTE", "CO"],
@@ -1539,6 +1542,17 @@
         "Bank": "Peralte",
         "EXpression": "EXpresión"
       },
+      "LOFT": {
+        "POint": "PUnto",
+        "Join": "Unión",
+        "MOde": "MOdo",
+        "SOlid": "Sólido",
+        "SUrface": "SUperficie",
+        "Guides": "Guías",
+        "Path": "Trayectoria",
+        "Cross": "Secciones",
+        "Settings": "Parámetros"
+      },
       "PRESSPULL": { "Multiple": "Múltiple" },
       "SLICE": {
         "Object": "Objeto",
@@ -1643,6 +1657,7 @@
       }
     },
     "promptKeywords": {
+      "loftOption": { "MOde": "MOdo" },
       "extrudePathOr": { "Taper": "Inclinación" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Designar",
@@ -2351,6 +2366,8 @@
       "sweepReferenceEnd": "Precise longitud de referencia final",
       "sweepTwistOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
       "sweepTwistBankOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
+      "loftSelectOr": "Designe secciones transversales en orden de solevado o",
+      "loftOption": "Indique una opción",
       "presspullSelect": "Seleccione un objeto o un área delimitada",
       "presspullHeightOr": "Precise altura de extrusión o",
       "presspullOffsetOr": "Especifique la distancia de desfase o",
@@ -3192,7 +3209,7 @@
       "solidTangentRequired": "{typed, select, yes {*} other {}}Requiere una REFENT TAN y la designación de un círculo, arco o línea.",
       "torusTubeTooSmall": "Si el radio del toroide es {radius}, el radio de sección debe ser superior a {minimum}.",
       "listSolidHistory": "         Historial = Ninguno\n Mostrar historial = No",
-      "listSolidType": "    Tipo de sólido = {type, select, extrusion {Extrusión} revolve {Revolución} sweep {Barrido} wedge {Cuña} pyramid {Pirámide} cylinder {Cilindro} cone {Cono} sphere {Esfera} torus {Toroide} other {Prisma}}",
+      "listSolidType": "    Tipo de sólido = {type, select, extrusion {Extrusión} revolve {Revolución} sweep {Barrido} loft {Solevado} wedge {Cuña} pyramid {Pirámide} cylinder {Cilindro} cone {Cono} sphere {Esfera} torus {Toroide} other {Prisma}}",
       "listBoxPosition": "         Posición, X = {x} Y = {y} Z = {z}",
       "listBoxNormal": "           Normal: X = {x} Y = {y} Z = {z}",
       "listBoxLength": "         Longitud: {length}",
@@ -3245,6 +3262,14 @@
       "extrudeAlongPath": "Imposible extruir a lo largo de esta trayectoria.",
       "extrudeUnable": "Imposible extruir el objeto designado.",
       "sweepUnable": "No se pueden barrer {count} objetos seleccionados.",
+      "loftSelected": " {count} secciones transversales seleccionadas",
+      "loftTwoProfiles": "Se deben seleccionar al menos dos perfiles.",
+      "loftInvalidType": "La sección transversal seleccionada no es de un tipo válido.",
+      "loftOpenOrClosed": "Las curvas de sección transversal deben ser todas abiertas o cerradas.",
+      "loftInvalid": "Las entidades seleccionadas no son válidas.",
+      "listLoftSections": "Secciones transversales: {count}",
+      "listLoftPath": "Curva de trayectoria: {count}",
+      "listLoftGuides": "      Curvas guía: {count}",
       "listSweepLength": "Longitud de barrido: {length}",
       "listProfileRotation": "Rotación de perfil: {angle}",
       "listScaleAlongPath": "Escala de trayectoria: {scale}",
@@ -3492,6 +3517,10 @@
         "Close": "Cerrar",
         "OFF": "DES",
         "Display": "Mostrar pero no trazar"
+      },
+      "LOFT": {
+        "Join": "Unir varias aristas",
+        "Cross": "sólo Secciones transversales"
       },
       "SWEEP": { "Base": "PUntobase" }
     },

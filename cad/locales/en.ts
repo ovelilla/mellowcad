@@ -122,6 +122,7 @@ export const en: EngineCatalog = {
       "intersect": "Intersect",
       "extrude": "Extrude",
       "revolve": "Revolve",
+      "loft": "Loft",
       "sweep": "Sweep",
       "presspull": "Presspull",
       "slice": "Slice",
@@ -839,6 +840,7 @@ export const en: EngineCatalog = {
         "outer": "Outer",
         "extrusion": "Extrusion",
         "revolve": "Revolve",
+        "loft": "Loft",
         "sweep": "Sweep",
         "lineWithNoArrow": "Line with no arrow",
         "splineWithNoArrow": "Spline with no arrow",
@@ -1470,6 +1472,9 @@ export const en: EngineCatalog = {
         "REVOLVE",
         "REV"
       ],
+      "LOFT": [
+        "LOFT"
+      ],
       "SWEEP": [
         "SWEEP"
       ],
@@ -1683,6 +1688,9 @@ export const en: EngineCatalog = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "MOde"
+      },
       "extrudePathOr": {
         "Taper": "Taper"
       },
@@ -2543,6 +2551,8 @@ export const en: EngineCatalog = {
       "sweepReferenceEnd": "Specify end reference length",
       "sweepTwistOr": "Enter twist angle or allow banking for a non-planar sweep path",
       "sweepTwistBankOr": "Enter twist angle or allow banking for a non-planar sweep path",
+      "loftSelectOr": "Select cross sections in lofting order or",
+      "loftOption": "Enter an option",
       "presspullSelect": "Select object or bounded area",
       "presspullHeightOr": "Specify extrusion height or",
       "presspullOffsetOr": "Specify offset distance or",
@@ -7550,6 +7560,7 @@ export const en: EngineCatalog = {
             "extrusion": "Extrusion",
             "revolve": "Revolve",
             "sweep": "Sweep",
+            "loft": "Loft",
             "wedge": "Wedge",
             "pyramid": "Pyramid",
             "cylinder": "Cylinder",
@@ -7861,6 +7872,35 @@ export const en: EngineCatalog = {
           "count"
         ],
         " selected objects."
+      ],
+      "loftSelected": [
+        " ",
+        [
+          "count"
+        ],
+        " cross sections selected"
+      ],
+      "loftTwoProfiles": "At least two profiles must be selected.",
+      "loftInvalidType": "Selected cross section is not a valid type.",
+      "loftOpenOrClosed": "Cross-section curves must be all open or all closed.",
+      "loftInvalid": "The selected entities are not valid.",
+      "listLoftSections": [
+        "   Cross sections: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        "       Path curve: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "     Guide curves: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "     Sweep length: ",
@@ -8758,6 +8798,10 @@ export const en: EngineCatalog = {
       },
       "SWEEP": {
         "Base": "Base point"
+      },
+      "LOFT": {
+        "Join": "Join multiple edges",
+        "Cross": "Cross sections only"
       },
       "SLICE": {
         "Object": "planar Object",

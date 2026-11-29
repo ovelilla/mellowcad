@@ -278,6 +278,12 @@ describe("round trip", () => {
       polylineWidth: 4,
       filletRadius: 3,
       filletRadius3d: 2.5,
+      loftNormals: 0,
+      loftAngle1: 1,
+      loftAngle2: 0,
+      loftMagnitude1: 2,
+      loftMagnitude2: 0.5,
+      loftParam: 15,
       chamferDistance1: 2,
       chamferDistance2: 1,
       textSize: 3.5,
@@ -396,7 +402,7 @@ describe("round trip", () => {
   it("keeps FILLETRAD, CHAMFERA/B, TEXTSIZE, the justification and the drafting modes out at their defaults, as before 28", () => {
     const text = serializeDrawing(snapshotOf([]))
     expect(text).not.toMatch(
-      /filletRadius|filletRadius3d|chamferDistance|textSize|textJustify|orthoMode|snapMode|snapUnit|gridMode/
+      /filletRadius|filletRadius3d|loft|chamferDistance|textSize|textJustify|orthoMode|snapMode|snapUnit|gridMode/
     )
   })
 
@@ -407,12 +413,19 @@ describe("round trip", () => {
         `"namedUcs": [], "filletRadius": -1, "filletRadius3d": 0, "chamferDistance1": "2",
         "chamferDistance2": null, "textSize": 0, "textJustify": "sideways",
         "orthoMode": 1, "snapMode": "yes", "snapUnit": { "x": 0, "y": 5 },
-        "gridMode": 0`
+        "gridMode": 0, "loftNormals": 7, "loftAngle1": 7, "loftAngle2": -1,
+        "loftMagnitude1": -2, "loftMagnitude2": "1", "loftParam": 1.5`
       )
     ).settings
     expect(parsed).toMatchObject({
       filletRadius: 0,
       filletRadius3d: 1,
+      loftNormals: 1,
+      loftAngle1: Math.PI / 2,
+      loftAngle2: Math.PI / 2,
+      loftMagnitude1: 0,
+      loftMagnitude2: 0,
+      loftParam: 7,
       chamferDistance1: 0,
       chamferDistance2: 0,
       textSize: DEFAULT_DOCUMENT_SETTINGS.textSize,

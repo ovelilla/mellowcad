@@ -1780,6 +1780,18 @@ describe("the engine's English surface", () => {
         )
         .do("LIST", (c) => submit(c, "LIST", "L", ""))
     )
+    walk("LOFT", createHarness(), (s) =>
+      s
+        .do("circles", (c) =>
+          submit(c, "CIRCLE", "0,0,0", "10", "CIRCLE", "0,0,20", "5")
+        )
+        .do("LOFT refused", (c) =>
+          submit(c, "LOFT", "MO", "SO", "FOO", "L", "")
+        )
+        .do("LOFT through both", (c) => submit(c, "LOFT", "ALL", "", "FOO", ""))
+        .do("LIST", (c) => submit(c, "LIST", "L", ""))
+        .do("LOFT of the solid", (c) => submit(c, "LOFT", "L", ""))
+    )
     walk("PRESSPULL", createHarness(), (s) =>
       s
         .do("RECTANG", (c) => submit(c, "RECTANG", "0,0", "100,50"))

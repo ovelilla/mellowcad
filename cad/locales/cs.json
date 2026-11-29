@@ -119,6 +119,7 @@
       "intersect": "Průnik",
       "extrude": "Vytáhnout",
       "revolve": "Rotace",
+      "loft": "Šablonování",
       "sweep": "Tažení",
       "presspull": "Klikněte a potáhněte",
       "slice": "Odříznout",
@@ -563,6 +564,7 @@
         "outer": "Vnější",
         "extrusion": "Vytažení",
         "revolve": "Otočení",
+        "loft": "Šablonování",
         "sweep": "Tažení",
         "lineWithNoArrow": "Čára bez šipky",
         "splineWithNoArrow": "Spline bez šipky",
@@ -752,6 +754,7 @@
       "INTERSECT": ["PRŮNIK", "PN"],
       "EXTRUDE": ["VYTÁHNI", "VYT"],
       "REVOLVE": ["OROTUJ", "ORT"],
+      "LOFT": ["ŠABLONOVÁNÍ"],
       "SWEEP": ["TAŽENÍ"],
       "PRESSPULL": ["TLAČTÁHNI"],
       "SLICE": ["ODŘÍZNI", "OZ"],
@@ -1583,6 +1586,17 @@
         "Bank": "Náklon",
         "EXpression": "Výraz"
       },
+      "LOFT": {
+        "POint": "Bod",
+        "Join": "SPojit",
+        "MOde": "Režim",
+        "SOlid": "Těleso",
+        "SUrface": "Povrch",
+        "Guides": "Vodicí",
+        "Path": "Trajektorie",
+        "Cross": "Průřezy",
+        "Settings": "naStavení"
+      },
       "PRESSPULL": {
         "Multiple": "Násobně"
       },
@@ -1689,6 +1703,7 @@
       }
     },
     "promptKeywords": {
+      "loftOption": { "MOde": "režiM" },
       "extrudePathOr": { "Taper": "ZEšikmení" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Vnitřní",
@@ -2445,6 +2460,8 @@
       "sweepReferenceEnd": "Určete koncovou referenční délku",
       "sweepTwistOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
       "sweepTwistBankOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
+      "loftSelectOr": "Vyberte průřezy v pořadí šablonování nebo",
+      "loftOption": "Zadejte možnost",
       "presspullSelect": "Vyberte objekt nebo ohraničenou oblast",
       "presspullHeightOr": "Určete výšku vysunutí nebo",
       "presspullOffsetOr": "Určete vzdálenost ekvidistanty nebo",
@@ -3288,7 +3305,7 @@
       "solidTangentRequired": "{typed, select, yes {*Vyžaduje uchopení objektu režimem TAN a výběr kružnice, oblouku nebo úsečky.} other {Vyžaduje uchopení TAN a výběr Kružnice, Oblouku nebo Úsečky.}}",
       "torusTubeTooSmall": "Je-li poloměr anuloidu {radius}, musí poloměr roury větší než {minimum}.",
       "listSolidHistory": "         Historie = Žádný\nZobrazit historii = Ne",
-      "listSolidType": "       Typ těleso = {type, select, extrusion {Vysunutí} revolve {Rotace} sweep {Tažení} wedge {Klín} pyramid {Jehlan} cylinder {Válec} cone {Kužel} sphere {Koule} torus {Anuloid} other {Kvádr}}",
+      "listSolidType": "       Typ těleso = {type, select, extrusion {Vysunutí} revolve {Rotace} sweep {Tažení} loft {Šablonování} wedge {Klín} pyramid {Jehlan} cylinder {Válec} cone {Kužel} sphere {Koule} torus {Anuloid} other {Kvádr}}",
       "listBoxPosition": "            Pozice, X = {x} Y = {y} Z = {z}",
       "listBoxNormal": "           Normála: X = {x} Y = {y} Z = {z}",
       "listBoxLength": "             Délka: {length}",
@@ -3341,6 +3358,14 @@
       "extrudeAlongPath": "Nelze vysunout podél této trajektorie.",
       "extrudeUnable": "Nelze vysunout vybraný objekt.",
       "sweepUnable": "{count} vybraných objektů nelze upravit tažením.",
+      "loftSelected": " Vybráno {count} průřezů",
+      "loftTwoProfiles": "Musí být vybrány alespoň dva profily.",
+      "loftInvalidType": "Vybraný průřez platného typu.",
+      "loftOpenOrClosed": "Křivky průřezu musí být všechny otevřené nebo všechny zavřené.",
+      "loftInvalid": "Vybrané entity nejsou platné.",
+      "listLoftSections": "          průřezy: {count}",
+      "listLoftPath": "Křivka trajektorie: {count}",
+      "listLoftGuides": "    Vodicí křivky: {count}",
       "listSweepLength": "      Délka tažení: {length}",
       "listProfileRotation": "   Otočení profilu: {angle}",
       "listScaleAlongPath": "Nastavení měřítka podél trajektorie: {scale}",
@@ -3661,6 +3686,7 @@
         "OFF": "Ne",
         "Display": "Zobrazit bez vykreslení"
       },
+      "LOFT": { "Join": "SPojit více hran", "Cross": "pouze Průřezy" },
       "SWEEP": { "Base": "Základní bod" }
     },
     "promptKeywordLabels": {

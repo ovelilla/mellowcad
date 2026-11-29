@@ -257,6 +257,7 @@ declare const source: {
       "torus": string
       "extrude": string
       "revolve": string
+      "loft": string
       "sweep": string
       "presspull": string
       "filletedge": string
@@ -442,6 +443,7 @@ declare const source: {
       "torus": string
       "extrude": string
       "revolve": string
+      "loft": string
       "sweep": string
       "presspull": string
       "filletedge": string
@@ -667,6 +669,7 @@ declare const source: {
       "torus": string
       "extrude": string
       "revolve": string
+      "loft": string
       "sweep": string
       "presspull": string
       "filletedge": string

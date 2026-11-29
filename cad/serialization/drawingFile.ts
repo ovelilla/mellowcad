@@ -175,7 +175,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 68
+export const DRAWING_FILE_VERSION = 69
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -264,6 +264,12 @@ type SavedCommandSetting =
   | "wipeoutFrame"
   | "imageFrame"
   | "filletRadius3d"
+  | "loftNormals"
+  | "loftAngle1"
+  | "loftAngle2"
+  | "loftMagnitude1"
+  | "loftMagnitude2"
+  | "loftParam"
   | "chamferDistance1"
   | "chamferDistance2"
   | "textSize"
@@ -955,6 +961,8 @@ function storedSweep(sweep: SolidSweep): SolidSweep {
         twist: sweep.twist,
         bank: sweep.bank,
       }
+    case "loft":
+      return { kind: "loft", sections: sweep.sections }
   }
 }
 
@@ -1378,6 +1386,12 @@ function storedSettings(settings: DocumentSettings): StoredSettings {
     wipeoutFrame,
     imageFrame,
     filletRadius3d,
+    loftNormals,
+    loftAngle1,
+    loftAngle2,
+    loftMagnitude1,
+    loftMagnitude2,
+    loftParam,
     chamferDistance1,
     chamferDistance2,
     textSize,
@@ -1440,6 +1454,12 @@ function storedSettings(settings: DocumentSettings): StoredSettings {
     ...(wipeoutFrame !== 1 ? { wipeoutFrame } : {}),
     ...(imageFrame !== 1 ? { imageFrame } : {}),
     ...(filletRadius3d !== 1 ? { filletRadius3d } : {}),
+    ...(loftNormals !== 1 ? { loftNormals } : {}),
+    ...(loftAngle1 !== Math.PI / 2 ? { loftAngle1 } : {}),
+    ...(loftAngle2 !== Math.PI / 2 ? { loftAngle2 } : {}),
+    ...(loftMagnitude1 ? { loftMagnitude1 } : {}),
+    ...(loftMagnitude2 ? { loftMagnitude2 } : {}),
+    ...(loftParam !== 7 ? { loftParam } : {}),
     ...(chamferDistance1 ? { chamferDistance1 } : {}),
     ...(chamferDistance2 ? { chamferDistance2 } : {}),
     ...(textSize !== DEFAULT_DOCUMENT_SETTINGS.textSize ? { textSize } : {}),
@@ -1610,6 +1630,13 @@ function parseSettings(value: unknown, version: number): DocumentSettings {
       isFiniteNumber(value.filletRadius3d) && value.filletRadius3d > 0
         ? value.filletRadius3d
         : 1,
+    // A drawing from before 69 has acadiso's.
+    loftNormals: integerIn(value.loftNormals, 0, 6, 1),
+    loftAngle1: loftAngle(value.loftAngle1),
+    loftAngle2: loftAngle(value.loftAngle2),
+    loftMagnitude1: nonNegative(value.loftMagnitude1),
+    loftMagnitude2: nonNegative(value.loftMagnitude2),
+    loftParam: integerIn(value.loftParam, 0, 31, 7),
     chamferDistance1: nonNegative(value.chamferDistance1),
     chamferDistance2: nonNegative(value.chamferDistance2),
     textSize:
@@ -1632,6 +1659,27 @@ function parseSettings(value: unknown, version: number): DocumentSettings {
 
 function nonNegative(value: unknown): number {
   return isFiniteNumber(value) && value > 0 ? value : 0
+}
+
+/** A whole number from `min` to `max`, else `fallback`. */
+function integerIn(
+  value: unknown,
+  min: number,
+  max: number,
+  fallback: number
+): number {
+  return Number.isInteger(value) &&
+    (value as number) >= min &&
+    (value as number) <= max
+    ? (value as number)
+    : fallback
+}
+
+/** A LOFT draft angle in `[0, 2π)`, else acadiso's quarter turn. */
+function loftAngle(value: unknown): number {
+  return isFiniteNumber(value) && value >= 0 && value < 2 * Math.PI
+    ? value
+    : Math.PI / 2
 }
 
 /** A spacing not above zero is no lattice, and the default stands. */
@@ -2806,6 +2854,13 @@ function parseSweep(raw: unknown): SolidSweep | null {
       if (!isFiniteNumber(rotation) || !isFiniteNumber(twist)) return null
       if (!positive(scale) || typeof bank !== "boolean") return null
       return { kind: "sweep", length, rotation, scale, twist, bank }
+    }
+    case "loft": {
+      // Since 69: LOFT's.
+      const { sections } = raw
+      return Number.isInteger(sections) && (sections as number) >= 2
+        ? { kind: "loft", sections: sections as number }
+        : null
     }
     default:
       return null

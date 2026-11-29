@@ -119,6 +119,7 @@
       "intersect": "Intersection",
       "extrude": "Extrusion",
       "revolve": "Révolution",
+      "loft": "Lissage",
       "sweep": "Balayage",
       "presspull": "Appuyer/tirer",
       "slice": "Section",
@@ -563,6 +564,7 @@
         "outer": "Extérieur",
         "extrusion": "Extrusion",
         "revolve": "Révolution",
+        "loft": "Lissage",
         "sweep": "Balayage",
         "lineWithNoArrow": "Ligne sans flèche",
         "splineWithNoArrow": "Spline sans flèche",
@@ -752,6 +754,7 @@
       "INTERSECT": ["INTERSECT", "IR"],
       "EXTRUDE": ["EXTRUSION", "ES"],
       "REVOLVE": ["REVOLUTION", "REV"],
+      "LOFT": ["LISSAGE"],
       "SWEEP": ["BALAYAGE"],
       "PRESSPULL": ["APPTIRER"],
       "SLICE": ["SECTION", "SE"],
@@ -1583,6 +1586,17 @@
         "Bank": "Inclinaison",
         "EXpression": "EXpression"
       },
+      "LOFT": {
+        "POint": "POint",
+        "Join": "Joindre",
+        "MOde": "MOde",
+        "SOlid": "SOlide",
+        "SUrface": "SUrface",
+        "Guides": "Guidages",
+        "Path": "Chemin",
+        "Cross": "cOUpes",
+        "Settings": "paramèTres"
+      },
       "PRESSPULL": {
         "Multiple": "Multiple"
       },
@@ -1689,6 +1703,7 @@
       }
     },
     "promptKeywords": {
+      "loftOption": { "MOde": "MOde" },
       "extrudePathOr": { "Taper": "Angle" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "cHoisir",
@@ -2446,6 +2461,8 @@
       "sweepReferenceEnd": "Spécifiez la longueur de la référence de fin",
       "sweepTwistOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
       "sweepTwistBankOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
+      "loftSelectOr": "Sélectionnez les coupes dans l'ordre de lissage ou",
+      "loftOption": "Entrez une option",
       "presspullSelect": "Sélectionnez un objet ou une zone délimitée",
       "presspullHeightOr": "Spécifiez la hauteur d'extrusion ou",
       "presspullOffsetOr": "Spécifiez la distance de décalage ou",
@@ -3287,7 +3304,7 @@
       "solidTangentRequired": "{typed, select, yes {*Utilisez le mode TAN et sélectionnez un cercle, un arc ou une ligne.} other {Nécessite un mode d'accrochage TAN et la sélection d'un cercle, d'un arc ou d'une ligne.}}",
       "torusTubeTooSmall": "Si le rayon du tore est de {radius}, le rayon du tube doit être supérieur à {minimum}.",
       "listSolidHistory": "      Historique = Aucune\nAfficher l'historique = Non",
-      "listSolidType": "  Type de solide = {type, select, extrusion {Extrusion} revolve {Tourner} sweep {Balayer} wedge {Biseau} pyramid {Pyramide} cylinder {Cylindre} cone {Cône} sphere {Sphère} torus {Tore} other {Boîte}}",
+      "listSolidType": "  Type de solide = {type, select, extrusion {Extrusion} revolve {Tourner} sweep {Balayer} loft {Lissage} wedge {Biseau} pyramid {Pyramide} cylinder {Cylindre} cone {Cône} sphere {Sphère} torus {Tore} other {Boîte}}",
       "listBoxPosition": "         Position, X = {x} Y = {y} Z = {z}",
       "listBoxNormal": "           Normal: X = {x} Y = {y} Z = {z}",
       "listBoxLength": "         Longueur: {length}",
@@ -3340,6 +3357,14 @@
       "extrudeAlongPath": "Ne peut pas extruder le long de ce chemin.",
       "extrudeUnable": "Impossible d'extruder l'objet sélectionné.",
       "sweepUnable": "Impossible de balayer les {count} objets sélectionnés.",
+      "loftSelected": " {count} coupes transversales sélectionnées",
+      "loftTwoProfiles": "Vous devez sélectionner au moins deux profils.",
+      "loftInvalidType": "La coupe sélectionnée n'est pas d'un type correct.",
+      "loftOpenOrClosed": "Toutes les courbes de coupe doivent être ouvertes ou fermées.",
+      "loftInvalid": "Les entités sélectionnées ne sont pas correctes.",
+      "listLoftSections": "           Coupes: {count}",
+      "listLoftPath": "Courbe de la trajectoire: {count}",
+      "listLoftGuides": "Courbes de guidage: {count}",
       "listSweepLength": "Longueur de balayage: {length}",
       "listProfileRotation": "Rotation du profil: {angle}",
       "listScaleAlongPath": "Echelle le long de la trajectoire: {scale}",
@@ -3654,6 +3679,10 @@
         "Close": "Fermer",
         "OFF": "Inactif",
         "Display": "Afficher mais pas tracer"
+      },
+      "LOFT": {
+        "Join": "Joindre plusieurs arêtes",
+        "Cross": "cOUpes uniquement"
       },
       "SWEEP": { "Base": "point de Base" }
     },

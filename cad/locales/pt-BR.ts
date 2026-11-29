@@ -123,6 +123,7 @@ export const ptBR: EngineLocale = {
       "intersect": "Intersecção",
       "extrude": "Extrusão",
       "revolve": "Revolução",
+      "loft": "Elevar",
       "sweep": "Varredura",
       "presspull": "Pressionar/Puxar",
       "slice": "Fatiar",
@@ -836,6 +837,7 @@ export const ptBR: EngineLocale = {
         "outer": "Externa",
         "extrusion": "Extrusão",
         "revolve": "Revolução",
+        "loft": "Elevação",
         "sweep": "Varredura",
         "lineWithNoArrow": "Linha sem seta",
         "splineWithNoArrow": "Spline sem seta",
@@ -1465,6 +1467,9 @@ export const ptBR: EngineLocale = {
       "REVOLVE": [
         "REVOLUCAO",
         "REV"
+      ],
+      "LOFT": [
+        "ELEVAR"
       ],
       "SWEEP": [
         "VARREDURA"
@@ -2341,6 +2346,17 @@ export const ptBR: EngineLocale = {
         "Bank": "Inclinar",
         "EXpression": "EXpressão"
       },
+      "LOFT": {
+        "POint": "POntos",
+        "Join": "Unir",
+        "MOde": "MOdo",
+        "SOlid": "SÓlido",
+        "SUrface": "SUperfície",
+        "Guides": "Guias",
+        "Path": "Caminho",
+        "Cross": "Somente",
+        "Settings": "conFigurações"
+      },
       "PRESSPULL": {
         "Multiple": "Múltiplos"
       },
@@ -2447,6 +2463,9 @@ export const ptBR: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "loftOption": {
+        "MOde": "MOdo"
+      },
       "extrudePathOr": {
         "Taper": "COnicidade"
       },
@@ -3308,6 +3327,8 @@ export const ptBR: EngineLocale = {
       "sweepReferenceEnd": "Especificar comprimento de referência final",
       "sweepTwistOr": "Insira o ângulo de giro para permitir estabelecer para um caminho de varredura não plano",
       "sweepTwistBankOr": "Insira o ângulo de giro ou permita estabelecer para um caminho de varredura não plano",
+      "loftSelectOr": "Selecione cortes transversais na ordem de elevação ou",
+      "loftOption": "Insira uma opção",
       "presspullSelect": "Selecione o objeto ou área delimitada",
       "presspullHeightOr": "Especifique a altura da extrusão ou",
       "presspullOffsetOr": "Especifique a distância de deslocamento ou",
@@ -8344,6 +8365,7 @@ export const ptBR: EngineLocale = {
             "extrusion": "Extrusão",
             "revolve": "Revolução",
             "sweep": "Varrredura",
+            "loft": "Elevação",
             "wedge": "Cunha",
             "pyramid": "Pirâmide",
             "cylinder": "Cilindro",
@@ -8655,6 +8677,35 @@ export const ptBR: EngineLocale = {
           "count"
         ],
         " objetos selecionados."
+      ],
+      "loftSelected": [
+        " ",
+        [
+          "count"
+        ],
+        " cortes transversais selecionados"
+      ],
+      "loftTwoProfiles": "Ao menos dois perfis devem ser selecionados.",
+      "loftInvalidType": "A seção transversal selecionada não é de um tipo válido.",
+      "loftOpenOrClosed": "Curvas de seção transversal precisam estarem todas abertas ou todas fechadas.",
+      "loftInvalid": "As entidades selecionadas não são válidas.",
+      "listLoftSections": [
+        "Seções transversais: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftPath": [
+        " Curva do caminho: ",
+        [
+          "count"
+        ]
+      ],
+      "listLoftGuides": [
+        "      Curvas guia: ",
+        [
+          "count"
+        ]
       ],
       "listSweepLength": [
         "Comprimento da varredura: ",
@@ -9558,6 +9609,10 @@ export const ptBR: EngineLocale = {
         "Close": "Fechar",
         "OFF": "Desativado",
         "Display": "Exibir mas não plotar"
+      },
+      "LOFT": {
+        "Join": "Unir múltiplas arestas",
+        "Cross": "Somente cortes transversais"
       },
       "SWEEP": {
         "Base": "Ponto base"

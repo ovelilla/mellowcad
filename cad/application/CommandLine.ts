@@ -336,6 +336,7 @@ export const TOOL_COMMANDS: Readonly<Record<string, string>> = {
   intersect: "INTERSECT",
   extrude: "EXTRUDE",
   revolve: "REVOLVE",
+  loft: "LOFT",
   sweep: "SWEEP",
   presspull: "PRESSPULL",
   slice: "SLICE",

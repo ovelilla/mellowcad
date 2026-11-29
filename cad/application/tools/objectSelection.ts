@@ -174,6 +174,8 @@ interface Sifted {
   readonly refused: number
   /** How many each of the refusal's `also` took, in its order. */
   readonly refusedAlso: readonly number[]
+  /** Why each refused object was, in the refusal's {@link reason} words. */
+  readonly reasons: readonly MessageId[]
 }
 
 /** What one selection changed in the set, which `Undo` takes back. */
@@ -221,6 +223,16 @@ export interface ObjectSelectorOptions {
   readonly refuse?: {
     readonly rejects: (entity: Entity, ctx: ToolContext) => boolean
     readonly message: MessageId
+    /**
+     * Why it refuses one, said for each above the count: LOFT's `Cross-section
+     * curves must be all open or all closed.` (loft/l26, l29).
+     */
+    readonly reason?: (entity: Entity, ctx: ToolContext) => MessageId
+    /**
+     * Called with all a selection found before any of it is judged: LOFT's,
+     * whose filter the newest object found decides (loft/l26, l32, l33).
+     */
+    readonly begin?: (ids: readonly EntityId[], ctx: ToolContext) => void
     /**
      * What it refuses in words of its own, each said after `message`'s:
      * EXPLODE's `1 was an external reference.` (probe xref/p17).
@@ -1221,6 +1233,8 @@ export class ObjectSelector {
     let locked = 0
     let refused = 0
     const refusedAlso = (refuse?.also ?? []).map(() => 0)
+    const reasons: MessageId[] = []
+    refuse?.begin?.(ids, ctx)
     for (const id of ids) {
       const entity = ctx.document.get(id)
       if (!entity) continue
@@ -1229,8 +1243,11 @@ export class ObjectSelector {
         ctx.document.getLayer(entity.layerId)?.locked
       ) {
         locked++
-      } else if (refuse?.rejects(entity, ctx)) refused++
-      else {
+      } else if (refuse?.rejects(entity, ctx)) {
+        refused++
+        const why = refuse.reason?.(entity, ctx)
+        if (why) reasons.push(why)
+      } else {
         const also = (refuse?.also ?? []).findIndex((r) =>
           r.rejects(entity, ctx)
         )
@@ -1238,7 +1255,7 @@ export class ObjectSelector {
         else kept.push(id)
       }
     }
-    return { kept, locked, refused, refusedAlso }
+    return { kept, locked, refused, refusedAlso, reasons }
   }
 
   /**
@@ -1262,6 +1279,9 @@ export class ObjectSelector {
     const message = this.options.lockedFirst
     for (let i = 0; message && i < sifted.locked; i++) {
       ctx.report(ctx.text.message(message), "error")
+    }
+    for (const why of sifted.reasons) {
+      ctx.report(ctx.text.message(why), "error")
     }
   }
 

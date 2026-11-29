@@ -176,6 +176,54 @@ function distance(
   }
 }
 
+/**
+ * LOFT's variables, saved in the drawing (loft/l28, l31): LOFTANG1 and
+ * LOFTANG2 brought round into a turn (360 is 0, −10 is 350), LOFTMAG1 and
+ * LOFTMAG2 never negative (`Cannot set`), LOFTNORMALS 0 to 6 and LOFTPARAM 0
+ * to 31 (`Requires an integer between 0 and 31.`).
+ */
+function loftVariables(): SystemVariable[] {
+  const angle = (
+    name: string,
+    key: "loftAngle1" | "loftAngle2"
+  ): SystemVariable => ({
+    type: "angle",
+    name,
+    read: (ctx) => (ctx.document.getSettings()[key] * 180) / Math.PI,
+    set: (degrees) =>
+      patch({ [key]: normalizeAngle((degrees * Math.PI) / 180) }),
+  })
+  const magnitude = (
+    name: string,
+    key: "loftMagnitude1" | "loftMagnitude2"
+  ): SystemVariable => ({
+    type: "real",
+    name,
+    read: (ctx) => ctx.document.getSettings()[key],
+    set: (value) => (value >= 0 ? patch({ [key]: value }) : null),
+  })
+  return [
+    angle("LOFTANG1", "loftAngle1"),
+    angle("LOFTANG2", "loftAngle2"),
+    magnitude("LOFTMAG1", "loftMagnitude1"),
+    magnitude("LOFTMAG2", "loftMagnitude2"),
+    integer(
+      "LOFTNORMALS",
+      0,
+      6,
+      (settings) => settings.loftNormals,
+      (value) => patch({ loftNormals: value })
+    ),
+    integer(
+      "LOFTPARAM",
+      0,
+      31,
+      (settings) => settings.loftParam,
+      (value) => patch({ loftParam: value })
+    ),
+  ]
+}
+
 const anyValue = () => true
 const notNegative = (value: number) => value >= 0
 
@@ -409,6 +457,7 @@ export const SYSTEM_VARIABLES: readonly SystemVariable[] = [
     read: (ctx) => ctx.held("LASTPOINT").read(),
     set: (point, ctx) => heldChange("LASTPOINT", withZOf(point, point), ctx),
   },
+  ...loftVariables(),
   integer(
     "LUPREC",
     0,

@@ -236,5 +236,7 @@ export function sweepMapped(
     case "sweep":
       // Its length scaled as an extrusion's height is (**unverified**).
       return { ...sweep, length: sweep.length * scale }
+    case "loft":
+      return sweep
   }
 }

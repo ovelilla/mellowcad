@@ -2523,6 +2523,9 @@ function singleEntityInfo(
             row("sweepLength", figure(sweep.length)),
           ]
         }
+        // A loft's rows (its surface's, its sections') are the desktop's to
+        // show (**unverified**): its Solid type alone.
+        if (sweep.kind === "loft") return []
         const axis = worldDirectionToUcs(settings.ucs, sweep.axis)
         return [
           row("angleOfRevolution", degrees((sweep.angle * 180) / Math.PI)),

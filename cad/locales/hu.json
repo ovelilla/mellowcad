@@ -119,6 +119,7 @@
       "intersect": "Közösrész",
       "extrude": "Kihúzás",
       "revolve": "Megforgatás",
+      "loft": "Pásztázás",
       "sweep": "Söprés",
       "presspull": "Tolás-húzás",
       "slice": "Kettészelés",
@@ -563,6 +564,7 @@
         "outer": "Külső",
         "extrusion": "Kihúzás",
         "revolve": "Megforgatás",
+        "loft": "Pásztázás",
         "sweep": "Söprés",
         "lineWithNoArrow": "Vonal, nyílfej nélkül",
         "splineWithNoArrow": "Spline, nyílfej nélkül",
@@ -752,6 +754,7 @@
       "INTERSECT": ["KÖZÖSRÉSZ", "KO"],
       "EXTRUDE": ["KIHÚZ", "KH"],
       "REVOLVE": ["MEGFORGAT", "MFR"],
+      "LOFT": ["PÁSZTÁZ"],
       "SWEEP": ["SÖPÖR"],
       "PRESSPULL": ["TOLHÚZ"],
       "SLICE": ["SZEL", "SL"],
@@ -1585,6 +1588,17 @@
         "Bank": "Dőlés",
         "EXpression": "KIfejezés"
       },
+      "LOFT": {
+        "POint": "POnt",
+        "Join": "EGyesít",
+        "MOde": "MÓd",
+        "SOlid": "SZilárdtest",
+        "SUrface": "Felület",
+        "Guides": "Vezetők",
+        "Path": "úTVonal",
+        "Cross": "Keresztmetszetek",
+        "Settings": "Beállítások"
+      },
       "PRESSPULL": {
         "Multiple": "Több"
       },
@@ -1691,6 +1705,7 @@
       }
     },
     "promptKeywords": {
+      "loftOption": { "MOde": "MÓd" },
       "extrudePathOr": { "Taper": "sZűkítési" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "kiJelölés",
@@ -2450,6 +2465,8 @@
       "sweepReferenceEnd": "Adja meg a befejező referenciahosszt",
       "sweepTwistOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
       "sweepTwistBankOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
+      "loftSelectOr": "Válasszon keresztmetszeteket a pásztázási sorrendnek megfelelően, vagy",
+      "loftOption": "Válasszon az opciók közül",
       "presspullSelect": "Válasszon objektumot vagy körülhatárolt területet",
       "presspullHeightOr": "Adja meg a kihúzás magasságát vagy",
       "presspullOffsetOr": "Adja meg az eltolási távolságot vagy",
@@ -3293,7 +3310,7 @@
       "solidTangentRequired": "{typed, select, yes {*} other {}}Használjon ÉRI tárgyrasztert Kör, Ív vagy Vonal kiválasztásával.",
       "torusTubeTooSmall": "Ha a tórusz sugara {radius}, a cső sugara nagyobb kell legyen mint {minimum}.",
       "listSolidHistory": "      Előzmények = Egyik sem\nElőzmények megjelenítése = Nem",
-      "listSolidType": "Szilárdtest típusa = {type, select, extrusion {Kihúzás} revolve {Megforgatás} sweep {Söprés} wedge {Ék} pyramid {Gúla} cylinder {Henger} cone {Kúp} sphere {Gömb} torus {Tórusz} other {Négyzet, üres}}",
+      "listSolidType": "Szilárdtest típusa = {type, select, extrusion {Kihúzás} revolve {Megforgatás} sweep {Söprés} loft {Pásztázás} wedge {Ék} pyramid {Gúla} cylinder {Henger} cone {Kúp} sphere {Gömb} torus {Tórusz} other {Négyzet, üres}}",
       "listBoxPosition": "             Hely, X = {x} Y = {y} Z = {z}",
       "listBoxNormal": "           Normál: X = {x} Y = {y} Z = {z}",
       "listBoxLength": "            Hossz: {length}",
@@ -3346,6 +3363,14 @@
       "extrudeAlongPath": "A kihúzás nem hajtható végre ezen útvonalgörbe mentén.",
       "extrudeUnable": "A kiválasztott objektum kihúzása nem lehetséges.",
       "sweepUnable": "A {count} kijelölt objektumok nem söpörhetők.",
+      "loftSelected": " {count} keresztmetszet kijelölve",
+      "loftTwoProfiles": "Legalább két profilt ki kell választani.",
+      "loftInvalidType": "A kijelölt keresztmetszet nem érvényes típusú.",
+      "loftOpenOrClosed": "A keresztmetszeti görbéknek vagy mind nyitottnak, vagy mind zártnak kell lenniük.",
+      "loftInvalid": "A kiválasztott elemek nem érvényesek.",
+      "listLoftSections": " Keresztmetszetek: {count}",
+      "listLoftPath": "     Útvonalgörbe: {count}",
+      "listLoftGuides": "      Vezérgörbék: {count}",
       "listSweepLength": "    Söprés hossza: {length}",
       "listProfileRotation": " Profilelforgatás: {angle}",
       "listScaleAlongPath": "Lépték megadása útvonal mentén: {scale}",
@@ -3665,6 +3690,10 @@
         "Close": "Zár",
         "OFF": "KI",
         "Display": "Megjelenítés nyomtatás nélkül"
+      },
+      "LOFT": {
+        "Join": "több él EGyesítése",
+        "Cross": "csak Keresztmetszetek"
       },
       "SWEEP": { "Base": "Bázispont" }
     },
