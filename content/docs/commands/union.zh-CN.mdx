@@ -24,7 +24,7 @@ UNION（并集）命令将两个或多个三维实体合并为一个实体，或
 
 ## 尚不支持的功能 [#missing]
 
-没有曲面，这里尚不具备。MellowCAD 还无法计算的几种相交方式（AutoCAD 会合并这些实体）：沿长方体的边与其侧面相切的圆柱体、部分相互重叠的弯曲的面，以及经过球体极点或圆锥体顶点的相交。这些情况会被拒绝，实体保持原样；剖切与边相切、几个面几乎但不完全位于同一曲面上，以及剖切与边之间的极薄的条片，也是如此。沿长方体的面放置的圆柱体合并后体积正确，但比 AutoCAD 的结果少一条边和一个面。不保留实体历史记录（SOLIDHIST、SHOWHISTORY）。
+没有曲面，这里尚不具备。MellowCAD 还无法计算的几种相交方式（AutoCAD 会合并这些实体）：先贴合在一起、随后又分开的两个弯曲的面，以及经过球体极点或圆锥体顶点的相交。这些情况会被拒绝，实体保持原样；剖切与边之间的极薄的条片也是如此。沿长方体的面放置的圆柱体合并后体积正确，但比 AutoCAD 的结果少一条边和一个面。不保留实体历史记录（SOLIDHIST、SHOWHISTORY）。
 
 [功能及尚缺部分详解（英文）](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#union--uni--es-union--uni--pt-br-uniao--u--fr-union--uni--it-unione--uni--de-vereinig--vee--ru-объединение--pl-suma--sum--cs-sjednocení--sje--hu-egyesít--eg--egy)
 

@@ -12,8 +12,10 @@ import {
   brepAnchor,
   loopHeights,
   planarFace,
+  sweptSpan,
   tubeHalfAngle,
 } from "./solids"
+import { motionPoint, motionVelocity, trajectoryRule } from "./railSweeps"
 
 /** A symmetric 3 × 3 matrix by its six entries. */
 export interface Sym3 {
@@ -156,7 +158,7 @@ function faceFlux(brep: Brep, face: BrepFace, about: Vec3, flux: Flux): void {
   switch (s.kind) {
     case "plane": {
       const flat = planarFace(brep, face, about)
-      const m = planarMoments([flat.face], { x: 0, y: 0 })
+      const m = planeFaceMoments(brep, face, flat, about)
       const e = flat.elevation
       const { x: ex, y: ey, z: ez } = flat.axes
       // Every point of it lies `e` out along its normal: the flux is `e` dA.
@@ -290,6 +292,17 @@ export function planarMoments(
   faces: readonly RegionFace[],
   about: Vec2
 ): PlanarMoments {
+  const { sum, add } = momentSums(about)
+  for (const face of faces) {
+    for (const loop of face.loops) {
+      for (const c of loop) curveMoments(c, add, sum, about)
+    }
+  }
+  return sum
+}
+
+/** Sums of a region's moments by Green, and the step that adds a point of a loop to them. */
+function momentSums(about: Vec2) {
   const sum = { area: 0, u: 0, v: 0, uu: 0, uv: 0, vv: 0 }
   const add = (p: Vec2, dv: number, w: number) => {
     const u = p.x - about.x
@@ -301,11 +314,41 @@ export function planarMoments(
     sum.uv += ((u * u * v) / 2) * dv * w
     sum.vv += u * v * v * dv * w
   }
-  for (const face of faces) {
-    for (const loop of face.loops) {
-      for (const c of loop) curveMoments(c, add, sum, about)
-    }
-  }
+  return { sum, add }
+}
+
+/**
+ * A plane face's moments: its swept edges along their exact trajectories
+ * (a SWEEP's flat side, ssi/i33), the rest as `planarMoments` reads them.
+ * WHY: `planarFace` draws a swept edge as a spline through its points, near
+ * but not on it, and the walls beside the face are measured on the exact
+ * trajectory: the solid would not close by the spline's stray.
+ */
+function planeFaceMoments(
+  brep: Brep,
+  face: BrepFace,
+  flat: ReturnType<typeof planarFace>,
+  about: Vec3
+): PlanarMoments {
+  const origin: Vec2 = { x: 0, y: 0 }
+  const { sum, add } = momentSums(origin)
+  const { x: ex, y: ey } = flat.axes
+  face.loops.forEach((loop, i) =>
+    loop.forEach((coedge, j) => {
+      const c = brep.edges[coedge.edge].curve
+      if (c.kind !== "swept") {
+        curveMoments(flat.face.loops[i][j], add, sum, origin)
+        return
+      }
+      const [t0, t1] = sweptSpan(c)
+      const [from, to] = coedge.reversed ? [t1, t0] : [t0, t1]
+      for (const { t, w } of trajectoryRule(c.motion, from, to)) {
+        const d = sub3(motionPoint(c.motion, c.point, t), about)
+        const v = motionVelocity(c.motion, c.point, t)
+        add({ x: dot3(d, ex), y: dot3(d, ey) }, dot3(v, ey), w)
+      }
+    })
+  )
   return sum
 }
 

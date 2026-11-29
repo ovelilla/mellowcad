@@ -2,7 +2,7 @@
 title: "Comando PRESSPULL (PRESSIONARPUXAR) no AutoCAD"
 description: "Como funciona o PRESSPULL do AutoCAD em português, PRESSIONARPUXAR: pressiona ou puxa um objeto fechado, uma área delimitada ou uma face. Experimente grátis."
 figure: "A área entre um retângulo e um círculo pressionada 8 para baixo: uma placa com um furo, vista do sudeste no estilo visual Oculto."
-sourceHash: "b806d59060e1"
+sourceHash: "1f06a970bb0e"
 ---
 
 O PRESSPULL, PRESSIONARPUXAR no AutoCAD em português, faz a extrusão do que você clica: um objeto fechado, uma área que objetos fecham em volta do clique ou uma face plana de um sólido 3D. Clique e depois digite a altura, ou mova o cursor e clique: uma altura positiva puxa; uma negativa, pressiona. Um objeto fechado ou uma área viram um sólido novo, o mesmo que o <Command id="EXTRUDE" /> faria, e os objetos ficam; as ilhas de uma área são furos nele, como na sessão. Uma face soma o seu prisma ao sólido ou o retira dele: o topo de uma caixa, puxado, a deixa mais alta. O prompt volta para o próximo clique até o Enter, e a execução inteira é um passo que o Desfazer reverte.
@@ -17,7 +17,7 @@ No prompt da altura, ou no da distância de deslocamento: continue clicando para
 
 ## Missing
 
-Uma face curva, que o AutoCAD também desloca: aqui o clique não encontra face nenhuma. Um deslocamento cujas faces vizinhas são cones, esferas ou toros, ou planos e faces curvas juntos, ou que empurraria uma face através da oposta: o sólido fica como estava. As áreas que o AutoCAD imprime numa face (IMPLIEDFACE), e Ctrl+Shift+E. Um objeto aberto, do qual o AutoCAD faz a extrusão como superfície: ainda não há superfícies. Enquanto você arrasta, a prévia mostra o prisma da face ou o sólido novo, não o sólido como ele ficará, e uma face só se acende com Ctrl. Uma área delimitada fora do plano do UCS não foi testada.
+A face lateral plana de um sólido varrido (VARREDURA), que é recusada. Uma face curva, que o AutoCAD também desloca: aqui o clique não encontra face nenhuma. Um deslocamento cujas faces vizinhas são cones, esferas ou toros, ou planos e faces curvas juntos, ou que empurraria uma face através da oposta: o sólido fica como estava. As áreas que o AutoCAD imprime numa face (IMPLIEDFACE), e Ctrl+Shift+E. Um objeto aberto, do qual o AutoCAD faz a extrusão como superfície: ainda não há superfícies. Enquanto você arrasta, a prévia mostra o prisma da face ou o sólido novo, não o sólido como ele ficará, e uma face só se acende com Ctrl. Uma área delimitada fora do plano do UCS não foi testada.
 
 ## Questions
 

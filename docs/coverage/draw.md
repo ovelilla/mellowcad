@@ -2363,7 +2363,7 @@ a chain by its length (s92: 35° of 90° where a segment of 10 meets its arc of 
 about the path, the twist right-handed about the tangent and on past a turn (s94: 720° has turned a
 quarter at an eighth); along a path with a corner either is refused, as AutoCAD refuses it (s89,
 s90: `Unable to sweep 1 selected objects.`). Round a closed ellipse or a closed planar spline there
-are no caps (s95). A profile not aligned along an arc turns with it (s110: 139.5773). A profile
+are no caps (s95). A profile not aligned along an arc turns with it (s110: 139.5773). A side a straight stretch of the profile sweeps flat (a rectangle's top and bottom along a path in a plane) is a plane face, as ACIS makes it a Plane (ssi/i33: its walls NurbSurfaces), measured along its edges' exact trajectories; so it unites with a face it lies on. A profile
 laid past the path's centre of curvature, which would fold the sweep over itself, is refused. Bank
 along a 3D polyline changes nothing (s80: one volume and end face, LIST `Bank: On`). Volumes: s05's
 spline 1221.8823671, 4π times its length 97.2343093, as ACIS's B-rep (MPDUMP 1221.8823671, ssi/i14;
@@ -2447,7 +2447,8 @@ A face's prism meets a SWEEP's, a LOFT's or a torus' faces by the marched meetin
 LOFT's top pulled 5 is 5864.3063 + 500π, pressed in 5 the loft below 35, 4626.5883217 (its
 meridian's integral; AutoCAD's own **unverified**).
 
-**Missing:** a curved face, which AutoCAD offsets too (refused here as no face: `Click a face,
+**Missing:** a SWEEP's flat side, a plane bounded by its trajectories (ssi/i33), refused as the
+booleans refuse (UNION's Missing: its prism would follow their fitted splines); a curved face, which AutoCAD offsets too (refused here as no face: `Click a face,
 curve, or inside a bounded area`); an offset whose neighbours are cones, spheres, tori or
 revolutions (a cone or a cylinder round it, as whole circles, is carried on: SOLIDEDIT's, e03), or
 planes and curved faces together, and one the topology cannot take (a face pushed through the one

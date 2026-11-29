@@ -112,6 +112,28 @@ function closedLoops(section: PlaneSection): boolean {
 }
 
 describe("a solid cut by a plane", () => {
+  it("cuts a ball through its pole askew, the cap exact", () => {
+    // WHY: an edge run to the pole took the angle of the sample before it,
+    // not the one it leaves the pole at, and the pole's run of the loop
+    // came out short (24.61 for this cap); a cosine's peak pinned that angle
+    // only to 1e-8, 1e-6 of a cap.
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5)
+    for (const n of [
+      { x: 1, y: 0, z: 1 },
+      { x: 1, y: 0.3, z: 2 },
+    ]) {
+      const normal = normalize3(n)!
+      const h = 5 - 5 * normal.z
+      const cap = (Math.PI * h * h * (15 - h)) / 3
+      const { front, back } = brepSliced(ball, {
+        origin: { x: 0, y: 0, z: 5 },
+        normal,
+      })
+      expect(brepVolume(front!)).toBeCloseTo(cap, 9)
+      expect(brepVolume(back!)).toBeCloseTo((500 * Math.PI) / 3 - cap, 9)
+    }
+  })
+
   it("halves a box across the plane's normal (slice/s01)", () => {
     const { front, back } = brepSliced(box(0, 0, 0, 10, 10, 10), {
       origin: { x: 5, y: 0, z: 0 },

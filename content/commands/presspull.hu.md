@@ -3,7 +3,7 @@ title: "AutoCAD TOLHÚZ (PRESSPULL) parancs"
 metaTitle: "AutoCAD TOLHÚZ (PRESSPULL): lapok és területek"
 description: "Az AutoCAD TOLHÚZ (PRESSPULL) parancsa benyomja vagy kihúzza, amire kattint: zárt objektumot, objektumok közti területet, 3D szilárdtest lapját. Ingyen, online."
 figure: "Egy téglalap és egy kör közötti terület 8-cal lefelé nyomva: furatos alaplap délkeletről nézve, Takartvonalas látványstílusban."
-sourceHash: "b806d59060e1"
+sourceHash: "1f06a970bb0e"
 ---
 
 A TOLHÚZ (PRESSPULL) parancs kihúzza, amire kattint: egy zárt objektumot, egy területet, amelyet a kattintás helye körül objektumok zárnak be, vagy egy 3D szilárdtest sík lapját. Kattintson, majd írja be a magasságot, vagy mozgassa a kurzort, és kattintson: a pozitív magasság kihúz, a negatív benyom. A zárt objektumból vagy a területből új szilárdtest lesz, ugyanaz, amelyet a <Command id="EXTRUDE" /> készítene, és az objektumok megmaradnak; a terület szigetei lyukak lesznek benne, ahogy a mintában. A lap a hasábját hozzáadja a szilárdtestéhez, vagy kivonja belőle: a téglatest kihúzott teteje magasabbá teszi a testet. A prompt a következő kattintáshoz újra megjelenik, amíg meg nem nyomja az Enter billentyűt, és a teljes futás egyetlen lépésként vonható vissza.
@@ -18,7 +18,7 @@ A magasság vagy az eltolási távolság promptjánál: kattintson tovább, hogy
 
 ## Missing
 
-Az ívelt lap, amelyet az AutoCAD szintén eltol: itt a kattintás nem talál lapot. Az olyan eltolás, amelynek szomszédos lapjai kúpok, gömbök vagy tóruszok, vagy síkok és ívelt lapok vegyesen, vagy amely egy lapot átnyomna a vele szemközti lapon: a szilárdtest változatlan marad. Az IMPRINT és az IMPLIEDFACE által a lapon létrehozott területek, és a Ctrl+Shift+E. A nyitott objektum, amelyet az AutoCAD felületté húz ki: felületek még nincsenek. Húzás közben az előnézet a lap hasábját vagy az új szilárdtestet mutatja, nem a szilárdtestet úgy, ahogy lesz, és a lap csak a Ctrl billentyűvel emelődik ki. Az FKR síkján kívül körülhatárolt terület nincs kipróbálva.
+A söpréssel készült szilárdtest sík lapja (SÖPÖR), amelyet a parancs elutasít. Az ívelt lap, amelyet az AutoCAD szintén eltol: itt a kattintás nem talál lapot. Az olyan eltolás, amelynek szomszédos lapjai kúpok, gömbök vagy tóruszok, vagy síkok és ívelt lapok vegyesen, vagy amely egy lapot átnyomna a vele szemközti lapon: a szilárdtest változatlan marad. Az IMPRINT és az IMPLIEDFACE által a lapon létrehozott területek, és a Ctrl+Shift+E. A nyitott objektum, amelyet az AutoCAD felületté húz ki: felületek még nincsenek. Húzás közben az előnézet a lap hasábját vagy az új szilárdtestet mutatja, nem a szilárdtestet úgy, ahogy lesz, és a lap csak a Ctrl billentyűvel emelődik ki. Az FKR síkján kívül körülhatárolt terület nincs kipróbálva.
 
 ## Questions
 

@@ -175,7 +175,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 69
+export const DRAWING_FILE_VERSION = 70
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -1059,6 +1059,7 @@ function storedCurve(c: BrepCurve): BrepCurve {
         kind: "swept",
         motion: storedMotion(c.motion),
         point: storedVec3(c.point),
+        ...(c.span ? { span: [c.span[0], c.span[1]] } : {}),
       }
   }
 }
@@ -2741,7 +2742,14 @@ function parseCurve(raw: unknown): BrepCurve | null {
     case "swept": {
       const motion = parseMotion(raw.motion)
       const point = parseVec3(raw.point)
-      return motion && point ? { kind: "swept", motion, point } : null
+      if (!motion || !point) return null
+      const span = raw.span
+      if (span === undefined) return { kind: "swept", motion, point }
+      return Array.isArray(span) &&
+        span.length === 2 &&
+        span.every((t) => typeof t === "number" && Number.isFinite(t))
+        ? { kind: "swept", motion, point, span: [span[0], span[1]] }
+        : null
     }
     default:
       return null

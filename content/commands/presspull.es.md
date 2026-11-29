@@ -3,7 +3,7 @@ title: "Presionar/Tirar en AutoCAD: PRESIONARTIRAR (PRESSPULL)"
 metaTitle: "Comando PRESIONARTIRAR (PRESSPULL) en AutoCAD"
 description: "Cómo funciona PRESIONARTIRAR (PRESSPULL) de AutoCAD en español: presiona o tira de un objeto cerrado, un área delimitada o una cara. Pruébalo gratis online."
 figure: "El área entre un rectángulo y un círculo presionada 8 hacia abajo: una placa con un agujero, vista desde el sureste con el estilo visual Oculto."
-sourceHash: "b806d59060e1"
+sourceHash: "1f06a970bb0e"
 ---
 
 PRESIONARTIRAR (PRESSPULL en inglés) extruye lo que señalas con un clic: un objeto cerrado, un área que unos objetos cierran alrededor del clic o una cara plana de un sólido 3D. Haz clic y después escribe la altura, o mueve el cursor y haz clic: una altura positiva tira; una negativa, presiona. Un objeto cerrado o un área se convierten en un sólido nuevo, el que haría <Command id="EXTRUDE" />, y los objetos se quedan; las islas de un área son agujeros en él, como en la sesión. Una cara añade su prisma a su sólido o se lo quita: la cara superior de un prisma, tirada, lo hace más alto. La solicitud vuelve para el siguiente clic hasta Intro, y toda la ejecución es un paso que Deshacer revierte.
@@ -18,7 +18,7 @@ En la solicitud de la altura, o en la de la distancia de desfase: sigue haciendo
 
 ## Missing
 
-Una cara curva, que AutoCAD también desfasa: aquí el clic no encuentra ninguna cara. Un desfase cuyas caras vecinas son conos, esferas o toroides, o planos y caras curvas a la vez, o que empujaría una cara a través de la opuesta: el sólido queda como estaba. Las áreas que AutoCAD estampa en una cara (IMPLIEDFACE), y Ctrl+Mayús+E. Un objeto abierto, que AutoCAD extruye como superficie: aún no hay superficies. Mientras arrastras, la vista previa muestra el prisma de la cara o el sólido nuevo, no el sólido tal como quedará, y una cara solo se ilumina con Ctrl. Un área delimitada fuera del plano del SCP no se ha probado.
+La cara plana de un sólido barrido (BARRIDO), que se rechaza. Una cara curva, que AutoCAD también desfasa: aquí el clic no encuentra ninguna cara. Un desfase cuyas caras vecinas son conos, esferas o toroides, o planos y caras curvas a la vez, o que empujaría una cara a través de la opuesta: el sólido queda como estaba. Las áreas que AutoCAD estampa en una cara (IMPLIEDFACE), y Ctrl+Mayús+E. Un objeto abierto, que AutoCAD extruye como superficie: aún no hay superficies. Mientras arrastras, la vista previa muestra el prisma de la cara o el sólido nuevo, no el sólido tal como quedará, y una cara solo se ilumina con Ctrl. Un área delimitada fuera del plano del SCP no se ha probado.
 
 ## Questions
 

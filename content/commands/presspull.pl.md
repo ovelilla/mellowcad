@@ -2,7 +2,7 @@
 title: "Polecenie NACIŚNIJCIĄG (PRESSPULL) w AutoCADzie"
 description: "Jak polecenie NACIŚNIJCIĄG (PRESSPULL) w AutoCADzie wciska lub wyciąga to, co klikniesz: zamknięty obiekt, obszar między obiektami, powierzchnię bryły."
 figure: "Obszar między prostokątem a okręgiem wciśnięty o 8 w dół: płytka z otworem, widziana z południowego wschodu w stylu wizualnym Ukryty."
-sourceHash: "b806d59060e1"
+sourceHash: "1f06a970bb0e"
 ---
 
 Polecenie NACIŚNIJCIĄG (PRESSPULL) wyciąga to, co klikniesz: zamknięty obiekt, obszar, który obiekty zamykają wokół kliknięcia, albo płaską powierzchnię bryły 3D. Kliknij, a potem wpisz wysokość albo przesuń kursor i kliknij: dodatnia wysokość wyciąga, ujemna wciska. Zamknięty obiekt lub obszar staje się nową bryłą, taką, jaką utworzyłoby polecenie <Command id="EXTRUDE" />, a obiekty zostają; wyspy obszaru są w nim otworami, jak w przykładzie. Powierzchnia dodaje swój graniastosłup do bryły albo go z niej wycina: wyciągnięcie górnej powierzchni prostopadłościanu go podwyższa. Monit wraca po kolejne kliknięcie aż do naciśnięcia Enter, a całe polecenie to jeden krok, który można cofnąć.
@@ -17,7 +17,7 @@ Przy monicie o wysokość lub o odległość odsunięcia: klikaj dalej, by doda�
 
 ## Missing
 
-Powierzchnia zakrzywiona, którą AutoCAD też odsuwa: tutaj kliknięcie nie znajduje powierzchni. Odsunięcie, przy którym sąsiednie powierzchnie są stożkami, sferami lub torusami, albo płaszczyznami i powierzchniami zakrzywionymi naraz, albo które przepchnęłoby powierzchnię przez powierzchnię naprzeciwko: bryła zostaje bez zmian. Obszary, które na powierzchni tworzą IMPRINT i IMPLIEDFACE, oraz Ctrl+Shift+E. Obiekt otwarty, który AutoCAD wyciąga w powierzchnię: powierzchni (surfaces) jeszcze nie ma. Podczas przeciągania podgląd pokazuje graniastosłup powierzchni lub nową bryłę, a nie bryłę taką, jaka będzie, a powierzchnia podświetla się tylko przy wciśniętym Ctrl. Obszar ograniczony poza płaszczyzną LUW nie był testowany.
+Płaska powierzchnia boczna bryły przeciągniętej po ścieżce (SKOS), która jest odrzucana. Powierzchnia zakrzywiona, którą AutoCAD też odsuwa: tutaj kliknięcie nie znajduje powierzchni. Odsunięcie, przy którym sąsiednie powierzchnie są stożkami, sferami lub torusami, albo płaszczyznami i powierzchniami zakrzywionymi naraz, albo które przepchnęłoby powierzchnię przez powierzchnię naprzeciwko: bryła zostaje bez zmian. Obszary, które na powierzchni tworzą IMPRINT i IMPLIEDFACE, oraz Ctrl+Shift+E. Obiekt otwarty, który AutoCAD wyciąga w powierzchnię: powierzchni (surfaces) jeszcze nie ma. Podczas przeciągania podgląd pokazuje graniastosłup powierzchni lub nową bryłę, a nie bryłę taką, jaka będzie, a powierzchnia podświetla się tylko przy wciśniętym Ctrl. Obszar ograniczony poza płaszczyzną LUW nie był testowany.
 
 ## Questions
 

@@ -10,6 +10,7 @@ import {
   toDrawingFile,
 } from "./drawingFile"
 import { createSweptSolid } from "../domain/sweptSolids"
+import { brepSliced } from "../geometry/solidEdits"
 import {
   PlanarProfile,
   railSweepBrep,
@@ -1200,9 +1201,28 @@ describe("tolerates damaged and legacy content", () => {
       sweepOf({ rail: null }),
       edge({ kind: "swept", motion }),
       edge({ kind: "swept", motion: null, point: { x: 0, y: 0, z: 0 } }),
+      edge({ ...stored.brep.edges[at2].curve, span: [0, "1"] }),
+      edge({ ...stored.brep.edges[at2].curve, span: [0, 2] }),
     ]) {
       expect(read(raw)).toEqual([])
     }
+    // A piece a cut leaves of a side edge runs a span of its motion.
+    const { front } = brepSliced(line.brep, {
+      origin: { x: 4, y: 0, z: 0 },
+      normal: { x: 1, y: 0, z: 0 },
+    })
+    const piece: Entity = {
+      id: "piece",
+      type: "solid3d",
+      layerId: DEFAULT_LAYER_ID,
+      brep: front!,
+    }
+    expect(
+      front!.edges.some((e) => e.curve.kind === "swept" && e.curve.span)
+    ).toBe(true)
+    expect(
+      read(JSON.parse(serializeDrawing(snapshotOf([piece]))).entities[0])
+    ).toEqual([piece])
   })
 
   it("reads a NURBS face back exactly, and loses a solid whose surface it cannot read", () => {

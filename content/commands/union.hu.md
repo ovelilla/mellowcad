@@ -2,7 +2,7 @@
 title: "AutoCAD EGYESÍT (UNION) parancs"
 description: "Így működik az AutoCAD EGYESÍT (UNION, EG) parancsa: 3D szilárdtestek vagy egy síkban lévő lemezek egy objektummá, mit hagy ki, miért kér kettőt. Próbálja ki!"
 figure: "Két egymást átfedő téglatest az EGYESÍT paranccsal egy szilárdtestté egyesítve: délkeletről nézve, takart vonalak nélkül."
-sourceHash: "9f1fe4dbaed2"
+sourceHash: "ed673e55d327"
 ---
 
 Az EGYESÍT (UNION) parancs két vagy több 3D szilárdtestet egyetlen szilárdtestté egyesít, vagy két vagy több, egy síkban fekvő lemezt egyetlen lemezzé: ahol átfedik egymást, az egyszer számít, és a belső élek eltűnnek. Objektumokat kér, annyit, amennyit akar, és az Enter egyesíti őket. Ahogy az AutoCAD 2027-ben, az előre kijelölt halmazt elveti, és újra rákérdez, ami pedig se nem szilárdtest, se nem lemez, azt kihagyja. A szilárdtesteket és a lemezeket külön egyesíti: az összes szilárdtestet egybe, a lemezeket síkonként.
@@ -11,7 +11,7 @@ Az elsőként kijelölt objektumból lesz az eredmény, a fóliájával és a sz
 
 ## Missing
 
-A felületek, amelyek itt nem léteznek. Néhány olyan találkozás, amelyet a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: a téglatest oldallapjait az élei mentén érintő henger, a részben egymáson fekvő ívelt lapok, és a gömb pólusán vagy a kúp csúcsán áthaladó metszésvonal. Ezeket a parancs elutasítja, és a szilárdtesteket változatlanul hagyja; ugyanígy azt a vágást is, amely érintőlegesen találkozik egy éllel, a majdnem, de nem pontosan egy felületen fekvő lapokat, és a vágás és egy él közötti nagyon vékony szeletet. A téglatest lapja mentén fekvő henger a helyes térfogattal egyesül, de eggyel kevesebb éllel és lappal, mint az AutoCAD-ben. Szilárdtest-előzmények nem készülnek (SOLIDHIST, SHOWHISTORY).
+A felületek, amelyek itt nem léteznek. Néhány olyan találkozás, amelyet a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: az előbb együtt futó, majd szétváló két ívelt lap, és a gömb pólusán vagy a kúp csúcsán áthaladó metszésvonal. Ezeket a parancs elutasítja, és a szilárdtesteket változatlanul hagyja; ugyanígy a vágás és egy él közötti nagyon vékony szeletet is. A téglatest lapja mentén fekvő henger a helyes térfogattal egyesül, de eggyel kevesebb éllel és lappal, mint az AutoCAD-ben. Szilárdtest-előzmények nem készülnek (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

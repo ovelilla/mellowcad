@@ -1435,7 +1435,15 @@ on (i15, i16, i21). The curve is ACIS's kind, a non-rational cubic of double kno
 the meeting (MPDUMP's NurbCurve3d, 66 control points for i01's loops, 1e-4 off the surfaces); here
 within a quarter of the tolerance, a hundredth beside a plane. Loops that touch where the surfaces
 do are cut there (i26: a cylinder tangent inside another, its figure of eight), and solids touching
-at a point of two curved faces unite (i19, i22). A result of nothing says `Null region created - deleted` (es `Región nula creada -
+at a point of two curved faces unite (i19, i22). A cut that leaves an edge tangent to a face's side turns
+the way its chord does (i32: s04's cylinder, tangent to the box's sides at its top edges, unites into
+1589.0486225, V11 E17 F9 as ACIS's). Faces lying on each other unite as faces of one surface do, each
+taking the other's edges where they lie on it: a SWEEP's flat side (a Plane, as ACIS makes it) on a
+box's top, its footprint a hole in the top (i33: 16300.5499959, V16 E24 F11), two swept rectangles
+crossing on one plane, their tops and bottoms one face each (i34: 472.1176622, V32 E48 F18); faces of
+two surfaces that are not one but lie on each other where their faces overlap (an extruded spline
+circle and a cylinder) are sorted so too and never merged, the cylinder's face kept where they
+touch and the extrusion's below it, as ACIS keeps them (i35: 1178.0972451, 375π exactly here). A result of nothing says `Null region created - deleted` (es `Región nula creada -
 eliminada.`, pt-BR `Foi criada uma região nula - excluída`) or `Null solid created - deleted` (es
 `Sólido nulo creado - eliminado`, pt-BR `Foi criado um sólido nulo - excluído`) and erases them
 (b05, b06, s02, s08). One undo step each, one that makes nothing too (b09, s06; regions/p307,
@@ -1455,11 +1463,9 @@ no closed form here, where their faces meet, says AutoCAD's `1 boolean operation
 (22133; es `Fallaron 1 operaciones booleanas.`, pt-BR `Falha de 1 operação(ções) booleana(s).`) and
 leaves the solids as they were.
 
-**Missing:** surfaces (no such object here); tangency where a cut meets an edge tangentially
-(s04's cylinder, tangent to the box's sides at its top edges, which AutoCAD unites into 1589.0486,
-ssi/i32), faces within the tolerance of each other but not on one surface (two general sweeps or
-NURBS lying on each other where they meet, a cylinder on an extruded spline circle), a marched
-meeting through a sphere's pole or a cone's apex, where the face's parameters fold (a rod of 3 whose
+**Missing:** surfaces (no such object here); two faces whose surfaces lie on each other over only
+part of where their faces overlap and part away (two general sweeps or NURBS that run together and
+then apart), a marched meeting through a sphere's pole or a cone's apex, where the face's parameters fold (a rod of 3 whose
 axis is 3 from a ball of 5's centre), and a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), each refused as above; a loop of a meeting smaller than a 96th of the
 faces' box, or between two lines of both surfaces' grids of parameters, which the seeds miss;
@@ -1531,7 +1537,10 @@ solid: a cylinder cut askew into 235.6194 and 549.7787, a sphere, a cone along i
 and across faces no closed form meets, marched (phase 7d): a torus askew into 785.6066506 and
 990.9221415 (ssi/i07, MPDUMP 785.6066501 and 990.9221421), a SWEEP along a spline square to X and
 askew (i13: 671.4819450 and 550.4004221; i31: 921.2884122 and 300.5939547), a LOFT through its waist
-askew into two of 2932.1531434 (i17).
+askew into two of 2932.1531434 (i17). A swept rectangle is cut across its side edges, each piece
+running its stretch of the trajectory, exact (a twisted one square to its rail: the volume up to the
+cut by its own integral), the meeting found where the sweep's grid of seeds straddles the plane's
+thin face; a plane's cap closed by marched curves is measured to their exact corners.
 `'ZOOM` and `'ORTHOMODE` run at its prompts (p168, p169); `'SLICE` is refused (p105). One undo step,
 `SLICE`, also for REDO and `UNDO 2` (s13, p170). Its rail slot is beside UNION's, as in the Solid
 Editing panel.

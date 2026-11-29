@@ -48,6 +48,8 @@ import {
   motionCloses,
   motionDirection,
   motionPoint,
+  motionVelocity,
+  railBreaks,
   railTangent,
 } from "./railSweeps"
 import { normalizeAngle } from "./primitives"
@@ -723,6 +725,55 @@ export function extrusionBrep(
   return b.brep()
 }
 
+/** Steps along each smooth piece of a rail a swept segment is checked flat at. */
+const FLAT_STEPS = 16
+
+/**
+ * The plane a segment sweeps when it never leaves one, as ACIS makes it
+ * (ssi/i33: a rectangle swept along a spline in a box's top, its faces
+ * along that plane and parallel to it Planes, its walls NurbSurfaces): every
+ * point checked on it, and the surface's normal square to it, at
+ * {@link FLAT_STEPS} steps along each smooth piece of the rail. The plane's
+ * normal is the face's outside, `∂u × ∂v` along the segment and the rail.
+ * Null where it bends: one of the profile's sides beside a twist or a rail
+ * that leaves its plane.
+ */
+function flatSweep(
+  e: Extract<SpaceEdge, { kind: "line" }>,
+  m: SweepMotion
+): BrepSurface | null {
+  const [v0, v1] = m.range
+  const breaks = railBreaks(m.rail, Math.min(v0, v1), Math.max(v0, v1))
+  const vs: number[] = [breaks[0]]
+  for (let k = 1; k < breaks.length; k++) {
+    for (let i = 1; i <= FLAT_STEPS; i++) {
+      vs.push(breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * i) / FLAT_STEPS)
+    }
+  }
+  const along = sub3(e.end, e.start)
+  const frame = (u: number, v: number) => {
+    const q = add3(e.start, scale3(along, u))
+    const n = normalize3(
+      cross3(motionDirection(m, along, v), motionVelocity(m, q, v))
+    )
+    return { p: motionPoint(m, q, v), n }
+  }
+  const middle = frame(0.5, (v0 + v1) / 2)
+  if (!middle.n) return null
+  const normal = v1 > v0 ? middle.n : scale3(middle.n, -1)
+  for (const v of vs) {
+    for (const u of [0, 0.5, 1]) {
+      const { p, n } = frame(u, v)
+      if (!n || length3(cross3(n, normal)) > 1e-9) return null
+      const d = sub3(p, middle.p)
+      if (Math.abs(dot3(d, normal)) > 1e-10 * Math.max(1, length3(d))) {
+        return null
+      }
+    }
+  }
+  return { kind: "plane", origin: middle.p, normal: unsigned0(normal) }
+}
+
 /** A profile's edge as the curve a general sweep carries: a segment as a spline of degree 1 on `[0, 1]`. */
 function sweptOf(e: SpaceEdge): { curve: SweptCurve; u: [number, number] } {
   switch (e.kind) {
@@ -835,11 +886,17 @@ export function railSweepBrep(
               ],
             ]
         const { curve, u } = sweptOf(e)
+        // Round a closed rail the side runs on into its own start: kept a
+        // sweep, as a plane would carry its seam across it (no probe of
+        // how ACIS bounds that annulus).
+        const flat = e.kind === "line" && !closes ? flatSweep(e, motion) : null
         sides.push(() =>
-          b.face({ kind: "sweep", profile: curve, motion }, faceLoops, {
-            u,
-            v: [v0, v1],
-          })
+          flat
+            ? b.face(flat, faceLoops)
+            : b.face({ kind: "sweep", profile: curve, motion }, faceLoops, {
+                u,
+                v: [v0, v1],
+              })
         )
       })
       direction = turnToEnd(direction)

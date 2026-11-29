@@ -230,22 +230,73 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     expect(brepVolume(both)).toBeCloseTo(5864.3062867 + 16000, 6)
   })
 
-  it("refuses a cylinder tangent to a box's sides along its edges (union/s04, ssi/i32)", () => {
-    // WHY refused: the meeting runs along the box's edges where the faces
-    // touch; AutoCAD unites them (modify.md, UNION's Missing).
-    expect(() =>
-      brepBoolean(
-        "union",
-        boxBrep(
-          { x: 0, y: 0, z: 0 },
-          { x: 10, y: 0, z: 0 },
-          { x: 0, y: 10, z: 0 },
-          { x: 0, y: 0, z: 10 }
-        ),
-        roundBrep({ x: 5, y: 5, z: 10 }, X, Y, 5, 5, 10, 1)
-      )
-    ).toThrow(SolidBooleanError)
-    // Through a ball's poles, where its parameters fold (modify.md).
+  it("unites a cylinder tangent to a box's sides along its edges as ACIS does (union/s04, ssi/i32)", () => {
+    // The cut leaves the box's side at its top edge tangent to it: which way
+    // it turns there is the chord's to say, not the tangent's.
+    const box = boxBrep(
+      { x: 0, y: 0, z: 0 },
+      { x: 10, y: 0, z: 0 },
+      { x: 0, y: 10, z: 0 },
+      { x: 0, y: 0, z: 10 }
+    )
+    const rod = roundBrep({ x: 5, y: 5, z: 10 }, X, Y, 5, 5, 10, 1)
+    const u = brepBoolean("union", box, rod)!
+    // MPDUMP: 1589.0486225480863, V11 E17 F9 in one shell.
+    expect(brepVolume(u)).toBeCloseTo(1589.0486225480863, 9)
+    expect([u.vertices.length, u.edges.length, u.faces.length]).toEqual([
+      11, 17, 9,
+    ])
+    const { i, d } = volumes(box, rod)
+    // Half the rod's 5 inside the box: 25π / 2 · 5.
+    expect(i).toBeCloseTo((125 * Math.PI) / 2, 9)
+    expect(d).toBeCloseTo(1000 - (125 * Math.PI) / 2, 9)
+  })
+
+  it("unites a cylinder standing on an extruded spline circle, a face of each where they lie on each other (ssi/i35)", () => {
+    const w = Math.SQRT1_2
+    const circle = {
+      degree: 2,
+      knots: [0, 0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1, 1],
+      controlPoints: [
+        { x: 5, y: 0, z: 0 },
+        { x: 5, y: 5, z: 0 },
+        { x: 0, y: 5, z: 0 },
+        { x: -5, y: 5, z: 0 },
+        { x: -5, y: 0, z: 0 },
+        { x: -5, y: -5, z: 0 },
+        { x: 0, y: -5, z: 0 },
+        { x: 5, y: -5, z: 0 },
+        { x: 5, y: 0, z: 0 },
+      ],
+      weights: [1, w, 1, w, 1, w, 1, w, 1],
+    }
+    const prism = extrusionBrep(
+      {
+        axes: { x: X, y: Y, z: Z },
+        elevation: 0,
+        faces: [
+          { loops: [[{ kind: "spline", curve: circle, from: 0, to: 1 }]] },
+        ],
+      },
+      { x: 0, y: 0, z: 10 }
+    )!
+    const rod = roundBrep({ x: 0, y: 0, z: 5 }, Z, X, 5, 5, 10, 1)
+    const u = brepBoolean("union", rod, prism)!
+    // MPDUMP 1178.0972451881603 (its fitted curves'): 25π · 15 exactly. The
+    // cylinder's face from 5 up, the extrusion's below, as ACIS keeps them.
+    expect(brepVolume(u)).toBeCloseTo(375 * Math.PI, 9)
+    expect(u.faces.map((f) => f.surface.kind).sort()).toEqual([
+      "cylinder",
+      "extrusion",
+      "plane",
+      "plane",
+    ])
+    const { i, d } = volumes(rod, prism)
+    expect(i).toBeCloseTo(125 * Math.PI, 9)
+    expect(d).toBeCloseTo(125 * Math.PI, 9)
+  })
+
+  it("refuses a meeting marched through a ball's poles (modify.md)", () => {
     expect(() =>
       brepBoolean(
         "intersect",

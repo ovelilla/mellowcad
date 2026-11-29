@@ -161,7 +161,7 @@ describe("booleans of a sweep with a ball, a spline profile, a face lying on a b
     expect(u.after).toBeCloseTo(u.before - i.after, 5)
   })
 
-  it("unites a sweep sunk into a box's top, and refuses one lying on it (modify.md)", () => {
+  it("unites a sweep sunk into a box's top, and one lying on it", () => {
     const sunk = (op: "UNION" | "INTERSECT") => {
       const cad = console()
       answer(cad, "SPLINE", "20,0", "40,20", "60,0", "80,30", "")
@@ -174,18 +174,60 @@ describe("booleans of a sweep with a ball, a spline profile, a face lying on a b
     const i = sunk("INTERSECT")
     expect(i.after).toBeGreaterThan(0)
     expect(u.after).toBeCloseTo(u.before - i.after, 5)
-    // Its bottom face on the box's top: faces lying on each other, which
-    // AutoCAD unites.
+    // Its bottom face on the box's top: a plane, as ACIS makes it, and the
+    // faces where they touch go (ssi/i33).
     const cad = console()
     answer(cad, "SPLINE", "20,0", "40,20", "60,0", "80,30", "")
     answer(cad, "RECTANG", "-2,-1", "2,1")
     answer(cad, "ZOOM", "_E", "SWEEP", "_L", "", "40,20")
     const low = brepBox(solids(cad)[0].brep)!.min.z
     answer(cad, "BOX", "15,-10,-6", `90,40,${low}`)
-    expect(written(cad, "UNION", "_ALL", "").at(-1)).toBe(
-      "1 boolean operation(s) failed."
-    )
-    expect(solids(cad)).toHaveLength(2)
+    const lying = addsUp(cad, "UNION")
+    expect(lying.after).toBeCloseTo(lying.before, 9)
+  })
+})
+
+describe("faces lying on each other (ssi/i33, i34)", () => {
+  /** A rectangle 4 × 2 swept along a spline, its long side on the spline's plane. */
+  const strip = (cad: CadHarness, points: string[], away: number) => {
+    answer(cad, "SPLINE", ...points, "")
+    answer(cad, "RECTANG", `${away},0`, `${away + 4},2`, "ZOOM", "_E")
+    answer(cad, "SWEEP", "_L", "", "_B", `${away + 2},0`, points[0])
+  }
+
+  it("lays a swept rectangle on a box's top: one face with a hole where it stands (i33)", () => {
+    const cad = console()
+    answer(cad, "BOX", "0,0,0", "40,40", "10")
+    strip(cad, ["5,20,10", "15,15,10", "25,25,10", "35,20,10"], -2)
+    // Its flat sides are Planes, as ACIS's.
+    expect(
+      solids(cad)[1].brep.faces.filter((f) => f.surface.kind === "plane")
+    ).toHaveLength(4)
+    answer(cad, "UNION", "_ALL", "")
+    const [both] = solids(cad)
+    // MPDUMP 16300.549995893118, V16 E24 F11.
+    expect(volumes(cad)[0]).toBeCloseTo(16300.549995893118, 9)
+    expect([
+      both.brep.vertices.length,
+      both.brep.edges.length,
+      both.brep.faces.length,
+    ]).toEqual([16, 24, 11])
+  })
+
+  it("unites two swept rectangles crossing on one plane: their tops and bottoms one face each (i34)", () => {
+    const cad = console()
+    strip(cad, ["5,20", "15,15", "25,25", "35,20"], -2)
+    strip(cad, ["20,35", "25,25", "15,15", "20,5"], -60)
+    answer(cad, "UNION", "_ALL", "")
+    const [both] = solids(cad)
+    // MPDUMP 472.1176622417894, V32 E48 F18: each wall's piece measured to
+    // its own corners, not to where the marched curve's fit ends.
+    expect(volumes(cad)[0]).toBeCloseTo(472.1176622417894, 9)
+    expect([
+      both.brep.vertices.length,
+      both.brep.edges.length,
+      both.brep.faces.length,
+    ]).toEqual([32, 48, 18])
   })
 })
 

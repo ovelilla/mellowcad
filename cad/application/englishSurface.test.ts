@@ -1472,17 +1472,16 @@ describe("the engine's English surface", () => {
           submit(c, "BOX", "300,0,0", "350,50", "50", "INTERSECT", "ALL", "")
         )
         .do("UNION failed", (c) =>
+          // A rod through a ball's poles, which the kernel refuses (ssi/i36).
           submit(
             c,
-            "BOX",
+            "SPHERE",
             "0,0,0",
-            "100,100",
-            "100",
-            "CYLINDER",
-            "50,50,100",
             "50",
-            "_A",
-            "150,50,100",
+            "CYLINDER",
+            "30,0,-100",
+            "30",
+            "200",
             "UNION",
             "ALL",
             ""

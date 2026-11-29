@@ -2,7 +2,7 @@
 title: "Befehl VEREINIG (UNION) in AutoCAD"
 description: "So arbeitet AutoCADs VEREINIG (UNION, Alias VEE): 3D-Volumenkörper oder Regionen in einer Ebene vereinen, was er übergeht, warum er zwei braucht."
 figure: "Zwei Quader, die sich überlappen, mit VEREINIG zu einem Volumenkörper vereint: von Südosten gesehen, verdeckte Kanten entfernt."
-sourceHash: "9f1fe4dbaed2"
+sourceHash: "ed673e55d327"
 ---
 
 VEREINIG (UNION) vereint zwei oder mehr 3D-Volumenkörper zu einem Volumenkörper, oder zwei oder mehr Regionen, die in einer Ebene liegen, zu einer Region: Wo sie sich überlappen, zählt es einmal, und die Kanten im Inneren verschwinden. Er fragt nach Objekten, so vielen, wie Sie wollen, und die Eingabetaste vereint sie. Wie in AutoCAD 2027 wird eine vorher gewählte Auswahl verworfen und neu abgefragt, und alles, was weder ein Volumenkörper noch eine Region ist, wird übergangen. Volumenkörper und Regionen werden getrennt vereint: alle Volumenkörper zu einem, die Regionen Ebene für Ebene.
@@ -11,7 +11,7 @@ Das zuerst gewählte Objekt wird zum Ergebnis, mit seinem Layer und seiner Farbe
 
 ## Missing
 
-Flächen, die es hier nicht gibt. Einige Verschneidungen, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: ein Zylinder, der die Seitenflächen eines Quaders entlang dessen Kanten tangential berührt, gekrümmte Flächen, die teilweise aufeinanderliegen, und eine Verschneidung, die durch den Pol einer Kugel oder die Spitze eines Kegels verläuft. Diese werden abgelehnt, und die Volumenkörper bleiben, wie sie waren; ebenso ein Schnitt, der eine Kante tangential trifft, Flächen, die fast, aber nicht genau auf einer Fläche liegen, und ein sehr dünner Splitter zwischen einem Schnitt und einer Kante. Ein Zylinder, der entlang der Fläche eines Quaders liegt, wird zum richtigen Volumen vereint, aber mit einer Kante und einer Fläche weniger als bei AutoCAD. Es wird keine Volumenkörper-Historie geführt (SOLIDHIST, SHOWHISTORY).
+Flächen, die es hier nicht gibt. Einige Verschneidungen, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: zwei gekrümmte Flächen, die erst aufeinanderliegen und dann auseinanderlaufen, und eine Verschneidung, die durch den Pol einer Kugel oder die Spitze eines Kegels verläuft. Diese werden abgelehnt, und die Volumenkörper bleiben, wie sie waren; ebenso ein sehr dünner Splitter zwischen einem Schnitt und einer Kante. Ein Zylinder, der entlang der Fläche eines Quaders liegt, wird zum richtigen Volumen vereint, aber mit einer Kante und einer Fläche weniger als bei AutoCAD. Es wird keine Volumenkörper-Historie geführt (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

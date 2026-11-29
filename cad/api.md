@@ -5774,7 +5774,10 @@ export type RailCurve = {
  *   spline is the spline itself).
  * - `swept`: where a general sweep's `motion` carries the profile's `point`
  *   over its range (a side edge of SWEEP's along a spline: sweep/s83),
- *   exact where ACIS fits a NurbCurve to it.
+ *   exact where ACIS fits a NurbCurve to it; over `span` of the rail's
+ *   parameter, within the range, where a boolean cut it (the motion itself
+ *   is the face's: its range sets where the profile starts and the share of
+ *   its scale and twist, so a piece keeps it whole).
  */
 export type BrepCurve = {
     readonly kind: "line";
@@ -5798,6 +5801,10 @@ export type BrepCurve = {
     readonly kind: "swept";
     readonly motion: SweepMotion;
     readonly point: Vec3;
+    readonly span?: readonly [
+        number,
+        number
+    ];
 };
 
 // geometry/solids.ts

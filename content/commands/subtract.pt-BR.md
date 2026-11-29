@@ -3,7 +3,7 @@ title: "Comando SUBTRACT (SUBTRAIR) no AutoCAD"
 metaTitle: "Comando SUBTRACT no AutoCAD: subtrair sólidos"
 description: "Como funciona o SUBTRACT do AutoCAD em português, SUBTRAIR (alias SU): o que fica, Enter e o que se subtrai, sólidos 3D ou regiões. Experimente grátis."
 figure: "Um cilindro subtraído de uma caixa pelo SUBTRAIR, deixando um furo passante: primeiro a caixa, depois o cilindro."
-sourceHash: "d5467502a521"
+sourceHash: "8f1ad70f8de9"
 ---
 
 O SUBTRACT, SUBTRAIR no AutoCAD em português, subtrai sólidos 3D de outros sólidos, ou regiões de outras regiões do mesmo plano: um cilindro subtraído de uma caixa deixa um furo passante, e um círculo subtraído de um quadrado, um quadrado com um furo. Ele pergunta duas vezes. Primeiro diz <Message id="subtractFrom" /> e pede os objetos que ficam, até o Enter; depois diz <Message id="subtractWhat" /> e pede os objetos a subtrair, até outro Enter. Como no AutoCAD 2027, ele descarta o conjunto selecionado antes do comando e volta a pedi-lo.
@@ -12,7 +12,7 @@ Os sólidos do primeiro conjunto passam a ser um só, e cada sólido do segundo 
 
 ## Missing
 
-As superfícies, que aqui não existem. Alguns encontros que o MellowCAD ainda não consegue resolver, onde o AutoCAD combina os sólidos: um cilindro tangente às laterais de uma caixa ao longo das suas arestas, faces curvas que ficam em parte uma sobre a outra e um encontro que passa pelo polo de uma esfera ou pelo vértice de um cone. Eles são recusados, e os sólidos ficam como estavam; assim como um corte que toca uma aresta de forma tangente, faces quase, mas não de todo, sobre uma mesma superfície e uma lâmina muito fina entre um corte e uma aresta. Anterior logo depois do SUBTRAIR diz que não há conjunto de seleção anterior, onde o AutoCAD não encontra nenhum dos objetos apagados. O histórico do sólido não é guardado (SOLIDHIST, SHOWHISTORY).
+As superfícies, que aqui não existem. Alguns encontros que o MellowCAD ainda não consegue resolver, onde o AutoCAD combina os sólidos: duas faces curvas que seguem juntas e depois se afastam, e um encontro que passa pelo polo de uma esfera ou pelo vértice de um cone. Eles são recusados, e os sólidos ficam como estavam; assim como uma lâmina muito fina entre um corte e uma aresta. Anterior logo depois do SUBTRAIR diz que não há conjunto de seleção anterior, onde o AutoCAD não encontra nenhum dos objetos apagados. O histórico do sólido não é guardado (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

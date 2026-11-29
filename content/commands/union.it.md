@@ -2,7 +2,7 @@
 title: "Comando UNIONE (UNION) in AutoCAD"
 description: "Come funziona UNIONE (UNION, alias UNI) di AutoCAD: solidi 3D, o regioni in un piano, uniti in un solo oggetto, cosa ignora e perché ne chiede due. Provalo."
 figure: "Due parallelepipedi che si sovrappongono, uniti in un solo solido da UNIONE: visti da sud-est, con le linee nascoste rimosse."
-sourceHash: "9f1fe4dbaed2"
+sourceHash: "ed673e55d327"
 ---
 
 UNIONE (UNION) unisce due o più solidi 3D in un solo solido, o due o più regioni che giacciono in un piano in una sola regione: dove si sovrappongono conta una volta sola, e gli spigoli interni spariscono. Chiede oggetti, quanti ne vuoi, e Invio li combina. Come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo, e ciò che non è né un solido né una regione viene ignorato. Solidi e regioni vengono combinati separatamente: tutti i solidi in uno, le regioni piano per piano.
@@ -11,7 +11,7 @@ L'oggetto indicato per primo diventa il risultato, con il suo layer e colore, e 
 
 ## Missing
 
-Superfici, che qui non esistono. Alcuni incontri che MellowCAD non sa ancora risolvere, dove AutoCAD combina i solidi: un cilindro tangente ai lati di un parallelepipedo lungo i suoi spigoli, facce curve che giacciono in parte l'una sull'altra, e un incontro che passa per il polo di una sfera o per il vertice di un cono. Questi vengono rifiutati, e i solidi lasciati com'erano; così pure un taglio che incontra uno spigolo in modo tangente, facce quasi ma non del tutto su una stessa superficie, e una scheggia molto sottile tra un taglio e uno spigolo. Un cilindro appoggiato alla faccia di un parallelepipedo si unisce nel volume giusto, ma con uno spigolo e una faccia in meno di quelli di AutoCAD. Non viene conservata alcuna cronologia dei solidi (SOLIDHIST, SHOWHISTORY).
+Superfici, che qui non esistono. Alcuni incontri che MellowCAD non sa ancora risolvere, dove AutoCAD combina i solidi: due facce curve che corrono insieme e poi si separano, e un incontro che passa per il polo di una sfera o per il vertice di un cono. Questi vengono rifiutati, e i solidi lasciati com'erano; così pure una scheggia molto sottile tra un taglio e uno spigolo. Un cilindro appoggiato alla faccia di un parallelepipedo si unisce nel volume giusto, ma con uno spigolo e una faccia in meno di quelli di AutoCAD. Non viene conservata alcuna cronologia dei solidi (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

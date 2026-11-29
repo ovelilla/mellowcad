@@ -54,6 +54,7 @@ import {
   FaceDomain,
   boxOfPoints,
   planarFace,
+  sweptSpan,
   unsigned0,
   unsignedDomain,
 } from "./solids"
@@ -193,6 +194,10 @@ function piecesOf(
 
 /** The curve of an edge's stretch from `a` to `b` of its own parameter. */
 function stretchCurve(curve: BrepCurve, a: number, b: number): BrepCurve {
+  if (curve.kind === "swept") {
+    const [t0, t1] = sweptSpan(curve)
+    return a <= t0 && b >= t1 ? curve : { ...curve, span: [a, b] }
+  }
   if (curve.kind !== "spline") return curve
   const { start, end } = bsplineDomain(curve.curve)
   if (a <= start && b >= end) return curve
@@ -427,12 +432,28 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     s.faces.map(() => new Set<number>())
   )
   const same: [number, number][] = []
+  // Surfaces that are not one but on which two faces lie on each other (an
+  // extruded spline circle and a cylinder, ssi/i35): sorted as one surface,
+  // never merged, as ACIS keeps a face of each.
+  const lying = new Map<BrepSurface, Set<BrepSurface>>()
   a.faces.forEach((f, fi) => {
     b.faces.forEach((g, gi) => {
       const box = overlapOf(boxes[0][fi], boxes[1][gi], tolerance)
       if (!box) return
       if (sameSurface(f.surface, g.surface, tolerance)) {
         same.push([fi, gi])
+        return
+      }
+      if (facesCoincide(a, f, b, g, box, tolerance)) {
+        same.push([fi, gi])
+        for (const [x, y] of [
+          [f.surface, g.surface],
+          [g.surface, f.surface],
+        ]) {
+          const set = lying.get(x)
+          if (set) set.add(y)
+          else lying.set(x, new Set([y]))
+        }
         return
       }
       const meeting = surfacesMeet(f.surface, g.surface, box, tolerance)
@@ -612,8 +633,16 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
 
   // 5. Each patch sorted against the other solid and kept by the operation.
   const kept: { patch: Patch; flip: boolean }[] = []
+  const onOne = (x: BrepSurface, y: BrepSurface) =>
+    sameSurface(x, y, tolerance) || (lying.get(x)?.has(y) ?? false)
   for (const patch of patches) {
-    const where = placeOf(work, patch, solids[1 - patch.solid], tolerance)
+    const where = placeOf(
+      work,
+      patch,
+      solids[1 - patch.solid],
+      tolerance,
+      onOne
+    )
     const way = keeps(op, where, patch.solid === 0)
     if (way !== null) kept.push({ patch, flip: way === "reversed" })
   }
@@ -741,6 +770,67 @@ function facesMayMeet(
     }
   }
   return false
+}
+
+/** Kinds whose faces may lie on a face of another kind's surface. */
+const GENERAL = new Set<BrepSurface["kind"]>([
+  "extrusion",
+  "revolution",
+  "sweep",
+  "nurbs",
+])
+
+/** Points of each face's inside, past its edges, that must lie on the other's surface. */
+const COINCIDE_INSIDE = 3
+
+/**
+ * Whether two faces of surfaces that are not one lie on each other where
+ * their boxes overlap (an extruded spline circle and a cylinder: ssi/i35):
+ * every point of each there (`facePoints`: its edges, and a grid over it)
+ * on the other's surface, a few inside it. Its edges first, which tell most
+ * pairs apart at once; only where one is a general surface, which no closed
+ * form says is another.
+ */
+function facesCoincide(
+  a: Brep,
+  f: BrepFace,
+  b: Brep,
+  g: BrepFace,
+  box: Box3,
+  tolerance: number
+): boolean {
+  if (!GENERAL.has(f.surface.kind) && !GENERAL.has(g.surface.kind)) {
+    return false
+  }
+  const on = (s: BrepSurface, q: Vec3) =>
+    Math.abs(surfaceLevel(s, q).value) <= 10 * tolerance
+  for (const [solid, face, other] of [
+    [a, f, g],
+    [b, g, f],
+  ] as const) {
+    for (const loop of face.loops) {
+      for (const c of loop) {
+        const t = edgeTrace(solid, solid.edges[c.edge])
+        for (let i = 0; i <= 8; i++) {
+          const q = t.point(t.t0 + ((t.t1 - t.t0) * i) / 8)
+          if (inBox(q, box, tolerance) && !on(other.surface, q)) return false
+        }
+      }
+    }
+  }
+  for (const [solid, face, other] of [
+    [a, f, g],
+    [b, g, f],
+  ] as const) {
+    let inside = 0
+    for (const q of facePoints(solid, face, tolerance)) {
+      if (!inBox(q, box, tolerance)) continue
+      if (!on(other.surface, q)) return false
+      inside++
+    }
+    if (inside < COINCIDE_INSIDE) return false
+  }
+  return true
 }
 
 /** Two solids apart as one of two shells: B's indices after A's. */
@@ -983,10 +1073,14 @@ function walked(
         )
           continue
         const { tangent, chord } = leaving(work, u)
-        const turn: [number, number] = [
-          normalizeAngle(angleIn(n, ref, tangent) - back),
-          normalizeAngle(angleIn(n, ref, chord) - back),
-        ]
+        const byTangent = normalizeAngle(angleIn(n, ref, tangent) - back)
+        const byChord = normalizeAngle(angleIn(n, ref, chord) - back)
+        // Leaving back along the way it came (a cut tangent to the edge it
+        // ends on, ssi/i32's arc on the box's side) the tangent cannot say
+        // whether it turns right round to the left or not at all: the chord
+        // can.
+        const back0 = Math.min(byTangent, 2 * Math.PI - byTangent) <= 1e-6
+        const turn: [number, number] = [back0 ? byChord : byTangent, byChord]
         const better =
           Math.abs(turn[0] - bestTurn[0]) > 1e-9
             ? turn[0] > bestTurn[0]
@@ -1310,7 +1404,8 @@ function placeOf(
   work: Brep,
   patch: Patch,
   other: Brep,
-  tolerance: number
+  tolerance: number,
+  onOne: (a: BrepSurface, b: BrepSurface) => boolean
 ): Place {
   // A point where the solids only touch (two spheres, solid/s04) is on the
   // other's boundary yet not on a face of its surface: another is tried.
@@ -1319,7 +1414,7 @@ function placeOf(
     if (++tries > INSIDE_TRIES) break
     let on: Place | null = null
     for (const g of other.faces) {
-      if (!sameSurface(patch.surface, g.surface, tolerance)) continue
+      if (!onOne(patch.surface, g.surface)) continue
       const place: FacePlace = facePlace(other, g, q, tolerance)
       if (place === "outside") continue
       if (place === "boundary") break

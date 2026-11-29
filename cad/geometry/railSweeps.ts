@@ -17,6 +17,7 @@ import {
   bsplinePoint,
 } from "./nurbs"
 import type { Brep, RailCurve, SweepMotion, SweptCurve } from "./solids"
+import { gaussRule } from "./quadrature"
 import {
   PatchPeriods,
   SurfacePatch,
@@ -500,6 +501,35 @@ export function motionCloses(m: SweepMotion, tolerance: number): boolean {
   const t0 = railTangent(m.rail, a)
   const t1 = railTangent(m.rail, b)
   return length3(sub3(t0, t1)) <= 1e-9
+}
+
+/** Pieces each smooth stretch of the rail is cut into for {@link trajectoryRule}. */
+const TRAJECTORY_PARTS = 4
+
+/**
+ * A Gauss rule along the rail's parameter from `from` to `to`, its weights
+ * negative when it runs back, on each smooth piece of the rail: what a swept
+ * edge is integrated along on its exact trajectory, never on the spline
+ * {@link trajectoryCurve} draws (the walls beside it are measured exactly).
+ */
+export function trajectoryRule(
+  m: SweepMotion,
+  from: number,
+  to: number
+): { t: number; w: number }[] {
+  const way = to >= from ? 1 : -1
+  const breaks = railBreaks(m.rail, Math.min(from, to), Math.max(from, to))
+  const out: { t: number; w: number }[] = []
+  for (let k = 1; k < breaks.length; k++) {
+    for (const { t, w } of gaussRule(
+      breaks[k - 1],
+      breaks[k],
+      TRAJECTORY_PARTS
+    )) {
+      out.push({ t, w: w * way })
+    }
+  }
+  return out
 }
 
 /** Cubic pieces a trajectory is drawn by, at least, per smooth piece of its rail. */

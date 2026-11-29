@@ -372,16 +372,26 @@ describe("INTERSECT and SUBTRACT of solids", () => {
     }
   })
 
-  it("leaves the solids when it cannot combine them (union/s04's box and cylinder, ssi/i32)", () => {
+  it("leaves the solids when it cannot combine them (a rod through a ball's poles, ssi/i36)", () => {
     const cad = console()
-    // WHY this pair: the cylinder is tangent to the box's sides along its
-    // top edges, which the kernel refuses (modify.md, UNION's Missing);
-    // AutoCAD unites them (i32).
-    answer(cad, "BOX", "0,0,0", "10,10", "10")
-    answer(cad, "CYLINDER", "5,5,10", "5", "_A", "15,5,10")
+    // WHY this pair: their meeting runs through the ball's poles, which the
+    // kernel refuses (modify.md, UNION's Missing); AutoCAD intersects them.
+    answer(cad, "SPHERE", "0,0,0", "5")
+    answer(cad, "CYLINDER", "3,0,-10", "3", "20")
     expect(written(cad, "UNION", "ALL", "").at(-1)).toBe(
       "1 boolean operation(s) failed."
     )
     expect(solids(cad)).toHaveLength(2)
+  })
+
+  it("unites a cylinder tangent to a box's sides along its top edges (union/s04, ssi/i32)", () => {
+    const cad = console()
+    answer(cad, "BOX", "0,0,0", "10,10", "10")
+    answer(cad, "CYLINDER", "5,5,10", "5", "_A", "15,5,10")
+    answer(cad, "UNION", "ALL", "")
+    const [joined] = solids(cad)
+    // MPDUMP 1589.0486225480863, V11 E17 F9.
+    expect(brepVolume(joined.brep)).toBeCloseTo(1589.0486225480863, 9)
+    expect(joined.brep.faces).toHaveLength(9)
   })
 })

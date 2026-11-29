@@ -2,7 +2,7 @@
 title: "Befehl KLICKZIEHEN (PRESSPULL) in AutoCAD"
 description: "Wie KLICKZIEHEN (PRESSPULL) in AutoCAD drückt oder zieht, was Sie anklicken: ein geschlossenes Objekt, ein Bereich in Objekten, eine Fläche."
 figure: "Der Bereich zwischen einem Rechteck und einem Kreis um 8 nach unten gedrückt: eine Platte mit Loch, von Südosten im visuellen Stil Verdeckt gesehen."
-sourceHash: "b806d59060e1"
+sourceHash: "1f06a970bb0e"
 ---
 
 KLICKZIEHEN (PRESSPULL) extrudiert, was Sie anklicken: ein geschlossenes Objekt, einen Bereich, den Objekte um den Klick schließen, oder eine ebene Fläche eines 3D-Volumenkörpers. Klicken Sie, geben Sie dann die Höhe ein oder bewegen Sie den Cursor und klicken Sie: Eine positive Höhe zieht, eine negative drückt. Ein geschlossenes Objekt oder ein Bereich wird ein neuer Volumenkörper, den auch <Command id="EXTRUDE" /> erzeugen würde, und die Objekte bleiben; die Inseln eines Bereichs sind Löcher darin, wie in der Sitzung. Eine Fläche fügt ihr Prisma ihrem Volumenkörper hinzu oder nimmt es heraus: Die gezogene Oberseite eines Quaders macht ihn höher. Die Eingabeaufforderung kommt für den nächsten Klick wieder, bis die Eingabetaste gedrückt wird, und der ganze Durchlauf ist ein Schritt, den Rückgängig zurücknimmt.
@@ -17,7 +17,7 @@ Bei der Eingabeaufforderung der Höhe oder des Versatzabstands: Klicken Sie weit
 
 ## Missing
 
-Eine gekrümmte Fläche, die AutoCAD ebenfalls versetzt: Hier findet der Klick keine Fläche. Ein Versatz, dessen Nachbarflächen Kegel, Kugeln oder Tori sind, oder Ebenen und gekrümmte Flächen zusammen, oder der eine Fläche durch die gegenüberliegende drücken würde: Der Volumenkörper bleibt, wie er war. Die Bereiche, die IMPRINT und IMPLIEDFACE auf einer Fläche erzeugen, und Strg+Umschalttaste+E. Ein offenes Objekt, das AutoCAD zu einer Fläche extrudiert: Es gibt noch keine Flächen. Beim Ziehen zeigt die Vorschau das Prisma der Fläche oder den neuen Volumenkörper, nicht den Volumenkörper, wie er wird, und eine Fläche leuchtet nur mit Strg auf. Ein Bereich, der außerhalb der Ebene des BKS begrenzt ist, ist ungetestet.
+Die ebene Seite eines Sweep-Volumenkörpers (SWEEP), die abgelehnt wird. Eine gekrümmte Fläche, die AutoCAD ebenfalls versetzt: Hier findet der Klick keine Fläche. Ein Versatz, dessen Nachbarflächen Kegel, Kugeln oder Tori sind, oder Ebenen und gekrümmte Flächen zusammen, oder der eine Fläche durch die gegenüberliegende drücken würde: Der Volumenkörper bleibt, wie er war. Die Bereiche, die IMPRINT und IMPLIEDFACE auf einer Fläche erzeugen, und Strg+Umschalttaste+E. Ein offenes Objekt, das AutoCAD zu einer Fläche extrudiert: Es gibt noch keine Flächen. Beim Ziehen zeigt die Vorschau das Prisma der Fläche oder den neuen Volumenkörper, nicht den Volumenkörper, wie er wird, und eine Fläche leuchtet nur mit Strg auf. Ein Bereich, der außerhalb der Ebene des BKS begrenzt ist, ist ungetestet.
 
 ## Questions
 

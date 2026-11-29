@@ -23,6 +23,7 @@ import {
 } from "./faceDomains"
 import type {
   Brep,
+  BrepEdge,
   BrepFace,
   BrepLoop,
   BrepSurface,
@@ -392,6 +393,67 @@ function pinched(s: Curved, v: number, u: number): boolean {
   return length3(du) <= 1e-9 * Math.max(length3(dv), 1e-300)
 }
 
+/** Samples round a pole a leaving angle is first sought among. */
+const LEAVING_SAMPLES = 64
+
+/**
+ * The `u` a curve leaving the pole at `v` along `d` has there: where the
+ * surface's `out · ∂v`, the way off the pole, points along `d` (at a pinch
+ * `∂u` vanishes, so a point just off it is the pole plus `∂v` times the
+ * step). The best of samples round `near`, half a period each way, then the
+ * root of the sine between them and `d` about the pole's normal, by
+ * bisection: a cosine's peak pins it only to the root of the rounding, and
+ * that times a meridian's column was 1e-6 of a cap. Null where nothing
+ * points within a degree of it.
+ */
+function leavingAngle(
+  s: Curved,
+  v: number,
+  d: Vec3,
+  out: number,
+  near: number,
+  period: number | null
+): number | null {
+  const P = period ?? 2 * Math.PI
+  const way = (u: number) => normalize3(scale3(surfaceFrame(s, u, v).dv, out))
+  const normal = (() => {
+    const a = way(near)
+    const b = way(near + P / 4)
+    return a && b ? normalize3(cross3(a, b)) : null
+  })()
+  if (!normal) return null
+  const sine = (u: number) => {
+    const w = way(u)
+    return w ? dot3(cross3(w, d), normal) : 0
+  }
+  const cosine = (u: number) => {
+    const w = way(u)
+    return w ? dot3(w, d) : -2
+  }
+  const step = P / LEAVING_SAMPLES
+  let best = near
+  let bestFit = cosine(near)
+  for (let k = -LEAVING_SAMPLES / 2; k <= LEAVING_SAMPLES / 2; k++) {
+    const u = near + k * step
+    const f = cosine(u)
+    if (f > bestFit) {
+      best = u
+      bestFit = f
+    }
+  }
+  let a = best - step
+  let b = best + step
+  const fa = sine(a)
+  if (fa * sine(b) > 0) return null
+  for (let i = 0; i < POLE_STEPS; i++) {
+    const m = (a + b) / 2
+    if (sine(m) * fa > 0) a = m
+    else b = m
+  }
+  const u = (a + b) / 2
+  return cosine(u) >= Math.cos(Math.PI / 180) ? u : null
+}
+
 /** The face's poles: the ends of its `v` where the surface pinches, round a closed `u`. */
 function facePoles(s: Curved, domain: FaceDomain, periods: Periods): number[] {
   if (periods.u === null || periods.v !== null) return []
@@ -479,6 +541,23 @@ function followed(
   return followed(s, trace, m, mid, t, period, depth + 1)
 }
 
+/**
+ * The edge's trace with its ends on its vertices. WHY: a marched meeting's
+ * spline only comes within its fit of the corner it runs to (`FIT` in
+ * `surfaceMeetings.ts`), and a run read from its own end left the loop open
+ * in the face's parameters by that much, times the column integral there:
+ * two sweeps' walls crossing, a wall 6e-6 off (ssi/i34).
+ */
+function endsOnVertices(brep: Brep, e: BrepEdge, trace: EdgeTrace): EdgeTrace {
+  if (e.curve.kind !== "spline") return trace
+  const a = brep.vertices[e.start]
+  const b = brep.vertices[e.end]
+  return {
+    ...trace,
+    point: (t) => (t === trace.t0 ? a : t === trace.t1 ? b : trace.point(t)),
+  }
+}
+
 /** A stretch of an edge sampled in the face's parameters, a pole's angle taken from its neighbour. */
 function mapStretch(
   s: Curved,
@@ -494,7 +573,8 @@ function mapStretch(
   let prev: UV | undefined
   let prevT = from
   for (let i = 0; i <= n; i++) {
-    const t = from + ((to - from) * i) / n
+    // The last exactly `to`: the trace's end is its vertex there.
+    const t = i === n ? to : from + ((to - from) * i) / n
     const uv = prev
       ? followed(s, trace, prevT, prev, t, period, 0)
       : surfaceParams(s, trace.point(t))
@@ -509,6 +589,23 @@ function mapStretch(
   for (let i = 0; i < firstSound; i++) samples[i].u = samples[firstSound].u
   for (let i = 1; i < samples.length; i++) {
     if (pole[i]) samples[i].u = samples[i - 1].u
+  }
+  // An end on a pole: the angle it leaves the pole at, the limit of its `u`
+  // there, never its neighbour's. WHY: a meeting marched through a ball's
+  // pole turns its `u` fast near it, and the pole's run of the loop, from
+  // the neighbour's, left a sliver of the cap out (ssi/i36, 29 of 174).
+  const sign = to >= from ? 1 : -1
+  for (const [i, j, way] of [
+    [0, 1, sign],
+    [n, n - 1, -sign],
+  ] as const) {
+    if (!pole[i] || n === 0 || pole[j]) continue
+    const d = normalize3(scale3(trace.derivative(samples[i].t), way))
+    if (!d) continue
+    const out = Math.sign(samples[j].v - samples[i].v)
+    if (out === 0) continue
+    const u = leavingAngle(s, samples[i].v, d, out, samples[j].u, period)
+    if (u !== null) samples[i].u = u
   }
   const spread = (k: "u" | "v", size: number) =>
     samples.every((x) => Math.abs(x[k] - samples[0][k]) <= 1e-9 * size)
@@ -566,7 +663,7 @@ function mapLoops(
     for (const c of loop) {
       const e = brep.edges[c.edge]
       if (e.curve.kind === "point") continue
-      const trace = edgeTrace(brep, e)
+      const trace = endsOnVertices(brep, e, edgeTrace(brep, e))
       const from = c.reversed ? trace.t1 : trace.t0
       const to = c.reversed ? trace.t0 : trace.t1
       const cuts = [
@@ -1184,11 +1281,8 @@ export function faceSamples(
               }
               const s0 = sigmas[0]
               const s1 = sigmas[ts.length - 1]
-              for (const { t: sigma, w } of gaussRule(
-                s0,
-                s1,
-                g1 - g0 > 1 ? 1 : 2
-              )) {
+              const rule = gaussRule(s0, s1, g1 - g0 > 1 ? 1 : 2)
+              for (const { t: sigma, w } of rule) {
                 const t = tAt(sigma)
                 const relaxed = relaxedOnBoth(
                   s,

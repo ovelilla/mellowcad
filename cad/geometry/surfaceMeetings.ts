@@ -370,12 +370,27 @@ function gridSeeds(
   const pad = 0.02 * size + 10 * tolerance
   const rows = points.length
   const columns = points[0]?.length ?? 0
+  // A point is read within a step of the grid of the box: a sign changing
+  // between two points either side of a thin box (a plane's face, square to
+  // a sweep's rail) is a crossing inside it.
+  let step = 0
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < columns; j++) {
+      for (const [di, dj] of [
+        [1, 0],
+        [0, 1],
+      ]) {
+        const q = points[i + di]?.[j + dj]
+        if (q) step = Math.max(step, length3(sub3(q, points[i][j])))
+      }
+    }
+  }
   // Along a row each point is near the last: a sweep's or a NURBS's level is
   // found from the last one's parameters, row by row (afresh in thousands of
   // points it took seconds a face).
   const values: (number | null)[][] = points.map((row) => {
     const near = warmLevel(other, size / 8)
-    return row.map((p) => (inside(p, box, pad) ? near(p).value : null))
+    return row.map((p) => (inside(p, box, pad + step) ? near(p).value : null))
   })
   let leaf = 0
   const out: Vec3[] = []
@@ -700,6 +715,10 @@ export function marchedMeeting(
     // WHY refused: through a pole a face's parameters turn half round, which
     // a fitted curve that misses the pole by its fit cannot say (a rod
     // through a ball's poles, its volume wrong); a closed form passes it.
+    // Put on the curve as ACIS's vertex (ssi/i36), the cap still came out
+    // 9e-4 over: near the pole a point's place is only good to the double's
+    // rounding, and the rate of `u` along the curve there divides it by the
+    // distance squared.
     const poles = [...polesOf(a), ...polesOf(b)]
     const reach = Math.max(100 * tolerance, 1e-3 * size)
     if (poles.some((p) => distanceTo(done.points, p) <= reach)) {

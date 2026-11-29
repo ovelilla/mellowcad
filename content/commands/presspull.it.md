@@ -2,7 +2,7 @@
 title: "Comando PREMTRASC (PRESSPULL) in AutoCAD"
 description: "Come funziona PREMTRASC (PRESSPULL) di AutoCAD in italiano: un oggetto chiuso, un'area delimitata o la faccia di un solido, prompt per prompt. Provalo online."
 figure: "L'area tra un rettangolo e un cerchio premuta di 8 verso il basso: una piastra con un foro, vista da sud-est nello stile visivo Nascosto."
-sourceHash: "b806d59060e1"
+sourceHash: "1f06a970bb0e"
 ---
 
 PREMTRASC (PRESSPULL) estrude ciò che clicchi: un oggetto chiuso, un'area racchiusa da oggetti attorno al clic o una faccia piana di un solido 3D. Clicca, poi digita l'altezza oppure muovi il cursore e clicca: un'altezza positiva trascina, una negativa preme. Un oggetto chiuso o un'area diventa un nuovo solido, lo stesso che farebbe <Command id="EXTRUDE" />, e gli oggetti restano; le isole di un'area sono fori al suo interno, come nella sessione. Una faccia aggiunge il suo prisma al solido o lo toglie: la faccia superiore di un parallelepipedo, trascinata, lo rende più alto. La richiesta si ripresenta per il clic successivo fino a Invio, e l'intera serie è un solo passaggio di annullamento.
@@ -17,7 +17,7 @@ Alla richiesta dell'altezza, o della distanza di offset: continua a cliccare per
 
 ## Missing
 
-Una faccia curva, di cui AutoCAD esegue l'offset: qui il clic non trova alcuna faccia. Un offset le cui facce adiacenti sono coni, sfere o tori, oppure piani e facce curve insieme, o che spingerebbe una faccia attraverso quella opposta: il solido resta com'era. Le aree che IMPRINT e IMPLIEDFACE creano su una faccia, e Ctrl+Maiusc+E. Un oggetto aperto, che AutoCAD estrude in una superficie: le superfici non ci sono ancora. Durante il trascinamento l'anteprima mostra il prisma della faccia o il nuovo solido, non il solido come sarà, e una faccia si illumina solo con Ctrl. Un'area delimitata fuori dal piano dell'UCS non è stata verificata.
+La faccia piana di un solido ottenuto con lo sweep (SWEEP), che viene rifiutata. Una faccia curva, di cui AutoCAD esegue l'offset: qui il clic non trova alcuna faccia. Un offset le cui facce adiacenti sono coni, sfere o tori, oppure piani e facce curve insieme, o che spingerebbe una faccia attraverso quella opposta: il solido resta com'era. Le aree che IMPRINT e IMPLIEDFACE creano su una faccia, e Ctrl+Maiusc+E. Un oggetto aperto, che AutoCAD estrude in una superficie: le superfici non ci sono ancora. Durante il trascinamento l'anteprima mostra il prisma della faccia o il nuovo solido, non il solido come sarà, e una faccia si illumina solo con Ctrl. Un'area delimitata fuori dal piano dell'UCS non è stata verificata.
 
 ## Questions
 

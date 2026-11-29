@@ -223,6 +223,16 @@ export function brepFaceExtruded(
   const face = brep.faces[faceIndex]
   const n = face && planeNormal(face)
   if (!n) throw new SolidBooleanError("unsupported")
+  // WHY refused: a SWEEP's flat side is bounded by trajectories, which its
+  // profile draws as fitted splines: the prism's walls would stray from the
+  // sweep's by their fit, and the volume with them (3e-6, unwarned).
+  if (
+    face.loops.some((loop) =>
+      loop.some((c) => brep.edges[c.edge].curve.kind === "swept")
+    )
+  ) {
+    throw new SolidBooleanError("unsupported")
+  }
   const prism = extrusionBrep(faceProfile(brep, face), scale3(n, distance))
   if (!prism) throw new SolidBooleanError("unsupported")
   return brepBoolean(distance > 0 ? "union" : "subtract", brep, prism)

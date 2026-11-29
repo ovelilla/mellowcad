@@ -2,7 +2,7 @@
 title: "Polecenie ILOCZYN (INTERSECT) w AutoCADzie"
 description: "Jak działa ILOCZYN (INTERSECT) w AutoCADzie: z dwóch lub więcej brył 3D albo regionów w jednej płaszczyźnie zostaje tylko część wspólna, reszta znika."
 figure: "Prostopadłościan i nachodząca na niego kula, przecięte: ich część wspólna to kula z sześcioma płaskimi ścianami, widziana z południowego wschodu."
-sourceHash: "6839dc8753fc"
+sourceHash: "c2b022c76ee9"
 ---
 
 Polecenie ILOCZYN (INTERSECT) zachowuje tylko to, co dwie lub więcej brył 3D albo dwa lub więcej regionów w jednej płaszczyźnie mają wspólne, a resztę wymazuje: prostopadłościan i nachodząca na niego kula zostawiają kulę z płaskimi ścianami. Pyta o obiekty aż do Enter, tak jak polecenie <Command id="UNION" />, i pomija to, co nie jest ani bryłą, ani regionem. Jak w AutoCADzie 2027, zbiór wybrany przed poleceniem jest porzucany i pytanie o obiekty pada ponownie. Bryły i regiony są liczone osobno, regiony płaszczyzna po płaszczyźnie.
@@ -11,7 +11,7 @@ Obiekt wskazany jako pierwszy staje się wynikiem, z jego warstwą i kolorem, a 
 
 ## Missing
 
-Powierzchnie, których tutaj nie ma. Kilka układów brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: walec styczny do bocznych ścian prostopadłościanu wzdłuż jego krawędzi, zakrzywione ściany leżące częściowo jedna na drugiej oraz linia przecięcia przechodząca przez biegun kuli lub wierzchołek stożka. Są one odrzucane z komunikatem, że jedna operacja logiczna się nie powiodła, a bryły zostają bez zmian; tak samo cięcie, które styka się z krawędzią stycznie, ściany prawie, ale nie całkiem na jednej powierzchni, i bardzo cienki pasek między cięciem a krawędzią. Walec leżący wzdłuż ściany prostopadłościanu łączy się w prawidłową objętość, ale z jedną krawędzią i jedną ścianą mniej niż w AutoCADzie. Historia brył nie jest zachowywana (SOLIDHIST, SHOWHISTORY), a to, który obiekt zostaje przy wyborze krawędzią wybierającą lub zbiorem Poprzedni, nie jest sprawdzone.
+Powierzchnie, których tutaj nie ma. Kilka układów brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: dwie zakrzywione ściany, które biegną razem, a potem się rozchodzą, oraz linia przecięcia przechodząca przez biegun kuli lub wierzchołek stożka. Są one odrzucane z komunikatem, że jedna operacja logiczna się nie powiodła, a bryły zostają bez zmian; tak samo bardzo cienki pasek między cięciem a krawędzią. Walec leżący wzdłuż ściany prostopadłościanu łączy się w prawidłową objętość, ale z jedną krawędzią i jedną ścianą mniej niż w AutoCADzie. Historia brył nie jest zachowywana (SOLIDHIST, SHOWHISTORY), a to, który obiekt zostaje przy wyborze krawędzią wybierającą lub zbiorem Poprzedni, nie jest sprawdzone.
 
 ## Questions
 

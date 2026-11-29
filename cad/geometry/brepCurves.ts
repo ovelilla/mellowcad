@@ -98,8 +98,8 @@ export function curveTrace(
     }
     case "swept":
       return {
-        t0: c.motion.range[0],
-        t1: c.motion.range[1],
+        t0: (c.span ?? c.motion.range)[0],
+        t1: (c.span ?? c.motion.range)[1],
         angular: false,
         point: (t) => motionPoint(c.motion, c.point, t),
         derivative: (t) => motionVelocity(c.motion, c.point, t),

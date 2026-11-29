@@ -2,7 +2,7 @@
 title: "Commande SOUSTRACTION (SUBTRACT) dans AutoCAD"
 description: "Comment fonctionne SOUSTRACTION (SUBTRACT, alias SU) d'AutoCAD : les solides ou régions à garder, Entrée, puis ceux à soustraire, trous compris. Essayez-le."
 figure: "Un cylindre soustrait d'une boîte par SOUSTRACTION, ce qui la perce de part en part : la boîte sélectionnée d'abord, puis le cylindre."
-sourceHash: "d5467502a521"
+sourceHash: "8f1ad70f8de9"
 ---
 
 SOUSTRACTION (SUBTRACT) soustrait des solides 3D d'autres solides, ou des régions d'autres régions du même plan : un cylindre soustrait d'une boîte y laisse un trou traversant, un cercle soustrait d'un carré un carré troué. Elle demande deux fois. D'abord, elle dit <Message id="subtractFrom" /> et demande les objets à garder, jusqu'à Entrée ; puis <Message id="subtractWhat" />, et demande les objets à soustraire, jusqu'à une nouvelle Entrée. Comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé.
@@ -11,7 +11,7 @@ Les solides du premier jeu deviennent un seul solide, et chaque solide du second
 
 ## Missing
 
-Les surfaces, qui n'existent pas ici. Quelques rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : un cylindre tangent aux côtés d'une boîte le long de ses arêtes, des faces courbes qui reposent en partie l'une sur l'autre, et une rencontre qui passe par le pôle d'une sphère ou le sommet d'un cône. Ces cas sont refusés, et les solides restent tels qu'ils étaient ; de même pour une coupe qui touche une arête de façon tangente, des faces presque mais pas tout à fait sur une même surface, et une lamelle très fine entre une coupe et une arête. Précédent juste après SOUSTRACTION dit qu'il n'y a pas de jeu de sélection précédent, là où AutoCAD ne trouve aucun des objets effacés. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY).
+Les surfaces, qui n'existent pas ici. Quelques rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent, et une rencontre qui passe par le pôle d'une sphère ou le sommet d'un cône. Ces cas sont refusés, et les solides restent tels qu'ils étaient ; de même pour une lamelle très fine entre une coupe et une arête. Précédent juste après SOUSTRACTION dit qu'il n'y a pas de jeu de sélection précédent, là où AutoCAD ne trouve aucun des objets effacés. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

@@ -17,16 +17,18 @@ import {
   bsplineSegment,
   conicArcCurve,
 } from "./nurbs"
-import { MODEL_TOLERANCE, PlanarCurve } from "./planarCurves"
+import { MODEL_TOLERANCE, PlanarCurve, curveSweptArea } from "./planarCurves"
 import {
   motionCloses,
   motionPoint,
+  motionVelocity,
   railDomain,
   railSweepExtremes,
   sweptPoint,
   trajectoryCurve,
+  trajectoryRule,
 } from "./railSweeps"
-import { RegionFace, facesArea } from "./planarRegions"
+import { RegionFace } from "./planarRegions"
 import {
   NurbsSurface,
   isNurbsSurface,
@@ -85,7 +87,10 @@ export interface BrepEdge {
  *   spline is the spline itself).
  * - `swept`: where a general sweep's `motion` carries the profile's `point`
  *   over its range (a side edge of SWEEP's along a spline: sweep/s83),
- *   exact where ACIS fits a NurbCurve to it.
+ *   exact where ACIS fits a NurbCurve to it; over `span` of the rail's
+ *   parameter, within the range, where a boolean cut it (the motion itself
+ *   is the face's: its range sets where the profile starts and the share of
+ *   its scale and twist, so a piece keeps it whole).
  */
 export type BrepCurve =
   | { readonly kind: "line" }
@@ -108,7 +113,35 @@ export type BrepCurve =
       readonly kind: "swept"
       readonly motion: SweepMotion
       readonly point: Vec3
+      readonly span?: readonly [number, number]
     }
+
+/**
+ * A clamped spline whose ends are moved onto `a` and `b`. WHY: a marched
+ * meeting's spline only comes within its fit of the corners it runs between
+ * (`surfaceMeetings.ts`), and a plane's region closed by it is measured by
+ * Green round its loops: open by that much, a slice's cap far from the
+ * origin came out 6e-7 short (a twisted sweep cut across).
+ */
+function endsOnPoints(curve: BSplineCurve, a: Vec3, b: Vec3): BSplineCurve {
+  const { degree, knots, controlPoints } = curve
+  const n = knots.length
+  const clamped =
+    knots.slice(0, degree + 1).every((k) => k === knots[0]) &&
+    knots.slice(n - degree - 1).every((k) => k === knots[n - 1])
+  if (!clamped || controlPoints.length < 2) return curve
+  const points = [...controlPoints]
+  points[0] = a
+  points[points.length - 1] = b
+  return { ...curve, controlPoints: points }
+}
+
+/** The stretch of the rail's parameter a swept edge runs: its span, or its motion's whole range. */
+export function sweptSpan(
+  c: Extract<BrepCurve, { kind: "swept" }>
+): readonly [number, number] {
+  return c.span ?? c.motion.range
+}
 
 /** A face's use of an edge: along it, or against it when `reversed`. */
 export interface Coedge {
@@ -687,7 +720,7 @@ export function brepMapped(
       case "spline":
         return { kind: "spline", curve: splineMapped(c.curve, at) }
       case "swept":
-        return { kind: "swept", motion: motion(c.motion), point: at(c.point) }
+        return { ...c, motion: motion(c.motion), point: at(c.point) }
     }
   }
   const vector = (v: Vec3) => unsigned0(scale3(direction(v), scale))
@@ -911,17 +944,20 @@ export function planarFace(
         const nurbs =
           curve.kind === "spline"
             ? curve.curve
-            : trajectoryCurve(
-                curve.motion,
-                curve.point,
-                curve.motion.range[0],
-                curve.motion.range[1]
-              )
+            : trajectoryCurve(curve.motion, curve.point, ...sweptSpan(curve))
         const { start: lo, end: hi } = bsplineDomain(nurbs)
-        const flatCurve = splineMapped(nurbs, (p) => ({
+        const mapped = splineMapped(nurbs, (p) => ({
           ...flat(p),
           z: 0,
         }))
+        const flatCurve =
+          curve.kind === "spline"
+            ? endsOnPoints(
+                mapped,
+                { ...flat(brep.vertices[start]), z: 0 },
+                { ...flat(brep.vertices[end]), z: 0 }
+              )
+            : mapped
         return coedge.reversed
           ? { kind: "spline", curve: flatCurve, from: hi, to: lo }
           : { kind: "spline", curve: flatCurve, from: lo, to: hi }
@@ -1026,6 +1062,40 @@ export function loopHeights(
 }
 
 /**
+ * A plane face's area by Green, its swept edges along their exact
+ * trajectories (`trajectoryRule`), the rest as `planarFace` draws them:
+ * that draws a swept edge as a spline near it, and the walls beside the face
+ * are measured on the trajectory itself.
+ */
+function planeFaceArea(
+  brep: Brep,
+  face: BrepFace,
+  flat: PlanarFace,
+  about: Vec3
+): number {
+  let area = 0
+  face.loops.forEach((loop, i) =>
+    loop.forEach((coedge, j) => {
+      const c = brep.edges[coedge.edge].curve
+      if (c.kind !== "swept") {
+        area += curveSweptArea(flat.face.loops[i][j])
+        return
+      }
+      const [t0, t1] = sweptSpan(c)
+      const [from, to] = coedge.reversed ? [t1, t0] : [t0, t1]
+      for (const { t, w } of trajectoryRule(c.motion, from, to)) {
+        const d = sub3(motionPoint(c.motion, c.point, t), about)
+        const v = motionVelocity(c.motion, c.point, t)
+        const x = dot3(d, flat.axes.x)
+        const y = dot3(d, flat.axes.y)
+        area += ((x * dot3(v, flat.axes.y) - y * dot3(v, flat.axes.x)) / 2) * w
+      }
+    })
+  )
+  return area
+}
+
+/**
  * A face's area and its flux `∫ (x − about) · n dA` (three times the volume
  * it bounds with `about`): a plane's by its region, a cylinder's or cone's
  * between its loops' heights in closed form.
@@ -1048,7 +1118,7 @@ function faceMeasures(
       return { area: 0, flux: 0 }
     case "plane": {
       const flat = planarFace(brep, face, about)
-      const area = facesArea([flat.face])
+      const area = planeFaceArea(brep, face, flat, about)
       return { area, flux: flat.elevation * area }
     }
     case "cylinder": {
@@ -1214,7 +1284,7 @@ function measuredBrepBox(brep: Brep): Box3 | null {
       continue
     }
     if (c.kind === "swept") {
-      const [a, b] = c.motion.range
+      const [a, b] = sweptSpan(c)
       points.push(
         ...curveExtremes((t) => motionPoint(c.motion, c.point, t), a, b)
       )
@@ -1927,7 +1997,7 @@ function onSurface(s: BrepSurface, p: Vec3, tolerance: number): boolean {
 function onCurve(c: BrepCurve, p: Vec3, tolerance: number): boolean {
   if (c.kind === "line" || c.kind === "point") return true
   if (c.kind === "swept") {
-    return [c.motion.range[0], c.motion.range[1]].some(
+    return sweptSpan(c).some(
       (t) => length3(sub3(motionPoint(c.motion, c.point, t), p)) <= tolerance
     )
   }
@@ -2003,7 +2073,15 @@ export function brepIsClosed(brep: Brep): boolean {
       }
       case "swept": {
         if (!isMotion(c.motion) || !isFinitePoint(c.point)) return false
-        const [t0, t1] = c.motion.range
+        const [t0, t1] = sweptSpan(c)
+        const [r0, r1] = c.motion.range
+        if (
+          t0 === t1 ||
+          Math.min(t0, t1) < Math.min(r0, r1) - 1e-9 ||
+          Math.max(t0, t1) > Math.max(r0, r1) + 1e-9
+        ) {
+          return false
+        }
         const near = (p: Vec3, t: number) =>
           length3(sub3(motionPoint(c.motion, c.point, t), p)) <= tolerance
         if (!near(a, t0) || !near(b, t1)) return false
