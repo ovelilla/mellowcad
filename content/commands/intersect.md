@@ -4,7 +4,7 @@ metaTitle: "INTERSECT in AutoCAD: keep what solids share"
 description: "How AutoCAD's INTERSECT (IN) works: two or more 3D solids, or regions in one plane, cut down to what they all share, the rest erased. Try it free online."
 figure: "A box and a sphere that overlaps it, intersected: what they share is a ball with six flat faces, seen from the south-east."
 related: ["UNION", "SUBTRACT", "SLICE", "REGION"]
-coverage: "895b786600ba"
+coverage: "096d9e031e04"
 ---
 
 INTERSECT keeps only what two or more 3D solids have in common, or two or more regions in one plane, and erases the rest: a box and a sphere that overlaps it leave a ball with flat faces. It asks for objects until Enter, as <Command id="UNION" /> does, and passes over what is neither a solid nor a region. As in AutoCAD 2027, a set selected before it is dropped and asked for again. Solids and regions are worked out apart, the regions plane by plane.
@@ -13,7 +13,7 @@ The object picked first becomes the result, with its layer and colour, and the o
 
 ## Missing
 
-Surfaces, which do not exist here. Curved faces that meet along a curve MellowCAD has no exact form for yet: cylinders, cones, spheres or tori whose axes neither coincide nor run parallel (two cylinders may also cross); a cone with anything but a plane or a solid on its axis; a torus or a revolved solid with a plane neither square to its axis nor through it, or with a solid off its axis; an extruded solid with anything but a plane or a face extruded its way. These are refused with a message that one boolean operation failed, and the solids left as they were; so are a cut that meets an edge tangentially, faces almost but not quite on one surface, and a very thin sliver between a cut and an edge. A cylinder lying along a box's face unites into the right volume, but with one edge and one face fewer than AutoCAD's. No solid history is kept (SOLIDHIST, SHOWHISTORY), and which object a Fence or Previous keeps is unverified.
+Surfaces, which do not exist here. A few meetings MellowCAD cannot work out yet, where AutoCAD combines the solids: a cylinder tangent to a box's sides along its edges, curved faces that lie partly on each other, and a meeting that passes through a sphere's pole or a cone's tip. These are refused with a message that one boolean operation failed, and the solids left as they were; so are a cut that meets an edge tangentially, faces almost but not quite on one surface, and a very thin sliver between a cut and an edge. A cylinder lying along a box's face unites into the right volume, but with one edge and one face fewer than AutoCAD's. No solid history is kept (SOLIDHIST, SHOWHISTORY), and which object a Fence or Previous keeps is unverified.
 
 ## Questions
 

@@ -2,7 +2,7 @@
 title: "Příkaz SJEDNOCENÍ (UNION) v AutoCADu"
 description: "Jak v AutoCADu sjednotit 3D tělesa nebo oblasti v jedné rovině příkazem SJEDNOCENÍ (UNION, zkratka SJE), co přeskočí a proč chce dva objekty."
 figure: "Dva kvádry, které se překrývají, sjednocené příkazem SJEDNOCENÍ do jednoho tělesa: pohled od jihovýchodu, se skrytými čarami odstraněnými."
-sourceHash: "be43813a7dee"
+sourceHash: "9f1fe4dbaed2"
 ---
 
 Příkaz SJEDNOCENÍ (UNION) spojí dvě nebo více 3D těles do jednoho tělesa, nebo dvě nebo více oblastí ležících v jedné rovině do jedné oblasti: společná část se počítá jednou a hrany uvnitř zmizí. Ptá se na libovolný počet objektů a Enter je sjednotí. Jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu, a co není těleso ani oblast, se přeskočí. Tělesa a oblasti se sjednocují zvlášť: všechna tělesa do jednoho, oblasti rovinu po rovině.
@@ -11,7 +11,7 @@ Objekt vybraný jako první se stane výsledkem, se svou hladinou a barvou, a os
 
 ## Missing
 
-Povrchy, které zde nejsou. Zakřivené plochy, které se protínají podél křivky, pro kterou MellowCAD zatím nemá přesný tvar: válce, kužely, koule nebo anuloidy, jejichž osy ani nesplývají, ani nejsou rovnoběžné (dva válce se také mohou křížit); kužel s čímkoli jiným než rovinou nebo tělesem na jeho ose; anuloid nebo rotační těleso s rovinou, která není kolmá k ose ani jí neprochází, nebo s tělesem mimo osu; vysunuté těleso s čímkoli jiným než rovinou nebo plochou vysunutou stejným směrem. Ty se odmítnou a tělesa zůstanou beze změny; stejně tak řez, který se hrany dotkne tečně, plochy ležící téměř, ale ne úplně, na jednom povrchu a velmi tenký pásek mezi řezem a hranou. Válec ležící podél plochy kvádru se sjednotí do správného objemu, ale s jednou hranou a jednou plochou méně než v AutoCADu. Historie těles se neuchovává (SOLIDHIST, SHOWHISTORY).
+Povrchy, které zde nejsou. Několik případů setkání těles, které MellowCAD zatím neumí spočítat, ačkoli AutoCAD s nimi operaci provede: válec tečný k bočním plochám kvádru podél jeho hran, zakřivené plochy ležící částečně jedna na druhé a průsečnice procházející pólem koule nebo vrcholem kužele. Ty se odmítnou a tělesa zůstanou beze změny; stejně tak řez, který se hrany dotkne tečně, plochy ležící téměř, ale ne úplně, na jednom povrchu a velmi tenký pásek mezi řezem a hranou. Válec ležící podél plochy kvádru se sjednotí do správného objemu, ale s jednou hranou a jednou plochou méně než v AutoCADu. Historie těles se neuchovává (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

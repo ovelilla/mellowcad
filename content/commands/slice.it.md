@@ -2,7 +2,7 @@
 title: "Comando TRANCIA (SLICE) in AutoCAD"
 description: "Come funziona TRANCIA (SLICE, alias TC) di AutoCAD: i solidi, un piano da due punti, 3punti, un oggetto o l'UCS, poi il lato da conservare. Provalo."
 figure: "Un cilindro tagliato lungo il suo asse da due punti, con la metà dal lato indicato conservata: visto da sud-est."
-sourceHash: "07b1512fb042"
+sourceHash: "17eb9edb0355"
 ---
 
 TRANCIA (SLICE) taglia solidi 3D con un piano e conserva la parte da un lato, o entrambe le parti come due solidi. Chiede i solidi da tagliare, fino a Invio: come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo, e ciò che non è un solido viene ignorato. Poi il piano: per impostazione predefinita indichi due punti, e il piano è verticale e passa per essi, perpendicolare al piano XY dell'UCS; le opzioni lo definiscono in un altro modo. Infine un punto dal lato da conservare, oppure Invio per conservarli entrambi.
@@ -49,7 +49,7 @@ Alla richiesta del lato, di cui è il valore predefinito, quindi Invio lo scegli
 
 ## Missing
 
-Superfici, come piano di taglio e come oggetti da tagliare, e mesh. Una polilinea 3D piana come oggetto del piano, che AutoCAD accetta. Un toro o un solido di rivoluzione tagliato né perpendicolarmente al suo asse né lungo di esso, e gli altri tagli per i quali MellowCAD non ha ancora una forma esatta, che segnalano il fallimento di un'operazione booleana.
+Superfici, come piano di taglio e come oggetti da tagliare, e mesh. Una polilinea 3D piana come oggetto del piano, che AutoCAD accetta. I tagli che anche <Command id="UNION" /> non sa ancora risolvere, che segnalano il fallimento di un'operazione booleana.
 
 ## Questions
 

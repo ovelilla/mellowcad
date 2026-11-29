@@ -3,7 +3,7 @@ title: "Unión de sólidos en AutoCAD: UNION"
 metaTitle: "Unión de sólidos en AutoCAD: comando UNION"
 description: "Cómo funciona UNION (alias UNI) de AutoCAD en español: sólidos 3D, o regiones de un mismo plano, unidos en un solo objeto, y por qué pide dos. Pruébalo gratis."
 figure: "Dos prismas rectangulares que se solapan, unidos en un solo sólido con UNION: vistos desde el sudeste, sin las líneas ocultas."
-sourceHash: "be43813a7dee"
+sourceHash: "9f1fe4dbaed2"
 ---
 
 UNION une dos o más sólidos 3D en un solo sólido, o dos o más regiones de un mismo plano en una sola región: lo que se solapa cuenta una vez, y las aristas interiores desaparecen. Pide objetos, tantos como quieras, e Intro los une. Como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo, y pasa por alto lo que no es un sólido ni una región. Los sólidos y las regiones se unen por separado: todos los sólidos en uno, y las regiones, plano a plano.
@@ -12,7 +12,7 @@ El objeto designado primero pasa a ser el resultado, con su capa y su color, y l
 
 ## Missing
 
-Las superficies, que aquí no existen. Las caras curvas que se cortan en una curva para la que MellowCAD aún no tiene una forma exacta: cilindros, conos, esferas o toroides cuyos ejes ni coinciden ni son paralelos (dos cilindros también pueden cortarse); un cono con algo que no sea un plano o un sólido sobre su eje; un toroide o un sólido de revolución con un plano que ni es perpendicular a su eje ni pasa por él, o con un sólido fuera de su eje; un sólido extruido con algo que no sea un plano o una cara extruida en su dirección. Se rechazan, y los sólidos se quedan como estaban; igual que un corte que toca una arista de forma tangente, unas caras casi pero no del todo sobre una misma superficie y una lámina muy fina entre un corte y una arista. Un cilindro apoyado a lo largo de una cara de un prisma se une con el volumen correcto, pero con una arista y una cara menos que en AutoCAD. No se guarda el historial del sólido (SOLIDHIST, SHOWHISTORY).
+Las superficies, que aquí no existen. Algunos encuentros que MellowCAD aún no sabe resolver, donde AutoCAD combina los sólidos: un cilindro tangente a los lados de un prisma a lo largo de sus aristas, unas caras curvas que quedan en parte una sobre otra y un encuentro que pasa por el polo de una esfera o el vértice de un cono. Se rechazan, y los sólidos se quedan como estaban; igual que un corte que toca una arista de forma tangente, unas caras casi pero no del todo sobre una misma superficie y una lámina muy fina entre un corte y una arista. Un cilindro apoyado a lo largo de una cara de un prisma se une con el volumen correcto, pero con una arista y una cara menos que en AutoCAD. No se guarda el historial del sólido (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

@@ -2,7 +2,7 @@
 title: "Commande INTERSECT dans AutoCAD"
 description: "Comment fonctionne INTERSECT (alias IR) d'AutoCAD en français : des solides 3D, ou des régions d'un plan, réduits à ce qu'ils partagent. Essayez-le en ligne."
 figure: "Une boîte et une sphère qui la déborde, intersectées : ce qu'elles partagent est une boule à six faces planes, vue du sud-est."
-sourceHash: "c8ea61c0525d"
+sourceHash: "6839dc8753fc"
 ---
 
 INTERSECT ne garde que ce que deux solides 3D ou plus ont en commun, ou deux régions ou plus dans un même plan, et efface le reste : une boîte et une sphère qui la déborde laissent une boule aux faces planes. Elle demande des objets jusqu'à Entrée, comme <Command id="UNION" />, et ignore ce qui n'est ni un solide ni une région. Comme dans AutoCAD 2027, un jeu sélectionné avant elle est abandonné et redemandé. Les solides et les régions sont calculés à part, les régions plan par plan.
@@ -11,7 +11,7 @@ L'objet sélectionné en premier devient le résultat, avec son calque et sa cou
 
 ## Missing
 
-Les surfaces, qui n'existent pas ici. Les faces courbes qui se coupent selon une courbe dont MellowCAD n'a pas encore de forme exacte : cylindres, cônes, sphères ou tores dont les axes ne sont ni confondus ni parallèles (deux cylindres peuvent aussi se croiser) ; un cône avec autre chose qu'un plan ou un solide sur son axe ; un tore ou un solide de révolution avec un plan ni perpendiculaire à son axe ni passant par lui, ou avec un solide hors de son axe ; un solide extrudé avec autre chose qu'un plan ou une face extrudée dans sa direction. Ces cas sont refusés avec un message disant qu'une opération booléenne a échoué, et les solides restent tels quels ; de même une coupe qui touche une arête de façon tangente, des faces presque mais pas tout à fait sur une même surface, et une lamelle très fine entre une coupe et une arête. Un cylindre couché le long d'une face d'une boîte s'unit avec le bon volume, mais avec une arête et une face de moins que dans AutoCAD. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY), et l'objet que gardent Trajet ou Précédent n'est pas vérifié.
+Les surfaces, qui n'existent pas ici. Quelques rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : un cylindre tangent aux côtés d'une boîte le long de ses arêtes, des faces courbes qui reposent en partie l'une sur l'autre, et une rencontre qui passe par le pôle d'une sphère ou le sommet d'un cône. Ces cas sont refusés avec un message disant qu'une opération booléenne a échoué, et les solides restent tels quels ; de même une coupe qui touche une arête de façon tangente, des faces presque mais pas tout à fait sur une même surface, et une lamelle très fine entre une coupe et une arête. Un cylindre couché le long d'une face d'une boîte s'unit avec le bon volume, mais avec une arête et une face de moins que dans AutoCAD. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY), et l'objet que gardent Trajet ou Précédent n'est pas vérifié.
 
 ## Questions
 

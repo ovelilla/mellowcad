@@ -2,7 +2,7 @@
 title: "Befehl QUERSCHNITT (SECTION) in AutoCAD"
 description: "Wie QUERSCHNITT (SECTION, Alias QU) in AutoCAD eine Region erzeugt, wo eine Ebene 3D-Volumenkörper schneidet: 3 Punkte, Objekt, Zaxis, Ansicht, XY, YZ, ZX."
 figure: "Ein Block mit einem Loch hindurch, von der ZX-Ebene durch die Mitte des Lochs geschnitten: QUERSCHNITT erzeugt das Profil, nach vorn herausgeschoben, zwei Rechtecke mit der Lücke des Lochs dazwischen."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 QUERSCHNITT (SECTION) erzeugt einen Querschnitt von 3D-Volumenkörpern: eine Region dort, wo eine Ebene jeden schneidet, und die Volumenkörper bleiben, wie sie waren. Der Befehl fragt bis zur Eingabetaste nach den Volumenkörpern: Wie in AutoCAD 2027 wird eine vorher gewählte Menge verworfen und erneut abgefragt, was kein Volumenkörper ist, wird übergangen, und eine Menge ohne Volumenkörper ergibt <Message id="noSolidsSelected" />. Dann folgt die Ebene: Standardmäßig geben Sie drei Punkte darauf an, und die Optionen legen sie auf andere Weise fest, wie bei <Command id="SLICE" />.
@@ -41,7 +41,7 @@ Drei Punkte auf der Ebene, die dann beliebig geneigt sein darf. Das ist die Vorg
 
 ## Missing
 
-Flächen und Netze, die MellowCAD nicht hat. Eine ebene 3D-Polylinie als Objekt der Ebene, die AutoCAD annimmt. Die Schnitte, für die MellowCAD noch keine exakte Form hat, wie bei <Command id="SLICE" />, die melden, dass eine boolesche Operation fehlgeschlagen ist. SECTIONPLANE und der Live-Schnitt, die das Menüband von AutoCAD anstelle von QUERSCHNITT anbietet: Hier wird QUERSCHNITT eingegeben.
+Flächen und Netze, die MellowCAD nicht hat. Eine ebene 3D-Polylinie als Objekt der Ebene, die AutoCAD annimmt. Die Schnitte, die <Command id="SLICE" /> noch nicht berechnen kann; sie melden, dass eine boolesche Operation fehlgeschlagen ist. SECTIONPLANE und der Live-Schnitt, die das Menüband von AutoCAD anstelle von QUERSCHNITT anbietet: Hier wird QUERSCHNITT eingegeben.
 
 ## Questions
 

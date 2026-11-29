@@ -2,7 +2,7 @@
 title: "Commande SECTION (SLICE) dans AutoCAD"
 description: "Comment SECTION (SLICE, alias SE) d'AutoCAD coupe des solides 3D par un plan : deux points, 3points, un objet ou le SCU, puis le côté à garder. Essayez-le."
 figure: "Un cylindre coupé par son axe avec deux points, la moitié du côté désigné gardée : vu du sud-est."
-sourceHash: "07b1512fb042"
+sourceHash: "17eb9edb0355"
 ---
 
 SECTION (SLICE) coupe des solides 3D par un plan et garde la partie située d'un côté, ou les deux parties sous forme de deux solides. Elle demande les solides à couper, jusqu'à Entrée : comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé, et ce qui n'est pas un solide est ignoré. Puis le plan : par défaut, vous indiquez deux points, et il se dresse à la verticale en passant par eux, perpendiculaire au plan XY du SCU ; les options le donnent autrement. Enfin, un point du côté à garder, ou Entrée pour garder les deux.
@@ -49,7 +49,7 @@ Trois points sur le plan, qui peut alors s'incliner dans n'importe quelle direct
 
 ## Missing
 
-Les surfaces, comme plan de coupe et comme objets à couper, et les maillages. Une polyligne 3D plane comme objet du plan, qu'AutoCAD accepte. Un tore ou un solide de révolution coupé ni perpendiculairement à son axe ni le long de celui-ci, et les autres coupes pour lesquelles MellowCAD n'a pas encore de forme exacte, qui disent qu'une opération booléenne a échoué.
+Les surfaces, comme plan de coupe et comme objets à couper, et les maillages. Une polyligne 3D plane comme objet du plan, qu'AutoCAD accepte. Les coupes que <Command id="UNION" /> ne sait pas encore résoudre non plus, qui disent qu'une opération booléenne a échoué.
 
 ## Questions
 

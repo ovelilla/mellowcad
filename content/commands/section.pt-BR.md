@@ -3,7 +3,7 @@ title: "Comando SECTION (CORTE) no AutoCAD 3D"
 metaTitle: "SECTION (CORTE) no AutoCAD: seção de sólidos 3D"
 description: "Como o SECTION, CORTE (alias SECAO) no AutoCAD em português, faz a seção de sólidos 3D numa região: 3 pontos, Objeto, Eixo Z, Vista, XY, YZ e ZX. Teste grátis."
 figure: "Um bloco com um furo passante, cortado pelo plano ZX que passa pelo centro do furo: o CORTE faz o perfil, levado para a frente, dois retângulos com o vão do furo entre eles."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 O SECTION, CORTE no AutoCAD em português, faz uma seção transversal de sólidos 3D: uma região onde um plano corta cada um, e os sólidos ficam como estavam. Ele pede os sólidos, até o Enter: como no AutoCAD 2027, uma seleção feita antes dele é descartada e pedida de novo, o que não é sólido é ignorado, e uma seleção sem nenhum sólido diz <Message id="noSolidsSelected" />. Depois, o plano: por padrão você dá três pontos nele, e as opções o dão de outro jeito, como no <Command id="SLICE" />.
@@ -42,7 +42,7 @@ Três pontos no plano, que então pode se inclinar para qualquer lado. É o padr
 
 ## Missing
 
-Superfícies e malhas, que o MellowCAD não tem. Uma polilinha 3D plana como objeto do plano, que o AutoCAD aceita. Os cortes para os quais o MellowCAD ainda não tem forma exata, como no <Command id="SLICE" />, que dizem que uma operação booleana falhou. O SECTIONPLANE e o corte automático, que a faixa de opções do AutoCAD oferece no lugar do SECTION: aqui o CORTE é digitado.
+Superfícies e malhas, que o MellowCAD não tem. Uma polilinha 3D plana como objeto do plano, que o AutoCAD aceita. Os cortes que o <Command id="SLICE" /> ainda não consegue resolver, que dizem que uma operação booleana falhou. O SECTIONPLANE e o corte automático, que a faixa de opções do AutoCAD oferece no lugar do SECTION: aqui o CORTE é digitado.
 
 ## Questions
 

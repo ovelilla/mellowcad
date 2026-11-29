@@ -3,7 +3,7 @@ title: "AutoCAD の SECTION[断面]コマンド"
 metaTitle: "AutoCAD 断面(SECTION)で 3D ソリッドの断面を作る"
 description: "AutoCAD の SECTION[断面](SEC)で平面と 3D ソリッドの交わりからリージョンを作る手順を解説。3 点、オブジェクト、Z 軸、ビュー、XY、YZ、ZX。オンラインで無料で試せます。"
 figure: "穴の貫通したブロックを、穴の中心を通る ZX 平面で切断。SECTION で作成した断面を手前に移動すると、穴の隙間を挟んだ 2 つの長方形になります。"
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 SECTION[断面]コマンドは、3D ソリッドの断面を作成します。平面が各ソリッドを切る位置にリージョンを作り、ソリッドはそのまま残します。[Enter]を押すまでソリッドを尋ねます。AutoCAD 2027 と同様に、実行前に選択されていた選択セットは破棄されて改めて尋ねられ、ソリッド以外のものは無視され、ソリッドを含まない選択セットでは <Message id="noSolidsSelected" /> と表示されます。次に平面を指定します。既定では平面上の 3 点を指定し、<Command id="SLICE" /> と同様に、オプションで別の方法でも指定できます。
@@ -42,7 +42,7 @@ SECTION[断面]コマンドは、3D ソリッドの断面を作成します。�
 
 ## Missing
 
-MellowCAD にはサーフェスとメッシュがありません。AutoCAD では平面を定義するオブジェクトとして使える平らな 3D ポリラインも使えません。<Command id="SLICE" /> と同様に、MellowCAD がまだ厳密な形を持たない切断では、ブール演算が 1 つ失敗したと表示されます。AutoCAD のリボンで SECTION の代わりに表示される SECTIONPLANE とライブ断面もありません。ここでは SECTION を入力して実行します。
+MellowCAD にはサーフェスとメッシュがありません。AutoCAD では平面を定義するオブジェクトとして使える平らな 3D ポリラインも使えません。<Command id="SLICE" /> がまだ計算できない切断では、ブール演算が 1 つ失敗したと表示されます。AutoCAD のリボンで SECTION の代わりに表示される SECTIONPLANE とライブ断面もありません。ここでは SECTION を入力して実行します。
 
 ## Questions
 

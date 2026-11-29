@@ -2,7 +2,7 @@
 title: "Příkaz PRŮŘEZ (SECTION) v AutoCADu"
 description: "Jak příkaz PRŮŘEZ (SECTION, zkratka PRU) v AutoCADu vytvoří oblast tam, kde rovina protíná 3D tělesa: 3body, Objekt, Zosa, Pohled, XY, YZ, ZX."
 figure: "Kvádr s průchozím otvorem proříznutý rovinou ZX středem otvoru: PRŮŘEZ vytvoří profil, vysunutý dopředu, dva obdélníky s mezerou po otvoru."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 Příkaz PRŮŘEZ (SECTION) vytvoří průřez 3D těles: oblast v místě, kde rovina protíná každé z nich, a tělesa zůstanou beze změny. Ptá se na tělesa, dokud nestisknete Enter: jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu, co není těleso, se přeskočí a u sady bez tělesa vypíše <Message id="noSolidsSelected" />. Pak rovina: ve výchozím nastavení na ní zadáte tři body a možnosti ji určí jinak, jako u příkazu <Command id="SLICE" />.
@@ -41,7 +41,7 @@ Tři body v rovině, která pak může být skloněná libovolně. Je to výchoz
 
 ## Missing
 
-Povrchy a sítě, které MellowCAD nemá. Rovinná 3D křivka jako objekt určující rovinu, kterou AutoCAD přijímá. Řezy, pro které MellowCAD zatím nemá přesný tvar, jako u příkazu <Command id="SLICE" />: skončí zprávou, že jedna booleovská operace selhala. Příkaz SECTIONPLANE a živé řezy, které pás karet AutoCADu nabízí místo příkazu PRŮŘEZ: zde se PRŮŘEZ zadává z klávesnice.
+Povrchy a sítě, které MellowCAD nemá. Rovinná 3D křivka jako objekt určující rovinu, kterou AutoCAD přijímá. Řezy, které zatím neumí spočítat příkaz <Command id="SLICE" />: skončí zprávou, že jedna booleovská operace selhala. Příkaz SECTIONPLANE a živé řezy, které pás karet AutoCADu nabízí místo příkazu PRŮŘEZ: zde se PRŮŘEZ zadává z klávesnice.
 
 ## Questions
 

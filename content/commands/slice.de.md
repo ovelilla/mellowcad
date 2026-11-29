@@ -2,7 +2,7 @@
 title: "Befehl KAPPEN (SLICE) in AutoCAD"
 description: "Wie KAPPEN (SLICE, Alias KA) in AutoCAD funktioniert: die Volumenkörper, eine Ebene durch zwei Punkte, 3 Punkte, ein Objekt oder das BKS."
 figure: "Ein Zylinder, durch zwei Punkte entlang seiner Achse gekappt, die Hälfte auf der gewählten Seite bleibt: von Südosten gesehen."
-sourceHash: "07b1512fb042"
+sourceHash: "17eb9edb0355"
 ---
 
 KAPPEN (SLICE) schneidet 3D-Volumenkörper mit einer Ebene und behält den Teil auf einer Seite, oder beide Teile als zwei Volumenkörper. Der Befehl fragt bis zur Eingabetaste nach den zu kappenden Volumenkörpern: Wie in AutoCAD 2027 wird eine vorher gewählte Menge verworfen und erneut abgefragt, und was kein Volumenkörper ist, wird übergangen. Dann folgt die Ebene: Standardmäßig geben Sie zwei Punkte an, und sie steht senkrecht durch sie, rechtwinklig zur XY-Ebene des BKS; die Optionen legen sie auf andere Weise fest. Zuletzt ein Punkt auf der Seite, die bleiben soll, oder die Eingabetaste, um beide zu behalten.
@@ -49,7 +49,7 @@ Bei der Eingabeaufforderung der Seite und ihre Vorgabe, die Eingabetaste wählt 
 
 ## Missing
 
-Flächen, als Schnittebene und als zu kappende Objekte, und Netze. Eine ebene 3D-Polylinie als Objekt der Ebene, die AutoCAD annimmt. Ein Torus oder ein Rotationskörper, weder senkrecht zu seiner Achse noch entlang ihr geschnitten, und die anderen Schnitte, für die MellowCAD noch keine exakte Form hat; sie melden, dass eine boolesche Operation fehlgeschlagen ist.
+Flächen, als Schnittebene und als zu kappende Objekte, und Netze. Eine ebene 3D-Polylinie als Objekt der Ebene, die AutoCAD annimmt. Die Schnitte, die auch <Command id="UNION" /> noch nicht berechnen kann; sie melden, dass eine boolesche Operation fehlgeschlagen ist.
 
 ## Questions
 

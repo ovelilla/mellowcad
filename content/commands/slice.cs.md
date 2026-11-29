@@ -2,7 +2,7 @@
 title: "Příkaz ODŘÍZNI (SLICE) v AutoCADu"
 description: "Jak funguje příkaz ODŘÍZNI (SLICE, zkratka OZ) v AutoCADu: tělesa, rovina dvěma body, 3body, objektem nebo USS, pak strana, která zůstane."
 figure: "Válec rozříznutý osou dvěma body, se zachovanou polovinou na určené straně: pohled od jihovýchodu."
-sourceHash: "07b1512fb042"
+sourceHash: "17eb9edb0355"
 ---
 
 Příkaz ODŘÍZNI (SLICE) rozřízne 3D tělesa rovinou a ponechá část na jedné její straně, nebo obě části jako dvě tělesa. Ptá se na tělesa k rozříznutí, dokud nestisknete Enter: jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu, a co není těleso, se přeskočí. Pak rovina: ve výchozím nastavení zadáte dva body a rovina jimi prochází svisle, kolmo k rovině XY systému USS; možnosti ji určí jinak. Nakonec bod na straně, kterou chcete ponechat, nebo Enter pro ponechání obou.
@@ -49,7 +49,7 @@ Nabízí se ve výzvě k zadání strany a je v ní výchozí, takže ji zvolí 
 
 ## Missing
 
-Povrchy, jako řezná rovina i jako objekty k rozříznutí, a sítě. Rovinná 3D křivka jako objekt určující rovinu, kterou AutoCAD přijímá. Anuloid nebo rotační těleso rozříznuté ani kolmo k ose, ani podél ní, a další řezy, pro které MellowCAD zatím nemá přesný tvar: skončí zprávou, že jedna booleovská operace selhala.
+Povrchy, jako řezná rovina i jako objekty k rozříznutí, a sítě. Rovinná 3D křivka jako objekt určující rovinu, kterou AutoCAD přijímá. Řezy, které zatím neumí spočítat ani příkaz <Command id="UNION" />: skončí zprávou, že jedna booleovská operace selhala.
 
 ## Questions
 

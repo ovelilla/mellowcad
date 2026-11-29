@@ -4,7 +4,7 @@ metaTitle: "SLICE in AutoCAD: cut 3D solids with a plane"
 description: "How AutoCAD's SLICE (SL) works, prompt by prompt: the solids, a plane by two points, 3points, an object or the UCS, then the side to keep. Try it free online."
 figure: "A cylinder sliced through its axis by two points, the half on the picked side kept: seen from the south-east."
 related: ["SECTION", "SUBTRACT", "UNION", "EXTRUDE"]
-coverage: "95423f0dfd53"
+coverage: "136fff878388"
 ---
 
 SLICE cuts 3D solids with a plane and keeps the part on one side of it, or both parts as two solids. It asks for the solids to slice, until Enter: as in AutoCAD 2027, a set selected before it is dropped and asked for again, and what is not a solid is passed over. Then the plane: by default you give two points, and it stands upright through them, square to the UCS's XY plane; the options give it another way. Last, a point on the side to keep, or Enter to keep both.
@@ -51,7 +51,7 @@ At the side prompt, and its default, so Enter chooses it: both parts are kept. T
 
 ## Missing
 
-Surfaces, as the cutting plane and as objects to slice, and meshes. A planar 3D polyline as the plane's object, which AutoCAD takes. A torus or a revolved solid cut neither square to its axis nor along it, and the other cuts MellowCAD has no exact form for yet, which say that one boolean operation failed.
+Surfaces, as the cutting plane and as objects to slice, and meshes. A planar 3D polyline as the plane's object, which AutoCAD takes. The cuts <Command id="UNION" /> cannot work out yet either, which say that one boolean operation failed.
 
 ## Questions
 

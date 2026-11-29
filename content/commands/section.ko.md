@@ -3,7 +3,7 @@ title: "AutoCAD SECTION(단면) 명령"
 metaTitle: "오토캐드 단면(SECTION)으로 3D 솔리드 단면 만들기"
 description: "AutoCAD SECTION(단면, 캐드 섹션, SEC)으로 평면이 3D 솔리드를 자르는 곳에 영역을 만드는 방법을 프롬프트 순서대로 설명합니다: 3점, 객체, Z축, 뷰, XY, YZ, ZX. 브라우저에서 무료로 해 볼 수 있습니다."
 figure: "구멍이 뚫린 블록을 구멍 중심을 지나는 ZX 평면으로 자릅니다. SECTION이 만든 단면을 앞으로 꺼내면, 구멍의 틈을 사이에 둔 직사각형 두 개입니다."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 SECTION(단면) 명령은 3D 솔리드의 단면을 만듭니다. 평면이 각 솔리드를 자르는 곳에 영역을 만들고, 솔리드는 그대로 둡니다. Enter 키를 누를 때까지 솔리드를 묻습니다. AutoCAD 2027과 마찬가지로 명령 전에 선택한 세트는 버리고 다시 물으며, 솔리드가 아닌 것은 건너뛰고, 솔리드가 하나도 없는 세트에는 <Message id="noSolidsSelected" />라는 메시지를 표시합니다. 그다음 평면을 묻습니다. 기본적으로 평면 위의 세 점을 지정하며, <Command id="SLICE" />에서처럼 옵션으로 다른 방법을 씁니다.
@@ -42,7 +42,7 @@ SECTION(단면) 명령은 3D 솔리드의 단면을 만듭니다. 평면이 각 
 
 ## Missing
 
-MellowCAD에 없는 표면과 메쉬. AutoCAD가 받는 평면 3D 폴리선을 평면의 객체로 쓰는 것. <Command id="SLICE" />에서처럼 MellowCAD에 아직 정확한 형태가 없는 절단은 부울 연산 하나가 실패했다고 알려 줍니다. AutoCAD 리본이 SECTION 대신 제공하는 SECTIONPLANE과 라이브 단면: 여기서는 SECTION을 입력합니다.
+MellowCAD에 없는 표면과 메쉬. AutoCAD가 받는 평면 3D 폴리선을 평면의 객체로 쓰는 것. <Command id="SLICE" />가 아직 계산하지 못하는 절단은 부울 연산 하나가 실패했다고 알려 줍니다. AutoCAD 리본이 SECTION 대신 제공하는 SECTIONPLANE과 라이브 단면: 여기서는 SECTION을 입력합니다.
 
 ## Questions
 

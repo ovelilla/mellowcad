@@ -4,7 +4,7 @@ metaTitle: "SECTION in AutoCAD: cross-section of 3D solids"
 description: "How AutoCAD's SECTION (SEC) makes a region where a plane cuts 3D solids, prompt by prompt: 3points, Object, Zaxis, View, XY, YZ, ZX. Try it free online."
 figure: "A block with a hole through it, cut by the ZX plane through the hole's centre: SECTION makes the profile, moved out in front, two rectangles with the hole's gap between."
 related: ["SLICE", "REGION", "SUBTRACT", "MASSPROP"]
-coverage: "f38dcd242680"
+coverage: "8d90eb74dfe6"
 ---
 
 SECTION makes a cross-section of 3D solids: a region where a plane cuts each one, and the solids stay as they were. It asks for the solids, until Enter: as in AutoCAD 2027, a set selected before it is dropped and asked for again, what is not a solid is passed over, and a set with none says <Message id="noSolidsSelected" />. Then the plane: by default you give three points on it, and the options give it another way, as at <Command id="SLICE" />.
@@ -43,7 +43,7 @@ Three points on the plane, which may then tilt any way. It is the first prompt's
 
 ## Missing
 
-Surfaces and meshes, which MellowCAD does not have. A planar 3D polyline as the plane's object, which AutoCAD takes. The cuts MellowCAD has no exact form for yet, as at <Command id="SLICE" />, which say that one boolean operation failed. SECTIONPLANE and live sectioning, which AutoCAD's ribbon offers in SECTION's place: here SECTION is typed.
+Surfaces and meshes, which MellowCAD does not have. A planar 3D polyline as the plane's object, which AutoCAD takes. The cuts <Command id="SLICE" /> cannot work out yet, which say that one boolean operation failed. SECTIONPLANE and live sectioning, which AutoCAD's ribbon offers in SECTION's place: here SECTION is typed.
 
 ## Questions
 

@@ -3,7 +3,7 @@ title: "Sección de sólidos en AutoCAD: SECCION (SECTION)"
 metaTitle: "Sección de sólidos en AutoCAD: comando SECCION"
 description: "Cómo SECCION (SECTION, alias SC) de AutoCAD en español crea la región donde un plano corta sólidos 3D: 3puntos, Objeto, ejeZ, Vista, XY, YZ o ZX. Pruébalo."
 figure: "Una pieza con un agujero pasante, cortada por el plano ZX que pasa por el centro del agujero: SECCION crea el perfil, desplazado hacia delante, dos rectángulos con el hueco del agujero entre ellos."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 SECCION (SECTION en inglés) crea una sección transversal de sólidos 3D: una región donde un plano corta cada uno, y los sólidos se quedan como estaban. Pide los sólidos, hasta Intro: como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo, pasa por alto lo que no es un sólido, y un conjunto sin ninguno dice <Message id="noSolidsSelected" />. Después, el plano: por defecto das tres puntos de él, y las opciones lo dan de otro modo, como en <Command id="SLICE" />.
@@ -42,7 +42,7 @@ Tres puntos del plano, que entonces puede inclinarse en cualquier dirección. Es
 
 ## Missing
 
-Las superficies y las mallas, que MellowCAD no tiene. Una polilínea 3D plana como objeto del plano, que AutoCAD admite. Los cortes para los que MellowCAD aún no tiene una forma exacta, como en <Command id="SLICE" />, que dicen que ha fallado una operación booleana. SECTIONPLANE y la sección automática, que la cinta de opciones de AutoCAD ofrece en lugar de SECCION: aquí SECCION se escribe.
+Las superficies y las mallas, que MellowCAD no tiene. Una polilínea 3D plana como objeto del plano, que AutoCAD admite. Los cortes que <Command id="SLICE" /> aún no sabe resolver, que dicen que ha fallado una operación booleana. SECTIONPLANE y la sección automática, que la cinta de opciones de AutoCAD ofrece en lugar de SECCION: aquí SECCION se escribe.
 
 ## Questions
 

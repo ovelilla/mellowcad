@@ -2,7 +2,7 @@
 title: "Commande COUPE (SECTION) dans AutoCAD"
 description: "Comment COUPE (SECTION, alias COU) d'AutoCAD crée la région où un plan coupe des solides 3D : 3points, Objet, axeZ, Vue, XY, YZ ou ZX. Essayez-le gratuitement."
 figure: "Une pièce percée d'un trou, coupée par le plan ZX passant par le centre du trou : COUPE crée le profil, déplacé vers l'avant, deux rectangles séparés par le vide du trou."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 COUPE (SECTION) crée une coupe transversale de solides 3D : une région là où un plan coupe chacun d'eux, et les solides restent tels qu'ils étaient. Elle demande les solides, jusqu'à Entrée : comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé, ce qui n'est pas un solide est ignoré, et un jeu qui n'en contient aucun affiche <Message id="noSolidsSelected" />. Puis le plan : par défaut, vous en indiquez trois points, et les options le donnent autrement, comme dans <Command id="SLICE" />.
@@ -41,7 +41,7 @@ Trois points sur le plan, qui peut alors s'incliner dans n'importe quelle direct
 
 ## Missing
 
-Les surfaces et les maillages, que MellowCAD n'a pas. Une polyligne 3D plane comme objet du plan, qu'AutoCAD accepte. Les coupes pour lesquelles MellowCAD n'a pas encore de forme exacte, comme dans <Command id="SLICE" />, qui disent qu'une opération booléenne a échoué. PLANDECOUPE (SECTIONPLANE) et la coupe 3D, que le ruban d'AutoCAD propose à la place de COUPE : ici, COUPE se tape.
+Les surfaces et les maillages, que MellowCAD n'a pas. Une polyligne 3D plane comme objet du plan, qu'AutoCAD accepte. Les coupes que <Command id="SLICE" /> ne sait pas encore résoudre, qui disent qu'une opération booléenne a échoué. PLANDECOUPE (SECTIONPLANE) et la coupe 3D, que le ruban d'AutoCAD propose à la place de COUPE : ici, COUPE se tape.
 
 ## Questions
 

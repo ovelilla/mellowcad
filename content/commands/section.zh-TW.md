@@ -3,7 +3,7 @@ title: "AutoCAD SECTION（剖面）指令"
 metaTitle: "CAD 剖面指令（SECTION）：3D 實體的斷面"
 description: "AutoCAD SECTION（剖面，SEC）依提示逐步說明如何在平面切過 3D 實體處建立面域：三點、物件、Z軸、視圖、XY、YZ、ZX。可免費線上試用。"
 figure: "一個有貫穿孔的方塊，以通過孔中心的 ZX 平面切割：SECTION 建立斷面輪廓，移到前方，為兩個矩形，中間是孔的間隙。"
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 SECTION（剖面）指令建立 3D 實體的斷面：在平面切過每個實體處建立一個面域，實體本身保持不變。它會詢問實體，直到按 Enter：如同 AutoCAD 2027，在指令前選取的選集會被捨棄並重新詢問，不是實體的物件會被略過，選集中沒有實體時會顯示 <Message id="noSolidsSelected" />。接著詢問平面：預設為指定平面上的三點，其他選項則以其他方式指定平面，與 <Command id="SLICE" /> 相同。
@@ -42,7 +42,7 @@ UCS 的 ZX 平面，通過指定的點；按 Enter 則使用 UCS 的原點。範
 
 ## Missing
 
-曲面和網面，MellowCAD 沒有這些物件。以平面的 3D 聚合線作為平面的物件，AutoCAD 可以接受。MellowCAD 尚無精確形式的切割，與 <Command id="SLICE" /> 相同，會顯示有一個布林運算失敗。SECTIONPLANE 和即時剖面，AutoCAD 的功能區以它們取代 SECTION：在此 SECTION 需以輸入方式執行。
+曲面和網面，MellowCAD 沒有這些物件。以平面的 3D 聚合線作為平面的物件，AutoCAD 可以接受。<Command id="SLICE" /> 目前還無法計算的切割，會顯示有一個布林運算失敗。SECTIONPLANE 和即時剖面，AutoCAD 的功能區以它們取代 SECTION：在此 SECTION 需以輸入方式執行。
 
 ## Questions
 

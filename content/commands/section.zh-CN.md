@@ -3,7 +3,7 @@ title: "AutoCAD SECTION（截面）命令"
 metaTitle: "CAD 三维截面命令（SECTION）用法与快捷键 SEC"
 description: "AutoCAD SECTION（截面，快捷键 SEC）怎么用：按提示顺序说明如何在平面切过三维实体处创建面域，三点、对象、Z 轴、视图、XY、YZ、ZX。在线免费试用。"
 figure: "带通孔的长方体被通过孔中心的 ZX 平面剖切：SECTION 生成的截面轮廓移到前方，是两个矩形，中间隔着孔的空隙。"
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 SECTION（截面）命令创建三维实体的横截面：在平面切过每个实体的位置生成一个面域，实体保持不变。它询问实体，直到按 Enter 键为止：与 AutoCAD 2027 一样，命令前选择的集合会被放弃并重新询问，非实体对象被忽略，集合中没有实体时显示 <Message id="noSolidsSelected" />。然后询问平面：默认在平面上指定三点，其他选项以别的方式指定平面，与 <Command id="SLICE" /> 相同。
@@ -42,7 +42,7 @@ UCS 的 ZX 平面，通过指定点；按 Enter 键采用 UCS 的原点。演示
 
 ## Missing
 
-没有曲面和网格，MellowCAD 尚不具备。AutoCAD 接受平面的三维多段线作为确定平面的对象，这里不接受。与 <Command id="SLICE" /> 一样，MellowCAD 尚无精确表示的剖切结果会报告一次布尔运算失败。没有 SECTIONPLANE 和活动截面（AutoCAD 的功能区用它们代替了 SECTION）：这里 SECTION 需要输入命令执行。
+没有曲面和网格，MellowCAD 尚不具备。AutoCAD 接受平面的三维多段线作为确定平面的对象，这里不接受。<Command id="SLICE" /> 还无法计算的剖切结果会报告一次布尔运算失败。没有 SECTIONPLANE 和活动截面（AutoCAD 的功能区用它们代替了 SECTION）：这里 SECTION 需要输入命令执行。
 
 ## Questions
 

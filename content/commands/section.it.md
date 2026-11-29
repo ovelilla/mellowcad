@@ -2,7 +2,7 @@
 title: "Comando SEZIONE (SECTION) in AutoCAD"
 description: "Come SEZIONE (SECTION, alias SEZ) di AutoCAD crea una regione dove un piano taglia solidi 3D: 3punti, Oggetto, Zasse, Vista, XY, YZ, ZX. Provalo."
 figure: "Un blocco con un foro passante, tagliato dal piano ZX per il centro del foro: SEZIONE crea il profilo, spostato davanti, due rettangoli con lo spazio del foro in mezzo."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 SEZIONE (SECTION) crea una sezione di solidi 3D: una regione dove un piano taglia ciascuno, mentre i solidi restano com'erano. Chiede i solidi, fino a Invio: come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo, ciò che non è un solido viene ignorato, e una selezione senza solidi segnala <Message id="noSolidsSelected" />. Poi il piano: per impostazione predefinita indichi tre punti su di esso, e le opzioni lo definiscono in un altro modo, come in <Command id="SLICE" />.
@@ -41,7 +41,7 @@ Tre punti sul piano, che può quindi avere qualsiasi inclinazione. È il valore 
 
 ## Missing
 
-Superfici e mesh, che MellowCAD non ha. Una polilinea 3D piana come oggetto del piano, che AutoCAD accetta. I tagli per i quali MellowCAD non ha ancora una forma esatta, come in <Command id="SLICE" />, che segnalano il fallimento di un'operazione booleana. SECTIONPLANE e la sezione dinamica, che la barra multifunzione di AutoCAD offre al posto di SEZIONE: qui SEZIONE si digita.
+Superfici e mesh, che MellowCAD non ha. Una polilinea 3D piana come oggetto del piano, che AutoCAD accetta. I tagli che <Command id="SLICE" /> non sa ancora risolvere, che segnalano il fallimento di un'operazione booleana. SECTIONPLANE e la sezione dinamica, che la barra multifunzione di AutoCAD offre al posto di SEZIONE: qui SEZIONE si digita.
 
 ## Questions
 

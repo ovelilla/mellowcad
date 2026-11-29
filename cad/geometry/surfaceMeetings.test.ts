@@ -1,5 +1,5 @@
 import fc from "fast-check"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { eulerHolds } from "../../test/breps"
 import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
@@ -23,6 +23,11 @@ import { bsplineDomain, bsplinePoint } from "./nurbs"
 import { LoftSection, loftBrep } from "./lofts"
 import { extrusionBrep } from "./sweeps"
 import { MODEL_TOLERANCE } from "./planarCurves"
+
+// WHY: each test builds solids whose meetings are marched and measured, a
+// few seconds alone; under the gate's coverage, beside every other file, one
+// took past the default 30 s (i30, 4.6 s alone).
+vi.setConfig({ testTimeout: 90_000 })
 
 const X: Vec3 = { x: 1, y: 0, z: 0 }
 const Y: Vec3 = { x: 0, y: 1, z: 0 }

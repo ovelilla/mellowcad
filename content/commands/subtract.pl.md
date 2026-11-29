@@ -2,7 +2,7 @@
 title: "Polecenie RÓŻNICA (SUBTRACT) w AutoCADzie"
 description: "Jak działa polecenie RÓŻNICA (SUBTRACT, skrót ROZ) w AutoCADzie: bryły lub regiony, które zostają, Enter, potem te do odjęcia, z otworami."
 figure: "Walec odjęty od prostopadłościanu poleceniem RÓŻNICA, otwór na wylot: najpierw wskazany prostopadłościan, potem walec."
-sourceHash: "416991f5f4d1"
+sourceHash: "d5467502a521"
 ---
 
 Polecenie RÓŻNICA (SUBTRACT) odejmuje bryły 3D od innych brył albo regiony od regionów w tej samej płaszczyźnie: walec odjęty od prostopadłościanu zostawia w nim otwór na wylot, okrąg odjęty od kwadratu – kwadrat z otworem. Pyta dwa razy. Najpierw wyświetla <Message id="subtractFrom" /> i pyta o obiekty, które mają zostać, aż naciśniesz Enter; potem <Message id="subtractWhat" /> i pyta o obiekty do odjęcia, aż ponownie naciśniesz Enter. Jak w AutoCADzie 2027 zbiór wybrany wcześniej zostaje odrzucony i pytanie pada ponownie.
@@ -11,7 +11,7 @@ Bryły pierwszego zbioru stają się jedną bryłą, a każda bryła drugiego zb
 
 ## Missing
 
-Powierzchnie, których tu nie ma. Zakrzywione ściany przecinające się wzdłuż krzywej, dla której MellowCAD nie ma jeszcze dokładnej postaci: walce, stożki, sfery lub torusy, których osie ani się nie pokrywają, ani nie są równoległe (dwa walce mogą też się przecinać); stożek z czymkolwiek poza płaszczyzną lub bryłą na jego osi; torus lub bryła obrotowa z płaszczyzną ani prostopadłą do osi, ani przez nią przechodzącą, albo z bryłą poza osią; bryła wyciągnięta z czymkolwiek poza płaszczyzną lub ścianą wyciągniętą w tym samym kierunku. Są one odrzucane, a bryły pozostają bez zmian; tak samo cięcie, które styka się z krawędzią stycznie, ściany leżące prawie, ale nie całkiem, na jednej powierzchni oraz bardzo cienki pasek między cięciem a krawędzią. Poprzedni po poleceniu RÓŻNICA informuje, że nie ma poprzedniego zbioru wskazań, podczas gdy AutoCAD nie znajduje żadnego z usuniętych obiektów. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
+Powierzchnie, których tu nie ma. Kilka układów brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: walec styczny do bocznych ścian prostopadłościanu wzdłuż jego krawędzi, zakrzywione ściany leżące częściowo jedna na drugiej oraz linia przecięcia przechodząca przez biegun sfery lub wierzchołek stożka. Są one odrzucane, a bryły pozostają bez zmian; tak samo cięcie, które styka się z krawędzią stycznie, ściany leżące prawie, ale nie całkiem, na jednej powierzchni oraz bardzo cienki pasek między cięciem a krawędzią. Poprzedni po poleceniu RÓŻNICA informuje, że nie ma poprzedniego zbioru wskazań, podczas gdy AutoCAD nie znajduje żadnego z usuniętych obiektów. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

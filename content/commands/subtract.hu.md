@@ -2,7 +2,7 @@
 title: "AutoCAD KIVON (SUBTRACT) parancs"
 description: "Így működik az AutoCAD KIVON (SUBTRACT, KV) parancsa: a megtartandó szilárdtestek vagy lemezek, Enter, majd a kivonandók, furatokkal is. Próbálja ki ingyen."
 figure: "Téglatestből a KIVON paranccsal kivont henger, átmenő furat: előbb a téglatest kijelölve, aztán a henger."
-sourceHash: "416991f5f4d1"
+sourceHash: "d5467502a521"
 ---
 
 A KIVON (SUBTRACT) parancs 3D szilárdtesteket von ki más szilárdtestekből, vagy lemezeket az ugyanabban a síkban lévő lemezekből: a téglatestből kivont henger átmenő furatot hagy benne, a négyzetből kivont kör pedig lyukas négyzetet. Kétszer kérdez. Először ezt írja ki: <Message id="subtractFrom" />, és a megtartandó objektumokat kéri, amíg meg nem nyomja az Enter billentyűt; aztán ezt: <Message id="subtractWhat" />, és a kivonandó objektumokat kéri, ismét az Enter billentyűig. Ahogy az AutoCAD 2027-ben, az előre kijelölt halmazt elveti, és újra rákérdez.
@@ -11,7 +11,7 @@ Az első halmaz szilárdtestei egyetlen szilárdtestté válnak, a második halm
 
 ## Missing
 
-A felületek, amelyek itt nem léteznek. Az olyan ívelt lapok, amelyek olyan görbe mentén találkoznak, amelynek a MellowCAD-ben még nincs pontos alakja: hengerek, kúpok, gömbök vagy tóruszok, amelyeknek a tengelye se nem esik egybe, se nem párhuzamos (két henger keresztezheti is egymást); kúp, amelynek a tengelyén síkon vagy szilárdtesten kívül más van; tórusz vagy forgatott szilárdtest olyan síkkal, amely se nem merőleges a tengelyére, se nem megy át rajta, vagy a tengelyén kívül eső szilárdtesttel; kihúzott szilárdtest bármivel, ami nem sík, és nem a kihúzás irányában kihúzott lap. Ezeket a parancs elutasítja, és a szilárdtesteket változatlanul hagyja; ugyanígy azt a vágást is, amely érintőlegesen találkozik egy éllel, a majdnem, de nem pontosan egy felületen fekvő lapokat, és a vágás és egy él közötti nagyon vékony szeletet. A KIVON parancs után az Előző kijelölés azt írja ki, hogy nincs előző kijelölési halmaz, míg az AutoCAD a törölt objektumok közül egyet sem talál. Szilárdtest-előzmények nem készülnek (SOLIDHIST, SHOWHISTORY).
+A felületek, amelyek itt nem léteznek. Néhány olyan találkozás, amelyet a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: a téglatest oldallapjait az élei mentén érintő henger, a részben egymáson fekvő ívelt lapok, és a gömb pólusán vagy a kúp csúcsán áthaladó metszésvonal. Ezeket a parancs elutasítja, és a szilárdtesteket változatlanul hagyja; ugyanígy azt a vágást is, amely érintőlegesen találkozik egy éllel, a majdnem, de nem pontosan egy felületen fekvő lapokat, és a vágás és egy él közötti nagyon vékony szeletet. A KIVON parancs után az Előző kijelölés azt írja ki, hogy nincs előző kijelölési halmaz, míg az AutoCAD a törölt objektumok közül egyet sem talál. Szilárdtest-előzmények nem készülnek (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

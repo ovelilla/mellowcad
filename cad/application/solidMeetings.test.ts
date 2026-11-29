@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { type CadHarness, createHarness } from "../../test/harness"
 import { eulerHolds } from "../../test/breps"
@@ -20,6 +20,11 @@ import type { RegionEntity, Solid3dEntity } from "../domain/entities"
  * The figures are exact; ACIS's B-rep volumes (MPDUMP) agree to 1e-6 where
  * its own fitted curves allow, and MASSPROP prints its approximation.
  */
+
+// WHY: each test builds solids whose meetings are marched and measured, a
+// few seconds alone; under the gate's coverage, beside every other file, one
+// took past the default 30 s (i30, 4.6 s alone).
+vi.setConfig({ testTimeout: 90_000 })
 
 function answer(cad: CadHarness, ...texts: string[]): CadHarness {
   for (const text of texts) {

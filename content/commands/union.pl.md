@@ -2,7 +2,7 @@
 title: "Polecenie SUMA (UNION) w AutoCADzie"
 description: "Jak połączyć bryły 3D lub regiony w jednej płaszczyźnie poleceniem SUMA (UNION, skrót SUM) w AutoCADzie, co pomija i dlaczego wymaga dwóch obiektów."
 figure: "Dwa zachodzące na siebie prostopadłościany połączone w jedną bryłę poleceniem SUMA: widok z południowego wschodu, z ukrytymi liniami usuniętymi."
-sourceHash: "be43813a7dee"
+sourceHash: "9f1fe4dbaed2"
 ---
 
 Polecenie SUMA (UNION) łączy dwie lub więcej brył 3D w jedną bryłę albo dwa lub więcej regionów leżących w jednej płaszczyźnie w jeden region: część wspólna liczy się raz, a krawędzie wewnątrz znikają. Pyta o dowolną liczbę obiektów, a Enter je łączy. Jak w AutoCADzie 2027 zbiór wybrany przed poleceniem zostaje odrzucony, a polecenie pyta o obiekty od nowa, a to, co nie jest ani bryłą, ani regionem, zostaje pominięte. Bryły i regiony są łączone osobno: wszystkie bryły w jedną, regiony płaszczyzna po płaszczyźnie.
@@ -11,7 +11,7 @@ Obiekt wskazany jako pierwszy staje się wynikiem, ze swoją warstwą i kolorem,
 
 ## Missing
 
-Powierzchnie, których tu nie ma. Zakrzywione powierzchnie przecinające się wzdłuż krzywej, dla której MellowCAD nie ma jeszcze dokładnej postaci: walce, stożki, sfery lub torusy, których osie ani się nie pokrywają, ani nie są równoległe (dwa walce mogą też się przecinać); stożek z czymkolwiek poza płaszczyzną lub bryłą na jego osi; torus lub bryła obrotowa z płaszczyzną ani prostopadłą do osi, ani przez nią przechodzącą, albo z bryłą poza osią; bryła wyciągnięta z czymkolwiek poza płaszczyzną lub powierzchnią wyciągniętą w jej kierunku. Są one odrzucane, a bryły pozostają bez zmian; tak samo cięcie, które styka się z krawędzią stycznie, powierzchnie leżące prawie, ale nie całkiem, na jednej powierzchni i bardzo cienki pasek między cięciem a krawędzią. Walec leżący wzdłuż ściany prostopadłościanu daje po połączeniu poprawną objętość, ale z jedną krawędzią i jedną ścianą mniej niż w AutoCADzie. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
+Powierzchnie, których tu nie ma. Kilka układów brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: walec styczny do bocznych ścian prostopadłościanu wzdłuż jego krawędzi, zakrzywione ściany leżące częściowo jedna na drugiej oraz linia przecięcia przechodząca przez biegun sfery lub wierzchołek stożka. Są one odrzucane, a bryły pozostają bez zmian; tak samo cięcie, które styka się z krawędzią stycznie, powierzchnie leżące prawie, ale nie całkiem, na jednej powierzchni i bardzo cienki pasek między cięciem a krawędzią. Walec leżący wzdłuż ściany prostopadłościanu daje po połączeniu poprawną objętość, ale z jedną krawędzią i jedną ścianą mniej niż w AutoCADzie. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

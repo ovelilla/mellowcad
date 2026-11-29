@@ -2,7 +2,7 @@
 title: "Befehl DIFFERENZ (SUBTRACT) in AutoCAD"
 description: "Wie DIFFERENZ (SUBTRACT, Alias DI) in AutoCAD funktioniert: die Volumenkörper oder Regionen, die bleiben, dann die abzuziehenden, mit Löchern und Flächen."
 figure: "Ein Zylinder, mit DIFFERENZ aus einem Quader herausgenommen, ein Loch hindurch: erst der Quader gewählt, dann der Zylinder."
-sourceHash: "416991f5f4d1"
+sourceHash: "d5467502a521"
 ---
 
 DIFFERENZ (SUBTRACT) zieht 3D-Volumenkörper von anderen Volumenkörpern ab, oder Regionen von Regionen in derselben Ebene: Ein aus einem Quader herausgenommener Zylinder hinterlässt ein Loch hindurch, ein aus einem Quadrat herausgenommener Kreis ein Quadrat mit Loch. Der Befehl fragt zweimal. Zuerst meldet er <Message id="subtractFrom" /> und fragt bis zur Eingabetaste nach den Objekten, die bleiben; dann <Message id="subtractWhat" /> und fragt wieder bis zur Eingabetaste nach den Objekten, die abgezogen werden. Wie in AutoCAD 2027 wird eine vorher gewählte Menge verworfen und erneut abgefragt.
@@ -11,7 +11,7 @@ Die Volumenkörper der ersten Menge werden zu einem Volumenkörper, und jeder Vo
 
 ## Missing
 
-Flächen, die es hier nicht gibt. Gekrümmte Flächen, die sich entlang einer Kurve treffen und für die MellowCAD noch keine exakte Form hat: Zylinder, Kegel, Kugeln oder Tori, deren Achsen weder zusammenfallen noch parallel verlaufen (zwei Zylinder dürfen sich auch kreuzen); ein Kegel mit etwas anderem als einer Ebene oder einem Volumenkörper auf seiner Achse; ein Torus oder ein Rotationskörper mit einer Ebene, die weder senkrecht zu seiner Achse steht noch durch sie geht, oder mit einem Volumenkörper abseits seiner Achse; ein extrudierter Volumenkörper mit etwas anderem als einer Ebene oder einer in seine Richtung extrudierten Fläche. Diese werden abgelehnt, und die Volumenkörper bleiben, wie sie waren; ebenso ein Schnitt, der eine Kante tangential trifft, Flächen, die fast, aber nicht ganz auf einer Fläche liegen, und ein sehr dünner Span zwischen einem Schnitt und einer Kante. Previous nach DIFFERENZ meldet, dass es keine vorherige Auswahlmenge gibt, wo AutoCAD keines der gelöschten Objekte findet. Es wird kein Volumenkörperverlauf geführt (SOLIDHIST, SHOWHISTORY).
+Flächen, die es hier nicht gibt. Einige Verschneidungen, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: ein Zylinder, der die Seitenflächen eines Quaders entlang dessen Kanten tangential berührt, gekrümmte Flächen, die teilweise aufeinanderliegen, und eine Verschneidung, die durch den Pol einer Kugel oder die Spitze eines Kegels verläuft. Diese werden abgelehnt, und die Volumenkörper bleiben, wie sie waren; ebenso ein Schnitt, der eine Kante tangential trifft, Flächen, die fast, aber nicht ganz auf einer Fläche liegen, und ein sehr dünner Span zwischen einem Schnitt und einer Kante. Previous nach DIFFERENZ meldet, dass es keine vorherige Auswahlmenge gibt, wo AutoCAD keines der gelöschten Objekte findet. Es wird kein Volumenkörperverlauf geführt (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

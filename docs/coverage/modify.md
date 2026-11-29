@@ -1426,7 +1426,16 @@ boxes at a corner unite into V20 E30 F12, 2375 (k01), side by side into one box 
 apart into one solid of two shells (k03), a box drilled through V10 E14 F7 (k04), a sphere cut by a
 box V1 E1 F2 (k07), two cylinders of one radius in four elliptical arcs (k06, 2474.9260), of two
 in ACIS's cubic through their quartic (k05); solids touching at a point or along a line unite into
-one (s04). A result of nothing says `Null region created - deleted` (es `Región nula creada -
+one (s04). **Where no closed form meets two faces** (phase 7d; ssi/i01–i32, MPDUMP and MASSPROP)
+the kernel marches their meeting (`geometry/surfaceMeetings.ts`): cylinders whose axes miss or
+cross askew (i01–i04, i20), a cone with a cylinder or a cone (i05, i06, i27), a torus with a
+cylinder (i24, i28), a sphere with a rod off its centre, a SWEEP along a spline with a box, a
+cylinder or another sweep (i09–i12, i25, i30), a LOFT's NURBS face with a cylinder or a box it stands
+on (i15, i16, i21). The curve is ACIS's kind, a non-rational cubic of double knots through points of
+the meeting (MPDUMP's NurbCurve3d, 66 control points for i01's loops, 1e-4 off the surfaces); here
+within a quarter of the tolerance, a hundredth beside a plane. Loops that touch where the surfaces
+do are cut there (i26: a cylinder tangent inside another, its figure of eight), and solids touching
+at a point of two curved faces unite (i19, i22). A result of nothing says `Null region created - deleted` (es `Región nula creada -
 eliminada.`, pt-BR `Foi criada uma região nula - excluída`) or `Null solid created - deleted` (es
 `Sólido nulo creado - eliminado`, pt-BR `Foi criado um sólido nulo - excluído`) and erases them
 (b05, b06, s02, s08). One undo step each, one that makes nothing too (b09, s06; regions/p307,
@@ -1436,19 +1445,27 @@ p308, p312, p313). Their rail slot is the 3D Modeling workspace's Solid Editing 
 two radii, k05) is exact here, 1866.9127, where AutoCAD prints 1866.8100: its MASSPROP integrates
 such faces only roughly (its INTERSECT of the same pair, 269.3665 against the exact 269.3703, does
 not add up with it, k08), while MPDUMP's B-rep volume, 1866.9126769560326, is the exact figure
-(regions/p345); with exact curves the figures agree (k06). Solids that only touch at a point stay two
+(regions/p345); with exact curves the figures agree (k06). So with every marched meeting: MASSPROP
+says 1882.6729 where the exact union is 1882.6607177 (i01, MPDUMP 1882.6607176), and a face is
+measured on the meeting itself, not on the fitted curve, where ACIS's B-rep strays from the exact
+figure by up to 6e-5 (i03 1906.6845365 against 1906.6845553, i05 610.1500003 against 610.1500075,
+i30 1415.8433005 against 1415.8433634, each exact by an integral of its own). Solids that only touch at a point stay two
 shells of the one solid, where ACIS joins them (s04, its MPDUMP's 3 shells). A pair of surfaces with
 no closed form here, where their faces meet, says AutoCAD's `1 boolean operation(s) failed.`
 (22133; es `Fallaron 1 operaciones booleanas.`, pt-BR `Falha de 1 operação(ções) booleana(s).`) and
 leaves the solids as they were.
 
-**Missing:** surfaces (no such object here); a meeting with no closed form (the brief's phase 7):
-a cylinder, cone, sphere or torus whose axes neither coincide, run parallel nor (two cylinders)
-cross; a cone with any but a coaxial or a plane; a torus with a plane neither square to its axis nor
-through it, or with any other surface off its axis; a revolution with a plane neither way, or with
-another not on its axis; an extrusion with anything but a plane or a surface drawn its way;
-tangency where a cut meets an edge tangentially (s04's cylinder, tangent to the box's sides at its
-top edges), faces within the tolerance of each other but not on one surface, and a thin sliver between a cut and an edge (about 1 in 1,000 random pairs, `solidPair`), each refused as above;
+**Missing:** surfaces (no such object here); tangency where a cut meets an edge tangentially
+(s04's cylinder, tangent to the box's sides at its top edges, which AutoCAD unites into 1589.0486,
+ssi/i32), faces within the tolerance of each other but not on one surface (two general sweeps or
+NURBS lying on each other where they meet, a cylinder on an extruded spline circle), a marched
+meeting through a sphere's pole or a cone's apex, where the face's parameters fold (a rod of 3 whose
+axis is 3 from a ball of 5's centre), and a thin sliver between a cut and an edge (about 1 in 1,000
+random pairs, `solidPair`), each refused as above; a loop of a meeting smaller than a 96th of the
+faces' box, or between two lines of both surfaces' grids of parameters, which the seeds miss;
+the time a meeting with a sweep's or a NURBS's face takes, a second or so, and MASSPROP after it,
+Hidden (about a second a view for the tube of s05 united with a box, a third of that alone) and
+Conceptual's mesh (five seconds the first time it is shaded);
 a cylinder lying along a box's face, which unites into the right volume, 1282.7433, but one edge
 and face fewer than ACIS's, which keeps the line they touch along as an edge splitting the face in
 two (regions/p348: V10 E17 F10 there, one shell; V10 E16 F9 here, the cylinder sharing only that
@@ -1510,16 +1527,19 @@ among several, p140, p179). Every point answered sets LASTPOINT, Enter's `<0,0,0
 keep it, and the third of 3points is asked on the first, which it becomes (p100, p114–p119;
 EDITS-D3); a click that takes planar Object's plane sets it to the cursor's point on the work plane
 (desktop d06). The cut is the kernel's (`geometry/solidEdits.ts`), its halves adding up to the
-solid: a cylinder cut askew into 235.6194 and 549.7787, a sphere, a cone along its axis (s10).
+solid: a cylinder cut askew into 235.6194 and 549.7787, a sphere, a cone along its axis (s10);
+and across faces no closed form meets, marched (phase 7d): a torus askew into 785.6066506 and
+990.9221415 (ssi/i07, MPDUMP 785.6066501 and 990.9221421), a SWEEP along a spline square to X and
+askew (i13: 671.4819450 and 550.4004221; i31: 921.2884122 and 300.5939547), a LOFT through its waist
+askew into two of 2932.1531434 (i17).
 `'ZOOM` and `'ORTHOMODE` run at its prompts (p168, p169); `'SLICE` is refused (p105). One undo step,
 `SLICE`, also for REDO and `UNDO 2` (s13, p170). Its rail slot is beside UNION's, as in the Solid
 Editing panel.
 
 **Missing:** surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
 polyline as the plane's object, which AutoCAD takes (solid-edits/p165; here `Unable to extract the
-plane of the selected object.`); a torus or a turned profile cut neither square to its axis nor
-along it, and the other meetings with no closed form, which say `1 boolean operation(s) failed.`
-here (phase 7); whether a refused second or third point sets LASTPOINT, as here (**unverified**: a
+plane of the selected object.`); what the booleans refuse (UNION's Missing), which says `1 boolean
+operation(s) failed.` here; whether a refused second or third point sets LASTPOINT, as here (**unverified**: a
 refused side point does, desktop d05-b), and a click on nothing or on an object refused at Object's
 pick (**unverified**).
 

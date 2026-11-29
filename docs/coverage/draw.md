@@ -2286,7 +2286,7 @@ refused) and LOFTPARAM's Close and Periodic, and LOFTPARAM without no twist or a
 **unverified**) — each saying AutoCAD's last line of a loft it cannot make, `The selected entities are
 not valid.` (l30, 33622), and ending; the preview of the solid AutoCAD shows at the option prompt and
 its grips (desktop, **unverified**); its isolines (ACIS's NurbSurface's, split as an extruded
-spline's, **unverified**); a boolean, SLICE or SECTION against its NURBS faces (7d); the palette's
+spline's, **unverified**); the palette's
 Surface rows; the second line AutoCAD says filtering an open curve out of closed ones when it is the
 oldest of the find, `Cannot create a solid from open cross sections.` (l32, l34; not l33, the line
 between the circles), not reproduced; French's default, which its console writes `<COUpes uniquement>` beside its list's
@@ -2366,9 +2366,9 @@ s90: `Unable to sweep 1 selected objects.`). Round a closed ellipse or a closed 
 are no caps (s95). A profile not aligned along an arc turns with it (s110: 139.5773). A profile
 laid past the path's centre of curvature, which would fold the sweep over itself, is refused. Bank
 along a 3D polyline changes nothing (s80: one volume and end face, LIST `Bank: On`). Volumes: s05's
-spline 1221.8813, where ACIS's fit gives 1221.8824, 4π times its length 97.2344, its own reckoning
-of a curve 97.2343093 long (s114: AutoCAD's spline, our knots and control points; LIST says
-97.2343 here); s83's 664.2850 (ACIS 664.2852), s91's 100.3505, s92's 205.6406, s93's 140 (ACIS
+spline 1221.8823671, 4π times its length 97.2343093, as ACIS's B-rep (MPDUMP 1221.8823671, ssi/i14;
+MASSPROP 1221.8824), LIST rounding its own reckoning of the length to 97.2344 (s114: AutoCAD's
+spline, our knots and control points; LIST says 97.2343 here); s83's 664.2850 (ACIS 664.2852), s91's 100.3505, s92's 205.6406, s93's 140 (ACIS
 139.841), s95's 1217.4863, s96's 239.7372. LIST: `Solid type = Sweep`, `     Sweep length: 60.0000`
 (0 along a closed path: s56, s57), ` Profile rotation: 0`, ` Scale along path: 1.0000`, ` Twist along
 path: 0`, `             Bank: Off` (Off along a planar path whatever was asked, s66; On along a 3D polyline
@@ -2390,13 +2390,12 @@ middle's section tilted some 1.4°); a Scale other than 1 or a Twist short of wh
 closed path, a closed curve in space (whose rotation-minimizing frame comes back turned), a spline
 that turns a corner inside (a CV spline of degree 1, a knot repeated as often as its degree) or at a
 closed one's seam (each **unverified** in AutoCAD); a circle or any curved profile along an arc meeting a
-corner (s64: a torus crossing a cylinder), whose intersection has no closed form here (7d); a
+corner (s64: a torus crossing a cylinder), whose meeting the kernel now marches but whose corner
+it does not yet fill (7d-2); a
 profile that is not one stretch across the path at every height along a corner beside an arc —
 laid off the path (s78, which AutoCAD sweeps to 668.4956: the general sweep runs no corner), a ring
 —, whose walls this kernel cannot yet end where they cross — each refused with `Unable to sweep 1
-selected objects.`, as AutoCAD refuses what it cannot sweep; a boolean, SLICE or SECTION against
-the general sweep's faces (7d: `1 boolean operation(s) failed.`, the kernel finding no meeting in
-closed form); its isolines (ACIS's NurbSurface's, split as an extruded spline's both ways,
+selected objects.`, as AutoCAD refuses what it cannot sweep; its isolines (ACIS's NurbSurface's, split as an extruded spline's both ways,
 **unverified**: none seen on the desktop) and Hidden's outline of it, some 0.6 s a solid to trace;
 SUrface and the open profiles AutoCAD makes a surface of (s68 keeps the line: EXTRUDE's), refused and
 sifted out; a solid's edge or face as the profile or the path (Ctrl+click); its grips (d01, MPGRIPDATA):
@@ -2444,6 +2443,9 @@ nothing). The solid an object or an area makes is EXTRUDE's (`Solid type =
 Extrusion`). The whole run is one undo step, `PRESSPULL` (desktop); U after a run that made nothing
 names it too (sweeps/p260). A preselection is dropped (sweeps/p261); `'PRESSPULL` is refused
 transparently (sweeps/p256) and `'ZOOM` runs at its prompt (sweeps/p259).
+A face's prism meets a SWEEP's, a LOFT's or a torus' faces by the marched meeting (phase 7d): a
+LOFT's top pulled 5 is 5864.3063 + 500π, pressed in 5 the loft below 35, 4626.5883217 (its
+meridian's integral; AutoCAD's own **unverified**).
 
 **Missing:** a curved face, which AutoCAD offsets too (refused here as no face: `Click a face,
 curve, or inside a bounded area`); an offset whose neighbours are cones, spheres, tori or
@@ -2485,8 +2487,15 @@ ALL's newest first (p151, p175); the solids stay. Every point answered sets LAST
 SLICE's (d05-b, d05-c). One undo step, `SECTION` (c07, p170). Typed only, as the ribbon offers
 SECTIONPLANE in its place.
 
-**Missing:** surfaces and meshes; a planar 3D polyline as Object's plane, as SLICE's; the meetings
-with no closed form, as SLICE's (`1 boolean operation(s) failed.` here); SECTIONPLANE and live
+Across faces no closed form meets the region is bounded by the marched meeting (phase 7d) and its
+area exact: a torus askew 120.4580632 (ssi/i08), a SWEEP's tube square to X 20.510998 (i14), a LOFT
+askew 85.4521112 (i18), each checked by an integral of its own.
+
+**Deviations:** AREA of AutoCAD's region there is that of its fitted curves: 120.4603, 20.5119 and
+85.5216 (i08, i14, i18).
+
+**Missing:** surfaces and meshes; a planar 3D polyline as Object's plane, as SLICE's; what the
+booleans refuse, as SLICE's (`1 boolean operation(s) failed.` here); SECTIONPLANE and live
 sectioning.
 
 ### `BLOCK` / `B` / `BMAKE` / `BMOD` / `ACADBLOCKDIALOG`, `-BLOCK` / `-B` · es `BLOQUE` / `BQ` / `MODBLQ` / `BMAKE` / `BMOD` / `ACADBLOCKDIALOG`, `-BLOQUE` / `-BQ` · pt-BR `BLOCO` / `CB` / `ACADBLOCKDIALOG` / `CRIARB` / `DEFB`, `-BLOCO` / `-CB` · fr `BLOC` / `B` / `ACADBLOCKDIALOG` / `_BMAKE` / `BMOD`, `-BLOC` / `-B` · it `BLOCCO` / `B` / `ACADBLOCKDIALOG` / `BMOD`, `-BLOCCO` / `-B` · de `BLOCK` / `BL` / `ACADBLOCKDIALOG` / `BMAKE` / `BMOD`, `-BLOCK` / `-BL` · ru `БЛОК` / `Б` / `ACADBLOCKDIALOG` / `BMOD` / `СБЛОК`, `-БЛОК` / `-Б` · pl `BLOK` / `B` / `BMOD` / `ODTBLOK` / `TBLOK`, `-BLOK` / `-B` · cs `BLOK` / `B` / `ACADBLOCKDIALOG` / `BVYTVOŘ` / `VYTVOŘB` / `BMOD`, `-BLOK` / `-B` · hu `BLOKK` / `B` / `ACADBLOCKDIALOG` / `BKÉSZÍT`, `-BLOKK` / `-B`

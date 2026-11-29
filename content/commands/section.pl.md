@@ -2,7 +2,7 @@
 title: "Polecenie PRZEKRÓJ (SECTION) w AutoCADzie"
 description: "Jak polecenie PRZEKRÓJ (SECTION, skrót PKR) w AutoCADzie tworzy region tam, gdzie płaszczyzna tnie bryły 3D: 3punkty, Obiekt, ośZ, Widok, XY, YZ, ZX."
 figure: "Klocek z otworem na wylot przecięty płaszczyzną ZX przez środek otworu: PRZEKRÓJ tworzy profil, wysunięty do przodu, dwa prostokąty z przerwą na otwór."
-sourceHash: "f1c01b76c810"
+sourceHash: "145e1e254bd2"
 ---
 
 Polecenie PRZEKRÓJ (SECTION) tworzy przekrój brył 3D: region w miejscu, gdzie płaszczyzna przecina każdą z nich, a same bryły pozostają bez zmian. Pyta o bryły, aż naciśniesz Enter: jak w AutoCADzie 2027 zbiór wybrany wcześniej zostaje odrzucony i pytanie pada ponownie, to, co nie jest bryłą, zostaje pominięte, a dla zbioru bez żadnej bryły polecenie wyświetla <Message id="noSolidsSelected" />. Potem płaszczyzna: domyślnie podajesz na niej trzy punkty, a opcje wyznaczają ją inaczej, jak w poleceniu <Command id="SLICE" />.
@@ -41,7 +41,7 @@ Trzy punkty na płaszczyźnie, która może być wtedy dowolnie nachylona. To op
 
 ## Missing
 
-Powierzchnie i siatki, których MellowCAD nie ma. Płaska polilinia 3D jako obiekt wyznaczający płaszczyznę, którą AutoCAD przyjmuje. Przekroje, dla których MellowCAD nie ma jeszcze dokładnej postaci, jak w poleceniu <Command id="SLICE" />: kończą się komunikatem, że jedna operacja logiczna się nie powiodła. Polecenie PŁAPRZEKR (SECTIONPLANE) i przekrój na bieżąco, które wstążka AutoCADa oferuje w miejsce polecenia PRZEKRÓJ: tutaj PRZEKRÓJ się wpisuje.
+Powierzchnie i siatki, których MellowCAD nie ma. Płaska polilinia 3D jako obiekt wyznaczający płaszczyznę, którą AutoCAD przyjmuje. Przekroje, których nie potrafi jeszcze obliczyć polecenie <Command id="SLICE" />: kończą się komunikatem, że jedna operacja logiczna się nie powiodła. Polecenie PŁAPRZEKR (SECTIONPLANE) i przekrój na bieżąco, które wstążka AutoCADa oferuje w miejsce polecenia PRZEKRÓJ: tutaj PRZEKRÓJ się wpisuje.
 
 ## Questions
 

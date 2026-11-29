@@ -59,8 +59,13 @@ us to walk again, whereas a command costs the same before or after it.
    and Twist, and EXTRUDE Path (draw.md); 7c in part (2026-11-29): the NURBS surface in the B-rep
    (`geometry/nurbsSurfaces.ts`, the 7b's numerics shared through `geometry/surfacePatches.ts`)
    and LOFT through closed sections of one kind, Ruled and Smooth fit, with its variables
-   (draw.md; the kernel's `geometry/lofts.ts`). Next, 7c-2 (sections of different kinds, Normal
-   to and the draft angles, Guides, Path, POint, the Loft Settings dialog) or 7d.
+   (draw.md; the kernel's `geometry/lofts.ts`); 7d in large part (2026-11-29): the general
+   meeting of two surfaces, marched (`geometry/surfaceMeetings.ts`), and with it UNION, SUBTRACT,
+   INTERSECT, SLICE, SECTION and PRESSPULL against sweeps, lofts and the analytic pairs with no
+   closed form (modify.md, draw.md). Next, 7d-2 (tangency along an edge, faces lying on each
+   other, a meeting through a pole, SWEEP's corner beside an arc for a curved profile), 7c-2
+   (sections of different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft
+   Settings dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own
    after phase 6, not yet scheduled: VSCURRENT's Wireframe, Shaded, Shaded with edges, Shades of
    Gray, Sketchy and X-ray, and the viewport controls' visual style menu to switch them as

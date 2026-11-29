@@ -3,7 +3,7 @@ title: "Cortar sólidos en AutoCAD: CORTE (SLICE)"
 metaTitle: "Cortar sólidos en AutoCAD: comando CORTE (SLICE)"
 description: "Cómo funciona CORTE (SLICE, alias CO) de AutoCAD en español: los sólidos, el plano por dos puntos, 3puntos o el SCP, y el lado que se queda. Pruébalo gratis."
 figure: "Un cilindro cortado por su eje con dos puntos, conservando la mitad del lado designado: visto desde el sudeste."
-sourceHash: "07b1512fb042"
+sourceHash: "17eb9edb0355"
 ---
 
 CORTE (SLICE en inglés) corta sólidos 3D con un plano y conserva la parte de un lado, o las dos partes como dos sólidos. Pide los sólidos que vas a cortar, hasta Intro: como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo, y pasa por alto lo que no es un sólido. Después, el plano: por defecto das dos puntos, y el plano pasa por ellos en vertical, perpendicular al plano XY del SCP; las opciones lo dan de otro modo. Por último, un punto del lado que quieres conservar, o Intro para conservar los dos.
@@ -50,7 +50,7 @@ En la solicitud del lado, y es su opción por defecto, así que Intro la elige: 
 
 ## Missing
 
-Las superficies, como plano de corte y como objetos que cortar, y las mallas. Una polilínea 3D plana como objeto del plano, que AutoCAD admite. Un toroide o un sólido de revolución cortado ni perpendicular a su eje ni a lo largo de él, y los demás cortes para los que MellowCAD aún no tiene una forma exacta, que dicen que ha fallado una operación booleana.
+Las superficies, como plano de corte y como objetos que cortar, y las mallas. Una polilínea 3D plana como objeto del plano, que AutoCAD admite. Los cortes que <Command id="UNION" /> tampoco sabe resolver aún, que dicen que ha fallado una operación booleana.
 
 ## Questions
 

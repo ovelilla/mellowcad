@@ -4,7 +4,7 @@ metaTitle: "UNION in AutoCAD: join 3D solids and regions"
 description: "How AutoCAD's UNION (UNI) works: 3D solids, or regions in one plane, joined into one object, what it passes over and why it asks for two. Try it free online."
 figure: "Two boxes that overlap, joined into one solid by UNION: seen from the south-east, hidden lines removed."
 related: ["SUBTRACT", "INTERSECT", "REGION", "BOX", "EXTRUDE"]
-coverage: "895b786600ba"
+coverage: "096d9e031e04"
 ---
 
 UNION joins two or more 3D solids into one solid, or two or more regions that lie in one plane into one region: where they overlap counts once, and the edges inside are gone. It asks for objects, as many as you like, and Enter combines them. As in AutoCAD 2027, a set selected before it is dropped and asked for again, and whatever is neither a solid nor a region is passed over. Solids and regions are combined apart: all the solids into one, the regions plane by plane.
@@ -13,7 +13,7 @@ The object picked first becomes the result, with its layer and colour, and the o
 
 ## Missing
 
-Surfaces, which do not exist here. Curved faces that meet along a curve MellowCAD has no exact form for yet: cylinders, cones, spheres or tori whose axes neither coincide nor run parallel (two cylinders may also cross); a cone with anything but a plane or a solid on its axis; a torus or a revolved solid with a plane neither square to its axis nor through it, or with a solid off its axis; an extruded solid with anything but a plane or a face extruded its way. These are refused, and the solids left as they were; so are a cut that meets an edge tangentially, faces almost but not quite on one surface, and a very thin sliver between a cut and an edge. A cylinder lying along a box's face unites into the right volume, but with one edge and one face fewer than AutoCAD's. No solid history is kept (SOLIDHIST, SHOWHISTORY).
+Surfaces, which do not exist here. A few meetings MellowCAD cannot work out yet, where AutoCAD combines the solids: a cylinder tangent to a box's sides along its edges, curved faces that lie partly on each other, and a meeting that passes through a sphere's pole or a cone's tip. These are refused, and the solids left as they were; so are a cut that meets an edge tangentially, faces almost but not quite on one surface, and a very thin sliver between a cut and an edge. A cylinder lying along a box's face unites into the right volume, but with one edge and one face fewer than AutoCAD's. No solid history is kept (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

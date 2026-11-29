@@ -3,7 +3,7 @@ title: "Comando SLICE (FATIAR) no AutoCAD"
 metaTitle: "Comando SLICE no AutoCAD: fatiar sólidos 3D"
 description: "Como funciona o SLICE do AutoCAD em português, FATIAR (alias FAT): os sólidos, o plano por dois pontos, 3pontos ou o UCS, e o lado que fica. Experimente grátis."
 figure: "Um cilindro fatiado pelo eixo com dois pontos, mantendo a metade do lado indicado: visto do sudeste."
-sourceHash: "07b1512fb042"
+sourceHash: "17eb9edb0355"
 ---
 
 O SLICE, FATIAR no AutoCAD em português, corta sólidos 3D com um plano e mantém a parte de um lado, ou as duas partes como dois sólidos. Ele pede os sólidos a fatiar, até o Enter: como no AutoCAD 2027, descarta o conjunto selecionado antes do comando e volta a pedi-lo, e ignora o que não é um sólido. Depois, o plano: por padrão você dá dois pontos, e o plano passa por eles na vertical, perpendicular ao plano XY do UCS; as opções o dão de outro modo. Por fim, um ponto do lado a manter, ou Enter para manter os dois.
@@ -50,7 +50,7 @@ No prompt do lado, e é o seu padrão, então o Enter o escolhe: as duas partes 
 
 ## Missing
 
-As superfícies, como plano de corte e como objetos a fatiar, e as malhas. Uma polilinha 3D plana como objeto do plano, que o AutoCAD aceita. Um toroide ou um sólido de revolução cortado nem perpendicular ao seu eixo nem ao longo dele, e os outros cortes para os quais o MellowCAD ainda não tem uma forma exata, que dizem que uma operação booleana falhou.
+As superfícies, como plano de corte e como objetos a fatiar, e as malhas. Uma polilinha 3D plana como objeto do plano, que o AutoCAD aceita. Os cortes que o <Command id="UNION" /> também ainda não consegue resolver, que dizem que uma operação booleana falhou.
 
 ## Questions
 
