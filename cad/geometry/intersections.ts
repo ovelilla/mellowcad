@@ -21,16 +21,18 @@ import { EdgeTrace, splineFirst } from "./brepCurves"
 import { PlanarCurve, curveMeetings, curvePoint } from "./planarCurves"
 import { curveSurfaceHits, surfaceLevel } from "./surfaces"
 import { sweptCurvePoint, turnedAbout } from "./faceDomains"
+import { marchedMeeting } from "./surfaceMeetings"
 import type { Box3, BrepSurface, SweptCurve } from "./solids"
 
 /**
- * Where two surfaces meet, in the cases that have a closed form (the brief's
- * phase 4): a plane with a plane, a cylinder, a cone, a sphere, a torus
+ * Where two surfaces meet: in closed form where there is one (the brief's
+ * phase 4) — a plane with a plane, a cylinder, a cone, a sphere, a torus
  * square to its axis or through it, an extrusion or a revolution square to
  * its axis or through it; surfaces turned round one axis (their meridians
  * meet in circles); surfaces drawn along one way (their sections meet in
- * rulings); two cylinders whose axes meet. Every other pair is
- * `"unsupported"`: a general intersection is the brief's phase 7.
+ * rulings); two cylinders whose axes meet — and by marching every other pair
+ * (`surfaceMeetings.ts`, phase 7d). `"unsupported"` is left for surfaces that
+ * lie along each other where they meet.
  */
 
 /**
@@ -170,6 +172,24 @@ export function surfacesMeet(
   box: Box3,
   tolerance: number
 ): Meeting {
+  const closed = closedFormMeets(a, b, box, tolerance)
+  if (closed !== "unsupported") return closed
+  const marched = marchedMeeting(a, b, box, tolerance)
+  if (marched === "unsupported") return marched
+  return marched.map(({ curve, closed }) => ({
+    kind: "spline",
+    curve,
+    closed,
+  }))
+}
+
+/** The meeting where it has a closed form; `"unsupported"` where it has none here. */
+function closedFormMeets(
+  a: BrepSurface,
+  b: BrepSurface,
+  box: Box3,
+  tolerance: number
+): Meeting {
   if (a.kind === "plane") return planeMeets(a, b, box, tolerance)
   if (b.kind === "plane") return planeMeets(b, a, box, tolerance)
   const axial = coaxialMeets(a, b, box, tolerance)
@@ -298,7 +318,7 @@ function planeMeets(
     }
     case "sweep":
     case "nurbs":
-      // No closed form: the marching intersection of the brief's phase 7d.
+      // No closed form: marched (`surfaceMeetings.ts`).
       return "unsupported"
   }
 }

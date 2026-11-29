@@ -146,6 +146,14 @@ export function patchParams(
     const rv = dot3(r, dv)
     let su = (ru * vv - rv * uv) / det
     let sv = (uu * rv - uv * ru) / det
+    // Converged: a step this short moves the point by rounding alone, and
+    // halving it until it does better costs a frame each time.
+    if (
+      length3(add3(scale3(du, su), scale3(dv, sv))) <=
+      1e-13 * (1 + length3(p))
+    ) {
+      break
+    }
     let nu = placeU(u - su)
     let nv = placeV(v - sv)
     let f = gap(nu, nv)

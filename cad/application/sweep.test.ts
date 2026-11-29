@@ -324,7 +324,8 @@ describe("SWEEP along the general sweep (phase 7b)", () => {
     expect(brepIsClosed(made.brep)).toBe(true)
     // AutoCAD's spline (s114's MPDUMP: our knots and control points) is
     // 97.2343093 long, which its LIST rounds from its own reckoning to
-    // 97.2344; ACIS's volume is 4π times that, 1221.8824, the exact 1221.8813.
+    // 97.2344; its volume, 4π times the length, is 1221.8823671, as ACIS's
+    // B-rep (MPDUMP, ssi/i14), and MASSPROP's 1221.8824.
     expect(sweepLength(made)).toBeCloseTo(97.2343093, 6)
     expect(brepVolume(made.brep)).toBeCloseTo(4 * Math.PI * 97.2343093, 5)
     expect(brepVolume(made.brep)).toBeCloseTo(1221.8824, 2)

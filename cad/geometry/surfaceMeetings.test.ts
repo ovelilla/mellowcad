@@ -1,0 +1,392 @@
+import fc from "fast-check"
+import { describe, expect, it } from "vitest"
+
+import { eulerHolds } from "../../test/breps"
+import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
+
+import { Vec3, normalize3 } from "./Vec3"
+import {
+  Brep,
+  boxBrep,
+  brepIsClosed,
+  brepVolume,
+  roundBrep,
+  sphereBrep,
+  torusBrep,
+} from "./solids"
+import { SolidBooleanError, brepBoolean } from "./solidBooleans"
+import { brepSection, brepSliced } from "./solidEdits"
+import { facesArea } from "./planarRegions"
+import { marchedMeeting } from "./surfaceMeetings"
+import { surfaceLevel } from "./surfaces"
+import { bsplineDomain, bsplinePoint } from "./nurbs"
+import { LoftSection, loftBrep } from "./lofts"
+import { extrusionBrep } from "./sweeps"
+import { MODEL_TOLERANCE } from "./planarCurves"
+
+const X: Vec3 = { x: 1, y: 0, z: 0 }
+const Y: Vec3 = { x: 0, y: 1, z: 0 }
+const Z: Vec3 = { x: 0, y: 0, z: 1 }
+
+const upright = () => roundBrep({ x: 0, y: 0, z: -10 }, Z, X, 5, 5, 20, 1)
+const across = (y: number, r = 3) =>
+  roundBrep({ x: -10, y, z: 0 }, X, Y, r, r, 20, 1)
+
+function volumes(a: Brep, b: Brep) {
+  const u = brepBoolean("union", a, b)!
+  const i = brepBoolean("intersect", a, b)!
+  const d = brepBoolean("subtract", a, b)!
+  for (const r of [u, i, d]) {
+    expect(brepIsClosed(r)).toBe(true)
+    expect(eulerHolds(r)).toBe(true)
+  }
+  return { u: brepVolume(u), i: brepVolume(i), d: brepVolume(d) }
+}
+
+function circle(z: number, r: number): LoftSection {
+  return {
+    kind: "ellipse",
+    center: { x: 0, y: 0, z },
+    majorAxis: { x: r, y: 0, z: 0 },
+    minorAxis: { x: 0, y: r, z: 0 },
+  }
+}
+
+const loft = () =>
+  loftBrep([circle(0, 10), circle(20, 5), circle(40, 10)], {
+    law: "smooth",
+    noTwist: true,
+    alignDirection: true,
+    simplify: true,
+  }).brep!
+
+describe("the general meeting of two surfaces (phase 7d)", () => {
+  it("is a C1 cubic of double knots on both surfaces, as ACIS keeps it (ssi/i01's MPDUMP)", () => {
+    const a = upright().faces.find((f) => f.surface.kind === "cylinder")!
+    const b = across(1.5).faces.find((f) => f.surface.kind === "cylinder")!
+    const box = {
+      min: { x: -5, y: -5, z: -3 },
+      max: { x: 5, y: 5, z: 3 },
+    }
+    const met = marchedMeeting(a.surface, b.surface, box, MODEL_TOLERANCE)
+    if (met === "unsupported") throw new Error("unsupported")
+    expect(met).toHaveLength(2)
+    for (const { curve, closed } of met) {
+      expect(closed).toBe(true)
+      expect(curve.degree).toBe(3)
+      expect(curve.weights).toBeUndefined()
+      const inner = curve.knots.slice(4, -4)
+      for (let k = 0; k < inner.length; k += 2) {
+        expect(inner[k + 1]).toBe(inner[k])
+      }
+      const { start, end } = bsplineDomain(curve)
+      for (let i = 0; i <= 400; i++) {
+        const p = bsplinePoint(curve, start + ((end - start) * i) / 400)
+        expect(Math.abs(surfaceLevel(a.surface, p).value)).toBeLessThan(
+          MODEL_TOLERANCE
+        )
+        expect(Math.abs(surfaceLevel(b.surface, p).value)).toBeLessThan(
+          MODEL_TOLERANCE
+        )
+      }
+    }
+  })
+
+  it("combines two cylinders whose axes miss (ssi/i01, i02, i20)", () => {
+    // WHY these and not MASSPROP's 1882.6729, 253.6307, 1317.1780: the
+    // exact overlap, ∫ 2√(25 − y²) · 2√(9 − (y − 1.5)²) dy, as MPDUMP's B-rep
+    // volumes give it (1882.6607175798, 253.6222867010, 1317.1740401193):
+    // MASSPROP integrates a face bounded by ACIS's fitted curve roughly, as
+    // with k05.
+    const { u, i, d } = volumes(upright(), across(1.5))
+    expect(u).toBeCloseTo(1882.6607177, 6)
+    expect(i).toBeCloseTo(253.6222868, 6)
+    expect(d).toBeCloseTo(1317.17404, 5)
+  })
+
+  it("combines a cylinder crossing another askew (ssi/i03, i04)", () => {
+    const slant = normalize3({ x: 20, y: 0, z: 8 })!
+    const tilted = roundBrep(
+      { x: -10, y: 1.5, z: -4 },
+      slant,
+      Y,
+      3,
+      3,
+      Math.sqrt(464),
+      1
+    )
+    // WHY not MPDUMP's 1906.6845365 and 273.1595526: the overlap is i01's
+    // over the axis' slope, 253.6222868 / (20 / √464), exactly; ACIS's
+    // fitted curve leaves its B-rep 2e-5 off.
+    const { u, i } = volumes(upright(), tilted)
+    expect(i).toBeCloseTo(273.1595626, 6)
+    expect(u).toBeCloseTo(1906.6845553, 6)
+  })
+
+  it("combines a cone and a cylinder (ssi/i05, i06)", () => {
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 6, 6, 12, 0)
+    const bar = roundBrep({ x: -10, y: 1, z: 4 }, X, Y, 2, 2, 20, 1)
+    // The overlap integrated round the bar's section, 93.5667469; MPDUMP
+    // 610.1500003 and 358.8226035.
+    const { u, d } = volumes(cone, bar)
+    expect(u).toBeCloseTo(610.1500075, 6)
+    expect(d).toBeCloseTo(358.8225952, 6)
+  })
+
+  it("takes a cylinder through a torus' tube twice, four loops (ssi/i24)", () => {
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, 10, 3)
+    const rod = roundBrep({ x: -15, y: 0, z: 0 }, X, Y, 2, 2, 30, 1)
+    const r = brepBoolean("subtract", torus, rod)!
+    expect(brepIsClosed(r)).toBe(true)
+    // MPDUMP 1633.8504030.
+    expect(brepVolume(r)).toBeCloseTo(1633.8504028, 6)
+  })
+
+  it("cuts loops that touch where the surfaces do (ssi/i26: a cylinder tangent inside another)", () => {
+    // The overlap with the axis 2 off, 3 + 2 = 5: the curve is a figure
+    // of eight whose loops touch at (0, 5, 0), exactly 1896.5365756;
+    // MPDUMP 1896.5365738.
+    const r = brepBoolean("union", upright(), across(2))!
+    expect(brepIsClosed(r)).toBe(true)
+    expect(brepVolume(r)).toBeCloseTo(1896.5365756, 6)
+    expect(
+      r.vertices.some((v) => Math.abs(v.y - 5) < 1e-6 && Math.abs(v.x) < 1e-6)
+    ).toBe(true)
+  })
+
+  it("unites solids touching at a point of two curved faces (ssi/i19, i22)", () => {
+    const tangent = brepBoolean("union", upright(), across(8))!
+    expect(brepVolume(tangent)).toBeCloseTo(Math.PI * (25 + 9) * 20, 6)
+    const ball = brepBoolean(
+      "union",
+      upright(),
+      sphereBrep({ x: 0, y: 8, z: 0 }, Z, X, 3)
+    )!
+    expect(brepVolume(ball)).toBeCloseTo(500 * Math.PI + 36 * Math.PI, 6)
+  })
+
+  it("slices and sections a torus askew (ssi/i07, i08)", () => {
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, 10, 3)
+    const plane = {
+      origin: { x: 0, y: 0, z: 1 },
+      normal: normalize3({ x: 0, y: 0.5, z: 0.8660254 })!,
+    }
+    const { front, back } = brepSliced(torus, plane)
+    expect(brepIsClosed(front!) && brepIsClosed(back!)).toBe(true)
+    // MPDUMP 785.6066501 and 990.9221421; together 2π² · 10 · 9.
+    expect(brepVolume(front!)).toBeCloseTo(785.60665, 5)
+    expect(brepVolume(back!)).toBeCloseTo(990.92214, 5)
+    expect(brepVolume(front!) + brepVolume(back!)).toBeCloseTo(
+      2 * Math.PI ** 2 * 90,
+      6
+    )
+    // WHY not AREA's 120.4603: the section integrated across the plane,
+    // 120.4580632; ACIS's region is bounded by its fitted curves.
+    const section = brepSection(torus, plane)!
+    expect(facesArea(section.faces)).toBeCloseTo(120.4580632, 6)
+  })
+
+  it("combines a loft's NURBS face with a bar across its seam (ssi/i15, i16)", () => {
+    const solid = loft()
+    const bar = roundBrep({ x: -15, y: 0, z: 20 }, X, Y, 3, 3, 30, 1)
+    // MPDUMP 6441.5225846 and 5593.2925678; the bar's hole crosses the
+    // loft's seam (i15), its parameters taken round.
+    const { u, d } = volumes(solid, bar)
+    expect(u).toBeCloseTo(6441.5225842, 6)
+    expect(d).toBeCloseTo(5593.2925678, 6)
+  })
+
+  it("slices and sections a loft's NURBS face, and stands it on a box (ssi/i17, i18, i21)", () => {
+    const solid = loft()
+    const plane = {
+      origin: { x: 0, y: 0, z: 20 },
+      normal: normalize3({ x: 0, y: 0.4, z: 1 })!,
+    }
+    const { front, back } = brepSliced(solid, plane)
+    // MPDUMP 2932.1531434 each: halves turned onto each other.
+    expect(brepVolume(front!)).toBeCloseTo(2932.1531434, 5)
+    expect(brepVolume(back!)).toBeCloseTo(2932.1531434, 5)
+    // WHY not AREA's 85.5216: the loft is turned round its axis, so the
+    // section is ∫ 2√(r(z)² − y²) dy · √1.16 with r(z) its Hermite meridian,
+    // 85.4521112; ACIS's region is bounded by its fitted curves.
+    expect(facesArea(brepSection(solid, plane)!.faces)).toBeCloseTo(
+      85.4521112,
+      6
+    )
+    // Standing on a box's top: the meeting is the loft's own rim.
+    const stand = boxBrep(
+      { x: -20, y: -20, z: -10 },
+      { x: 40, y: 0, z: 0 },
+      { x: 0, y: 40, z: 0 },
+      { x: 0, y: 0, z: 10 }
+    )
+    const both = brepBoolean("union", solid, stand)!
+    expect(brepIsClosed(both)).toBe(true)
+    expect(brepVolume(both)).toBeCloseTo(5864.3062867 + 16000, 6)
+  })
+
+  it("refuses a cylinder tangent to a box's sides along its edges (union/s04, ssi/i32)", () => {
+    // WHY refused: the meeting runs along the box's edges where the faces
+    // touch; AutoCAD unites them (modify.md, UNION's Missing).
+    expect(() =>
+      brepBoolean(
+        "union",
+        boxBrep(
+          { x: 0, y: 0, z: 0 },
+          { x: 10, y: 0, z: 0 },
+          { x: 0, y: 10, z: 0 },
+          { x: 0, y: 0, z: 10 }
+        ),
+        roundBrep({ x: 5, y: 5, z: 10 }, X, Y, 5, 5, 10, 1)
+      )
+    ).toThrow(SolidBooleanError)
+    // Through a ball's poles, where its parameters fold (modify.md).
+    expect(() =>
+      brepBoolean(
+        "intersect",
+        sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
+        roundBrep({ x: 3, y: 0, z: -10 }, Z, X, 3, 3, 20, 1)
+      )
+    ).toThrow(SolidBooleanError)
+  })
+
+  it("measures a meeting that runs near a ball's pole exactly, or refuses it (a second reading's finding)", () => {
+    // The overlap by rings round the ball's axis: ∫ r · 2α(r) · 2√(25 − r²) dr.
+    for (const [r, exact] of [
+      [2.9, 165.11296843],
+      [2.95, 169.49142571],
+      [2.97, 171.24987966],
+    ]) {
+      let both: Brep | null
+      try {
+        both = brepBoolean(
+          "intersect",
+          sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
+          roundBrep({ x: 3, y: 0, z: -10 }, Z, X, r, r, 20, 1)
+        )
+      } catch (e) {
+        expect(e).toBeInstanceOf(SolidBooleanError)
+        continue
+      }
+      expect(brepVolume(both!)).toBeCloseTo(exact, 6)
+    }
+  })
+
+  it("finds a thin rod's meeting with a loft, a loop between the loft's grid lines (a second reading's finding)", () => {
+    const solid = loft()
+    for (const z of [20.4, 21.2]) {
+      const rod = roundBrep({ x: -15, y: 0.1, z }, X, Y, 0.3, 0.3, 30, 1)
+      const common = brepBoolean("intersect", solid, rod)!
+      expect(common).not.toBeNull()
+      const union = brepBoolean("union", solid, rod)!
+      expect(brepVolume(common)).toBeGreaterThan(2.5)
+      expect(brepVolume(union)).toBeCloseTo(
+        brepVolume(solid) + brepVolume(rod) - brepVolume(common),
+        6
+      )
+    }
+  })
+
+  it("leaves a closed form's cut of an extruded spline as it was (a second reading's finding)", () => {
+    const profile = {
+      degree: 3,
+      knots: [0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 6, 6, 6],
+      controlPoints: [
+        { x: 5, y: 0, z: 0 },
+        { x: 4, y: 3, z: 0 },
+        { x: 0, y: 4, z: 0 },
+        { x: -3, y: 5, z: 0 },
+        { x: -5, y: 0, z: 0 },
+        { x: -4, y: -3, z: 0 },
+        { x: 0, y: -4, z: 0 },
+        { x: 3, y: -5, z: 0 },
+        { x: 5, y: 0, z: 0 },
+      ],
+    }
+    const prism = extrusionBrep(
+      {
+        axes: { x: X, y: Y, z: Z },
+        elevation: 0,
+        faces: [
+          { loops: [[{ kind: "spline", curve: profile, from: 0, to: 6 }]] },
+        ],
+      },
+      { x: 0, y: 0, z: 10 }
+    )!
+    const { front, back } = brepSliced(prism, {
+      origin: { x: 0, y: 0, z: 5 },
+      normal: normalize3({ x: 1, y: 0.2, z: 0.3 })!,
+    })
+    // What the closed form gave before the general meeting.
+    expect(brepVolume(front!)).toBeCloseTo(307.4259849, 6)
+    expect(brepVolume(front!) + brepVolume(back!)).toBeCloseTo(
+      brepVolume(prism),
+      9
+    )
+  })
+
+  it("unites a ring with a box askew round it (a property's counterexample)", () => {
+    // WHY: the ring's face left with two holes was unrolled across them, at
+    // a cut chosen by its edges' first points only, and measured 4e-4 short.
+    const ring = torusBrep({ x: 0, y: 0, z: 0 }, X, Y, 10.7641, 0.7653)
+    const o = {
+      x: -0.21287922861483537,
+      y: 0.2135644490244698,
+      z: -20.35467537172562,
+    }
+    const at = (x: number, y: number, z: number) => ({
+      x: x / 100 - o.x,
+      y: y / 100 - o.y,
+      z: z / 100 - o.z,
+    })
+    const box = boxBrep(
+      o,
+      at(-826.4497114765547, 1525.3039927517896, -1065.1131265634322),
+      at(31.008160545006376, -1833.8264676085319, 883.2645973659255),
+      at(774.1536280700648, 329.8789197591894, -1853.6190079750556)
+    )
+    const { u, i, d } = volumes(ring, box)
+    const vr = brepVolume(ring)
+    expect(u).toBeCloseTo(vr + brepVolume(box) - i, 6)
+    expect(d).toBeCloseTo(vr - i, 9)
+  })
+
+  it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) for cylinders crossing askew", () => {
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: 1, max: 4, noNaN: true }),
+          fc.double({ min: -2.5, max: 2.5, noNaN: true }),
+          fc.double({ min: -0.6, max: 0.6, noNaN: true }),
+          fc.double({ min: -1, max: 1, noNaN: true }),
+          (r, offset, slope, rise) => {
+            const a = upright()
+            const axis = normalize3({ x: 1, y: 0, z: slope })!
+            const b = roundBrep(
+              { x: -10, y: offset, z: rise - 10 * slope },
+              axis,
+              Y,
+              r,
+              r,
+              20 / axis.x,
+              1
+            )
+            let v: { u: number; i: number; d: number }
+            try {
+              v = volumes(a, b)
+            } catch (e) {
+              // A refusal leaves the solids as they were: rare, safe.
+              if (e instanceof SolidBooleanError) return
+              throw e
+            }
+            const va = brepVolume(a)
+            const vb = brepVolume(b)
+            expect(v.u).toBeCloseTo(va + vb - v.i, 6)
+            expect(v.d).toBeCloseTo(va - v.i, 6)
+          }
+        ),
+        { numRuns: 12 }
+      )
+    )
+  })
+})

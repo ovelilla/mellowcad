@@ -39,6 +39,9 @@ const box = (
     { x: 0, y: 0, z: dz }
   )
 
+/** The overlap of a ball of 5 and a rod of 2.5 whose axis is 3 from its centre, by quadrature round the rod. */
+const OFF_CENTRE_ROD = 131.07278939
+
 function counts(b: Brep) {
   return { v: b.vertices.length, e: b.edges.length, f: b.faces.length }
 }
@@ -445,19 +448,19 @@ describe("booleans in each closed form", () => {
     }
   })
 
-  it("leave solids apart alone, and refuse a pair with no closed form", () => {
+  it("leave solids apart alone, and march a pair with no closed form (phase 7d)", () => {
     const a = box(0, 0, 0, 1, 1, 1)
     const b = box(5, 5, 5, 1, 1, 1)
     expect(brepBoolean("intersect", a, b)).toBeNull()
     expect(brepBoolean("subtract", a, b)).toBe(a)
     expect(brepBoolean("subtract", a, a)).toBeNull()
-    expect(() =>
-      brepBoolean(
-        "union",
-        sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
-        roundBrep({ x: 3, y: 0, z: -10 }, Z, X, 3, 3, 20, 1)
-      )
-    ).toThrow(SolidBooleanError)
+    // A ball and a rod off its centre, poking out of it: the overlap
+    // ∫∫ 2√(25 − x² − y²) over the rod's disc where the ball is.
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5)
+    const rod = roundBrep({ x: 3, y: 0, z: -10 }, Z, X, 2.5, 2.5, 20, 1)
+    const both = brepBoolean("intersect", ball, rod)!
+    expect(brepIsClosed(both)).toBe(true)
+    expect(brepVolume(both)).toBeCloseTo(OFF_CENTRE_ROD, 6)
   })
 })
 

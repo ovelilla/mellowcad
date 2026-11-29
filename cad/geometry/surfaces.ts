@@ -10,7 +10,7 @@ import {
 } from "./Vec3"
 import { EdgeTrace } from "./brepCurves"
 import { surfaceFrame } from "./faceDomains"
-import { surfaceParams, surfacePeriods } from "./faceRegions"
+import { UV, surfaceParams, surfacePeriods } from "./faceRegions"
 import { bsplineDomain } from "./nurbs"
 import { sweptDomain } from "./railSweeps"
 import { nurbsSurfaceDomain } from "./nurbsSurfaces"
@@ -25,8 +25,9 @@ import type { BrepSurface } from "./solids"
  */
 export function surfaceLevel(
   s: BrepSurface,
-  p: Vec3
-): { value: number; gradient: Vec3 } {
+  p: Vec3,
+  near?: UV
+): { value: number; gradient: Vec3; uv?: UV } {
   switch (s.kind) {
     case "plane":
       return { value: dot3(sub3(p, s.origin), s.normal), gradient: s.normal }
@@ -96,7 +97,8 @@ export function surfaceLevel(
     }
     case "sweep":
     case "nurbs": {
-      const uv = surfaceParams(s, p)
+      // `near`: a point of its close by, whose parameters the search starts from.
+      const uv = surfaceParams(s, p, near)
       const { p: foot, du, dv } = surfaceFrame(s, uv.u, uv.v)
       const n = normalize3(cross3(du, dv)) ?? { x: 0, y: 0, z: 1 }
       const off = sub3(p, foot)
@@ -113,9 +115,9 @@ export function surfaceLevel(
         (periods.u === null && (uv.u <= u0 || uv.u >= u1)) ||
         (periods.v === null && (uv.v <= v0 || uv.v >= v1))
       if (past) {
-        return { value: (along < 0 ? -1 : 1) * length3(off), gradient: n }
+        return { value: (along < 0 ? -1 : 1) * length3(off), gradient: n, uv }
       }
-      return { value: along, gradient: n }
+      return { value: along, gradient: n, uv }
     }
   }
 }
@@ -133,6 +135,8 @@ export function sameSurface(
     const d = sub3(p, o)
     return length3(sub3(d, scale3(axis, dot3(d, axis)))) <= tolerance
   }
+  // A general sweep or a NURBS is one with itself: the pieces of a face cut.
+  if (a === b && (a.kind === "sweep" || a.kind === "nurbs")) return true
   if (a.kind === "plane" && b.kind === "plane") {
     return (
       parallel(a.normal, b.normal) &&
@@ -284,12 +288,20 @@ export function relaxedOnBoth(
   b: BrepSurface,
   seed: Vec3,
   along: Vec3,
-  sigma: number
-): { point: Vec3; tangent: Vec3 } | null {
+  sigma: number,
+  near?: { readonly a?: UV; readonly b?: UV }
+): { point: Vec3; tangent: Vec3; near: { a?: UV; b?: UV } } | null {
   let p = seed
+  // Each step's parameters start the next one's search: a general sweep's
+  // or a NURBS's from its seed grid is what costs (MASSPROP reads every
+  // meeting's Gauss points through here).
+  let nearA = near?.a
+  let nearB = near?.b
   for (let step = 0; step < RELAX_STEPS; step++) {
-    const la = surfaceLevel(a, p)
-    const lb = surfaceLevel(b, p)
+    const la = surfaceLevel(a, p, nearA)
+    const lb = surfaceLevel(b, p, nearB)
+    nearA = la.uv
+    nearB = lb.uv
     const r = [la.value, lb.value, dot3(along, p) - sigma]
     const rows = [la.gradient, lb.gradient, along]
     const det = dot3(rows[0], cross3(rows[1], rows[2]))
@@ -305,11 +317,13 @@ export function relaxedOnBoth(
     p = sub3(p, delta)
     if (length3(delta) <= 1e-15 * Math.max(1, length3(p))) break
   }
-  const tangent = cross3(
-    surfaceLevel(a, p).gradient,
-    surfaceLevel(b, p).gradient
-  )
-  return { point: p, tangent }
+  // The last point's own parameters: the step before it moved it.
+  const la = surfaceLevel(a, p, nearA)
+  const lb = surfaceLevel(b, p, nearB)
+  nearA = la.uv
+  nearB = lb.uv
+  const tangent = cross3(la.gradient, lb.gradient)
+  return { point: p, tangent, near: { a: nearA, b: nearB } }
 }
 
 /** Newton converges quadratically from a point of a fitted curve; a few steps do. */

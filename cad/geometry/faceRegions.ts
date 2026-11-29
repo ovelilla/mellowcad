@@ -1,10 +1,14 @@
-import { Vec3, cross3, dot3, length3, scale3, sub3 } from "./Vec3"
+import { Vec3, cross3, dot3, length3, normalize3, scale3, sub3 } from "./Vec3"
 import { BSplineCurve, bsplineBreakpoints, bsplineDomain } from "./nurbs"
 import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
 import { relaxedOnBoth } from "./surfaces"
-import { motionCloses, railSweepParams } from "./railSweeps"
-import { nurbsSurfaceParams, nurbsSurfacePeriods } from "./nurbsSurfaces"
+import { motionCloses, railBreaks, railSweepParams } from "./railSweeps"
+import {
+  nurbsSurfaceBreaks,
+  nurbsSurfaceParams,
+  nurbsSurfacePeriods,
+} from "./nurbsSurfaces"
 import { MODEL_TOLERANCE } from "./planarCurves"
 import {
   Curved,
@@ -17,7 +21,14 @@ import {
   sweptCurveDerivative,
   sweptCurvePoint,
 } from "./faceDomains"
-import type { Brep, BrepFace, BrepLoop, FaceDomain, SweptCurve } from "./solids"
+import type {
+  Brep,
+  BrepFace,
+  BrepLoop,
+  BrepSurface,
+  FaceDomain,
+  SweptCurve,
+} from "./solids"
 
 /**
  * A curved face as a region of its surface's parameters `(u, v)`
@@ -767,10 +778,13 @@ function cutRegion(
 ): FaceRegion {
   const P = periods.v as number
   const Pu = periods.u as number
+  // Every sample, not each run's first: a long edge (a marched meeting round
+  // a ring cut by a box askew) spans much of `v`, and a cut through the
+  // loops where they could have been missed measured a union 4e-4 short.
   const marks: number[] = []
   for (const loop of loops) {
     for (const run of loop.runs) {
-      if (run.kind === "edge") marks.push(run.samples[0].v)
+      if (run.kind === "edge") for (const q of run.samples) marks.push(q.v)
     }
   }
   const base = Math.min(domain.v[0], domain.v[1])
@@ -1072,8 +1086,16 @@ export function faceSamples(
       const curve = edge.curve
       const other =
         curve.kind === "spline" ? meetingSurface(brep, face, c.edge) : null
-      const at = (t: number, q: Vec3, d: Vec3, w: number) => {
-        const uv = surfaceParams(s, q, sampledAt(c, t))
+      const at = (t: number, q: Vec3, d: Vec3, w: number, known?: UV) => {
+        // `known`: the parameters the meeting's point was found at, taken
+        // round to the run's (a general sweep's or a NURBS's search costs).
+        const near = sampledAt(c, t)
+        const uv = known
+          ? {
+              u: nearest(known.u, near.u, periods.u),
+              v: nearest(known.v, near.v, periods.v),
+            }
+          : surfaceParams(s, q, near)
         const { du, dv } = surfaceFrame(s, uv.u, uv.v)
         const uu = dot3(du, du)
         const uvv = dot3(du, dv)
@@ -1089,37 +1111,101 @@ export function faceSamples(
         if (curve.kind === "spline") {
           const spans = splineSpans(curve.curve, a, b)
           if (other) {
-            // A meeting of two surfaces, its spline only near it: each span
-            // integrated on the curve itself, by a coordinate along it.
-            const exact = spans.map((t) =>
-              meetingPoint(brep, edge, c.trace, s, other, t)
+            // A meeting of two surfaces, its spline only near it: integrated
+            // on the curve itself, by a coordinate along a chord, a few
+            // spans at a time — the curve is smooth across them, and a
+            // marched one has hundreds (`surfaceMeetings.ts`).
+            // Each point's parameters start the next one's search.
+            const hint: { a?: UV; b?: UV } = { a: sampledAt(c, spans[0]) }
+            const groups = spanGroups(
+              c.trace,
+              spans,
+              (t) => surfaceParams(s, c.trace.point(t), sampledAt(c, t)),
+              pieceOf(s, periods)
             )
-            for (let k = 1; k < spans.length; k++) {
-              const r0 = exact[k - 1]
-              const r1 = exact[k]
+            for (const [g0, g1] of groups) {
+              // A span that turns too far (a cap's arch, square to its chord
+              // at its ends) along its own parameter, as any spline's.
+              if (turnOf(c.trace, spans[g0], spans[g1]) > GROUP_TURN) {
+                for (const { t, w } of edgeRule(
+                  s,
+                  c,
+                  spans[g0],
+                  spans[g1],
+                  2,
+                  periods.u
+                )) {
+                  at(t, c.trace.point(t), c.trace.derivative(t), w)
+                }
+                continue
+              }
+              const r0 = meetingPoint(
+                brep,
+                edge,
+                c.trace,
+                s,
+                other,
+                spans[g0],
+                hint
+              )
+              const r1 = meetingPoint(
+                brep,
+                edge,
+                c.trace,
+                s,
+                other,
+                spans[g1],
+                hint
+              )
               const chord = sub3(r1, r0)
               const size = length3(chord)
               if (!(size > 0)) continue
               const along = scale3(chord, 1 / size)
-              const s0 = dot3(along, r0)
-              const s1 = dot3(along, r1)
-              for (const { t: sigma, w } of gaussRule(s0, s1, 2)) {
-                const t =
-                  spans[k - 1] +
-                  ((sigma - s0) / (s1 - s0)) * (spans[k] - spans[k - 1])
+              // The spline's spans along the chord, to start each point from.
+              const ts = spans.slice(g0, g1 + 1)
+              const sigmas = ts.map((t, j) =>
+                j === 0
+                  ? dot3(along, r0)
+                  : j === ts.length - 1
+                    ? dot3(along, r1)
+                    : dot3(along, c.trace.point(t))
+              )
+              const tAt = (sigma: number) => {
+                let j = 1
+                while (
+                  j < ts.length - 1 &&
+                  (sigma - sigmas[j]) * (sigmas[ts.length - 1] - sigmas[0]) > 0
+                )
+                  j++
+                const k = (sigma - sigmas[j - 1]) / (sigmas[j] - sigmas[j - 1])
+                return (
+                  ts[j - 1] + (Number.isFinite(k) ? k : 0) * (ts[j] - ts[j - 1])
+                )
+              }
+              const s0 = sigmas[0]
+              const s1 = sigmas[ts.length - 1]
+              for (const { t: sigma, w } of gaussRule(
+                s0,
+                s1,
+                g1 - g0 > 1 ? 1 : 2
+              )) {
+                const t = tAt(sigma)
                 const relaxed = relaxedOnBoth(
                   s,
                   other,
                   c.trace.point(t),
                   along,
-                  sigma
+                  sigma,
+                  hint
                 )
+                if (relaxed) Object.assign(hint, relaxed.near)
                 if (relaxed && Math.abs(dot3(along, relaxed.tangent)) > 0) {
                   at(
                     t,
                     relaxed.point,
                     scale3(relaxed.tangent, 1 / dot3(along, relaxed.tangent)),
-                    w
+                    w,
+                    relaxed.near.a
                   )
                 } else {
                   const d = c.trace.derivative(t)
@@ -1180,7 +1266,7 @@ function meetingSurface(
   brep: Brep,
   face: BrepFace,
   edge: number
-): Curved | null {
+): BrepSurface | null {
   let map = meetings.get(brep)
   if (!map) {
     map = new Map()
@@ -1196,7 +1282,98 @@ function meetingSurface(
     meetings.set(brep, map)
   }
   const other = map.get(edge)?.find((f) => f !== face)
-  return other && other.surface.kind !== "plane" ? other.surface : null
+  // A plane's edge is measured on its spline, as the plane's own face is.
+  return other ? other.surface : null
+}
+
+/**
+ * Which smooth piece of the surface's parameters a point lies in: a general
+ * sweep's profile and rail knots, a NURBS's; the analytic ones are one
+ * piece. WHY: a rule across a knot integrates a kink (a closed spline swept
+ * along a spline, cut by a box, 9e-5 off).
+ */
+function pieceOf(s: Curved, periods: Periods): (at: UV) => string {
+  let us: readonly number[] | null = null
+  let vs: readonly number[] | null = null
+  if (s.kind === "nurbs") {
+    const b = nurbsSurfaceBreaks(s.surface)
+    us = b.u
+    vs = b.v
+  } else if (s.kind === "sweep") {
+    if (s.profile.kind === "spline") us = bsplineBreakpoints(s.profile.curve)
+    vs = railBreaks(s.motion.rail, s.motion.range[0], s.motion.range[1])
+  }
+  const index = (
+    x: number,
+    breaks: readonly number[] | null,
+    P: number | null
+  ) => {
+    if (!breaks || breaks.length < 2) return 0
+    const lo = breaks[0]
+    const y = P === null ? x : lo + ((((x - lo) % P) + P) % P)
+    let k = 0
+    while (k + 1 < breaks.length - 1 && y >= breaks[k + 1]) k++
+    return k
+  }
+  return (at) => `${index(at.u, us, periods.u)}:${index(at.v, vs, periods.v)}`
+}
+
+/** Spans of a meeting's spline integrated together, at most this many. */
+const GROUP_SPANS = 8
+
+/** How far the curve may turn across a group, in radians: a chord's coordinate along it stays monotone and the rule smooth. */
+const GROUP_TURN = 0.35
+
+/** How far a curve's tangent turns from `a` to `b`, in radians. */
+function turnOf(trace: EdgeTrace, a: number, b: number): number {
+  const d0 = normalize3(trace.derivative(a))
+  const d1 = normalize3(trace.derivative(b))
+  return d0 && d1
+    ? Math.acos(Math.min(1, Math.max(-1, dot3(d0, d1))))
+    : Infinity
+}
+
+/** The spline's spans gathered into runs `[first, last]` of its breaks (`spans`), each turning little. */
+function spanGroups(
+  trace: EdgeTrace,
+  spans: readonly number[],
+  uvAt: (t: number) => UV,
+  piece: (at: UV) => string
+): [number, number][] {
+  // WHY the face's parameters too: near a pole they turn fast where the
+  // curve in space does not, and one rule across the spans there misses
+  // it (a rod's meeting 0.1 from a ball's pole, 0.02 off).
+  const uv = spans.map(uvAt)
+  const step = (k: number) => ({
+    u: uv[k + 1].u - uv[k].u,
+    v: uv[k + 1].v - uv[k].v,
+  })
+  const alike = (k: number) => {
+    const a = step(k)
+    const b = step(k + 1)
+    const la = Math.hypot(a.u, a.v)
+    const lb = Math.hypot(b.u, b.v)
+    if (!(la > 0 && lb > 0)) return false
+    const cos = (a.u * b.u + a.v * b.v) / (la * lb)
+    return cos >= Math.cos(GROUP_TURN) && lb <= 1.5 * la && la <= 1.5 * lb
+  }
+  const out: [number, number][] = []
+  let from = 0
+  while (from < spans.length - 1) {
+    let to = from + 1
+    while (
+      to < spans.length - 1 &&
+      to - from < GROUP_SPANS &&
+      turnOf(trace, spans[from], spans[to + 1]) <= GROUP_TURN &&
+      alike(to - 1) &&
+      piece(uv[to + 1]) === piece(uv[from])
+    ) {
+      to++
+    }
+    out.push([from, to])
+    from = to
+  }
+  return out
 }
 
 /**
@@ -1208,8 +1385,9 @@ function meetingPoint(
   edge: { start: number; end: number },
   trace: EdgeTrace,
   a: Curved,
-  b: Curved,
-  t: number
+  b: BrepSurface,
+  t: number,
+  hint: { a?: UV; b?: UV }
 ): Vec3 {
   if (t === trace.t0) return brep.vertices[edge.start]
   if (t === trace.t1) return brep.vertices[edge.end]
@@ -1218,7 +1396,9 @@ function meetingPoint(
   const size = length3(d)
   if (!(size > 0)) return p
   const along = scale3(d, 1 / size)
-  return relaxedOnBoth(a, b, p, along, dot3(along, p))?.point ?? p
+  const found = relaxedOnBoth(a, b, p, along, dot3(along, p), hint)
+  if (found) Object.assign(hint, found.near)
+  return found?.point ?? p
 }
 
 /** A curved face's area and its flux `∫ (x − about) · n dA`, by its samples. */

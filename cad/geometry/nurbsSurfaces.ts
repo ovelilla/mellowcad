@@ -68,38 +68,40 @@ function basisAndDerivative(
   span: number,
   t: number
 ): { n: number[]; d: number[] } {
-  // ndu[j][r]: the basis of degree j (upper triangle) and the knot
-  // differences (lower), as the algorithm keeps them.
-  const ndu: number[][] = Array.from({ length: p + 1 }, () =>
-    new Array<number>(p + 1).fill(0)
-  )
-  const left: number[] = []
-  const right: number[] = []
-  ndu[0][0] = 1
+  // ndu[j][r] (flat, at j·w + r): the basis of degree j (upper triangle)
+  // and the knot differences (lower), as the algorithm keeps them. Typed
+  // arrays: this runs for every point MASSPROP or a meeting reads.
+  const w = p + 1
+  const ndu = new Float64Array(w * w)
+  const left = new Float64Array(w)
+  const right = new Float64Array(w)
+  ndu[0] = 1
   for (let j = 1; j <= p; j++) {
     left[j] = t - knots[span + 1 - j]
     right[j] = knots[span + j] - t
     let saved = 0
     for (let r = 0; r < j; r++) {
-      ndu[j][r] = right[r + 1] + left[j - r]
-      const temp = ndu[j][r] === 0 ? 0 : ndu[r][j - 1] / ndu[j][r]
-      ndu[r][j] = saved + right[r + 1] * temp
+      const k = right[r + 1] + left[j - r]
+      ndu[j * w + r] = k
+      const temp = k === 0 ? 0 : ndu[r * w + j - 1] / k
+      ndu[r * w + j] = saved + right[r + 1] * temp
       saved = left[j - r] * temp
     }
-    ndu[j][j] = saved
+    ndu[j * w + j] = saved
   }
-  const n = Array.from({ length: p + 1 }, (_, j) => ndu[j][p])
-  const d = new Array<number>(p + 1).fill(0)
+  const n = new Array<number>(w)
+  for (let j = 0; j <= p; j++) n[j] = ndu[j * w + p]
+  const d = new Array<number>(w).fill(0)
   if (p > 0) {
     for (let r = 0; r <= p; r++) {
       let v = 0
       if (r >= 1) {
-        const den = ndu[p][r - 1]
-        if (den !== 0) v += ndu[r - 1][p - 1] / den
+        const den = ndu[p * w + r - 1]
+        if (den !== 0) v += ndu[(r - 1) * w + p - 1] / den
       }
       if (r <= p - 1) {
-        const den = ndu[p][r]
-        if (den !== 0) v -= ndu[r][p - 1] / den
+        const den = ndu[p * w + r]
+        if (den !== 0) v -= ndu[r * w + p - 1] / den
       }
       d[r] = v * p
     }

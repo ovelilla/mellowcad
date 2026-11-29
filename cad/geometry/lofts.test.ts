@@ -5,11 +5,12 @@ import { LoftOptions, LoftSection, loftBrep } from "./lofts"
 import {
   brepBox,
   brepIsClosed,
+  roundBrep,
   brepIsolines,
   brepMapped,
   brepVolume,
 } from "./solids"
-import { SolidBooleanError, brepBoolean } from "./solidBooleans"
+import { brepBoolean } from "./solidBooleans"
 import { faceMesh, meshArea } from "./faceMesh"
 import { viewLines } from "./hiddenLines"
 import { brepMoments, centroidOf } from "./massProperties"
@@ -322,14 +323,25 @@ describe("a lofted solid in the kernel", () => {
     expect(lines.length).toBeGreaterThan(2)
   })
 
-  it("throws unsupported at once in a boolean, as a sweep's faces do (phase 7d)", () => {
-    expect(() =>
-      brepBoolean(
-        "union",
-        solid(),
-        lofted([circle(3, 0, 0, 4), circle(3, 0, 10, 4)])
-      )
-    ).toThrow(SolidBooleanError)
+  it("combines with another solid along their marched meeting (phase 7d, ssi/i15)", () => {
+    const bar = roundBrep(
+      { x: 0, y: -15, z: 20 },
+      { x: 0, y: 1, z: 0 },
+      { x: 0, y: 0, z: 1 },
+      3,
+      3,
+      30,
+      1
+    )
+    const union = brepBoolean("union", solid(), bar)!
+    const common = brepBoolean("intersect", solid(), bar)!
+    expect(brepIsClosed(union) && brepIsClosed(common)).toBe(true)
+    // MPDUMP 6441.5225846 for the bar along X; along Y the same by symmetry.
+    expect(brepVolume(union)).toBeCloseTo(6441.5225842, 6)
+    expect(brepVolume(union) + brepVolume(common)).toBeCloseTo(
+      brepVolume(solid()) + brepVolume(bar),
+      6
+    )
   })
 })
 

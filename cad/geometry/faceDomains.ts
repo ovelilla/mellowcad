@@ -7,8 +7,19 @@ import {
 } from "./nurbs"
 import { Rule, gaussRule, polynomialRule, trigRule } from "./quadrature"
 import type { BrepSurface, FaceDomain, SweepMotion, SweptCurve } from "./solids"
-import { railBreaks, railSweepFrame } from "./railSweeps"
-import { nurbsSurfaceBreaks, nurbsSurfaceFrame } from "./nurbsSurfaces"
+import {
+  motionCloses,
+  railBreaks,
+  railSweepFrame,
+  sweptDomain,
+} from "./railSweeps"
+import {
+  nurbsSurfaceBreaks,
+  nurbsSurfaceDomain,
+  nurbsSurfaceFrame,
+  nurbsSurfacePeriods,
+} from "./nurbsSurfaces"
+import { MODEL_TOLERANCE } from "./planarCurves"
 
 /**
  * The faces a sweep makes, by their surface's own parameters: where a point
@@ -133,10 +144,76 @@ export function surfaceFrame(
         dv: s.direction,
       }
     case "sweep":
-      return railSweepFrame(s.profile, s.motion, u, v)
-    case "nurbs":
-      return nurbsSurfaceFrame(s.surface, u, v)
+    case "nurbs": {
+      // WHY wrapped: past its domain a spline runs on as a polynomial, not
+      // round again, and a loop across a closed face's seam is read there
+      // (a hole across a loft's seam, ssi/i15).
+      const c = closureOf(s)
+      const uu = c.u ? wrapped(u, c.u) : u
+      const vv = c.v ? wrapped(v, c.v) : v
+      return s.kind === "sweep"
+        ? railSweepFrame(s.profile, s.motion, uu, vv)
+        : nurbsSurfaceFrame(s.surface, uu, vv)
+    }
   }
+}
+
+type Range = readonly [number, number]
+
+const closures = new WeakMap<
+  object,
+  { readonly u: Range | null; readonly v: Range | null }
+>()
+
+/** The ranges a general sweep or a NURBS closes round, each null where it does not. */
+function closureOf(s: Extract<Curved, { kind: "sweep" | "nurbs" }>): {
+  readonly u: Range | null
+  readonly v: Range | null
+} {
+  const found = closures.get(s)
+  if (found) return found
+  let out: { u: Range | null; v: Range | null }
+  if (s.kind === "nurbs") {
+    const d = nurbsSurfaceDomain(s.surface)
+    const periods = nurbsSurfacePeriods(s.surface, MODEL_TOLERANCE)
+    out = {
+      u: periods.u === null ? null : d.u,
+      v: periods.v === null ? null : d.v,
+    }
+  } else {
+    const u = sweptDomain(s.profile)
+    const ends =
+      s.profile.kind === "spline"
+        ? sub3(
+            sweptCurvePoint(s.profile, u[0]),
+            sweptCurvePoint(s.profile, u[1])
+          )
+        : null
+    const size = Math.max(
+      1,
+      ...(s.profile.kind === "spline"
+        ? s.profile.curve.controlPoints.map((p) =>
+            Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z))
+          )
+        : [])
+    )
+    const closesU =
+      ends !== null &&
+      Math.abs(ends.x) + Math.abs(ends.y) + Math.abs(ends.z) <= 1e-9 * size
+    out = {
+      u: closesU ? u : null,
+      v: motionCloses(s.motion, MODEL_TOLERANCE) ? s.motion.range : null,
+    }
+  }
+  closures.set(s, out)
+  return out
+}
+
+/** `x` brought into `[lo, hi)`. */
+function wrapped(x: number, [lo, hi]: Range): number {
+  if (x >= lo && x <= hi) return x
+  const P = hi - lo
+  return lo + ((((x - lo) % P) + P) % P)
 }
 
 export function surfacePoint(s: Curved, u: number, v: number): Vec3 {
@@ -171,10 +248,16 @@ export function parameters(s: Curved): [Param, Param] {
       return [s.profile, { kind: "rail", motion: s.motion }]
     case "nurbs": {
       const breaks = nurbsSurfaceBreaks(s.surface)
-      const rational = !!s.surface.weights
+      // Rational only the way its weights change: a loft's columns each
+      // share one (`lofts.ts`), so along `v` it is a polynomial, and the
+      // exact rule there is the cheap one.
+      const w = s.surface.weights
+      const rationalU =
+        !!w && w[0].some((_, j) => w.some((row) => row[j] !== w[0][j]))
+      const rationalV = !!w && w.some((row) => row.some((x) => x !== row[0]))
       return [
-        { kind: "knots", breaks: breaks.u, rational },
-        { kind: "knots", breaks: breaks.v, rational },
+        { kind: "knots", breaks: breaks.u, rational: rationalU },
+        { kind: "knots", breaks: breaks.v, rational: rationalV },
       ]
     }
   }

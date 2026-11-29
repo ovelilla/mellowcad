@@ -24,7 +24,7 @@ import { periodicUniformCurve } from "./nurbs"
 import { brepMesh, meshArea } from "./faceMesh"
 import { pointInSolid } from "./brepQueries"
 import { viewLines } from "./hiddenLines"
-import { SolidBooleanError, brepBoolean } from "./solidBooleans"
+import { brepBoolean } from "./solidBooleans"
 import {
   motionPoint,
   railDomain,
@@ -275,12 +275,25 @@ describe("a general sweep's solid in the rest of the kernel", () => {
     expect(lines.length).toBeGreaterThan(0)
   })
 
-  it("says it cannot cut one where its faces meet another's (the brief's 7d)", () => {
+  it("is cut by another solid along their marched meeting (phase 7d, ssi/i09–i11)", () => {
     const brep = tube()
-    const box = boxBrep(p(30, -5, -5), p(10, 0, 0), p(0, 10, 0), p(0, 0, 10))
-    expect(() => brepBoolean("subtract", brep, box)).toThrow(
-      new SolidBooleanError("unsupported")
+    // A box over the tube's far half: one wall cuts it across.
+    const bb = brepBox(brep)!
+    const mid = (bb.min.x + bb.max.x) / 2
+    const box = boxBrep(
+      p(mid, bb.min.y - 1, bb.min.z - 1),
+      p(bb.max.x - mid + 1, 0, 0),
+      p(0, bb.max.y - bb.min.y + 2, 0),
+      p(0, 0, bb.max.z - bb.min.z + 2)
     )
+    const less = brepBoolean("subtract", brep, box)!
+    const common = brepBoolean("intersect", brep, box)!
+    expect(brepIsClosed(less) && brepIsClosed(common)).toBe(true)
+    expect(brepVolume(less) + brepVolume(common)).toBeCloseTo(
+      brepVolume(brep),
+      6
+    )
+    expect(brepVolume(common)).toBeGreaterThan(0)
   })
 })
 

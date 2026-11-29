@@ -1474,13 +1474,15 @@ describe("the engine's English surface", () => {
         .do("UNION failed", (c) =>
           submit(
             c,
-            "SPHERE",
+            "BOX",
             "0,0,0",
-            "50",
+            "100,100",
+            "100",
             "CYLINDER",
-            "30,0,-100",
-            "30",
-            "200",
+            "50,50,100",
+            "50",
+            "_A",
+            "150,50,100",
             "UNION",
             "ALL",
             ""

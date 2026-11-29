@@ -1,0 +1,983 @@
+import {
+  Vec3,
+  add3,
+  cross3,
+  dot3,
+  length3,
+  normalize3,
+  scale3,
+  sub3,
+} from "./Vec3"
+import { BSplineCurve, bsplineBreakpoints } from "./nurbs"
+import { surfaceFrame } from "./faceDomains"
+import { nurbsSurfaceBreaks } from "./nurbsSurfaces"
+import { railBreaks, sweptDomain } from "./railSweeps"
+import { surfaceLevel } from "./surfaces"
+import type { UV } from "./faceRegions"
+import type { Box3, BrepSurface } from "./solids"
+
+/**
+ * Where two surfaces meet when no closed form says (the brief's phase 7d):
+ * a general sweep or a NURBS with anything, two cylinders whose axes miss,
+ * a cone, a torus or a revolution off another's axis. Each surface is read
+ * as its level (`surfaceLevel`, a signed distance or near it), so one
+ * method serves every pair:
+ *
+ * - **Seeds**: the box is cut in halves while a cell may still hold a point
+ *   of both surfaces — each level at its centre within its reach, the level
+ *   changing no faster than the distance — and from the centre of each cell
+ *   left at the finest size Newton finds a point of both.
+ * - **Marching**: from a seed, each way along `∇a × ∇b`, a step predicted
+ *   along the tangent and corrected onto both surfaces in the plane square to
+ *   it (`relaxedOnBoth`), halved where the curve turns too fast or the
+ *   corrector strays, lengthened where it runs straight; until the curve
+ *   leaves the box, leaves a bounded surface (a sweep's or a NURBS's level
+ *   is no longer zero past its patch) or comes back to its start, a loop.
+ * - **The curve**: as ACIS keeps it (ssi/i01–i28 in MPDUMP: a non-rational
+ *   cubic of double knots, C1, through points of the meeting with its
+ *   tangent there, parameter by the chords), each span checked at its middle
+ *   against the meeting and split until it lies within a hundredth of the
+ *   tolerance. ACIS's own lies 1e-4 off (i01, i03, i07); the volumes are its
+ *   B-rep's, the exact ones, which `faceSamples` reads off the meeting
+ *   itself, not the spline.
+ *
+ * Seeds where the surfaces only touch (normals along each other) mark a point
+ * of contact, which is no curve; touching over more than a point (surfaces
+ * tangent along a curve, or lying on each other) is `"unsupported"`.
+ */
+
+/** Cells across the box's largest side at the finest seeding level: a loop smaller than one may be missed. */
+const SEED_CELLS = 96
+
+/** Cells kept at the finest level past which the surfaces are taken to lie on each other. */
+const MAX_SEED_CELLS = 40000
+
+/** Newton steps onto both surfaces from a cell's centre. */
+const SEED_STEPS = 40
+
+/** The largest turn of the tangent over one step, in radians. */
+const MAX_TURN = 0.12
+
+/** Points one curve may take before the march is given up. */
+const MAX_MARCH_POINTS = 20000
+
+/** Spans a curve may be split into while it is checked against the meeting. */
+const MAX_FIT_POINTS = 40000
+
+/** How far the curve may lie off the meeting, as a share of the tolerance. */
+const FIT = 0.25
+
+/** The same where one surface is a plane, whose face Green measures along the spline. */
+const FIT_PLANE = 0.01
+
+/** How near to parallel, as the sine of their angle, the normals are where the surfaces touch. */
+const TOUCH = 1e-6
+
+export type MarchedMeeting =
+  | readonly { readonly curve: BSplineCurve; readonly closed: boolean }[]
+  | "unsupported"
+
+interface Gauge {
+  readonly value: number
+  readonly gradient: Vec3
+}
+
+function level(s: BrepSurface, p: Vec3): Gauge {
+  return surfaceLevel(s, p)
+}
+
+/** A surface's level found afresh at every point. */
+function cold(s: BrepSurface): Level {
+  return (p) => level(s, p)
+}
+
+/** A surface's level at a point. */
+type Level = (p: Vec3) => Gauge
+
+/**
+ * A surface's level, a general sweep's or a NURBS's found from the
+ * parameters of the last point asked when it lies within `reach`: walking
+ * the curve or a grid's row each point is near the last, and the search
+ * from the seed grid (`patchParams`) is what costs. Never for the cells'
+ * culling, where a nearest point sought from afar may be a farther one.
+ */
+function warmLevel(s: BrepSurface, reach: number): Level {
+  if (s.kind !== "sweep" && s.kind !== "nurbs") return (p) => level(s, p)
+  let last: { p: Vec3; uv: UV } | null = null
+  return (p) => {
+    const near = last && length3(sub3(p, last.p)) <= reach ? last.uv : undefined
+    const found = surfaceLevel(s, p, near)
+    if (found.uv) last = { p, uv: found.uv }
+    return found
+  }
+}
+
+/** Newton steps onto both surfaces in a plane: quadratic from a point near the curve. */
+const RELAX_STEPS = 16
+
+/**
+ * The point on both surfaces where `along · p = sigma` holds too, from
+ * `seed` (`relaxedOnBoth`'s, on levels found from the last point), with each
+ * level there; null where the surfaces meet too nearly tangent.
+ */
+function relaxed(
+  la: Level,
+  lb: Level,
+  seed: Vec3,
+  along: Vec3,
+  sigma: number
+): { point: Vec3; a: Gauge; b: Gauge } | null {
+  let p = seed
+  for (let step = 0; step < RELAX_STEPS; step++) {
+    const ga = la(p)
+    const gb = lb(p)
+    const c0 = cross3(gb.gradient, along)
+    const c1 = cross3(along, ga.gradient)
+    const c2 = cross3(ga.gradient, gb.gradient)
+    const det = dot3(ga.gradient, c0)
+    if (!(Math.abs(det) > 1e-12)) return null
+    // Cramer's rule on the rows ∇a, ∇b, along: J δ = r.
+    const delta = scale3(
+      add3(
+        add3(scale3(c0, ga.value), scale3(c1, gb.value)),
+        scale3(c2, dot3(along, p) - sigma)
+      ),
+      1 / det
+    )
+    p = sub3(p, delta)
+    if (!Number.isFinite(p.x + p.y + p.z)) return null
+    if (length3(delta) <= 1e-15 * Math.max(1, length3(p))) break
+  }
+  return { point: p, a: la(p), b: lb(p) }
+}
+
+/** The meeting's unit tangent from both levels at a point of it, null where the normals run along each other. */
+function tangentOf(a: Gauge, b: Gauge): Vec3 | null {
+  const ga = normalize3(a.gradient)
+  const gb = normalize3(b.gradient)
+  if (!ga || !gb) return null
+  const t = cross3(ga, gb)
+  if (length3(t) <= TOUCH) return null
+  return normalize3(t)
+}
+
+/** How much faster than the distance a surface's level may change: an elliptical one's by its ratio. */
+function lipschitz(s: BrepSurface): number {
+  if ((s.kind === "cylinder" || s.kind === "cone") && s.ratio < 1) {
+    return 1 / s.ratio
+  }
+  return 1
+}
+
+/**
+ * The point of both surfaces near `start`, by Gauss–Newton's least step;
+ * where the normals run along each other (a node), onto each in turn. Null
+ * where it does not converge.
+ */
+function ontoBothWith(
+  la: Level,
+  lb: Level,
+  start: Vec3,
+  tolerance: number
+): Vec3 | null {
+  let p = start
+  for (let step = 0; step < SEED_STEPS; step++) {
+    const fa = la(p)
+    const fb = lb(p)
+    if (
+      Math.abs(fa.value) <= tolerance * 1e-3 &&
+      Math.abs(fb.value) <= tolerance * 1e-3
+    ) {
+      return p
+    }
+    const ga = fa.gradient
+    const gb = fb.gradient
+    const aa = dot3(ga, ga)
+    const ab = dot3(ga, gb)
+    const bb = dot3(gb, gb)
+    const det = aa * bb - ab * ab
+    if (det > 1e-12 * aa * bb) {
+      // J⁺F = Jᵀ (J Jᵀ)⁻¹ F, J's rows the gradients.
+      const x = (bb * fa.value - ab * fb.value) / det
+      const y = (aa * fb.value - ab * fa.value) / det
+      p = sub3(p, add3(scale3(ga, x), scale3(gb, y)))
+    } else {
+      p = sub3(p, scale3(ga, fa.value / Math.max(aa, 1e-300)))
+      const again = lb(p)
+      p = sub3(
+        p,
+        scale3(
+          again.gradient,
+          again.value / Math.max(dot3(again.gradient, again.gradient), 1e-300)
+        )
+      )
+    }
+    if (!Number.isFinite(p.x + p.y + p.z)) return null
+  }
+  return Math.abs(la(p).value) <= tolerance &&
+    Math.abs(lb(p).value) <= tolerance
+    ? p
+    : null
+}
+
+function inside(p: Vec3, box: Box3, pad: number): boolean {
+  return (
+    p.x >= box.min.x - pad &&
+    p.x <= box.max.x + pad &&
+    p.y >= box.min.y - pad &&
+    p.y <= box.max.y + pad &&
+    p.z >= box.min.z - pad &&
+    p.z <= box.max.z + pad
+  )
+}
+
+/** Points of both surfaces near the box, one per cell of the finest level a point of both may lie in. */
+function seeds(
+  a: BrepSurface,
+  b: BrepSurface,
+  box: Box3,
+  tolerance: number
+): { points: Vec3[]; leaf: number } | "unsupported" {
+  const span = sub3(box.max, box.min)
+  const side = Math.max(span.x, span.y, span.z)
+  const leaf = side / SEED_CELLS
+  const ka = lipschitz(a)
+  const kb = lipschitz(b)
+  const out: Vec3[] = []
+  let cells = 0
+  const visit = (min: Vec3, max: Vec3): boolean => {
+    const c = scale3(add3(min, max), 0.5)
+    const half = scale3(sub3(max, min), 0.5)
+    const reach = length3(half)
+    if (Math.abs(level(a, c).value) > ka * reach + tolerance) return true
+    if (Math.abs(level(b, c).value) > kb * reach + tolerance) return true
+    const big = Math.max(half.x, half.y, half.z) * 2
+    if (big <= leaf) {
+      if (++cells > MAX_SEED_CELLS) return false
+      const p = ontoBothWith(cold(a), cold(b), c, tolerance)
+      if (p && length3(sub3(p, c)) <= 2 * reach) out.push(p)
+      return true
+    }
+    // Halved along each side still longer than a leaf.
+    const cut = (k: "x" | "y" | "z") => max[k] - min[k] > leaf
+    const xs = cut("x") ? [min.x, c.x, max.x] : [min.x, max.x]
+    const ys = cut("y") ? [min.y, c.y, max.y] : [min.y, max.y]
+    const zs = cut("z") ? [min.z, c.z, max.z] : [min.z, max.z]
+    for (let i = 0; i + 1 < xs.length; i++) {
+      for (let j = 0; j + 1 < ys.length; j++) {
+        for (let k = 0; k + 1 < zs.length; k++) {
+          if (
+            !visit(
+              { x: xs[i], y: ys[j], z: zs[k] },
+              { x: xs[i + 1], y: ys[j + 1], z: zs[k + 1] }
+            )
+          ) {
+            return false
+          }
+        }
+      }
+    }
+    return true
+  }
+  if (!(side > 0)) return { points: [], leaf }
+  if (!visit(box.min, box.max)) return "unsupported"
+  return { points: out, leaf }
+}
+
+type Patch = Extract<BrepSurface, { kind: "sweep" | "nurbs" }>
+
+function isPatch(s: BrepSurface): s is Patch {
+  return s.kind === "sweep" || s.kind === "nurbs"
+}
+
+/** Steps along each smooth piece of a patch's parameter that seeds are sought on. */
+const GRID_STEPS = 12
+
+/** The most grid steps along one parameter. */
+const MAX_GRID = 240
+
+const grids = new WeakMap<object, { points: Vec3[][]; uv: UV[][] }>()
+
+/** `breaks` cut into `steps` each, at most {@link MAX_GRID} in all. */
+function gridAlong(breaks: readonly number[], steps: number): number[] {
+  const per = Math.max(
+    1,
+    Math.min(steps, Math.floor(MAX_GRID / Math.max(1, breaks.length - 1)))
+  )
+  const out: number[] = [breaks[0]]
+  for (let k = 1; k < breaks.length; k++) {
+    for (let i = 1; i <= per; i++) {
+      out.push(breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * i) / per)
+    }
+  }
+  return out
+}
+
+/** A patch's points on a grid of its parameters, made once per surface. */
+function patchGrid(s: Patch): { points: Vec3[][]; uv: UV[][] } {
+  const found = grids.get(s)
+  if (found) return found
+  let us: number[]
+  let vs: number[]
+  if (s.kind === "nurbs") {
+    const breaks = nurbsSurfaceBreaks(s.surface)
+    us = gridAlong(breaks.u, GRID_STEPS)
+    vs = gridAlong(breaks.v, GRID_STEPS)
+  } else {
+    const [u0, u1] = sweptDomain(s.profile)
+    const profileBreaks =
+      s.profile.kind === "spline"
+        ? [
+            u0,
+            ...bsplineBreakpoints(s.profile.curve).filter(
+              (k) => k > u0 && k < u1
+            ),
+            u1,
+          ]
+        : [0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2, 2 * Math.PI]
+    us = gridAlong(profileBreaks, GRID_STEPS)
+    const [v0, v1] = s.motion.range
+    vs = gridAlong(railBreaks(s.motion.rail, v0, v1), GRID_STEPS)
+  }
+  const points = us.map((u) => vs.map((v) => surfaceFrame(s, u, v).p))
+  const uv = us.map((u) => vs.map((v) => ({ u, v })))
+  const grid = { points, uv }
+  grids.set(s, grid)
+  return grid
+}
+
+/**
+ * Seeds on a surface's own grid of parameters (the brief's "semillas por
+ * subdivisión de los dominios"): the other surface's level at each point of
+ * it near the box, and a point of both sought from where it
+ * changes sign between two neighbours or nearly vanishes. Two surfaces that
+ * run along each other (ssi/i30, two tubes half a unit apart) meet nowhere
+ * a cell of space could rule out, which cut the box to its finest level
+ * everywhere. A loop between grid lines is missed, so both surfaces' grids
+ * are read: a thin rod's meeting with a loft is a small loop on the loft's
+ * grid but goes round the rod's (a second reading's finding: missed, the
+ * union came out as if the solids did not touch).
+ */
+function gridSeeds(
+  points: readonly (readonly Vec3[])[],
+  other: BrepSurface,
+  la: Level,
+  lb: Level,
+  box: Box3,
+  size: number,
+  tolerance: number
+): { points: Vec3[]; leaf: number } {
+  const pad = 0.02 * size + 10 * tolerance
+  const rows = points.length
+  const columns = points[0]?.length ?? 0
+  // Along a row each point is near the last: a sweep's or a NURBS's level is
+  // found from the last one's parameters, row by row (afresh in thousands of
+  // points it took seconds a face).
+  const values: (number | null)[][] = points.map((row) => {
+    const near = warmLevel(other, size / 8)
+    return row.map((p) => (inside(p, box, pad) ? near(p).value : null))
+  })
+  let leaf = 0
+  const out: Vec3[] = []
+  const tryFrom = (p: Vec3) => {
+    const q = ontoBothWith(la, lb, p, tolerance)
+    if (q && inside(q, box, pad)) out.push(q)
+  }
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < columns; j++) {
+      const f = values[i][j]
+      if (f === null) continue
+      if (Math.abs(f) <= tolerance) tryFrom(points[i][j])
+      for (const [di, dj] of [
+        [1, 0],
+        [0, 1],
+      ]) {
+        const g = values[i + di]?.[j + dj]
+        if (g === null || g === undefined) continue
+        const p = points[i][j]
+        const q = points[i + di][j + dj]
+        leaf = Math.max(leaf, length3(sub3(q, p)))
+        if (f * g < 0) tryFrom(add3(p, scale3(sub3(q, p), f / (f - g))))
+      }
+    }
+  }
+  return { points: out, leaf }
+}
+
+/** Steps along each parameter of an analytic surface's grid over the box. */
+const ANALYTIC_GRID = 48
+
+/**
+ * A curved analytic surface's points on a grid of its parameters over the
+ * part of it the box can hold: a turn round its axis by the box's reach
+ * along it. Null for a plane: its grid under a box's face, against a sweep
+ * far from most of it, cost seconds a pair for loops the patch's own grid
+ * finds but where the plane barely grazes it.
+ */
+function analyticGrid(s: BrepSurface, box: Box3): Vec3[][] | null {
+  const corners: Vec3[] = []
+  for (const x of [box.min.x, box.max.x]) {
+    for (const y of [box.min.y, box.max.y]) {
+      for (const z of [box.min.z, box.max.z]) corners.push({ x, y, z })
+    }
+  }
+  const span = (o: Vec3, d: Vec3): [number, number] => {
+    const ts = corners.map((c) => dot3(sub3(c, o), d))
+    return [Math.min(...ts), Math.max(...ts)]
+  }
+  const steps = (lo: number, hi: number) =>
+    Array.from(
+      { length: ANALYTIC_GRID + 1 },
+      (_, i) => lo + ((hi - lo) * i) / ANALYTIC_GRID
+    )
+  const turn = steps(0, 2 * Math.PI)
+  switch (s.kind) {
+    case "cylinder":
+    case "cone": {
+      const vs = steps(
+        ...span(s.kind === "cylinder" ? s.origin : s.apex, s.axis)
+      )
+      return turn.map((u) => vs.map((v) => surfaceFrame(s, u, v).p))
+    }
+    case "sphere":
+    case "torus":
+      return turn.map((u) =>
+        steps(-Math.PI, Math.PI).map((v) => surfaceFrame(s, u, v).p)
+      )
+    default:
+      return null
+  }
+}
+
+interface Track {
+  points: Vec3[]
+  tangents: Vec3[]
+  closed: boolean
+}
+
+/**
+ * The meeting followed from `start` along `sign` × its tangent: each step
+ * predicted along the tangent and corrected onto both surfaces in the plane
+ * square to it, until it leaves the box, is lost (past a bounded surface's
+ * patch, or where the surfaces touch) or closes on `start`.
+ */
+function march(
+  la: Level,
+  lb: Level,
+  start: Vec3,
+  sign: 1 | -1,
+  box: Box3,
+  size: number,
+  tolerance: number
+): Track | null {
+  const t0 = tangentOf(la(start), lb(start))
+  if (!t0) return null
+  const first = scale3(t0, sign)
+  const points = [start]
+  const tangents = [first]
+  const pad = 0.02 * size + 10 * tolerance
+  const hMax = size / 24
+  const hMin = tolerance / 4
+  let h = size / 64
+  let travelled = 0
+  while (points.length < MAX_MARCH_POINTS) {
+    const p = points[points.length - 1]
+    const t = tangents[tangents.length - 1]
+    // Back to the start: the loop closes there.
+    if (points.length > 3 && travelled > 3 * h) {
+      const back = sub3(start, p)
+      const d = length3(back)
+      if (d <= 1.25 * h && dot3(back, t) > 0 && dot3(first, t) > 0) {
+        points.push(start)
+        tangents.push(first)
+        return { points, tangents, closed: true }
+      }
+    }
+    let next: { q: Vec3; tq: Vec3 } | null = null
+    while (h >= hMin) {
+      const guess = add3(p, scale3(t, h))
+      const found = relaxed(la, lb, guess, t, dot3(t, guess))
+      if (found) {
+        const q = found.point
+        const tq0 = tangentOf(found.a, found.b)
+        const chord = sub3(q, p)
+        const step = length3(chord)
+        if (
+          Math.abs(found.a.value) <= tolerance * 1e-3 &&
+          Math.abs(found.b.value) <= tolerance * 1e-3 &&
+          tq0 &&
+          step >= 0.5 * h &&
+          step <= 1.5 * h &&
+          dot3(chord, t) > 0
+        ) {
+          const tq = dot3(tq0, t) < 0 ? scale3(tq0, -1) : tq0
+          const turn = Math.acos(Math.min(1, Math.max(-1, dot3(tq, t))))
+          if (turn <= MAX_TURN) {
+            next = { q, tq }
+            if (turn < MAX_TURN / 3) h = Math.min(hMax, h * 1.5)
+            break
+          }
+        }
+      }
+      h /= 2
+    }
+    if (!next) return { points, tangents, closed: false }
+    travelled += length3(sub3(next.q, p))
+    points.push(next.q)
+    tangents.push(next.tq)
+    if (!inside(next.q, box, pad)) return { points, tangents, closed: false }
+  }
+  return null
+}
+
+/** The C1 cubic of double knots through the track's points with its tangents, the parameter by the chords. */
+function hermite(
+  points: readonly Vec3[],
+  tangents: readonly Vec3[]
+): BSplineCurve {
+  const n = points.length - 1
+  const knots = [0, 0, 0, 0]
+  const controlPoints: Vec3[] = [points[0]]
+  let s = 0
+  for (let i = 0; i < n; i++) {
+    const d = length3(sub3(points[i + 1], points[i]))
+    controlPoints.push(
+      add3(points[i], scale3(tangents[i], d / 3)),
+      sub3(points[i + 1], scale3(tangents[i + 1], d / 3))
+    )
+    s += d
+    if (i < n - 1) knots.push(s, s)
+  }
+  controlPoints.push(points[n])
+  knots.push(s, s, s, s)
+  return { degree: 3, knots, controlPoints }
+}
+
+/** The Hermite span's middle, from its ends and unit tangents. */
+function spanMiddle(p: Vec3, tp: Vec3, q: Vec3, tq: Vec3): Vec3 {
+  const d = length3(sub3(q, p))
+  // B(½) = (P0 + 3P1 + 3P2 + P3) / 8.
+  return scale3(
+    add3(
+      add3(p, q),
+      scale3(add3(add3(p, scale3(tp, d / 3)), sub3(q, scale3(tq, d / 3))), 3)
+    ),
+    1 / 8
+  )
+}
+
+/**
+ * The track's spans split at the meeting's point under each middle until the
+ * spline lies within `fit` of the meeting there.
+ */
+function refined(
+  la: Level,
+  lb: Level,
+  track: Track,
+  fit: number
+): Track | null {
+  let points = track.points
+  let tangents = track.tangents
+  for (let round = 0; round < 12; round++) {
+    const ps: Vec3[] = [points[0]]
+    const ts: Vec3[] = [tangents[0]]
+    let split = false
+    for (let i = 1; i < points.length; i++) {
+      const p = points[i - 1]
+      const q = points[i]
+      const m = spanMiddle(p, tangents[i - 1], q, tangents[i])
+      const along = normalize3(sub3(q, p))
+      if (along) {
+        const found = relaxed(la, lb, m, along, dot3(along, m))
+        if (found && length3(sub3(found.point, m)) > fit) {
+          const t0 = tangentOf(found.a, found.b)
+          if (t0) {
+            ps.push(found.point)
+            ts.push(dot3(t0, along) < 0 ? scale3(t0, -1) : t0)
+            split = true
+          }
+        }
+      }
+      ps.push(q)
+      ts.push(tangents[i])
+    }
+    points = ps
+    tangents = ts
+    if (points.length > MAX_FIT_POINTS) return null
+    if (!split) return { points, tangents, closed: track.closed }
+  }
+  return { points, tangents, closed: track.closed }
+}
+
+/** How far `p` lies from the track's polyline. */
+function distanceTo(points: readonly Vec3[], p: Vec3): number {
+  let best = Infinity
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]
+    const ab = sub3(points[i], a)
+    const len = dot3(ab, ab)
+    const k = len > 0 ? Math.min(1, Math.max(0, dot3(sub3(p, a), ab) / len)) : 0
+    best = Math.min(best, length3(sub3(p, add3(a, scale3(ab, k)))))
+  }
+  if (points.length === 1) best = length3(sub3(p, points[0]))
+  return best
+}
+
+/** The surfaces' meeting near `box`, by marching (above). */
+export function marchedMeeting(
+  a: BrepSurface,
+  b: BrepSurface,
+  box: Box3,
+  tolerance: number
+): MarchedMeeting {
+  const size = Math.max(length3(sub3(box.max, box.min)), tolerance)
+  const la = warmLevel(a, size / 8)
+  const lb = warmLevel(b, size / 8)
+  const patch = isPatch(a) ? a : isPatch(b) ? b : null
+  let found: { points: Vec3[]; leaf: number } | "unsupported"
+  if (patch) {
+    found = { points: [], leaf: 0 }
+    for (const [s, other] of [
+      [a, b],
+      [b, a],
+    ] as const) {
+      const grid = isPatch(s) ? patchGrid(s).points : analyticGrid(s, box)
+      if (!grid) continue
+      const more = gridSeeds(grid, other, la, lb, box, size, tolerance)
+      found.points.push(...more.points)
+      found.leaf = Math.max(found.leaf, more.leaf)
+    }
+  } else {
+    found = seeds(a, b, box, tolerance)
+  }
+  if (found === "unsupported") return found
+  const { points: starts, leaf } = found
+  const tracks: Track[] = []
+  const touches: Vec3[] = []
+  // A seed on a curve already followed lies within its polyline's chords.
+  const near = Math.max(size * 2e-3, 100 * tolerance)
+  for (const start of starts) {
+    if (tracks.some((t) => distanceTo(t.points, start) <= near)) continue
+    if (touches.some((t) => length3(sub3(t, start)) <= near)) continue
+    if (!tangentOf(la(start), lb(start))) {
+      touches.push(start)
+      continue
+    }
+    const ahead = march(la, lb, start, 1, box, size, tolerance)
+    if (!ahead) return "unsupported"
+    if (ahead.closed) {
+      tracks.push(ahead)
+      continue
+    }
+    const behind = march(la, lb, start, -1, box, size, tolerance)
+    if (!behind) return "unsupported"
+    const points = [...behind.points].reverse()
+    const tangents = [...behind.tangents].reverse().map((t) => scale3(t, -1))
+    points.pop()
+    tangents.pop()
+    tracks.push({
+      points: [...points, ...ahead.points],
+      tangents: [...tangents, ...ahead.tangents],
+      closed: false,
+    })
+  }
+  // A touch apart from every curve is a point of contact; several apart, or
+  // spread along a curve, the surfaces lie along each other.
+  const lone = touches.filter(
+    (t) => !tracks.some((track) => distanceTo(track.points, t) <= near)
+  )
+  if (lone.length > 0) {
+    const spread = Math.max(...lone.map((t) => length3(sub3(t, lone[0]))))
+    if (spread > 4 * leaf) return "unsupported"
+  }
+  const fine: Track[] = []
+  for (const track of tracks) {
+    if (track.points.length < 2) continue
+    // A plane's face is measured on the spline itself, not on the meeting.
+    const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
+    const done = refined(la, lb, track, fit * tolerance)
+    if (!done) return "unsupported"
+    // WHY refused: through a pole a face's parameters turn half round, which
+    // a fitted curve that misses the pole by its fit cannot say (a rod
+    // through a ball's poles, its volume wrong); a closed form passes it.
+    const poles = [...polesOf(a), ...polesOf(b)]
+    const reach = Math.max(100 * tolerance, 1e-3 * size)
+    if (poles.some((p) => distanceTo(done.points, p) <= reach)) {
+      return "unsupported"
+    }
+    fine.push(done)
+  }
+  return withNodes(la, lb, fine, tolerance).map((track) => ({
+    curve: hermite(track.points, track.tangents),
+    closed: track.closed,
+  }))
+}
+
+/** Where a surface's parameters fold: a sphere's poles, a cone's apex. */
+function polesOf(s: BrepSurface): Vec3[] {
+  if (s.kind === "sphere") {
+    return [1, -1].map((k) => add3(s.center, scale3(s.axis, k * s.radius)))
+  }
+  if (s.kind === "cone") return [s.apex]
+  return []
+}
+
+/** A Hermite span's point at `s` of `[0, 1]`, and its tangent there. */
+function spanAt(
+  p: Vec3,
+  tp: Vec3,
+  q: Vec3,
+  tq: Vec3,
+  s: number
+): { point: Vec3; tangent: Vec3 } {
+  const d = length3(sub3(q, p))
+  const c1 = add3(p, scale3(tp, d / 3))
+  const c2 = sub3(q, scale3(tq, d / 3))
+  const r = 1 - s
+  const point = add3(
+    add3(scale3(p, r * r * r), scale3(c1, 3 * r * r * s)),
+    add3(scale3(c2, 3 * r * s * s), scale3(q, s * s * s))
+  )
+  const tangent = add3(
+    add3(scale3(sub3(c1, p), r * r), scale3(sub3(c2, c1), 2 * r * s)),
+    scale3(sub3(q, c2), s * s)
+  )
+  return { point, tangent: normalize3(tangent) ?? tp }
+}
+
+/** Samples along each of two spans their nearest approach is first sought among. */
+const NODE_SAMPLES = 8
+
+/** How far apart, as a share of a span, two passes are looked at for a node. */
+const NODE_REACH = 0.5
+
+/** How nearly parallel, as the sine of their angle, the normals are at a node. */
+const NODE_TOUCH = 0.05
+
+/**
+ * Where the meeting crosses itself — at a point where the surfaces touch,
+ * two branches through it (two cylinders tangent inside, ssi/i26: a figure
+ * of eight) — the point is put on every pass through it, and a curve that
+ * passes it twice is cut there into its loops; the booleans then find it as
+ * a vertex where the curves meet.
+ */
+function withNodes(
+  la: Level,
+  lb: Level,
+  tracks: readonly Track[],
+  tolerance: number
+): Track[] {
+  type Hit = { track: number; span: number; s: number }
+  const found: { point: Vec3; hits: Hit[] }[] = []
+  const span = (t: Track, i: number, s: number) =>
+    spanAt(t.points[i], t.tangents[i], t.points[i + 1], t.tangents[i + 1], s)
+  // Spans whose boxes, grown by half their length, overlap: swept along X,
+  // so a long curve is not checked against itself span by span (a spring's
+  // five turns cut by a plane took 6 s here).
+  type SpanBox = { x: number; i: number; lo: Vec3; hi: Vec3 }
+  const boxes: SpanBox[] = []
+  tracks.forEach((t, x) => {
+    for (let i = 0; i + 1 < t.points.length; i++) {
+      const a = t.points[i]
+      const b = t.points[i + 1]
+      const pad = NODE_REACH * length3(sub3(b, a))
+      boxes.push({
+        x,
+        i,
+        lo: {
+          x: Math.min(a.x, b.x) - pad,
+          y: Math.min(a.y, b.y) - pad,
+          z: Math.min(a.z, b.z) - pad,
+        },
+        hi: {
+          x: Math.max(a.x, b.x) + pad,
+          y: Math.max(a.y, b.y) + pad,
+          z: Math.max(a.z, b.z) + pad,
+        },
+      })
+    }
+  })
+  boxes.sort((p, q) => p.lo.x - q.lo.x)
+  for (let k = 0; k < boxes.length; k++) {
+    const P = boxes[k]
+    for (let l = k + 1; l < boxes.length && boxes[l].lo.x <= P.hi.x; l++) {
+      const Q = boxes[l]
+      if (
+        Q.lo.y > P.hi.y ||
+        Q.hi.y < P.lo.y ||
+        Q.lo.z > P.hi.z ||
+        Q.hi.z < P.lo.z
+      ) {
+        continue
+      }
+      const [A, B] = P.x < Q.x || (P.x === Q.x && P.i < Q.i) ? [P, Q] : [Q, P]
+      const x = A.x
+      const y = B.x
+      const i = A.i
+      const j = B.i
+      const tx = tracks[x]
+      const ty = tracks[y]
+      // Neighbours on one curve share a point; a closed curve's last span runs into its first.
+      if (x === y && j < i + 2) continue
+      if (x === y && tx.closed && i === 0 && j === tx.points.length - 2)
+        continue
+      const a0 = tx.points[i]
+      const a1 = tx.points[i + 1]
+      const la0 = length3(sub3(a1, a0))
+      const b0 = ty.points[j]
+      const b1 = ty.points[j + 1]
+      const reach = NODE_REACH * Math.max(la0, length3(sub3(b1, b0)))
+      if (segmentGap(a0, a1, b0, b1) > reach) continue
+      let best = { s: 0, r: 0, gap: Infinity }
+      for (let m = 0; m <= NODE_SAMPLES; m++) {
+        for (let n = 0; n <= NODE_SAMPLES; n++) {
+          const s = m / NODE_SAMPLES
+          const r = n / NODE_SAMPLES
+          const gap = length3(sub3(span(tx, i, s).point, span(ty, j, r).point))
+          if (gap < best.gap) best = { s, r, gap }
+        }
+      }
+      // Closed in on by halving the step round the best pair.
+      for (let step = 1 / NODE_SAMPLES; step > 1e-12; step /= 2) {
+        for (const [ds, dr] of [
+          [step, 0],
+          [-step, 0],
+          [0, step],
+          [0, -step],
+        ]) {
+          const s = Math.min(1, Math.max(0, best.s + ds))
+          const r = Math.min(1, Math.max(0, best.r + dr))
+          const gap = length3(sub3(span(tx, i, s).point, span(ty, j, r).point))
+          if (gap < best.gap) best = { s, r, gap }
+        }
+      }
+      if (best.gap > 100 * tolerance) continue
+      const c = scale3(
+        add3(span(tx, i, best.s).point, span(ty, j, best.r).point),
+        0.5
+      )
+      const ga = normalize3(la(c).gradient)
+      const gb = normalize3(lb(c).gradient)
+      if (!ga || !gb || length3(cross3(ga, gb)) > NODE_TOUCH) continue
+      // Two passes at a span's end share the point already.
+      const hits: Hit[] = [
+        { track: x, span: i, s: best.s },
+        { track: y, span: j, s: best.r },
+      ]
+      const near = found.find(
+        (f) => length3(sub3(f.point, c)) <= 100 * tolerance
+      )
+      if (near) near.hits.push(...hits)
+      else found.push({ point: c, hits })
+    }
+  }
+  if (found.length === 0) return [...tracks]
+  // Each node's point on both surfaces, put on every pass through it: on a
+  // point of the track where the pass is at a span's end, else between.
+  const moved = tracks.map(() => new Map<number, Vec3>())
+  const inserts = tracks.map(
+    () => [] as { span: number; s: number; point: Vec3 }[]
+  )
+  for (const node of found) {
+    const point = ontoBothWith(la, lb, node.point, tolerance) ?? node.point
+    for (const h of node.hits) {
+      const end = h.s <= 1e-9 ? h.span : h.s >= 1 - 1e-9 ? h.span + 1 : null
+      if (end !== null) {
+        moved[h.track].set(end, point)
+        continue
+      }
+      const list = inserts[h.track]
+      if (list.some((x) => x.span === h.span && Math.abs(x.s - h.s) <= 1e-6)) {
+        continue
+      }
+      list.push({ span: h.span, s: h.s, point })
+    }
+  }
+  const out: Track[] = []
+  tracks.forEach((track, k) => {
+    const list = inserts[k].sort((p, q) => p.span - q.span || p.s - q.s)
+    const points: Vec3[] = []
+    const tangents: Vec3[] = []
+    const at: { index: number; point: Vec3 }[] = []
+    const last = track.points.length - 1
+    let next = 0
+    for (let i = 0; i <= last; i++) {
+      // A closed track's last point is its first.
+      const onto =
+        moved[k].get(i) ??
+        (track.closed && i === last ? moved[k].get(0) : undefined)
+      points.push(onto ?? track.points[i])
+      tangents.push(track.tangents[i])
+      if (onto) at.push({ index: points.length - 1, point: onto })
+      while (next < list.length && list[next].span === i) {
+        const { s, point } = list[next++]
+        points.push(point)
+        tangents.push(span(track, i, s).tangent)
+        at.push({ index: points.length - 1, point })
+      }
+    }
+    out.push(...cutAtSelfCrossings({ ...track, points, tangents }, at))
+  })
+  return out
+}
+
+/** A track cut into loops and pieces where it passes one node twice. */
+function cutAtSelfCrossings(
+  track: Track,
+  nodes: readonly { index: number; point: Vec3 }[]
+): Track[] {
+  const twice = nodes.filter((n, i) =>
+    nodes.some((m, j) => j !== i && m.point === n.point)
+  )
+  if (twice.length < 2) return [track]
+  const cuts = [...new Set(twice.map((n) => n.index))].sort((p, q) => p - q)
+  const slice = (from: number, to: number): Track => ({
+    points: track.points.slice(from, to + 1),
+    tangents: track.tangents.slice(from, to + 1),
+    closed: false,
+  })
+  const out: Track[] = []
+  const last = track.points.length - 1
+  if (track.closed) {
+    // Round from the last cut through the start to the first.
+    for (let i = 0; i + 1 < cuts.length; i++)
+      out.push(slice(cuts[i], cuts[i + 1]))
+    const wrap: Track = {
+      points: [
+        ...track.points.slice(cuts[cuts.length - 1]),
+        ...track.points.slice(1, cuts[0] + 1),
+      ],
+      tangents: [
+        ...track.tangents.slice(cuts[cuts.length - 1]),
+        ...track.tangents.slice(1, cuts[0] + 1),
+      ],
+      closed: false,
+    }
+    out.push(wrap)
+  } else {
+    let from = 0
+    for (const c of cuts) {
+      if (c > from) out.push(slice(from, c))
+      from = c
+    }
+    if (from < last) out.push(slice(from, last))
+  }
+  // A piece from a node back to it is a loop.
+  return out.map((t) =>
+    length3(sub3(t.points[0], t.points[t.points.length - 1])) === 0
+      ? { ...t, closed: true }
+      : t
+  )
+}
+
+/** The least distance between two segments, by sampling: enough to tell which spans to look at. */
+function segmentGap(a0: Vec3, a1: Vec3, b0: Vec3, b1: Vec3): number {
+  let best = Infinity
+  for (let i = 0; i <= 4; i++) {
+    const p = add3(a0, scale3(sub3(a1, a0), i / 4))
+    best = Math.min(best, distanceTo([b0, b1], p))
+    const q = add3(b0, scale3(sub3(b1, b0), i / 4))
+    best = Math.min(best, distanceTo([a0, a1], q))
+  }
+  return best
+}

@@ -372,9 +372,13 @@ describe("INTERSECT and SUBTRACT of solids", () => {
     }
   })
 
-  it("leaves the solids when it cannot combine them", () => {
+  it("leaves the solids when it cannot combine them (union/s04's box and cylinder, ssi/i32)", () => {
     const cad = console()
-    answer(cad, "SPHERE", "0,0,0", "5", "CYLINDER", "3,0,-10", "3", "20")
+    // WHY this pair: the cylinder is tangent to the box's sides along its
+    // top edges, which the kernel refuses (modify.md, UNION's Missing);
+    // AutoCAD unites them (i32).
+    answer(cad, "BOX", "0,0,0", "10,10", "10")
+    answer(cad, "CYLINDER", "5,5,10", "5", "_A", "15,5,10")
     expect(written(cad, "UNION", "ALL", "").at(-1)).toBe(
       "1 boolean operation(s) failed."
     )

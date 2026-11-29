@@ -11,7 +11,13 @@ import {
 import { arbitraryAxis } from "./ocs"
 import { bsplineDomain, bsplineSegment } from "./nurbs"
 import { normalizeAngle } from "./primitives"
-import { EdgeTrace, edgeTrace, traceMeetings, traceNearest } from "./brepCurves"
+import {
+  EdgeTrace,
+  curveTrace,
+  edgeTrace,
+  traceMeetings,
+  traceNearest,
+} from "./brepCurves"
 import { surfaceFrame, surfacePoint } from "./faceDomains"
 import {
   FaceRegion,
@@ -272,17 +278,6 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     if (op === "intersect") return null
     return a
   }
-  // A general sweep's or a NURBS's faces meet nothing in closed form (phase
-  // 7d of the brief): said at once, not after a search that finds no meeting.
-  if (
-    solids.some((s) =>
-      s.faces.some(
-        (f) => f.surface.kind === "sweep" || f.surface.kind === "nurbs"
-      )
-    )
-  ) {
-    throw new SolidBooleanError("unsupported")
-  }
   const pool = new Points(tolerance)
   const pieces: Piece[] = []
   const pieceIndex = new Map<string, number[]>()
@@ -403,6 +398,30 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     })
   }
 
+  // The piece of a face's own edges that runs through `p`, if any.
+  const pieceTraces = new Map<number, EdgeTrace>()
+  const edgePieceAt = (x: 0 | 1, face: BrepFace, p: Vec3): number | null => {
+    for (const loop of face.loops) {
+      for (const c of loop) {
+        for (const { piece } of edgePieces[x][c.edge]) {
+          const made = pieces[piece]
+          if (made.curve.kind === "point") continue
+          let trace = pieceTraces.get(piece)
+          if (!trace) {
+            trace = curveTrace(pool.points[made.start], pool.points[made.end], {
+              start: made.start,
+              end: made.end,
+              curve: made.curve,
+            })
+            pieceTraces.set(piece, trace)
+          }
+          if (traceNearest(trace, p).distance <= tolerance * 10) return piece
+        }
+      }
+    }
+    return null
+  }
+
   // 2. Each pair of faces that meet, cut along their meeting where it lies on both.
   const cuts: Set<number>[][] = solids.map((s) =>
     s.faces.map(() => new Set<number>())
@@ -518,6 +537,21 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
             const inG = facePlace(b, g, mid, tolerance)
             if (inF === "outside" || inG === "outside") continue
             if (inF === "boundary" && inG === "boundary") continue
+            // Along an edge of one face (a loft's rim on the plane it stands
+            // on, ssi/i21) the meeting is that edge: its piece cuts the
+            // other face, as a marched loop would not match it piece for
+            // piece (it starts elsewhere and is cut at its own seam).
+            const along =
+              inF === "boundary"
+                ? edgePieceAt(0, f, mid)
+                : inG === "boundary"
+                  ? edgePieceAt(1, g, mid)
+                  : null
+            if (along !== null) {
+              if (inF === "inside") cuts[0][fi].add(along)
+              if (inG === "inside") cuts[1][gi].add(along)
+              continue
+            }
             const whole = closed && stretches.length === 1 && !spline
             const start = pool.add(trace.point(p0))
             const end = whole ? start : pool.add(trace.point(p1))
