@@ -56,7 +56,11 @@ us to walk again, whereas a command costs the same before or after it.
    polylines of segments and arcs, its whole dialog (draw.md; the kernel's `geometry/pathSweeps.ts`);
    7b too (2026-11-28): the general swept surface in the B-rep (`geometry/railSweeps.ts`, exact, its
    frame rotation-minimizing in space), SWEEP along 3D polylines, splines and ellipses with Scale
-   and Twist, and EXTRUDE Path (draw.md); 7c, LOFT, is next.
+   and Twist, and EXTRUDE Path (draw.md); 7c in part (2026-11-29): the NURBS surface in the B-rep
+   (`geometry/nurbsSurfaces.ts`, the 7b's numerics shared through `geometry/surfacePatches.ts`)
+   and LOFT through closed sections of one kind, Ruled and Smooth fit, with its variables
+   (draw.md; the kernel's `geometry/lofts.ts`). Next, 7c-2 (sections of different kinds, Normal
+   to and the draft angles, Guides, Path, POint, the Loft Settings dialog) or 7d.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own
    after phase 6, not yet scheduled: VSCURRENT's Wireframe, Shaded, Shaded with edges, Shades of
    Gray, Sketchy and X-ray, and the viewport controls' visual style menu to switch them as

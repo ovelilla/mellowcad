@@ -3,8 +3,9 @@
 > **Estado:** la fase 7 (SWEEP, LOFT) está investigada y planeada en cinco entregas, 7a a 7e
 > (27/11/2026, §4); la 7a, SWEEP sobre las superficies que ya hay, y la 7b, la superficie de
 > barrido general con SWEEP por splines, elipses y polilíneas 3D, Scale, Twist y EXTRUDE Path, están
-> hechas (28/11/2026); lo siguiente es la 7c, LOFT. Las fases 1 a 6, hechas (la 6c el
-> 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> hechas (28/11/2026); la 7c, en parte (29/11/2026): la superficie NURBS del B-rep y LOFT por
+> secciones cerradas de un mismo tipo, Ruled y Smooth fit; lo siguiente es la 7c-2, lo que queda
+> de LOFT, o la 7d (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -310,6 +311,51 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      Guides, Path, POint, Join multiple edges, MOde, el cuadro Loft Settings y sus variables
      (LOFTNORMALS, LOFTANG1/2, LOFTMAG1/2, LOFTPARAM), cerrado; los casos que ACIS hace analíticos
      (l01).
+     **Hecha en parte** (29/11/2026; lo demás, la 7c-2): la superficie `nurbs` del B-rep
+     (`cad/geometry/nurbsSurfaces.ts`: racional, evaluada con sus derivadas desde su forma
+     homogénea, sus isocurvas exactas, invertida en `u` al reflejarse) en todo lo que el núcleo lee
+     de una cara —nivel, periodos, caja, malla, isolíneas, contorno y rayos de Hidden,
+     punto–sólido, MASSPROP por Gauss en cada tramo de nudos, transformaciones, validación y
+     fichero (versión 68)—; las booleanas contra ella dicen `unsupported` enseguida (7d). Los
+     métodos numéricos de la 7b (la rejilla de semillas, la inversión, los extremos, los cortes de
+     un rayo) pasaron a `cad/geometry/surfacePatches.ts`, sobre cualquier superficie dada por su
+     marco, y los usan el barrido y la NURBS. Con ella, el sólido de LOFT
+     (`cad/geometry/lofts.ts`) y LOFT (`LoftTool`) en los diez idiomas de comandos: Cross sections
+     only, Ruled y Smooth fit por LOFTNORMALS, los filtros de la designación, DELOBJ, LIST, el
+     botón de 3D Tools, las seis variables guardadas en el dibujo (versión 69). **Lo cerrado antes de
+     construir** (loft/l01–l31, MPDUMP volcando ya los nudos y puntos de control de una NURBS): la
+     premisa de que la NURBS de ACIS *es* la superficie no se sostiene. MPDUMP da un ajuste (un
+     círculo en 21 tramos cúbicos de nudos adaptativos, l02, l05), pero MASSPROP es el de una
+     superficie exacta, a 10⁻¹² (l02 5864.3063, l05 6979.2219, l06 6302.3650, l08 6310.6959): a
+     través de las secciones, la Hermite cúbica C1 con las tangentes de Bessel (la parábola por cada
+     sección y sus vecinas; en los extremos, por las tres primeras o últimas) y parámetros por
+     cuerda (los nudos dobles de la arista de costura de l05, 0.19791 y 0.78302); a lo largo de
+     cada sección, su propio parámetro, lineal (el ángulo excéntrico de una elipse, l12; los lados
+     de un polígono uno a uno, l13). Ruled une cada dos en recto, una cara por hueco (l23). Cada
+     sección empieza donde su centro ve el principio de la primera (l12, l19); un polígono, en el
+     giro de sus vértices más cercano al de la anterior (l11, l21: girado 60° casa como −30°). Simplify
+     hace conos y cilindros de secciones coaxiales semejantes (l01, l23, l25) y planos de lados
+     coplanarios (l13). En lo que se construye, esa superficie es una NURBS de verdad: todas las
+     secciones de un loft llevan la misma forma racional (los cuatro cuartos de una elipse desde su
+     principio), así que la red de la Hermite son sus puntos de control combinados. Las variables
+     (l28, l31): LOFTPARAM de 0 a 31, LOFTNORMALS de 0 a 6, LOFTANG1/2 llevados a una vuelta,
+     LOFTMAG1/2 no negativos. Los mensajes por id (33616, 34735, 9316, 33621, 33622) y por la
+     consola en cada idioma (l27, l29: el tipo no válido, abiertas y cerradas mezcladas, filtrados
+     al encontrarlos, antes de la cuenta). Lo que falta, en la entrada de LOFT de
+     `docs/coverage/draw.md`.
+   - **7c-2 — lo que queda de LOFT**, cada cosa con su investigación: el emparejamiento de
+     secciones distintas (un rectángulo con un círculo, l03, l09, l16–l18: ACIS parte el círculo
+     en puntos de los que uno no sigue ninguna regla probada; un cuadrado con un pentágono, l10);
+     el espaciado de tres o más secciones cuyos puntos correspondientes no distan lo mismo (l14:
+     0.63747 donde la distancia media da 0.63546); la spline cerrada como sección (l20: casa por su
+     parámetro, su principio visto desde un centro que queda a 0.001° de la media de sus puntos);
+     las polilíneas con arcos, las regiones con agujeros, la polilínea 3D fuera de un plano (l27);
+     Normal to y Draft angles (LOFTNORMALS 2–6, LOFTANG1/2, LOFTMAG1/2: las tangentes de los
+     extremos), Close y Periodic (LOFTPARAM 8 y 16); POint, Guides, Path y Join multiple edges; el
+     cuadro Loft Settings (Settings) en el editor, sus controles por id en cada idioma, y lo que el
+     escritorio enseña (la vista previa en el prompt de opciones, los pinzamientos, la paleta).
+     Todo eso dice hoy `The selected entities are not valid.`, la última línea de AutoCAD cuando
+     no puede (l30).
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los
