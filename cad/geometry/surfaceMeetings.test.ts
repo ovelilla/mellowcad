@@ -21,7 +21,7 @@ import { marchedMeeting } from "./surfaceMeetings"
 import { surfaceLevel } from "./surfaces"
 import { bsplineDomain, bsplinePoint } from "./nurbs"
 import { LoftSection, loftBrep } from "./lofts"
-import { extrusionBrep } from "./sweeps"
+import { extrusionBrep, revolutionBrep } from "./sweeps"
 import { MODEL_TOLERANCE } from "./planarCurves"
 
 // WHY: each test builds solids whose meetings are marched and measured, a
@@ -296,35 +296,119 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     expect(d).toBeCloseTo(125 * Math.PI, 9)
   })
 
-  it("refuses a meeting marched through a ball's poles (modify.md)", () => {
-    expect(() =>
-      brepBoolean(
-        "intersect",
-        sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
-        roundBrep({ x: 3, y: 0, z: -10 }, Z, X, 3, 3, 20, 1)
-      )
-    ).toThrow(SolidBooleanError)
+  it("marches through a ball's poles and a cone's apex, cut there as ACIS cuts them (ssi/i36–i39)", () => {
+    // Exact, by an integral of their own over the rod's disc: the ball's
+    // ∫∫ 2√(25 − ρ²), the cone's ∫∫ 10(1 − ρ/5). WHY these and not MPDUMP's
+    // (173.8949730, 349.7038026, 68.7748172, 193.0245706): its fitted curves.
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5)
+    const rod = roundBrep({ x: 3, y: 0, z: -10 }, Z, X, 3, 3, 20, 1)
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const bar = roundBrep({ x: 2, y: 0, z: -1 }, Z, X, 2, 2, 12, 1)
+    const count = (r: Brep) => [
+      r.vertices.length,
+      r.edges.length,
+      r.faces.length,
+    ]
+    for (const [a, b, i, d, both, less] of [
+      // i36, i37: two edges from pole to pole, V2 E2 F2 each.
+      [ball, rod, 173.894973093, 349.703802505, [2, 2, 2], [2, 2, 2]],
+      // i38, i39: one closed edge whose vertex is the apex, V2 E2 F3 and V3 E3 F3.
+      [cone, bar, 68.774817255, 193.024570544, [2, 2, 3], [3, 3, 3]],
+    ] as const) {
+      const common = brepBoolean("intersect", a, b)!
+      const rest = brepBoolean("subtract", a, b)!
+      for (const r of [common, rest]) {
+        expect(brepIsClosed(r)).toBe(true)
+        expect(eulerHolds(r)).toBe(true)
+      }
+      expect(brepVolume(common)).toBeCloseTo(i, 7)
+      expect(brepVolume(rest)).toBeCloseTo(d, 7)
+      expect(count(common)).toEqual(both)
+      expect(count(rest)).toEqual(less)
+    }
+    // A thin rod through both poles meets the ball in two loops, each
+    // through one pole: taken out, the ball's face keeps both holes (each
+    // read as an outline round its pole, the whole sphere twice).
+    const thin = roundBrep({ x: 0.75, y: 0, z: -10 }, Z, X, 0.75, 0.75, 20, 1)
+    const v = volumes(ball, thin)
+    expect(v.i).toBeCloseTo(17.3694105, 6)
+    expect(v.d).toBeCloseTo((500 / 3) * Math.PI - 17.3694105, 6)
   })
 
-  it("measures a meeting that runs near a ball's pole exactly, or refuses it (a second reading's finding)", () => {
+  it("measures a turned ball's segment whose top comes near its pole about its own latitudes (a second reading's finding)", () => {
+    // Its arc from the south pole up to latitude t, the top flat, turned
+    // round the axis: π(25h − h³/3 + 250/3) whole, h = 5 sin t. WHY: about
+    // another axis its domain, the old one's latitudes, left a whole ball
+    // out (500π/3 short).
+    const O: Vec3 = { x: 0, y: 0, z: 0 }
+    for (const [t, turn] of [
+      [1.396, 2 * Math.PI],
+      [1.0, Math.PI / 2],
+      [1.55, Math.PI],
+    ]) {
+      const h = 5 * Math.sin(t)
+      const c = 5 * Math.cos(t)
+      const segment = revolutionBrep(
+        {
+          axes: { x: X, y: Y, z: Z },
+          elevation: 0,
+          faces: [
+            {
+              loops: [
+                [
+                  {
+                    kind: "arc",
+                    center: { x: 0, y: 0 },
+                    radius: 5,
+                    startAngle: -Math.PI / 2,
+                    sweep: t + Math.PI / 2,
+                  },
+                  { kind: "line", start: { x: c, y: h }, end: { x: 0, y: h } },
+                  { kind: "line", start: { x: 0, y: h }, end: { x: 0, y: -5 } },
+                ],
+              ],
+            },
+          ],
+        },
+        O,
+        Y,
+        X,
+        0,
+        turn
+      )!
+      const whole = Math.PI * (25 * h - h ** 3 / 3 + 250 / 3)
+      expect(brepVolume(segment)).toBeCloseTo((whole * turn) / (2 * Math.PI), 7)
+    }
+  })
+
+  it("refuses a ball tangent at a cone's apex to one of its rulings, at once (a second reading's finding)", () => {
+    // Nodes all along the two branches leaving the apex: hundreds of
+    // pieces, minutes; AutoCAD's own answer unprobed.
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const ball = sphereBrep({ x: 2, y: 0, z: 9 }, Z, X, Math.sqrt(5))
+    const started = performance.now()
+    expect(() => brepBoolean("intersect", cone, ball)).toThrow(
+      SolidBooleanError
+    )
+    expect(performance.now() - started).toBeLessThan(5000)
+  })
+
+  it("measures a meeting that runs near a ball's pole exactly (a second reading's finding)", () => {
     // The overlap by rings round the ball's axis: ∫ r · 2α(r) · 2√(25 − r²) dr.
     for (const [r, exact] of [
-      [2.9, 165.11296843],
+      [2.9, 165.11296842],
       [2.95, 169.49142571],
       [2.97, 171.24987966],
+      [2.999, 173.80666159],
+      [2.99999, 173.89408993],
     ]) {
-      let both: Brep | null
-      try {
-        both = brepBoolean(
-          "intersect",
-          sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
-          roundBrep({ x: 3, y: 0, z: -10 }, Z, X, r, r, 20, 1)
-        )
-      } catch (e) {
-        expect(e).toBeInstanceOf(SolidBooleanError)
-        continue
-      }
-      expect(brepVolume(both!)).toBeCloseTo(exact, 6)
+      const both = brepBoolean(
+        "intersect",
+        sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
+        roundBrep({ x: 3, y: 0, z: -10 }, Z, X, r, r, 20, 1)
+      )!
+      expect(brepIsClosed(both)).toBe(true)
+      expect(brepVolume(both)).toBeCloseTo(exact, 6)
     }
   })
 
@@ -603,6 +687,66 @@ describe("the identity of volumes across lofts, tangencies and faces lying on ea
               { x: 0, y: 0, z: h }
             )
             holds(solid, box)
+          }
+        ),
+        { numRuns: 8 }
+      )
+    )
+  })
+
+  it("holds for rods through a ball's poles or beside them, tilted or not", () => {
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5)
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: 0.5, max: 4.5, noNaN: true }),
+          // Its side through the axis, or off it. WHY not within the
+          // tolerance: a pole that near the rod is taken to lie on it, its
+          // volume astray by that much times the face (1e-6: 1.3e-5).
+          fc.constantFrom(0, 0, 1e-9, 1e-4, 1e-3, 0.01, -1e-4, -0.01),
+          fc.constantFrom(0, 0, 0.1, 0.3),
+          (r, delta, tilt) => {
+            const axis = normalize3({ x: tilt, y: 0, z: 1 })!
+            const rod = roundBrep(
+              { x: r + delta - 10 * axis.x, y: 0, z: -10 * axis.z },
+              axis,
+              normalize3({ x: 1, y: 0, z: -tilt })!,
+              r,
+              r,
+              20,
+              1
+            )
+            holds(ball, rod)
+          }
+        ),
+        { numRuns: 8 }
+      )
+    )
+  })
+
+  it("holds for bars through a cone's apex or beside it, tilted or not", () => {
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: 0.5, max: 3, noNaN: true }),
+          // WHY not a millionth beside it: the curve comes back past the
+          // apex in hundreds of tiny spans, seconds a pair.
+          fc.constantFrom(0, 0, 1e-9, 1e-4, 1e-3, 0.01, -1e-4, -0.01),
+          fc.constantFrom(0, 0, 0.1, 0.3),
+          fc.double({ min: 11, max: 14, noNaN: true }),
+          (r, delta, tilt, h) => {
+            const axis = normalize3({ x: tilt, y: 0, z: 1 })!
+            const bar = roundBrep(
+              { x: r + delta - axis.x, y: 0, z: -axis.z },
+              axis,
+              normalize3({ x: 1, y: 0, z: -tilt })!,
+              r,
+              r,
+              h,
+              1
+            )
+            holds(cone, bar)
           }
         ),
         { numRuns: 8 }

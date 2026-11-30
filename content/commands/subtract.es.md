@@ -3,7 +3,7 @@ title: "Diferencia de sólidos en AutoCAD: DIFERENCIA (SUBTRACT)"
 metaTitle: "Diferencia de sólidos en AutoCAD: DIFERENCIA"
 description: "Cómo funciona DIFERENCIA (SUBTRACT, alias DIF) de AutoCAD en español: lo que se queda, Intro y lo que se resta, sólidos 3D o regiones. Pruébalo gratis."
 figure: "Un cilindro restado de un prisma rectangular con DIFERENCIA, que deja un agujero pasante: primero el prisma, después el cilindro."
-sourceHash: "fd3dbbbce5c1"
+sourceHash: "b25192c3e0ca"
 ---
 
 DIFERENCIA (SUBTRACT en inglés) resta sólidos 3D de otros sólidos, o regiones de otras regiones del mismo plano: un cilindro restado de un prisma rectangular deja un agujero pasante, y un círculo restado de un cuadrado, un cuadrado con un agujero. Pregunta dos veces. Primero dice <Message id="subtractFrom" /> y pide los objetos que se quedan, hasta Intro; después dice <Message id="subtractWhat" />, la misma frase en el AutoCAD en español, y pide los objetos que se restan, hasta otro Intro. Como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo.
@@ -12,7 +12,7 @@ Los sólidos del primer conjunto pasan a ser uno, y cada sólido del segundo se 
 
 ## Missing
 
-Las superficies, que aquí no existen. Algunos encuentros que MellowCAD aún no sabe resolver, donde AutoCAD combina los sólidos: dos caras curvas que van juntas y luego se separan, y un encuentro que pasa por el polo de una esfera o el vértice de un cono. Se rechazan, y los sólidos se quedan como estaban; igual que una lámina muy fina entre un corte y una arista. Previo justo después de DIFERENCIA dice que no hay un conjunto de selección previo, donde AutoCAD no encuentra ninguno de los objetos borrados. No se guarda el historial del sólido (SOLIDHIST, SHOWHISTORY).
+Las superficies, que aquí no existen. Un encuentro que MellowCAD aún no sabe resolver, donde AutoCAD combina los sólidos: dos caras curvas que coinciden en un tramo y luego se separan. Se rechaza, y los sólidos se quedan como estaban; igual que una lámina muy fina entre un corte y una arista. Previo justo después de DIFERENCIA dice que no hay un conjunto de selección previo, donde AutoCAD no encuentra ninguno de los objetos borrados. No se guarda el historial del sólido (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

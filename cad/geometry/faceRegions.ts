@@ -1169,7 +1169,7 @@ function faceSamplesNow(
   face: BrepFace,
   exact: boolean
 ): FaceSample[] {
-  const region = faceRegion(brep, face)
+  const region = faceRegion(brep, measuredFace(brep, face))
   if (!region) return []
   const { surface: s, sense, periods, vRef, cut } = region
   const [pu, pv] = parameters(s)
@@ -1325,6 +1325,109 @@ function faceSamplesNow(
   }
   return out
 }
+
+/** How near a sphere's pole, as the sine of the angle from its axis, a face's edges may come before it is measured about another. */
+const POLE_CLEARANCE = 0.25
+
+/** Samples along each edge a sphere's face is checked for its poles' clearance at. */
+const CLEARANCE_SAMPLES = 32
+
+/**
+ * The face as it is measured: a sphere's turned onto another axis when an
+ * edge of it comes near a pole of its own (a rod's meeting with a ball
+ * through both poles, ssi/i36), the one of a few that leaves its edges
+ * farthest from its poles. WHY: the area and the flux are the sphere's
+ * whatever its axis, but its parameters fold at a pole, where along the
+ * edge `u` turns half round and its rate there divides the rounding of the
+ * point by its distance from the pole squared (a cap 9e-4 over, the 7d-2);
+ * about an axis clear of every edge, nothing folds where the loops run.
+ */
+export function measuredFace(brep: Brep, face: BrepFace): BrepFace {
+  const memo = measured.get(face)
+  if (memo && memo.brep === brep) return memo.face
+  const found = measuredNow(brep, face)
+  measured.set(face, { brep, face: found })
+  return found
+}
+
+const measured = new WeakMap<BrepFace, { brep: Brep; face: BrepFace }>()
+
+function measuredNow(brep: Brep, face: BrepFace): BrepFace {
+  const s = face.surface
+  if (s.kind !== "sphere" || face.loops.length === 0) return face
+  const points: Vec3[] = []
+  for (const loop of face.loops) {
+    for (const c of loop) {
+      const e = brep.edges[c.edge]
+      if (e.curve.kind === "point") {
+        points.push(brep.vertices[e.start])
+        continue
+      }
+      const trace = edgeTrace(brep, e)
+      for (let i = 0; i <= CLEARANCE_SAMPLES; i++) {
+        points.push(
+          trace.point(
+            trace.t0 + ((trace.t1 - trace.t0) * i) / CLEARANCE_SAMPLES
+          )
+        )
+      }
+    }
+  }
+  const dirs = points.flatMap((p) => normalize3(sub3(p, s.center)) ?? [])
+  const clearance = (axis: Vec3) =>
+    Math.min(...dirs.map((d) => length3(cross3(d, axis))))
+  if (clearance(s.axis) >= POLE_CLEARANCE) return face
+  const y = cross3(s.axis, s.xAxis)
+  let best = { axis: s.axis, xAxis: s.xAxis, clear: clearance(s.axis) }
+  for (const [a, b, c] of CANDIDATE_AXES) {
+    const axis = normalize3({
+      x: s.xAxis.x * a + y.x * b + s.axis.x * c,
+      y: s.xAxis.y * a + y.y * b + s.axis.y * c,
+      z: s.xAxis.z * a + y.z * b + s.axis.z * c,
+    })
+    if (!axis) continue
+    const clear = clearance(axis)
+    if (clear <= best.clear) continue
+    // Any X square to it: the frame's handedness, and so the face's side, is kept.
+    const other = Math.abs(dot3(axis, s.xAxis)) < 0.9 ? s.xAxis : y
+    const xAxis = normalize3(sub3(other, scale3(axis, dot3(other, axis))))
+    if (xAxis) best = { axis, xAxis, clear }
+  }
+  if (best.axis === s.axis) return face
+  // The whole sphere's domain about the new axis, each way as the face's
+  // ran: a domain stopping short of a pole (a turned segment's) is the old
+  // axis's latitudes, and read about the new one it lost a whole ball.
+  const d = face.domain
+  const flip = (r: readonly [number, number] | undefined) =>
+    r !== undefined && r[1] < r[0]
+  const u: [number, number] = flip(d?.u)
+    ? [3 * Math.PI, Math.PI]
+    : [Math.PI, 3 * Math.PI]
+  const v: [number, number] = flip(d?.v)
+    ? [Math.PI / 2, -Math.PI / 2]
+    : [-Math.PI / 2, Math.PI / 2]
+  return {
+    ...face,
+    surface: { ...s, axis: best.axis, xAxis: best.xAxis },
+    domain: { u, v },
+  }
+}
+
+/** Axes tried, in the sphere's own frame (x, y, axis): its three and the diagonals between them. */
+const CANDIDATE_AXES: readonly (readonly [number, number, number])[] = [
+  [1, 0, 0],
+  [0, 1, 0],
+  [1, 1, 0],
+  [1, -1, 0],
+  [1, 0, 1],
+  [1, 0, -1],
+  [0, 1, 1],
+  [0, 1, -1],
+  [1, 1, 1],
+  [1, 1, -1],
+  [1, -1, 1],
+  [1, -1, -1],
+]
 
 /**
  * A point of a meeting's own curve, `d` its derivative along the rule's

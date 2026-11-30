@@ -23,6 +23,7 @@ import {
   FaceRegion,
   UV,
   faceRegion,
+  measuredFace,
   primitiveDomain,
   regionContains,
   regionLoopsArea,
@@ -960,7 +961,18 @@ function splitFace(
     directed.push({ piece, reversed: false }, { piece, reversed: true })
   }
   const loops = walked(work, face, domain, directed)
-  return gathered(work, x, face, domain, loops, points, tolerance)
+  // An apex a cut runs through is a vertex of the cut's own loop: its point
+  // loop goes, as ACIS keeps the cone's face with the closed edge alone
+  // (ssi/i38, a rod through a cone's apex: V2 E2 F3).
+  const ends = new Set(
+    loops.flatMap((loop) =>
+      loop.flatMap((u) => [work.edges[u.piece].start, work.edges[u.piece].end])
+    )
+  )
+  const apart = points.filter(
+    (loop) => !ends.has(work.edges[loop[0].piece].start)
+  )
+  return gathered(work, x, face, domain, loops, apart, tolerance)
 }
 
 /** The cuts left once those ending nowhere (a touch, a meeting clipped short) are dropped, end by end. */
@@ -1229,8 +1241,15 @@ function gathered(
     }
     return outlines.map((o, i) => patch([o.loop, ...holes[i]]))
   }
+  // The loops are sorted in a frame whose parameters do not fold where they
+  // run (`measuredFace`): through a ball's pole each would bound what lies
+  // on its left either way round, an outline each (a rod through both
+  // poles taken out: two faces of the whole sphere, its volume twice).
+  const measured = measuredFace(work, loneFace(surface, domain, loops))
+  const shape = measured.surface.kind === "plane" ? surface : measured.surface
+  const frame = measured.domain ?? domain
   const figures = loops.map((loop) => {
-    const region = faceRegion(work, loneFace(surface, domain, [loop]))!
+    const region = faceRegion(work, loneFace(shape, frame, [loop]))!
     return {
       loop,
       region,
@@ -1256,7 +1275,7 @@ function gathered(
   const bands: Use[][][] = []
   if (essential.length > 0) {
     const roundU = essential.some((f) => f.winding.u !== 0)
-    const parent = faceRegion(work, face)!
+    const parent = faceRegion(work, { ...face, surface: shape, domain: frame })!
     const ref = parent.domain
     const at = (f: (typeof figures)[number]) =>
       crossingOf(f.region, roundU, roundU ? ref.u[0] + 1e-3 : ref.v[0] + 1e-3)
@@ -1302,7 +1321,7 @@ function gathered(
   const all: Use[][][] = [...groups, ...bands]
   let rest: Use[][] | null = null
   for (const hole of holes) {
-    const probe = loopProbe(work, surface, domain, hole)
+    const probe = loopProbe(work, shape, frame, hole)
     let home = -1
     const pieces = new Set(hole.map((u) => u.piece))
     for (let i = 0; i < all.length; i++) {
@@ -1310,9 +1329,9 @@ function gathered(
       const own = all[i][0]
       if (own.length === hole.length && own.every((u) => pieces.has(u.piece)))
         continue
-      const region = faceRegion(work, loneFace(surface, domain, all[i]))
+      const region = faceRegion(work, loneFace(shape, frame, all[i]))
       if (!region) continue
-      if (regionContains(region, surfaceParams(surface, probe))) {
+      if (regionContains(region, surfaceParams(shape, probe))) {
         home = i
         break
       }

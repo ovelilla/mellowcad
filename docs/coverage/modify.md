@@ -1436,7 +1436,11 @@ each section clipped by the box), a LOFT's NURBS face with a cylinder or a box i
 on (i15, i16, i21), or a box whose sides its waist clears by 0.04, the thin lens they leave measured
 to its exact figure (i43–i45: 414.2505635, 6474.2482352 and 5450.0557232, by an integral of its own;
 their B-rep's topology unprobed, MPDUMP's plugin blocked by Windows' application control on
-30/11/2026). The curve is ACIS's kind, a non-rational cubic of double knots through points of
+30/11/2026). A meeting through a sphere's pole or a cone's apex, the point on both
+surfaces, is cut there with a vertex, as ACIS cuts it: a rod of 3 through both poles of a ball of 5
+leaves two edges from pole to pole (i36, i37: 173.8949731 and 349.7038025, V2 E2 F2), a rod through a
+cone's apex one closed edge whose vertex is the apex (i38, i39: 68.7748173 and 193.0245705, V2 E2 F3
+and V3 E3 F3); a rod passing beside a pole is measured exactly too. The curve is ACIS's kind, a non-rational cubic of double knots through points of
 the meeting (MPDUMP's NurbCurve3d, 66 control points for i01's loops, 1e-4 off the surfaces); here
 within a quarter of the tolerance, a hundredth beside a plane. Loops that touch where the surfaces
 do are cut there (i26: a cylinder tangent inside another, its figure of eight), and solids touching
@@ -1473,9 +1477,10 @@ leaves the solids as they were.
 
 **Missing:** surfaces (no such object here); two faces whose surfaces lie on each other over only
 part of where their faces overlap and part away (two general sweeps or NURBS that run together and
-then apart), a marched meeting through a sphere's pole or a cone's apex, where the face's parameters fold (a rod of 3 whose
-axis is 3 from a ball of 5's centre), and a thin sliver between a cut and an edge (about 1 in 1,000
-random pairs, `solidPair`), each refused as above; a loop of a meeting smaller than a 96th of the
+then apart), a thin sliver between a cut and an edge (about 1 in 1,000
+random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
+2 s) and a ball tangent at a cone's apex to one of its rulings (more than eight points where the
+surfaces touch, taken as a tangency along a curve), each refused as above; a loop of a meeting smaller than a 96th of the
 faces' box, or between two lines of both surfaces' grids of parameters, which the seeds miss;
 the time a meeting with a sweep's or a NURBS's face takes, 0.2 to 0.8 s, MASSPROP after it, 0.3 s,
 and a spring of five turns sliced across, 2.4 s and 1.4 s a half's MASSPROP (24 s before the

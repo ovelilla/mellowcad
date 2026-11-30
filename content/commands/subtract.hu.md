@@ -2,7 +2,7 @@
 title: "AutoCAD KIVON (SUBTRACT) parancs"
 description: "Így működik az AutoCAD KIVON (SUBTRACT, KV) parancsa: a megtartandó szilárdtestek vagy lemezek, Enter, majd a kivonandók, furatokkal is. Próbálja ki ingyen."
 figure: "Téglatestből a KIVON paranccsal kivont henger, átmenő furat: előbb a téglatest kijelölve, aztán a henger."
-sourceHash: "fd3dbbbce5c1"
+sourceHash: "b25192c3e0ca"
 ---
 
 A KIVON (SUBTRACT) parancs 3D szilárdtesteket von ki más szilárdtestekből, vagy lemezeket az ugyanabban a síkban lévő lemezekből: a téglatestből kivont henger átmenő furatot hagy benne, a négyzetből kivont kör pedig lyukas négyzetet. Kétszer kérdez. Először ezt írja ki: <Message id="subtractFrom" />, és a megtartandó objektumokat kéri, amíg meg nem nyomja az Enter billentyűt; aztán ezt: <Message id="subtractWhat" />, és a kivonandó objektumokat kéri, ismét az Enter billentyűig. Ahogy az AutoCAD 2027-ben, az előre kijelölt halmazt elveti, és újra rákérdez.
@@ -11,7 +11,7 @@ Az első halmaz szilárdtestei egyetlen szilárdtestté válnak, a második halm
 
 ## Missing
 
-A felületek, amelyek itt nem léteznek. Néhány olyan találkozás, amelyet a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: az előbb együtt futó, majd szétváló két ívelt lap, és a gömb pólusán vagy a kúp csúcsán áthaladó metszésvonal. Ezeket a parancs elutasítja, és a szilárdtesteket változatlanul hagyja; ugyanígy a vágás és egy él közötti nagyon vékony szeletet is. A KIVON parancs után az Előző kijelölés azt írja ki, hogy nincs előző kijelölési halmaz, míg az AutoCAD a törölt objektumok közül egyet sem talál. Szilárdtest-előzmények nem készülnek (SOLIDHIST, SHOWHISTORY).
+A felületek, amelyek itt nem léteznek. Egy olyan találkozás, amelyet a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: az előbb együtt futó, majd szétváló két ívelt lap. Ezt a parancs elutasítja, és a szilárdtesteket változatlanul hagyja; ugyanígy a vágás és egy él közötti nagyon vékony szeletet is. A KIVON parancs után az Előző kijelölés azt írja ki, hogy nincs előző kijelölési halmaz, míg az AutoCAD a törölt objektumok közül egyet sem talál. Szilárdtest-előzmények nem készülnek (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

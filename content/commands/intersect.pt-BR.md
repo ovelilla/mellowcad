@@ -3,7 +3,7 @@ title: "Comando INTERSECT (INTERSEC) no AutoCAD"
 metaTitle: "INTERSECT no AutoCAD: intersecção de sólidos"
 description: "Como funciona o INTERSECT do AutoCAD em português, INTERSEC (alias INT): sólidos 3D, ou regiões de um plano, reduzidos ao que têm em comum. Experimente grátis."
 figure: "Uma caixa e uma esfera que a ultrapassa, intersectadas: o que têm em comum é uma bola com seis faces planas, vista do sudeste."
-sourceHash: "016fb7388694"
+sourceHash: "9bd17b964138"
 ---
 
 O INTERSECT, INTERSEC no AutoCAD em português, mantém só o que dois ou mais sólidos 3D têm em comum, ou duas ou mais regiões de um mesmo plano, e apaga o resto: uma caixa e uma esfera que a ultrapassa deixam uma bola com faces planas. Ele pede objetos até o Enter, como o <Command id="UNION" />, e ignora o que não é um sólido nem uma região. Como no AutoCAD 2027, ele descarta o conjunto selecionado antes do comando e volta a pedi-lo. Os sólidos e as regiões são calculados à parte, e as regiões, plano a plano.
@@ -12,7 +12,7 @@ O objeto selecionado primeiro passa a ser o resultado, com a sua camada e a sua 
 
 ## Missing
 
-As superfícies, que aqui não existem. Alguns encontros que o MellowCAD ainda não consegue resolver, onde o AutoCAD combina os sólidos: duas faces curvas que seguem juntas e depois se afastam, e um encontro que passa pelo polo de uma esfera ou pelo vértice de um cone. Eles são recusados com uma mensagem de que uma operação booleana falhou, e os sólidos ficam como estavam; assim como uma lâmina muito fina entre um corte e uma aresta. Um cilindro deitado ao longo de uma face de uma caixa se une com o volume certo, mas com uma aresta e uma face a menos que no AutoCAD. O histórico do sólido não é guardado (SOLIDHIST, SHOWHISTORY), e qual objeto Cerca ou Anterior mantêm não foi verificado.
+As superfícies, que aqui não existem. Um encontro que o MellowCAD ainda não consegue resolver, onde o AutoCAD combina os sólidos: duas faces curvas que seguem juntas e depois se afastam. Ele é recusado com uma mensagem de que uma operação booleana falhou, e os sólidos ficam como estavam; assim como uma lâmina muito fina entre um corte e uma aresta. Um cilindro deitado ao longo de uma face de uma caixa se une com o volume certo, mas com uma aresta e uma face a menos que no AutoCAD. O histórico do sólido não é guardado (SOLIDHIST, SHOWHISTORY), e qual objeto Cerca ou Anterior mantêm não foi verificado.
 
 ## Questions
 

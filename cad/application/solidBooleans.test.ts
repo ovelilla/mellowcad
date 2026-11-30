@@ -372,12 +372,13 @@ describe("INTERSECT and SUBTRACT of solids", () => {
     }
   })
 
-  it("leaves the solids when it cannot combine them (a rod through a ball's poles, ssi/i36)", () => {
+  it("leaves the solids when it cannot combine them (a ball tangent at a cone's apex to a ruling)", () => {
     const cad = console()
-    // WHY this pair: their meeting runs through the ball's poles, which the
-    // kernel refuses (modify.md, UNION's Missing); AutoCAD intersects them.
-    answer(cad, "SPHERE", "0,0,0", "5")
-    answer(cad, "CYLINDER", "3,0,-10", "3", "20")
+    // WHY this pair: they touch along the cone's ruling from the apex, which
+    // the kernel refuses (modify.md, UNION's Missing). Through a ball's poles
+    // it once refused, the 7d-3 combines (ssi/i36).
+    answer(cad, "CONE", "0,0,0", "5", "10")
+    answer(cad, "SPHERE", "2,0,9", "2.2360679774997898")
     expect(written(cad, "UNION", "ALL", "").at(-1)).toBe(
       "1 boolean operation(s) failed."
     )

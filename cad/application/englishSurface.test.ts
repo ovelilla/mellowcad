@@ -1472,16 +1472,17 @@ describe("the engine's English surface", () => {
           submit(c, "BOX", "300,0,0", "350,50", "50", "INTERSECT", "ALL", "")
         )
         .do("UNION failed", (c) =>
-          // A rod through a ball's poles, which the kernel refuses (ssi/i36).
+          // A ball tangent at a cone's apex to one of its rulings, which the
+          // kernel refuses (modify.md, UNION's Missing).
           submit(
             c,
-            "SPHERE",
+            "CONE",
             "0,0,0",
             "50",
-            "CYLINDER",
-            "30,0,-100",
-            "30",
-            "200",
+            "100",
+            "SPHERE",
+            "20,0,90",
+            "22.360679774997898",
             "UNION",
             "ALL",
             ""

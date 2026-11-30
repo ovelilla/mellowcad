@@ -3,7 +3,7 @@ title: "AutoCAD SUBTRACT（差集）命令"
 metaTitle: "CAD 差集命令（SUBTRACT）实体与面域相减 SU"
 description: "AutoCAD SUBTRACT（差集，快捷键 SU）怎么用：先选要保留的实体或面域，按 Enter 键，再选要减去的对象，开孔和挖面积都可以。在线免费试用。"
 figure: "用 SUBTRACT 从长方体中减去圆柱体，形成通孔：先拾取长方体，再拾取圆柱体。"
-sourceHash: "fd3dbbbce5c1"
+sourceHash: "b25192c3e0ca"
 ---
 
 SUBTRACT（差集）命令从实体中减去其他三维实体，或从同一平面上的面域中减去其他面域：从长方体中减去圆柱体，得到带通孔的长方体；从正方形中减去圆，得到带孔的正方形。它询问两次。先显示 <Message id="subtractFrom" /> 并询问要保留的对象，直到按 Enter 键为止；再显示 <Message id="subtractWhat" /> 并询问要减去的对象，直到再次按 Enter 键为止。与 AutoCAD 2027 一样，命令前选择的集合会被放弃并重新询问。
@@ -12,7 +12,7 @@ SUBTRACT（差集）命令从实体中减去其他三维实体，或从同一平
 
 ## Missing
 
-没有曲面，这里尚不具备。MellowCAD 还无法计算的几种相交方式（AutoCAD 会合并这些实体）：先贴合在一起、随后又分开的两个弯曲的面，以及经过球体极点或圆锥体顶点的相交。这些情况会被拒绝，实体保持原样；剖切与边之间的极薄的条片也是如此。SUBTRACT 之后选择“上一个”，会提示没有上一个选择集；AutoCAD 则找不到任何已删除的对象。不保留实体历史记录（SOLIDHIST、SHOWHISTORY）。
+没有曲面，这里尚不具备。MellowCAD 还无法计算的一种相交方式（AutoCAD 会合并这些实体）：先贴合在一起、随后又分开的两个弯曲的面。这种情况会被拒绝，实体保持原样；剖切与边之间的极薄的条片也是如此。SUBTRACT 之后选择“上一个”，会提示没有上一个选择集；AutoCAD 则找不到任何已删除的对象。不保留实体历史记录（SOLIDHIST、SHOWHISTORY）。
 
 ## Questions
 

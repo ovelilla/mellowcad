@@ -2,7 +2,7 @@
 title: "Polecenie SUMA (UNION) w AutoCADzie"
 description: "Jak połączyć bryły 3D lub regiony w jednej płaszczyźnie poleceniem SUMA (UNION, skrót SUM) w AutoCADzie, co pomija i dlaczego wymaga dwóch obiektów."
 figure: "Dwa zachodzące na siebie prostopadłościany połączone w jedną bryłę poleceniem SUMA: widok z południowego wschodu, z ukrytymi liniami usuniętymi."
-sourceHash: "6ba19d738b79"
+sourceHash: "7c1e3ac890af"
 ---
 
 Polecenie SUMA (UNION) łączy dwie lub więcej brył 3D w jedną bryłę albo dwa lub więcej regionów leżących w jednej płaszczyźnie w jeden region: część wspólna liczy się raz, a krawędzie wewnątrz znikają. Pyta o dowolną liczbę obiektów, a Enter je łączy. Jak w AutoCADzie 2027 zbiór wybrany przed poleceniem zostaje odrzucony, a polecenie pyta o obiekty od nowa, a to, co nie jest ani bryłą, ani regionem, zostaje pominięte. Bryły i regiony są łączone osobno: wszystkie bryły w jedną, regiony płaszczyzna po płaszczyźnie.
@@ -11,7 +11,7 @@ Obiekt wskazany jako pierwszy staje się wynikiem, ze swoją warstwą i kolorem,
 
 ## Missing
 
-Powierzchnie, których tu nie ma. Kilka układów brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: dwie zakrzywione ściany, które biegną razem, a potem się rozchodzą, oraz linia przecięcia przechodząca przez biegun sfery lub wierzchołek stożka. Są one odrzucane, a bryły pozostają bez zmian; tak samo bardzo cienki pasek między cięciem a krawędzią. Walec leżący wzdłuż ściany prostopadłościanu daje po połączeniu poprawną objętość, ale z jedną krawędzią i jedną ścianą mniej niż w AutoCADzie. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
+Powierzchnie, których tu nie ma. Jeden układ brył, którego MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nim operację: dwie zakrzywione ściany, które biegną razem, a potem się rozchodzą. Jest on odrzucany, a bryły pozostają bez zmian; tak samo bardzo cienki pasek między cięciem a krawędzią. Walec leżący wzdłuż ściany prostopadłościanu daje po połączeniu poprawną objętość, ale z jedną krawędzią i jedną ścianą mniej niż w AutoCADzie. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

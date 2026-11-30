@@ -2,7 +2,7 @@
 title: "Befehl DIFFERENZ (SUBTRACT) in AutoCAD"
 description: "Wie DIFFERENZ (SUBTRACT, Alias DI) in AutoCAD funktioniert: die Volumenkörper oder Regionen, die bleiben, dann die abzuziehenden, mit Löchern und Flächen."
 figure: "Ein Zylinder, mit DIFFERENZ aus einem Quader herausgenommen, ein Loch hindurch: erst der Quader gewählt, dann der Zylinder."
-sourceHash: "fd3dbbbce5c1"
+sourceHash: "b25192c3e0ca"
 ---
 
 DIFFERENZ (SUBTRACT) zieht 3D-Volumenkörper von anderen Volumenkörpern ab, oder Regionen von Regionen in derselben Ebene: Ein aus einem Quader herausgenommener Zylinder hinterlässt ein Loch hindurch, ein aus einem Quadrat herausgenommener Kreis ein Quadrat mit Loch. Der Befehl fragt zweimal. Zuerst meldet er <Message id="subtractFrom" /> und fragt bis zur Eingabetaste nach den Objekten, die bleiben; dann <Message id="subtractWhat" /> und fragt wieder bis zur Eingabetaste nach den Objekten, die abgezogen werden. Wie in AutoCAD 2027 wird eine vorher gewählte Menge verworfen und erneut abgefragt.
@@ -11,7 +11,7 @@ Die Volumenkörper der ersten Menge werden zu einem Volumenkörper, und jeder Vo
 
 ## Missing
 
-Flächen, die es hier nicht gibt. Einige Verschneidungen, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: zwei gekrümmte Flächen, die erst aufeinanderliegen und dann auseinanderlaufen, und eine Verschneidung, die durch den Pol einer Kugel oder die Spitze eines Kegels verläuft. Diese werden abgelehnt, und die Volumenkörper bleiben, wie sie waren; ebenso ein sehr dünner Span zwischen einem Schnitt und einer Kante. Previous nach DIFFERENZ meldet, dass es keine vorherige Auswahlmenge gibt, wo AutoCAD keines der gelöschten Objekte findet. Es wird kein Volumenkörperverlauf geführt (SOLIDHIST, SHOWHISTORY).
+Flächen, die es hier nicht gibt. Eine Verschneidung, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: zwei gekrümmte Flächen, die erst aufeinanderliegen und dann auseinanderlaufen. Sie wird abgelehnt, und die Volumenkörper bleiben, wie sie waren; ebenso ein sehr dünner Span zwischen einem Schnitt und einer Kante. Previous nach DIFFERENZ meldet, dass es keine vorherige Auswahlmenge gibt, wo AutoCAD keines der gelöschten Objekte findet. Es wird kein Volumenkörperverlauf geführt (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

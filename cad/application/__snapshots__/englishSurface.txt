@@ -5057,13 +5057,13 @@ SECOND, Justify=Middle center, Text height=10.00 mm~, Rotation=0°~, Line space 
   prompt| Select objects:
   info| Null solid created - deleted
 > UNION failed
+  command| CONE
+  prompt| Specify center point of base or [3P/2P/Ttr/Elliptical]: 0,0,0
+  prompt| Specify base radius or [Diameter] <30.00>: 50
+  prompt| Specify height or [2Point/Axis endpoint/Top radius] <50.00>: 100
   command| SPHERE
-  prompt| Specify center point or [3P/2P/Ttr]: 0,0,0
-  prompt| Specify radius or [Diameter] <30.00>: 50
-  command| CYLINDER
-  prompt| Specify center point of base or [3P/2P/Ttr/Elliptical]: 30,0,-100
-  prompt| Specify base radius or [Diameter] <50.00>: 30
-  prompt| Specify height or [2Point/Axis endpoint] <50.00>: 200
+  prompt| Specify center point or [3P/2P/Ttr]: 20,0,90
+  prompt| Specify radius or [Diameter] <50.00>: 22.360679774997898
   command| UNION
   prompt| Select objects: ALL
   info| 2 found

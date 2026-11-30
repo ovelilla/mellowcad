@@ -732,24 +732,166 @@ export function marchedMeeting(
     const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
     const done = refined(la, lb, track, fit * tolerance)
     if (!done) return "unsupported"
-    // WHY refused: through a pole a face's parameters turn half round, which
-    // a fitted curve that misses the pole by its fit cannot say (a rod
-    // through a ball's poles, its volume wrong); a closed form passes it.
-    // Put on the curve as ACIS's vertex (ssi/i36), the cap still came out
-    // 9e-4 over: near the pole a point's place is only good to the double's
-    // rounding, and the rate of `u` along the curve there divides it by the
-    // distance squared.
     const poles = [...polesOf(a), ...polesOf(b)]
-    const reach = Math.max(100 * tolerance, 1e-3 * size)
-    if (poles.some((p) => distanceTo(done.points, p) <= reach)) {
-      return "unsupported"
+    for (const piece of atPoles(la, lb, done, poles, size, tolerance)) {
+      // A span put in to reach a pole is checked against the meeting too.
+      const again =
+        piece === done ? done : refined(la, lb, piece, fit * tolerance)
+      if (!again) return "unsupported"
+      fine.push(again)
     }
-    fine.push(done)
   }
-  return withNodes(la, lb, fine, tolerance).map((track) => ({
+  const noded = withNodes(la, lb, fine, tolerance)
+  if (!noded) return "unsupported"
+  return noded.map((track) => ({
     curve: hermite(track.points, track.tangents),
     closed: track.closed,
   }))
+}
+
+/**
+ * The track cut where it passes through a pole or an apex of either
+ * surface, the point put on it: a vertex there, as ACIS makes one (ssi/i36:
+ * a rod through both poles of a ball, two edges from pole to pole; i38: a
+ * rod through a cone's apex, one closed edge whose vertex is the apex). A
+ * loop through one is a loop that starts and ends there. Only a pole on
+ * both surfaces is one the curve passes through; one beside the curve is
+ * left to the face's measure (`measuredFace` in `faceRegions.ts`).
+ */
+function atPoles(
+  la: Level,
+  lb: Level,
+  track: Track,
+  poles: readonly Vec3[],
+  size: number,
+  tolerance: number
+): Track[] {
+  const reach = Math.max(100 * tolerance, 1e-3 * size)
+  let points = [...track.points]
+  // Each point's tangent coming in and going out: apart only at an apex,
+  // where the curve turns from one ruling to another.
+  let into = [...track.tangents]
+  let out = [...track.tangents]
+  const cuts = new Set<Vec3>()
+  const onBoth = (pole: Vec3) =>
+    Math.abs(la(pole).value) <= tolerance &&
+    Math.abs(lb(pole).value) <= tolerance
+  let closed = track.closed
+  // Lost at an apex both ways, where neither surface's normal says where to
+  // go (i38): a loop through it, closed there.
+  const last = points.length - 1
+  const shut = closed
+    ? undefined
+    : poles.find(
+        (pole) =>
+          onBoth(pole) &&
+          length3(sub3(points[0], pole)) <= reach &&
+          length3(sub3(points[last], pole)) <= reach
+      )
+  // A track that short at an apex is a speck of it, no curve.
+  if (shut && last < 2) return []
+  if (shut) {
+    for (const k of [0, last]) {
+      if (length3(sub3(points[k], shut)) > tolerance) {
+        points = k === 0 ? [shut, ...points] : [...points, shut]
+        into = k === 0 ? [into[0], ...into] : [...into, into[into.length - 1]]
+        out = k === 0 ? [out[0], ...out] : [...out, out[out.length - 1]]
+      } else points[k] = shut
+    }
+    const n = points.length - 1
+    out[0] = normalize3(sub3(points[1], shut)) ?? out[0]
+    into[n] = normalize3(sub3(shut, points[n - 1])) ?? into[n]
+    into[0] = into[n]
+    out[n] = out[0]
+    closed = true
+    cuts.add(shut)
+  }
+  for (const pole of poles) {
+    if (pole === shut) continue
+    if (!onBoth(pole)) continue
+    if (distanceTo(points, pole) > reach) continue
+    let best = { i: 0, d: Infinity }
+    for (let i = 1; i < points.length; i++) {
+      const d = segmentGap(points[i - 1], points[i], pole, pole)
+      if (d < best.d) best = { i, d }
+    }
+    const { i } = best
+    const chord = normalize3(sub3(points[i], points[i - 1]))
+    if (!chord) continue
+    // Smooth at a sphere's pole: the meeting's own tangent. At an apex the
+    // curve comes in along one ruling and leaves along another, each the
+    // way from the apex to the curve's next point beside it.
+    const smooth = tangentOf(la(pole), lb(pole))
+    const along = (t: Vec3 | null, fallback: Vec3) =>
+      t ? (dot3(t, chord) < 0 ? scale3(t, -1) : t) : fallback
+    const tin = along(smooth, normalize3(sub3(pole, points[i - 1])) ?? chord)
+    const tout = along(smooth, normalize3(sub3(points[i], pole)) ?? chord)
+    // On a point of the track already: that one moved onto the pole.
+    const at = [i - 1, i].find(
+      (k) => length3(sub3(points[k], pole)) <= tolerance
+    )
+    if (at !== undefined) {
+      const closing = closed && (at === 0 || at === points.length - 1)
+      const ks = closing ? [0, points.length - 1] : [at]
+      for (const k of ks) {
+        points[k] = pole
+        into[k] = tin
+        out[k] = tout
+      }
+    } else {
+      // Past an open track's end (lost short of it) it goes on the end, not
+      // before it: the curve would turn back.
+      const ab = sub3(points[i], points[i - 1])
+      const k = dot3(sub3(pole, points[i - 1]), ab) / dot3(ab, ab)
+      const at =
+        !closed && i === 1 && k <= 0
+          ? 0
+          : !closed && i === points.length - 1 && k >= 1
+            ? points.length
+            : i
+      points = [...points.slice(0, at), pole, ...points.slice(at)]
+      into = [...into.slice(0, at), tin, ...into.slice(at)]
+      out = [...out.slice(0, at), tout, ...out.slice(at)]
+    }
+    cuts.add(pole)
+  }
+  if (cuts.size === 0) return [track]
+  const marks = points.flatMap((p, k) => (cuts.has(p) ? [k] : []))
+  const piece = (from: number, to: number): Track => ({
+    points: points.slice(from, to + 1),
+    tangents: [out[from], ...into.slice(from + 1, to), into[to]],
+    closed: false,
+  })
+  if (!closed) {
+    const ends = [
+      0,
+      ...marks.filter((k) => k > 0 && k < points.length - 1),
+      points.length - 1,
+    ]
+    const pieces: Track[] = []
+    for (let k = 1; k < ends.length; k++) {
+      if (ends[k] > ends[k - 1]) pieces.push(piece(ends[k - 1], ends[k]))
+    }
+    return pieces
+  }
+  // A loop: turned to start at its first cut, then cut at the others.
+  const n = points.length - 1
+  const first = marks[0] === n ? 0 : marks[0]
+  const turned: number[] = []
+  for (let k = 0; k <= n; k++) turned.push((first + k) % n)
+  points = turned.map((k) => points[k])
+  into = turned.map((k) => into[k])
+  out = turned.map((k) => out[k])
+  const inner = points.flatMap((p, k) =>
+    k > 0 && k < n && cuts.has(p) ? [k] : []
+  )
+  if (inner.length === 0) {
+    return [{ ...piece(0, n), closed: true }]
+  }
+  const ends = [0, ...inner, n]
+  const pieces: Track[] = []
+  for (let k = 1; k < ends.length; k++) pieces.push(piece(ends[k - 1], ends[k]))
+  return pieces
 }
 
 /** Where a surface's parameters fold: a sphere's poles, a cone's apex. */
@@ -790,6 +932,12 @@ const NODE_SAMPLES = 8
 /** How far apart, as a share of a span, two passes are looked at for a node. */
 const NODE_REACH = 0.5
 
+/** Nodes of one meeting past which its surfaces are taken to touch along a curve. */
+const MAX_NODES = 8
+
+/** How far from parallel, as the sine of their angle, the normals beside a node may be. */
+const NODE_APART = 0.5
+
 /** How nearly parallel, as the sine of their angle, the normals are at a node. */
 const NODE_TOUCH = 0.05
 
@@ -805,7 +953,7 @@ function withNodes(
   lb: Level,
   tracks: readonly Track[],
   tolerance: number
-): Track[] {
+): Track[] | null {
   type Hit = { track: number; span: number; s: number }
   const found: { point: Vec3; hits: Hit[] }[] = []
   const span = (t: Track, i: number, s: number) =>
@@ -867,6 +1015,18 @@ function withNodes(
       const b1 = ty.points[j + 1]
       const reach = NODE_REACH * Math.max(la0, length3(sub3(b1, b0)))
       if (segmentGap(a0, a1, b0, b1) > reach) continue
+      // Where the surfaces cross well apart from touching, no node: a curve
+      // passing a millionth from a cone's apex comes back by its other
+      // branch there, hundreds of tiny spans near each other (10 s).
+      const apart = (q: Vec3) => {
+        const na = normalize3(la(q).gradient)
+        const nb = normalize3(lb(q).gradient)
+        return (
+          na !== null && nb !== null && length3(cross3(na, nb)) > NODE_APART
+        )
+      }
+      if (apart(scale3(add3(a0, a1), 0.5)) && apart(scale3(add3(b0, b1), 0.5)))
+        continue
       let best = { s: 0, r: 0, gap: Infinity }
       for (let m = 0; m <= NODE_SAMPLES; m++) {
         for (let n = 0; n <= NODE_SAMPLES; n++) {
@@ -911,6 +1071,10 @@ function withNodes(
     }
   }
   if (found.length === 0) return [...tracks]
+  // Nodes all along a curve are surfaces touching along it, not crossing
+  // (a ball tangent at a cone's apex to one of its rulings: hundreds of
+  // pieces, minutes): refused, as a tangency along a curve is.
+  if (found.length > MAX_NODES) return null
   // Each node's point on both surfaces, put on every pass through it: on a
   // point of the track where the pass is at a span's end, else between.
   const moved = tracks.map(() => new Map<number, Vec3>())

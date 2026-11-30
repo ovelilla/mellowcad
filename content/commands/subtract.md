@@ -4,7 +4,7 @@ metaTitle: "SUBTRACT in AutoCAD: cut solids and regions"
 description: "How AutoCAD's SUBTRACT (SU) works: the solids or regions to keep, Enter, then those to take away from them, holes and areas included. Try it free online."
 figure: "A cylinder taken out of a box by SUBTRACT, a hole through it: the box picked first, then the cylinder."
 related: ["UNION", "INTERSECT", "REGION", "CYLINDER", "SLICE"]
-coverage: "ea26fddf4c0b"
+coverage: "72e241c80009"
 ---
 
 SUBTRACT takes 3D solids away from other solids, or regions away from regions in the same plane: a cylinder taken out of a box leaves a hole through it, a circle taken out of a square a square with a hole. It asks twice. First it says <Message id="subtractFrom" /> and asks for the objects to keep, until Enter; then <Message id="subtractWhat" /> and asks for the objects to take away, until Enter again. As in AutoCAD 2027, a set selected before it is dropped and asked for again.
@@ -13,7 +13,7 @@ The first set's solids become one solid, and every solid of the second set is ta
 
 ## Missing
 
-Surfaces, which do not exist here. A few meetings MellowCAD cannot work out yet, where AutoCAD combines the solids: two curved faces that run together and then apart, and a meeting that passes through a sphere's pole or a cone's tip. These are refused, and the solids left as they were; so is a very thin sliver between a cut and an edge. Previous after SUBTRACT says there is no previous selection set, where AutoCAD finds none of the erased objects. No solid history is kept (SOLIDHIST, SHOWHISTORY).
+Surfaces, which do not exist here. A meeting MellowCAD cannot work out yet, where AutoCAD combines the solids: two curved faces that run together and then apart. It is refused, and the solids left as they were; so is a very thin sliver between a cut and an edge. Previous after SUBTRACT says there is no previous selection set, where AutoCAD finds none of the erased objects. No solid history is kept (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

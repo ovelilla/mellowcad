@@ -2,7 +2,7 @@
 title: "Befehl SCHNITTMENGE (INTERSECT) in AutoCAD"
 description: "Wie SCHNITTMENGE (INTERSECT, Alias SM) in AutoCAD funktioniert: nur das behalten, was 3D-Volumenkörper oder Regionen gemeinsam haben. Zum Testen im Browser."
 figure: "Ein Quader und eine Kugel, die ihn überlappt, mit SCHNITTMENGE verschnitten: Was sie gemeinsam haben, ist eine Kugel mit sechs ebenen Flächen, von Südosten gesehen."
-sourceHash: "016fb7388694"
+sourceHash: "9bd17b964138"
 ---
 
 SCHNITTMENGE (INTERSECT) behält nur das, was zwei oder mehr 3D-Volumenkörper oder zwei oder mehr Regionen in einer Ebene gemeinsam haben, und löscht den Rest: Ein Quader und eine Kugel, die ihn überlappt, hinterlassen eine Kugel mit ebenen Flächen. Er fragt nach Objekten bis zur Eingabetaste, wie es <Command id="UNION" /> tut, und übergeht, was weder Volumenkörper noch Region ist. Wie in AutoCAD 2027 wird eine vorher gewählte Auswahl verworfen und erneut abgefragt. Volumenkörper und Regionen werden getrennt berechnet, die Regionen Ebene für Ebene.
@@ -11,7 +11,7 @@ Das zuerst gewählte Objekt wird zum Ergebnis, mit seinem Layer und seiner Farbe
 
 ## Missing
 
-Flächen, die es hier nicht gibt. Einige Verschneidungen, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: zwei gekrümmte Flächen, die erst aufeinanderliegen und dann auseinanderlaufen, und eine Verschneidung, die durch den Pol einer Kugel oder die Spitze eines Kegels verläuft. Diese werden mit einer Meldung abgelehnt, dass eine boolesche Operation fehlgeschlagen ist, und die Volumenkörper bleiben, wie sie waren; ebenso ein sehr dünner Span zwischen einem Schnitt und einer Kante. Ein Zylinder entlang der Fläche eines Quaders vereinigt sich zum richtigen Volumen, aber mit einer Kante und einer Fläche weniger als bei AutoCAD. Ein Verlauf der Volumenkörper wird nicht geführt (SOLIDHIST, SHOWHISTORY), und welches Objekt ein Zaun oder Vorher behält, ist ungeprüft.
+Flächen, die es hier nicht gibt. Eine Verschneidung, die MellowCAD noch nicht berechnen kann, wo AutoCAD die Volumenkörper kombiniert: zwei gekrümmte Flächen, die erst aufeinanderliegen und dann auseinanderlaufen. Sie wird mit einer Meldung abgelehnt, dass eine boolesche Operation fehlgeschlagen ist, und die Volumenkörper bleiben, wie sie waren; ebenso ein sehr dünner Span zwischen einem Schnitt und einer Kante. Ein Zylinder entlang der Fläche eines Quaders vereinigt sich zum richtigen Volumen, aber mit einer Kante und einer Fläche weniger als bei AutoCAD. Ein Verlauf der Volumenkörper wird nicht geführt (SOLIDHIST, SHOWHISTORY), und welches Objekt ein Zaun oder Vorher behält, ist ungeprüft.
 
 ## Questions
 
