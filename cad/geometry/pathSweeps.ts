@@ -1,3 +1,4 @@
+import type { Vec2 } from "./Vec2"
 import {
   Vec3,
   add3,
@@ -11,6 +12,7 @@ import {
 import { Axes3, arbitraryAxis, axesToWorld, worldToAxes } from "./ocs"
 import {
   MODEL_TOLERANCE,
+  PlanarCurve,
   PlanarSimilarity,
   curveBox,
   curveMapped,
@@ -396,6 +398,69 @@ function pieceSolid(
   return solid
 }
 
+/**
+ * The solid one piece sweeps ({@link pieceSolid}), trimmed at either corner
+ * where the profile lies wholly on the turn's inside ({@link insideCut}): a
+ * segment by the tool there, whole; an arc parted short of where each
+ * trim's tool would cut it again (`InsideCut`'s `split`), each end part
+ * trimmed only at its own corner. Null where it cannot be made.
+ */
+function trimmedPiece(
+  piece: AnalyticPiece,
+  start: PlanarProfile,
+  before: Corner | null,
+  after: Corner | null,
+  cutStart: InsideCut | undefined,
+  cutEnd: InsideCut | undefined
+): Brep[] | null {
+  const whole = pieceSolid(piece, start, before, after)
+  if (!whole) return null
+  if (!cutStart && !cutEnd) return [whole]
+  if (piece.kind === "line") {
+    let solid: Brep | null = whole
+    if (cutStart) solid = brepBoolean("subtract", solid, cutStart.after)
+    if (solid && cutEnd) solid = brepBoolean("subtract", solid, cutEnd.before)
+    return solid ? [solid] : null
+  }
+  const angle = piece.angle
+  let head = cutStart ? Math.min(cutStart.split, angle) : 0
+  let tail = cutEnd ? Math.max(angle - cutEnd.split, 0) : angle
+  if (cutStart && cutEnd && head > tail) {
+    // Parted once, where both trims are done and neither tool reaches past.
+    const lo = Math.max(cutStart.reach, angle - cutEnd.split)
+    const hi = Math.min(angle - cutEnd.reach, cutStart.split)
+    if (!(lo < hi)) return null
+    head = tail = (lo + hi) / 2
+  }
+  const side = revolveSide(start, piece.center, piece.axis)
+  if (typeof side === "string") return null
+  const cuts = [...new Set([0, head, tail, angle])]
+    .filter((x) => x >= 0 && x <= angle)
+    .sort((x, y) => x - y)
+  const parts: Brep[] = []
+  for (let i = 1; i < cuts.length; i++) {
+    const [a, b] = [cuts[i - 1], cuts[i]]
+    if (!(b - a > 0)) continue
+    let part: Brep | null = revolutionBrep(
+      start,
+      piece.center,
+      piece.axis,
+      side,
+      a,
+      b - a
+    )
+    if (cutStart && b <= head) {
+      part = brepBoolean("subtract", part, cutStart.after)
+    }
+    if (part && cutEnd && a >= tail) {
+      part = brepBoolean("subtract", part, cutEnd.before)
+    }
+    if (!part) return null
+    parts.push(part)
+  }
+  return parts
+}
+
 /** The heights across the corner's axis a profile's section is read at by {@link cornerSection}. */
 const SECTION_SAMPLES = 64
 
@@ -471,6 +536,196 @@ function cornerSection(
 }
 
 /**
+ * The tools that trim a segment and an arc meeting at a corner where the
+ * profile lies wholly on the turn's inside: each point of the profile runs
+ * along the path's offset by its own distance from it, the offset segment
+ * and the offset arc trimmed where they cross (sweep/s120, s122, s125–s130:
+ * a rectangle's volume the area between the trimmed offsets of its two
+ * sides times its height, to MASSPROP's last digit; a circle's 1e-3 off,
+ * ACIS's fitted surface there). Those crossings, for every distance and
+ * height, make the cylinder along the corner's axis of the parabola where
+ * the distance from the segment's line equals the distance from the arc's
+ * circle: in the segment's frame (`u` along it from the corner, `w` to the
+ * inside) `w = ((u − uc)² + wc² − R²) / (2 (wc + σR))`, the arc's centre at
+ * `(uc, wc)`, σ 1 where it lies on the arc's outside of the turn. The
+ * segment keeps what lies below it, the arc what lies above.
+ * `undefined` where the profile is not wholly on the inside (the other
+ * rules, {@link cornerSection}); null where a point of it runs out of either
+ * piece before its offsets cross, the corner joins two arcs or a side of the
+ * profile runs slanted or curved across the path's plane, refused.
+ */
+function insideCut(
+  corner: Corner,
+  before: AnalyticPiece,
+  after: AnalyticPiece,
+  profile: PlanarProfile
+): InsideCut | null | undefined {
+  const inward = cross3(corner.axis, corner.out)
+  let dMin = Infinity
+  let dMax = -Infinity
+  for (const face of profile.faces) {
+    for (const loop of face.loops) {
+      for (const c of loop) {
+        const box = curveBox(c)
+        for (const x of [box.min.x, box.max.x]) {
+          for (const y of [box.min.y, box.max.y]) {
+            const p = axesToWorld(profile.axes, { x, y, z: profile.elevation })
+            const d = dot3(sub3(p, corner.point), inward)
+            dMin = Math.min(dMin, d)
+            dMax = Math.max(dMax, d)
+          }
+        }
+      }
+    }
+  }
+  if (!(dMin > MODEL_TOLERANCE)) return undefined
+  // WHY: only walls across the path's plane or along it (planes and
+  // cylinders round the arc) meet the parabola's cylinder in closed form; a
+  // curved or slanted side's (a torus, a cone round the arc) along curves
+  // marched for each piece apart, which the trimmed pieces, lying on each
+  // other there, would not unite on (s122's circle, a triangle).
+  const square = profile.faces.every((face) =>
+    face.loops.every((loop) =>
+      loop.every((c) => {
+        if (c.kind !== "line") return false
+        const along = sub3(
+          axesToWorld(profile.axes, c.end),
+          axesToWorld(profile.axes, c.start)
+        )
+        const size = length3(along)
+        return (
+          Math.abs(dot3(along, corner.axis)) <= 1e-9 * size ||
+          length3(cross3(along, corner.axis)) <= 1e-9 * size
+        )
+      })
+    )
+  )
+  if (!square) return null
+  const lineFirst = before.kind === "line"
+  const line = lineFirst ? before : after
+  const arc = lineFirst ? after : before
+  if (line.kind !== "line" || arc.kind !== "arc") return null
+  if (length3(cross3(arc.axis, corner.axis)) > 1e-9) return null
+  const C = corner.point
+  const t = lineFirst ? corner.into : corner.out
+  const n = cross3(corner.axis, t)
+  const length = length3(sub3(line.end, line.start))
+  const toCenter = sub3(arc.center, C)
+  const R = length3(toCenter)
+  const tangent = lineFirst ? corner.out : corner.into
+  const sigma = dot3(toCenter, cross3(corner.axis, tangent)) < 0 ? 1 : -1
+  const uc = dot3(toCenter, t)
+  const wc = dot3(toCenter, n)
+  const k = wc + sigma * R
+  if (!(sigma * k > MODEL_TOLERANCE)) return null
+  const level = (u: number) => ((u - uc) ** 2 + wc * wc - R * R) / (2 * k)
+  // Where the offset by each extreme distance leaves the segment for the
+  // arc: on the segment, and on the arc, short of its other end.
+  let reachU = 0
+  let reachAngle = 0
+  let farAngle = Infinity
+  for (const d of [dMin, dMax]) {
+    const q = 2 * d * k + R * R - wc * wc
+    if (!(q > 0)) return null
+    const roots = [uc - Math.sqrt(q), uc + Math.sqrt(q)].filter((u) =>
+      lineFirst ? u > -length && u < 0 : u > 0 && u < length
+    )
+    if (roots.length !== 1) return null
+    const u = roots[0]
+    // How far round the arc from the corner the offset meets the segment's
+    // line at `w`, measured the way the arc runs away from the corner.
+    const round = (w: number) => {
+      const p = add3(C, add3(scale3(t, w), scale3(n, d)))
+      const a0 = sub3(C, arc.center)
+      const a1 = sub3(p, arc.center)
+      const turn = Math.atan2(dot3(arc.axis, cross3(a0, a1)), dot3(a0, a1))
+      const along = lineFirst ? turn : -turn
+      return along > 0 ? along : along + 2 * Math.PI
+    }
+    const along = round(u)
+    if (!(along < arc.angle)) return null
+    reachU = Math.max(reachU, Math.abs(u))
+    reachAngle = Math.max(reachAngle, along)
+    // The other crossing, off the segment: past it the arc's offset lies on
+    // the segment's side of the parabola again, which it keeps.
+    farAngle = Math.min(farAngle, round(2 * uc - u))
+  }
+  if (!(farAngle > reachAngle)) return null
+  // What either piece loses lies within `size` of the corner: the segment
+  // back to where its farthest offset crosses, the arc round as far. Past
+  // it each keeps its side of the parabola anyway.
+  const reach = reachFrom(profile, C)
+  const size =
+    Math.max(reachU, (R + dMax) * reachAngle) + 2 * reach + MODEL_TOLERANCE
+  const lo = -size
+  const hi = size
+  const levels = [level(lo), level(hi), level(Math.min(hi, Math.max(lo, uc)))]
+  const top = Math.max(size, ...levels) + size
+  const bottom = Math.min(-size, ...levels) - size
+  const origin = { x: dot3(C, t), y: dot3(C, n) }
+  const at = (u: number, w: number) => ({ x: origin.x + u, y: origin.y + w })
+  // The parabola over [lo, hi], a quadratic Bézier: exact.
+  const slope = (u: number) => (u - uc) / k
+  const parabola = {
+    degree: 2,
+    knots: [0, 0, 0, 1, 1, 1],
+    controlPoints: [
+      { ...at(lo, level(lo)), z: 0 },
+      { ...at((lo + hi) / 2, level(lo) + (slope(lo) * (hi - lo)) / 2), z: 0 },
+      { ...at(hi, level(hi)), z: 0 },
+    ],
+  }
+  const segment = (a: Vec2, b: Vec2): PlanarCurve => ({
+    kind: "line",
+    start: a,
+    end: b,
+  })
+  const axes: Axes3 = { x: t, y: n, z: corner.axis }
+  const tool = (loop: PlanarCurve[]): Brep | null =>
+    extrusionBrep(
+      {
+        axes,
+        elevation: dot3(C, corner.axis) - size,
+        faces: [{ loops: [loop] }],
+      },
+      scale3(corner.axis, 2 * size)
+    )
+  // Above the parabola, which the segment loses; below it, which the arc does.
+  const above = tool([
+    { kind: "spline", curve: parabola, from: 0, to: 1 },
+    segment(at(hi, level(hi)), at(hi, top)),
+    segment(at(hi, top), at(lo, top)),
+    segment(at(lo, top), at(lo, level(lo))),
+  ])
+  const below = tool([
+    segment(at(lo, bottom), at(hi, bottom)),
+    segment(at(hi, bottom), at(hi, level(hi))),
+    { kind: "spline", curve: parabola, from: 1, to: 0 },
+    segment(at(lo, level(lo)), at(lo, bottom)),
+  ])
+  if (!above || !below) return null
+  return {
+    before: lineFirst ? above : below,
+    after: lineFirst ? below : above,
+    reach: reachAngle,
+    split: (reachAngle + farAngle) / 2,
+  }
+}
+
+/**
+ * What trims the pieces either side of a corner ({@link insideCut}): how far
+ * round its arc from the corner the trim reaches, and where the arc may be
+ * parted for it, short of where its offsets come back to the segment's side
+ * of the parabola, which the tool would cut too.
+ */
+interface InsideCut {
+  readonly before: Brep
+  readonly after: Brep
+  readonly reach: number
+  readonly split: number
+}
+
+/**
  * What fills a corner beside an arc: the profile the first piece ends with
  * run straight on past the corner, met by the one the second starts with run
  * straight back before it; joined to the two pieces uncut, each piece's walls
@@ -530,10 +785,13 @@ function cornerFill(
  * caps, its last piece meeting its first at a corner where they do (s57,
  * s60). A circle by an arc with a corner (s64, 897.7274) leaves the arc's
  * torus and the corner's cylinder tangent along the profile's circle, an
- * edge of both (`marchedMeeting`'s `apart`). Null where the kernel cannot
- * make it: a profile across an arc's axis, a turn back, a profile reaching
- * the inside of a turn beside an arc without reaching the path
- * ({@link cornerSection}).
+ * edge of both (`marchedMeeting`'s `apart`); a profile wholly on the turn's
+ * inside beside an arc runs each point along its offset, the segment and the
+ * arc trimmed where the offsets cross ({@link insideCut}, s120, s125). Null
+ * where the kernel cannot make it: a profile across an arc's axis, a turn
+ * back, a profile reaching the inside of a turn beside an arc without
+ * reaching the path and not wholly there ({@link cornerSection}), one wholly
+ * there that is curved or slanted.
  */
 export function pathSweepBrep(
   profile: PlanarProfile,
@@ -579,15 +837,36 @@ export function pathSweepBrep(
       result = result ? brepBoolean("union", result, solid) : solid
       return result !== null
     }
+    // Corners beside an arc with the profile wholly on the turn's inside:
+    // the pieces either side trimmed, nothing filled.
+    const inside: (InsideCut | undefined)[] = []
+    for (let i = 0; i < n; i++) {
+      const corner = corners[i]
+      if (!corner || corner.mitre || (i === 0 && !path.closed)) continue
+      const cut = insideCut(
+        corner,
+        pieces[i === 0 ? n - 1 : i - 1] as AnalyticPiece,
+        pieces[i] as AnalyticPiece,
+        starts[i]
+      )
+      if (cut === null) return null
+      inside[i] = cut
+    }
     for (let i = 0; i < n; i++) {
       const before = corners[i]
-      const after = i + 1 < n ? corners[i + 1] : path.closed ? corners[0] : null
-      if (
-        !add(pieceSolid(pieces[i] as AnalyticPiece, starts[i], before, after))
-      ) {
-        return null
-      }
-      if (before && !before.mitre) {
+      const next = i + 1 < n ? i + 1 : path.closed ? 0 : -1
+      const after = next >= 0 ? corners[next] : null
+      const trimmed = trimmedPiece(
+        pieces[i] as AnalyticPiece,
+        starts[i],
+        before,
+        after,
+        inside[i],
+        next >= 0 ? inside[next] : undefined
+      )
+      if (trimmed === null) return null
+      for (const part of trimmed) if (!add(part)) return null
+      if (before && !before.mitre && !inside[i]) {
         const section = cornerSection(starts[i], before)
         if (!section) return null
         const ending = ends[i === 0 ? n - 1 : i - 1]

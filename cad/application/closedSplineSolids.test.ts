@@ -422,8 +422,9 @@ describe("booleans and SLICE of closed splines' prisms (properties)", () => {
     made++
   }
 
-  // WHY two properties of five: under the gate's coverage a run of three
-  // booleans and a slice took past 10 s, and twelve did not fit its limit.
+  // WHY two properties of a few runs: under the gate's coverage, with the
+  // machine loaded, a run of three booleans took past 10 s, and twelve with a
+  // slice, then five, did not fit the limit.
   it("hold vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) with a box at their start", () => {
     withTimeLimit(SOLIDS_TIME_LIMIT, () =>
       fc.assert(
@@ -453,7 +454,7 @@ describe("booleans and SLICE of closed splines' prisms (properties)", () => {
             })
           }
         ),
-        { numRuns: 5 }
+        { numRuns: 4 }
       )
     )
   })

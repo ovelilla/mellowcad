@@ -109,6 +109,40 @@ const ELL: SweepPath = {
   closed: false,
 }
 
+/** s123's path: a leg of 20, a quarter of radius 20 turning left, the corner's way, and a leg on. */
+const LEFT: SweepPath = {
+  pieces: [
+    line(p(20, 0), p(40, 0)),
+    {
+      kind: "arc",
+      center: p(20, 0),
+      axis: { x: 0, y: 0, z: 1 },
+      start: p(40, 0),
+      angle: Math.PI / 2,
+    },
+    line(p(20, 20), p(0, 20)),
+  ],
+  closed: false,
+}
+
+/**
+ * The length of {@link ELL}'s offset by `d` to its corners' inside, its
+ * pieces trimmed where they cross: the leg to where the offset arc of
+ * radius 20 + d meets it, the arc between, the second leg from there.
+ */
+function trimmedAway(d: number): number {
+  const r = 20 + d
+  const s = Math.sqrt(r * r - d * d)
+  return 40 - s + r * (Math.PI / 2 - 2 * Math.asin(d / r)) + (40 - s)
+}
+
+/** {@link LEFT}'s, its arc's offset of radius 20 − d running on tangent into the second leg. */
+function trimmedAlong(d: number): number {
+  const r = 20 - d
+  const s = Math.sqrt(r * r - d * d)
+  return s + r * (Math.PI / 2 - Math.asin(d / r)) + 20
+}
+
 /**
  * A number spread evenly over `[min, max]`. WHY not `fc.double`: it draws
  * values by their bits, near 0 in most runs (a box with faces in the planes
@@ -390,9 +424,141 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     )
   })
 
-  it("refuses a profile on a turn's inside beside an arc, which AutoCAD sweeps to 481.9313 and 810.9587 (s120, s122)", () => {
-    expect(swept(rectangle(), p(-3, 0), ELL)).toBeNull()
+  it("sweeps a rectangle on a turn's inside beside an arc, each point along its offset trimmed where it crosses (s120, s125)", () => {
+    // s120: MASSPROP 481.9313, the rectangle 4 across and 2 high laid 3 to 7
+    // in; s127 and s128, 1 and 4 high, its half and its double.
+    const brep = swept(rectangle(), p(-3, 0), ELL)!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(eulerHolds(brep)).toBe(true)
+    const exact = 2 * integral(trimmedAway, 3, 7)
+    expect(brepVolume(brep)).toBeCloseTo(exact, 7)
+    expect(exact).toBeCloseTo(481.9313, 4)
+    // s125: the arc turning the corner's way, MASSPROP 419.8038.
+    const along = swept(rectangle(), p(-3, 0), LEFT)!
+    expect(eulerHolds(along)).toBe(true)
+    expect(brepVolume(along)).toBeCloseTo(2 * integral(trimmedAlong, 3, 7), 7)
+    expect(2 * integral(trimmedAlong, 3, 7)).toBeCloseTo(419.8038, 4)
+  })
+
+  it("keeps a long arc whole past where its offsets come back to the segment's side", () => {
+    // WHY: the arc was parted halfway between its trims, past where its
+    // offset meets the segment's line again, and the tool cut it there too:
+    // 3432.07 for 3498.13 (a second reading's finding).
+    const long: SweepPath = {
+      pieces: [
+        line(p(20, 0), p(40, 0)),
+        {
+          kind: "arc",
+          center: p(20, 0),
+          axis: { x: 0, y: 0, z: 1 },
+          start: p(40, 0),
+          angle: (5 * Math.PI) / 3,
+        },
+      ],
+      closed: false,
+    }
+    // 3 to 7 in, 10 high.
+    const corners = [
+      { x: 3, y: 0 },
+      { x: 7, y: 0 },
+      { x: 7, y: 10 },
+      { x: 3, y: 10 },
+    ]
+    const tall: PlanarProfile = {
+      axes: level,
+      elevation: 0,
+      faces: [
+        {
+          loops: [
+            corners.map((start, i) => ({
+              kind: "line" as const,
+              start,
+              end: corners[(i + 1) % 4],
+            })),
+          ],
+        },
+      ],
+    }
+    const brep = swept(tall, p(0, 0), long)!
+    expect(eulerHolds(brep)).toBe(true)
+    // The segment to where the offset arc of radius 20 − d meets it, then
+    // the arc on to 300°.
+    const L = (d: number) => {
+      const r = 20 - d
+      return (
+        Math.sqrt(r * r - d * d) + r * ((5 * Math.PI) / 3 - Math.asin(d / r))
+      )
+    }
+    expect(brepVolume(brep)).toBeCloseTo(10 * integral(L, 3, 7), 6)
+  })
+
+  it("refuses a curved or slanted profile on a turn's inside beside an arc (s122, s126, s129, s130)", () => {
+    // ACIS runs a circle by the same rule (810.9587, 758.6315, 202.6674 and
+    // 824.8959, within 5e-3 of its integral: its fitted surface there);
+    // here its walls, and a slanted side's, meet the trimming cylinder along
+    // curves the two pieces fit apart, which would not unite.
     expect(swept(circle(2), p(-3, 0), ELL)).toBeNull()
+    expect(swept(circle(2), p(-3, 0), LEFT)).toBeNull()
+    const triangle: PlanarProfile = {
+      axes: level,
+      elevation: 0,
+      faces: [
+        {
+          loops: [
+            [
+              { kind: "line", start: { x: 3, y: 0 }, end: { x: 7, y: 0 } },
+              { kind: "line", start: { x: 7, y: 0 }, end: { x: 5, y: 2 } },
+              { kind: "line", start: { x: 5, y: 2 }, end: { x: 3, y: 0 } },
+            ],
+          ],
+        },
+      ],
+    }
+    expect(swept(triangle, p(0, 0), ELL)).toBeNull()
+  })
+
+  it("holds a rectangle on a turn's inside beside an arc closed, Euler's and exact", () => {
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.boolean(),
+          within(1.5, 6),
+          within(0.5, 3),
+          within(-3, 1),
+          within(0.5, 3),
+          (away, d, width, z, height) => {
+            const corners = [
+              { x: d, y: z },
+              { x: d + width, y: z },
+              { x: d + width, y: z + height },
+              { x: d, y: z + height },
+            ]
+            const box: PlanarProfile = {
+              axes: level,
+              elevation: 0,
+              faces: [
+                {
+                  loops: [
+                    corners.map((start, i) => ({
+                      kind: "line" as const,
+                      start,
+                      end: corners[(i + 1) % 4],
+                    })),
+                  ],
+                },
+              ],
+            }
+            const brep = swept(box, p(0, 0), away ? ELL : LEFT)!
+            expect(brepIsClosed(brep)).toBe(true)
+            expect(eulerHolds(brep)).toBe(true)
+            const L = away ? trimmedAway : trimmedAlong
+            const exact = height * integral(L, d, d + width, 100)
+            expect(brepVolume(brep) / exact).toBeCloseTo(1, 9)
+          }
+        ),
+        { numRuns: 3 }
+      )
+    )
   })
 
   it("sweeps a circle by an arc with corners, the arc's torus tangent to the corner's cylinder along the circle (s64)", () => {

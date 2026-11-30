@@ -60,9 +60,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * profile's and one laid off the path (2026-11-30), to 549 KB for the loops
  * of a meeting sought between the seeds' grid lines (2026-11-30), to 551 KB
  * for a spline profile's corners, found past and cut at, and a meeting's
- * loop marched again from its flattest point (2026-11-30).
+ * loop marched again from its flattest point (2026-11-30), to 552 KB for
+ * SWEEP's square profile on a corner's inside beside an arc (2026-11-30).
  */
-const ENGINE_MAX_GZIP_BYTES = 551 * KB
+const ENGINE_MAX_GZIP_BYTES = 552 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:
