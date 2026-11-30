@@ -57,9 +57,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * mesh and rays of a sweep's or a NURBS's face (2026-11-30), to 547 KB for the
  * meetings through a pole or an apex and a plane's face measured on them
  * (2026-11-30), to 548 KB for SWEEP's corners beside an arc, a curved
- * profile's and one laid off the path (2026-11-30).
+ * profile's and one laid off the path (2026-11-30), to 549 KB for the loops
+ * of a meeting sought between the seeds' grid lines (2026-11-30).
  */
-const ENGINE_MAX_GZIP_BYTES = 548 * KB
+const ENGINE_MAX_GZIP_BYTES = 549 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

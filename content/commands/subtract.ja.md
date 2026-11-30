@@ -3,7 +3,7 @@ title: "AutoCAD の SUBTRACT[差]コマンド"
 metaTitle: "AutoCAD 差(SUBTRACT)でソリッドとリージョンをくり抜く"
 description: "AutoCAD の SUBTRACT[差](SU)の使い方を解説。残すソリッドやリージョン、[Enter]、そこから差し引くもの。穴あけや面積の差し引きも。オンラインで無料で試せます。"
 figure: "SUBTRACT で直方体から円柱を差し引き、貫通穴をあけたところ。先に直方体、次に円柱を選択しています。"
-sourceHash: "b25192c3e0ca"
+sourceHash: "458120e99936"
 ---
 
 SUBTRACT[差]コマンドは、3D ソリッドからほかのソリッドを、または同じ平面上のリージョンからリージョンを差し引きます。直方体から円柱を差し引くと貫通穴が残り、正方形から円を差し引くと穴のあいた正方形になります。質問は 2 回です。まず <Message id="subtractFrom" /> と表示し、[Enter]を押すまで残すオブジェクトを尋ねます。次に <Message id="subtractWhat" /> と表示し、再び[Enter]を押すまで差し引くオブジェクトを尋ねます。AutoCAD 2027 と同様に、実行前に選択されていた選択セットは破棄されて改めて尋ねられます。

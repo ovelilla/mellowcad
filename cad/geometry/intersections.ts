@@ -64,7 +64,7 @@ export type SpaceCurve =
       readonly closed: boolean
     }
 
-export type Meeting = SpaceCurve[] | "unsupported"
+export type Meeting = SpaceCurve[] | "unsupported" | "unresolved"
 
 /** A space curve's trace on its own parameter, a line's across `box`. */
 export function spaceTrace(c: SpaceCurve, box: Box3): EdgeTrace {
@@ -178,7 +178,7 @@ export function surfacesMeet(
   const closed = closedFormMeets(a, b, box, tolerance)
   if (closed !== "unsupported") return closed
   const marched = marchedMeeting(a, b, box, tolerance, apart)
-  if (marched === "unsupported") return marched
+  if (marched === "unsupported" || marched === "unresolved") return marched
   return marched.map(({ curve, closed }) => ({
     kind: "spline",
     curve,
@@ -1000,7 +1000,7 @@ function cylindersMeet(a: Cylinder, b: Cylinder, tolerance: number): Meeting {
         },
         tolerance
       )
-      if (section === "unsupported") return section
+      if (section === "unsupported" || section === "unresolved") return section
       out.push(...section)
     }
     return out

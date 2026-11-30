@@ -9,7 +9,7 @@ import {
   sub3,
 } from "./Vec3"
 import { BSplineCurve, bsplineBreakpoints } from "./nurbs"
-import { surfaceFrame } from "./faceDomains"
+import { Curved, surfaceFrame } from "./faceDomains"
 import { nurbsSurfaceBreaks } from "./nurbsSurfaces"
 import { railBreaks, sweptDomain } from "./railSweeps"
 import { surfaceLevel } from "./surfaces"
@@ -77,6 +77,7 @@ const TOUCH = 1e-6
 export type MarchedMeeting =
   | readonly { readonly curve: BSplineCurve; readonly closed: boolean }[]
   | "unsupported"
+  | "unresolved"
 
 interface Gauge {
   readonly value: number
@@ -382,7 +383,7 @@ function gridSeeds(
   box: Box3,
   size: number,
   tolerance: number
-): { points: Vec3[]; leaf: number } {
+): { points: Vec3[]; leaf: number; gauges: (Gauge | null)[][] } {
   const pad = 0.02 * size + 10 * tolerance
   const rows = points.length
   const columns = points[0]?.length ?? 0
@@ -401,10 +402,11 @@ function gridSeeds(
   // Along a row each point is near the last: a sweep's or a NURBS's level is
   // found from the last one's parameters, row by row (afresh in thousands of
   // points it took seconds a face).
-  const values: (number | null)[][] = points.map((row) => {
+  const gauges: (Gauge | null)[][] = points.map((row) => {
     const near = warmLevel(other, size / 8)
-    return row.map((p) => (inside(p, box, pad + step) ? near(p).value : null))
+    return row.map((p) => (inside(p, box, pad + step) ? near(p) : null))
   })
+  const values = gauges.map((row) => row.map((g) => g?.value ?? null))
   let leaf = 0
   const out: Vec3[] = []
   const tryFrom = (p: Vec3) => {
@@ -436,7 +438,7 @@ function gridSeeds(
       }
     }
   }
-  return { points: out, leaf }
+  return { points: out, leaf, gauges }
 }
 
 /** Steps along each parameter of an analytic surface's grid over the box. */
@@ -449,7 +451,10 @@ const ANALYTIC_GRID = 48
  * far from most of it, cost seconds a pair for loops the patch's own grid
  * finds but where the plane barely grazes it.
  */
-function analyticGrid(s: BrepSurface, box: Box3): Vec3[][] | null {
+function analyticGrid(
+  s: BrepSurface,
+  box: Box3
+): { points: Vec3[][]; uv: UV[][] } | null {
   const corners: Vec3[] = []
   for (const x of [box.min.x, box.max.x]) {
     for (const y of [box.min.y, box.max.y]) {
@@ -466,22 +471,300 @@ function analyticGrid(s: BrepSurface, box: Box3): Vec3[][] | null {
       (_, i) => lo + ((hi - lo) * i) / ANALYTIC_GRID
     )
   const turn = steps(0, 2 * Math.PI)
+  let vs: number[]
   switch (s.kind) {
     case "cylinder":
-    case "cone": {
-      const vs = steps(
-        ...span(s.kind === "cylinder" ? s.origin : s.apex, s.axis)
-      )
-      return turn.map((u) => vs.map((v) => surfaceFrame(s, u, v).p))
-    }
+    case "cone":
+      vs = steps(...span(s.kind === "cylinder" ? s.origin : s.apex, s.axis))
+      break
     case "sphere":
     case "torus":
-      return turn.map((u) =>
-        steps(-Math.PI, Math.PI).map((v) => surfaceFrame(s, u, v).p)
-      )
+      vs = steps(-Math.PI, Math.PI)
+      break
     default:
       return null
   }
+  return {
+    points: turn.map((u) => vs.map((v) => surfaceFrame(s, u, v).p)),
+    uv: turn.map((u) => vs.map((v) => ({ u, v }))),
+  }
+}
+
+/** How many times a grid's cell is halved, at most, while it may hold a loop of the meeting. */
+const LOOP_DEPTH = 9
+
+/** Cells looked into for loops past which the pair is refused: surfaces running near each other along a stretch. */
+const MAX_LOOP_CELLS = 20000
+
+/** The least cosine between a cell's gradients of the other surface's level along this one that leaves no point inside where it vanishes. */
+const LOOP_ALIGNED = 0.5
+
+/** How many times a cell is halved before its samples' spread may clear it. */
+const SPREAD_DEPTH = 2
+
+/** How many times the samples' spread a cell's least level must be for that. */
+const SPREAD_MARGIN = 4
+
+/** How many times a cell is halved before the faces' `apart` is asked of its points. */
+const APART_DEPTH = 1
+
+/** Newton steps towards a point where the normals are parallel. */
+const CRITICAL_STEPS = 30
+
+interface LoopSample {
+  readonly u: number
+  readonly v: number
+  readonly p: Vec3
+  readonly value: number
+  /** The other surface's level's gradient along this one. */
+  readonly along: Vec3
+}
+
+/**
+ * Seeds on the loops of the meeting that lie between a grid's lines, where
+ * no sign changes from one point of the grid to the next ({@link
+ * gridSeeds}): a thin rod grazing a loft off its grid lines leaves a loop a
+ * fifth of a unit long between rows 1.7 apart, and the union came out as if
+ * they did not touch. A loop of the meeting small on `s` encloses a point of
+ * `s` where the other's level is extreme, its gradient along `s` nil, the
+ * normals parallel there. So each cell where the other surface comes within
+ * the cell's reach, and whose gradients along `s` do not all run one way
+ * (which would leave no such point), is halved, its sign changes seeded,
+ * until at the deepest a point of parallel normals is sought by Newton: on
+ * the other side of the level from the cell, a loop, seeded where the level
+ * vanishes between them; on the other surface, a touch. `"unsupported"`
+ * where Newton does not settle, or past {@link MAX_LOOP_CELLS}: a documented
+ * cap, never a loop lost unsaid.
+ */
+function loopSeeds(
+  s: Curved,
+  other: BrepSurface,
+  lipschitzOfOther: number,
+  grid: { points: Vec3[][]; uv: UV[][]; gauges: (Gauge | null)[][] },
+  poles: readonly Vec3[],
+  apart: ((p: Vec3) => boolean) | undefined,
+  la: Level,
+  lb: Level,
+  box: Box3,
+  size: number,
+  tolerance: number
+): Vec3[] | "unresolved" {
+  // A level found afresh in each cell of the grid, then from the last point
+  // within it: one carried across the grid may settle on a farther foot and
+  // clear a cell that holds a loop (a second reading's finding).
+  let lo = warmLevel(other, size / 8)
+  const sample = (u: number, v: number): LoopSample => {
+    const f = surfaceFrame(s, u, v)
+    const g = lo(f.p)
+    const n = normalize3(cross3(f.du, f.dv))
+    const along = n
+      ? sub3(g.gradient, scale3(n, dot3(g.gradient, n)))
+      : g.gradient
+    return { u, v, p: f.p, value: g.value, along }
+  }
+  const out: Vec3[] = []
+  const pad = 0.02 * size + 10 * tolerance
+  const seedBetween = (p: LoopSample, q: LoopSample) => {
+    // Where the level vanishes between them, halving along the parameters.
+    let a = p
+    let b = q
+    for (let k = 0; k < 40 && Math.abs(a.value) > tolerance; k++) {
+      const m = sample((a.u + b.u) / 2, (a.v + b.v) / 2)
+      if (Math.sign(m.value) === Math.sign(a.value)) a = m
+      else b = m
+    }
+    const r = ontoBothWith(la, lb, a.p, tolerance)
+    if (r && inside(r, box, pad)) out.push(r)
+  }
+  let cells = 0
+  // At the deepest, the point near the cell where the gradient along `s` vanishes.
+  const critical = (
+    from: LoopSample,
+    du: number,
+    dv: number,
+    reach: number
+  ): boolean => {
+    // Where the faces asked about do not both reach, no loop of theirs:
+    // along a curve where their surfaces touch, an edge of both (s64), a
+    // line of such points on which Newton has nothing to settle.
+    if (apart?.(from.p)) return true
+    // Beside a pole or an apex the levels fold and Newton has nothing to
+    // settle on; the march cuts the curve there (`atPoles`).
+    const singular = poles.some(
+      (pole) => length3(sub3(pole, from.p)) <= 4 * reach + tolerance
+    )
+    const grad = (x: LoopSample): [number, number] => {
+      const f = surfaceFrame(s, x.u, x.v)
+      return [dot3(x.along, f.du), dot3(x.along, f.dv)]
+    }
+    let c = from
+    const eu = du * 1e-3
+    const ev = dv * 1e-3
+    for (let step = 0; ; step++) {
+      if (step === CRITICAL_STEPS) return singular
+      const g = grad(c)
+      const gu = grad(sample(c.u + eu, c.v))
+      const gv = grad(sample(c.u, c.v + ev))
+      const j00 = (gu[0] - g[0]) / eu
+      const j10 = (gu[1] - g[1]) / eu
+      const j01 = (gv[0] - g[0]) / ev
+      const j11 = (gv[1] - g[1]) / ev
+      const det = j00 * j11 - j01 * j10
+      if (!(Math.abs(det) > 0)) return singular
+      const su = (g[0] * j11 - g[1] * j01) / det
+      const sv = (g[1] * j00 - g[0] * j10) / det
+      const u = c.u - su
+      const v = c.v - sv
+      // Gone past the cell's neighbours: the point it heads for lies
+      // elsewhere, none near here (along a rod's line on a loft the gradient
+      // flips across it, and the cells under it reach the deepest, while
+      // its one point of parallel normals lies where the rod grazes).
+      if (Math.abs(u - from.u) > 4 * du || Math.abs(v - from.v) > 4 * dv) {
+        return true
+      }
+      c = sample(u, v)
+      if (Math.abs(su) <= 1e-9 * du && Math.abs(sv) <= 1e-9 * dv) break
+    }
+    if (Math.abs(c.value) <= tolerance) out.push(c.p)
+    else if (Math.sign(c.value) !== Math.sign(from.value)) seedBetween(from, c)
+    return true
+  }
+  const visit = (
+    c00: LoopSample,
+    c10: LoopSample,
+    c01: LoopSample,
+    c11: LoopSample,
+    depth: number
+  ): boolean => {
+    if (++cells > MAX_LOOP_CELLS) return false
+    const mid = sample((c00.u + c11.u) / 2, (c00.v + c11.v) / 2)
+    const corners = [c00, c10, c01, c11]
+    let reach = 0
+    for (const c of corners) reach = Math.max(reach, length3(sub3(c.p, mid.p)))
+    // Room for the cell bulging between its points.
+    reach *= 1.5
+    if (!inside(mid.p, box, pad + reach)) return true
+    const all = [...corners, mid]
+    const far = lipschitzOfOther * reach + tolerance
+    if (all.every((x) => Math.abs(x.value) > far)) return true
+    if (depth > 0) {
+      for (const c of corners) {
+        if (c.value * mid.value < 0) seedBetween(mid, c)
+      }
+    }
+    // The level hardly changing over a cell, and well clear of zero there:
+    // surfaces running near each other without meeting, the gradient along
+    // `s` nil all over, which the Lipschitz bound clears only once a cell is
+    // smaller than their gap (two coaxial lofts 0.01 apart ran past the cap;
+    // a second reading's finding). A loop needs a dip deeper than the
+    // samples' spread, which cells this small cannot hide.
+    if (depth >= SPREAD_DEPTH) {
+      let spread = 0
+      for (const c of corners) {
+        spread = Math.max(spread, Math.abs(c.value - mid.value))
+      }
+      const least = Math.min(...all.map((x) => Math.abs(x.value)))
+      const one = all.every((x) => Math.sign(x.value) === Math.sign(mid.value))
+      if (one && least > SPREAD_MARGIN * spread + tolerance) return true
+    }
+    // Where the faces asked about do not both reach, no loop of theirs:
+    // along an edge of both where their surfaces touch (s64), the other
+    // surface lies within every cell's reach and the gradient runs no way.
+    if (apart && depth >= APART_DEPTH && all.every((x) => apart(x.p))) {
+      return true
+    }
+    const way = normalize3(mid.along)
+    if (
+      way &&
+      all.every((x) => {
+        const t = normalize3(x.along)
+        return t !== null && dot3(t, way) > LOOP_ALIGNED
+      })
+    ) {
+      return true
+    }
+    const du = (c11.u - c00.u) / 2
+    const dv = (c11.v - c00.v) / 2
+    if (depth >= LOOP_DEPTH) {
+      // A curve crossing the cell, seeded already (one through a ball's
+      // pole, where its parameters fold and Newton finds nothing to settle).
+      if (all.some((x) => x.value * mid.value <= 0)) return true
+      return critical(mid, Math.abs(du), Math.abs(dv), reach)
+    }
+    const at = (i: number, j: number) => sample(c00.u + i * du, c00.v + j * dv)
+    const e10 = at(1, 0)
+    const e01 = at(0, 1)
+    const e21 = at(2, 1)
+    const e12 = at(1, 2)
+    return (
+      visit(c00, e10, e01, mid, depth + 1) &&
+      visit(e10, c10, mid, e21, depth + 1) &&
+      visit(e01, mid, c01, e12, depth + 1) &&
+      visit(mid, e21, e12, c11, depth + 1)
+    )
+  }
+  const { points, uv, gauges } = grid
+  const columns = points[0]?.length ?? 0
+  const known = new Map<number, LoopSample>()
+  const corner = (i: number, j: number) => {
+    const key = i * columns + j
+    let x = known.get(key)
+    if (!x) {
+      x = sample(uv[i][j].u, uv[i][j].v)
+      known.set(key, x)
+    }
+    return x
+  }
+  for (let i = 0; i + 1 < points.length; i++) {
+    for (let j = 0; j + 1 < columns; j++) {
+      // Only cells near the box: a long patch's grid runs far from it.
+      const ring = [
+        points[i][j],
+        points[i + 1][j],
+        points[i][j + 1],
+        points[i + 1][j + 1],
+      ]
+      let reach = 0
+      for (const p of ring) {
+        for (const q of ring) reach = Math.max(reach, length3(sub3(p, q)))
+      }
+      reach *= 1.5
+      if (!ring.some((p) => inside(p, box, pad + reach))) continue
+      // Every point of the cell lies within its reach of each corner: one
+      // corner that far from the other surface clears it, from the levels
+      // the grid's seeds read already.
+      const far = lipschitzOfOther * reach + tolerance
+      const clear = (
+        [
+          [i, j],
+          [i + 1, j],
+          [i, j + 1],
+          [i + 1, j + 1],
+        ] as const
+      ).some(([a, b]) => {
+        const g = gauges[a][b]
+        if (g === null || !(Math.abs(g.value) > far)) return false
+        // A level found from the last point may be a farther foot's: one
+        // near enough to matter is found again afresh.
+        return (
+          Math.abs(g.value) > 8 * far ||
+          Math.abs(level(other, points[a][b]).value) > far
+        )
+      })
+      if (clear) continue
+      lo = warmLevel(other, size / 8)
+      known.clear()
+      const ok = visit(
+        corner(i, j),
+        corner(i + 1, j),
+        corner(i, j + 1),
+        corner(i + 1, j + 1),
+        0
+      )
+      if (!ok) return "unresolved"
+    }
+  }
+  return out
 }
 
 interface Track {
@@ -669,35 +952,66 @@ export function marchedMeeting(
   const size = Math.max(length3(sub3(box.max, box.min)), tolerance)
   const la = warmLevel(a, size / 8)
   const lb = warmLevel(b, size / 8)
-  const onGrids = () => {
+  const poles = [...polesOf(a), ...polesOf(b)]
+  // Seeds on each surface's grid of parameters, and the loops between its lines.
+  const onGrids = (
+    analytic: boolean
+  ): { points: Vec3[]; leaf: number } | "unresolved" => {
     const out = { points: [] as Vec3[], leaf: 0 }
     for (const [s, other] of [
       [a, b],
       [b, a],
     ] as const) {
-      const grid = isPatch(s) ? patchGrid(s).points : analyticGrid(s, box)
-      if (!grid) continue
-      const more = gridSeeds(grid, other, la, lb, box, size, tolerance)
-      out.points.push(...more.points)
-      out.leaf = Math.max(out.leaf, more.leaf)
+      const grid = isPatch(s) ? patchGrid(s) : analyticGrid(s, box)
+      if (!grid || s.kind === "plane") continue
+      let gauges: (Gauge | null)[][]
+      if (analytic) {
+        // The octree's seeds stand for the grid's own.
+        gauges = grid.points.map((row) => row.map((p) => level(other, p)))
+      } else {
+        const more = gridSeeds(grid.points, other, la, lb, box, size, tolerance)
+        out.points.push(...more.points)
+        out.leaf = Math.max(out.leaf, more.leaf)
+        gauges = more.gauges
+      }
+      const loops = loopSeeds(
+        s,
+        other,
+        lipschitz(other),
+        { ...grid, gauges },
+        poles,
+        apart,
+        la,
+        lb,
+        box,
+        size,
+        tolerance
+      )
+      if (loops === "unresolved") return loops
+      out.points.push(...loops)
     }
     return out
   }
-  let found: { points: Vec3[]; leaf: number } | "unsupported"
+  let found: { points: Vec3[]; leaf: number } | "unsupported" | "unresolved"
   let fellBack = false
-  if (isPatch(a) || isPatch(b)) found = onGrids()
+  if (isPatch(a) || isPatch(b)) found = onGrids(false)
   else {
     found = seeds(a, b, box, tolerance)
-    // Surfaces tangent along a curve keep each other within every cell's
-    // reach far round it (a thin circle swept by an arc with a corner: its
-    // torus and the corner's cylinder, the cells past their cap): sought on
-    // their grids instead, where the faces' `apart` may still clear them.
-    if (found === "unsupported" && apart) {
-      found = onGrids()
+    if (found !== "unsupported") {
+      // One seed per cell of the finest level: two loops in one are one.
+      const loops = onGrids(true)
+      if (loops === "unresolved") return loops
+      found.points.push(...loops.points)
+    } else if (apart) {
+      // Surfaces tangent along a curve keep each other within every cell's
+      // reach far round it (a thin circle swept by an arc with a corner: its
+      // torus and the corner's cylinder, the cells past their cap): sought on
+      // their grids instead, where the faces' `apart` may still clear them.
+      found = onGrids(false)
       fellBack = true
     }
   }
-  if (found === "unsupported") return found
+  if (found === "unsupported" || found === "unresolved") return found
   const { points: starts, leaf } = found
   const tracks: Track[] = []
   const touches: Vec3[] = []
@@ -961,6 +1275,9 @@ const MAX_NODES = 8
 /** How far from parallel, as the sine of their angle, the normals beside a node may be. */
 const NODE_APART = 0.5
 
+/** Spans' lengths along one curve two passes of it must lie apart to cross at a node. */
+const NODE_LOBE = 10
+
 /** How nearly parallel, as the sine of their angle, the normals are at a node. */
 const NODE_TOUCH = 0.05
 
@@ -1008,6 +1325,14 @@ function withNodes(
     }
   })
   boxes.sort((p, q) => p.lo.x - q.lo.x)
+  // How far each point lies along its curve.
+  const along = tracks.map((t) => {
+    const run = [0]
+    for (let i = 1; i < t.points.length; i++) {
+      run.push(run[i - 1] + length3(sub3(t.points[i], t.points[i - 1])))
+    }
+    return run
+  })
   for (let k = 0; k < boxes.length; k++) {
     const P = boxes[k]
     for (let l = k + 1; l < boxes.length && boxes[l].lo.x <= P.hi.x; l++) {
@@ -1036,8 +1361,19 @@ function withNodes(
       const la0 = length3(sub3(a1, a0))
       const b0 = ty.points[j]
       const b1 = ty.points[j + 1]
-      const reach = NODE_REACH * Math.max(la0, length3(sub3(b1, b0)))
+      const lb0 = length3(sub3(b1, b0))
+      const reach = NODE_REACH * Math.max(la0, lb0)
       if (segmentGap(a0, a1, b0, b1) > reach) continue
+      // Two passes of one curve a few spans apart along it are one turn of
+      // it, no node: the tip of a loop where a rod grazes a loft, its
+      // normals nearly parallel all round, its spans short where it turns.
+      if (x === y) {
+        const run = along[x]
+        const between = run[j] - run[i + 1]
+        const round = tx.closed ? run[run.length - 1] - between : Infinity
+        const lobe = NODE_LOBE * Math.max(la0, lb0, 100 * tolerance)
+        if (Math.min(between, round) <= lobe) continue
+      }
       // Where the surfaces cross well apart from touching, no node: a curve
       // passing a millionth from a cone's apex comes back by its other
       // branch there, hundreds of tiny spans near each other (10 s).

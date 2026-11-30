@@ -19,6 +19,7 @@ import { brepSection, brepSliced } from "./solidEdits"
 import { facesArea } from "./planarRegions"
 import { marchedMeeting } from "./surfaceMeetings"
 import { surfaceLevel } from "./surfaces"
+import { Curved, surfaceFrame } from "./faceDomains"
 import { bsplineDomain, bsplinePoint } from "./nurbs"
 import { LoftSection, loftBrep } from "./lofts"
 import { extrusionBrep, revolutionBrep } from "./sweeps"
@@ -74,7 +75,7 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
       max: { x: 5, y: 5, z: 3 },
     }
     const met = marchedMeeting(a.surface, b.surface, box, MODEL_TOLERANCE)
-    if (met === "unsupported") throw new Error("unsupported")
+    if (typeof met === "string") throw new Error(met)
     expect(met).toHaveLength(2)
     for (const { curve, closed } of met) {
       expect(closed).toBe(true)
@@ -837,5 +838,220 @@ describe("the identity of volumes across lofts, tangencies and faces lying on ea
       const x = { x: Math.cos(turn), y: Math.sin(turn), z: 0 }
       holds(roundBrep({ x: 0, y: 0, z: base }, Z, x, 5, 5, height, 1), prism)
     }
+  })
+})
+
+describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)", () => {
+  /**
+   * The lens a rod of radius `r` leaves in a solid of revolution about Z of
+   * radius `R(z)`, the rod running square to the axis at `d` from it and
+   * height `z0`: across the rod by its section's angle, along it in closed
+   * form, ∫ 2√(R² − x²) dx = x√(R² − x²) + R² asin(x / R).
+   */
+  function grazed(R: (z: number) => number, d: number, z0: number, r: number) {
+    const reach = (th: number) =>
+      R(z0 + r * Math.sin(th)) - d + r * Math.cos(th)
+    let best = 0
+    let most = -Infinity
+    for (let i = 0; i <= 2000; i++) {
+      const th = -Math.PI / 2 + (Math.PI * i) / 2000
+      if (reach(th) > most) [best, most] = [th, reach(th)]
+    }
+    if (!(most > 0)) return 0
+    const edge = (a: number, b: number) => {
+      for (let k = 0; k < 200; k++) {
+        const m = (a + b) / 2
+        if (reach(m) > 0 === reach(a) > 0) a = m
+        else b = m
+      }
+      return (a + b) / 2
+    }
+    const lo = reach(-Math.PI / 2) > 0 ? -Math.PI / 2 : edge(-Math.PI / 2, best)
+    const hi = reach(Math.PI / 2) > 0 ? Math.PI / 2 : edge(best, Math.PI / 2)
+    return integral(
+      (th) => {
+        const w = r * Math.cos(th)
+        const Rz = R(z0 + r * Math.sin(th))
+        const x0 = d - w
+        const x1 = Math.min(d + w, Rz)
+        if (!(x1 > x0)) return 0
+        const F = (x: number) =>
+          x * Math.sqrt(Math.max(0, Rz * Rz - x * x)) +
+          Rz * Rz * Math.asin(Math.min(1, x / Rz))
+        return (F(x1) - F(x0)) * w
+      },
+      lo,
+      hi
+    )
+  }
+
+  /** A number spread evenly over `[min, max]`, not by its bits as `fc.double` draws. */
+  const within = (min: number, max: number) =>
+    fc
+      .integer({ min: 0, max: 1 << 20 })
+      .map((i) => min + ((max - min) * i) / (1 << 20))
+
+  /** ∫ f over [a, b] by Gauss–Legendre of 8 points on each of 400 pieces. */
+  function integral(f: (x: number) => number, a: number, b: number) {
+    const x = [
+      0.1834346424956498, 0.525532409916329, 0.7966664774136267,
+      0.9602898564975363,
+    ]
+    const w = [
+      0.362683783378362, 0.3137066458778873, 0.2223810344533745,
+      0.1012285362903763,
+    ]
+    const n = 400
+    const h = (b - a) / n
+    let sum = 0
+    for (let i = 0; i < n; i++) {
+      const m = a + (i + 0.5) * h
+      for (let k = 0; k < 4; k++) {
+        sum += (w[k] * (f(m - (x[k] * h) / 2) + f(m + (x[k] * h) / 2)) * h) / 2
+      }
+    }
+    return sum
+  }
+
+  /**
+   * The loft's radius at a height: its sections are coaxial circles, so it
+   * is a solid of revolution, read off a meridian of its face by Newton on
+   * the height.
+   */
+  function loftRadius(solid: Brep) {
+    const face = solid.faces.find((f) => f.surface.kind === "nurbs")!
+    const s = face.surface as Curved
+    const [u] = face.domain!.u
+    const [v0, v1] = face.domain!.v
+    return (z: number) => {
+      let v = v0 + ((v1 - v0) * z) / 40
+      for (let k = 0; k < 30; k++) {
+        const { p, dv } = surfaceFrame(s, u, v)
+        const step = (p.z - z) / dv.z
+        v -= step
+        if (Math.abs(step) <= 1e-15 * (v1 - v0)) break
+      }
+      const { p } = surfaceFrame(s, u, v)
+      return Math.hypot(p.x, p.y)
+    }
+  }
+
+  /** A rod of radius `r` and 40 long, square to Z at `d` from it, height `z`, across the ray at `phi`. */
+  function rodAt(phi: number, d: number, z: number, r: number) {
+    const out = { x: Math.cos(phi), y: Math.sin(phi), z: 0 }
+    const along = { x: -Math.sin(phi), y: Math.cos(phi), z: 0 }
+    const base = {
+      x: d * out.x - 20 * along.x,
+      y: d * out.y - 20 * along.y,
+      z,
+    }
+    return roundBrep(base, along, out, r, r, 40, 1)
+  }
+
+  it("finds a thin rod grazing a loft off its grid lines, where the union came out as if they did not touch", () => {
+    const solid = loft()
+    // A rod of 0.05 a thousandth into the waist, at 0.37 rad round it: a
+    // loop 0.2 long between rows 1.7 apart and columns 0.65 apart.
+    const rod = rodAt(0.37, 5.049, 20.013, 0.05)
+    const common = brepBoolean("intersect", solid, rod)!
+    expect(common).not.toBeNull()
+    expect(brepIsClosed(common)).toBe(true)
+    expect(eulerHolds(common)).toBe(true)
+    const exact = grazed(loftRadius(solid), 5.049, 20.013, 0.05)
+    expect(exact).toBeGreaterThan(1e-6)
+    expect(Math.abs(brepVolume(common) - exact)).toBeLessThan(5e-8)
+    const union = brepBoolean("union", solid, rod)!
+    expect(brepVolume(union)).toBeCloseTo(
+      brepVolume(solid) + brepVolume(rod) - brepVolume(common),
+      9
+    )
+  })
+
+  it("finds a plane's loop on a loft's bulge off its grid lines, where only the loft's own grid is searched", () => {
+    // Circles of 5, 10 and 5: its bulge, 10 across at 20 high. A box's face
+    // a ten thousandth into it, 0.37 rad round: a plane has no grid of its own.
+    const bulge = loftBrep([circle(0, 5), circle(20, 10), circle(40, 5)], {
+      law: "smooth",
+      noTwist: true,
+      alignDirection: true,
+      simplify: true,
+    }).brep!
+    const R = loftRadius(bulge)
+    const d = R(20) - 1e-4
+    const phi = 0.37
+    const out = { x: Math.cos(phi), y: Math.sin(phi), z: 0 }
+    const across = { x: -Math.sin(phi), y: Math.cos(phi), z: 0 }
+    const box = boxBrep(
+      {
+        x: d * out.x - 5 * across.x,
+        y: d * out.y - 5 * across.y,
+        z: 15,
+      },
+      { x: 5 * out.x, y: 5 * out.y, z: 0 },
+      { x: 10 * across.x, y: 10 * across.y, z: 0 },
+      { x: 0, y: 0, z: 10 }
+    )
+    const common = brepBoolean("intersect", bulge, box)!
+    expect(common).not.toBeNull()
+    expect(brepIsClosed(common)).toBe(true)
+    expect(eulerHolds(common)).toBe(true)
+    // The lens: across each height, the circle's segment past the plane.
+    const segment = (z: number) => {
+      const r = R(z)
+      return r > d ? r * r * Math.acos(d / r) - d * Math.sqrt(r * r - d * d) : 0
+    }
+    let lo = 20
+    let hi = 20
+    while (segment(lo - 0.01) > 0) lo -= 0.01
+    while (segment(hi + 0.01) > 0) hi += 0.01
+    const edge = (inside: number, outside: number) => {
+      for (let k = 0; k < 60; k++) {
+        const m = (inside + outside) / 2
+        if (segment(m) > 0) inside = m
+        else outside = m
+      }
+      return inside
+    }
+    const exact = integral(segment, edge(lo, lo - 0.01), edge(hi, hi + 0.01))
+    expect(exact).toBeGreaterThan(5e-7)
+    expect(Math.abs(brepVolume(common) - exact)).toBeLessThan(5e-8)
+  })
+
+  it("finds a thin rod's loop on a ball or a loft wherever it grazes it, exact by an integral of its own", () => {
+    const solid = loft()
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 10)
+    const radius = loftRadius(solid)
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.boolean(),
+          within(0, 2 * Math.PI),
+          within(1e-3, 0.03),
+          within(0.02, 0.3),
+          within(-0.05, 0.05),
+          (onBall, phi, depth, r, lift) => {
+            const R = onBall
+              ? (z: number) => Math.sqrt(Math.max(0, 100 - z * z))
+              : radius
+            const z = onBall ? lift : 20 + lift
+            const d = R(z) + r - depth
+            const rod = rodAt(phi, d, z, r)
+            const other = onBall ? ball : solid
+            const common = brepBoolean("intersect", other, rod)
+            expect(common).not.toBeNull()
+            expect(brepIsClosed(common!)).toBe(true)
+            expect(eulerHolds(common!)).toBe(true)
+            const exact = grazed(R, d, z, r)
+            // A lens a thousandth deep: its faces' fluxes, 10 from the origin,
+            // nearly cancel, so within 5e-8 (a rod of 0.02, 1.4072e-6 where
+            // it is 1.3948e-6); a loop missed would leave nothing.
+            expect(
+              Math.abs(brepVolume(common!) - exact) <= 2e-3 * exact + 5e-8
+            ).toBe(true)
+          }
+        ),
+        { numRuns: 6 }
+      )
+    )
   })
 })

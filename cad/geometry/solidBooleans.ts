@@ -472,6 +472,10 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         return inG === "outside" || (inF === "boundary" && inG === "boundary")
       }
       const meeting = surfacesMeet(f.surface, g.surface, box, tolerance, apart)
+      // The search for loops between the seeds' lines refused: thrown
+      // whatever the faces' samples say, which miss such a loop as the
+      // seeds did (a second reading's finding).
+      if (meeting === "unresolved") throw new SolidBooleanError("unsupported")
       if (meeting === "unsupported") {
         if (facesMayMeet(a, f, b, g, tolerance))
           throw new SolidBooleanError("unsupported")

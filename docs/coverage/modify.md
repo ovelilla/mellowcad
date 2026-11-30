@@ -1440,7 +1440,14 @@ their B-rep's topology unprobed, MPDUMP's plugin blocked by Windows' application
 surfaces, is cut there with a vertex, as ACIS cuts it: a rod of 3 through both poles of a ball of 5
 leaves two edges from pole to pole (i36, i37: 173.8949731 and 349.7038025, V2 E2 F2), a rod through a
 cone's apex one closed edge whose vertex is the apex (i38, i39: 68.7748173 and 193.0245705, V2 E2 F3
-and V3 E3 F3); a rod passing beside a pole is measured exactly too. The curve is ACIS's kind, a non-rational cubic of double knots through points of
+and V3 E3 F3); a rod passing beside a pole is measured exactly too. A loop of the meeting between
+the lines of both surfaces' grids is found from the point where their normals are parallel that it
+surrounds, each cell of the grids the other surface comes within reach of, and whose gradients do
+not all run one way, halved down to a 512th: a rod of 0.05 grazing a loft's waist by a thousandth
+off its grid lines, a loop 0.2 long between rows 1.7 apart (the union came out as if they did not
+touch), or a ball by as little (i56–i61: ACIS unites both, its figures for a loft those of its
+fitted surface, 5864.5993 for the union where the loft and the rod add up to 5864.6205); each lens
+within 5e-8 of an integral of its own. The curve is ACIS's kind, a non-rational cubic of double knots through points of
 the meeting (MPDUMP's NurbCurve3d, 66 control points for i01's loops, 1e-4 off the surfaces); here
 within a quarter of the tolerance, a hundredth beside a plane. Loops that touch where the surfaces
 do are cut there (i26: a cylinder tangent inside another, its figure of eight), and solids touching
@@ -1480,12 +1487,19 @@ part of where their faces overlap and part away (two general sweeps or NURBS tha
 then apart), a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
 2 s) and a ball tangent at a cone's apex to one of its rulings (more than eight points where the
-surfaces touch, taken as a tangency along a curve), each refused as above; a loop of a meeting smaller than a 96th of the
-faces' box, or between two lines of both surfaces' grids of parameters, which the seeds miss;
+surfaces touch, taken as a tangency along a curve: AutoCAD combines it, i52–i55, its intersection
+2.5133, 0.8π exactly, its union and difference 1e-3 off the exact 306.1182119 and 259.2861137),
+each refused as above; a pair whose loops between the grids' lines the search cannot settle —
+Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
+(surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
+running a hair apart without meeting searched for a second where it was a tenth (two coaxial
+lofts 0.01 apart: their difference 3.7 s); a lens a
+ten-thousandth deep or so small, whose faces' fluxes nearly cancel, measured within 1e-7 only (a
+rod grazing a ball so, 1.3e-7 where it is 2.2e-8);
 the time a meeting with a sweep's or a NURBS's face takes, 0.2 to 0.8 s, MASSPROP after it, 0.3 s,
 and a spring of five turns sliced across, 2.4 s and 1.4 s a half's MASSPROP (24 s before the
-7d-2), and Hidden, half a second a view for the tube of s05 united with a box (VSCURRENT's
-Deviations);
+7d-2), and Hidden, a quarter of a second a view for the tube of s05 united with a box (0.53 s
+before the 7d-4; VSCURRENT's Deviations);
 a cylinder lying along a box's face, which unites into the right volume, 1282.7433, but one edge
 and face fewer than ACIS's, which keeps the line they touch along as an edge splitting the face in
 two (regions/p348: V10 E17 F10 there, one shell; V10 E16 F9 here, the cylinder sharing only that

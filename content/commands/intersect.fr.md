@@ -2,7 +2,7 @@
 title: "Commande INTERSECT dans AutoCAD"
 description: "Comment fonctionne INTERSECT (alias IR) d'AutoCAD en français : des solides 3D, ou des régions d'un plan, réduits à ce qu'ils partagent. Essayez-le en ligne."
 figure: "Une boîte et une sphère qui la déborde, intersectées : ce qu'elles partagent est une boule à six faces planes, vue du sud-est."
-sourceHash: "9bd17b964138"
+sourceHash: "eddf7be11a69"
 ---
 
 INTERSECT ne garde que ce que deux solides 3D ou plus ont en commun, ou deux régions ou plus dans un même plan, et efface le reste : une boîte et une sphère qui la déborde laissent une boule aux faces planes. Elle demande des objets jusqu'à Entrée, comme <Command id="UNION" />, et ignore ce qui n'est ni un solide ni une région. Comme dans AutoCAD 2027, un jeu sélectionné avant elle est abandonné et redemandé. Les solides et les régions sont calculés à part, les régions plan par plan.
