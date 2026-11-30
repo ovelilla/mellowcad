@@ -3,7 +3,7 @@ title: "AutoCAD KÖZÖSRÉSZ (INTERSECT) parancs"
 metaTitle: "AutoCAD KÖZÖSRÉSZ: szilárdtestek közös része"
 description: "Az AutoCAD KÖZÖSRÉSZ (INTERSECT, KO) parancsa: két vagy több 3D szilárdtestből vagy egy síkban fekvő lemezekből csak a közös rész marad, a többi törlődik."
 figure: "Egy téglatest és egy belé nyúló gömb közös része: hat sík lappal határolt gömb, délkeletről nézve."
-sourceHash: "3792e96f3f48"
+sourceHash: "79b81ad3aca4"
 ---
 
 A KÖZÖSRÉSZ (INTERSECT) parancs csak azt tartja meg, ami két vagy több 3D szilárdtestben, illetve két vagy több egy síkban fekvő lemezben közös, a többit törli: egy téglatestből és egy belé nyúló gömbből sík lapokkal határolt gömb marad. Az Enter billentyűig kér objektumokat, ahogy az <Command id="UNION" /> parancs, és átugorja, ami sem szilárdtest, sem lemez. Ahogy az AutoCAD 2027-ben, a parancs előtt kijelölt objektumokat elveti, és újra kéri őket. A szilárdtesteket és a lemezeket külön dolgozza fel, a lemezeket síkonként.

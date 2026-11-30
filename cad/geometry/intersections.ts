@@ -932,6 +932,49 @@ function parallelMeets(
   box: Box3,
   tolerance: number
 ): Meeting | null {
+  const found = parallelSections(a, b, box)
+  if (found === null) return null
+  if (found === "unsupported") return found
+  const { sa, sb, origin, axes, da } = found
+  const { meetings, overlaps } = curveMeetings(sa, sb)
+  // Two splines' sections sharing a stretch: the extrusions lie on each
+  // other along it (`partlyLying`), and meet at its ends besides.
+  if (overlaps.length > 0 && (sa.kind !== "spline" || sb.kind !== "spline")) {
+    return "unsupported"
+  }
+  const out: SpaceCurve[] = []
+  for (const s of [
+    ...meetings.map((m) => m.s),
+    ...overlaps.flatMap((o) => [o.s0, o.s1]),
+  ]) {
+    const q = curvePoint(sa, s)
+    const at = add3(origin, add3(scale3(axes.x, q.x), scale3(axes.y, q.y)))
+    if (
+      out.some(
+        (c) => c.kind === "line" && length3(sub3(c.origin, at)) <= tolerance
+      )
+    )
+      continue
+    out.push({ kind: "line", origin: at, direction: da })
+  }
+  return out
+}
+
+/** Two surfaces drawn along one way, and their sections across it; null where they are not so. */
+function parallelSections(
+  a: BrepSurface,
+  b: BrepSurface,
+  box: Box3
+):
+  | {
+      sa: PlanarCurve
+      sb: PlanarCurve
+      origin: Vec3
+      axes: { x: Vec3; y: Vec3 }
+      da: Vec3
+    }
+  | "unsupported"
+  | null {
   const way = (s: BrepSurface) =>
     s.kind === "cylinder" ? s.axis : s.kind === "extrusion" ? s.direction : null
   const da = way(a)
@@ -943,21 +986,36 @@ function parallelMeets(
   const sa = sectionOf(a, frame)
   const sb = sectionOf(b, frame)
   if (!sa || !sb) return "unsupported"
-  const { meetings, overlaps } = curveMeetings(sa, sb)
-  if (overlaps.length > 0) return "unsupported"
-  const out: SpaceCurve[] = []
-  for (const m of meetings) {
-    const q = curvePoint(sa, m.s)
-    const at = add3(origin, add3(scale3(axes.x, q.x), scale3(axes.y, q.y)))
-    if (
-      out.some(
-        (c) => c.kind === "line" && length3(sub3(c.origin, at)) <= tolerance
-      )
-    )
-      continue
-    out.push({ kind: "line", origin: at, direction: da })
-  }
-  return out
+  return { sa, sb, origin, axes, da }
+}
+
+/**
+ * Whether two extrusions the same way, of different splines, lie on each
+ * other along part of them: their sections share a stretch (ssi/i62–i64,
+ * two CV splines through the same first four points, parting at a knot).
+ * The booleans take them as faces lying on each other there, cut where
+ * they part (`parallelMeets`' rulings at the stretch's ends).
+ */
+export function partlyLying(
+  a: BrepSurface,
+  b: BrepSurface,
+  box: Box3,
+  tolerance: number
+): boolean {
+  if (a.kind !== "extrusion" || b.kind !== "extrusion") return false
+  if (a.profile.kind !== "spline" || b.profile.kind !== "spline") return false
+  // Faces whose boxes meet only across the way (two prisms stacked, one's
+  // top edge the other's bottom) touch along an edge: they lie on nothing.
+  const d = a.direction
+  const deep =
+    Math.abs(d.x) * (box.max.x - box.min.x) +
+    Math.abs(d.y) * (box.max.y - box.min.y) +
+    Math.abs(d.z) * (box.max.z - box.min.z)
+  if (!(deep > 10 * tolerance)) return false
+  const found = parallelSections(a, b, box)
+  if (found === null || found === "unsupported") return false
+  if (found.sa.kind !== "spline" || found.sb.kind !== "spline") return false
+  return curveMeetings(found.sa, found.sb).overlaps.length > 0
 }
 
 type Cylinder = Extract<BrepSurface, { kind: "cylinder" }>

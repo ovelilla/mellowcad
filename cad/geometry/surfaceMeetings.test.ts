@@ -391,7 +391,9 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     expect(() => brepBoolean("intersect", cone, ball)).toThrow(
       SolidBooleanError
     )
-    expect(performance.now() - started).toBeLessThan(5000)
+    // WHY 15 s: 0.9 s alone, past 5 s twice under the gate's coverage with
+    // every worker busy (6.5 s and 5.1 s); minutes is what it guards against.
+    expect(performance.now() - started).toBeLessThan(15_000)
   })
 
   it("measures a meeting that runs near a ball's pole exactly (a second reading's finding)", () => {

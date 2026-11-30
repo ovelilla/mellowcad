@@ -2,7 +2,7 @@
 title: "Příkaz SJEDNOCENÍ (UNION) v AutoCADu"
 description: "Jak v AutoCADu sjednotit 3D tělesa nebo oblasti v jedné rovině příkazem SJEDNOCENÍ (UNION, zkratka SJE), co přeskočí a proč chce dva objekty."
 figure: "Dva kvádry, které se překrývají, sjednocené příkazem SJEDNOCENÍ do jednoho tělesa: pohled od jihovýchodu, se skrytými čarami odstraněnými."
-sourceHash: "25bf24b39274"
+sourceHash: "75e1ce6e0014"
 ---
 
 Příkaz SJEDNOCENÍ (UNION) spojí dvě nebo více 3D těles do jednoho tělesa, nebo dvě nebo více oblastí ležících v jedné rovině do jedné oblasti: společná část se počítá jednou a hrany uvnitř zmizí. Ptá se na libovolný počet objektů a Enter je sjednotí. Jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu, a co není těleso ani oblast, se přeskočí. Tělesa a oblasti se sjednocují zvlášť: všechna tělesa do jednoho, oblasti rovinu po rovině.

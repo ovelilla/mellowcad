@@ -4,7 +4,7 @@ metaTitle: "INTERSECT in AutoCAD: keep what solids share"
 description: "How AutoCAD's INTERSECT (IN) works: two or more 3D solids, or regions in one plane, cut down to what they all share, the rest erased. Try it free online."
 figure: "A box and a sphere that overlaps it, intersected: what they share is a ball with six flat faces, seen from the south-east."
 related: ["UNION", "SUBTRACT", "SLICE", "REGION"]
-coverage: "b21862a96edf"
+coverage: "70f8a2749710"
 ---
 
 INTERSECT keeps only what two or more 3D solids have in common, or two or more regions in one plane, and erases the rest: a box and a sphere that overlaps it leave a ball with flat faces. It asks for objects until Enter, as <Command id="UNION" /> does, and passes over what is neither a solid nor a region. As in AutoCAD 2027, a set selected before it is dropped and asked for again. Solids and regions are worked out apart, the regions plane by plane.

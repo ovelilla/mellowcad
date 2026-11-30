@@ -2,7 +2,7 @@ import { Vec3, cross3, dot3, length3, normalize3, scale3, sub3 } from "./Vec3"
 import { BSplineCurve, bsplineBreakpoints, bsplineDomain } from "./nurbs"
 import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
-import { relaxedOnBoth } from "./surfaces"
+import { relaxedOnBoth, sameSurface } from "./surfaces"
 import {
   motionCloses,
   railBreaks,
@@ -1052,13 +1052,16 @@ function cutCrossings(
  * 0.02 grazing the ball, by where it lay round it). Green holds from any
  * height for a loop that does not turn round `u`, and one that does adds the
  * band below (`faceSamples`). Null where `vRef` stays. WHY not an
- * extrusion's: its columns are its height, exact from its base, and from
- * halfway up the side of a prism of a CV spline of twenty points came out
- * 4.6 % short (a second reading's finding; why, not yet found: the 7d-7).
+ * extrusion's or a cone's: their columns are heights, exact from the base or
+ * the apex, and from halfway up the side of a prism of a CV spline of twenty
+ * points came out 4.6 % short (a second reading's finding), a cone's beside
+ * a bar through its apex 1.4e-9 (the gate's seed -143611804); why, not yet
+ * found (the 7d-7).
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
   if (
     region.surface.kind === "extrusion" ||
+    region.surface.kind === "cone" ||
     region.periods.v !== null ||
     region.top !== null ||
     region.cut
@@ -1640,7 +1643,13 @@ function meetingSurface(
   face: BrepFace,
   edge: number
 ): BrepSurface | null {
-  return facesOf(brep, edge).find((f) => f !== face)?.surface ?? null
+  const other = facesOf(brep, edge).find((f) => f !== face)?.surface ?? null
+  // Two faces of one surface left apart across an edge (an extruded
+  // spline's side cut by a box's slanted face where another solid lay on
+  // part of it) have no meeting there to find points on: the edge's own
+  // curve is the measure.
+  if (other && sameSurface(other, face.surface, MODEL_TOLERANCE)) return null
+  return other
 }
 
 /** Each brep's plane edges measured on their meetings, from start to end, by edge. */

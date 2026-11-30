@@ -1461,7 +1461,12 @@ box's top, its footprint a hole in the top (i33: 16300.5499959, V16 E24 F11), tw
 crossing on one plane, their tops and bottoms one face each (i34: 472.1176622, V32 E48 F18); faces of
 two surfaces that are not one but lie on each other where their faces overlap (an extruded spline
 circle and a cylinder) are sorted so too and never merged, the cylinder's face kept where they
-touch and the extrusion's below it, as ACIS keeps them (i35: 1178.0972451, 375π exactly here). A result of nothing says `Null region created - deleted` (es `Región nula creada -
+touch and the extrusion's below it, as ACIS keeps them (i35: 1178.0972451, 375π exactly here); two
+extrusions of splines that share a stretch and part at a knot (i62–i64: CV splines through the same
+first four points, C2 where they part) lie on each other along it and meet along the rulings where
+they part: 4646.875, 3758.3333 and 888.5417 as ACIS (the union is B, the intersection A), exact
+against the splines' own areas; the union keeps a face of each surface with the ruling between them,
+V6 E9 F5, where ACIS keeps B's one face, its top and bottom edges cut where they part (V6 E8 F4). A result of nothing says `Null region created - deleted` (es `Región nula creada -
 eliminada.`, pt-BR `Foi criada uma região nula - excluída`) or `Null solid created - deleted` (es
 `Sólido nulo creado - eliminado`, pt-BR `Foi criado um sólido nulo - excluído`) and erases them
 (b05, b06, s02, s08). One undo step each, one that makes nothing too (b09, s06; regions/p307,
@@ -1485,8 +1490,13 @@ no closed form here, where their faces meet, says AutoCAD's `1 boolean operation
 leaves the solids as they were.
 
 **Missing:** surfaces (no such object here); two faces whose surfaces lie on each other over only
-part of where their faces overlap and part away (two general sweeps or NURBS that run together and
-then apart), a thin sliver between a cut and an edge (about 1 in 1,000
+part of where their faces overlap and part away but extrusions of splines (two general sweeps, NURBS
+or revolutions that run together and then apart), and two such extrusions touching face to face
+along their shared stretch, each on its own side (their union refused; their intersection and
+differences made); two extrusions of splines through the same ends
+that cross between them, refused more often than not (a sweep of them, 12 of 20, none sharing a
+stretch; unprobed in AutoCAD); two faces a hair apart, within ten times the tolerance (two such prisms
+whose tops lie 1e-5 apart), a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
 2 s) and a ball tangent at a cone's apex to one of its rulings (more than eight points where the
 surfaces touch, taken as a tangency along a curve: AutoCAD combines it, i52–i55, its intersection

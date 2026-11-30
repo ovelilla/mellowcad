@@ -4,7 +4,7 @@ metaTitle: "UNION in AutoCAD: join 3D solids and regions"
 description: "How AutoCAD's UNION (UNI) works: 3D solids, or regions in one plane, joined into one object, what it passes over and why it asks for two. Try it free online."
 figure: "Two boxes that overlap, joined into one solid by UNION: seen from the south-east, hidden lines removed."
 related: ["SUBTRACT", "INTERSECT", "REGION", "BOX", "EXTRUDE"]
-coverage: "b21862a96edf"
+coverage: "70f8a2749710"
 ---
 
 UNION joins two or more 3D solids into one solid, or two or more regions that lie in one plane into one region: where they overlap counts once, and the edges inside are gone. It asks for objects, as many as you like, and Enter combines them. As in AutoCAD 2027, a set selected before it is dropped and asked for again, and whatever is neither a solid nor a region is passed over. Solids and regions are combined apart: all the solids into one, the regions plane by plane.

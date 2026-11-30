@@ -600,6 +600,29 @@ export function curveMeetings(
   }
   const overlaps = sharedStretches(a, b)
   if (overlaps !== null) return { meetings: [], overlaps }
+  if (a.kind === "spline" && b.kind === "spline") {
+    const shared = splineStretches(a, b)
+    if (shared !== null) {
+      // Beside a shared stretch the splines part slowly (their contact C2
+      // at a knot: the gap grows as the cube), and Newton finds them
+      // "meeting" a little way past its ends: a meeting the curves keep
+      // together up to from the stretch is that stretch's end.
+      const together = (s: number) =>
+        curveClosest(b, curvePoint(a, s)).distance <= MODEL_TOLERANCE
+      const shares = (s: number) =>
+        shared.some((o) => {
+          if (s >= o.s0 && s <= o.s1) return true
+          const e = s > o.s1 ? o.s1 : o.s0
+          return [0.25, 0.5, 0.75].every((k) => together(e + (s - e) * k))
+        })
+      return {
+        meetings: distinctMeetings(
+          numericMeetings(a, b).filter((m) => !shares(m.s))
+        ),
+        overlaps: shared,
+      }
+    }
+  }
   let meetings: CurveMeeting[]
   if (a.kind === "line" && b.kind === "line") meetings = lineLine(a, b)
   else if (a.kind === "line" && b.kind === "arc") meetings = lineArc(a, b)
@@ -825,6 +848,50 @@ function sharedStretches(
     out.push({ s0: p.s, s1: q.s, t0: p.t, t1: q.t })
   }
   // Only touching where one ends: the meetings find that.
+  return out.length > 0 ? out : null
+}
+
+type Spline = Extract<PlanarCurve, { kind: "spline" }>
+
+/**
+ * The stretches two different splines share. Two polynomial pieces that
+ * coincide over an interval coincide over all of it, so each piece of the
+ * first, cut where the second's knots fall on it, lies wholly on the
+ * second or meets it only in points: three of its points tell which
+ * (ssi/i62: two CV splines through the same first four points, parting at
+ * a knot). Null where they share none.
+ */
+function splineStretches(a: Spline, b: Spline): CurveOverlap[] | null {
+  const along = (c: Spline, k: number) => (k - c.from) / (c.to - c.from)
+  const cuts = [0, 1]
+  for (const k of bsplineBreakpoints(a.curve)) cuts.push(along(a, k))
+  for (const t of [
+    0,
+    1,
+    ...bsplineBreakpoints(b.curve).map((k) => along(b, k)),
+  ]) {
+    if (t < 0 || t > 1) continue
+    const hit = curveClosest(a, curvePoint(b, t))
+    if (hit.distance <= MODEL_TOLERANCE) cuts.push(hit.s)
+  }
+  const stops = cuts
+    .filter((s) => s >= 0 && s <= 1)
+    .sort((x, y) => x - y)
+    .filter((s, i, all) => i === 0 || s - all[i - 1] > 1e-9)
+  const on = (s: number) =>
+    curveClosest(b, curvePoint(a, s)).distance <= MODEL_TOLERANCE
+  const out: CurveOverlap[] = []
+  for (let i = 1; i < stops.length; i++) {
+    const [s0, s1] = [stops[i - 1], stops[i]]
+    if (![0.25, 0.5, 0.75].every((k) => on(s0 + (s1 - s0) * k))) continue
+    const last = out[out.length - 1]
+    const t1 = curveClosest(b, curvePoint(a, s1)).s
+    if (last && Math.abs(last.s1 - s0) <= 1e-9) {
+      out[out.length - 1] = { ...last, s1, t1 }
+    } else {
+      out.push({ s0, s1, t0: curveClosest(b, curvePoint(a, s0)).s, t1 })
+    }
+  }
   return out.length > 0 ? out : null
 }
 

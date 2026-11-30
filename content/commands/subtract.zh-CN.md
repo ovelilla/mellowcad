@@ -3,7 +3,7 @@ title: "AutoCAD SUBTRACT（差集）命令"
 metaTitle: "CAD 差集命令（SUBTRACT）实体与面域相减 SU"
 description: "AutoCAD SUBTRACT（差集，快捷键 SU）怎么用：先选要保留的实体或面域，按 Enter 键，再选要减去的对象，开孔和挖面积都可以。在线免费试用。"
 figure: "用 SUBTRACT 从长方体中减去圆柱体，形成通孔：先拾取长方体，再拾取圆柱体。"
-sourceHash: "78e5f5a1608f"
+sourceHash: "f56713740540"
 ---
 
 SUBTRACT（差集）命令从实体中减去其他三维实体，或从同一平面上的面域中减去其他面域：从长方体中减去圆柱体，得到带通孔的长方体；从正方形中减去圆，得到带孔的正方形。它询问两次。先显示 <Message id="subtractFrom" /> 并询问要保留的对象，直到按 Enter 键为止；再显示 <Message id="subtractWhat" /> 并询问要减去的对象，直到再次按 Enter 键为止。与 AutoCAD 2027 一样，命令前选择的集合会被放弃并重新询问。

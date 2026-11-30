@@ -10,7 +10,12 @@ import {
 } from "./Vec3"
 import { arbitraryAxis } from "./ocs"
 import { sweptCorners } from "./railSweeps"
-import { bsplineDomain, bsplineSegment } from "./nurbs"
+import {
+  BSplineCurve,
+  bsplineBreakpoints,
+  bsplineDomain,
+  bsplineSegment,
+} from "./nurbs"
 import { normalizeAngle } from "./primitives"
 import {
   EdgeTrace,
@@ -43,7 +48,13 @@ import {
   pointInSolid,
   solidBox,
 } from "./brepQueries"
-import { SpaceCurve, onBoth, spaceTrace, surfacesMeet } from "./intersections"
+import {
+  SpaceCurve,
+  onBoth,
+  partlyLying,
+  spaceTrace,
+  surfacesMeet,
+} from "./intersections"
 import { curveSurfaceHits, sameSurface, surfaceLevel } from "./surfaces"
 import {
   Box3,
@@ -203,7 +214,25 @@ function stretchCurve(curve: BrepCurve, a: number, b: number): BrepCurve {
   if (curve.kind !== "spline") return curve
   const { start, end } = bsplineDomain(curve.curve)
   if (a <= start && b >= end) return curve
-  return { kind: "spline", curve: bsplineSegment(curve.curve, a, b) }
+  return { kind: "spline", curve: splineStretch(curve.curve, a, b) }
+}
+
+/**
+ * A spline's stretch from `a` to `b`, an end within rounding of a knot taken
+ * at the knot. WHY: cut at 3.0000000000000004 beside the knot 3 (where two
+ * extruded splines part), the stretch kept a span 4e-16 wide at its end,
+ * its derivative there nonsense, and the walk round a face left that way.
+ */
+function splineStretch(c: BSplineCurve, a: number, b: number): BSplineCurve {
+  const snap = (x: number) => {
+    for (const k of bsplineBreakpoints(c)) {
+      if (Math.abs(x - k) <= 1e-12 * Math.max(1, Math.abs(k))) return k
+    }
+    return x
+  }
+  const [x, y] = [snap(a), snap(b)]
+  // A stretch narrower than that, both ends on one knot, is cut as it is.
+  return x === y ? bsplineSegment(c, a, b) : bsplineSegment(c, x, y)
 }
 
 /** A meeting curve's stretch as an edge's curve. */
@@ -229,7 +258,7 @@ function meetingCurve(c: SpaceCurve, a: number, b: number): BrepCurve {
     case "spline": {
       const { start, end } = bsplineDomain(c.curve)
       if (a <= start && b >= end) return { kind: "spline", curve: c.curve }
-      return { kind: "spline", curve: bsplineSegment(c.curve, a, b) }
+      return { kind: "spline", curve: splineStretch(c.curve, a, b) }
     }
   }
 }
@@ -288,8 +317,10 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   const pool = new Points(tolerance)
   const pieces: Piece[] = []
   const pieceIndex = new Map<string, number[]>()
-  // Two splines between the same ends, each within the tolerance of the
-  // other: one curve marched twice, its points spaced apart.
+  // Two curves between the same ends, each within the tolerance of the
+  // other: one curve marched twice, its points spaced apart, or an edge and
+  // the meeting that runs along it (an extruded spline's, in its own
+  // parameter, and a plane's section of it).
   const sameStretch = (
     made: Piece,
     start: number,
@@ -297,7 +328,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     curve: BrepCurve,
     mid: Vec3
   ): boolean => {
-    if (made.curve.kind !== "spline" || curve.kind !== "spline") return false
+    if (made.curve.kind === "point" || curve.kind === "point") return false
     // A closed one's way round is not told by its ends: left to its mid.
     if (start === end) return false
     const along = (s: number, e: number, c: BrepCurve) =>
@@ -341,6 +372,40 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   ): number => pieceUse(start, end, curve, mid).piece
   const vertexIds = solids.map((s) => s.vertices.map((p) => pool.add(p)))
   const boxes = solids.map((s) => s.faces.map((f) => faceBox(s, f)))
+  // Faces lying on each other along part of them (two extrusions of
+  // splines through the same first points, ssi/i62–i64): where they part,
+  // the rulings their meeting gives; each edge of either face cut there
+  // alone, as along the stretch it lies on the other's surface, which
+  // sampling it reads as crossing it anywhere.
+  const partly = new Map<string, SpaceCurve[]>()
+  const partlyFaces = [new Set<number>(), new Set<number>()]
+  a.faces.forEach((f, fi) => {
+    b.faces.forEach((g, gi) => {
+      const box = overlapOf(boxes[0][fi], boxes[1][gi], tolerance)
+      if (!box || !partlyLying(f.surface, g.surface, box, tolerance)) return
+      const meeting = surfacesMeet(f.surface, g.surface, box, tolerance)
+      if (typeof meeting === "string")
+        throw new SolidBooleanError("unsupported")
+      partly.set(`${fi}:${gi}`, meeting)
+      partlyFaces[0].add(fi)
+      partlyFaces[1].add(gi)
+    })
+  })
+  const partners = (
+    x: 0 | 1,
+    edge: number,
+    gi: number
+  ): SpaceCurve[] | null => {
+    if (!partlyFaces[1 - x].has(gi)) return null
+    for (const [fi, face] of solids[x].faces.entries()) {
+      if (!partlyFaces[x].has(fi)) continue
+      if (!face.loops.some((loop) => loop.some((c) => c.edge === edge)))
+        continue
+      const found = partly.get(x === 0 ? `${fi}:${gi}` : `${gi}:${fi}`)
+      if (found) return found
+    }
+    return null
+  }
 
   // 1. Every edge cut where it pierces the other solid's faces, or crosses
   // the edges of a face it lies on, and where the other's vertices lie on it.
@@ -365,6 +430,16 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
       const cuts: number[] = []
       other.faces.forEach((g, gi) => {
         if (!boxesOverlap(box, boxes[1 - x][gi], tolerance)) return
+        const rulings = partners(x, e, gi)
+        if (rulings) {
+          const near = boxes[1 - x][gi]
+          for (const line of rulings) {
+            cuts.push(
+              ...traceMeetings(trace, spaceTrace(line, near), tolerance)
+            )
+          }
+          return
+        }
         // A segment meets a plane or a quadric in closed form: two crossings
         // closer than the samples apart are not lost.
         const exact =
@@ -476,7 +551,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         same.push([fi, gi])
         return
       }
-      if (facesCoincide(a, f, b, g, box, tolerance)) {
+      const lie = () => {
         same.push([fi, gi])
         for (const [x, y] of [
           [f.surface, g.surface],
@@ -486,6 +561,10 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
           if (set) set.add(y)
           else lying.set(x, new Set([y]))
         }
+      }
+      if (partly.has(`${fi}:${gi}`)) lie()
+      else if (facesCoincide(a, f, b, g, box, tolerance)) {
+        lie()
         return
       }
       // Where the surfaces touch along a curve, the faces may meet only on
@@ -642,7 +721,13 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         for (const c of loop) {
           for (const { piece: index } of edgePieces[1 - x][c.edge]) {
             const piece = pieces[index]
-            if (facePlace(solid, face, piece.mid, tolerance) === "inside") {
+            // Of faces lying on each other only in part, the other's edges
+            // past where they part lie off this surface.
+            if (
+              Math.abs(surfaceLevel(face.surface, piece.mid).value) <=
+                10 * tolerance &&
+              facePlace(solid, face, piece.mid, tolerance) === "inside"
+            ) {
               cuts[x][own].add(index)
             }
           }
@@ -1156,6 +1241,7 @@ function directionsAt(
 ): {
   back: (u: Use) => number
   leaving: (u: Use) => { tangent: number; chord: number }
+  toward: (q: Vec3) => number
 } {
   if (surface.kind !== "plane" && creased(surface)) {
     const uv0 = surfaceParams(surface, p)
@@ -1184,6 +1270,7 @@ function directionsAt(
           tangent: angle(along(u, LEAVING_STEP, false)),
           chord: angle(along(u, 1e-3, false)),
         }),
+        toward: angle,
       }
     }
   }
@@ -1199,7 +1286,49 @@ function directionsAt(
       const { tangent, chord } = leaving(work, u)
       return { tangent: angleIn(tangent), chord: angleIn(chord) }
     },
+    toward: (q) => angleIn(sub3(q, p)),
   }
+}
+
+/** Share of the longer piece the chords that settle a tangent tie run out to. */
+const TIE_STEP = 1e-3
+
+/**
+ * How far round from the way `arrival` came back a piece leaves the vertex
+ * it reaches, measured by points on both as far from it: `TIE_STEP` of the
+ * longer's chord (a sliver's far end where it is shorter: at a hundredth of a
+ * sliver's 1e-5 the angle would be rounding), each found by halving along its
+ * parameter.
+ */
+function chordTurn(
+  work: Brep,
+  at: ReturnType<typeof directionsAt>,
+  arrival: Use,
+  next: Use
+): number {
+  const ends = (u: Use) => {
+    const trace = edgeTrace(work, work.edges[u.piece])
+    const [a, b] = u.reversed ? [trace.t1, trace.t0] : [trace.t0, trace.t1]
+    return { trace, a, b }
+  }
+  const back = ends({ piece: arrival.piece, reversed: !arrival.reversed })
+  const out = ends(next)
+  const p = out.trace.point(out.a)
+  const span = (e: typeof out) =>
+    length3(sub3(e.trace.point(e.b), e.trace.point(e.a)))
+  const d = TIE_STEP * Math.max(span(back), span(out))
+  const reach = (e: typeof out): Vec3 => {
+    let lo = 0
+    let hi = 1
+    for (let k = 0; k < 60; k++) {
+      const m = (lo + hi) / 2
+      const q = e.trace.point(e.a + (e.b - e.a) * m)
+      if (length3(sub3(q, p)) < d) lo = m
+      else hi = m
+    }
+    return e.trace.point(e.a + (e.b - e.a) * ((lo + hi) / 2))
+  }
+  return normalizeAngle(at.toward(reach(out)) - at.toward(reach(back)))
 }
 
 /** The directed pieces walked into closed loops. */
@@ -1251,7 +1380,15 @@ function walked(
         // whether it turns right round to the left or not at all: the chord
         // can.
         const back0 = Math.min(byTangent, 2 * Math.PI - byTangent) <= 1e-6
-        const turn: [number, number] = [back0 ? byChord : byTangent, byChord]
+        // WHY at one distance: two curves tangent there with one curvature
+        // (two splines parting at a knot, C2: ssi/i62) leave by chords that
+        // bend off the tangent alike, and only the chords back along the way
+        // in, as far out, tell which side the other runs on (a face left
+        // whole where the splines' gap was a sliver).
+        const turn: [number, number] = [
+          back0 ? chordTurn(work, at, directed[current], u) : byTangent,
+          byChord,
+        ]
         const better =
           Math.abs(turn[0] - bestTurn[0]) > 1e-9
             ? turn[0] > bestTurn[0]
@@ -1593,6 +1730,12 @@ function placeOf(
     let on: Place | null = null
     for (const g of other.faces) {
       if (!onOne(patch.surface, g.surface)) continue
+      // Lying on each other only in part: this point may be past it.
+      if (
+        !sameSurface(patch.surface, g.surface, tolerance) &&
+        Math.abs(surfaceLevel(g.surface, q).value) > 10 * tolerance
+      )
+        continue
       const place: FacePlace = facePlace(other, g, q, tolerance)
       if (place === "outside") continue
       if (place === "boundary") break

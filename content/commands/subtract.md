@@ -4,7 +4,7 @@ metaTitle: "SUBTRACT in AutoCAD: cut solids and regions"
 description: "How AutoCAD's SUBTRACT (SU) works: the solids or regions to keep, Enter, then those to take away from them, holes and areas included. Try it free online."
 figure: "A cylinder taken out of a box by SUBTRACT, a hole through it: the box picked first, then the cylinder."
 related: ["UNION", "INTERSECT", "REGION", "CYLINDER", "SLICE"]
-coverage: "b21862a96edf"
+coverage: "70f8a2749710"
 ---
 
 SUBTRACT takes 3D solids away from other solids, or regions away from regions in the same plane: a cylinder taken out of a box leaves a hole through it, a circle taken out of a square a square with a hole. It asks twice. First it says <Message id="subtractFrom" /> and asks for the objects to keep, until Enter; then <Message id="subtractWhat" /> and asks for the objects to take away, until Enter again. As in AutoCAD 2027, a set selected before it is dropped and asked for again.

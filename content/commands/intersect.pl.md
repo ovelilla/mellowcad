@@ -2,7 +2,7 @@
 title: "Polecenie ILOCZYN (INTERSECT) w AutoCADzie"
 description: "Jak działa ILOCZYN (INTERSECT) w AutoCADzie: z dwóch lub więcej brył 3D albo regionów w jednej płaszczyźnie zostaje tylko część wspólna, reszta znika."
 figure: "Prostopadłościan i nachodząca na niego kula, przecięte: ich część wspólna to kula z sześcioma płaskimi ścianami, widziana z południowego wschodu."
-sourceHash: "3792e96f3f48"
+sourceHash: "79b81ad3aca4"
 ---
 
 Polecenie ILOCZYN (INTERSECT) zachowuje tylko to, co dwie lub więcej brył 3D albo dwa lub więcej regionów w jednej płaszczyźnie mają wspólne, a resztę wymazuje: prostopadłościan i nachodząca na niego kula zostawiają kulę z płaskimi ścianami. Pyta o obiekty aż do Enter, tak jak polecenie <Command id="UNION" />, i pomija to, co nie jest ani bryłą, ani regionem. Jak w AutoCADzie 2027, zbiór wybrany przed poleceniem jest porzucany i pytanie o obiekty pada ponownie. Bryły i regiony są liczone osobno, regiony płaszczyzna po płaszczyźnie.

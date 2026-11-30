@@ -2,7 +2,7 @@
 title: "Comando INTERSEZIONE (INTERSECT) in AutoCAD"
 description: "Come funziona INTERSEZIONE (INTERSECT, alias IT) di AutoCAD in italiano: due o più solidi 3D, o regioni in un piano, ridotti a ciò che condividono. Provalo."
 figure: "Un parallelepipedo e una sfera che lo sovrappone, intersecati: ciò che condividono è una palla con sei facce piane, vista da sud-est."
-sourceHash: "3792e96f3f48"
+sourceHash: "79b81ad3aca4"
 ---
 
 INTERSEZIONE (INTERSECT in inglese) mantiene solo ciò che due o più solidi 3D hanno in comune, o due o più regioni in un piano, ed elimina il resto: un parallelepipedo e una sfera che lo sovrappone lasciano una palla con facce piane. Chiede oggetti fino a Invio, come fa <Command id="UNION" />, e salta ciò che non è né un solido né una regione. Come in AutoCAD 2027, un insieme selezionato prima viene scartato e richiesto di nuovo. Solidi e regioni sono calcolati separatamente, le regioni piano per piano.
