@@ -12,7 +12,7 @@ import { EdgeTrace } from "./brepCurves"
 import { surfaceFrame } from "./faceDomains"
 import { UV, surfaceParams, surfacePeriods } from "./faceRegions"
 import { bsplineDomain } from "./nurbs"
-import { sweptDomain } from "./railSweeps"
+import { sweptCorners, sweptDomain } from "./railSweeps"
 import { nurbsSurfaceDomain } from "./nurbsSurfaces"
 import type { BrepSurface } from "./solids"
 
@@ -93,6 +93,8 @@ export function surfaceLevel(
       if (ends && (t <= ends.start || t >= ends.end)) {
         return { value: (along < 0 ? -1 : 1) * length3(off), gradient: n }
       }
+      const corner = atCorner(s, s.kind === "extrusion" ? "u" : "v", uv, off)
+      if (corner !== null) return { value: corner, gradient: n }
       return { value: along, gradient: n }
     }
     case "sweep":
@@ -117,9 +119,81 @@ export function surfaceLevel(
       if (past) {
         return { value: (along < 0 ? -1 : 1) * length3(off), gradient: n, uv }
       }
+      const corner = s.kind === "sweep" ? atCorner(s, "u", uv, off) : null
+      if (corner !== null) return { value: corner, gradient: n, uv }
       return { value: along, gradient: n, uv }
     }
   }
+}
+
+/** Share of the profile's domain within which a point's nearest is taken to be a corner of it. */
+const CORNER_NEAR = 1e-6
+
+/** Share of the profile's domain either side of a corner its sides' normals are read at. */
+const CORNER_SIDE = 1e-7
+
+/**
+ * The level of a point whose nearest on the surface is a corner of its
+ * profile (`sweptCorners`), null where it is not: past both sides the offset
+ * lies between their normals, and neither alone tells the side. Their sign
+ * where they agree; where they do not, the side's the point lies over, short
+ * of the corner (the nearer of two), else, outside a corner the surface turns from its normal's side
+ * round (the region against its normal the two sides' meet), inside one it
+ * turns towards. WHY: read by one side's
+ * normal, a point beyond a corner of 135° (where a clamped spline drawn back
+ * to its start meets it) came out inside, and a box there was kept twice.
+ */
+function atCorner(
+  s: Extract<BrepSurface, { kind: "extrusion" | "revolution" | "sweep" }>,
+  along: "u" | "v",
+  uv: UV,
+  off: Vec3
+): number | null {
+  const corners = sweptCorners(s.profile)
+  if (corners.length === 0) return null
+  const [start, end] = sweptDomain(s.profile)
+  const span = end - start
+  const period = surfacePeriods(s)[along]
+  const t = uv[along]
+  const at =
+    period === null ? t : start + ((((t - start) % period) + period) % period)
+  const near = (c: number) =>
+    Math.abs(at - c) <= CORNER_NEAR * span ||
+    (period !== null &&
+      Math.abs(Math.abs(at - c) - period) <= CORNER_NEAR * span)
+  const c = corners.find(near)
+  if (c === undefined) return null
+  const frame = (x: number) => {
+    const w = period === null ? Math.min(end, Math.max(start, x)) : x
+    return along === "u" ? surfaceFrame(s, w, uv.v) : surfaceFrame(s, uv.u, w)
+  }
+  const side = CORNER_SIDE * span
+  const before = frame(c === start && period !== null ? end - side : c - side)
+  const after = frame(c === end && period !== null ? start + side : c + side)
+  const n1 = normalize3(cross3(before.du, before.dv))
+  const n2 = normalize3(cross3(after.du, after.dv))
+  if (!n1 || !n2) return null
+  // Read from the corner, not the foot found, which may lie on either side.
+  const foot =
+    along === "u" ? surfaceFrame(s, at, uv.v) : surfaceFrame(s, uv.u, at)
+  const r = sub3(add3(foot.p, off), frame(c).p)
+  const a = dot3(r, n1)
+  const b = dot3(r, n2)
+  const size = length3(off)
+  if (a > 0 === b > 0) return a > 0 ? size : -size
+  // Over a side, short of the corner, that side's normal tells, the nearer
+  // side's over both: near a sharp tip a point just inside one side has the
+  // other's normal against it.
+  const into = along === "u" ? before.du : before.dv
+  const onward = along === "u" ? after.du : after.dv
+  const overFirst = dot3(r, into) <= 0
+  const overSecond = dot3(r, onward) >= 0
+  if (overFirst && (!overSecond || Math.abs(a) <= Math.abs(b))) {
+    return a > 0 ? size : -size
+  }
+  if (overSecond) return b > 0 ? size : -size
+  const convex = dot3(onward, n1) < 0
+  return convex ? size : -size
 }
 
 /** Whether two surfaces are one, either way round, within `tolerance`. */

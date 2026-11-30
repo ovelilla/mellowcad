@@ -7,6 +7,7 @@ import {
   motionCloses,
   railBreaks,
   railSweepParams,
+  cornerSeeds,
   withMotionMemo,
 } from "./railSweeps"
 import {
@@ -140,8 +141,8 @@ function closestOnProfile(
   }
   const { start, end } = bsplineDomain(c.curve)
   const at = (t: number) => m(sweptCurvePoint(c, t))
-  let t = near
-  if (t === null) {
+  const seeded = () => {
+    let t = start
     let best = Infinity
     for (let k = 0; k <= PROJECTION_SEEDS; k++) {
       const s = start + ((end - start) * k) / PROJECTION_SEEDS
@@ -151,6 +152,7 @@ function closestOnProfile(
         t = s
       }
     }
+    return t
   }
   const place = (x: number) =>
     period === null ? Math.min(end, Math.max(start, x)) : x
@@ -160,35 +162,67 @@ function closestOnProfile(
     const r = sub3(at(wrap(x)), q)
     return dot3(r, r)
   }
-  let u = place(t ?? start)
-  let e = gap(u)
-  for (let step = 0; step < PROJECTION_STEPS; step++) {
-    const w = wrap(u)
-    const r = sub3(at(w), q)
-    const d = lin(sweptCurveDerivative(c, w))
-    const dd = dot3(d, d)
-    if (!(dd > 0)) break
-    let delta = dot3(r, d) / dd
-    if (Math.abs(delta) <= 1e-15 * Math.max(1, Math.abs(end - start))) {
-      u = place(u - delta)
-      break
+  const descend = (from: number): number => {
+    let u = place(from)
+    let e = gap(u)
+    for (let step = 0; step < PROJECTION_STEPS; step++) {
+      const w = wrap(u)
+      const r = sub3(at(w), q)
+      const d = lin(sweptCurveDerivative(c, w))
+      const dd = dot3(d, d)
+      if (!(dd > 0)) break
+      let delta = dot3(r, d) / dd
+      if (Math.abs(delta) <= 1e-15 * Math.max(1, Math.abs(end - start))) {
+        u = place(u - delta)
+        break
+      }
+      // WHY: from a point farther off than the profile's radius of curvature,
+      // Gauss–Newton overshoots the nearest point and hops between the ends
+      // — a swept face's level then flips sign far from it, a false crossing
+      // for `pointInSolid`. A step is halved until it brings the point nearer.
+      let next = place(u - delta)
+      let f = gap(next)
+      for (let k = 0; f > e && k < PROJECTION_HALVINGS; k++) {
+        delta /= 2
+        next = place(u - delta)
+        f = gap(next)
+      }
+      if (f > e) break
+      u = next
+      e = f
     }
-    // WHY: from a point farther off than the profile's radius of curvature,
-    // Gauss–Newton overshoots the nearest point and hops between the ends
-    // — a swept face's level then flips sign far from it, a false crossing
-    // for `pointInSolid`. A step is halved until it brings the point nearer.
-    let next = place(u - delta)
-    let f = gap(next)
-    for (let k = 0; f > e && k < PROJECTION_HALVINGS; k++) {
-      delta /= 2
-      next = place(u - delta)
-      f = gap(next)
-    }
-    if (f > e) break
-    u = next
-    e = f
+    return u
   }
-  return u
+  const u = descend(near === null ? seeded() : near)
+  // WHY: past a corner of the profile (where a clamped spline closes on
+  // itself; JOIN's corners inside are faces apart, `splitAtCorners`) the
+  // point lies on the other branch, and Gauss–Newton from this side stops
+  // where that branch is nearest to it: an edge followed through the corner
+  // was read back along the wrong piece and the side of an extruded JOIN
+  // came out negative (−1252.78 for 3758.33). The samples at the corner tie,
+  // and the first took a point inside a prism of a spline drawn back to its
+  // start for one outside it. A point the descent does not reach is looked
+  // for from either side of each corner too, and the nearest answer kept.
+  const seeds = cornerSeeds(c)
+  if (seeds.length === 0) return u
+  const reach =
+    1e-9 *
+    c.curve.controlPoints.reduce(
+      (m, p) => Math.max(m, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)),
+      1
+    )
+  let best = u
+  let least = gap(u)
+  if (least <= reach * reach) return u
+  for (const seed of seeds) {
+    const other = descend(seed)
+    const g = gap(other)
+    if (g < least) {
+      best = other
+      least = g
+    }
+  }
+  return best
 }
 
 /** A revolution's profile lies in one half-plane off its axis: the way out to it. */

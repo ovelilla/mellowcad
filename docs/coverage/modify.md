@@ -1571,7 +1571,10 @@ twisted a quarter turn into 63.8053310 and 36.5946690, the exact sweep's (i47; M
 36.5905, ACIS's fitted surface, whole 100.3505 where the exact is 100.4). A swept edge cut runs its stretch of the trajectory; a
 plane's cap closed by marched curves is measured to their exact corners. A closed
 spline's prism sliced askew halves into its own volumes, a CV spline's (ssi/i41: 308.2674276 and
-307.6492391, MPDUMP's) and a periodic one's (i42: two of 333.0435148).
+307.6492391, MPDUMP's) and a periodic one's (i42: two of 333.0435148); a clamped one's through the
+corner where it closes, the JOIN of a CV spline and a line's (i69: 155.9901574 below, by integral;
+MASSPROP 155.8884 and 3602.3327, ACIS's halves 0.11 short of its whole) and a CV spline drawn back
+to its start (i72: 385.3066632; MASSPROP 385.3059).
 `'ZOOM` and `'ORTHOMODE` run at its prompts (p168, p169); `'SLICE` is refused (p105). One undo step,
 `SLICE`, also for REDO and `UNDO 2` (s13, p170). Its rail slot is beside UNION's, as in the Solid
 Editing panel.

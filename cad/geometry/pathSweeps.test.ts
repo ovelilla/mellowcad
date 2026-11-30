@@ -1,5 +1,5 @@
 import fc from "fast-check"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import { eulerHolds } from "../../test/breps"
 import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
@@ -18,6 +18,11 @@ import {
   profileMoved,
   sweepPlacement,
 } from "./pathSweeps"
+
+// WHY: its properties sweep and unite solids in every run, under the limit
+// of their own (SOLIDS_TIME_LIMIT); under the gate's coverage one took past
+// the default 30 s, which cut it before that limit could report its seed.
+vi.setConfig({ testTimeout: 90_000 })
 
 const Z: Vec3 = { x: 0, y: 0, z: 1 }
 const level = arbitraryAxis(Z)!

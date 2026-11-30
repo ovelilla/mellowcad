@@ -16,6 +16,7 @@ import {
   bsplinePoint,
   bsplineReversed,
   bsplineSegment,
+  bsplineTurnsAt,
 } from "./nurbs"
 import {
   MODEL_TOLERANCE,
@@ -416,7 +417,66 @@ function mergedProfile(profile: PlanarProfile): PlanarProfile {
   }
 }
 
-function mergedLoop(loop: RegionLoop): RegionLoop {
+/**
+ * A spline's stretch cut where it turns a corner — a knot inside it as many
+ * times as its degree, the tangents either side apart (where JOIN met its
+ * pieces) —, each piece a spline of its own, or a segment where its control
+ * points lie on one line: ACIS's faces are smooth, and a JOIN of a CV spline
+ * and a line extrudes into a face of each, the line's a plane (ssi/i73:
+ * EXPLODE leaves two regions, a surface and a region). A corner where a
+ * closed spline meets its own start stays the seam of its one face (i74).
+ */
+function splitAtCorners(c: PlanarCurve): PlanarCurve[] {
+  if (c.kind !== "spline") return [c]
+  const { curve, from, to } = c
+  const lo = Math.min(from, to)
+  const hi = Math.max(from, to)
+  const cuts: number[] = []
+  for (const k of new Set(curve.knots)) {
+    if (k > lo && k < hi && bsplineTurnsAt(curve, k)) cuts.push(k)
+  }
+  if (cuts.length === 0) return [c]
+  const ends = [lo, ...cuts.sort((x, y) => x - y), hi]
+  const pieces: PlanarCurve[] = []
+  for (let i = 1; i < ends.length; i++) {
+    const piece = bsplineSegment(curve, ends[i - 1], ends[i])
+    const ps = piece.controlPoints
+    const first = ps[0]
+    const last = ps[ps.length - 1]
+    const along = sub3(last, first)
+    const size = length3(along)
+    const straight =
+      size > MODEL_TOLERANCE &&
+      ps.every(
+        (p) =>
+          length3(cross3(sub3(p, first), along)) <= MODEL_TOLERANCE * size &&
+          dot3(sub3(p, first), along) >= -MODEL_TOLERANCE * size &&
+          dot3(sub3(p, first), along) <= (size + MODEL_TOLERANCE) * size
+      )
+    pieces.push(
+      straight
+        ? {
+            kind: "line",
+            start: { x: first.x, y: first.y },
+            end: { x: last.x, y: last.y },
+          }
+        : { kind: "spline", curve: piece, from: ends[i - 1], to: ends[i] }
+    )
+  }
+  if (to >= from) return pieces
+  return pieces
+    .reverse()
+    .map((q) =>
+      q.kind === "line"
+        ? { kind: "line", start: q.end, end: q.start }
+        : q.kind === "spline"
+          ? { ...q, from: q.to, to: q.from }
+          : q
+    )
+}
+
+function mergedLoop(given: RegionLoop): RegionLoop {
+  const loop = given.flatMap(splitAtCorners)
   const out: PlanarCurve[] = []
   for (const c of loop) {
     const joined = out.length > 0 ? curvesJoined(out[out.length - 1], c) : null
@@ -429,7 +489,9 @@ function mergedLoop(loop: RegionLoop): RegionLoop {
     out[out.length - 1] = joined
     out.shift()
   }
-  return out.length === loop.length ? loop : out
+  return out.length === given.length && loop.length === given.length
+    ? given
+    : out
 }
 
 /** `a` and the `b` that follows it as one curve, when they lie on one line, circle or ellipse running on. */

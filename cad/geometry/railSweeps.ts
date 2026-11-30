@@ -15,6 +15,7 @@ import {
   bsplineDifferentials,
   bsplineDomain,
   bsplinePoint,
+  bsplineTurnsAt,
 } from "./nurbs"
 import type { Brep, RailCurve, SweepMotion, SweptCurve } from "./solids"
 import { gaussRule } from "./quadrature"
@@ -649,6 +650,64 @@ export function trajectoryCurve(
   return { degree: 3, knots, controlPoints }
 }
 
+const cornered = new WeakMap<SweptCurve, readonly number[]>()
+
+/**
+ * Where a profile turns a corner, in order: a spline's knot inside its
+ * domain where it does (`bsplineTurnsAt`: where JOIN met its pieces), and both
+ * ends of one that closes on itself at an angle (a clamped spline drawn back
+ * to its start). Empty for a smooth one. Past a corner a point's parameter
+ * is not found by descent from a near one alone (`cornerSeeds`).
+ */
+export function sweptCorners(c: SweptCurve): readonly number[] {
+  if (c.kind === "ellipse") return []
+  const found = cornered.get(c)
+  if (found) return found
+  const [start, end] = sweptDomain(c)
+  const corners = bsplineBreakpoints(c.curve)
+    .slice(1, -1)
+    .filter((k) => bsplineTurnsAt(c.curve, k))
+  const size = c.curve.controlPoints.reduce(
+    (m, p) => Math.max(m, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)),
+    1
+  )
+  const closes =
+    length3(sub3(sweptPoint(c, start), sweptPoint(c, end))) <= 1e-9 * size
+  const a = normalize3(sweptFirst(c, start))
+  const b = normalize3(sweptFirst(c, end))
+  const out =
+    closes && (!a || !b || dot3(a, b) < 1 - 1e-9)
+      ? [start, ...corners, end]
+      : corners
+  cornered.set(c, out)
+  return out
+}
+
+/** Share of the profile's domain a seed is set off a corner by, to start on that side of it. */
+const CORNER_OFFSET = 1e-7
+
+/**
+ * Parameters just either side of each of the profile's corners (`sweptCorners`),
+ * within its domain: where descent starts to reach a point on the far branch
+ * of one. WHY: at the corner itself both branches are as near, and descent
+ * from there runs along whichever the derivative there belongs to.
+ */
+export function cornerSeeds(c: SweptCurve): readonly number[] {
+  const found = seeds.get(c)
+  if (found) return found
+  const [start, end] = sweptDomain(c)
+  const d = CORNER_OFFSET * (end - start)
+  const out: number[] = []
+  for (const k of sweptCorners(c)) {
+    if (k - d > start) out.push(k - d)
+    if (k + d < end) out.push(k + d)
+  }
+  seeds.set(c, out)
+  return out
+}
+
+const seeds = new WeakMap<SweptCurve, readonly number[]>()
+
 /** The profile's whole parameter range: an ellipse's turn, a spline's domain. */
 export function sweptDomain(c: SweptCurve): readonly [number, number] {
   if (c.kind === "ellipse") return [0, 2 * Math.PI]
@@ -667,6 +726,7 @@ function railPatch(profile: SweptCurve, m: SweepMotion): SurfacePatch {
     v: m.range,
     uBreaks: u,
     vBreaks: railBreaks(m.rail, m.range[0], m.range[1]),
+    corners: cornerSeeds(profile),
   }
   patches.set(profile, { motion: m, patch })
   return patch

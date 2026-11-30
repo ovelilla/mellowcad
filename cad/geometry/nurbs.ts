@@ -857,6 +857,27 @@ export function bsplineSegment(
 }
 
 /**
+ * Whether the curve turns a corner at the knot `k` inside its domain: `k`
+ * stands as often as its degree and the tangents either side, read off the
+ * control points of the pieces it parts, are apart (where JOIN met a CV
+ * spline and a line). A knot that often where the curve runs on smooth (a
+ * NURBS arc's quarters, pieces joined tangent) is none.
+ */
+export function bsplineTurnsAt(curve: BSplineCurve, k: number): boolean {
+  if (knotMultiplicity(curve.knots, k) < curve.degree) return false
+  const { start, end } = bsplineDomain(curve)
+  const before = bsplineSegment(curve, start, k).controlPoints
+  const after = bsplineSegment(curve, k, end).controlPoints
+  const unit = (v: Vec3) => {
+    const size = length3(v)
+    return size > 0 ? scale3(v, 1 / size) : null
+  }
+  const a = unit(sub3(before[before.length - 1], before[before.length - 2]))
+  const b = unit(sub3(after[1], after[0]))
+  return !a || !b || a.x * b.x + a.y * b.y + a.z * b.z < 1 - 1e-9
+}
+
+/**
  * The same clamped curve raised to `degree` (Piegl & Tiller A5.9), a rational
  * one in its homogeneous form: each knot stands once more for each degree
  * gained, as AutoCAD raises a piece JOIN joins to a spline of a higher one

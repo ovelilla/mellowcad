@@ -2125,8 +2125,13 @@ x08: a hole's wall before its outline's), collinear segments and arcs of one cir
 merged into one (p330: 6 faces, 12 edges, 8 vertices; a run across the loop's start joins its last
 curve, **unverified**) — a plane for a segment, a cylinder for an arc (its seam at the arc's start), a cone when
 tapered, an elliptical cylinder for an elliptical arc, an extrusion of a spline (a closed one with
-its seam ruling) or, slanted, of the curve —, the top and the bottom; its volume and MASSPROP exact
-(x01's frustum `467.7253`, x04's fit spline `515.8584`). Its isolines rule a whole curved side every
+its seam ruling) or, slanted, of the curve —, the top and the bottom; a spline that turns a corner
+inside (a knot as many times as its degree, where JOIN met a CV spline and a line) a face of each
+piece, a straight one a plane (ssi/i73: EXPLODE leaves two regions, a surface and a region; one
+drawn back to its start keeps one face, its seam at the corner, i74; REVOLVE's and SWEEP's are
+split alike, **unverified**); its volume and MASSPROP exact
+(x01's frustum `467.7253`, x04's fit spline `515.8584`; the JOIN of ssi/i65 `3758.3333`; a CV spline
+drawn back to its start, i66, `3338.8889`). Its isolines rule a whole curved side every
 360/ISOLINES degrees from its seam (d01), an arc's as BOX's partial turn (sweeps/d01: a half disc
 at 4 two at ±30°), a spline's side in ISOLINES − 3 parts each way, rulings along it and profiles
 across (sweeps/d03). LIST:
@@ -2205,7 +2210,8 @@ whole turn, a sphere or doughnut turned whole no edge at all (r06), a revolution
 profile as a seam and the circle the seam's end traces, a vertex there (r04: the ellipse and a
 circle r55 at 55,0,0; p308: the spline and three circles). Volume and MASSPROP exact (r01's `8246.6807`, r02's
 doughnut, r03's sphere wedge, r06's cylinder round a cone; r04's ellipse to the eleventh digit,
-where AutoCAD's own sum strays; p248's region with a hole). Its isolines every 360/ISOLINES degrees
+where AutoCAD's own sum strays; p248's region with a hole; ssi/i67's JOIN of a CV spline and a line,
+`33908.0074`, and a quarter of it, i71). Its isolines every 360/ISOLINES degrees
 from the profile (i3, i5), short of a turn as BOX's partial face (sweeps/d01, d02), a sphere's and
 a torus' parallels as theirs, a revolution's (a spline's or an ellipse's) ISOLINES − 3 parts each
 way, its seam drawn (d02). LIST: `Solid type = Revolve`, `      Start angle: 30`, `Angle of
@@ -2362,7 +2368,8 @@ Along a 3D polyline its legs run as a planar polyline's, extruded and mitred, th
 each corner round the corner's normal (s79: the end face to 10⁻⁴, 564.2882). Along a spline, an
 ellipse or an elliptical arc, a chain of segments and arcs tangent to each other, or with a Scale or
 a Twist, the profile is carried by the general sweep (`geometry/railSweeps.ts`), exact where ACIS
-fits NurbSurfaces: its frame turns round the path's plane, and along a curve in space it is
+fits NurbSurfaces (ssi/i70: a JOIN of a CV spline and a line along a CV spline, its centroid on the
+path, `58313.8574`, the area times the path's length): its frame turns round the path's plane, and along a curve in space it is
 rotation-minimizing (s83: the end face within 10⁻⁴; s87: a circle's volume its area times the
 length, 1043.9232), the start's rule above read with the tangent in space too (s83). Scale and
 Twist run linearly in the path's own parameter — a spline's knots, an ellipse's angle (s91's CV

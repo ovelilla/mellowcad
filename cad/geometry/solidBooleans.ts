@@ -9,6 +9,7 @@ import {
   sub3,
 } from "./Vec3"
 import { arbitraryAxis } from "./ocs"
+import { sweptCorners } from "./railSweeps"
 import { bsplineDomain, bsplineSegment } from "./nurbs"
 import { normalizeAngle } from "./primitives"
 import {
@@ -1072,6 +1073,83 @@ function normalAt(
   return scale3(n, sense)
 }
 
+/**
+ * Whether a face's surface folds along a line of it (its profile's corner):
+ * there no one tangent plane orders the edges leaving a point.
+ */
+function creased(s: BrepSurface): boolean {
+  return (
+    (s.kind === "extrusion" || s.kind === "sweep" || s.kind === "revolution") &&
+    sweptCorners(s.profile).length > 0
+  )
+}
+
+/** Share of a piece's parameter range a step along it is read over, for the way it leaves a point. */
+const LEAVING_STEP = 1e-6
+
+/**
+ * The angles about the face's outward normal at which pieces leave `p`
+ * (their tangent and a chord a little along them) and at which one arrives
+ * (back along it). On a creased surface they are read in its parameters, as
+ * the domain runs. WHY: across a fold of 135° (where a JOIN of a spline and
+ * a line closes, extruded) the two branches of a cut leave the fold's point
+ * the same way in either side's tangent plane, and the walk took the far
+ * one, leaving the loops open (SLICE refused ssi/i69).
+ */
+function directionsAt(
+  work: Brep,
+  surface: BrepSurface,
+  domain: FaceDomain | undefined,
+  p: Vec3
+): {
+  back: (u: Use) => number
+  leaving: (u: Use) => { tangent: number; chord: number }
+} {
+  if (surface.kind !== "plane" && creased(surface)) {
+    const uv0 = surfaceParams(surface, p)
+    const { du, dv } = surfaceFrame(surface, uv0.u, uv0.v)
+    if (normalize3(cross3(du, dv))) {
+      const sense =
+        domain &&
+        Math.sign(domain.u[1] - domain.u[0]) *
+          Math.sign(domain.v[1] - domain.v[0]) <
+          0
+          ? -1
+          : 1
+      const angle = (q: Vec3) => {
+        const uv = surfaceParams(surface, q, uv0)
+        return Math.atan2(sense * (uv.v - uv0.v), uv.u - uv0.u)
+      }
+      const along = (u: Use, share: number, fromEnd: boolean) => {
+        const trace = edgeTrace(work, work.edges[u.piece])
+        const [a, b] =
+          u.reversed !== fromEnd ? [trace.t1, trace.t0] : [trace.t0, trace.t1]
+        return trace.point(a + (b - a) * share)
+      }
+      return {
+        back: (u) => angle(along(u, LEAVING_STEP, true)),
+        leaving: (u) => ({
+          tangent: angle(along(u, LEAVING_STEP, false)),
+          chord: angle(along(u, 1e-3, false)),
+        }),
+      }
+    }
+  }
+  const n = normalAt(surface, domain, p)
+  const ref = arbitraryAxis(n)!.x
+  const angleIn = (d: Vec3) => {
+    const flat = sub3(d, scale3(n, dot3(d, n)))
+    return Math.atan2(dot3(n, cross3(ref, flat)), dot3(ref, flat))
+  }
+  return {
+    back: (u) => angleIn(scale3(arriving(work, u), -1)),
+    leaving: (u) => {
+      const { tangent, chord } = leaving(work, u)
+      return { tangent: angleIn(tangent), chord: angleIn(chord) }
+    },
+  }
+}
+
 /** The directed pieces walked into closed loops. */
 function walked(
   work: Brep,
@@ -1087,10 +1165,6 @@ function walked(
     else out.set(s, [i])
   })
   const used = directed.map(() => false)
-  const angleIn = (n: Vec3, ref: Vec3, d: Vec3) => {
-    const flat = sub3(d, scale3(n, dot3(d, n)))
-    return Math.atan2(dot3(n, cross3(ref, flat)), dot3(ref, flat))
-  }
   const loops: Use[][] = []
   for (let start = 0; start < directed.length; start++) {
     if (used[start]) continue
@@ -1105,14 +1179,8 @@ function walked(
         closed = true
         break
       }
-      const p = work.vertices[end]
-      const n = normalAt(face.surface, domain, p)
-      const ref = arbitraryAxis(n)!.x
-      const back = angleIn(
-        n,
-        ref,
-        scale3(arriving(work, directed[current]), -1)
-      )
+      const at = directionsAt(work, face.surface, domain, work.vertices[end])
+      const back = at.back(directed[current])
       let best = -1
       let bestTurn: [number, number] = [-1, -1]
       for (const next of out.get(end) ?? []) {
@@ -1123,9 +1191,9 @@ function walked(
           (out.get(end)?.length ?? 0) > 1
         )
           continue
-        const { tangent, chord } = leaving(work, u)
-        const byTangent = normalizeAngle(angleIn(n, ref, tangent) - back)
-        const byChord = normalizeAngle(angleIn(n, ref, chord) - back)
+        const { tangent, chord } = at.leaving(u)
+        const byTangent = normalizeAngle(tangent - back)
+        const byChord = normalizeAngle(chord - back)
         // Leaving back along the way it came (a cut tangent to the edge it
         // ends on, ssi/i32's arc on the box's side) the tangent cannot say
         // whether it turns right round to the left or not at all: the chord

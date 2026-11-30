@@ -14,6 +14,11 @@ export interface SurfacePatch {
   /** Where each parameter's smooth pieces meet, its ends included, in order. */
   readonly uBreaks: readonly number[]
   readonly vBreaks: readonly number[]
+  /**
+   * Values of `u` just either side of where it turns a corner (`cornerSeeds`):
+   * descent from a near point may stop on the wrong side of one.
+   */
+  readonly corners?: readonly number[]
 }
 
 /** A parameter's period where the surface closes on itself that way, else null. */
@@ -113,65 +118,83 @@ export function patchParams(
     const r = sub3(patch.frame(u, v).p, q)
     return dot3(r, r)
   }
-  let u: number
-  let v: number
-  if (near) {
-    u = placeU(near.u)
-    v = placeV(near.v)
-  } else {
+  const seeded = (): [number, number] => {
     const grid = seedGrid(key, tag, patch)
     let best = Infinity
-    u = u0
-    v = v0
+    let at: [number, number] = [u0, v0]
     for (let k = 0; k < grid.points.length; k++) {
       const r = sub3(grid.points[k], q)
       const d = dot3(r, r)
       if (d < best) {
         best = d
-        u = grid.uv[k][0]
-        v = grid.uv[k][1]
+        at = [grid.uv[k][0], grid.uv[k][1]]
       }
     }
+    return at
   }
-  let e = gap(u, v)
-  for (let step = 0; step < PARAM_STEPS; step++) {
-    const { p, du, dv } = patch.frame(u, v)
-    const r = sub3(p, q)
-    const uu = dot3(du, du)
-    const uv = dot3(du, dv)
-    const vv = dot3(dv, dv)
-    const det = uu * vv - uv * uv
-    if (!(Math.abs(det) > 1e-300)) break
-    const ru = dot3(r, du)
-    const rv = dot3(r, dv)
-    let su = (ru * vv - rv * uv) / det
-    let sv = (uu * rv - uv * ru) / det
-    // Converged: a step this short moves the point by rounding alone, and
-    // halving it until it does better costs a frame each time.
-    if (
-      length3(add3(scale3(du, su), scale3(dv, sv))) <=
-      1e-13 * (1 + length3(p))
-    ) {
-      break
+  const descend = (u: number, v: number): { u: number; v: number } => {
+    let e = gap(u, v)
+    for (let step = 0; step < PARAM_STEPS; step++) {
+      const { p, du, dv } = patch.frame(u, v)
+      const r = sub3(p, q)
+      const uu = dot3(du, du)
+      const uv = dot3(du, dv)
+      const vv = dot3(dv, dv)
+      const det = uu * vv - uv * uv
+      if (!(Math.abs(det) > 1e-300)) break
+      const ru = dot3(r, du)
+      const rv = dot3(r, dv)
+      let su = (ru * vv - rv * uv) / det
+      let sv = (uu * rv - uv * ru) / det
+      // Converged: a step this short moves the point by rounding alone, and
+      // halving it until it does better costs a frame each time.
+      if (
+        length3(add3(scale3(du, su), scale3(dv, sv))) <=
+        1e-13 * (1 + length3(p))
+      ) {
+        break
+      }
+      let nu = placeU(u - su)
+      let nv = placeV(v - sv)
+      let f = gap(nu, nv)
+      for (let k = 0; f > e && k < PARAM_HALVINGS; k++) {
+        su /= 2
+        sv /= 2
+        nu = placeU(u - su)
+        nv = placeV(v - sv)
+        f = gap(nu, nv)
+      }
+      if (f > e) break
+      const moved = Math.abs(nu - u) + Math.abs(nv - v)
+      u = nu
+      v = nv
+      e = f
+      if (moved <= 1e-15 * (1 + Math.abs(u) + Math.abs(v))) break
     }
-    let nu = placeU(u - su)
-    let nv = placeV(v - sv)
-    let f = gap(nu, nv)
-    for (let k = 0; f > e && k < PARAM_HALVINGS; k++) {
-      su /= 2
-      sv /= 2
-      nu = placeU(u - su)
-      nv = placeV(v - sv)
-      f = gap(nu, nv)
-    }
-    if (f > e) break
-    const moved = Math.abs(nu - u) + Math.abs(nv - v)
-    u = nu
-    v = nv
-    e = f
-    if (moved <= 1e-15 * (1 + Math.abs(u) + Math.abs(v))) break
+    return { u, v }
   }
-  return { u, v }
+  const found = near
+    ? descend(placeU(near.u), placeV(near.v))
+    : descend(...seeded())
+  // WHY: past a corner of the profile (where a clamped spline closes on
+  // itself) the point lies on the other branch, and descent from this side
+  // stops where that branch is nearest to it (`closestOnProfile`'s,
+  // faceRegions.ts).
+  const reach = 1e-9 * (1 + length3(q))
+  if (!patch.corners?.length || gap(found.u, found.v) <= reach * reach) {
+    return found
+  }
+  let best = found
+  let least = gap(found.u, found.v)
+  for (const [u, v] of patch.corners.map((u) => [u, found.v] as const)) {
+    const other = descend(u, v)
+    const g = gap(other.u, other.v)
+    if (g < least) {
+      best = other
+      least = g
+    }
+  }
+  return best
 }
 
 /** Samples a parameter whose surface runs in one piece is searched at for where a world coordinate is greatest. */
