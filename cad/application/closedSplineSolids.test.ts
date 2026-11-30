@@ -171,6 +171,23 @@ function underPlane(
 describe("a JOIN of a CV spline and a line, as a solid (ssi/i65–i71)", () => {
   const area = regionOf(TOP).area
 
+  it("extrudes one of twenty points to the area times the height (a second reading's finding)", () => {
+    // WHY: its side measured from halfway up, as the 7d-6's first fix had
+    // every surface's loops, came out 4447.34 for 4662.90.
+    const n = 20
+    const ys = Array.from({ length: n }, (_, i) =>
+      i === 0 || i === n - 1 ? 0 : 10 + 5 * Math.sin(i)
+    )
+    const cad = createHarness({})
+    const points = ys.map((y, i) => `${(50 * i) / (n - 1)},${y}`)
+    answer(cad, "SPLINE", "_M", "_CV", ...points, "", "LINE", "50,0", "0,0")
+    answer(cad, "", "ZOOM", "_E", "JOIN", "_ALL", "")
+    const area = regionOf(profileCurve(cad)).area
+    answer(cad, "EXTRUDE", "_ALL", "", "10")
+    expect(only(cad)).toBeCloseTo(area * 10, 8)
+    expect(area * 10).toBeCloseTo(4662.9046, 3)
+  })
+
   it("extrudes it, and its region, to the area times the height (i65)", () => {
     // MASSPROP 3758.3333. WHY: −1252.78 before, the side face followed
     // back along the line through the corner where the spline meets it.
