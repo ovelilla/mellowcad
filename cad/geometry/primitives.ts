@@ -677,18 +677,29 @@ const BISECTIONS = 60
  * sign, each sign change bisected to full precision: where a curve with no
  * closed-form intersection (an ellipse with a circle) crosses an edge given
  * implicitly. A touch that does not change sign is missed, and so are two
- * crossings within one of the `samples` steps.
+ * crossings within one of the `samples` steps. `settled`, when given, may say
+ * of the samples from `i` on that up to `to` they all have one sign, none
+ * zero: they are passed unread, as they would change nothing.
  */
 export function signChanges(
   f: (t: number) => number,
   start: number,
   sweep: number,
-  samples: number
+  samples: number,
+  settled?: (i: number) => { readonly to: number; readonly sign: number } | null
 ): number[] {
   const roots: number[] = []
   let t0 = start
   let f0 = f(t0)
   for (let i = 1; i <= samples; i++) {
+    const run = settled?.(i - 1)
+    if (run && run.sign === Math.sign(f0) && run.to > i - 1) {
+      // Only the sign of `f0` is read from here on.
+      i = run.to
+      t0 = start + (sweep * i) / samples
+      f0 = run.sign
+      continue
+    }
     const t1 = start + (sweep * i) / samples
     const f1 = f(t1)
     if (f0 === 0) {

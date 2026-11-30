@@ -236,9 +236,21 @@ export function nurbsSurfaceLineHits(
   from: number,
   to: number,
   tolerance: number,
-  periods: PatchPeriods
+  periods: PatchPeriods,
+  params?: { u: number; v: number }[]
 ): number[] {
-  return patchLineHits(nurbsPatch(s), s, s, o, w, from, to, tolerance, periods)
+  return patchLineHits(
+    nurbsPatch(s),
+    s,
+    s,
+    o,
+    w,
+    from,
+    to,
+    tolerance,
+    periods,
+    params
+  )
 }
 
 /** A direction's period: its domain's length where its first and last rows of points coincide, else null. */

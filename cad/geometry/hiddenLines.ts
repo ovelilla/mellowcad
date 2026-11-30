@@ -610,7 +610,8 @@ function rayHits(
   from: number,
   to: number,
   brep: Brep,
-  face: BrepFace
+  face: BrepFace,
+  params?: UV[]
 ): number[] {
   const s = face.surface
   const within = (t: number) => t >= from && t <= to
@@ -629,7 +630,8 @@ function rayHits(
         from,
         to,
         MODEL_TOLERANCE,
-        surfacePeriods(s)
+        surfacePeriods(s),
+        params
       )
     case "nurbs":
       return nurbsSurfaceLineHits(
@@ -639,7 +641,8 @@ function rayHits(
         from,
         to,
         MODEL_TOLERANCE,
-        surfacePeriods(s)
+        surfacePeriods(s),
+        params
       )
     case "torus": {
       // Sampled where the ray is in the face's box, not along all of it.
@@ -660,6 +663,19 @@ function rayHits(
     case "revolution":
       return revolutionHits(o, w, s).filter(within)
   }
+}
+
+/** How dear a ray against each kind of surface is, as {@link hidden} tries them. */
+const RAY_COST: Record<BrepFace["surface"]["kind"], number> = {
+  plane: 0,
+  cylinder: 1,
+  cone: 1,
+  sphere: 1,
+  extrusion: 2,
+  revolution: 2,
+  torus: 3,
+  sweep: 4,
+  nurbs: 4,
 }
 
 /** Samples along a ray's stretch over a torus' box, or along a profile. */
@@ -801,14 +817,21 @@ function hidden(
     if (sh.near <= depth + gap) continue
     if (a < sh.min[0] - margin || a > sh.max[0] + margin) continue
     if (b < sh.min[1] - margin || b > sh.max[1] + margin) continue
-    for (const t of rayHits(
+    // A sweep's or a NURBS's hit comes with its parameters, where its
+    // place on the face is read from: the search for them was a fifth of
+    // Hidden's time with the tube of s05.
+    const params: UV[] = []
+    const hits = rayHits(
       p,
       frame.w,
       gap,
       sh.near - depth + margin,
       sh.brep,
-      sh.face
-    )) {
+      sh.face,
+      params
+    )
+    for (let k = 0; k < hits.length; k++) {
+      const t = hits[k]
       if (!(t > gap)) continue
       if (
         own &&
@@ -821,7 +844,7 @@ function hidden(
         continue
       }
       const q = add3(p, scale3(frame.w, t))
-      const place = facePlace(sh.brep, sh.face, q, MODEL_TOLERANCE)
+      const place = facePlace(sh.brep, sh.face, q, MODEL_TOLERANCE, params[k])
       if (place === "inside") return true
       if (place === "boundary") {
         touches.set(sh.brep, [...(touches.get(sh.brep) ?? []), t])
@@ -1126,7 +1149,11 @@ export function viewLines(
     for (const curve of curves) {
       const { t0, t1 } = curve.trace
       if (!(t1 > t0)) continue
-      const near = shadowsOver(curve.trace, frame, shadows, gap)
+      // Cheapest first: one face that hides a point is enough, and a box's
+      // plane says so before a sweep's ray is cast.
+      const near = shadowsOver(curve.trace, frame, shadows, gap).sort(
+        (a, b) => RAY_COST[a.face.surface.kind] - RAY_COST[b.face.surface.kind]
+      )
       // WHY: a face hides a stretch of a curve only up to where, seen along
       // the view, the curve crosses the face's edges or outline: there the
       // samples are cut too, or a solid thinner than a stretch in front of

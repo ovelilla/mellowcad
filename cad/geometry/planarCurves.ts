@@ -919,7 +919,34 @@ export function rayCrossings(
     }
     case "spline": {
       const samples = Math.max(16, 32 * c.curve.controlPoints.length)
-      roots = signChanges((s) => across(curvePoint(c, s)), 0, 1, samples)
+      const { points, boxes } = splineSamples(c, samples)
+      roots = signChanges(
+        (s) => {
+          // The samples' own points, the same every ray: Hidden casts
+          // thousands across a face holed by marched splines of hundreds of
+          // spans (half its time).
+          const i = Math.round(s * samples)
+          return across(i / samples === s ? points[i] : curvePoint(c, s))
+        },
+        0,
+        1,
+        samples,
+        (i) => {
+          // A run of samples whose box lies wholly on one side of the ray's
+          // line changes no sign: `across` is linear, so its corners say.
+          if (i % SAMPLE_RUN !== 0) return null
+          const box = boxes[i / SAMPLE_RUN]
+          let sign = 0
+          for (const x of [box.min.x, box.max.x]) {
+            for (const y of [box.min.y, box.max.y]) {
+              const side = Math.sign(across({ x, y }))
+              if (side === 0 || (sign !== 0 && side !== sign)) return null
+              sign = side
+            }
+          }
+          return { to: Math.min(samples, i + SAMPLE_RUN), sign }
+        }
+      )
       break
     }
   }
@@ -933,6 +960,46 @@ export function rayCrossings(
     out.push(s)
   }
   return out
+}
+
+/** Samples a box of a spline's {@link splineSamples} spans, the last shared with the next. */
+const SAMPLE_RUN = 64
+
+interface Samples {
+  readonly points: Vec2[]
+  readonly boxes: { readonly min: Vec2; readonly max: Vec2 }[]
+}
+
+const sampled = new WeakMap<PlanarCurve, Samples>()
+
+/**
+ * A spline's points at `i / samples` of its run, and the box of each
+ * {@link SAMPLE_RUN} of them from a multiple of it, made once per curve.
+ */
+function splineSamples(c: PlanarCurve, samples: number): Samples {
+  let found = sampled.get(c)
+  if (!found || found.points.length !== samples + 1) {
+    const points = Array.from({ length: samples + 1 }, (_, i) =>
+      curvePoint(c, i / samples)
+    )
+    const boxes: Samples["boxes"] = []
+    for (let i = 0; i < samples; i += SAMPLE_RUN) {
+      const run = points.slice(i, Math.min(samples, i + SAMPLE_RUN) + 1)
+      boxes.push({
+        min: {
+          x: Math.min(...run.map((p) => p.x)),
+          y: Math.min(...run.map((p) => p.y)),
+        },
+        max: {
+          x: Math.max(...run.map((p) => p.x)),
+          y: Math.max(...run.map((p) => p.y)),
+        },
+      })
+    }
+    found = { points, boxes }
+    sampled.set(c, found)
+  }
+  return found
 }
 
 /**

@@ -283,7 +283,8 @@ const LINE_STEPS = 30
  * its whole patch: each cell of the seed grid crossed (its two triangles,
  * widened by {@link CELL_SLACK}) gives a start, closed in by Newton on
  * `S(u, v) − (o + t w)`; a start that leaves the patch or meets nothing is
- * dropped, and meetings within the tolerance are one. What Hidden's rays and
+ * dropped, and meetings within the tolerance are one. `params`, when given,
+ * gets each meeting's parameters, in the same order. What Hidden's rays and
  * a point's place in a solid ask, which a sampled level along the line
  * answered a thousand times slower.
  */
@@ -296,7 +297,8 @@ export function patchLineHits(
   from: number,
   to: number,
   tolerance: number,
-  periods: PatchPeriods
+  periods: PatchPeriods,
+  params?: { u: number; v: number }[]
 ): number[] {
   const grid = seedGrid(key, tag, patch)
   const { points, uv, columns } = grid
@@ -306,6 +308,7 @@ export function patchLineHits(
   if (!(ww > 0)) return []
   const speed = Math.sqrt(ww)
   const out: number[] = []
+  const at: { u: number; v: number }[] = []
   const tryFrom = (u: number, v: number, t: number) => {
     for (let k = 0; k < LINE_STEPS; k++) {
       const { p, du, dv } = patch.frame(u, v)
@@ -332,6 +335,7 @@ export function patchLineHits(
     if (t < from - tolerance || t > to + tolerance) return
     if (!out.some((x) => Math.abs(x - t) * Math.sqrt(ww) <= tolerance)) {
       out.push(t)
+      at.push({ u, v })
     }
   }
   const triangle = (a: number, b: number, c: number) => {
@@ -376,7 +380,9 @@ export function patchLineHits(
       }
     }
   }
-  return out.sort((x, y) => x - y)
+  const order = out.map((_, i) => i).sort((i, j) => out[i] - out[j])
+  params?.push(...order.map((i) => at[i]))
+  return order.map((i) => out[i])
 }
 
 /** Cells each way a block of the seed grid holds. */

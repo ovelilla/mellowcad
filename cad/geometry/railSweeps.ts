@@ -740,7 +740,8 @@ export function railSweepLineHits(
   from: number,
   to: number,
   tolerance: number,
-  periods: PatchPeriods
+  periods: PatchPeriods,
+  params?: { u: number; v: number }[]
 ): number[] {
   return patchLineHits(
     railPatch(profile, m),
@@ -751,6 +752,7 @@ export function railSweepLineHits(
     from,
     to,
     tolerance,
-    periods
+    periods,
+    params
   )
 }

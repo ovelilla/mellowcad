@@ -9,6 +9,7 @@ import {
   surfaceParams,
   surfacePeriods,
 } from "./faceRegions"
+import type { UV } from "./faceRegions"
 import { railSweepLineHits } from "./railSweeps"
 import { nurbsSurfaceLineHits } from "./nurbsSurfaces"
 import { pointInFaces } from "./planarRegions"
@@ -181,7 +182,8 @@ export function facePlace(
   brep: Brep,
   face: BrepFace,
   p: Vec3,
-  tolerance: number
+  tolerance: number,
+  near?: UV
 ): FacePlace {
   if (!inBox(p, faceBox(brep, face), tolerance)) return "outside"
   if (nearFaceEdge(brep, face, p, tolerance)) return "boundary"
@@ -194,7 +196,9 @@ export function facePlace(
   }
   const region = faceRegion(brep, face)
   if (!region) return "outside"
-  return regionContains(region, surfaceParams(s, p)) ? "inside" : "outside"
+  return regionContains(region, surfaceParams(s, p, near))
+    ? "inside"
+    : "outside"
 }
 
 /** The face's outward unit normal at a point of it. */
