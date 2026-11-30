@@ -5,6 +5,7 @@ import { eulerHolds } from "../../test/breps"
 import { brepArea, brepBox, brepIsClosed, brepVolume } from "../geometry/solids"
 import { brepMesh, meshArea } from "../geometry/faceMesh"
 import { viewLines } from "../geometry/hiddenLines"
+import { BSplineCurve, bsplineDomain, bsplinePoint } from "../geometry/nurbs"
 import {
   parseDrawingFile,
   serializeDrawing,
@@ -74,6 +75,83 @@ function volumes(cad: CadHarness): number[] {
     return brepVolume(s.brep)
   })
 }
+
+describe("Hidden's lines of a swept tube", () => {
+  it("shows its whole outline from above, which its own face only grazes", () => {
+    const cad = console()
+    tube(cad)
+    const [made] = solids(cad)
+    const lines = viewLines([made.brep], { x: 0, y: 0, z: 1 })[0]
+    const length = (curve: BSplineCurve) => {
+      const { start, end } = bsplineDomain(curve)
+      let sum = 0
+      let last = bsplinePoint(curve, start)
+      for (let i = 1; i <= 2000; i++) {
+        const p = bsplinePoint(curve, start + ((end - start) * i) / 2000)
+        sum += Math.hypot(p.x - last.x, p.y - last.y, p.z - last.z)
+        last = p
+      }
+      return sum
+    }
+    const outline = lines
+      .filter((l) => l.visible && l.wire.kind === "curve")
+      .reduce(
+        (sum, l) => sum + (l.wire.kind === "curve" ? length(l.wire.curve) : 0),
+        0
+      )
+    // The offsets at ±2 of a curve in a plane: twice its length, 97.2343093.
+    // WHY: traced a hair inside the true outline, its rays met the tube
+    // again a little way off and hid most of it.
+    // Its trace stops a hair short of the caps: 4e-4 of it.
+    expect(outline).toBeGreaterThan(0.999 * 2 * 97.2343093)
+    expect(outline).toBeLessThan(2 * 97.2343093 + 1e-6)
+  })
+
+  it("hides an outline behind a thin wall of its own face, at any scale (a second reading's finding)", () => {
+    const shown = (height: string) => {
+      const cad = console()
+      const ring = (r: number, from: number, to: number, step: number) => {
+        const points: string[] = []
+        for (let a = from; step > 0 ? a <= to : a >= to; a += step) {
+          const t = (a * Math.PI) / 180
+          points.push(
+            `${(r * Math.cos(t)).toFixed(6)},${(r * Math.sin(t)).toFixed(6)}`
+          )
+        }
+        return points
+      }
+      // A crescent 0.05 thick, closed.
+      answer(
+        cad,
+        "SPLINE",
+        ...ring(1, -150, 150, 30),
+        ...ring(0.95, 150, -150, -30)
+      )
+      answer(cad, "_C", "ZOOM", "_E", "EXTRUDE", "_L", "", height)
+      const lines = viewLines([solids(cad)[0].brep], {
+        x: 1,
+        y: 0.2,
+        z: 0.05,
+      })[0]
+      return lines
+        .filter((l) => {
+          if (l.wire.kind !== "line") return false
+          const { start, end } = l.wire
+          const long = Math.hypot(
+            end.x - start.x,
+            end.y - start.y,
+            end.z - start.z
+          )
+          return long > 0.9 * Number(height)
+        })
+        .map((l) => l.visible)
+    }
+    // WHY: a graze sized by the face's box let a long prism's own wall show
+    // the outlines behind it.
+    expect(shown("1000")).toEqual(shown("1"))
+    expect(shown("1").filter(Boolean)).toHaveLength(2)
+  })
+})
 
 describe("booleans against a swept spline's faces (ssi/i09–i12, i25, i30)", () => {
   it("unites, subtracts and intersects the tube and a box (i09–i11)", () => {

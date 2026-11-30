@@ -2,7 +2,7 @@
 title: "Commande UNION dans AutoCAD"
 description: "Comment fonctionne UNION (UNI) d'AutoCAD : solides 3D ou régions d'un même plan réunis en un seul objet, ce qu'elle ignore et pourquoi elle en demande deux."
 figure: "Deux boîtes qui se chevauchent, réunies en un seul solide par UNION : vues du sud-est, lignes cachées supprimées."
-sourceHash: "ed673e55d327"
+sourceHash: "6ba19d738b79"
 ---
 
 UNION réunit deux solides 3D ou plus en un seul solide, ou deux régions ou plus situées dans un même plan en une seule région : leur partie commune ne compte qu'une fois, et les arêtes intérieures disparaissent. La commande demande des objets, autant que vous voulez, et Entrée les combine. Comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé, et ce qui n'est ni un solide ni une région est ignoré. Les solides et les régions sont combinés séparément : tous les solides en un seul, les régions plan par plan.

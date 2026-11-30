@@ -3,7 +3,7 @@ title: "Látványstílusok az AutoCAD-ben: LSAKTUÁLIS (VSCURRENT) parancs"
 metaTitle: "Látványstílusok az AutoCAD-ben: LSAKTUÁLIS"
 description: "Így állítja be az AutoCAD LSAKTUÁLIS (VSCURRENT, LSA) parancsa a látványstílust: 2D drótváz, Takartvonalas, Látványtervi, vissza a drótvázhoz. Próbálja ki!"
 figure: "Átmenő furatos tömb délkeletről nézve: az LSAKTUÁLIS Látványtervi stílusa árnyalja a lapjait, és rájuk rajzolja az éleit."
-sourceHash: "d06873f62261"
+sourceHash: "aa4e49e83441"
 ---
 
 Az LSAKTUÁLIS (VSCURRENT) parancs a látványstílust állítja be: azt, hogyan rajzolja a nézet a 3D szilárdtesteket. Stílust kér, alapértelmezésként az aktuálisat kínálva fel, így az Enter megtartja. A <Keyword id="2dwireframe" /> minden élt megrajzol, a hátsókat is; a <Keyword id="Hidden" /> elrejti, amit lapok takarnak; a <Keyword id="Conceptual" /> kiszínezi és árnyalja a lapokat. A stílus a nézethez tartozik, a rajzzal együtt mentődik, és minden futtatás egyetlen visszavonási lépés. Másik parancson belül nem használható.

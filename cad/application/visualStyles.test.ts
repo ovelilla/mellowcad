@@ -573,6 +573,29 @@ describe("the UCS icon in Hidden and Conceptual", () => {
   })
 })
 
+describe("orbiting a solid in Hidden", () => {
+  it("draws the lines hidden from where the orbit started until it is released", () => {
+    const cad = answer(createHarness(), "BOX", "0,0,0", "10,10", "10")
+    answer(cad, "VSCURRENT", "H")
+    const drawn = () =>
+      segments(cad).filter(
+        (p) => p.kind === "segment" && p.stroke.color === THEME.entity
+      ).length
+    const plan = drawn()
+    const from = { x: 5, y: 5, z: 0 }
+    cad.mouseDown(from, { button: 1, shiftKey: true })
+    cad.moveTo({ x: 305, y: 215, z: 0 }, { button: 1, shiftKey: true })
+    // WHY: worked out afresh each frame, a sweep's faces took half a second
+    // to orbit; the view turns, the lines hidden are the plan's.
+    expect(cad.runtime.viewport.direction.z).toBeLessThan(0.999)
+    expect(drawn()).toBe(plan)
+    cad.mouseUp({ x: 305, y: 215, z: 0 }, { button: 1, shiftKey: true })
+    // Released, worked out from the view orbited to: the box's nine edges.
+    expect(drawn()).toBe(9)
+    expect(plan).not.toBe(9)
+  })
+})
+
 describe("the Conceptual visual style", () => {
   it("paints a box's three faces towards the viewer, its edges over them in colour 7 (visualstyle/p03, v06)", () => {
     const cad = isoBox()

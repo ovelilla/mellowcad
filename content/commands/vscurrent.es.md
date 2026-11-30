@@ -3,7 +3,7 @@ title: "Estilos visuales en AutoCAD: ESTVISACTUAL (VSCURRENT)"
 metaTitle: "Estilos visuales en AutoCAD: ESTVISACTUAL (EVA)"
 description: "Cómo funciona ESTVISACTUAL (VSCURRENT, alias EVA) de AutoCAD en español: Estructura alámbrica 2D, Oculto y Conceptual, y cómo volver a la alámbrica. Pruébalo."
 figure: "Una pieza con un agujero pasante, vista desde el sureste: ESTVISACTUAL Conceptual sombrea sus caras y dibuja sus aristas encima."
-sourceHash: "d06873f62261"
+sourceHash: "aa4e49e83441"
 ---
 
 ESTVISACTUAL (VSCURRENT en inglés) define el estilo visual: cómo dibuja la vista los sólidos 3D. Pide un estilo, ofrece el actual como opción por defecto, e Intro lo conserva. <Keyword id="2dwireframe" /> dibuja todas las aristas, también las de detrás; <Keyword id="Hidden" /> oculta lo que tapan las caras; <Keyword id="Conceptual" /> pinta las caras, sombreadas. El estilo pertenece a la vista y se guarda con el dibujo, y cada ejecución es un paso de deshacer. No se puede usar dentro de otro comando.

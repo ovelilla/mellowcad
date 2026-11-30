@@ -1469,9 +1469,10 @@ then apart), a marched meeting through a sphere's pole or a cone's apex, where t
 axis is 3 from a ball of 5's centre), and a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), each refused as above; a loop of a meeting smaller than a 96th of the
 faces' box, or between two lines of both surfaces' grids of parameters, which the seeds miss;
-the time a meeting with a sweep's or a NURBS's face takes, a second or so, and MASSPROP after it,
-Hidden (about a second a view for the tube of s05 united with a box, a third of that alone) and
-Conceptual's mesh (five seconds the first time it is shaded);
+the time a meeting with a sweep's or a NURBS's face takes, 0.2 to 0.8 s, MASSPROP after it, 0.3 s,
+and a spring of five turns sliced across, 2.4 s and 1.4 s a half's MASSPROP (24 s before the
+7d-2), and Hidden, half a second a view for the tube of s05 united with a box (VSCURRENT's
+Deviations);
 a cylinder lying along a box's face, which unites into the right volume, 1282.7433, but one edge
 and face fewer than ACIS's, which keeps the line they touch along as an edge splitting the face in
 two (regions/p348: V10 E17 F10 there, one shell; V10 E16 F9 here, the cylinder sharing only that

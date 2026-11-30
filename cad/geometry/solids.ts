@@ -1103,11 +1103,12 @@ function planeFaceArea(
 function faceMeasures(
   brep: Brep,
   face: BrepFace,
-  about: Vec3
+  about: Vec3,
+  need: "area" | "flux"
 ): { area: number; flux: number } {
   const s = face.surface
   if (s.kind !== "plane" && face.domain) {
-    return faceRegionMeasures(brep, face, about)
+    return faceRegionMeasures(brep, face, about, need)
   }
   switch (s.kind) {
     case "extrusion":
@@ -1441,7 +1442,7 @@ export function brepAnchor(brep: Brep): Vec3 {
 export function brepArea(brep: Brep): number {
   const about = brepAnchor(brep)
   return brep.faces.reduce(
-    (sum, face) => sum + faceMeasures(brep, face, about).area,
+    (sum, face) => sum + faceMeasures(brep, face, about, "area").area,
     0
   )
 }
@@ -1455,7 +1456,7 @@ export function brepVolume(brep: Brep): number {
   const about = brepAnchor(brep)
   return (
     brep.faces.reduce(
-      (sum, face) => sum + faceMeasures(brep, face, about).flux,
+      (sum, face) => sum + faceMeasures(brep, face, about, "flux").flux,
       0
     ) / 3
   )

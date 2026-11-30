@@ -789,7 +789,8 @@ function hidden(
   p: Vec3,
   frame: ViewFrame,
   shadows: readonly Shadow[],
-  gap: number
+  gap: number,
+  own?: { readonly face: BrepFace; readonly graze: number }
 ): boolean {
   const a = dot3(p, frame.e1)
   const b = dot3(p, frame.e2)
@@ -809,6 +810,16 @@ function hidden(
       sh.face
     )) {
       if (!(t > gap)) continue
+      if (
+        own &&
+        sh.face === own.face &&
+        t <= own.graze &&
+        Math.abs(
+          surfaceLevel(sh.face.surface, add3(p, scale3(frame.w, t / 2))).value
+        ) <= GRAZE_DEPTH
+      ) {
+        continue
+      }
       const q = add3(p, scale3(frame.w, t))
       const place = facePlace(sh.brep, sh.face, q, MODEL_TOLERANCE)
       if (place === "inside") return true
@@ -827,6 +838,22 @@ function hidden(
   }
   return false
 }
+
+/**
+ * How near along the view, as a share of its face's box, an outline's ray
+ * may meet its own face and still be taken to graze it, if the chord to
+ * there stays within {@link GRAZE_DEPTH} of the face. WHY: an outline traced
+ * through a sweep's or a NURBS's parameters lies a hair inside the true one,
+ * and a ray from there leaves the face at the root of that hair times the
+ * curvature (2e-3 for 1e-9 on a tube of 2): the tube of s05 united with a
+ * box hid most of its own outline in Hidden. A chord through the solid's
+ * material, a thin wall folded in front of its own outline, still hides it
+ * (a second reading's finding: a crescent extruded 1000 long).
+ */
+const OUTLINE_GRAZE = 1e-3
+
+/** How deep under its face a grazing chord's middle may run: the hair, not a wall. */
+const GRAZE_DEPTH = 10 * MODEL_TOLERANCE
 
 /** Samples a curve's spread across the view is taken over, padded by what bulges between them. */
 const SPREAD_SAMPLES = 32
@@ -1086,6 +1113,15 @@ export function viewLines(
       ...edges.filter((c): c is NonNullable<typeof c> => c !== null),
       ...brep.faces.flatMap((face) => outlines.get(face) ?? []),
     ]
+    // An outline's own face, and how near along the ray it is grazed.
+    const ownFace = new Map<Curve, { face: BrepFace; graze: number }>()
+    for (const face of brep.faces) {
+      const box = faceBox(brep, face)
+      const graze = OUTLINE_GRAZE * length3(sub3(box.max, box.min))
+      for (const c of outlines.get(face) ?? []) {
+        ownFace.set(c, { face, graze })
+      }
+    }
     const out: ViewLine[] = []
     for (const curve of curves) {
       const { t0, t1 } = curve.trace
@@ -1111,7 +1147,14 @@ export function viewLines(
         near.length === 0
           ? [[t0, t1] as const]
           : runsWhere(
-              (t) => !hidden(curve.trace.point(t), frame, near, gap),
+              (t) =>
+                !hidden(
+                  curve.trace.point(t),
+                  frame,
+                  near,
+                  gap,
+                  ownFace.get(curve)
+                ),
               t0,
               t1,
               stretchesOf(curve.trace, curve.angular ?? false),

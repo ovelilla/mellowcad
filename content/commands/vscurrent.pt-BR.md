@@ -3,7 +3,7 @@ title: "Comando VSCURRENT (EVATUAL) no AutoCAD"
 metaTitle: "Estilos visuais no AutoCAD: VSCURRENT (EVATUAL)"
 description: "Como o VSCURRENT do AutoCAD em português, EVATUAL (alias EVA), define o estilo visual: Estrutura de arame 2D, Oculto e Conceitual, e como voltar. Teste grátis."
 figure: "Um bloco com um furo passante, visto do sudeste: o EVATUAL Conceitual sombreia as faces e desenha as arestas por cima delas."
-sourceHash: "d06873f62261"
+sourceHash: "aa4e49e83441"
 ---
 
 O VSCURRENT, EVATUAL no AutoCAD em português, define o estilo visual: como a vista desenha os sólidos 3D. Ele pede um estilo, oferecendo o atual como padrão, e o Enter o mantém. <Keyword id="2dwireframe" /> desenha todas as arestas, também as de trás; <Keyword id="Hidden" /> oculta o que as faces ocultam; <Keyword id="Conceptual" /> pinta as faces, sombreadas. O estilo pertence à vista e é salvo com o desenho, e cada execução é um passo de desfazer. Ele não pode ser usado dentro de outro comando.

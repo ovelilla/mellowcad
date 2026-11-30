@@ -3,7 +3,7 @@ title: "AutoCAD INTERSECT（交集）指令"
 metaTitle: "CAD 交集指令（INTERSECT）用法與快捷鍵 IN"
 description: "AutoCAD 交集指令 INTERSECT（IN）的用法：兩個以上的 3D 實體，或同一平面上的面域，只保留全部共有的部分，其餘刪除。可免費線上試用。"
 figure: "方塊與和它重疊的圓球取交集：兩者共有的部分是有六個平面的球體，從東南方檢視。"
-sourceHash: "c2b022c76ee9"
+sourceHash: "016fb7388694"
 ---
 
 INTERSECT（交集）指令只保留兩個以上 3D 實體，或同一平面上兩個以上面域的共有部分，並刪除其餘部分：方塊與和它重疊的圓球會留下一個有平面的球體。指令會要求選取物件，直到按 Enter，與 <Command id="UNION" /> 相同，並略過既非實體也非面域的物件。與 AutoCAD 2027 一樣，在指令之前選取的選集會被取消，並再次要求選取。實體與面域分開計算，面域則逐一平面計算。

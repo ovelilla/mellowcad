@@ -72,13 +72,13 @@ export function rollover(ctx: ToolContext, entity: Entity): ScenePrimitive[] {
  * in 2D Wireframe `undefined`, its whole wireframe.
  */
 export function drawnSolidLines(
-  ctx: Pick<ToolContext, "document" | "viewport">
+  ctx: Pick<ToolContext, "document" | "solidSight">
 ): ReadonlyMap<Entity, readonly Entity[]> | undefined {
   if (ctx.document.getSettings().visualStyle === "2dWireframe") return undefined
   return shownSolidLines(
     ctx.document.getEntities(),
     (entity) => ctx.document.isEntityVisible(entity),
-    ctx.viewport.direction
+    ctx.solidSight
   )
 }
 

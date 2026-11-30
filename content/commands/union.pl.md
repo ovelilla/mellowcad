@@ -2,7 +2,7 @@
 title: "Polecenie SUMA (UNION) w AutoCADzie"
 description: "Jak połączyć bryły 3D lub regiony w jednej płaszczyźnie poleceniem SUMA (UNION, skrót SUM) w AutoCADzie, co pomija i dlaczego wymaga dwóch obiektów."
 figure: "Dwa zachodzące na siebie prostopadłościany połączone w jedną bryłę poleceniem SUMA: widok z południowego wschodu, z ukrytymi liniami usuniętymi."
-sourceHash: "ed673e55d327"
+sourceHash: "6ba19d738b79"
 ---
 
 Polecenie SUMA (UNION) łączy dwie lub więcej brył 3D w jedną bryłę albo dwa lub więcej regionów leżących w jednej płaszczyźnie w jeden region: część wspólna liczy się raz, a krawędzie wewnątrz znikają. Pyta o dowolną liczbę obiektów, a Enter je łączy. Jak w AutoCADzie 2027 zbiór wybrany przed poleceniem zostaje odrzucony, a polecenie pyta o obiekty od nowa, a to, co nie jest ani bryłą, ani regionem, zostaje pominięte. Bryły i regiony są łączone osobno: wszystkie bryły w jedną, regiony płaszczyzna po płaszczyźnie.

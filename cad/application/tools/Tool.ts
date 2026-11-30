@@ -295,6 +295,13 @@ export interface ToolContext {
    */
   readonly lastPoint: Vec3
   readonly viewport: Viewport
+  /**
+   * The line of sight a solid's lines are hidden along in Hidden and
+   * Conceptual, in the viewport's frame: its direction, or while an orbit is
+   * dragged the one it started from (`SceneInput.solidSight`), so a rollover
+   * lights the lines the scene draws.
+   */
+  readonly solidSight: Vec3
   readonly selection: Selection
   readonly dynamicInput: DynamicInputController
   /**

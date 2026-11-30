@@ -300,11 +300,11 @@ export function patchLineHits(
 ): number[] {
   const grid = seedGrid(key, tag, patch)
   const { points, uv, columns } = grid
-  const rows = points.length / columns
   const [u0, u1] = patch.u
   const [v0, v1] = patch.v
   const ww = dot3(w, w)
   if (!(ww > 0)) return []
+  const speed = Math.sqrt(ww)
   const out: number[] = []
   const tryFrom = (u: number, v: number, t: number) => {
     for (let k = 0; k < LINE_STEPS; k++) {
@@ -349,19 +349,134 @@ export function patchLineHits(
     const hi = 1 + CELL_SLACK
     if (bu < lo || bv < lo || bu + bv > hi) return
     const t = dot3(e2, q) / det
+    // A start closes in within its cell: one past the stretch asked would
+    // end where it is refused.
+    const reach = length3(e1) + length3(e2)
+    const slack = (reach + tolerance) / speed
+    if (t < from - slack || t > to + slack) return
     const lerp = (i: 0 | 1) =>
       uv[a][i] + (uv[b][i] - uv[a][i]) * bu + (uv[c][i] - uv[a][i]) * bv
     tryFrom(lerp(0), lerp(1), t)
   }
-  for (let i = 0; i + 1 < rows; i++) {
-    for (let j = 0; j + 1 < columns; j++) {
-      const a = i * columns + j
-      const b = a + 1
-      const c = a + columns
-      const d = c + 1
-      triangle(a, b, d)
-      triangle(a, d, c)
+  for (const block of gridBlocks(grid)) {
+    // A start in a block's box closes in within a cell of it: so the block
+    // is passed when the line is in its box nowhere near `[from, to]`.
+    const slack = (block.pad + tolerance) / speed
+    if (!lineMeetsBox(o, w, block.min, block.max, from - slack, to + slack)) {
+      continue
+    }
+    for (let i = block.i0; i < block.i1; i++) {
+      for (let j = block.j0; j < block.j1; j++) {
+        const a = i * columns + j
+        const b = a + 1
+        const c = a + columns
+        const d = c + 1
+        triangle(a, b, d)
+        triangle(a, d, c)
+      }
     }
   }
   return out.sort((x, y) => x - y)
+}
+
+/** Cells each way a block of the seed grid holds. */
+const BLOCK_CELLS = 4
+
+interface GridBlock {
+  readonly i0: number
+  readonly i1: number
+  readonly j0: number
+  readonly j1: number
+  readonly min: Vec3
+  readonly max: Vec3
+  /** How far its box is widened past its points. */
+  readonly pad: number
+}
+
+const blocks = new WeakMap<object, readonly GridBlock[]>()
+
+/**
+ * The seed grid's cells in blocks of {@link BLOCK_CELLS} each way, each with
+ * the box of its points widened by {@link CELL_SLACK} of its longest cell
+ * side: what a line misses, none of its triangles meets. WHY: Hidden's rays
+ * tried every triangle of a sweep's grid, a second a view (s05's tube united
+ * with a box).
+ */
+function gridBlocks(grid: {
+  points: readonly Vec3[]
+  columns: number
+}): readonly GridBlock[] {
+  const found = blocks.get(grid)
+  if (found) return found
+  const { points, columns } = grid
+  const rows = points.length / columns
+  const out: GridBlock[] = []
+  for (let i0 = 0; i0 + 1 < rows; i0 += BLOCK_CELLS) {
+    const i1 = Math.min(rows - 1, i0 + BLOCK_CELLS)
+    for (let j0 = 0; j0 + 1 < columns; j0 += BLOCK_CELLS) {
+      const j1 = Math.min(columns - 1, j0 + BLOCK_CELLS)
+      const min = { x: Infinity, y: Infinity, z: Infinity }
+      const max = { x: -Infinity, y: -Infinity, z: -Infinity }
+      let side = 0
+      for (let i = i0; i <= i1; i++) {
+        for (let j = j0; j <= j1; j++) {
+          const p = points[i * columns + j]
+          min.x = Math.min(min.x, p.x)
+          min.y = Math.min(min.y, p.y)
+          min.z = Math.min(min.z, p.z)
+          max.x = Math.max(max.x, p.x)
+          max.y = Math.max(max.y, p.y)
+          max.z = Math.max(max.z, p.z)
+          if (i < i1) {
+            side = Math.max(
+              side,
+              length3(sub3(points[(i + 1) * columns + j], p))
+            )
+          }
+          if (j < j1)
+            side = Math.max(side, length3(sub3(points[i * columns + j + 1], p)))
+        }
+      }
+      // A triangle widened by the slack (barycentrics from −¼ to 1½) reaches
+      // past a corner by ½ of one side and ¼ of the other, a diagonal no
+      // longer than two sides: within 1½ of the longest side, padded to 2.
+      const pad = 2 * side + 1e-12
+      out.push({
+        i0,
+        i1,
+        j0,
+        j1,
+        min: { x: min.x - pad, y: min.y - pad, z: min.z - pad },
+        max: { x: max.x + pad, y: max.y + pad, z: max.z + pad },
+        pad,
+      })
+    }
+  }
+  blocks.set(grid, out)
+  return out
+}
+
+/** Whether the line `o + t w`, `t` from `from` to `to`, passes through the box (slabs). */
+function lineMeetsBox(
+  o: Vec3,
+  w: Vec3,
+  min: Vec3,
+  max: Vec3,
+  from: number,
+  to: number
+): boolean {
+  let lo = from
+  let hi = to
+  for (const k of ["x", "y", "z"] as const) {
+    if (w[k] === 0) {
+      if (o[k] < min[k] || o[k] > max[k]) return false
+      continue
+    }
+    const a = (min[k] - o[k]) / w[k]
+    const b = (max[k] - o[k]) / w[k]
+    lo = Math.max(lo, Math.min(a, b))
+    hi = Math.min(hi, Math.max(a, b))
+    if (lo > hi) return false
+  }
+  return true
 }

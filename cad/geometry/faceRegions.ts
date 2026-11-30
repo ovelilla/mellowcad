@@ -3,7 +3,12 @@ import { BSplineCurve, bsplineBreakpoints, bsplineDomain } from "./nurbs"
 import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
 import { relaxedOnBoth } from "./surfaces"
-import { motionCloses, railBreaks, railSweepParams } from "./railSweeps"
+import {
+  motionCloses,
+  railBreaks,
+  railSweepParams,
+  withMotionMemo,
+} from "./railSweeps"
 import {
   nurbsSurfaceBreaks,
   nurbsSurfaceParams,
@@ -975,6 +980,34 @@ function cutCrossings(
   return out
 }
 
+/**
+ * Where a loop's columns may start instead of the region's `vRef`: halfway
+ * up its own span of `v`, on a general sweep or a NURBS whose `v` is open
+ * and reaches no pole. WHY: each point of a loop integrates a column up to
+ * it, and from the rail's start that is the whole rail for a loop near its
+ * end (a spring of five turns cut in half: 24 s a half's MASSPROP). Green
+ * holds from any height for a loop that does not turn round `u`, and one
+ * that does adds the band below (`faceSamples`). Null where `vRef` stays.
+ */
+function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
+  const s = region.surface
+  if (s.kind !== "sweep" && s.kind !== "nurbs") return null
+  if (region.periods.v !== null || region.top !== null || region.cut) {
+    return null
+  }
+  if (loop.winding.u !== 0 && region.periods.u === null) return null
+  let lo = Infinity
+  let hi = -Infinity
+  for (const run of loop.runs) {
+    if (run.kind === "pole") return null
+    for (const x of run.samples) {
+      lo = Math.min(lo, x.v)
+      hi = Math.max(hi, x.v)
+    }
+  }
+  return Number.isFinite(lo) ? (lo + hi) / 2 : null
+}
+
 /** A spline's or a rail's rule on `[a, b]`, either inside its domain or, round a closed one, folded into it. */
 function foldedRule(
   param: Param,
@@ -1128,6 +1161,14 @@ export function faceSamples(
   face: BrepFace,
   exact: boolean
 ): FaceSample[] {
+  return withMotionMemo(() => faceSamplesNow(brep, face, exact))
+}
+
+function faceSamplesNow(
+  brep: Brep,
+  face: BrepFace,
+  exact: boolean
+): FaceSample[] {
   const region = faceRegion(brep, face)
   if (!region) return []
   const { surface: s, sense, periods, vRef, cut } = region
@@ -1145,10 +1186,27 @@ export function faceSamples(
       out.push({ p, n: scale3(cross3(du, dv), sense), w: weight * w })
     }
   }
-  // A loop's node: −H du there, the region's way round when `sense` is −1.
+  // A loop's node: −H du there, the region's way round when `sense` is −1,
+  // H integrated up from the loop's own reference.
+  let ref = vRef
   const node = (u: number, v: number, weight: number) =>
-    column(u, vRef, reduce(v), -sense * weight)
+    column(u, ref, reduce(v), -sense * weight)
   for (const loop of region.loops) {
+    ref = loopReference(region, loop) ?? vRef
+    if (ref !== vRef && loop.winding.u !== 0) {
+      // Up from `ref`, not `vRef`, the loop leaves out −k ∮ H(u, ref) du
+      // round its k turns: the band between them, whole.
+      const P = periods.u as number
+      for (const { t, w } of foldedRule(
+        pu,
+        region.domain.u[0],
+        region.domain.u[0] + P,
+        exact,
+        periods.u
+      )) {
+        column(t, vRef, ref, -sense * loop.winding.u * w)
+      }
+    }
     for (const c of loop.runs) {
       if (c.kind === "pole") {
         for (const { t, w } of foldedRule(pu, c.from, c.to, exact, periods.u)) {
@@ -1495,19 +1553,23 @@ function meetingPoint(
   return found?.point ?? p
 }
 
-/** A curved face's area and its flux `∫ (x − about) · n dA`, by its samples. */
+/** A curved face's area and its flux `∫ (x − about) · n dA`, by its samples: only the one asked for, each a pass of its own. */
 export function faceRegionMeasures(
   brep: Brep,
   face: BrepFace,
-  about: Vec3
+  about: Vec3,
+  need: "area" | "flux"
 ): { area: number; flux: number } {
   let flux = 0
-  for (const { p, n, w } of faceSamples(brep, face, true)) {
-    flux += dot3(sub3(p, about), n) * w
-  }
   let area = 0
-  for (const { n, w } of faceSamples(brep, face, false)) {
-    area += length3(n) * w
+  if (need === "flux") {
+    for (const { p, n, w } of faceSamples(brep, face, true)) {
+      flux += dot3(sub3(p, about), n) * w
+    }
+  } else {
+    for (const { n, w } of faceSamples(brep, face, false)) {
+      area += length3(n) * w
+    }
   }
   return { area, flux }
 }
@@ -1517,9 +1579,15 @@ export function faceRegionMeasures(
  * crossed by a ray up `v` from it: to the top of the parameters, where the
  * face goes on when it reaches a pole no loop bounds, or round a doughnut to
  * the cut, inside where a run of it is. Where a sampled crossing comes near,
- * it is pinned on the edge itself. A point on an edge is not asked here.
+ * it is pinned on the edge itself, unless `sampled` (a mesh's cells, whose
+ * steps the edges drawn over them cover: pinning searched the surface for
+ * each, seconds a solid). A point on an edge is not asked here.
  */
-export function regionContains(region: FaceRegion, at: UV): boolean {
+export function regionContains(
+  region: FaceRegion,
+  at: UV,
+  sampled = false
+): boolean {
   const { periods, cut, surface: s } = region
   const Pu = periods.u
   const Pv = periods.v
@@ -1563,7 +1631,7 @@ export function regionContains(region: FaceRegion, at: UV): boolean {
         if (x === null) continue
         let v = a.v + ((b.v - a.v) * (x - a.u)) / (b.u - a.u)
         const spread = Math.abs(b.v - a.v) + Math.abs(b.u - a.u)
-        if (Math.abs(reduce(v) - v0) <= spread) {
+        if (!sampled && Math.abs(reduce(v) - v0) <= spread) {
           // Near the point: the edge's own crossing of `u = x`.
           let lo = a.t
           let hi = b.t

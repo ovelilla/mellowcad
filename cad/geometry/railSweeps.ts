@@ -402,7 +402,61 @@ export interface MotionAt {
   readonly omega: Vec3
 }
 
+const starts = new WeakMap<SweepMotion, Vec3>()
+
+/** Where the motion's rail starts, found once per motion. */
+function motionStart(m: SweepMotion): Vec3 {
+  let found = starts.get(m)
+  if (!found) {
+    found = railPoint(m.rail, m.range[0])
+    starts.set(m, found)
+  }
+  return found
+}
+
+/** The motions kept while a face is measured ({@link withMotionMemo}), null outside one. */
+let motionScope: WeakMap<
+  SweepMotion,
+  { seen: Set<number>; at: Map<number, MotionAt> }
+> | null = null
+
+/**
+ * `run` with each motion kept by `v` once asked for twice, for as long as it
+ * runs. WHY: a face measured by Green in its parameters integrates a column
+ * along the rail from a reference for every point of its loops, and those
+ * columns share their Gauss points but for their last piece: the frame, a
+ * table's lookup and the rail's derivatives, was found again for each (a
+ * spring of five turns cut in half, 24 s a half's MASSPROP). Kept for the
+ * measure alone, and only what comes back: kept with its sweep, a memo of
+ * every `v` held some 90 MB a motion for as long as the solid lived (a
+ * second reading's finding).
+ */
+export function withMotionMemo<T>(run: () => T): T {
+  const outer = motionScope
+  motionScope = new WeakMap()
+  try {
+    return run()
+  } finally {
+    motionScope = outer
+  }
+}
+
 export function motionAt(m: SweepMotion, v: number): MotionAt {
+  if (!motionScope) return motionAtNow(m, v)
+  let memo = motionScope.get(m)
+  if (!memo) {
+    memo = { seen: new Set(), at: new Map() }
+    motionScope.set(m, memo)
+  }
+  const found = memo.at.get(v)
+  if (found) return found
+  const made = motionAtNow(m, v)
+  if (memo.seen.has(v)) memo.at.set(v, made)
+  else memo.seen.add(v)
+  return made
+}
+
+function motionAtNow(m: SweepMotion, v: number): MotionAt {
   const [a, b] = m.range
   const span = b - a
   const share = (v - a) / span
@@ -468,7 +522,7 @@ export function railSweepFrame(
   v: number
 ): { p: Vec3; du: Vec3; dv: Vec3 } {
   const at = motionAt(m, v)
-  const q = sub3(sweptPoint(profile, u), railPoint(m.rail, m.range[0]))
+  const q = sub3(sweptPoint(profile, u), motionStart(m))
   const r = at.turn(q)
   return {
     p: add3(at.origin, scale3(r, at.scale)),

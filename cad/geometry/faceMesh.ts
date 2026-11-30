@@ -4,7 +4,7 @@ import { axesToWorld } from "./ocs"
 import { Param, parameters, surfaceFrame } from "./faceDomains"
 import { railBreaks } from "./railSweeps"
 import { UV, faceRegion, regionContains } from "./faceRegions"
-import { Box2, curveBox, curveTessellation } from "./planarCurves"
+import { Box2, PlanarCurve, curveBox, curveTessellation } from "./planarCurves"
 import { RegionFace, pointInFaces, regionBoolean } from "./planarRegions"
 import { Brep, BrepFace, planarFace } from "./solids"
 
@@ -255,13 +255,31 @@ function planeCells(brep: Brep, face: BrepFace, normal: Vec3): MeshCell[] {
       }
     })
   })
+  // The face with its splines in chords: what a cell is tested and cut
+  // against. WHY: a marched meeting's spline has hundreds of spans, and each
+  // point and cut on it was a search (Conceptual's first shading of a sweep
+  // united with a box, seconds); a line, an arc or an ellipse is met in
+  // closed form, and a cell stays inside a round hole's rim.
+  const polygon: RegionFace = {
+    loops: flat.face.loops.map((loop) =>
+      loop.flatMap((curve): PlanarCurve[] => {
+        if (curve.kind !== "spline") return [curve]
+        const { points } = curveTessellation(curve, tolerance)
+        return points.slice(1).map((end, i) => ({
+          kind: "line" as const,
+          start: points[i],
+          end,
+        }))
+      })
+    ),
+  }
   const out: MeshCell[] = []
   const visit = (cell: Cell, near: readonly Chord[], depth: number) => {
     const crossing = near.filter((chord) => crosses(chord, cell, eps))
     if (crossing.length === 0) {
       // No edge through it: the cell is all in or all out.
       const middle = { x: (cell.x0 + cell.x1) / 2, y: (cell.y0 + cell.y1) / 2 }
-      if (pointInFaces(middle, [flat.face])) {
+      if (pointInFaces(middle, [polygon])) {
         out.push({ loops: [cellLoop(at, cell, false)], normal })
       }
       return
@@ -284,7 +302,7 @@ function planeCells(brep: Brep, face: BrepFace, normal: Vec3): MeshCell[] {
     }
     for (const piece of regionBoolean(
       "intersect",
-      [flat.face],
+      [polygon],
       [cellFace(cell)]
     )) {
       out.push({
@@ -340,7 +358,7 @@ export function faceMesh(brep: Brep, face: BrepFace): MeshCell[] {
   const [pu, pv] = parameters(s)
   const at = (x: number, y: number) => surfaceFrame(s, x, y).p
   const inside = (x: number, y: number) =>
-    regionContains(region, { u: x, v: y } as UV)
+    regionContains(region, { u: x, v: y } as UV, true)
   const out: MeshCell[] = []
   for (const cell of insideCells(
     u0,

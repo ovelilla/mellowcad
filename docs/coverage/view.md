@@ -239,7 +239,8 @@ desktop d01; 3DORBIT and the ViewCube keep the same rule here, **unverified**).
 **Hidden** draws each solid's edges and the outlines of its curved faces where no face of any solid
 hides them, in the object's colour, and no isolines (plotted with Shade plot As displayed, p02;
 `cad/geometry/hiddenLines.ts`); a solid behind another is hidden by it, also along an edge they
-share. **Conceptual** paints the faces towards the viewer back to front, cut into cells halved
+share; the outline of a SWEEP's or a LOFT's face, traced through its parameters a hair inside the
+true one, is not hidden by its own face where a ray from it only grazes it. **Conceptual** paints the faces towards the viewer back to front, cut into cells halved
 along their edges, a plane's last cut to the face exactly, so a round edge or a hole is never
 stepped (`cad/geometry/faceMesh.ts`, never saved), in the object's colour with Gooch's cool blue on the side
 turned from the light (VSFACESTYLE 2, v06), the light following the viewpoint (DEFAULTLIGHTING 1),
@@ -257,6 +258,12 @@ plan a cylinder or a cone shows its circle alone (p307); a solid on a layer that
 shows nor hides another (p309; frozen layers are not modelled). A click takes the solid whose face
 is nearest the viewer under it, never one by an edge a face hides (p314: 2D Wireframe takes the
 edge's solid), and the object snaps still find every edge (p313). The ribbon's View › Visual Styles gallery (shown at first, the owner's choice where AutoCAD's workspace hides it; its right-click Show Panels hides it) sets the style with no echo, a step U names `VSCURRENT GROUP` (`docs/coverage/workspace.md`, Ribbon), and so does the viewport controls' style label (see Viewport controls).
+
+**Deviations:** while an orbit is dragged (Shift and the wheel button, the ViewCube), Hidden and
+Conceptual draw the lines hidden from where it started, from the moving view, and work them out
+again on release: worked out afresh each frame, a solid with a SWEEP's or a LOFT's faces took
+half a second a frame to orbit (in Chrome, 16.7 ms a frame so: s05's tube united with a box, a LOFT
+and a rod); AutoCAD orbits its hidden lines live on the graphics card, which the canvas has not.
 
 **Missing:** Wireframe, Realistic, Shaded, shaded with Edges, shades of Gray, SKetchy, X-ray and
 Other (`Enter a visual style name or [?]:`, es `Indique un nombre de estilo visual o [?]`, pt-BR
@@ -281,7 +288,9 @@ selected, Conceptual turns them blue (a white box's top 184,201,224 hovered, 148
 Ctrl the one face, and a face taken shows no tint but the gizmo (d04, d05; here the lines alone);
 lineweights narrower than 2D Wireframe's (0.80 mm: 6 px against 9–10, d06; the absolute scale
 **unverified**, the profile's Lineweight Settings display scale unread); OBSCUREDLTYPE, OBSCUREDCOLOR, HALOGAP, INTERSECTIONDISPLAY and the VS* variables
-(Hidden's VSEDGES 2, VSSILHEDGES 1, VSOBSCUREDEDGES 0, VSEDGECOLOR ByEntity, v01). HIDE, which in
+(Hidden's VSEDGES 2, VSSILHEDGES 1, VSOBSCUREDEDGES 0, VSEDGECOLOR ByEntity, v01); a LOFT's outline
+below its waist in Hidden (an hourglass of circles of 10, 5 and 10 shows its upper half's alone,
+as before the 7d-2: cause unread). HIDE, which in
 2027 shows the 2D Wireframe view with hidden lines removed only until the next REGEN or ZOOM, the
 solids faceted (p04), and in Wireframe switches to Hidden ("HIDE command after save causes items
 to vanish")

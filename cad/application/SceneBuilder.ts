@@ -249,6 +249,15 @@ export interface SceneInput {
   readonly visualStyle?: VisualStyle
   /** VIEWDIR: the unit vector from the drawing towards the viewer, which Hidden hides along; +Z when absent. */
   readonly viewDirection?: Vec3
+  /**
+   * The line of sight Hidden's and Conceptual's lines of solids are hidden
+   * along: `viewDirection` when absent; while an orbit is dragged, the one
+   * it started from, those lines drawn from the moving view and worked out
+   * again on release. WHY: worked out afresh, a solid with a sweep's or a
+   * NURBS's faces took half a second a frame to orbit; AutoCAD orbits its
+   * hidden lines live on the graphics card, which the canvas has not.
+   */
+  readonly solidSight?: Vec3
   /** The world direction drawn pointing up, which Conceptual's light follows; +Y when absent. */
   readonly viewUp?: Vec3
   /** ATTMODE: which attributes block references show; Normal when absent. */
@@ -337,6 +346,7 @@ export function buildScene(input: SceneInput): Scene {
     },
     input.visualStyle ?? "2dWireframe",
     input.viewDirection ?? { x: 0, y: 0, z: 1 },
+    input.solidSight ?? input.viewDirection ?? { x: 0, y: 0, z: 1 },
     input.viewUp ?? { x: 0, y: 1, z: 0 },
     input.wipeoutFrame ?? 1,
     input.imageFrame ?? 1
@@ -2401,6 +2411,7 @@ function pushEntities(
   points: PointDisplay,
   visualStyle: VisualStyle,
   viewDirection: Vec3,
+  solidSight: Vec3,
   viewUp: Vec3,
   wipeoutFrame: number,
   imageFrame: number
@@ -2416,7 +2427,7 @@ function pushEntities(
       (entity) =>
         !hiddenIds.has(entity.id) &&
         layerById.get(entity.layerId)?.visible !== false,
-      viewDirection
+      solidSight
     )
     const solids = [...solidLines.keys()] as Solid3dEntity[]
     if (visualStyle === "conceptual") {

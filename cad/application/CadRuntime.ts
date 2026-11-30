@@ -1,7 +1,7 @@
 import { Observable } from "../shared/Observable"
 import { keyInLine, type KeyedInLine } from "./runtimeKeyIn"
 import { Vec2, V } from "../geometry/Vec2"
-import { Vec3, planar, vec3, withZ, zOf } from "../geometry/Vec3"
+import { Vec3, planar, sub3, vec3, withZ, zOf } from "../geometry/Vec3"
 import { closestPointOnSegment } from "../geometry/primitives"
 import { CadDocument } from "../domain/Document"
 import {
@@ -445,6 +445,7 @@ type FramedPart =
   | "setLastPoint"
   | "pointAtDistance"
   | "viewport"
+  | "solidSight"
   | "execute"
   | "pick"
   | "copyToClipboard"
@@ -765,9 +766,12 @@ export class CadRuntime extends Observable {
     readonly last: Vec2
     readonly target: Vec3
     readonly before: ViewState
+    /** The view's direction when it started: what solids' hidden lines follow till the release (`SceneInput.solidSight`). */
+    readonly sight: Vec3
   } | null = null
-  /** A drag on the ViewCube or its compass ring under way, and the view it started from. */
-  private cubeDrag: { drag: CubeDrag; before: ViewState } | null = null
+  /** A drag on the ViewCube or its compass ring under way, the view it started from and its direction then. */
+  private cubeDrag: { drag: CubeDrag; before: ViewState; sight: Vec3 } | null =
+    null
   /** A press on the ViewCube not yet released, and where it last was. */
   private cubePress: { target: ViewCubeTarget; at: Vec2; last: Vec2 } | null =
     null
@@ -915,6 +919,18 @@ export class CadRuntime extends Observable {
     // The single surface tools may touch: read-only document + command bus.
     const doc = this.document
     const frame = () => this.frame
+    // While an orbit is dragged, the direction it started from, carried into
+    // the frame as a direction (SceneInput.solidSight).
+    const worldSight = (): Vec3 =>
+      this.orbiting?.sight ?? this.cubeDrag?.sight ?? this.viewport.direction
+    const sightInFrame = (): Vec3 => {
+      const sight = this.orbiting?.sight ?? this.cubeDrag?.sight
+      if (!sight) return this.frame.viewport.direction
+      return sub3(
+        this.frame.pointToFrame(sight),
+        this.frame.pointToFrame({ x: 0, y: 0, z: 0 })
+      )
+    }
     const lastPoint = () => this.lastPoint
     const shared: Omit<ToolContext, FramedPart> = {
       selection: this.selection,
@@ -1106,6 +1122,9 @@ export class CadRuntime extends Observable {
       get viewport() {
         return frame().viewport
       },
+      get solidSight() {
+        return sightInFrame()
+      },
       execute: (command, step) =>
         this.executeTool(
           command.mapEntities((entity) => this.frame.entityToWorld(entity)),
@@ -1139,6 +1158,9 @@ export class CadRuntime extends Observable {
           this.atDistance(this.frame.pointToFrame(this.lastPoint), distance)
         ),
       viewport: this.viewport,
+      get solidSight() {
+        return worldSight()
+      },
       execute: (command, step) => this.executeTool(command, step),
       pick: (world, tolerance) => {
         const hit = this.pickEntity(
@@ -3151,6 +3173,7 @@ export class CadRuntime extends Observable {
       this.cubeDrag = {
         drag: startCubeDrag(this.cubeContext, screen, ring),
         before,
+        sight: this.viewport.direction,
       }
       return
     }
@@ -3159,6 +3182,7 @@ export class CadRuntime extends Observable {
     this.cubeDrag = {
       drag: moveCubeDrag(this.cubeContext, this.cubeDrag.drag, screen),
       before,
+      sight: this.cubeDrag.sight,
     }
     if (phase === "end") {
       this.cubeDrag = null
@@ -7629,6 +7653,7 @@ export class CadRuntime extends Observable {
       imageFrame: settings.imageFrame,
       visualStyle: settings.visualStyle,
       viewDirection: this.viewport.direction,
+      solidSight: this.orbiting?.sight ?? this.cubeDrag?.sight,
       viewUp: this.viewport.up,
       attributeDisplay: settings.attributeDisplay,
       snap: this.currentSnap ?? this.snapMarker?.snap ?? null,
@@ -7851,6 +7876,7 @@ export class CadRuntime extends Observable {
       this.viewport.pushHistory()
       this.orbiting = {
         before,
+        sight: this.viewport.direction,
         last: e.screen,
         target: orbitTarget(
           this.viewport,
