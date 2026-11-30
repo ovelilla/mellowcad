@@ -810,6 +810,10 @@ export function bsplineInsertKnot(
   for (let n = 0; n < times; n++) {
     let k = knots.length - 2
     while (k > 0 && knots[k] > u) k--
+    // At the end of an unclamped curve's domain (a periodic one's, cut at
+    // its seam: ssi/i42) the knot stands inside the run past it: the span
+    // is the domain's last, or the points run out.
+    k = Math.min(k, points.length - 1)
     const next: Homogeneous[] = []
     for (let i = 0; i <= points.length; i++) {
       if (i <= k - p) next.push(points[i])

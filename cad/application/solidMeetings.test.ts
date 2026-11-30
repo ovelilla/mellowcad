@@ -231,6 +231,40 @@ describe("faces lying on each other (ssi/i33, i34)", () => {
   })
 })
 
+describe("SLICE across an extruded spline (ssi/i41, i42)", () => {
+  it("halves a CV spline's prism askew, each half its own (i41)", () => {
+    const cad = console()
+    answer(cad, "SPLINE", "_M", "_CV", "5,0", "4,3", "0,4", "-3,5", "-5,0")
+    answer(cad, "-4,-3", "0,-4", "3,-5", "5,0", "", "ZOOM", "_E")
+    answer(cad, "EXTRUDE", "_L", "", "10")
+    // MASSPROP 615.9167: the profile's area, 61.5916667, times 10.
+    expect(volumes(cad)[0]).toBeCloseTo(615.9166667, 6)
+    answer(cad, "SLICE", "_L", "", "", "0,0,5", "1,0,4.7", "0,1,4.9", "")
+    // MPDUMP 308.2674276 and 307.6492391. WHY: the half below was read past
+    // its profile's domain, round the prism the other way, and came out
+    // negative (−131.73).
+    const [a, b] = volumes(cad).sort((x, y) => y - x)
+    expect(a).toBeCloseTo(308.2674276, 6)
+    expect(b).toBeCloseTo(307.6492391, 6)
+    expect(a + b).toBeCloseTo(3695.5 / 6, 9)
+  })
+
+  it("halves a closed (periodic) spline's prism (i42)", () => {
+    const cad = console()
+    answer(cad, "SPLINE", "5,0", "3,3", "0,4", "-3,4", "-5,0", "-3,-3")
+    answer(cad, "0,-4", "3,-4", "_C", "ZOOM", "_E", "EXTRUDE", "_L", "", "10")
+    const [whole] = volumes(cad)
+    answer(cad, "SLICE", "_L", "", "", "0,0,5", "1,0,4.7", "0,1,4.9", "")
+    // MPDUMP 333.0435148 each: the profile turned half round is itself.
+    // WHY: its meeting with the plane, a periodic spline cut at its seam,
+    // threw a TypeError.
+    const halves = volumes(cad)
+    expect(halves).toHaveLength(2)
+    for (const half of halves) expect(half).toBeCloseTo(whole / 2, 9)
+    expect(whole / 2).toBeCloseTo(333.0435148, 6)
+  })
+})
+
 describe("SLICE and SECTION across a swept spline's faces (ssi/i13, i14, i31)", () => {
   it("slices the tube square to X and askew (i13, i31)", () => {
     const cad = console()

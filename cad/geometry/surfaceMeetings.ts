@@ -356,7 +356,12 @@ function patchGrid(s: Patch): { points: Vec3[][]; uv: UV[][] } {
  * everywhere. A loop between grid lines is missed, so both surfaces' grids
  * are read: a thin rod's meeting with a loft is a small loop on the loft's
  * grid but goes round the rod's (a second reading's finding: missed, the
- * union came out as if the solids did not touch).
+ * union came out as if the solids did not touch). Only points near the box
+ * are read: a plane square to a sweep's rail, its box thinner than a cell,
+ * is missed and the cut refused (7d-3). WHY not read within a cell of it:
+ * that found the meeting, but also a loft's beside a box whose side its
+ * waist clears by a hair, where the thin lens left was measured 2.6e-3 out
+ * (a property's counterexample; refused before).
  */
 function gridSeeds(
   points: readonly (readonly Vec3[])[],
@@ -370,27 +375,12 @@ function gridSeeds(
   const pad = 0.02 * size + 10 * tolerance
   const rows = points.length
   const columns = points[0]?.length ?? 0
-  // A point is read within a step of the grid of the box: a sign changing
-  // between two points either side of a thin box (a plane's face, square to
-  // a sweep's rail) is a crossing inside it.
-  let step = 0
-  for (let i = 0; i < rows; i++) {
-    for (let j = 0; j < columns; j++) {
-      for (const [di, dj] of [
-        [1, 0],
-        [0, 1],
-      ]) {
-        const q = points[i + di]?.[j + dj]
-        if (q) step = Math.max(step, length3(sub3(q, points[i][j])))
-      }
-    }
-  }
   // Along a row each point is near the last: a sweep's or a NURBS's level is
   // found from the last one's parameters, row by row (afresh in thousands of
   // points it took seconds a face).
   const values: (number | null)[][] = points.map((row) => {
     const near = warmLevel(other, size / 8)
-    return row.map((p) => (inside(p, box, pad + step) ? near(p).value : null))
+    return row.map((p) => (inside(p, box, pad) ? near(p).value : null))
   })
   let leaf = 0
   const out: Vec3[] = []

@@ -404,23 +404,29 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   }
 
   // The piece of a face's own edges that runs through `p`, if any.
-  const pieceTraces = new Map<number, EdgeTrace>()
+  const pieceTraces = new Map<number, { trace: EdgeTrace; box: Box3 }>()
   const edgePieceAt = (x: 0 | 1, face: BrepFace, p: Vec3): number | null => {
     for (const loop of face.loops) {
       for (const c of loop) {
         for (const { piece } of edgePieces[x][c.edge]) {
           const made = pieces[piece]
           if (made.curve.kind === "point") continue
-          let trace = pieceTraces.get(piece)
-          if (!trace) {
-            trace = curveTrace(pool.points[made.start], pool.points[made.end], {
-              start: made.start,
-              end: made.end,
-              curve: made.curve,
-            })
-            pieceTraces.set(piece, trace)
+          let near = pieceTraces.get(piece)
+          if (!near) {
+            const trace = curveTrace(
+              pool.points[made.start],
+              pool.points[made.end],
+              { start: made.start, end: made.end, curve: made.curve }
+            )
+            near = { trace, box: traceBoxOf(trace) }
+            pieceTraces.set(piece, near)
           }
-          if (traceNearest(trace, p).distance <= tolerance * 10) return piece
+          // A piece whose box is far is none: the search along a spline's is
+          // what cost (a cylinder on an extruded spline circle, seconds).
+          if (!inBox(p, near.box, tolerance * 10)) continue
+          if (traceNearest(near.trace, p).distance <= tolerance * 10) {
+            return piece
+          }
         }
       }
     }
@@ -802,6 +808,27 @@ function facesCoincide(
   if (!GENERAL.has(f.surface.kind) && !GENERAL.has(g.surface.kind)) {
     return false
   }
+  // Asked again of the same faces (UNION, then INTERSECT, of one pair): the
+  // box is theirs and the tolerance their solids'.
+  let known = coincidences.get(f)
+  if (!known) coincidences.set(f, (known = new WeakMap()))
+  const found = known.get(g)
+  if (found !== undefined) return found
+  const answer = facesCoincideNow(a, f, b, g, box, tolerance)
+  known.set(g, answer)
+  return answer
+}
+
+const coincidences = new WeakMap<BrepFace, WeakMap<BrepFace, boolean>>()
+
+function facesCoincideNow(
+  a: Brep,
+  f: BrepFace,
+  b: Brep,
+  g: BrepFace,
+  box: Box3,
+  tolerance: number
+): boolean {
   const on = (s: BrepSurface, q: Vec3) =>
     Math.abs(surfaceLevel(s, q).value) <= 10 * tolerance
   for (const [solid, face, other] of [

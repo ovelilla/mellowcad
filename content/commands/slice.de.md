@@ -2,7 +2,7 @@
 title: "Befehl KAPPEN (SLICE) in AutoCAD"
 description: "Wie KAPPEN (SLICE, Alias KA) in AutoCAD funktioniert: die Volumenkörper, eine Ebene durch zwei Punkte, 3 Punkte, ein Objekt oder das BKS."
 figure: "Ein Zylinder, durch zwei Punkte entlang seiner Achse gekappt, die Hälfte auf der gewählten Seite bleibt: von Südosten gesehen."
-sourceHash: "17eb9edb0355"
+sourceHash: "924b51af040f"
 ---
 
 KAPPEN (SLICE) schneidet 3D-Volumenkörper mit einer Ebene und behält den Teil auf einer Seite, oder beide Teile als zwei Volumenkörper. Der Befehl fragt bis zur Eingabetaste nach den zu kappenden Volumenkörpern: Wie in AutoCAD 2027 wird eine vorher gewählte Menge verworfen und erneut abgefragt, und was kein Volumenkörper ist, wird übergangen. Dann folgt die Ebene: Standardmäßig geben Sie zwei Punkte an, und sie steht senkrecht durch sie, rechtwinklig zur XY-Ebene des BKS; die Optionen legen sie auf andere Weise fest. Zuletzt ein Punkt auf der Seite, die bleiben soll, oder die Eingabetaste, um beide zu behalten.

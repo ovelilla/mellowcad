@@ -2,7 +2,7 @@
 title: "Polecenie PŁAT (SLICE) w AutoCADzie"
 description: "Jak działa polecenie PŁAT (SLICE, skrót PAT) w AutoCADzie: bryły, płaszczyzna przez dwa punkty, 3punkty, obiekt lub LUW, potem zachowywana strona."
 figure: "Walec przecięty przez oś dwoma punktami, z zachowaną połową po wskazanej stronie: widok z południowego wschodu."
-sourceHash: "17eb9edb0355"
+sourceHash: "924b51af040f"
 ---
 
 Polecenie PŁAT (SLICE) przecina bryły 3D płaszczyzną i zachowuje część po jednej jej stronie albo obie części jako dwie bryły. Pyta o bryły do przecięcia, aż naciśniesz Enter: jak w AutoCADzie 2027 zbiór wybrany wcześniej zostaje odrzucony i pytanie pada ponownie, a to, co nie jest bryłą, zostaje pominięte. Potem płaszczyzna: domyślnie podajesz dwa punkty, a płaszczyzna przechodzi przez nie pionowo, prostopadle do płaszczyzny XY układu LUW; opcje wyznaczają ją inaczej. Na koniec punkt po stronie, którą chcesz zachować, albo Enter, aby zachować obie.

@@ -2,7 +2,7 @@
 title: "Comando TRANCIA (SLICE) in AutoCAD"
 description: "Come funziona TRANCIA (SLICE, alias TC) di AutoCAD: i solidi, un piano da due punti, 3punti, un oggetto o l'UCS, poi il lato da conservare. Provalo."
 figure: "Un cilindro tagliato lungo il suo asse da due punti, con la metà dal lato indicato conservata: visto da sud-est."
-sourceHash: "17eb9edb0355"
+sourceHash: "924b51af040f"
 ---
 
 TRANCIA (SLICE) taglia solidi 3D con un piano e conserva la parte da un lato, o entrambe le parti come due solidi. Chiede i solidi da tagliare, fino a Invio: come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo, e ciò che non è un solido viene ignorato. Poi il piano: per impostazione predefinita indichi due punti, e il piano è verticale e passa per essi, perpendicolare al piano XY dell'UCS; le opzioni lo definiscono in un altro modo. Infine un punto dal lato da conservare, oppure Invio per conservarli entrambi.

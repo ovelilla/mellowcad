@@ -123,10 +123,13 @@ export function surfaceFrame(
       }
     }
     case "revolution": {
-      const at = sweptCurvePoint(s.profile, v)
+      // Wrapped as a sweep's (below): a ring's spline turned round.
+      const range = profileClosure(s.profile)
+      const vv = range ? wrapped(v, range) : v
+      const at = sweptCurvePoint(s.profile, vv)
       const p = turnedAbout(at, s.origin, s.axis, u)
       const tangent = turnedAbout(
-        add3(s.origin, sweptCurveDerivative(s.profile, v)),
+        add3(s.origin, sweptCurveDerivative(s.profile, vv)),
         s.origin,
         s.axis,
         u
@@ -137,12 +140,18 @@ export function surfaceFrame(
         dv: sub3(tangent, s.origin),
       }
     }
-    case "extrusion":
+    case "extrusion": {
+      // Wrapped as a sweep's (below): a loop run backwards round a closed
+      // spline's prism, from its seam the other way, was read past its
+      // domain and a half of it sliced came out negative (ssi/i41).
+      const range = profileClosure(s.profile)
+      const uu = range ? wrapped(u, range) : u
       return {
-        p: add3(sweptCurvePoint(s.profile, u), scale3(s.direction, v)),
-        du: sweptCurveDerivative(s.profile, u),
+        p: add3(sweptCurvePoint(s.profile, uu), scale3(s.direction, v)),
+        du: sweptCurveDerivative(s.profile, uu),
         dv: s.direction,
       }
+    }
     case "sweep":
     case "nurbs": {
       // WHY wrapped: past its domain a spline runs on as a polynomial, not
@@ -181,31 +190,34 @@ function closureOf(s: Extract<Curved, { kind: "sweep" | "nurbs" }>): {
       v: periods.v === null ? null : d.v,
     }
   } else {
-    const u = sweptDomain(s.profile)
-    const ends =
-      s.profile.kind === "spline"
-        ? sub3(
-            sweptCurvePoint(s.profile, u[0]),
-            sweptCurvePoint(s.profile, u[1])
-          )
-        : null
-    const size = Math.max(
-      1,
-      ...(s.profile.kind === "spline"
-        ? s.profile.curve.controlPoints.map((p) =>
-            Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z))
-          )
-        : [])
-    )
-    const closesU =
-      ends !== null &&
-      Math.abs(ends.x) + Math.abs(ends.y) + Math.abs(ends.z) <= 1e-9 * size
     out = {
-      u: closesU ? u : null,
+      u: profileClosure(s.profile),
       v: motionCloses(s.motion, MODEL_TOLERANCE) ? s.motion.range : null,
     }
   }
   closures.set(s, out)
+  return out
+}
+
+const profileClosures = new WeakMap<SweptCurve, Range | null>()
+
+/** The domain a spline profile closes round, null where it is open or a conic (whose angle wraps by itself). */
+function profileClosure(c: SweptCurve): Range | null {
+  if (c.kind !== "spline") return null
+  const found = profileClosures.get(c)
+  if (found !== undefined) return found
+  const u = sweptDomain(c)
+  const ends = sub3(sweptCurvePoint(c, u[0]), sweptCurvePoint(c, u[1]))
+  const size = Math.max(
+    1,
+    ...c.curve.controlPoints.map((p) =>
+      Math.max(Math.abs(p.x), Math.abs(p.y), Math.abs(p.z))
+    )
+  )
+  const closes =
+    Math.abs(ends.x) + Math.abs(ends.y) + Math.abs(ends.z) <= 1e-9 * size
+  const out = closes ? u : null
+  profileClosures.set(c, out)
   return out
 }
 

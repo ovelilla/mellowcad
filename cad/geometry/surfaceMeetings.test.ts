@@ -1,5 +1,5 @@
 import fc from "fast-check"
-import { describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { eulerHolds } from "../../test/breps"
 import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
@@ -442,6 +442,162 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
           }
         ),
         { numRuns: 12 }
+      )
+    )
+  })
+})
+
+describe("the identity of volumes across lofts, tangencies and faces lying on each other (phase 7d-2)", () => {
+  /** Closed, Euler's, and vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B); a refusal is allowed, never a wrong figure. */
+  let made = 0
+  let refused = 0
+  const holds = (a: Brep, b: Brep) => {
+    // Nothing left (faces only touching, a solid taken whole) is none.
+    const measured = (r: Brep | null) => {
+      if (!r) return 0
+      expect(brepIsClosed(r)).toBe(true)
+      expect(eulerHolds(r)).toBe(true)
+      return brepVolume(r)
+    }
+    let v: { u: number; i: number; d: number }
+    try {
+      v = {
+        u: measured(brepBoolean("union", a, b)),
+        i: measured(brepBoolean("intersect", a, b)),
+        d: measured(brepBoolean("subtract", a, b)),
+      }
+    } catch (e) {
+      if (e instanceof SolidBooleanError) {
+        refused++
+        return
+      }
+      throw e
+    }
+    made++
+    const va = brepVolume(a)
+    const vb = brepVolume(b)
+    expect(v.u).toBeCloseTo(va + vb - v.i, 6)
+    expect(v.d).toBeCloseTo(va - v.i, 6)
+  }
+  // Not held by refusing: most pairs are combined.
+  afterEach(() => {
+    expect(made).toBeGreaterThan(refused)
+    made = 0
+    refused = 0
+  })
+
+  it("holds for a loft and a box, flush with its ends or through it", () => {
+    const solid = loft()
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.constantFrom(0, 40, 13.7),
+          fc.double({ min: -14, max: 6, noNaN: true }),
+          fc.double({ min: 2, max: 12, noNaN: true }),
+          fc.boolean(),
+          (z, x, size, up) => {
+            // Its top or bottom on the loft's end plane, or across it.
+            const box = boxBrep(
+              { x, y: -size / 2, z: up ? z : z - size },
+              { x: size, y: 0, z: 0 },
+              { x: 0, y: size, z: 0 },
+              { x: 0, y: 0, z: size }
+            )
+            holds(solid, box)
+          }
+        ),
+        { numRuns: 8 }
+      )
+    )
+  })
+
+  it("holds for a cylinder lying in a box's face, tangent to its sides or not", () => {
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: 2, max: 8, noNaN: true }),
+          fc.constantFrom(0, 1, 0.37),
+          // In quarters: a cap on the box's end or well off it. WHY: one
+          // within the model's tolerance of it (7.5e-9) is taken to lie on
+          // it, and the volumes stray by that much times the area.
+          fc.integer({ min: -16, max: 16 }).map((k) => k / 4),
+          fc.integer({ min: 12, max: 60 }).map((k) => k / 4),
+          (w, tight, start, length) => {
+            const box = boxBrep(
+              { x: 0, y: 0, z: 0 },
+              { x: 10, y: 0, z: 0 },
+              { x: 0, y: 2 * w, z: 0 },
+              { x: 0, y: 0, z: 10 }
+            )
+            // Its axis on the box's top, its radius the half width: tangent
+            // to both sides along their top edges (ssi/i32).
+            const r = tight === 1 ? w : tight === 0 ? w / 2 : w * 0.37
+            const rod = roundBrep(
+              { x: start, y: w, z: 10 },
+              X,
+              Y,
+              r,
+              r,
+              length,
+              1
+            )
+            holds(box, rod)
+          }
+        ),
+        { numRuns: 8 }
+      )
+    )
+  })
+
+  it("holds for a cylinder and an extruded spline circle lying on it", () => {
+    const w = Math.SQRT1_2
+    const circle = {
+      degree: 2,
+      knots: [0, 0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1, 1],
+      controlPoints: [
+        { x: 5, y: 0, z: 0 },
+        { x: 5, y: 5, z: 0 },
+        { x: 0, y: 5, z: 0 },
+        { x: -5, y: 5, z: 0 },
+        { x: -5, y: 0, z: 0 },
+        { x: -5, y: -5, z: 0 },
+        { x: 0, y: -5, z: 0 },
+        { x: 5, y: -5, z: 0 },
+        { x: 5, y: 0, z: 0 },
+      ],
+      weights: [1, w, 1, w, 1, w, 1, w, 1],
+    }
+    const prism = extrusionBrep(
+      {
+        axes: { x: X, y: Y, z: Z },
+        elevation: 0,
+        faces: [
+          { loops: [[{ kind: "spline", curve: circle, from: 0, to: 1 }]] },
+        ],
+      },
+      { x: 0, y: 0, z: 10 }
+    )!
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: -8, max: 8, noNaN: true }),
+          fc.double({ min: 2, max: 20, noNaN: true }),
+          fc.double({ min: 0, max: 2 * Math.PI, noNaN: true }),
+          (base, height, turn) => {
+            const x = { x: Math.cos(turn), y: Math.sin(turn), z: 0 }
+            const rod = roundBrep(
+              { x: 0, y: 0, z: base },
+              Z,
+              x,
+              5,
+              5,
+              height,
+              1
+            )
+            holds(rod, prism)
+          }
+        ),
+        { numRuns: 8 }
       )
     )
   })

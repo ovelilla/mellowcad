@@ -1537,15 +1537,17 @@ solid: a cylinder cut askew into 235.6194 and 549.7787, a sphere, a cone along i
 and across faces no closed form meets, marched (phase 7d): a torus askew into 785.6066506 and
 990.9221415 (ssi/i07, MPDUMP 785.6066501 and 990.9221421), a SWEEP along a spline square to X and
 askew (i13: 671.4819450 and 550.4004221; i31: 921.2884122 and 300.5939547), a LOFT through its waist
-askew into two of 2932.1531434 (i17). A swept rectangle is cut across its side edges, each piece
-running its stretch of the trajectory, exact (a twisted one square to its rail: the volume up to the
-cut by its own integral), the meeting found where the sweep's grid of seeds straddles the plane's
-thin face; a plane's cap closed by marched curves is measured to their exact corners.
+askew into two of 2932.1531434 (i17). A swept edge cut runs its stretch of the trajectory; a
+plane's cap closed by marched curves is measured to their exact corners. A closed
+spline's prism sliced askew halves into its own volumes, a CV spline's (ssi/i41: 308.2674276 and
+307.6492391, MPDUMP's) and a periodic one's (i42: two of 333.0435148).
 `'ZOOM` and `'ORTHOMODE` run at its prompts (p168, p169); `'SLICE` is refused (p105). One undo step,
 `SLICE`, also for REDO and `UNDO 2` (s13, p170). Its rail slot is beside UNION's, as in the Solid
 Editing panel.
 
-**Missing:** surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
+**Missing:** a plane square to a SWEEP's path where the profile lies in a plane square to it too
+(a rectangle along a straight rail), whose meeting the seeds miss, the face thinner than a cell of
+the sweep's grid, and some cuts of a twisted sweep by a box, refused as the booleans refuse; surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
 polyline as the plane's object, which AutoCAD takes (solid-edits/p165; here `Unable to extract the
 plane of the selected object.`); what the booleans refuse (UNION's Missing), which says `1 boolean
 operation(s) failed.` here; whether a refused second or third point sets LASTPOINT, as here (**unverified**: a

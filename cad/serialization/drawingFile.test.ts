@@ -10,14 +10,14 @@ import {
   toDrawingFile,
 } from "./drawingFile"
 import { createSweptSolid } from "../domain/sweptSolids"
-import { brepSliced } from "../geometry/solidEdits"
+import { brepBoolean } from "../geometry/solidBooleans"
 import {
   PlanarProfile,
   railSweepBrep,
   revolutionBrep,
   revolveSide,
 } from "../geometry/sweeps"
-import type { RailCurve } from "../geometry/solids"
+import { type RailCurve, boxBrep } from "../geometry/solids"
 import { loftBrep } from "../geometry/lofts"
 import type { Vec3 } from "../geometry/Vec3"
 import { DEFAULT_LAYER_ID } from "../domain/layers"
@@ -1207,18 +1207,24 @@ describe("tolerates damaged and legacy content", () => {
       expect(read(raw)).toEqual([])
     }
     // A piece a cut leaves of a side edge runs a span of its motion.
-    const { front } = brepSliced(line.brep, {
-      origin: { x: 4, y: 0, z: 0 },
-      normal: { x: 1, y: 0, z: 0 },
-    })
+    const rest = brepBoolean(
+      "subtract",
+      line.brep,
+      boxBrep(
+        { x: 3, y: -5, z: -5 },
+        { x: 3, y: 0, z: 0 },
+        { x: 0, y: 10, z: 0 },
+        { x: 0, y: 0, z: 10 }
+      )
+    )!
     const piece: Entity = {
       id: "piece",
       type: "solid3d",
       layerId: DEFAULT_LAYER_ID,
-      brep: front!,
+      brep: rest,
     }
     expect(
-      front!.edges.some((e) => e.curve.kind === "swept" && e.curve.span)
+      rest.edges.some((e) => e.curve.kind === "swept" && e.curve.span)
     ).toBe(true)
     expect(
       read(JSON.parse(serializeDrawing(snapshotOf([piece]))).entities[0])

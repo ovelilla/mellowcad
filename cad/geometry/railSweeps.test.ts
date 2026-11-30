@@ -25,7 +25,7 @@ import { brepMesh, meshArea } from "./faceMesh"
 import { pointInSolid } from "./brepQueries"
 import { viewLines } from "./hiddenLines"
 import { SolidBooleanError, brepBoolean } from "./solidBooleans"
-import { brepFaceExtruded, brepSliced } from "./solidEdits"
+import { brepFaceExtruded } from "./solidEdits"
 import {
   motionPoint,
   railDomain,
@@ -205,51 +205,6 @@ describe("railSweepBrep, against the console", () => {
     // WHY refused: the prism would be bounded by the trajectories' fitted
     // splines, its volume off by their stray (a second reading's finding).
     expect(() => brepFaceExtruded(brep, flat, 0.5)).toThrow(SolidBooleanError)
-  })
-
-  it("is sliced across its side edges, each piece running a span of its motion", () => {
-    const rail: RailCurve = {
-      kind: "spline",
-      curve: {
-        degree: 3,
-        knots: [0, 0, 0, 0, 1, 1, 1, 1],
-        controlPoints: [p(20, 0), p(21, 0), p(22, 0), p(50, 0)],
-      },
-    }
-    const brep = sweep(
-      rectangle(),
-      CENTRED_BASE,
-      rail,
-      [0, 1],
-      0.5,
-      Math.PI / 2
-    )!
-    const { front, back } = brepSliced(brep, {
-      origin: p(35, 0),
-      normal: p(-1, 0),
-    })
-    // WHY: a piece of a side edge kept its whole motion's range, and the
-    // trajectory it was read along ran past its vertices.
-    for (const half of [front!, back!]) {
-      expect(brepIsClosed(half)).toBe(true)
-      expect(
-        half.edges.some((e) => e.curve.kind === "swept" && e.curve.span)
-      ).toBe(true)
-    }
-    // The rail runs along X, so the cut is square to it at x = 35.
-    let lo = 0
-    let hi = 1
-    for (let k = 0; k < 60; k++) {
-      const m = (lo + hi) / 2
-      if (railPoint(rail, m).x < 35) lo = m
-      else hi = m
-    }
-    const exact = 8 * integrate((t) => (1 - t / 2) ** 2 * bezierSpeed(t), 0, lo)
-    expect(brepVolume(front!)).toBeCloseTo(exact, 6)
-    expect(brepVolume(front!) + brepVolume(back!)).toBeCloseTo(
-      brepVolume(brep),
-      9
-    )
   })
 
   it("turns twice for a twist of 720° along a line (s93's 139.841 is ACIS's fit of 140)", () => {
