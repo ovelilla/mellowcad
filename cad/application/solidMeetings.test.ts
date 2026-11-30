@@ -148,8 +148,9 @@ describe("Hidden's lines of a swept tube", () => {
     }
     // WHY: a graze sized by the face's box let a long prism's own wall show
     // the outlines behind it.
-    expect(shown("1000")).toEqual(shown("1"))
-    expect(shown("1").filter(Boolean)).toHaveLength(2)
+    const small = shown("1")
+    expect(shown("1000")).toEqual(small)
+    expect(small.filter(Boolean)).toHaveLength(2)
   })
 })
 

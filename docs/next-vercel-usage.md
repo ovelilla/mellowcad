@@ -149,7 +149,12 @@ los arreglos de Hidden y de ZOOM Extensión y la investigación y el plan de la 
 y la purga de Cloudflare, en verde; el CI falló una vez en una propiedad de
 `cad/geometry/massProperties.test.ts` que no se reproduce en local con su semilla ni con su
 contraejemplo (ajena al push: `research/flaky/massProperties-2026-11-27.txt`) y pasó al
-relanzarlo.
+relanzarlo. El push del 30/11 a las 06:37, de `798ff460` a `ccf34b30`, con la palabra del dueño y
+tras la lectura del 29/11 (§3), llevó la lectura del 28/11 y las entregas 7a a 7d-2 de
+`docs/next-solids.md` (SWEEP, LOFT, la intersección general de superficies y lo que la sigue); el
+despliegue, en verde a las 06:51, y la purga de Cloudflare, en verde; el CI se canceló a los 15
+minutos de su límite, con todas las pruebas que alcanzó en verde (el paso de pruebas, más de 13
+minutos en el runner con la fase 7): el límite pasa a 25 en el commit siguiente, pendiente de push.
 
 ## 5. La caché de Cloudflare delante de Vercel
 

@@ -20,7 +20,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # WHY 25: the solids' tests grew with phase 7 (SWEEP, LOFT, the general
+    # meeting of two surfaces), and under coverage on the runner the test step
+    # alone took past 13 minutes on 30/11/2026 (5 on a desktop): the job was
+    # cancelled at 15 with every test it reached passing.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
 
