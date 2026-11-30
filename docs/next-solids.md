@@ -10,8 +10,10 @@
 > (30/11/2026): la tangencia a lo largo de una arista, las caras que se apoyan una en otra, los dos
 > fallos de la extrusión de spline y el coste (malla, MASSPROP, Hidden, la órbita fluida); la
 > 7d-3, en gran parte (30/11/2026): el corte a escuadra de un barrido y la lente del LOFT, los
-> cortes de un barrido con torsión, la marcha por un polo o un ápice; lo siguiente es la 7d-4, la
-> 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> cortes de un barrido con torsión, la marcha por un polo o un ápice; la 7d-4, en gran parte
+> (30/11/2026): la esquina de SWEEP junto a un arco con perfil curvo o fuera del recorrido, los
+> lazos entre las líneas de las rejillas, Hidden en la mitad del tiempo; lo siguiente es la 7d-5
+> (primero, la extrusión de una spline cerrada sujeta, que se mide mal), la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -519,6 +521,52 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      generatriz (rehusada: más de ocho nudos se toman por tangencia a lo largo de una curva); el coste de Hidden (arriba: los
      polígonos de las caras guardados para el punto en la cara, menos muestras donde nada cruza);
      la topología de ACIS de i43–i47 en MPDUMP cuando Windows deje cargar el plugin.
+     **Hecha en gran parte** (30/11/2026; lo demás, la 7d-5). **Lo cerrado antes de construir**
+     (sweep/s120–s124 y ssi/i52–i64, consola con MASSPROP; MPDUMP sigue sin cargar: NETLOAD falla
+     como el 30/11 por la mañana, y la topología de ACIS de s64, s78 e i43–i47 queda sin ver): el
+     perfil fuera del recorrido por el lado de fuera de la esquina, con el arco girando hacia
+     cualquiera de los dos lados, es el relleno de dos tramos ingletados (s121 989.0178, s123
+     714.1593, s124 1032.0549: 208π + 34π², 400 + 100π y 184π + 46π²; una esquina que no sea recta,
+     sin sonda); por el lado de dentro (s120 481.9313, s122 810.9587) ninguna regla sencilla de
+     paredes que acaban donde se cruzan da la cifra a 1e-3; la bola tangente en el ápice a una
+     generatriz del cono (i52–i55): ACIS la combina, su intersección 2.5133 (0,8π exacta), su unión
+     y su diferencia 1e-3 lejos de las exactas (306.1182119 y 259.2861137); una barra de 0,05 que
+     roza una bola o la cintura de un LOFT (i56–i61): ACIS las une, con las cifras de su LOFT
+     ajustado; dos extrusiones de spline que comparten su primer tramo (i62–i64): ACIS las combina,
+     4646.875, 3758.3333 y 888.5417, que suman. **Hecho:** s64, el toro y el cilindro del relleno
+     tangentes a lo largo del círculo del perfil, arista de las dos caras: las booleanas aceptan una
+     tangencia a lo largo de una curva donde cada punto de contacto queda fuera de una de las caras
+     o en una arista de las dos (`apart`), y la rechazan como antes en lo demás (897.7274121 por
+     integral propia); s78, s121, s123 y s124, el relleno ingletado (`cornerSection`), exactos; los
+     lazos entre las líneas de las rejillas, buscados desde el punto de normales paralelas que
+     rodean (`loopSeeds`, con un tope documentado que rehúsa), en las rejillas de un parche y de las
+     superficies analíticas: la barra que roza el LOFT fuera de sus líneas, que se unía como si no
+     se tocaran; Hidden de 529 a 232 ms por vista con el tubo de s05 unido a una caja (las muestras
+     de una spline guardadas y pasadas por tramos, los parámetros del rayo dados al punto en la
+     cara), y en Chrome el peor fotograma al soltar la órbita de 300–383 a 150–183 ms, las líneas
+     idénticas byte a byte. Arreglos que salieron por el camino, de la segunda lectura: el recurso a
+     las rejillas cuando el octree se queda sin casillas rehúsa si no ven contacto; las puntas de un
+     lazo fino ya no se toman por nudos. Tests de propiedades: círculos de radio al azar en la
+     esquina, sobre el recorrido o fuera (a 5e-8 de su integral), cajas en la esquina (identidad de
+     volúmenes o negativa), barras que rozan una bola o el LOFT (a 5e-8 de la integral de la lente).
+   - **7d-5 — lo que queda de la intersección general**, por este orden:
+     1. **La extrusión de una spline cerrada sujeta (clamped) se mide mal**, sin aviso, y es
+        anterior a la fase 7 (sigue igual en `aa79bbf8`): JOIN de una spline de control y una
+        línea, o una región de ellas, extruidas 10, dan −1252.78 donde AutoCAD da 3758.33 (el área
+        de la región, 375.83, es buena); una spline cerrada sujeta sin nudo triple, flujo lateral
+        cero. `surfacePeriods` toma la cara por periódica en u porque la spline cierra, y la regla
+        de la costura, en el punto de partida, se lleva a u = 0 o a u = 4, que son el mismo; las
+        splines periódicas de i41 e i42 no lo destapan porque su vector de nudos no es sujeto.
+        Arreglarlo o rehusarlo antes de nada más.
+     2. El perfil por el lado de dentro de una esquina junto a un arco (s120, s122), que hoy se
+        rehúsa: hallar la regla de ACIS (más sondas, y MPDUMP si carga).
+     3. Dos caras generales que coinciden en un tramo y luego se separan (i62–i64), hoy
+        `1 boolean operation(s) failed.`.
+     4. La bola tangente en el ápice a una generatriz (i52–i55), hoy rehusada.
+     5. La medida de una lente de 1e-4 de hondo (1.3e-7 donde es 2.2e-8): el flujo de sus caras,
+        lejos del origen, casi se cancela.
+     6. Lo que queda del coste de Hidden: los rayos contra el barrido (un tercio), el cruce de un
+        lazo con su arista biseccionado por la inversión del barrido (un sexto), los contornos.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

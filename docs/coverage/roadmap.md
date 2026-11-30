@@ -67,10 +67,13 @@ us to walk again, whereas a command costs the same before or after it.
    sliced askew, the kernel's cost (Conceptual's mesh, MASSPROP of trimmed sweeps, Hidden's rays,
    a fluid orbit in Hidden and Conceptual); 7d-3 in large part (2026-11-30): a sweep sliced square
    to its rail and a loft's thin lens beside a box measured exactly, a twisted sweep cut by a box at
-   its rail, booleans marched through a ball's poles and a cone's apex (modify.md). Next, 7d-4
-   (SWEEP's corner beside an arc for a curved profile, s64 and s78; loops smaller than a seed's
-   cell; Hidden's cost), 7c-2 (sections of different
-   kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings dialog) or 7e.
+   its rail, booleans marched through a ball's poles and a cone's apex (modify.md); 7d-4 in large
+   part (2026-11-30): SWEEP's corner beside an arc for a curved profile and for one laid off the
+   path on the corner's outside (draw.md), the loops of a meeting between the seeds' grid lines,
+   Hidden in half the time (modify.md). Next, 7d-5 (first, EXTRUDE of a closed clamped spline,
+   measured wrong; then a profile on a turn's inside beside an arc, faces that coincide in part,
+   the ball tangent at a cone's apex), 7c-2 (sections of different kinds, Normal to and the draft
+   angles, Guides, Path, POint, the Loft Settings dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own
    after phase 6, not yet scheduled: VSCURRENT's Wireframe, Shaded, Shaded with edges, Shades of
    Gray, Sketchy and X-ray, and the viewport controls' visual style menu to switch them as
