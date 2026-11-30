@@ -2,7 +2,7 @@
 title: "Commande STYLVISCOURANT (VSCURRENT) dans AutoCAD"
 description: "STYLVISCOURANT (VSCURRENT, alias SV) d'AutoCAD règle le style visuel : Filaire 2D, Masqué et Conceptuel, ce que chacun dessine et comment revenir au filaire."
 figure: "Une pièce percée d'un trou, vue du sud-est : STYLVISCOURANT Conceptuel ombre ses faces et dessine ses arêtes par-dessus."
-sourceHash: "aa4e49e83441"
+sourceHash: "d06873f62261"
 ---
 
 STYLVISCOURANT (VSCURRENT) règle le style visuel : la façon dont la vue dessine les solides 3D. La commande demande un style, en proposant le style courant par défaut, et Entrée le garde. <Keyword id="2dwireframe" /> dessine toutes les arêtes, celles de derrière aussi ; <Keyword id="Hidden" /> masque ce que cachent les faces ; <Keyword id="Conceptual" /> peint les faces, ombrées. Le style appartient à la vue et est enregistré avec le dessin, et chaque exécution est une seule étape d'annulation. La commande ne peut pas s'utiliser à l'intérieur d'une autre.

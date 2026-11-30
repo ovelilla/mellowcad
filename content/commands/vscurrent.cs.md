@@ -3,7 +3,7 @@ title: "Vizuální styly v AutoCADu: příkaz AKTUÁLNÍVS (VSCURRENT)"
 metaTitle: "Vizuální styly v AutoCADu: AKTUÁLNÍVS"
 description: "Jak v AutoCADu změnit vizuální styl příkazem AKTUÁLNÍVS (VSCURRENT, zkratka VC): 2D drátový model, Skrytý a Koncepční, co který kreslí a jak se vrátit do 2D."
 figure: "Kvádr s průchozím otvorem, viděný od jihovýchodu: AKTUÁLNÍVS Koncepční vystínuje jeho plochy a nakreslí na ně hrany."
-sourceHash: "aa4e49e83441"
+sourceHash: "d06873f62261"
 ---
 
 Příkaz AKTUÁLNÍVS (VSCURRENT) nastaví vizuální styl: to, jak pohled kreslí 3D tělesa. Zeptá se na styl a nabídne aktuální jako výchozí, takže Enter ho ponechá. <Keyword id="2dwireframe" /> kreslí každou hranu, i ty vzadu; <Keyword id="Hidden" /> skryje to, co zakrývají plochy; <Keyword id="Conceptual" /> plochy vybarví, se stínováním. Styl patří pohledu a ukládá se do výkresu a každé spuštění je jeden krok, který lze vrátit zpět. Uvnitř jiného příkazu ho použít nelze.

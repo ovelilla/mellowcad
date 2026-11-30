@@ -8,8 +8,10 @@
 > intersección general de dos superficies por marcha, y con ella las booleanas, SLICE, SECTION y
 > PRESSPULL contra barridos, NURBS y los pares analíticos sin forma cerrada; la 7d-2, en gran parte
 > (30/11/2026): la tangencia a lo largo de una arista, las caras que se apoyan una en otra, los dos
-> fallos de la extrusión de spline y el coste (malla, MASSPROP, Hidden, la órbita fluida); lo
-> siguiente es la 7d-3, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> fallos de la extrusión de spline y el coste (malla, MASSPROP, Hidden, la órbita fluida); la
+> 7d-3, en gran parte (30/11/2026): el corte a escuadra de un barrido y la lente del LOFT, los
+> cortes de un barrido con torsión, la marcha por un polo o un ápice; lo siguiente es la 7d-4, la
+> 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -471,6 +473,52 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      algunos cortes de un barrido con torsión por una caja, que fallan; el contorno del LOFT bajo
      su cintura en Hidden, que falta (anterior a la 7d-2); Hidden sigue a 0,4 s por vista con
      barridos, lo que se nota al soltar la órbita.
+     **Hecha en gran parte** (30/11/2026; lo demás, la 7d-4). **Lo cerrado antes de construir**
+     (ssi/i43–i51, consola con MASSPROP y Hidden ploteado; MPDUMP no cargó: el Control de
+     aplicaciones de Windows bloquea desde esa mañana el plugin sin firmar, así que la topología de
+     ACIS de i43–i47 queda sin ver): el LOFT junto a la caja da en MASSPROP 414.2643, 6474.1989 y
+     5450.0291, que ni siquiera suman (0,036): la exacta por integral propia es 414.2505635 (no la
+     414.3005720 que citaba el encargo), 6474.2482352 y 5450.0557232; el rectángulo barrido por un
+     recorrido recto se corta a escuadra en 120 y 120 (i46), y escalado a la mitad y torcido un
+     cuarto de vuelta en 63.7599 y 36.5905, el barrido ajustado de ACIS (i47; los exactos,
+     63.8053310 y 36.5946690); el contorno del LOFT en Hidden, de frente, en isométrica SO, desde
+     arriba y desde abajo (i48–i51), es el que ya dibuja el núcleo. **Hecho:** las semillas leen
+     los puntos de la rejilla a una casilla de la caja de solape, y la que cae fuera se busca otra
+     vez desde su punto metido en la caja; la lente se medía mal por dos causas, una astilla de
+     tramo de 4e-12 en la esquina del corte (su cuerda era el error de la esquina, y los puntos de
+     Gauss caían en la otra rama de la curva) y la cara plana medida sobre la spline mientras la
+     curva se medía sobre la intersección (el sólido no cerraba: su volumen cambiaba con el punto
+     de referencia, 6e-7); la marcha por un polo o un ápice parte allí la curva como ACIS (i36,
+     i37: dos aristas de polo a polo, V2 E2 F2; i38: una arista cerrada con su vértice en el ápice,
+     V2 E2 F3; i39 V3 E3 F3), y la cara de una esfera cuyos bordes pasan junto a un polo se mide
+     sobre otro eje de la esfera, el que deja sus bordes más lejos de los polos (el área y el flujo
+     no dependen del eje; así nada se pliega donde corren los lazos): bola∩barra 173.8949731,
+     cono∩barra 68.7748173, exactas. Arreglos que salieron por el camino: una arista cerrada de un
+     solo tramo en una cara plana se perdía (la segunda lectura); una normal con −0 en una cara
+     plana volteada; un nudo buscado donde las superficies se cruzan lejos de tocarse (una barra a
+     una millonésima del ápice, 10 s a 1,9); y de la segunda lectura, un segmento de bola girado
+     cuya tapa queda junto al polo, medido sobre el otro eje con el dominio del primero (una bola
+     entera de menos), y una bola tangente en el ápice a una generatriz del cono, que se colgaba
+     minutos en sus nudos y ahora se rehúsa al momento. **El coste**, medido: los ficheros de tests de
+     sólidos tardan lo que tardaban, y Hidden sigue a 0,4 s por vista con el tubo de s05 unido a
+     una caja (939 puntos muestreados por vista, 3,6 rayos cada uno: el corte del rayo con el
+     barrido el 35 %, el punto en la cara de la caja a través de sus agujeros de spline el 22 %,
+     en la del barrido el 14 %, los contornos el 20 %). Tests de propiedades con cajas junto a la
+     cintura del LOFT, cajas contra un barrido torcido y barras por polos y ápices o junto a ellos
+     (cerrado, Euler, la identidad de volúmenes); la tabla de cada cifra, contra su integral.
+   - **7d-4 — lo que queda de la intersección general**, cada cosa con su investigación: la esquina
+     de SWEEP con perfil curvo junto a un arco (s64: el tramo de toro y el cilindro del relleno de
+     la esquina son tangentes a lo largo del círculo del perfil donde empieza el arco, una
+     tangencia a lo largo de una curva que la marcha rehúsa; s78: `spansPath` rehúsa un perfil
+     fuera del recorrido, y el relleno pide otra forma de cruzar las paredes); los lazos menores
+     que una casilla de las semillas (un criterio: todo lazo cerrado de la intersección rodea, en
+     una de las superficies, un punto donde las normales son paralelas, un extremo del nivel de la
+     otra; buscar esos puntos en las casillas finas y marchar desde ellos, o rehusar si hay uno sin
+     lazo); dos caras generales que coinciden en parte y luego se separan; una barra a una
+     millonésima del ápice de un cono (rehusada o 1,9 s) y una bola tangente en el ápice a una
+     generatriz (rehusada: más de ocho nudos se toman por tangencia a lo largo de una curva); el coste de Hidden (arriba: los
+     polígonos de las caras guardados para el punto en la cara, menos muestras donde nada cruza);
+     la topología de ACIS de i43–i47 en MPDUMP cuando Windows deje cargar el plugin.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

@@ -288,9 +288,7 @@ selected, Conceptual turns them blue (a white box's top 184,201,224 hovered, 148
 Ctrl the one face, and a face taken shows no tint but the gizmo (d04, d05; here the lines alone);
 lineweights narrower than 2D Wireframe's (0.80 mm: 6 px against 9–10, d06; the absolute scale
 **unverified**, the profile's Lineweight Settings display scale unread); OBSCUREDLTYPE, OBSCUREDCOLOR, HALOGAP, INTERSECTIONDISPLAY and the VS* variables
-(Hidden's VSEDGES 2, VSSILHEDGES 1, VSOBSCUREDEDGES 0, VSEDGECOLOR ByEntity, v01); a LOFT's outline
-below its waist in Hidden (an hourglass of circles of 10, 5 and 10 shows its upper half's alone,
-as before the 7d-2: cause unread). HIDE, which in
+(Hidden's VSEDGES 2, VSSILHEDGES 1, VSOBSCUREDEDGES 0, VSEDGECOLOR ByEntity, v01). HIDE, which in
 2027 shows the 2D Wireframe view with hidden lines removed only until the next REGEN or ZOOM, the
 solids faceted (p04), and in Wireframe switches to Hidden ("HIDE command after save causes items
 to vanish")

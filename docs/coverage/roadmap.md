@@ -65,9 +65,11 @@ us to walk again, whereas a command costs the same before or after it.
    closed form (modify.md, draw.md); 7d-2 in large part (2026-11-30): tangency along an edge,
    faces lying on each other (a SWEEP's flat sides Planes, as ACIS's), a closed spline's prism
    sliced askew, the kernel's cost (Conceptual's mesh, MASSPROP of trimmed sweeps, Hidden's rays,
-   a fluid orbit in Hidden and Conceptual). Next, 7d-3 (a meeting through a pole or an apex, a
-   plane square to a sweep's rail and the thin lens it uncovered,
-   SWEEP's corner beside an arc for a curved profile, s64 and s78), 7c-2 (sections of different
+   a fluid orbit in Hidden and Conceptual); 7d-3 in large part (2026-11-30): a sweep sliced square
+   to its rail and a loft's thin lens beside a box measured exactly, a twisted sweep cut by a box at
+   its rail, booleans marched through a ball's poles and a cone's apex (modify.md). Next, 7d-4
+   (SWEEP's corner beside an arc for a curved profile, s64 and s78; loops smaller than a seed's
+   cell; Hidden's cost), 7c-2 (sections of different
    kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own
    after phase 6, not yet scheduled: VSCURRENT's Wireframe, Shaded, Shaded with edges, Shades of
