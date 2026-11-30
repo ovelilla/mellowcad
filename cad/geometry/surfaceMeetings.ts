@@ -67,7 +67,7 @@ const MAX_FIT_POINTS = 40000
 /** How far the curve may lie off the meeting, as a share of the tolerance. */
 const FIT = 0.25
 
-/** The same where one surface is a plane, whose face Green measures along the spline. */
+/** The same where one surface is a plane: a region SECTION leaves is measured along the spline. */
 const FIT_PLANE = 0.01
 
 /** How near to parallel, as the sine of their angle, the normals are where the surfaces touch. */
@@ -356,12 +356,10 @@ function patchGrid(s: Patch): { points: Vec3[][]; uv: UV[][] } {
  * everywhere. A loop between grid lines is missed, so both surfaces' grids
  * are read: a thin rod's meeting with a loft is a small loop on the loft's
  * grid but goes round the rod's (a second reading's finding: missed, the
- * union came out as if the solids did not touch). Only points near the box
- * are read: a plane square to a sweep's rail, its box thinner than a cell,
- * is missed and the cut refused (7d-3). WHY not read within a cell of it:
- * that found the meeting, but also a loft's beside a box whose side its
- * waist clears by a hair, where the thin lens left was measured 2.6e-3 out
- * (a property's counterexample; refused before).
+ * union came out as if the solids did not touch). Points within a step of
+ * the grid of the box are read: a sign changing between two points either
+ * side of a thin box is a crossing inside it (a plane square to a sweep's
+ * rail, its box thinner than a cell: refused, the 7d-2).
  */
 function gridSeeds(
   points: readonly (readonly Vec3[])[],
@@ -375,12 +373,24 @@ function gridSeeds(
   const pad = 0.02 * size + 10 * tolerance
   const rows = points.length
   const columns = points[0]?.length ?? 0
+  let step = 0
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < columns; j++) {
+      for (const [di, dj] of [
+        [1, 0],
+        [0, 1],
+      ]) {
+        const q = points[i + di]?.[j + dj]
+        if (q) step = Math.max(step, length3(sub3(q, points[i][j])))
+      }
+    }
+  }
   // Along a row each point is near the last: a sweep's or a NURBS's level is
   // found from the last one's parameters, row by row (afresh in thousands of
   // points it took seconds a face).
   const values: (number | null)[][] = points.map((row) => {
     const near = warmLevel(other, size / 8)
-    return row.map((p) => (inside(p, box, pad) ? near(p).value : null))
+    return row.map((p) => (inside(p, box, pad + step) ? near(p).value : null))
   })
   let leaf = 0
   const out: Vec3[] = []
@@ -698,7 +708,8 @@ export function marchedMeeting(
   const fine: Track[] = []
   for (const track of tracks) {
     if (track.points.length < 2) continue
-    // A plane's face is measured on the spline itself, not on the meeting.
+    // A region in a plane is measured on the spline itself (a solid's face
+    // is not: `planeMeetingNodes`).
     const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
     const done = refined(la, lb, track, fit * tolerance)
     if (!done) return "unsupported"

@@ -3,7 +3,7 @@ import { Vec3, add3, cross3, dot3, scale3, sub3 } from "./Vec3"
 import { Axes3, axesToWorld } from "./ocs"
 import { bsplineIntegral } from "./nurbs"
 import { polynomialRule, trigRule } from "./quadrature"
-import { faceSamples } from "./faceRegions"
+import { faceSamples, planeMeetingNodes } from "./faceRegions"
 import { PlanarCurve, curveDerivative, curvePoint } from "./planarCurves"
 import { RegionFace } from "./planarRegions"
 import {
@@ -336,6 +336,14 @@ function planeFaceMoments(
   face.loops.forEach((loop, i) =>
     loop.forEach((coedge, j) => {
       const c = brep.edges[coedge.edge].curve
+      const met = planeMeetingNodes(brep, face, coedge)
+      if (met) {
+        for (const { p, d, w } of met) {
+          const at = sub3(p, about)
+          add({ x: dot3(at, ex), y: dot3(at, ey) }, dot3(d, ey), w)
+        }
+        return
+      }
       if (c.kind !== "swept") {
         curveMoments(flat.face.loops[i][j], add, sum, origin)
         return

@@ -43,6 +43,7 @@ import {
   faceRegion,
   faceRegionMeasures,
   isoRuns,
+  planeMeetingNodes,
   regionContains,
   surfaceParams,
 } from "./faceRegions"
@@ -1077,6 +1078,16 @@ function planeFaceArea(
   face.loops.forEach((loop, i) =>
     loop.forEach((coedge, j) => {
       const c = brep.edges[coedge.edge].curve
+      const met = planeMeetingNodes(brep, face, coedge)
+      if (met) {
+        for (const { p, d, w } of met) {
+          const x = dot3(sub3(p, about), flat.axes.x)
+          const y = dot3(sub3(p, about), flat.axes.y)
+          area +=
+            ((x * dot3(d, flat.axes.y) - y * dot3(d, flat.axes.x)) / 2) * w
+        }
+        return
+      }
       if (c.kind !== "swept") {
         area += curveSweptArea(flat.face.loops[i][j])
         return

@@ -328,6 +328,80 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("measures a plane's closed edge of one span on the edge itself (a second reading's finding)", () => {
+    // A closed cubic Bézier, (0, 0) (12, 0) (0, 12) (0, 0): its area 21.6.
+    // WHY: its cap was read as a meeting with the prism's side, one group
+    // from its vertex to itself, a chord of nought, and dropped: 144.
+    const bezier = {
+      degree: 3,
+      knots: [0, 0, 0, 0, 1, 1, 1, 1],
+      controlPoints: [
+        { x: 0, y: 0, z: 0 },
+        { x: 12, y: 0, z: 0 },
+        { x: 0, y: 12, z: 0 },
+        { x: 0, y: 0, z: 0 },
+      ],
+    }
+    const prism = extrusionBrep(
+      {
+        axes: { x: X, y: Y, z: Z },
+        elevation: 0,
+        faces: [
+          { loops: [[{ kind: "spline", curve: bezier, from: 0, to: 1 }]] },
+        ],
+      },
+      { x: 0, y: 0, z: 10 }
+    )!
+    expect(brepVolume(prism)).toBeCloseTo(216, 9)
+    // Cut by a box, a cap of the spline left on each half.
+    const box = boxBrep(
+      { x: 2, y: -1, z: -1 },
+      { x: 20, y: 0, z: 0 },
+      { x: 0, y: 20, z: 0 },
+      { x: 0, y: 0, z: 12 }
+    )
+    const { i, d } = volumes(prism, box)
+    expect(i + d).toBeCloseTo(216, 9)
+  })
+
+  it("measures the lens a loft's waist leaves beside a box's side (ssi/i43–i45)", () => {
+    // The box's sides at y = ±5.04 clear the waist, of radius 5, by 0.04:
+    // in its face x = 0 the loft's meridian, r(z) = 5 + (z − 20)²/80, leaves
+    // a lens 3.58 long and 0.04 wide. WHY not MASSPROP's 414.2643, 6474.1989
+    // and 5450.0291 (which do not even add up: by 0.036): ACIS's fitted
+    // curves; the exact intersection is ∫ A(z) dz over the box's heights,
+    // A(z) = c√(r² − c²) + r² asin(c/r) where r > c = 5.04, else πr²/2. Its
+    // meeting was found once the seeds read the points beside a thin box;
+    // then a sliver of a span at the lens' corner, and the box's planes
+    // measured on their splines while the loft was measured on the meeting,
+    // left the three 1e-4 to 6e-7 off.
+    const solid = loft()
+    const box = boxBrep(
+      { x: 0, y: -5.04, z: 13.7 },
+      { x: 10.08, y: 0, z: 0 },
+      { x: 0, y: 10.08, z: 0 },
+      { x: 0, y: 0, z: 10.08 }
+    )
+    const { u, i, d } = volumes(solid, box)
+    expect(i).toBeCloseTo(414.2505635, 6)
+    expect(u).toBeCloseTo(6474.2482352, 6)
+    expect(d).toBeCloseTo(5450.0557232, 6)
+    // A box whose face x = 0 runs through the axis, past the waist: that
+    // face's flux about the origin is nought, so only its closing shows, and
+    // the union and the difference came out 6e-7 off where the cap was
+    // measured on the spline and the loft on the meeting.
+    const past = boxBrep(
+      { x: 0, y: -5.45, z: 25.2 },
+      { x: 12, y: 0, z: 0 },
+      { x: 0, y: 10.9, z: 0 },
+      { x: 0, y: 0, z: 3 }
+    )
+    const v = volumes(solid, past)
+    expect(v.i).toBeCloseTo(145.428129, 6)
+    expect(v.u).toBeCloseTo(6111.2781577, 6)
+    expect(v.d).toBeCloseTo(5718.8781577, 6)
+  })
+
   it("finds a thin rod's meeting with a loft, a loop between the loft's grid lines (a second reading's finding)", () => {
     const solid = loft()
     for (const z of [20.4, 21.2]) {
@@ -502,6 +576,31 @@ describe("the identity of volumes across lofts, tangencies and faces lying on ea
               { x: size, y: 0, z: 0 },
               { x: 0, y: size, z: 0 },
               { x: 0, y: 0, z: size }
+            )
+            holds(solid, box)
+          }
+        ),
+        { numRuns: 8 }
+      )
+    )
+  })
+
+  it("holds for a loft and a box whose side its waist clears by a hair, or crosses", () => {
+    const solid = loft()
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: 8, max: 32, noNaN: true }),
+          fc.double({ min: -14, max: 6, noNaN: true }),
+          // Its sides at y = ±w/2, about the waist's radius of 5.
+          fc.double({ min: 9.9, max: 11, noNaN: true }),
+          fc.double({ min: 2, max: 12, noNaN: true }),
+          (z, x, w, h) => {
+            const box = boxBrep(
+              { x, y: -w / 2, z },
+              { x: 12, y: 0, z: 0 },
+              { x: 0, y: w, z: 0 },
+              { x: 0, y: 0, z: h }
             )
             holds(solid, box)
           }

@@ -1431,7 +1431,10 @@ the kernel marches their meeting (`geometry/surfaceMeetings.ts`): cylinders whos
 cross askew (i01–i04, i20), a cone with a cylinder or a cone (i05, i06, i27), a torus with a
 cylinder (i24, i28), a sphere with a rod off its centre, a SWEEP along a spline with a box, a
 cylinder or another sweep (i09–i12, i25, i30), a LOFT's NURBS face with a cylinder or a box it stands
-on (i15, i16, i21). The curve is ACIS's kind, a non-rational cubic of double knots through points of
+on (i15, i16, i21), or a box whose sides its waist clears by 0.04, the thin lens they leave measured
+to its exact figure (i43–i45: 414.2505635, 6474.2482352 and 5450.0557232, by an integral of its own;
+their B-rep's topology unprobed, MPDUMP's plugin blocked by Windows' application control on
+30/11/2026). The curve is ACIS's kind, a non-rational cubic of double knots through points of
 the meeting (MPDUMP's NurbCurve3d, 66 control points for i01's loops, 1e-4 off the surfaces); here
 within a quarter of the tolerance, a hundredth beside a plane. Loops that touch where the surfaces
 do are cut there (i26: a cylinder tangent inside another, its figure of eight), and solids touching
@@ -1457,7 +1460,10 @@ not add up with it, k08), while MPDUMP's B-rep volume, 1866.9126769560326, is th
 says 1882.6729 where the exact union is 1882.6607177 (i01, MPDUMP 1882.6607176), and a face is
 measured on the meeting itself, not on the fitted curve, where ACIS's B-rep strays from the exact
 figure by up to 6e-5 (i03 1906.6845365 against 1906.6845553, i05 610.1500003 against 610.1500075,
-i30 1415.8433005 against 1415.8433634, each exact by an integral of its own). Solids that only touch at a point stay two
+i30 1415.8433005 against 1415.8433634, each exact by an integral of its own), and MASSPROP of a
+loft's lens beside a box, 414.2643, 6474.1989 and 5450.0291, does not even add up, by 0.036 (i43–i45).
+A plane's face is measured on the meeting too, as the curved face across it is, so that the solid
+closes: on their fitted splines the volume moved with the point it was taken about. Solids that only touch at a point stay two
 shells of the one solid, where ACIS joins them (s04, its MPDUMP's 3 shells). A pair of surfaces with
 no closed form here, where their faces meet, says AutoCAD's `1 boolean operation(s) failed.`
 (22133; es `Fallaron 1 operaciones booleanas.`, pt-BR `Falha de 1 operação(ções) booleana(s).`) and
@@ -1538,7 +1544,10 @@ solid: a cylinder cut askew into 235.6194 and 549.7787, a sphere, a cone along i
 and across faces no closed form meets, marched (phase 7d): a torus askew into 785.6066506 and
 990.9221415 (ssi/i07, MPDUMP 785.6066501 and 990.9221421), a SWEEP along a spline square to X and
 askew (i13: 671.4819450 and 550.4004221; i31: 921.2884122 and 300.5939547), a LOFT through its waist
-askew into two of 2932.1531434 (i17). A swept edge cut runs its stretch of the trajectory; a
+askew into two of 2932.1531434 (i17), a SWEEP of a rectangle along a straight spline sliced square to
+it, its cut's face thinner than a cell of the seeds, into 120 and 120 (i46), and scaled to a half and
+twisted a quarter turn into 63.8053310 and 36.5946690, the exact sweep's (i47; MASSPROP 63.7599 and
+36.5905, ACIS's fitted surface, whole 100.3505 where the exact is 100.4). A swept edge cut runs its stretch of the trajectory; a
 plane's cap closed by marched curves is measured to their exact corners. A closed
 spline's prism sliced askew halves into its own volumes, a CV spline's (ssi/i41: 308.2674276 and
 307.6492391, MPDUMP's) and a periodic one's (i42: two of 333.0435148).
@@ -1546,9 +1555,7 @@ spline's prism sliced askew halves into its own volumes, a CV spline's (ssi/i41:
 `SLICE`, also for REDO and `UNDO 2` (s13, p170). Its rail slot is beside UNION's, as in the Solid
 Editing panel.
 
-**Missing:** a plane square to a SWEEP's path where the profile lies in a plane square to it too
-(a rectangle along a straight rail), whose meeting the seeds miss, the face thinner than a cell of
-the sweep's grid, and some cuts of a twisted sweep by a box, refused as the booleans refuse; surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
+**Missing:** some cuts of a twisted sweep by a box, refused as the booleans refuse; surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
 polyline as the plane's object, which AutoCAD takes (solid-edits/p165; here `Unable to extract the
 plane of the selected object.`); what the booleans refuse (UNION's Missing), which says `1 boolean
 operation(s) failed.` here; whether a refused second or third point sets LASTPOINT, as here (**unverified**: a

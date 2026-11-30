@@ -3,7 +3,7 @@ title: "Cortar sólidos en AutoCAD: CORTE (SLICE)"
 metaTitle: "Cortar sólidos en AutoCAD: comando CORTE (SLICE)"
 description: "Cómo funciona CORTE (SLICE, alias CO) de AutoCAD en español: los sólidos, el plano por dos puntos, 3puntos o el SCP, y el lado que se queda. Pruébalo gratis."
 figure: "Un cilindro cortado por su eje con dos puntos, conservando la mitad del lado designado: visto desde el sudeste."
-sourceHash: "924b51af040f"
+sourceHash: "02f4e7347163"
 ---
 
 CORTE (SLICE en inglés) corta sólidos 3D con un plano y conserva la parte de un lado, o las dos partes como dos sólidos. Pide los sólidos que vas a cortar, hasta Intro: como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo, y pasa por alto lo que no es un sólido. Después, el plano: por defecto das dos puntos, y el plano pasa por ellos en vertical, perpendicular al plano XY del SCP; las opciones lo dan de otro modo. Por último, un punto del lado que quieres conservar, o Intro para conservar los dos.

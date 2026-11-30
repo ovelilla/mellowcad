@@ -1483,7 +1483,10 @@ function assembled(
       }
     const surface: BrepSurface =
       patch.surface.kind === "plane"
-        ? { ...patch.surface, normal: scale3(patch.surface.normal, -1) }
+        ? {
+            ...patch.surface,
+            normal: unsigned0(scale3(patch.surface.normal, -1)),
+          }
         : patch.surface
     const domain = patch.domain
       ? {
