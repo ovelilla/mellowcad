@@ -1017,6 +1017,26 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
     expect(Math.abs(brepVolume(common) - exact)).toBeLessThan(5e-8)
   })
 
+  it("follows a thin rod's loop on a ball from its sharp tip, round once (a property's counterexample)", () => {
+    // WHY: marched from the lens's end, where its two branches run closer
+    // than a step, the march missed its start coming back and went round
+    // again, and the passes were taken for nodes: refused after 12 s.
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 10)
+    const R = (z: number) => Math.sqrt(Math.max(0, 100 - z * z))
+    const [phi, depth, r, lift] = [
+      0.00007789746188481772, 0.0010003042221069336, 0.020002937316894533,
+      -0.023030567169189456,
+    ]
+    const d = R(lift) + r - depth
+    const common = brepBoolean("intersect", ball, rodAt(phi, d, lift, r))!
+    expect(brepIsClosed(common)).toBe(true)
+    expect(eulerHolds(common)).toBe(true)
+    const exact = grazed(R, d, lift, r)
+    expect(Math.abs(brepVolume(common) - exact)).toBeLessThan(
+      2e-3 * exact + 5e-8
+    )
+  })
+
   it("finds a thin rod's loop on a ball or a loft wherever it grazes it, exact by an integral of its own", () => {
     const solid = loft()
     const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 10)

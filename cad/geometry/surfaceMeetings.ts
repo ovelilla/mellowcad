@@ -941,6 +941,39 @@ function distanceTo(points: readonly Vec3[], p: Vec3): number {
   return best
 }
 
+/**
+ * Whether a closed track came back by its start before it closed there: a
+ * loop marched from its sharp tip (a thin rod grazing a ball, its lens's
+ * end), where the two branches run closer than a step and the march, back
+ * there, missed the start and went round again, two passes of one curve
+ * that `withNodes` takes for many nodes.
+ */
+function passesStart(track: Track): boolean {
+  const start = track.points[0]
+  const far = Math.max(...track.points.map((p) => length3(sub3(p, start))))
+  // Away, back by it, and away again.
+  let phase = 0
+  for (const p of track.points) {
+    const d = length3(sub3(p, start))
+    if (phase !== 1 && d > far / 2) {
+      if (phase === 2) return true
+      phase = 1
+    } else if (phase === 1 && d < far / 20) phase = 2
+  }
+  return false
+}
+
+/** The track's point where it runs straightest, its longest step's start: a start the march closes on cleanly. */
+function flattest(track: Track): Vec3 {
+  let best = 0
+  let most = -1
+  for (let i = 0; i + 1 < track.points.length; i++) {
+    const step = length3(sub3(track.points[i + 1], track.points[i]))
+    if (step > most) [best, most] = [i, step]
+  }
+  return track.points[best]
+}
+
 /** The surfaces' meeting near `box`, by marching (above). */
 export function marchedMeeting(
   a: BrepSurface,
@@ -1027,7 +1060,11 @@ export function marchedMeeting(
     const ahead = march(la, lb, start, 1, box, size, tolerance)
     if (!ahead) return "unsupported"
     if (ahead.closed) {
-      tracks.push(ahead)
+      const again = passesStart(ahead)
+        ? march(la, lb, flattest(ahead), 1, box, size, tolerance)
+        : ahead
+      if (!again?.closed || passesStart(again)) return "unsupported"
+      tracks.push(again)
       continue
     }
     const behind = march(la, lb, start, -1, box, size, tolerance)
