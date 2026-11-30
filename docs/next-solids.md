@@ -14,7 +14,9 @@
 > (30/11/2026): la esquina de SWEEP junto a un arco con perfil curvo o fuera del recorrido, los
 > lazos entre las líneas de las rejillas, Hidden en la mitad del tiempo; la 7d-5, en parte
 > (30/11/2026): los sólidos de una spline cerrada sujeta, que se medían mal, y el perfil de lados a
-> escuadra por dentro de una esquina junto a un arco; lo siguiente es la 7d-6, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> escuadra por dentro de una esquina junto a un arco; la 7d-6, en gran parte (30/11/2026): la lente
+> fina medida desde la altura de su lazo, el perfil curvo u oblicuo por dentro de esa esquina y las
+> extrusiones de splines que comparten un tramo; lo siguiente es la 7d-7, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -629,6 +631,55 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         sólido; la cancelación viene del espesor frente al tamaño, y pide más precisión por cara.
      6. El coste de Hidden (los rayos contra el barrido, el cruce de un lazo con su arista, los
         contornos), sin tocar en la 7d-5.
+     **Hecha en gran parte** (30/11/2026; lo demás, la 7d-7). **Lo cerrado antes de construir**
+     (sweep/s131–s134, consola con MASSPROP; MPDUMP carga otra vez desde esta sesión, dos sondas
+     seguidas): la esquina entre dos arcos sigue la misma regla (s131 713.7749 y s132 837.0690 por
+     dentro; por integral propia de los desplazados recortados, 713.7750068 y 837.0674941; el
+     cilindro de corte, el de la cónica de puntos a igual distancia de las dos circunferencias), y
+     ACIS une i62 en una sola cara NURBS, la de B, con sus aristas cortadas donde se separan (V6 E8
+     F4). **Hecho:** el punto 1 de raíz: la cara de la bola integraba sus columnas desde el polo,
+     10³ cada una para una lente de 10⁻⁶, y la lente salía según dónde cayera alrededor de la bola,
+     del 47 % corta a 54 veces ella; ahora cada lazo se integra desde su propia altura en toda
+     superficie de `v` abierto, y la marcha que sale de la punta aguda de una lente (perdida por un
+     lado, titubeante al volver, o sin cerrar nunca) se repite desde donde el lazo corre más recto:
+     2.200 barras barridas, la peor a 7e-8 de su integral, ninguna rehusada, y la lente de 1e-4 de
+     hondo (el punto 5) exacta también; la propiedad, ahora desde 1e-4 de hondo y con cota de una
+     millonésima (antes, un 3,6 % de la lente). El punto 2 para un círculo o un perfil oblicuo
+     (s122 810.9539436, s126 758.6291299, s129 202.6688481, s130 824.8970399, a 2e-9 de su integral
+     y a 5e-3 de la superficie ajustada de ACIS): las dos piezas recortadas se reconocen en la curva
+     que marchan cada una (`pieceUse`, `traceMeetings`), y salieron por el camino dos caras tomadas
+     por apoyadas por los puntos de su borde común y una tira de 2e-4 de un toro contada dentro de
+     su cara; el coste, de 7,1 a 3,4 s (Newton completo en la proyección sobre un perfil de spline).
+     El punto 3 para dos extrusiones de splines: i62–i64 exactas, y la propiedad con el tramo
+     compartido al principio o al final y alturas iguales o distintas; por el camino, un corte a
+     4e-16 de un nudo que dejaba un tramo de esa anchura con su derivada sin sentido, y el recorrido
+     de una cara donde dos curvas tangentes con contacto C2 salen de un vértice (las cuerdas, a una
+     misma distancia); la segunda lectura de la pieza 3 encontró dos caras de una misma superficie,
+     vecinas tras un corte, medidas sobre el «encuentro» de la superficie consigo misma (6839.45
+     donde es 6839.41, sin aviso), arreglado, y una extrusión de una spline CV de 20 puntos medida
+     un 4,6 % corta desde el primer arreglo de la sesión (la altura propia de cada lazo): las
+     extrusiones vuelven a medirse desde su base, con su test, y la puerta de la pieza 3 halló lo
+     mismo en un cono (una barra por su ápice, 1,4e-9 fuera de la identidad): los conos, desde su
+     ápice; por qué perdían eso, sin hallar. **Encontrado y sin arreglar:** dos propiedades anteriores a esta sesión que
+     fallan al azar en la puerta: la identidad de volúmenes de una caja en la esquina de s64
+     (`pathSweeps.test.ts`, unas 5 de 300 a 1e-6, las caras del toro y del cilindro cortados a 3e-9
+     de su flujo) y «holds a curved profile's corners beside an arc» (semilla 158228354: un
+     círculo de radio 1.6956 sobre la trayectoria rehusado, igual en 9739967c).
+   - **7d-7 — lo que queda de la 7d-6**, por este orden:
+     1. Las dos propiedades que fallan al azar en la puerta (arriba): reproducirlas y arreglarlas
+        de raíz; y por qué la cara de una extrusión medida desde la mitad de su lazo pierde un
+        4,6 % con una spline de 20 puntos, y la de un cono 1,4e-9 (hoy, desde su base y su
+        ápice, como antes).
+     2. La esquina entre dos arcos con el perfil por dentro (s131, s132): el cilindro de la cónica
+        en `insideCut` y el recorte de un arco a cada lado.
+     3. Dos extrusiones de splines con los mismos extremos que se cruzan entre ellos, rehusadas
+        más de la mitad de las veces (sin tramo compartido; sin sonda); dos que se tocan cara
+        contra cara en su tramo compartido (la unión rehusada), y las caras de barridos, NURBS o
+        revoluciones que coinciden en parte.
+     4. La bola tangente en el ápice a una generatriz (i52–i55), rehusada.
+     5. Un perfil con splines por dentro de una esquina junto a un arco, rehusado al momento (sus
+        encuentros tardan más de 10 s y alguno se rehúsa).
+     6. El coste de Hidden, sin tocar.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

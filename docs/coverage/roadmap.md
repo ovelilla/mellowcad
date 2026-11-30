@@ -72,10 +72,13 @@ us to walk again, whereas a command costs the same before or after it.
    path on the corner's outside (draw.md), the loops of a meeting between the seeds' grid lines,
    Hidden in half the time (modify.md); 7d-5 in part (2026-11-30): the solids of a clamped spline
    that closes on itself (EXTRUDE, REVOLVE, SWEEP, the booleans and SLICE), measured wrong before,
-   and SWEEP's square profile on a corner's inside beside an arc (draw.md). Next, 7d-6 (a curved
-   profile on that inside, faces that coincide in part, the ball tangent at a cone's apex), 7c-2
-   (sections of different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft
-   Settings dialog) or 7e.
+   and SWEEP's square profile on a corner's inside beside an arc (draw.md); 7d-6 in large part
+   (2026-11-30): a thin lens measured from its loop's own height (a rod grazing a ball, up to 47 %
+   short before), SWEEP's circle or slanted profile on that inside (draw.md), two extruded splines
+   that share a stretch (modify.md). Next, what 7d-6 leaves (a corner between two arcs, the ball
+   tangent at a cone's apex, extruded splines crossing, Hidden's cost), 7c-2 (sections of
+   different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
+   dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own
    after phase 6, not yet scheduled: VSCURRENT's Wireframe, Shaded, Shaded with edges, Shades of
    Gray, Sketchy and X-ray, and the viewport controls' visual style menu to switch them as
