@@ -2,7 +2,7 @@
 title: "AutoCAD SZEL (SLICE) parancs"
 description: "Az AutoCAD SZEL (SLICE, rövidítése SL) parancsa: szilárdtestek, sík két ponttal, 3 ponttal, objektummal vagy az FKR-rel, majd a megtartott oldal. Próbálja ki!"
 figure: "Henger a tengelyén át két ponttal elszelve, a kijelölt oldali fele megtartva: délkeletről nézve."
-sourceHash: "02f4e7347163"
+sourceHash: "17eb9edb0355"
 ---
 
 A SZEL (SLICE) parancs síkkal elvágja a 3D szilárdtesteket, és megtartja a sík egyik oldalán lévő részt, vagy mindkét részt két külön szilárdtestként. Először a szelni kívánt szilárdtesteket kéri, amíg meg nem nyomja az Enter billentyűt: ahogy az AutoCAD 2027-ben, az előre kijelölt halmazt elveti, és újra rákérdez, ami pedig nem szilárdtest, azt kihagyja. Ezután jön a sík: alapértelmezés szerint két pontot kell megadni, és a sík függőlegesen áll rajtuk át, merőlegesen az FKR XY síkjára; az opciókkal másképp is megadható. Végül a megtartandó oldal egy pontja következik, vagy az Enter, amely mindkét részt megtartja.

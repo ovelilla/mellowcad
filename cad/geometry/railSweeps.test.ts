@@ -1,11 +1,14 @@
+import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
 import { eulerHolds } from "../../test/breps"
+import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
 import { Vec3, add3, length3, scale3, sub3 } from "./Vec3"
 import { arbitraryAxis, axesToWorld, worldToAxes } from "./ocs"
 import { PlanarCurve } from "./planarCurves"
 import { PlanarProfile, railSweepBrep } from "./sweeps"
 import {
+  Brep,
   RailCurve,
   SweepMotion,
   boxBrep,
@@ -265,6 +268,156 @@ describe("railSweepBrep, against the console", () => {
     expect(brepVolume(front!)).toBeCloseTo(exact, 6)
     expect(brepVolume(back!)).toBeCloseTo(100.4 - exact, 6)
   })
+
+  it("is cut by a box whose edge runs along its rail, its faces thinner than a cell (7d-3)", () => {
+    const rail: RailCurve = {
+      kind: "spline",
+      curve: {
+        degree: 3,
+        knots: [0, 0, 0, 0, 1, 1, 1, 1],
+        controlPoints: [p(20, 0), p(21, 0), p(22, 0), p(50, 0)],
+      },
+    }
+    const m: SweepMotion = {
+      rail,
+      range: [0, 1],
+      scale: 0.5,
+      twist: Math.PI / 2,
+    }
+    const profile = laid(rectangle(), CENTRED_BASE, m)
+    const brep = railSweepBrep(profile, [m])!
+    // Half a unit along the rail, its corner on it: its faces along the rail
+    // meet the twisted sides inside a box half a unit thick, between two
+    // rows of the seeds' grid (2.5 apart there), from which the search for a
+    // point of both landed outside it: refused (7d-2).
+    const [x0, w, d, h] = [37.5, 0.5, 3.5, 0.3]
+    const box = boxBrep(p(x0, 0, 0), p(w, 0, 0), p(0, d, 0), p(0, 0, h))
+    const u = brepBoolean("union", brep, box)!
+    const i = brepBoolean("intersect", brep, box)!
+    const less = brepBoolean("subtract", brep, box)!
+    for (const r of [u, i, less]) {
+      expect(brepIsClosed(r)).toBe(true)
+      expect(eulerHolds(r)).toBe(true)
+    }
+    // Exact: the profile's corners carried along the rail by the motion,
+    // each section clipped by the box's (y, z) rectangle, integrated over x.
+    const loop = profile.faces[0].loops[0]
+    const corners = loop.map((c) =>
+      axesToWorld(profile.axes, {
+        x: (c as { start: { x: number; y: number } }).start.x,
+        y: (c as { start: { x: number; y: number } }).start.y,
+        z: profile.elevation,
+      })
+    )
+    const tAt = (x: number) => {
+      let lo = 0
+      let hi = 1
+      for (let k = 0; k < 60; k++) {
+        const mid = (lo + hi) / 2
+        if (railPoint(rail, mid).x < x) lo = mid
+        else hi = mid
+      }
+      return (lo + hi) / 2
+    }
+    const section = (x: number) => {
+      const t = tAt(x)
+      let poly = corners.map((c) => {
+        const q = motionPoint(m, c, t)
+        return { y: q.y, z: q.z }
+      })
+      for (const [k, lo, sign] of [
+        ["y", 0, 1],
+        ["y", d, -1],
+        ["z", 0, 1],
+        ["z", h, -1],
+      ] as const) {
+        const inside = (q: { y: number; z: number }) => sign * (q[k] - lo) >= 0
+        const out: { y: number; z: number }[] = []
+        poly.forEach((a, j) => {
+          const b = poly[(j + 1) % poly.length]
+          if (inside(a)) out.push(a)
+          if (inside(a) !== inside(b)) {
+            const f = (lo - a[k]) / (b[k] - a[k])
+            out.push({ y: a.y + (b.y - a.y) * f, z: a.z + (b.z - a.z) * f })
+          }
+        })
+        poly = out
+      }
+      let area = 0
+      poly.forEach((a, j) => {
+        const b = poly[(j + 1) % poly.length]
+        area += (a.y * b.z - b.y * a.z) / 2
+      })
+      return Math.abs(area)
+    }
+    // In pieces: the clipped area has kinks where a corner crosses the box.
+    const pieces = 40
+    let exact = 0
+    for (let k = 0; k < pieces; k++) {
+      exact += integrate(
+        section,
+        x0 + (w * k) / pieces,
+        x0 + (w * (k + 1)) / pieces
+      )
+    }
+    expect(exact).toBeCloseTo(0.0927975, 7)
+    expect(brepVolume(i)).toBeCloseTo(exact, 6)
+    const va = brepVolume(brep)
+    expect(brepVolume(less)).toBeCloseTo(va - exact, 6)
+    expect(brepVolume(u)).toBeCloseTo(va + w * d * h - exact, 6)
+  })
+
+  it("is cut by boxes anywhere, closed, Euler's and adding up, or refused (7d-3)", () => {
+    const rail: RailCurve = {
+      kind: "spline",
+      curve: {
+        degree: 3,
+        knots: [0, 0, 0, 0, 1, 1, 1, 1],
+        controlPoints: [p(20, 0), p(21, 0), p(22, 0), p(50, 0)],
+      },
+    }
+    const brep = sweep(rectangle(), CENTRED_BASE, rail, [0, 1], 0.5, 1.5)!
+    const va = brepVolume(brep)
+    let made = 0
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.double({ min: 18, max: 48, noNaN: true }),
+          fc.double({ min: -3, max: 2, noNaN: true }),
+          fc.double({ min: -3, max: 2, noNaN: true }),
+          fc.double({ min: 0.5, max: 12, noNaN: true }),
+          fc.double({ min: 0.3, max: 4, noNaN: true }),
+          fc.double({ min: 0.3, max: 4, noNaN: true }),
+          (x, y, z, w, d, h) => {
+            const box = boxBrep(p(x, y, z), p(w, 0, 0), p(0, d, 0), p(0, 0, h))
+            const measured = (r: Brep | null) => {
+              if (!r) return 0
+              expect(brepIsClosed(r)).toBe(true)
+              expect(eulerHolds(r)).toBe(true)
+              return brepVolume(r)
+            }
+            let v: { u: number; i: number; d: number }
+            try {
+              v = {
+                u: measured(brepBoolean("union", brep, box)),
+                i: measured(brepBoolean("intersect", brep, box)),
+                d: measured(brepBoolean("subtract", brep, box)),
+              }
+            } catch (e) {
+              if (e instanceof SolidBooleanError) return
+              throw e
+            }
+            made++
+            expect(v.u).toBeCloseTo(va + w * d * h - v.i, 6)
+            expect(v.d).toBeCloseTo(va - v.i, 6)
+          }
+        ),
+        { numRuns: 8 }
+      )
+    )
+    // Not held by refusing: 360 of 360 sampled boxes combined.
+    expect(made).toBeGreaterThan(4)
+  }, 120_000)
 
   it("turns twice for a twist of 720° along a line (s93's 139.841 is ACIS's fit of 140)", () => {
     const rail: RailCurve = { kind: "line", start: p(20, 0), end: p(50, 0) }

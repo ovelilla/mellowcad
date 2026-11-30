@@ -2,7 +2,7 @@
 title: "Příkaz ODŘÍZNI (SLICE) v AutoCADu"
 description: "Jak funguje příkaz ODŘÍZNI (SLICE, zkratka OZ) v AutoCADu: tělesa, rovina dvěma body, 3body, objektem nebo USS, pak strana, která zůstane."
 figure: "Válec rozříznutý osou dvěma body, se zachovanou polovinou na určené straně: pohled od jihovýchodu."
-sourceHash: "02f4e7347163"
+sourceHash: "17eb9edb0355"
 ---
 
 Příkaz ODŘÍZNI (SLICE) rozřízne 3D tělesa rovinou a ponechá část na jedné její straně, nebo obě části jako dvě tělesa. Ptá se na tělesa k rozříznutí, dokud nestisknete Enter: jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu, a co není těleso, se přeskočí. Pak rovina: ve výchozím nastavení zadáte dva body a rovina jimi prochází svisle, kolmo k rovině XY systému USS; možnosti ji určí jinak. Nakonec bod na straně, kterou chcete ponechat, nebo Enter pro ponechání obou.

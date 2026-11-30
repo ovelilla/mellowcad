@@ -2,7 +2,7 @@
 title: "Commande SECTION (SLICE) dans AutoCAD"
 description: "Comment SECTION (SLICE, alias SE) d'AutoCAD coupe des solides 3D par un plan : deux points, 3points, un objet ou le SCU, puis le côté à garder. Essayez-le."
 figure: "Un cylindre coupé par son axe avec deux points, la moitié du côté désigné gardée : vu du sud-est."
-sourceHash: "02f4e7347163"
+sourceHash: "17eb9edb0355"
 ---
 
 SECTION (SLICE) coupe des solides 3D par un plan et garde la partie située d'un côté, ou les deux parties sous forme de deux solides. Elle demande les solides à couper, jusqu'à Entrée : comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé, et ce qui n'est pas un solide est ignoré. Puis le plan : par défaut, vous indiquez deux points, et il se dresse à la verticale en passant par eux, perpendiculaire au plan XY du SCU ; les options le donnent autrement. Enfin, un point du côté à garder, ou Entrée pour garder les deux.

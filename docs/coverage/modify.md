@@ -1430,7 +1430,9 @@ one (s04). **Where no closed form meets two faces** (phase 7d; ssi/i01–i32, MP
 the kernel marches their meeting (`geometry/surfaceMeetings.ts`): cylinders whose axes miss or
 cross askew (i01–i04, i20), a cone with a cylinder or a cone (i05, i06, i27), a torus with a
 cylinder (i24, i28), a sphere with a rod off its centre, a SWEEP along a spline with a box, a
-cylinder or another sweep (i09–i12, i25, i30), a LOFT's NURBS face with a cylinder or a box it stands
+cylinder or another sweep (i09–i12, i25, i30), a twisted one with a box whose edge runs along its rail, its faces along
+the rail thinner than a cell of the seeds (0.0927975, the profile's corners carried along the rail,
+each section clipped by the box), a LOFT's NURBS face with a cylinder or a box it stands
 on (i15, i16, i21), or a box whose sides its waist clears by 0.04, the thin lens they leave measured
 to its exact figure (i43–i45: 414.2505635, 6474.2482352 and 5450.0557232, by an integral of its own;
 their B-rep's topology unprobed, MPDUMP's plugin blocked by Windows' application control on
@@ -1555,7 +1557,7 @@ spline's prism sliced askew halves into its own volumes, a CV spline's (ssi/i41:
 `SLICE`, also for REDO and `UNDO 2` (s13, p170). Its rail slot is beside UNION's, as in the Solid
 Editing panel.
 
-**Missing:** some cuts of a twisted sweep by a box, refused as the booleans refuse; surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
+**Missing:** surfaces, as the plane (Surface) and as objects sliced, and meshes; a planar 3D
 polyline as the plane's object, which AutoCAD takes (solid-edits/p165; here `Unable to extract the
 plane of the selected object.`); what the booleans refuse (UNION's Missing), which says `1 boolean
 operation(s) failed.` here; whether a refused second or third point sets LASTPOINT, as here (**unverified**: a

@@ -220,6 +220,14 @@ function ontoBothWith(
     : null
 }
 
+/** `p` moved into the box along each axis it lies outside it on; `p` itself when inside. */
+function clamped(p: Vec3, box: Box3): Vec3 {
+  const x = Math.min(box.max.x, Math.max(box.min.x, p.x))
+  const y = Math.min(box.max.y, Math.max(box.min.y, p.y))
+  const z = Math.min(box.max.z, Math.max(box.min.z, p.z))
+  return x === p.x && y === p.y && z === p.z ? p : { x, y, z }
+}
+
 function inside(p: Vec3, box: Box3, pad: number): boolean {
   return (
     p.x >= box.min.x - pad &&
@@ -359,7 +367,11 @@ function patchGrid(s: Patch): { points: Vec3[][]; uv: UV[][] } {
  * union came out as if the solids did not touch). Points within a step of
  * the grid of the box are read: a sign changing between two points either
  * side of a thin box is a crossing inside it (a plane square to a sweep's
- * rail, its box thinner than a cell: refused, the 7d-2).
+ * rail, its box thinner than a cell: refused, the 7d-2). And where the
+ * point of both found from there lies outside the box, it is sought again
+ * from its start moved into the box: a face along the rail, its box half a
+ * unit thick between rows 2.5 apart, landed beside it (a twisted sweep cut
+ * by a box at its rail, refused, the 7d-2).
  */
 function gridSeeds(
   points: readonly (readonly Vec3[])[],
@@ -396,7 +408,14 @@ function gridSeeds(
   const out: Vec3[] = []
   const tryFrom = (p: Vec3) => {
     const q = ontoBothWith(la, lb, p, tolerance)
-    if (q && inside(q, box, pad)) out.push(q)
+    if (q && inside(q, box, pad)) {
+      out.push(q)
+      return
+    }
+    const held = clamped(p, box)
+    if (held === p) return
+    const r = ontoBothWith(la, lb, held, tolerance)
+    if (r && inside(r, box, pad)) out.push(r)
   }
   for (let i = 0; i < rows; i++) {
     for (let j = 0; j < columns; j++) {
