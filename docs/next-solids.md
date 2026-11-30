@@ -6,8 +6,10 @@
 > hechas (28/11/2026); la 7c, en parte (29/11/2026): la superficie NURBS del B-rep y LOFT por
 > secciones cerradas de un mismo tipo, Ruled y Smooth fit; la 7d, en gran parte (29/11/2026): la
 > intersección general de dos superficies por marcha, y con ella las booleanas, SLICE, SECTION y
-> PRESSPULL contra barridos, NURBS y los pares analíticos sin forma cerrada; lo siguiente es la
-> 7d-2, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> PRESSPULL contra barridos, NURBS y los pares analíticos sin forma cerrada; la 7d-2, en gran parte
+> (30/11/2026): la tangencia a lo largo de una arista, las caras que se apoyan una en otra, los dos
+> fallos de la extrusión de spline y el coste (malla, MASSPROP, Hidden, la órbita fluida); lo
+> siguiente es la 7d-3, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -417,6 +419,58 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      spline: un plano casi a escuadra con su eje (normal (0.3, 0.1, 1)) deja una mitad de volumen
      negativo, y un perfil de spline periódica lanza un `TypeError` en `bsplineInsertKnot` en vez de
      `1 boolean operation(s) failed.`.
+     **Hecha en gran parte** (30/11/2026; lo demás, la 7d-3). **Lo cerrado antes de construir**
+     (ssi/i33–i42, consola trazada con MPDUMP y MASSPROP): ACIS acaba todos los casos. Un
+     rectángulo barrido apoyado en la tapa de una caja (i33) tiene sus caras planas como Planes y la
+     tapa queda con su huella como agujero (V16 E24 F11); dos que se cruzan en un plano funden sus
+     tapas (i34, V32 E48 F18); un cilindro sobre una spline circular exacta extruida deja la cara
+     del cilindro donde coinciden y la NURBS debajo (i35); la barra de radio 3 a 3 del centro de una
+     bola de 5 deja dos aristas de polo a polo (i36, V2 E2 F2) y el cono atravesado por su vértice
+     una arista cerrada con su vértice en el ápice (i38); s78 da 668.4956 (i40), s64 897.7274 en su
+     B-rep; la extrusión cortada por el plano de normal (0.3, 0.1, 1), 308.2674276 y 307.6492391
+     (i41), y la de spline periódica, dos mitades iguales de 333.0435148 (i42). **Hecho:** un corte
+     que sale tangente a la arista en que acaba gira hacia donde va su cuerda (i32: 1589.0486225, la
+     topología de ACIS); la cara plana de un barrido es un plano, medido por la trayectoria exacta
+     de sus aristas (i33 y i34, las cifras y la topología de ACIS); dos caras de superficies
+     distintas que coinciden en su solape se clasifican como de una superficie sin fundirse (i35:
+     375π); la arista de barrido cortada lleva su tramo (`span`, fichero versión 70); el perfil de
+     spline cerrado se evalúa dentro de su dominio en la extrusión y la revolución (i41) y una spline
+     no acotada se parte en el final de su dominio (i42). Arreglos que salieron por el camino, cada
+     uno con su test: el lazo de una cara leído desde los extremos de una curva marchada, que quedan
+     a su ajuste del vértice (6e-6 en una pared, 6e-7 en la tapa de un corte); las semillas de
+     rejilla que no veían la caja delgada de un plano a escuadra con el recorrido se ensancharon,
+     pero eso destapó una cifra errónea (abajo) y se deshizo; la esfera cortada por un plano que pasa por su polo, cuya `u` en el polo era
+     la de la muestra vecina (24.61 por 30.40); el contorno de un barrido en Hidden, oculto por su
+     propia cara rozada (se veían 3,4 de 194). PRESSPULL rehúsa la cara plana de un barrido (su
+     prisma seguiría las trayectorias ajustadas). **El coste**, medido antes y después: la malla de
+     Conceptual del tubo de s05 unido a una caja, de 7,2 s a 0,3 s (las splines de una cara plana
+     en cuerdas, el contorno de una curva por sus muestras); MASSPROP de media espiral de un muelle
+     de cinco, de 24 s a 1,4 s (el movimiento del barrido recordado por su parámetro mientras se
+     mide una cara, y cada lazo integrado desde su propia altura, con la banda que le falta si da
+     la vuelta); Hidden, de 1,3 a 0,4 s por vista (los triángulos de la rejilla en bloques con su
+     caja), y en Chrome la órbita en
+     Hidden y Conceptual, de 230 ms a 16,7 ms por fotograma: mientras se arrastra, las líneas ocultas
+     son las de la vista de partida, recalculadas al soltar (en VSCURRENT, Deviations). Tests de
+     propiedades con LOFT, tangencias y caras que se apoyan (cerrado, Euler, la identidad de
+     volúmenes), y una tabla para el cilindro sobre la spline circular, que bajo la cobertura del
+     gate no cabía en el tiempo de una propiedad. Lo que falta, en sus entradas de `modify.md`,
+     `draw.md` y `view.md`.
+   - **7d-3 — lo que queda de la intersección general**: la marcha por un polo o un ápice (i36–i39:
+     2 aristas de polo a polo; puesto el polo en la curva, la cara salió 9e-4 de más, porque junto al
+     polo la tasa de `u` a lo largo de la curva divide el redondeo de la posición por el cuadrado de
+     la distancia: hace falta otra forma de integrar ese tramo, en `u`, o el polo como límite
+     analítico); la esquina de SWEEP con perfil curvo junto a un arco (s64: el toro y el cilindro, su
+     intersección ya marchada, 897.7274 en el B-rep de ACIS; s78, el perfil fuera del recorrido,
+     668.4956); los lazos menores que una casilla de las semillas, sin cota que rehúse; dos caras
+     generales que coinciden en parte y luego se separan; un plano a escuadra con el recorrido de un
+     barrido cuyo perfil está en un plano a escuadra también (un rectángulo por un recorrido recto):
+     las semillas no ven su cara, más delgada que una casilla de la rejilla, y el corte se rehúsa;
+     leídas a una casilla de la caja lo encuentran, pero destapan un LOFT junto a una caja cuyo lado
+     su cintura libra por poco (x de 0 a 10,08, z de 13,7 a 23,78), con las tres booleanas
+     erróneas, la intersección 2,6e-3 de más sobre su integral (la 7d lo rehusaba, y así sigue);
+     algunos cortes de un barrido con torsión por una caja, que fallan; el contorno del LOFT bajo
+     su cintura en Hidden, que falta (anterior a la 7d-2); Hidden sigue a 0,4 s por vista con
+     barridos, lo que se nota al soltar la órbita.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
