@@ -3,7 +3,7 @@ title: "Comando INTERSECT (INTERSEC) no AutoCAD"
 metaTitle: "INTERSECT no AutoCAD: intersecção de sólidos"
 description: "Como funciona o INTERSECT do AutoCAD em português, INTERSEC (alias INT): sólidos 3D, ou regiões de um plano, reduzidos ao que têm em comum. Experimente grátis."
 figure: "Uma caixa e uma esfera que a ultrapassa, intersectadas: o que têm em comum é uma bola com seis faces planas, vista do sudeste."
-sourceHash: "eddf7be11a69"
+sourceHash: "3792e96f3f48"
 ---
 
 O INTERSECT, INTERSEC no AutoCAD em português, mantém só o que dois ou mais sólidos 3D têm em comum, ou duas ou mais regiões de um mesmo plano, e apaga o resto: uma caixa e uma esfera que a ultrapassa deixam uma bola com faces planas. Ele pede objetos até o Enter, como o <Command id="UNION" />, e ignora o que não é um sólido nem uma região. Como no AutoCAD 2027, ele descarta o conjunto selecionado antes do comando e volta a pedi-lo. Os sólidos e as regiões são calculados à parte, e as regiões, plano a plano.

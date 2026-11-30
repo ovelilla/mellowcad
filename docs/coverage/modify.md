@@ -1446,8 +1446,10 @@ surrounds, each cell of the grids the other surface comes within reach of, and w
 not all run one way, halved down to a 512th: a rod of 0.05 grazing a loft's waist by a thousandth
 off its grid lines, a loop 0.2 long between rows 1.7 apart (the union came out as if they did not
 touch), or a ball by as little (i56–i61: ACIS unites both, its figures for a loft those of its
-fitted surface, 5864.5993 for the union where the loft and the rod add up to 5864.6205); each lens
-within 5e-8 of an integral of its own. The curve is ACIS's kind, a non-rational cubic of double knots through points of
+fitted surface, 5864.5993 for the union where the loft and the rod add up to 5864.6205); each lens,
+down to a ten-thousandth deep (2e-8), within a millionth of an integral of its own, its faces
+measured from their loops' own height (from a ball's pole, the lens of a rod of 0.02 grazing it by a
+thousandth came out up to 47 % short, by where it lay round the ball). The curve is ACIS's kind, a non-rational cubic of double knots through points of
 the meeting (MPDUMP's NurbCurve3d, 66 control points for i01's loops, 1e-4 off the surfaces); here
 within a quarter of the tolerance, a hundredth beside a plane. Loops that touch where the surfaces
 do are cut there (i26: a cylinder tangent inside another, its figure of eight), and solids touching
@@ -1493,9 +1495,7 @@ each refused as above; a pair whose loops between the grids' lines the search ca
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial
-lofts 0.01 apart: their difference 3.7 s); a lens a
-ten-thousandth deep or so small, whose faces' fluxes nearly cancel, measured within 1e-7 only (a
-rod grazing a ball so, 1.3e-7 where it is 2.2e-8);
+lofts 0.01 apart: their difference 3.7 s);
 the time a meeting with a sweep's or a NURBS's face takes, 0.2 to 0.8 s, MASSPROP after it, 0.3 s,
 and a spring of five turns sliced across, 2.4 s and 1.4 s a half's MASSPROP (24 s before the
 7d-2), and Hidden, a quarter of a second a view for the tube of s05 united with a box (0.53 s

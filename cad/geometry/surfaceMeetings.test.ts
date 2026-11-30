@@ -1037,6 +1037,62 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
     )
   })
 
+  it("measures a thin rod's lens the same all round a ball, from the loop's own height (a property's counterexample)", () => {
+    // WHY: the ball's face integrated its columns up from its pole, 10³
+    // each where the lens is 10⁻⁶, by Gauss along a loop marched from its
+    // sharp tip, which left out up to 47 % of it by where it lay round the
+    // ball (seed 766618943: 9.68e-7 where it is 1.396e-6) and gave 54 times
+    // it at 21π/32; the loop marched from where it runs straightest, still
+    // 4e-5. The lens is the same all round.
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 10)
+    const R = (z: number) => Math.sqrt(Math.max(0, 100 - z * z))
+    const [depth, r, lift] = [
+      0.0010004148483276367, 0.02000053405761719, -0.03447303771972657,
+    ]
+    const d = R(lift) + r - depth
+    const exact = grazed(R, d, lift, r)
+    expect(exact).toBeCloseTo(1.3962566e-6, 12)
+    const phis = [2.1524566746888305, (21 * Math.PI) / 32]
+    for (let k = 0; k < 16; k++) phis.push((k * Math.PI) / 8)
+    for (const phi of phis) {
+      const common = brepBoolean("intersect", ball, rodAt(phi, d, lift, r))!
+      expect(brepIsClosed(common)).toBe(true)
+      expect(eulerHolds(common)).toBe(true)
+      expect(Math.abs(brepVolume(common) - exact)).toBeLessThan(1e-6 * exact)
+    }
+  })
+
+  it("follows a thin lens's loop from its tip, lost one way, wavering there or never closing on it (a sweep's finds and seed -654663186)", () => {
+    // WHY: from the lens's tip, the surfaces nearly tangent there, the march
+    // one way was lost at once and the other went round more than once; or
+    // it went round once and, back at its tip, crossed between the branches
+    // a hundred times before it closed: nodes all along, refused; or, a
+    // lens a ten-thousandth deep, it went round until its points ran out.
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 10)
+    const R = (z: number) => Math.sqrt(Math.max(0, 100 - z * z))
+    for (const [phi, depth, r, lift] of [
+      [
+        2.0617, 0.0010004148483276367, 0.02000053405761719,
+        -0.03447303771972657,
+      ],
+      [
+        2.5273292218408367, 0.0009303312301635742, 0.02000347137451172,
+        0.049999046325683597,
+      ],
+      [
+        0.00005992112452678286, 0.00010025663375854492, 0.02,
+        -0.04999856948852539,
+      ],
+    ]) {
+      const d = R(lift) + r - depth
+      const common = brepBoolean("intersect", ball, rodAt(phi, d, lift, r))!
+      expect(brepIsClosed(common)).toBe(true)
+      expect(eulerHolds(common)).toBe(true)
+      const exact = grazed(R, d, lift, r)
+      expect(Math.abs(brepVolume(common) - exact)).toBeLessThan(1e-6 * exact)
+    }
+  })
+
   it("finds a thin rod's loop on a ball or a loft wherever it grazes it, exact by an integral of its own", () => {
     const solid = loft()
     const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 10)
@@ -1046,7 +1102,7 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
         fc.property(
           fc.boolean(),
           within(0, 2 * Math.PI),
-          within(1e-3, 0.03),
+          within(1e-4, 0.03),
           within(0.02, 0.3),
           within(-0.05, 0.05),
           (onBall, phi, depth, r, lift) => {
@@ -1062,12 +1118,13 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
             expect(brepIsClosed(common!)).toBe(true)
             expect(eulerHolds(common!)).toBe(true)
             const exact = grazed(R, d, z, r)
-            // A lens a thousandth deep: its faces' fluxes, 10 from the origin,
-            // nearly cancel, so within 5e-8 (a rod of 0.02, 1.4072e-6 where
-            // it is 1.3948e-6); a loop missed would leave nothing.
-            expect(
-              Math.abs(brepVolume(common!) - exact) <= 2e-3 * exact + 5e-8
-            ).toBe(true)
+            // Down to a ten-thousandth deep, a lens of 2e-8: each face
+            // measured from its loop's own height, within a millionth of it
+            // (6.2e-8 the worst of 1,200 swept); a loop missed would leave
+            // nothing.
+            expect(Math.abs(brepVolume(common!) - exact)).toBeLessThanOrEqual(
+              1e-6 * exact
+            )
           }
         ),
         { numRuns: 6 }

@@ -771,13 +771,16 @@ interface Track {
   points: Vec3[]
   tangents: Vec3[]
   closed: boolean
+  /** Its points spent before it closed or left: round a loop it never closed on. */
+  spent?: boolean
 }
 
 /**
  * The meeting followed from `start` along `sign` × its tangent: each step
  * predicted along the tangent and corrected onto both surfaces in the plane
  * square to it, until it leaves the box, is lost (past a bounded surface's
- * patch, or where the surfaces touch) or closes on `start`.
+ * patch, or where the surfaces touch), closes on `start` or has spent its
+ * {@link MAX_MARCH_POINTS}.
  */
 function march(
   la: Level,
@@ -845,7 +848,7 @@ function march(
     tangents.push(next.tq)
     if (!inside(next.q, box, pad)) return { points, tangents, closed: false }
   }
-  return null
+  return { points, tangents, closed: false, spent: true }
 }
 
 /** The C1 cubic of double knots through the track's points with its tangents, the parameter by the chords. */
@@ -963,6 +966,28 @@ function passesStart(track: Track): boolean {
   return false
 }
 
+/** How much shorter than its longest a closed track's first step is when it set out from a sharp turn. */
+const SHARP_START = 16
+
+/**
+ * Whether a closed track set out from a sharp turn, its first step far
+ * shorter than its longest: the tip of a thin lens, where back at the start
+ * the march, its branches closer than a step, went from one to the other
+ * a hundred times before it closed (a rod of 0.02 grazing a ball by a
+ * thousandth, at 0.05 above its equator), passes `withNodes` took for nodes.
+ */
+function sharpStart(track: Track): boolean {
+  const { points } = track
+  let longest = 0
+  for (let i = 0; i + 1 < points.length; i++) {
+    longest = Math.max(longest, length3(sub3(points[i + 1], points[i])))
+  }
+  return (
+    points.length > 2 &&
+    SHARP_START * length3(sub3(points[1], points[0])) < longest
+  )
+}
+
 /** The track's point where it runs straightest, its longest step's start: a start the march closes on cleanly. */
 function flattest(track: Track): Vec3 {
   let best = 0
@@ -1048,6 +1073,17 @@ export function marchedMeeting(
   const { points: starts, leaf } = found
   const tracks: Track[] = []
   const touches: Vec3[] = []
+  // A closed track that went round more than once, or set out from a sharp
+  // turn, marched again from where it runs straightest; one from a sharp
+  // turn kept where that march does not close (a lens deeper than its rod's
+  // radius, its corners sharp, whose first march was sound).
+  const roundOnce = (track: Track): Track | null => {
+    const passes = !!track.spent || passesStart(track)
+    if (!passes && !sharpStart(track)) return track
+    const again = march(la, lb, flattest(track), 1, box, size, tolerance)
+    if (again?.closed && !passesStart(again)) return again
+    return passes ? null : track
+  }
   // A seed on a curve already followed lies within its polyline's chords.
   const near = Math.max(size * 2e-3, 100 * tolerance)
   for (const start of starts) {
@@ -1059,16 +1095,27 @@ export function marchedMeeting(
     }
     const ahead = march(la, lb, start, 1, box, size, tolerance)
     if (!ahead) return "unsupported"
-    if (ahead.closed) {
-      const again = passesStart(ahead)
-        ? march(la, lb, flattest(ahead), 1, box, size, tolerance)
-        : ahead
-      if (!again?.closed || passesStart(again)) return "unsupported"
+    // WHY spent too: from a lens's tip a ten-thousandth deep the march went
+    // round it until its points ran out, missing the start every time.
+    if (ahead.closed || ahead.spent) {
+      const again = roundOnce(ahead)
+      if (!again) return "unsupported"
       tracks.push(again)
       continue
     }
     const behind = march(la, lb, start, -1, box, size, tolerance)
     if (!behind) return "unsupported"
+    // WHY: from a lens's sharp tip the march one way may be lost at once,
+    // the surfaces nearly tangent there, and the other way go round the
+    // loop, more than once, and close on it: a loop all the same (a rod of
+    // 0.02 grazing a ball by a thousandth, 31 % of its lens missing before
+    // its faces were measured from the loop's own height; then refused).
+    if (behind.closed || behind.spent) {
+      const again = roundOnce(behind)
+      if (!again) return "unsupported"
+      tracks.push(again)
+      continue
+    }
     const points = [...behind.points].reverse()
     const tangents = [...behind.tangents].reverse().map((t) => scale3(t, -1))
     points.pop()

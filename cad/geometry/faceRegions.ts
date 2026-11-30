@@ -1016,16 +1016,18 @@ function cutCrossings(
 
 /**
  * Where a loop's columns may start instead of the region's `vRef`: halfway
- * up its own span of `v`, on a general sweep or a NURBS whose `v` is open
- * and reaches no pole. WHY: each point of a loop integrates a column up to
- * it, and from the rail's start that is the whole rail for a loop near its
- * end (a spring of five turns cut in half: 24 s a half's MASSPROP). Green
- * holds from any height for a loop that does not turn round `u`, and one
- * that does adds the band below (`faceSamples`). Null where `vRef` stays.
+ * up its own span of `v`, on any surface whose `v` is open and reaches no
+ * pole. WHY: each point of a loop integrates a column up to it, and from the
+ * rail's start that is the whole rail for a loop near its end (a spring of
+ * five turns cut in half: 24 s a half's MASSPROP); from a ball's pole, for a
+ * lens a thousandth deep at its equator, columns of 10³ whose sum round the
+ * loop is 10⁻⁶, which Gauss along the loop left up to 4e-5 out, and up to
+ * 47 % with the loop starting at its sharp tip (a rod of 0.02 grazing the
+ * ball, by where it lay round it). Green holds from any height for a loop
+ * that does not turn round `u`, and one that does adds the band below
+ * (`faceSamples`). Null where `vRef` stays.
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
-  const s = region.surface
-  if (s.kind !== "sweep" && s.kind !== "nurbs") return null
   if (region.periods.v !== null || region.top !== null || region.cut) {
     return null
   }

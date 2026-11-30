@@ -2,7 +2,7 @@
 title: "Comando SOTTRAI (SUBTRACT) in AutoCAD"
 description: "Come funziona SOTTRAI (SUBTRACT, alias SOT) di AutoCAD: i solidi o le regioni da conservare, Invio, poi quelli da togliere, fori e aree compresi. Provalo."
 figure: "Un cilindro tolto da un parallelepipedo da SOTTRAI, un foro passante: prima il parallelepipedo indicato, poi il cilindro."
-sourceHash: "458120e99936"
+sourceHash: "78e5f5a1608f"
 ---
 
 SOTTRAI (SUBTRACT) toglie solidi 3D da altri solidi, o regioni da regioni nello stesso piano: un cilindro tolto da un parallelepipedo lascia un foro passante, un cerchio tolto da un quadrato un quadrato con un foro. Chiede due volte. Prima mostra <Message id="subtractFrom" /> e chiede gli oggetti da conservare, fino a Invio; poi <Message id="subtractWhat" /> e chiede gli oggetti da togliere, fino a Invio di nuovo. Come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo.
