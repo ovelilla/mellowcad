@@ -253,6 +253,21 @@ export function traceMeetings(
       ...pa.slice(1).map((p, i) => length3(sub3(p, pa[i]))),
       ...pb.slice(1).map((p, i) => length3(sub3(p, pb[i])))
     ) + tolerance
+  // Round a closed curve, a point past its seam is one before it: a
+  // meeting within a step of the seam and of the other's end (where one
+  // marched loop's vertex lies on another marched alike) runs along it too.
+  const lo = Math.min(a.t0, a.t1)
+  const span = Math.abs(a.t1 - a.t0)
+  const closed = length3(sub3(a.point(a.t0), a.point(a.t1))) <= tolerance
+  const round = (x: number) =>
+    closed && span > 0 ? lo + ((((x - lo) % span) + span) % span) : x
+  // A piece lying wholly along the other meets it only at its ends, however
+  // short: a step either way from a meeting inside it, at a hundredth of
+  // the other, passed both its ends (a stretch 0.012 long of one marched
+  // loop beside another, cut four times between them).
+  let wholly: boolean | undefined
+  const bAlongA = () =>
+    (wholly ??= pb.every((p) => traceNearest(a, p).distance <= tolerance))
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {
       if (length3(sub3(pa[i], pb[j])) > 2 * reach) continue
@@ -282,13 +297,13 @@ export function traceMeetings(
       if (inA && inB && length3(sub3(a.point(s), b.point(t))) <= tolerance) {
         // Running along each other, they meet nowhere but at the ends.
         const ahead = (a.t1 - a.t0) * 0.01
-        const along = [s - ahead, s + ahead].some(
+        const along = [round(s - ahead), round(s + ahead)].some(
           (x) =>
             x >= Math.min(a.t0, a.t1) &&
             x <= Math.max(a.t0, a.t1) &&
             traceNearest(b, a.point(x)).distance <= tolerance
         )
-        if (!along) push(s)
+        if (!along && !bAlongA()) push(s)
       }
     }
   }

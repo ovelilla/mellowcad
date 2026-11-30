@@ -25,6 +25,7 @@ import {
   surfaceFrame,
   surfacePoint,
   sweptCurveDerivative,
+  sweptCurveSecond,
   sweptCurvePoint,
 } from "./faceDomains"
 import type {
@@ -142,11 +143,12 @@ function closestOnProfile(
   const { start, end } = bsplineDomain(c.curve)
   const at = (t: number) => m(sweptCurvePoint(c, t))
   const seeded = () => {
+    const samples = profileSamples(c, start, end)
     let t = start
     let best = Infinity
     for (let k = 0; k <= PROJECTION_SEEDS; k++) {
       const s = start + ((end - start) * k) / PROJECTION_SEEDS
-      const d = length3(sub3(at(s), q))
+      const d = length3(sub3(m(samples[k]), q))
       if (d < best) {
         best = d
         t = s
@@ -171,7 +173,13 @@ function closestOnProfile(
       const d = lin(sweptCurveDerivative(c, w))
       const dd = dot3(d, d)
       if (!(dd > 0)) break
-      let delta = dot3(r, d) / dd
+      // Newton's step where the distance is convex there, else
+      // Gauss–Newton's. WHY: from a point off the profile Gauss–Newton
+      // closes in only linearly, the slower the nearer the point lies to the
+      // centre of curvature, and spent all its steps in two of every three
+      // points a trimming cylinder's meetings asked (s122's sweep, 7 s).
+      const bend = dd + dot3(r, lin(sweptCurveSecond(c, w)))
+      let delta = dot3(r, d) / (bend > 0 ? bend : dd)
       if (Math.abs(delta) <= 1e-15 * Math.max(1, Math.abs(end - start))) {
         u = place(u - delta)
         break
@@ -223,6 +231,24 @@ function closestOnProfile(
     }
   }
   return best
+}
+
+const sampledProfiles = new WeakMap<SweptCurve, Vec3[]>()
+
+/**
+ * A spline profile's {@link PROJECTION_SEEDS} samples, made once per curve.
+ * WHY: every point a swept surface's level is asked at searched them afresh,
+ * most of the time a trimming cylinder's meetings took (s122's sweep, 7 s).
+ */
+function profileSamples(c: SweptCurve, start: number, end: number): Vec3[] {
+  let found = sampledProfiles.get(c)
+  if (!found) {
+    found = Array.from({ length: PROJECTION_SEEDS + 1 }, (_, k) =>
+      sweptCurvePoint(c, start + ((end - start) * k) / PROJECTION_SEEDS)
+    )
+    sampledProfiles.set(c, found)
+  }
+  return found
 }
 
 /** A revolution's profile lies in one half-plane off its axis: the way out to it. */
@@ -1910,12 +1936,66 @@ export function regionContains(
   }
   let top = region.top !== null
   if (cut && Pu !== null) {
-    top = cut.runs.some(([a, b]) => {
+    top = sampledCutRuns(region).some(([a, b]) => {
       const x = a + ((((u0 - a) % Pu) + Pu) % Pu)
       return x < b
     })
   }
   return (count % 2 === 1) !== top
+}
+
+const cutRuns = new WeakMap<
+  FaceRegion,
+  readonly (readonly [number, number])[]
+>()
+
+/**
+ * The runs of a region's cut inside it as {@link regionContains} counts its
+ * loops: where their samples' chords cross the cut. WHY: the cut's own runs
+ * end where the edges themselves cross it, past the chords near a loop's
+ * extreme of `u`, and between the two every point of that strip of `u`, at
+ * any `v`, was counted inside (a thin circle's corner cut on a torus, a
+ * strip 2e-4 wide: a sweep's pieces sorted wrongly, the union refused).
+ */
+function sampledCutRuns(
+  region: FaceRegion
+): readonly (readonly [number, number])[] {
+  const found = cutRuns.get(region)
+  if (found) return found
+  const cut = region.cut!
+  const P = region.periods.v as number
+  const Pu = region.periods.u as number
+  const band = (v: number) => Math.floor((v - cut.v) / P)
+  const crossings: { u: number; down: boolean }[] = []
+  for (const loop of region.loops) {
+    for (const run of loop.runs) {
+      if (run.kind === "pole" || run.iso === "v") continue
+      const ss = run.samples
+      for (let i = 1; i < ss.length; i++) {
+        const a = ss[i - 1]
+        const b = ss[i]
+        if (band(a.v) === band(b.v)) continue
+        const level = cut.v + P * Math.max(band(a.v), band(b.v))
+        const u = a.u + ((b.u - a.u) * (level - a.v)) / (b.v - a.v)
+        crossings.push({ u, down: region.sense * (b.v - a.v) < 0 })
+      }
+    }
+  }
+  let runs: readonly (readonly [number, number])[] = cut.runs
+  if (crossings.length > 0) {
+    const at = crossings
+      .map((x) => ({ ...x, u: ((x.u % Pu) + Pu) % Pu }))
+      .sort((a, b) => a.u - b.u)
+    const out: [number, number][] = []
+    at.forEach((x, i) => {
+      if (!x.down) return
+      const next = at[(i + 1) % at.length]
+      out.push([x.u, next.u > x.u ? next.u : next.u + Pu])
+    })
+    runs = out
+  }
+  cutRuns.set(region, runs)
+  return runs
 }
 
 /** Stretches an iso line is sampled in for where it leaves and enters a face. */

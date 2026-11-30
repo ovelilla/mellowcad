@@ -35,13 +35,17 @@ const differentials = new WeakMap<
   ReturnType<typeof bsplineDifferentials>
 >()
 
-function splineDerivative(curve: BSplineCurve, u: number): Vec3 {
+function splineDifferentials(curve: BSplineCurve) {
   let found = differentials.get(curve)
   if (!found) {
     found = bsplineDifferentials(curve)
     differentials.set(curve, found)
   }
-  return found.first(u)
+  return found
+}
+
+function splineDerivative(curve: BSplineCurve, u: number): Vec3 {
+  return splineDifferentials(curve).first(u)
 }
 
 export function sweptCurvePoint(c: SweptCurve, t: number): Vec3 {
@@ -57,6 +61,14 @@ export function sweptCurveDerivative(c: SweptCurve, t: number): Vec3 {
   return add3(
     scale3(c.majorAxis, -Math.sin(t)),
     scale3(c.minorAxis, Math.cos(t))
+  )
+}
+
+export function sweptCurveSecond(c: SweptCurve, t: number): Vec3 {
+  if (c.kind === "spline") return splineDifferentials(c.curve).second(t)
+  return add3(
+    scale3(c.majorAxis, -Math.cos(t)),
+    scale3(c.minorAxis, -Math.sin(t))
   )
 }
 

@@ -470,10 +470,8 @@ const SECTION_SAMPLES = 64
  * the path or none, `"outside"` where some height's lies wholly on the
  * corner's outside (s78's rectangle laid from 7,0), what {@link cornerFill}
  * needs to end each piece's walls where they cross; null where a height's
- * section reaches the inside without reaching the path (a profile laid on
- * the turn's inside, a ring round the path), refused (Missing: s120 and
- * s122, 481.9313 and 810.9587, which no walls ending where they cross
- * reproduced within 1e-3). Read at
+ * section reaches the inside without reaching the path (a ring round the
+ * path; one wholly on the inside is {@link insideCut}'s), refused. Read at
  * {@link SECTION_SAMPLES} heights, off its vertices by an odd fraction: a
  * crossing in between, by a profile narrower than a sample's step, goes
  * unseen.
@@ -541,7 +539,7 @@ function cornerSection(
  * along the path's offset by its own distance from it, the offset segment
  * and the offset arc trimmed where they cross (sweep/s120, s122, s125–s130:
  * a rectangle's volume the area between the trimmed offsets of its two
- * sides times its height, to MASSPROP's last digit; a circle's 1e-3 off,
+ * sides times its height, to MASSPROP's last digit; a circle's 5e-3 off,
  * ACIS's fitted surface there). Those crossings, for every distance and
  * height, make the cylinder along the corner's axis of the parabola where
  * the distance from the segment's line equals the distance from the arc's
@@ -551,8 +549,11 @@ function cornerSection(
  * segment keeps what lies below it, the arc what lies above.
  * `undefined` where the profile is not wholly on the inside (the other
  * rules, {@link cornerSection}); null where a point of it runs out of either
- * piece before its offsets cross, the corner joins two arcs or a side of the
- * profile runs slanted or curved across the path's plane, refused.
+ * piece before its offsets cross, the corner joins two arcs or the profile
+ * holds a spline, refused. A
+ * curved or slanted side (s122's circle) meets the parabola's cylinder along
+ * a curve each trimmed piece marches apart, a loop with a vertex of its own:
+ * the union takes them for one (`brepBoolean`'s pieces of one curve).
  */
 function insideCut(
   corner: Corner,
@@ -579,28 +580,13 @@ function insideCut(
     }
   }
   if (!(dMin > MODEL_TOLERANCE)) return undefined
-  // WHY: only walls across the path's plane or along it (planes and
-  // cylinders round the arc) meet the parabola's cylinder in closed form; a
-  // curved or slanted side's (a torus, a cone round the arc) along curves
-  // marched for each piece apart, which the trimmed pieces, lying on each
-  // other there, would not unite on (s122's circle, a triangle).
-  const square = profile.faces.every((face) =>
-    face.loops.every((loop) =>
-      loop.every((c) => {
-        if (c.kind !== "line") return false
-        const along = sub3(
-          axesToWorld(profile.axes, c.end),
-          axesToWorld(profile.axes, c.start)
-        )
-        const size = length3(along)
-        return (
-          Math.abs(dot3(along, corner.axis)) <= 1e-9 * size ||
-          length3(cross3(along, corner.axis)) <= 1e-9 * size
-        )
-      })
-    )
+  // WHY: a spline's walls meet the trimming cylinder along general surfaces'
+  // meetings, 10 s and more, and the last union is refused (a rational
+  // spline's circle beside an arc turning the corner's way): refused at once.
+  const curved = profile.faces.some((face) =>
+    face.loops.some((loop) => loop.some((c) => c.kind === "spline"))
   )
-  if (!square) return null
+  if (curved) return null
   const lineFirst = before.kind === "line"
   const line = lineFirst ? before : after
   const arc = lineFirst ? after : before
@@ -787,11 +773,11 @@ function cornerFill(
  * torus and the corner's cylinder tangent along the profile's circle, an
  * edge of both (`marchedMeeting`'s `apart`); a profile wholly on the turn's
  * inside beside an arc runs each point along its offset, the segment and the
- * arc trimmed where the offsets cross ({@link insideCut}, s120, s125). Null
- * where the kernel cannot make it: a profile across an arc's axis, a turn
- * back, a profile reaching the inside of a turn beside an arc without
- * reaching the path and not wholly there ({@link cornerSection}), one wholly
- * there that is curved or slanted.
+ * arc trimmed where the offsets cross ({@link insideCut}, s120, s122,
+ * s125). Null where the kernel cannot make it: a profile across an arc's
+ * axis, a turn back, a profile reaching the inside of a turn beside an arc
+ * without reaching the path and not wholly there ({@link cornerSection}),
+ * one wholly there at a corner between two arcs.
  */
 export function pathSweepBrep(
   profile: PlanarProfile,

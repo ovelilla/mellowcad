@@ -492,13 +492,92 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     expect(brepVolume(brep)).toBeCloseTo(10 * integral(L, 3, 7), 6)
   })
 
-  it("refuses a curved or slanted profile on a turn's inside beside an arc (s122, s126, s129, s130)", () => {
-    // ACIS runs a circle by the same rule (810.9587, 758.6315, 202.6674 and
-    // 824.8959, within 5e-3 of its integral: its fitted surface there);
-    // here its walls, and a slanted side's, meet the trimming cylinder along
-    // curves the two pieces fit apart, which would not unite.
-    expect(swept(circle(2), p(-3, 0), ELL)).toBeNull()
-    expect(swept(circle(2), p(-3, 0), LEFT)).toBeNull()
+  /** A circle of radius `rho` whose centre lies `c` in, each point along its offset: ∫ L(d) × its chord at d, by d = c + rho sin θ. */
+  const roundIn = (L: (d: number) => number, c: number, rho: number) =>
+    integral(
+      (th) => L(c + rho * Math.sin(th)) * 2 * rho * rho * Math.cos(th) ** 2,
+      -Math.PI / 2,
+      Math.PI / 2
+    )
+
+  it("sweeps a circle on a turn's inside beside an arc, each point along its offset trimmed where it crosses (s122, s126)", () => {
+    // MASSPROP 810.9587 and 758.6315, 5e-3 and 2e-3 off the rule's integral:
+    // ACIS's fitted surface there. WHY: refused before, the two trimmed
+    // pieces lying on each other on the parabola's cylinder along a loop
+    // each marched apart, a vertex of its own on each (`brepBoolean`'s
+    // pieces of one curve, `traceMeetings` round a closed one).
+    for (const [path, L, acis] of [
+      [ELL, trimmedAway, 810.9587],
+      [LEFT, trimmedAlong, 758.6315],
+    ] as const) {
+      const brep = swept(circle(2), p(-3, 0), path)!
+      expect(brepIsClosed(brep)).toBe(true)
+      expect(eulerHolds(brep)).toBe(true)
+      const exact = roundIn(L, 3, 2)
+      expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
+      expect(Math.abs(exact - acis)).toBeLessThan(5e-3)
+    }
+  })
+
+  it("sweeps a thinner circle, and one nearer the path, on a turn's inside beside an arc (s129, s130)", () => {
+    // MASSPROP 202.6674 and 824.8959.
+    for (const [rho, c, acis] of [
+      [1, 3, 202.6674],
+      [2, 2.5, 824.8959],
+    ]) {
+      const brep = swept(circle(rho), p(-c, 0), ELL)!
+      expect(brepIsClosed(brep)).toBe(true)
+      expect(eulerHolds(brep)).toBe(true)
+      const exact = roundIn(trimmedAway, c, rho)
+      expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
+      expect(Math.abs(exact - acis)).toBeLessThan(5e-3)
+    }
+  })
+
+  it("sweeps the circles a sweep of them refused, their trimmed pieces sorted and united (a sweep's finds)", () => {
+    // WHY, each refused: `traceMeetings` cut a piece of one loop 0.012 long
+    // four times along the other, each step either way past its ends (the
+    // first two); a torus and the cut through their common loop, whose
+    // boxes overlap only round it, were taken to lie on each other
+    // (`facesCoincide` counted the loop's points as inside), and a strip of
+    // the torus 2e-4 wide beside the loop's extreme was counted inside the
+    // face at every height (`regionContains`' cut, past its loops' chords).
+    for (const [away, c, rho, h] of [
+      [true, 1.5000996589660645, 0.15001225486703335, 1.2582435607910156],
+      [false, 4.6993937492370605, 2.6999908447265626, -1.4931564331054688],
+      [true, 2.6374549865722656, 0.2637575719680172, -1.3433246612548828],
+      [true, 1.500047206878662, 1.3500344750744262, 0.03439521789550781],
+    ] as const) {
+      const ring: PlanarProfile = {
+        axes: level,
+        elevation: 0,
+        faces: [
+          {
+            loops: [
+              [
+                {
+                  kind: "arc",
+                  center: { x: c, y: h },
+                  radius: rho,
+                  startAngle: 0,
+                  sweep: 2 * Math.PI,
+                },
+              ],
+            ],
+          },
+        ],
+      }
+      const brep = swept(ring, p(0, 0), away ? ELL : LEFT)!
+      expect(brepIsClosed(brep)).toBe(true)
+      expect(eulerHolds(brep)).toBe(true)
+      const exact = roundIn(away ? trimmedAway : trimmedAlong, c, rho)
+      expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
+    }
+  })
+
+  it("sweeps a triangle, its sides slanted across the path's plane, on a turn's inside beside an arc", () => {
+    // Its height at d, 2 − |d − 5| from 3 to 7 (no probe: the rule of the
+    // rectangles and the circles, each point along its offset).
     const triangle: PlanarProfile = {
       axes: level,
       elevation: 0,
@@ -514,7 +593,61 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
         },
       ],
     }
-    expect(swept(triangle, p(0, 0), ELL)).toBeNull()
+    for (const [path, L] of [
+      [ELL, trimmedAway],
+      [LEFT, trimmedAlong],
+    ] as const) {
+      const brep = swept(triangle, p(0, 0), path)!
+      expect(brepIsClosed(brep)).toBe(true)
+      expect(eulerHolds(brep)).toBe(true)
+      const exact =
+        integral((d) => L(d) * (d - 3), 3, 5) +
+        integral((d) => L(d) * (7 - d), 5, 7)
+      expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
+    }
+  })
+
+  it("holds a circle on a turn's inside beside an arc closed, Euler's and exact", () => {
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.boolean(),
+          within(1.5, 7),
+          within(0.1, 0.9),
+          within(-3, 3),
+          (away, c, share, h) => {
+            const rho = share * Math.min(c, 3)
+            const ring: PlanarProfile = {
+              axes: level,
+              elevation: 0,
+              faces: [
+                {
+                  loops: [
+                    [
+                      {
+                        kind: "arc",
+                        center: { x: c, y: h },
+                        radius: rho,
+                        startAngle: 0,
+                        sweep: 2 * Math.PI,
+                      },
+                    ],
+                  ],
+                },
+              ],
+            }
+            const brep = swept(ring, p(0, 0), away ? ELL : LEFT)!
+            expect(brepIsClosed(brep)).toBe(true)
+            expect(eulerHolds(brep)).toBe(true)
+            const exact = roundIn(away ? trimmedAway : trimmedAlong, c, rho)
+            // The trimming cylinder's loops marched, within a quarter of the
+            // tolerance: 7.7e-9 the worst of 420 swept.
+            expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(5e-8)
+          }
+        ),
+        { numRuns: 3 }
+      )
+    )
   })
 
   it("holds a rectangle on a turn's inside beside an arc closed, Euler's and exact", () => {

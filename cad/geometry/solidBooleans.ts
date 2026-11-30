@@ -288,6 +288,27 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   const pool = new Points(tolerance)
   const pieces: Piece[] = []
   const pieceIndex = new Map<string, number[]>()
+  // Two splines between the same ends, each within the tolerance of the
+  // other: one curve marched twice, its points spaced apart.
+  const sameStretch = (
+    made: Piece,
+    start: number,
+    end: number,
+    curve: BrepCurve,
+    mid: Vec3
+  ): boolean => {
+    if (made.curve.kind !== "spline" || curve.kind !== "spline") return false
+    // A closed one's way round is not told by its ends: left to its mid.
+    if (start === end) return false
+    const along = (s: number, e: number, c: BrepCurve) =>
+      curveTrace(pool.points[s], pool.points[e], { start: s, end: e, curve: c })
+    return (
+      traceNearest(along(made.start, made.end, made.curve), mid).distance <=
+        tolerance * 10 &&
+      traceNearest(along(start, end, curve), made.mid).distance <=
+        tolerance * 10
+    )
+  }
   // A piece found again (an edge of each solid on one curve) is the one
   // already made, which may run the other way: the use says so.
   const pieceUse = (
@@ -298,7 +319,10 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   ): Use => {
     const key = start < end ? `${start}:${end}` : `${end}:${start}`
     for (const i of pieceIndex.get(key) ?? []) {
-      if (length3(sub3(pieces[i].mid, mid)) <= tolerance * 10) {
+      if (
+        length3(sub3(pieces[i].mid, mid)) <= tolerance * 10 ||
+        sameStretch(pieces[i], start, end, curve, mid)
+      ) {
         return { piece: i, reversed: runsAgainst(pieces[i], start, curve) }
       }
     }
@@ -757,6 +781,29 @@ function facePoints(brep: Brep, face: BrepFace, tolerance: number): Vec3[] {
           v[0] + (v[1] - v[0]) * j
         )
       )
+      // And over its loops' own box: a face cut small from a large surface
+      // (a sweep's corner trimmed by a cylinder tens across) has no point of
+      // its domain's grid inside it.
+      let u0 = Infinity
+      let u1 = -Infinity
+      let v0 = Infinity
+      let v1 = -Infinity
+      for (const loop of region.loops) {
+        for (const run of loop.runs) {
+          if (run.kind === "pole") continue
+          for (const x of run.samples) {
+            u0 = Math.min(u0, x.u)
+            u1 = Math.max(u1, x.u)
+            v0 = Math.min(v0, x.v)
+            v1 = Math.max(v1, x.v)
+          }
+        }
+      }
+      if (u1 > u0 && v1 > v0) {
+        grid((i, j) =>
+          surfacePoint(region.surface, u0 + (u1 - u0) * i, v0 + (v1 - v0) * j)
+        )
+      }
     }
   }
   return points
@@ -867,7 +914,12 @@ function facesCoincideNow(
     for (const q of facePoints(solid, face, tolerance)) {
       if (!inBox(q, box, tolerance)) continue
       if (!on(other.surface, q)) return false
-      inside++
+      // WHY strictly inside: where the faces' boxes overlap only round a
+      // curve both reach (a thin circle's trimmed pieces at a sweep's
+      // corner, the torus and the cut through that curve), the points of
+      // their edges there lie on both surfaces, and the faces were taken
+      // to lie on each other: the piece's faces were sorted by the wrong one.
+      if (facePlace(solid, face, q, tolerance) === "inside") inside++
     }
     if (inside < COINCIDE_INSIDE) return false
   }

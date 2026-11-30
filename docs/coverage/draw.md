@@ -2363,10 +2363,12 @@ load on 30/11/2026, Windows' Application Control blocking the plugin), a profile
 inside running each point along the path's offset by its distance, the offset segment and arc
 trimmed where they cross (s120's rectangle laid from -3,0, 481.9313, and s125's with the arc turning
 the corner's way, 419.8038: the area between its sides' trimmed offsets times its height; s127 and
-s128, 1 and 4 high, half and double; the circles of s122, s126, s129 and s130 the same rule within
-5e-3, ACIS's fitted surface), the segment and the arc cut by the cylinder of the parabola where the
-distances from the segment's line and the arc's circle are equal, its sides across the path's
-plane or along it only (2.5 s for s120, against 0.16 s on the outside) —, and faces of one surface merge (s55: one top across both legs, 8
+s128, 1 and 4 high, half and double; the circles of s122, s126, s129 and s130 the same rule, exact
+here against an integral of its own, 810.9539436, 758.6291299, 202.6688481 and 824.8970399, within
+5e-3 of ACIS's fitted surface; a triangle's slanted sides alike, no probe), the segment and the arc
+cut by the cylinder of the parabola where the distances from the segment's line and the arc's circle
+are equal (2.5 s for s120, 1.1 to 3.7 s for the circles and triangles, against 0.16 s on the
+outside) —, and faces of one surface merge (s55: one top across both legs, 8
 faces); a closed path has no caps (s56, s57, s60). Volume and MASSPROP exact (s01's 4712.3890, s03's torus
 789.5684, s04's 2261.9467, s14's 570.0046, s55's 638.3158, s56's 1010.6008, s57's 4523.8934, s59's
 339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720).
@@ -2412,10 +2414,11 @@ middle's section tilted some 1.4°); a Scale other than 1 or a Twist short of wh
 closed path, a closed curve in space (whose rotation-minimizing frame comes back turned), a spline
 that turns a corner inside (a CV spline of degree 1, a knot repeated as often as its degree) or at a
 closed one's seam (each **unverified** in AutoCAD); a profile that at some height along a corner
-beside an arc reaches the turn's inside without reaching the path — wholly on the inside but curved
-or slanted across the path's plane (s122's circle, 810.9587; s126 758.6315, s129 202.6674, s130
-824.8959: the trimmed offsets' rule, but its walls meet the trimming cylinder along curves each
-piece fits apart, which would not unite), between two arcs, a ring —, each
+beside an arc reaches the turn's inside without reaching the path — wholly on the inside but with a
+spline in it (a SPLINE or JOIN's circle: its walls' meetings with the trimming cylinder take 10 s and
+more, and some are refused), wholly on the inside at a corner between two arcs (s131 713.7749, s132 837.0690: the same rule, the trimming cylinder that of the
+conic whose points lie as far from both arcs' circles, 713.7750068 and 837.0674941 by an integral of
+its own; s133 and s134 its outside, 864.9666 and 746.5313), a ring —, each
 refused with `Unable to sweep 1 selected objects.`, as AutoCAD refuses what it cannot sweep; some
 boxes with faces both in the plane where such a corner's torus and cylinder meet tangent and in the
 path's own (s64's with one at 39.25, 0, 0), which the booleans refuse (`1 boolean operation(s)
