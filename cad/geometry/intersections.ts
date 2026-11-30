@@ -165,16 +165,19 @@ function ellipseOf(center: Vec3, a: Vec3, b: Vec3): SpaceCurve {
 /**
  * The surfaces' meeting near `box` (the faces' boxes' overlap), the
  * model's `tolerance` deciding tangency. Equal surfaces are not asked here.
+ * `apart` says of a point where the surfaces touch whether the faces asked
+ * about do not touch there (`marchedMeeting`).
  */
 export function surfacesMeet(
   a: BrepSurface,
   b: BrepSurface,
   box: Box3,
-  tolerance: number
+  tolerance: number,
+  apart?: (p: Vec3) => boolean
 ): Meeting {
   const closed = closedFormMeets(a, b, box, tolerance)
   if (closed !== "unsupported") return closed
-  const marched = marchedMeeting(a, b, box, tolerance)
+  const marched = marchedMeeting(a, b, box, tolerance, apart)
   if (marched === "unsupported") return marched
   return marched.map(({ curve, closed }) => ({
     kind: "spline",

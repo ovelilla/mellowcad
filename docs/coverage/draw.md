@@ -2345,7 +2345,15 @@ start's rule again); at a corner the pieces' walls run on until they cross — b
 the bisector plane, whatever the profile, its place or the turn (s04's elliptical edge, s55, s75's
 turn of 120°, s76's rectangle laid beside the path, s77), beside an arc on the arc's own surface
 (s63: 17.995 where the bisector would leave 17.895), an arc prolonged along its tangent where the
-outside needs it (s63, s64) —, and faces of one surface merge (s55: one top across both legs, 8
+outside needs it (s63, s64) —, a profile laid off the path on the corner's outside filling it as
+two segments would, each piece's run cut on the bisector plane (s78's rectangle laid from 7,0,
+668.4955592, 480 + 60π: the two runs' L at each corner, not their square; s121's circle laid 3
+off, 989.0178216, 208π + 34π²; with the arc turning the corner's way, s123's 714.1592654,
+400 + 100π, and s124's 1032.0548507, 184π + 46π²; at a corner other than square **unverified**,
+no probe turning so), a circle along an arc meeting a corner leaving the arc's torus and
+the corner's cylinder tangent along the profile's circle, an edge of both (s64, 897.7274121 by an
+integral of its own, ACIS 897.7274; ACIS's topology of s64 and s78 **unverified**: MPDUMP did not
+load on 30/11/2026, Windows' Application Control blocking the plugin) —, and faces of one surface merge (s55: one top across both legs, 8
 faces); a closed path has no caps (s56, s57, s60). Volume and MASSPROP exact (s01's 4712.3890, s03's torus
 789.5684, s04's 2261.9467, s14's 570.0046, s55's 638.3158, s56's 1010.6008, s57's 4523.8934, s59's
 339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720).
@@ -2389,13 +2397,14 @@ a law no probe pinned (s84, s86, s88: the end face as without it, the volume 0.0
 middle's section tilted some 1.4°); a Scale other than 1 or a Twist short of whole turns along a
 closed path, a closed curve in space (whose rotation-minimizing frame comes back turned), a spline
 that turns a corner inside (a CV spline of degree 1, a knot repeated as often as its degree) or at a
-closed one's seam (each **unverified** in AutoCAD); a circle or any curved profile along an arc meeting a
-corner (s64: a torus crossing a cylinder), whose meeting the kernel now marches but whose corner
-it does not yet fill (7d-2); a
-profile that is not one stretch across the path at every height along a corner beside an arc —
-laid off the path (s78, which AutoCAD sweeps to 668.4956: the general sweep runs no corner), a ring
-—, whose walls this kernel cannot yet end where they cross — each refused with `Unable to sweep 1
-selected objects.`, as AutoCAD refuses what it cannot sweep; its isolines (ACIS's NurbSurface's, split as an extruded spline's both ways,
+closed one's seam (each **unverified** in AutoCAD); a profile that at some height along a corner
+beside an arc reaches the turn's inside without reaching the path — laid off it on the inside
+(s120's rectangle laid from -3,0, 481.9313; s122's circle, 810.9587, neither of which the pieces'
+walls ending where they cross give within 10⁻³: ACIS's rule there is not pinned), a ring —, each
+refused with `Unable to sweep 1 selected objects.`, as AutoCAD refuses what it cannot sweep; some
+boxes with faces both in the plane where such a corner's torus and cylinder meet tangent and in the
+path's own (s64's with one at 39.25, 0, 0), which the booleans refuse (`1 boolean operation(s)
+failed.`); its isolines (ACIS's NurbSurface's, split as an extruded spline's both ways,
 **unverified**: none seen on the desktop) and Hidden's outline of it, some 0.6 s a solid to trace;
 SUrface and the open profiles AutoCAD makes a surface of (s68 keeps the line: EXTRUDE's), refused and
 sifted out; a solid's edge or face as the profile or the path (Ctrl+click); its grips (d01, MPGRIPDATA):

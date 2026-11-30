@@ -1,9 +1,15 @@
+import fc from "fast-check"
 import { describe, expect, it } from "vitest"
+
+import { eulerHolds } from "../../test/breps"
+import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
+
 import { Vec3 } from "./Vec3"
 import { arbitraryAxis } from "./ocs"
 import { PlanarCurve } from "./planarCurves"
 import { PlanarProfile } from "./sweeps"
-import { brepIsClosed, brepVolume } from "./solids"
+import { boxBrep, brepIsClosed, brepVolume } from "./solids"
+import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import {
   PathPiece,
   SweepPath,
@@ -80,6 +86,80 @@ function swept(
 ) {
   const { turn, shift } = sweepPlacement(profile.axes, base, path, align)
   return pathSweepBrep(profileMoved(profile, turn, shift), path)
+}
+
+/** s64's path, and s78's: two legs of 20 either side of a quarter of radius 20, turning left, right and left. */
+const ELL: SweepPath = {
+  pieces: [
+    line(p(20, 0), p(40, 0)),
+    {
+      kind: "arc",
+      center: p(60, 0),
+      axis: { x: 0, y: 0, z: -1 },
+      start: p(40, 0),
+      angle: Math.PI / 2,
+    },
+    line(p(60, 20), p(60, 40)),
+  ],
+  closed: false,
+}
+
+/**
+ * A number spread evenly over `[min, max]`. WHY not `fc.double`: it draws
+ * values by their bits, near 0 in most runs (a box with faces in the planes
+ * the corner's tangency and the path lie in, nearly every time: a second
+ * reading's finding).
+ */
+const within = (min: number, max: number) =>
+  fc
+    .integer({ min: 0, max: 1 << 20 })
+    .map((i) => min + ((max - min) * i) / (1 << 20))
+
+/** ∫ f over [a, b] by Gauss–Legendre of 8 points on each of `n` pieces. */
+function integral(f: (x: number) => number, a: number, b: number, n = 400) {
+  const x = [
+    0.1834346424956498, 0.525532409916329, 0.7966664774136267,
+    0.9602898564975363,
+  ]
+  const w = [
+    0.362683783378362, 0.3137066458778873, 0.2223810344533745,
+    0.1012285362903763,
+  ]
+  let sum = 0
+  const h = (b - a) / n
+  for (let i = 0; i < n; i++) {
+    const m = a + (i + 0.5) * h
+    for (let k = 0; k < 4; k++) {
+      sum += (w[k] * (f(m - (x[k] * h) / 2) + f(m + (x[k] * h) / 2)) * h) / 2
+    }
+  }
+  return sum
+}
+
+/**
+ * The volume of a circle of radius `r` swept along {@link ELL} through its
+ * centre, by slices across Z, each the union of its pieces' sections in
+ * closed form: the legs' strips, 2w by 20 each, the quarter ring, 20πw, the
+ * corners' squares, w² each, less where a leg's end runs into the ring,
+ * ∫₀ʷ √((20 + w)² − y²) − 20 dy each.
+ */
+function onPath(r: number): number {
+  return integral(
+    (phi) => {
+      const w = r * Math.cos(phi)
+      const R = 20 + w
+      const into =
+        (w * Math.sqrt(R * R - w * w) + R * R * Math.asin(w / R)) / 2 - 20 * w
+      return (80 * w + 20 * Math.PI * w + 2 * w * w - 2 * into) * w
+    },
+    -Math.PI / 2,
+    Math.PI / 2
+  )
+}
+
+/** The same with the circle laid `d` off the path on the corners' outside: the ring at radius 20 − d, each corner's L, (d + w)² − (d − w)². */
+function offPath(r: number, d: number): number {
+  return ((80 + Math.PI * (20 - d) + 8 * d) * Math.PI * r * r) / 2
 }
 
 describe("alignedAxes", () => {
@@ -265,23 +345,124 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     expect(brepVolume(swept(triangle, p(0, 0), ell)!)).toBeCloseTo(360, 6)
   })
 
-  it("refuses a profile off the path at a corner beside an arc, which AutoCAD sweeps to 668.4956 (s78)", () => {
-    const path: SweepPath = {
+  it("sweeps a profile off the path on a corner's outside beside an arc as ACIS does (s78, s121, s123, s124)", () => {
+    // s78: the rectangle's area, 8, along each leg, round the arc at its
+    // centroid's radius, 15, and the two runs' L at each corner, 2 × 40.
+    const flat = swept(rectangle(), p(7, 0), ELL)!
+    expect(brepIsClosed(flat)).toBe(true)
+    expect(eulerHolds(flat)).toBe(true)
+    expect(brepVolume(flat)).toBeCloseTo(480 + 60 * Math.PI, 7)
+    // s121: a circle of 2 laid 3 off the path, 989.0178.
+    const round = swept(circle(2), p(3, 0), ELL)!
+    expect(eulerHolds(round)).toBe(true)
+    expect(brepVolume(round)).toBeCloseTo(offPath(2, 3), 6)
+    expect(offPath(2, 3)).toBeCloseTo(208 * Math.PI + 34 * Math.PI ** 2, 9)
+    // The same corner with the profile across the path (s63) is made too.
+    expect(swept(rectangle(), RECT_BASE, ELL)).not.toBeNull()
+    // s123, s124: the arc turning the corner's way, its centre on the
+    // corner's inside: 400 + 100π and 184π + 46π².
+    const left: SweepPath = {
       pieces: [
         line(p(20, 0), p(40, 0)),
         {
           kind: "arc",
-          center: p(60, 0),
-          axis: { x: 0, y: 0, z: -1 },
+          center: p(20, 0),
+          axis: Z,
           start: p(40, 0),
           angle: Math.PI / 2,
         },
-        line(p(60, 20), p(60, 40)),
+        line(p(20, 20), p(0, 20)),
       ],
       closed: false,
     }
-    expect(swept(rectangle(), p(7, 0), path)).toBeNull()
-    // The same corner with the profile across the path (s63) is made.
-    expect(swept(rectangle(), RECT_BASE, path)).not.toBeNull()
+    expect(brepVolume(swept(rectangle(), p(7, 0), left)!)).toBeCloseTo(
+      400 + 100 * Math.PI,
+      7
+    )
+    expect(brepVolume(swept(circle(2), p(3, 0), left)!)).toBeCloseTo(
+      184 * Math.PI + 46 * Math.PI ** 2,
+      6
+    )
+  })
+
+  it("refuses a profile on a turn's inside beside an arc, which AutoCAD sweeps to 481.9313 and 810.9587 (s120, s122)", () => {
+    expect(swept(rectangle(), p(-3, 0), ELL)).toBeNull()
+    expect(swept(circle(2), p(-3, 0), ELL)).toBeNull()
+  })
+
+  it("sweeps a circle by an arc with corners, the arc's torus tangent to the corner's cylinder along the circle (s64)", () => {
+    const brep = swept(circle(2), p(0, 0), ELL)!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(eulerHolds(brep)).toBe(true)
+    // MASSPROP's 897.7274, by an integral of its own.
+    expect(onPath(2)).toBeCloseTo(897.7274121, 7)
+    expect(brepVolume(brep)).toBeCloseTo(onPath(2), 6)
+  })
+
+  it("holds a curved profile's corners beside an arc, on the path or off it, closed, Euler's and exact", () => {
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(within(0.3, 4), within(0, 1), (r, k) => {
+          // On the path, or laid off it on the corners' outside.
+          const d = k < 0.4 ? 0 : r + 0.05 + 3 * k
+          const brep = swept(circle(r), p(d, 0), ELL)!
+          expect(brepIsClosed(brep)).toBe(true)
+          expect(eulerHolds(brep)).toBe(true)
+          // Within a few parts in 10⁸: the corners' marched meetings, 40 off the origin.
+          const exact = d === 0 ? onPath(r) : offPath(r, d)
+          expect(brepVolume(brep) / exact).toBeCloseTo(1, 7)
+        }),
+        { numRuns: 6 }
+      )
+    )
+  })
+
+  it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) for a box anywhere at such a corner, or refuses", () => {
+    const tube = swept(circle(2), p(0, 0), ELL)!
+    // A refusal is allowed (a box with faces in the plane where the torus
+    // and the corner's cylinder meet tangent and in the path's, its corner
+    // at 39.25, 0, 0: `1 boolean operation(s) failed.`), never a wrong
+    // figure; most boxes are combined.
+    let made = 0
+    let refused = 0
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          within(34, 46),
+          within(-6, 4),
+          within(-3, 1),
+          within(0.5, 6),
+          (x, y, z, size) => {
+            const box = boxBrep(
+              p(x, y, z),
+              p(size, 0, 0),
+              p(0, size, 0),
+              p(0, 0, size)
+            )
+            const parts = ["union", "intersect", "subtract"] as const
+            let u: number, i: number, d: number
+            try {
+              ;[u, i, d] = parts.map((op) => {
+                const r = brepBoolean(op, tube, box)
+                if (!r) return 0
+                expect(brepIsClosed(r)).toBe(true)
+                expect(eulerHolds(r)).toBe(true)
+                return brepVolume(r)
+              })
+            } catch (e) {
+              if (!(e instanceof SolidBooleanError)) throw e
+              refused++
+              return
+            }
+            made++
+            const vt = brepVolume(tube)
+            expect(u).toBeCloseTo(vt + size ** 3 - i, 6)
+            expect(d).toBeCloseTo(vt - i, 6)
+          }
+        ),
+        { numRuns: 4 }
+      )
+    )
+    expect(made).toBeGreaterThan(refused)
   })
 })

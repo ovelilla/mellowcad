@@ -43,7 +43,8 @@ import type { Box3, BrepSurface } from "./solids"
  *
  * Seeds where the surfaces only touch (normals along each other) mark a point
  * of contact, which is no curve; touching over more than a point (surfaces
- * tangent along a curve, or lying on each other) is `"unsupported"`.
+ * tangent along a curve, or lying on each other) is `"unsupported"`, but
+ * where `apart` says the faces asked about do not both reach the touch.
  */
 
 /** Cells across the box's largest side at the finest seeding level: a loop smaller than one may be missed. */
@@ -662,15 +663,14 @@ export function marchedMeeting(
   a: BrepSurface,
   b: BrepSurface,
   box: Box3,
-  tolerance: number
+  tolerance: number,
+  apart?: (p: Vec3) => boolean
 ): MarchedMeeting {
   const size = Math.max(length3(sub3(box.max, box.min)), tolerance)
   const la = warmLevel(a, size / 8)
   const lb = warmLevel(b, size / 8)
-  const patch = isPatch(a) ? a : isPatch(b) ? b : null
-  let found: { points: Vec3[]; leaf: number } | "unsupported"
-  if (patch) {
-    found = { points: [], leaf: 0 }
+  const onGrids = () => {
+    const out = { points: [] as Vec3[], leaf: 0 }
     for (const [s, other] of [
       [a, b],
       [b, a],
@@ -678,11 +678,24 @@ export function marchedMeeting(
       const grid = isPatch(s) ? patchGrid(s).points : analyticGrid(s, box)
       if (!grid) continue
       const more = gridSeeds(grid, other, la, lb, box, size, tolerance)
-      found.points.push(...more.points)
-      found.leaf = Math.max(found.leaf, more.leaf)
+      out.points.push(...more.points)
+      out.leaf = Math.max(out.leaf, more.leaf)
     }
-  } else {
+    return out
+  }
+  let found: { points: Vec3[]; leaf: number } | "unsupported"
+  let fellBack = false
+  if (isPatch(a) || isPatch(b)) found = onGrids()
+  else {
     found = seeds(a, b, box, tolerance)
+    // Surfaces tangent along a curve keep each other within every cell's
+    // reach far round it (a thin circle swept by an arc with a corner: its
+    // torus and the corner's cylinder, the cells past their cap): sought on
+    // their grids instead, where the faces' `apart` may still clear them.
+    if (found === "unsupported" && apart) {
+      found = onGrids()
+      fellBack = true
+    }
   }
   if (found === "unsupported") return found
   const { points: starts, leaf } = found
@@ -716,14 +729,24 @@ export function marchedMeeting(
     })
   }
   // A touch apart from every curve is a point of contact; several apart, or
-  // spread along a curve, the surfaces lie along each other.
+  // spread along a curve, the surfaces lie along each other. Unless the
+  // faces asked about do not both reach it: surfaces tangent along a curve
+  // that is an edge of both faces, each on its own side of it, meet nowhere
+  // else there (a sweep's torus and the cylinder filling its corner, along
+  // the profile's circle where the arc starts: sweep/s64).
   const lone = touches.filter(
-    (t) => !tracks.some((track) => distanceTo(track.points, t) <= near)
+    (t) =>
+      !tracks.some((track) => distanceTo(track.points, t) <= near) &&
+      !apart?.(t)
   )
   if (lone.length > 0) {
     const spread = Math.max(...lone.map((t) => length3(sub3(t, lone[0]))))
     if (spread > 4 * leaf) return "unsupported"
   }
+  // The octree ran out where the surfaces keep near each other: grids that
+  // saw them touch nowhere may have run past their touching between lines,
+  // which would go unasked of the faces (a second reading's finding).
+  if (fellBack && touches.length === 0) return "unsupported"
   const fine: Track[] = []
   for (const track of tracks) {
     if (track.points.length < 2) continue

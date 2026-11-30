@@ -396,24 +396,40 @@ function pieceSolid(
   return solid
 }
 
-/** The heights across the corner's axis a profile's section is read at by {@link spansPath}. */
+/** The heights across the corner's axis a profile's section is read at by {@link cornerSection}. */
 const SECTION_SAMPLES = 64
 
 /**
- * Whether the profile, at every height along the corner's `axis`, is one
- * stretch across the path or none: what {@link cornerFill} needs to end
- * each piece's walls where they cross. One off the path (s78's rectangle
- * laid from 7,0, which AutoCAD sweeps to 668.4956), a ring or a profile
- * folding back across a height is not, and the sweep is refused (Missing).
- * Read at {@link SECTION_SAMPLES} heights, off its vertices by an odd
- * fraction: a crossing in between, by a profile narrower than a sample's
- * step, goes unseen.
+ * How the profile lies across the path at a corner, at every height along
+ * its `axis`: `"spans"` where each height's section is one stretch across
+ * the path or none, `"outside"` where some height's lies wholly on the
+ * corner's outside (s78's rectangle laid from 7,0), what {@link cornerFill}
+ * needs to end each piece's walls where they cross; null where a height's
+ * section reaches the inside without reaching the path (a profile laid on
+ * the turn's inside, a ring round the path), refused (Missing: s120 and
+ * s122, 481.9313 and 810.9587, which no walls ending where they cross
+ * reproduced within 1e-3). Read at
+ * {@link SECTION_SAMPLES} heights, off its vertices by an odd fraction: a
+ * crossing in between, by a profile narrower than a sample's step, goes
+ * unseen.
  */
-function spansPath(profile: PlanarProfile, point: Vec3, axis: Vec3): boolean {
+function cornerSection(
+  profile: PlanarProfile,
+  corner: Corner
+): "spans" | "outside" | null {
   const { x, y } = profile.axes
-  const up = { x: dot3(axis, x), y: dot3(axis, y) }
+  const up = { x: dot3(corner.axis, x), y: dot3(corner.axis, y) }
+  // The turn's inside, as the profile's plane sees it: back along the path.
+  const inward = sub3(
+    scale3(corner.out, dot3(corner.into, corner.out)),
+    corner.into
+  )
   const across = { x: -up.y, y: up.x }
-  const at = worldToAxes(profile.axes, point)
+  if (across.x * dot3(inward, x) + across.y * dot3(inward, y) < 0) {
+    across.x = -across.x
+    across.y = -across.y
+  }
+  const at = worldToAxes(profile.axes, corner.point)
   let lo = Infinity
   let hi = -Infinity
   for (const face of profile.faces) {
@@ -431,6 +447,7 @@ function spansPath(profile: PlanarProfile, point: Vec3, axis: Vec3): boolean {
     }
   }
   const curves = profile.faces.flatMap((face) => face.loops.flat())
+  let outside = false
   for (let k = 0; k < SECTION_SAMPLES; k++) {
     const h = lo + ((hi - lo) * (k + 0.381966)) / SECTION_SAMPLES
     const origin = { x: at.x + h * up.x, y: at.y + h * up.y }
@@ -443,12 +460,14 @@ function spansPath(profile: PlanarProfile, point: Vec3, axis: Vec3): boolean {
       }
       return n
     }
-    const right = count(across)
-    const left = count({ x: -across.x, y: -across.y })
-    if (right === null || left === null) continue
-    if (!(right === left && right <= 1)) return false
+    const inner = count(across)
+    const outer = count({ x: -across.x, y: -across.y })
+    if (inner === null || outer === null) continue
+    if (inner === outer && inner <= 1) continue
+    if (inner !== 0) return null
+    outside = true
   }
-  return true
+  return outside ? "outside" : "spans"
 }
 
 /**
@@ -457,14 +476,20 @@ function spansPath(profile: PlanarProfile, point: Vec3, axis: Vec3): boolean {
  * straight back before it; joined to the two pieces uncut, each piece's walls
  * end where they cross the other's, on the arc's own surface rather than the
  * bisector plane (s63: the leg's inner wall runs on to the arc's outer
- * cylinder, 17.995 long, where the bisector would leave 17.895; s78, the
- * profile off the path), the arc prolonged along its tangent where the
- * corner's outside needs it (s63's faces of 3.7895, s64's cylinder of 8).
+ * cylinder, 17.995 long, where the bisector would leave 17.895), the arc
+ * prolonged along its tangent where the corner's outside needs it (s63's
+ * faces of 3.7895, s64's cylinder of 8). A profile across the path fills it
+ * where the two runs overlap; one off it on the corner's outside (s78), with
+ * each run cut on the bisector plane, as two segments meet: past the turn
+ * the walls cross there, and where the runs overlap is only the stretch
+ * beyond both its edges (668.4956: the two runs' L at each corner, 80, not
+ * their square of 32).
  */
 function cornerFill(
   corner: Corner,
   ending: PlanarProfile,
-  starting: PlanarProfile
+  starting: PlanarProfile,
+  section: "spans" | "outside"
 ): Brep | null {
   const reach = Math.max(
     reachFrom(ending, corner.point),
@@ -477,14 +502,24 @@ function cornerFill(
     scale3(corner.out, run)
   )
   if (!on || !back) return null
-  return brepBoolean("intersect", on, back)
+  if (section === "spans") return brepBoolean("intersect", on, back)
+  const mitre = normalize3(add3(corner.into, corner.out))!
+  const size = 2 * (run + reach) + MODEL_TOLERANCE
+  const first = brepBoolean("subtract", on, beyondMitre(corner, mitre, 1, size))
+  const second = brepBoolean(
+    "subtract",
+    back,
+    beyondMitre(corner, mitre, -1, size)
+  )
+  if (!first || !second) return null
+  return brepBoolean("union", first, second)
 }
 
 /**
  * The solid SWEEP makes of a profile already laid at the path's start
  * ({@link sweepPlacement}), as ACIS builds it where its faces are
  * extrusions' and revolutions' (sweeps/s01, s03, s04, s14, s55–s57,
- * s60–s63, s75–s78): a segment extrudes the profile along it (slanted where
+ * s60–s64, s75–s78, s121): a segment extrudes the profile along it (slanted where
  * it is not aligned, s58, s62), an arc turns it round its axis (a torus,
  * s03; a whole circle, s56), carried on to the next piece; at a corner the
  * profile turns round the path's normal there with the path (s55: the second
@@ -493,9 +528,12 @@ function cornerFill(
  * cross ({@link cornerFill}); everything is joined by UNION, whose faces of
  * one surface merge (s55: one top across both legs). A closed path has no
  * caps, its last piece meeting its first at a corner where they do (s57,
- * s60). Null where the kernel cannot make it: a profile across an arc's
- * axis, a turn back, an intersection with no closed form here (a torus with
- * a cylinder: s64's circle along an arc at a corner, the brief's phase 7d).
+ * s60). A circle by an arc with a corner (s64, 897.7274) leaves the arc's
+ * torus and the corner's cylinder tangent along the profile's circle, an
+ * edge of both (`marchedMeeting`'s `apart`). Null where the kernel cannot
+ * make it: a profile across an arc's axis, a turn back, a profile reaching
+ * the inside of a turn beside an arc without reaching the path
+ * ({@link cornerSection}).
  */
 export function pathSweepBrep(
   profile: PlanarProfile,
@@ -550,9 +588,10 @@ export function pathSweepBrep(
         return null
       }
       if (before && !before.mitre) {
-        if (!spansPath(starts[i], before.point, before.axis)) return null
+        const section = cornerSection(starts[i], before)
+        if (!section) return null
         const ending = ends[i === 0 ? n - 1 : i - 1]
-        if (!add(cornerFill(before, ending, starts[i]))) return null
+        if (!add(cornerFill(before, ending, starts[i], section))) return null
       }
     }
     return result && brepIsClosed(result) ? result : null

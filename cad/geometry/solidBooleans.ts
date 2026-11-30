@@ -463,7 +463,15 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         }
         return
       }
-      const meeting = surfacesMeet(f.surface, g.surface, box, tolerance)
+      // Where the surfaces touch along a curve, the faces may meet only on
+      // an edge of both, each running off it on its own side (sweep/s64).
+      const apart = (q: Vec3): boolean => {
+        const inF = facePlace(a, f, q, tolerance)
+        if (inF === "outside") return true
+        const inG = facePlace(b, g, q, tolerance)
+        return inG === "outside" || (inF === "boundary" && inG === "boundary")
+      }
+      const meeting = surfacesMeet(f.surface, g.surface, box, tolerance, apart)
       if (meeting === "unsupported") {
         if (facesMayMeet(a, f, b, g, tolerance))
           throw new SolidBooleanError("unsupported")
