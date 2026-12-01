@@ -156,7 +156,11 @@ tras la lectura del 29/11 (§3), llevó la lectura del 28/11 y las entregas 7a a
 `docs/next-solids.md` (SWEEP, LOFT, la intersección general de superficies y lo que la sigue); el
 despliegue, en verde a las 06:51, y la purga de Cloudflare, en verde; el CI se canceló a los 15
 minutos de su límite, con todas las pruebas que alcanzó en verde (el paso de pruebas, más de 13
-minutos en el runner con la fase 7): el límite pasa a 25 en el commit siguiente, pendiente de push.
+minutos en el runner con la fase 7): el límite pasa a 25 en el commit siguiente, pendiente de push. El push del 1/12 a las 23:37, de `ccf34b30` a
+`5a5424a5`, con la palabra del dueño y tras la lectura del 1/12 (§3), llevó el límite de 25 minutos
+del CI, las lecturas del 29/11 al 1/12, el lote de Google del 1/12 y las entregas 7d-3 a 7d-10 de
+`docs/next-solids.md`; el CI, en verde (23:53, dentro de sus 25 minutos), y el despliegue y la
+purga de Cloudflare, en verde a las 23:49.
 
 ## 5. La caché de Cloudflare delante de Vercel
 
