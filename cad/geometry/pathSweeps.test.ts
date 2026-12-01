@@ -1178,6 +1178,26 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     )
   })
 
+  it("holds the identity of volumes for a box across the corner where the torus touches the cylinder (the gate's seed 1573079614)", () => {
+    // WHY: where the torus and the corner's cylinder touch exactly, their
+    // meeting has no neck, and measured on its spline there instead of on
+    // the meeting itself the union came 6.1e-5 off (`touchReach`).
+    const tube = swept(circle(2), p(0, 0), ELL)!
+    const [x, y, z, size] = [
+      34.42158889770508, -5.2545318603515625, -3, 5.416895389556885,
+    ]
+    const box = boxBrep(p(x, y, z), p(size, 0, 0), p(0, size, 0), p(0, 0, size))
+    const [u, i, d] = (["union", "intersect", "subtract"] as const).map(
+      (op) => {
+        const r = brepBoolean(op, tube, box)
+        return r ? brepVolume(r) : 0
+      }
+    )
+    const vt = brepVolume(tube)
+    expect(u).toBeCloseTo(vt + size ** 3 - i, 8)
+    expect(d).toBeCloseTo(vt - i, 8)
+  })
+
   it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) for a box anywhere at such a corner, or refuses", () => {
     const tube = swept(circle(2), p(0, 0), ELL)!
     // A refusal is allowed (a box with faces in the plane where the torus

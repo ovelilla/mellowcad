@@ -1714,6 +1714,19 @@ function cuspOf(
   }
 }
 
+/**
+ * How far, as the distance times the sine the normals part by there, the
+ * spans measured on the spline reach for each unit the surfaces lie apart
+ * at an end where they touch: past a neck √(gap / κ) across, its square
+ * 10⁸ times over, up to {@link TOUCH_NECK}. WHY by the gap: where they touch
+ * exactly (a sweep's torus and the cylinder filling its corner, s64) there
+ * is no neck and the meeting's points are good to the end, where the spline
+ * is not: taken on it 0.045 along, a box at the corner came 6.1e-5 off. And
+ * no threshold of the gap tells a neck from an exact touch's rounding: a
+ * ball and a bar 1e-14 apart, the spline left out, came 6.2e-9 off.
+ */
+const TOUCH_GAP_REACH = 1e8
+
 /** How near to parallel, as the sine of their angle, two surfaces' normals are at an edge's end where they touch. */
 const TOUCH_END = 1e-4
 
@@ -1730,8 +1743,9 @@ const TOUCH_NECK = 1000
 /**
  * The spline's breaks split where the meeting is measured: on the spline
  * from an end where the surfaces touch through the neck their meeting may
- * make there ({@link TOUCH_NECK}), cut by bisection where it ends, and on
- * the meeting between (`inner`). WHY: surfaces taken to touch within the
+ * make there, as wide as their gap there asks ({@link TOUCH_GAP_REACH},
+ * {@link TOUCH_NECK}), cut by bisection where it ends, and on the meeting
+ * between (`inner`). WHY: surfaces taken to touch within the
  * tolerance may cross by less, and their meeting there is no node but a
  * neck: a rod 1.5e-9 past tangent inside another's side meets it in two
  * branches 4e-5 apart by the node, where Newton's points landed on the neck,
@@ -1754,22 +1768,37 @@ function touchReach(
     const nb = normalize3(surfaceLevel(other, p).gradient)
     return na && nb ? length3(cross3(na, nb)) : Infinity
   }
-  const within = (t: number, end: Vec3) => {
+  // How far apart the surfaces lie at the end, along their common normal.
+  const gapOf = (end: Vec3): number => {
+    const la = surfaceLevel(s, end)
+    const lb = surfaceLevel(other, end)
+    const ga = length3(la.gradient)
+    const gb = length3(lb.gradient)
+    if (!(ga > 0 && gb > 0)) return 0
+    const way = dot3(la.gradient, lb.gradient) < 0 ? -1 : 1
+    return Math.abs(la.value / ga - (way * lb.value) / gb)
+  }
+  const within = (t: number, end: Vec3, reach: number) => {
     const p = trace.point(t)
-    return length3(sub3(p, end)) * apart(p) <= TOUCH_NECK * MODEL_TOLERANCE
+    return length3(sub3(p, end)) * apart(p) <= reach
   }
   // From `breaks[0]`, a touch, the breaks within its neck and the one where it ends.
   const through = (breaks: readonly number[]): number[] => {
     const end = trace.point(breaks[0])
     if (apart(end) > TOUCH_END) return []
+    const reach = Math.min(
+      TOUCH_NECK * MODEL_TOLERANCE,
+      TOUCH_GAP_REACH * gapOf(end)
+    )
+    if (!(reach > 0)) return []
     let k = 1
-    while (k < breaks.length && within(breaks[k], end)) k++
+    while (k < breaks.length && within(breaks[k], end, reach)) k++
     if (k === breaks.length) return [...breaks]
     let a = breaks[k - 1]
     let b = breaks[k]
     for (let step = 0; step < 50; step++) {
       const m = (a + b) / 2
-      if (within(m, end)) a = m
+      if (within(m, end, reach)) a = m
       else b = m
     }
     return [...breaks.slice(0, k), a]

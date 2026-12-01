@@ -819,8 +819,10 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     // tolerance of each other. WHY: 1.6e-9 past, the ball first, the union
     // and differences came 1e-5 off, closed and Euler's: Newton's points on
     // the neck by the node (`touchReach`), and what is left refused unless
-    // its faces close (`touchesAt`). What they share by sections across Z,
-    // the lens of the two discs.
+    // its faces close (`touchesAt`); 1e-14 past, the bar first, 6.2e-9 off
+    // with the neck's spline left out below a threshold of the gap (a
+    // second reading's finding). What they share by sections across Z, the
+    // lens of the two discs.
     const rb = 2.230330982711166
     const q = 0.7664842484487798
     const psi = 3.4348187698973764
@@ -836,7 +838,7 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
       rb
     )
     let made = 0
-    for (const delta of [1.6424944651170385e-9, 1e-10]) {
+    for (const delta of [1.6424944651170385e-9, 1e-10, 1e-14]) {
       const d = rb - q + delta
       const bar = roundBrep(
         { x: d * Math.cos(psi), y: d * Math.sin(psi), z: -3 },
