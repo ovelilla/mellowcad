@@ -372,7 +372,7 @@ describe("SWEEP", () => {
     // The first piece less the second's hole, nothing else of the second
     // piece but the wall it is cut by (s178's MPDUMP: the two tori and the
     // start's cap). MASSPROP's figures, its tori fitted: by an integral of
-    // that region, 77.8275932, 322.2257390, 169.3995704 and 77.6072295.
+    // that region, 77.8275931, 322.2257386, 169.3995704 and 77.6072292.
     const path = (end: string) => [
       "PLINE",
       "20,20",

@@ -680,6 +680,36 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a cone with a slanted rod whose caps' conics reach the cone's other nappe (the 7d-9's second reading)", () => {
+    // A plane's conic on the cone runs on past the apex, on the nappe the
+    // cone's level does not hold: off both surfaces and outside both faces,
+    // passed over. Refused for a while (4ec06491), as a meeting gone wrong.
+    // What they share by sections across Z (the second reading's), 2.6127814.
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 2, 2, 4, 0)
+    const axis = normalize3({ x: 1, y: 0.2, z: 1 })!
+    const across = normalize3({ x: -axis.z, y: 0, z: axis.x })!
+    const rod = roundBrep(
+      { x: -1, y: 0.3, z: 0.5 },
+      axis,
+      across,
+      0.6,
+      0.6,
+      5,
+      1
+    )
+    const [i, u, d] = (["intersect", "union", "subtract"] as const).map(
+      (op) => {
+        const r = brepBoolean(op, cone, rod)!
+        expect(brepIsClosed(r)).toBe(true)
+        expect(eulerHolds(r)).toBe(true)
+        return brepVolume(r)
+      }
+    )
+    expect(i).toBeCloseTo(2.6127813512, 7)
+    expect(u).toBeCloseTo(brepVolume(cone) + brepVolume(rod) - i, 9)
+    expect(d).toBeCloseTo(brepVolume(cone) - i, 9)
+  })
+
   it("measures a ball cut by two tangent rods about its clearest axis, its cusp no cone's apex (the 7d-9's second reading)", () => {
     // The ball's two loops touch where the rods do, a cusp; about the axis
     // a cusp at an apex sets, the union came 4.3e-8 off. Figures by

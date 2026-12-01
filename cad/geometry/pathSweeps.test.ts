@@ -5,7 +5,7 @@ import { eulerHolds } from "../../test/breps"
 import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
 
 import { Vec3 } from "./Vec3"
-import { arbitraryAxis } from "./ocs"
+import { Axes3, arbitraryAxis } from "./ocs"
 import { PlanarCurve } from "./planarCurves"
 import { PlanarProfile } from "./sweeps"
 import { boxBrep, brepIsClosed, brepVolume } from "./solids"
@@ -699,16 +699,100 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     // Run from HILL's start the first offset shrinks into the corner, where
     // AutoCAD keeps the first piece less the second's hole (s178 322.2290,
     // MPDUMP 322.2257117, ACIS's fitted surfaces; s179 169.3996): by an
-    // integral of that region across Z, ray by ray from the first arc's
-    // centre, 322.2257390 and 169.3995704.
-    for (const [profile, exact] of [
-      [circle(2), 322.225739],
-      [rectangle(), 169.3995704],
+    // integral of that region across Z, ray by ray from either arc's centre,
+    // 322.2257386 and 169.3995704; the circle's tori meet here 5e-7 (1.6e-9)
+    // from it, along their marched meetings.
+    for (const [profile, exact, digits] of [
+      [circle(2), 322.2257386, 5],
+      [rectangle(), 169.3995704, 6],
     ] as const) {
       const cut = swept(profile, p(-3, 0), HILL)!
       expect(brepIsClosed(cut)).toBe(true)
       expect(eulerHolds(cut)).toBe(true)
-      expect(brepVolume(cut)).toBeCloseTo(exact, 6)
+      expect(brepVolume(cut)).toBeCloseTo(exact, digits)
+    }
+  })
+
+  it("reads the profile of a corner AutoCAD cuts short exactly, refusing what no hole's radius fits (the 7d-9's second reading)", () => {
+    // In the plane y = 20 where HILL starts, x = 20 + its first coordinate.
+    // WHY: read at 63 heights across it, a dent thinner than their spacing
+    // went unread, 1.5e-5 off; a triangle's apex between them, 1e-8.
+    // Exact by the second reading's integral, rays from either centre.
+    const xz: Axes3 = {
+      x: { x: 1, y: 0, z: 0 },
+      y: { x: 0, y: 0, z: 1 },
+      z: { x: 0, y: -1, z: 0 },
+    }
+    const polygon = (points: readonly (readonly [number, number])[]) =>
+      ({
+        axes: xz,
+        elevation: -20,
+        faces: [
+          {
+            loops: [
+              points.map(([x, y], k) => {
+                const [u, v] = points[(k + 1) % points.length]
+                return {
+                  kind: "line" as const,
+                  start: { x, y },
+                  end: { x: u, y: v },
+                }
+              }),
+            ],
+          },
+        ],
+      }) as PlanarProfile
+    for (const [points, exact] of [
+      [
+        [
+          [23, 0],
+          [25, 0],
+          [25, 3],
+        ],
+        64.16578512056684,
+      ],
+      [
+        [
+          [23, 0],
+          [25, 0],
+          [24.94, 3],
+        ],
+        64.3077626273087,
+      ],
+    ] as const) {
+      const cut = pathSweepBrep(polygon(points), HILL)!
+      expect(brepIsClosed(cut)).toBe(true)
+      expect(eulerHolds(cut)).toBe(true)
+      expect(brepVolume(cut)).toBeCloseTo(exact, 9)
+    }
+    // A dent on either side, and a lean no radius fits: refused.
+    for (const points of [
+      [
+        [23, 0],
+        [25, 0],
+        [25, 2.02],
+        [23.4, 2.04],
+        [25, 2.06],
+        [25, 4],
+        [23, 4],
+      ],
+      [
+        [23, 0],
+        [25, 0],
+        [25, 4],
+        [23, 4],
+        [23, 2.06],
+        [24.6, 2.04],
+        [23, 2.02],
+      ],
+      [
+        [23, 0],
+        [25, 0],
+        [27.06, 3],
+        [25.06, 3],
+      ],
+    ] as const) {
+      expect(pathSweepBrep(polygon(points), HILL)).toBeNull()
     }
   })
 

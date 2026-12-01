@@ -736,16 +736,18 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
           )
           for (const [p0, p1] of parts) {
             const mid = trace.point((p0 + p1) / 2)
-            // WHY refused, not passed over: a stretch of the meeting off
-            // the surfaces is a curve gone wrong, and the faces left uncut
-            // along it were sorted as if the solids were apart (a level bar
-            // whose side passes 5.5e-7 past a cone's apex: no intersection;
-            // a second reading's finding).
-            if (!onBoth(f.surface, g.surface, mid, tolerance * 10))
-              throw new SolidBooleanError("unsupported")
+            const on = onBoth(f.surface, g.surface, mid, tolerance * 10)
             const inF = facePlace(a, f, mid, tolerance)
             const inG = facePlace(b, g, mid, tolerance)
             if (inF === "outside" || inG === "outside") continue
+            // WHY refused, not passed over: a stretch of the meeting off
+            // the surfaces within the faces is a curve gone wrong, and the
+            // faces left uncut along it were sorted as if the solids were
+            // apart (a level bar whose side passes 5.5e-7 past a cone's
+            // apex: no intersection). Outside them it may be a branch on the
+            // cone's other nappe, which a plane's conic has: passed over, as
+            // before (a second reading's findings).
+            if (!on) throw new SolidBooleanError("unsupported")
             if (inF === "boundary" && inG === "boundary") continue
             // Along an edge of one face (a loft's rim on the plane it stands
             // on, ssi/i21) the meeting is that edge: its piece cuts the

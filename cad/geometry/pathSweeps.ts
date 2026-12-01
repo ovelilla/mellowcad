@@ -716,10 +716,7 @@ function insideCut(
   }
 }
 
-/** Heights across the profile it is cut at, to find the radius the hole's cylinder may take. */
-const HOLE_HEIGHTS = 64
-
-/** Samples along each of the profile's curves the cuts and the end's check read. */
+/** Samples along each of the profile's curves the end's check reads. */
 const HOLE_SAMPLES = 64
 
 /**
@@ -729,15 +726,20 @@ const HOLE_SAMPLES = 64
  * hole, what lies towards the second arc's centre from its inner wall
  * within its angles, and nothing else of the second piece but that wall
  * (sweep/s158 77.8282, s178 322.2290, s179 169.3996, s187 77.6092: an
- * integral of that region, by sections across the axis, 77.8275932,
- * 322.2257390, 169.3995704 and 77.6072295, MPDUMP's 77.8275937, 322.2257117
+ * integral of that region, by sections across the axis, 77.8275931,
+ * 322.2257386, 169.3995704 and 77.6072292, MPDUMP's 77.8275937, 322.2257117
  * and 77.6072335). The hole is a sector of the cylinder about the second
  * arc's axis, as high as the profile and of a radius between the most its
  * inner side and the least its outer side reach at any height, less the
- * second piece. Null where no such radius is (a profile that leans across
- * itself), where the first piece's end does not lie wholly in the hole, or
- * where both offsets shrink (s185 90.8398: both pieces kept, cut otherwise,
- * the rule not found).
+ * second piece. For a convex profile those are its reaches at its top and
+ * bottom, read exactly: a convex polygon's corners, a whole circle's or
+ * ellipse's extremes. WHY not read at heights across it: a dent thinner
+ * than their spacing, or a triangle's apex between them, went unread and
+ * the volume came 1.5e-5 or 1e-8 off without a word (a second reading's
+ * finding). Null for any other profile, where no such radius is (one
+ * leaning across itself), where the first piece's end does not lie wholly
+ * in the hole, or where both offsets shrink (s185 90.8398: both pieces
+ * kept, cut otherwise, the rule not found).
  */
 function truncatedCorner(
   first: Extract<AnalyticPiece, { kind: "arc" }>,
@@ -748,6 +750,7 @@ function truncatedCorner(
 ): Brep | null {
   const loops = corner.faces.flatMap((f) => f.loops)
   if (loops.length !== 1) return null
+  const loop = loops[0]
   const axis = second.axis
   const toStart = sub3(second.start, second.center)
   const x = normalize3(sub3(toStart, scale3(axis, dot3(toStart, axis))))
@@ -759,69 +762,107 @@ function truncatedCorner(
       h: dot3(q, axis),
     }
   }
-  const outline = (profile: PlanarProfile) =>
-    profile.faces.flatMap((f) =>
-      f.loops.flatMap((loop) =>
-        loop.flatMap((c) =>
-          Array.from({ length: HOLE_SAMPLES }, (_, k) =>
-            axesToWorld(profile.axes, {
-              ...curvePoint(c, k / HOLE_SAMPLES),
-              z: profile.elevation,
-            })
-          )
-        )
-      )
-    )
-  const ring = outline(corner).map(radial)
-  // The heights from the curves' boxes: the first piece reaches no further.
-  const heights = loops.flatMap((loop) =>
-    loop.flatMap((c) => {
-      const box = curveBox(c)
-      return [box.min.x, box.max.x].flatMap((x) =>
-        [box.min.y, box.max.y].map(
-          (y) =>
-            radial(axesToWorld(corner.axes, { x, y, z: corner.elevation })).h
-        )
-      )
-    })
-  )
-  const lo = Math.min(...heights)
-  const hi = Math.max(...heights)
-  if (!(hi - lo > MODEL_TOLERANCE)) return null
-  // Each height's run across the profile: its inner and outer reach.
-  const cutAt = (h: number): [number, number] | null => {
-    const rs: number[] = []
-    for (let k = 0; k < ring.length; k++) {
-      const a = ring[k]
-      const b = ring[(k + 1) % ring.length]
-      // Half open, so a sample on the height counts once.
-      if (a.h <= h === b.h <= h) continue
-      rs.push(a.r + ((b.r - a.r) * (h - a.h)) / (b.h - a.h))
+  const at = (p: Vec2) =>
+    radial(axesToWorld(corner.axes, { ...p, z: corner.elevation }))
+  // The profile in the plane through the second arc's axis, (r, h): a
+  // convex polygon's corners, or a whole conic's extremes in h and its run
+  // across any height.
+  let extremes: { r: number; h: number }[]
+  let runAt: (h: number) => [number, number] | null
+  let sag = 0
+  const only = loop[0]
+  if (loop.every((c) => c.kind === "line")) {
+    const ring = loop.map((c) => at(curvePoint(c, 0)))
+    if (!convexRing(ring)) return null
+    extremes = ring
+    runAt = (h) => {
+      const rs: number[] = []
+      for (let k = 0; k < ring.length; k++) {
+        const a = ring[k]
+        const b = ring[(k + 1) % ring.length]
+        // Half open, so a corner on the height counts once.
+        if (a.h <= h === b.h <= h) continue
+        rs.push(a.r + ((b.r - a.r) * (h - a.h)) / (b.h - a.h))
+      }
+      return rs.length === 2 ? [Math.min(...rs), Math.max(...rs)] : null
     }
-    return rs.length === 2 ? [Math.min(...rs), Math.max(...rs)] : null
+  } else if (
+    loop.length === 1 &&
+    (only.kind === "arc" || only.kind === "ellipse") &&
+    Math.abs(Math.abs(only.sweep) - 2 * Math.PI) < 1e-12
+  ) {
+    // Round the conic by its own angle t, h = hc + B cos t + C sin t: its
+    // extremes where the derivative is nought, any height met twice.
+    const from = only.kind === "arc" ? only.startAngle : only.startParam
+    const point = (t: number) =>
+      at(
+        curvePoint(
+          only,
+          (t - from) / only.sweep - Math.floor((t - from) / only.sweep)
+        )
+      )
+    const hc = (point(0).h + point(Math.PI).h) / 2
+    const B = point(0).h - hc
+    const C = point(Math.PI / 2).h - hc
+    const A = Math.hypot(B, C)
+    const phi = Math.atan2(C, B)
+    extremes = [point(phi), point(phi + Math.PI)]
+    runAt = (h) => {
+      const k = (h - hc) / A
+      if (!(Math.abs(k) <= 1)) return null
+      const d = Math.acos(k)
+      const rs = [point(phi + d).r, point(phi - d).r]
+      return [Math.min(...rs), Math.max(...rs)]
+    }
+    const reach =
+      only.kind === "arc"
+        ? only.radius
+        : Math.hypot(only.majorAxis.x, only.majorAxis.y) *
+          Math.max(1, only.ratio)
+    sag = reach * (1 - Math.cos(Math.PI / HOLE_SAMPLES))
+  } else return null
+  const lo = Math.min(...extremes.map((p) => p.h))
+  const hi = Math.max(...extremes.map((p) => p.h))
+  if (!(hi - lo > MODEL_TOLERANCE)) return null
+  const reachAt = (h: number) => {
+    const rs = extremes
+      .filter((p) => Math.abs(p.h - h) <= MODEL_TOLERANCE)
+      .map((p) => p.r)
+    return [Math.min(...rs), Math.max(...rs)]
   }
-  let inner = -Infinity
-  let outer = Infinity
-  for (let k = 1; k < HOLE_HEIGHTS; k++) {
-    const run = cutAt(lo + ((hi - lo) * k) / HOLE_HEIGHTS)
-    if (!run) return null
-    inner = Math.max(inner, run[0])
-    outer = Math.min(outer, run[1])
-  }
-  if (!(outer > inner)) return null
+  const [inLo, outLo] = reachAt(lo)
+  const [inHi, outHi] = reachAt(hi)
+  const inner = Math.max(inLo, inHi)
+  const outer = Math.min(outLo, outHi)
+  if (!(outer >= inner - MODEL_TOLERANCE)) return null
   const radius = (inner + outer) / 2
-  // The first piece's end, where it meets the corner, lies in the hole.
+  // The first piece's end, where it meets the corner, lies in the hole,
+  // clear of its wall by more than the end's samples may miss between them.
   const y = cross3(axis, x)
   const within = (p: Vec3) => {
     const q = sub3(p, second.center)
     const turn = Math.atan2(dot3(q, y), dot3(q, x))
     return turn >= 0 && turn <= second.angle
   }
-  for (const p of outline(end)) {
+  const outline = end.faces.flatMap((f) =>
+    f.loops.flatMap((l) =>
+      l.flatMap((c) =>
+        Array.from({ length: HOLE_SAMPLES }, (_, k) =>
+          axesToWorld(end.axes, {
+            ...curvePoint(c, k / HOLE_SAMPLES),
+            z: end.elevation,
+          })
+        )
+      )
+    )
+  )
+  const inset = (hi - lo) * 1e-6
+  for (const p of outline) {
     const { r, h } = radial(p)
-    const inset = (hi - lo) * 1e-6
-    const run = cutAt(Math.min(hi - inset, Math.max(lo + inset, h)))
-    if (!run || !(r < run[0] - MODEL_TOLERANCE) || !within(p)) return null
+    const run = runAt(Math.min(hi - inset, Math.max(lo + inset, h)))
+    if (!run || !(r < run[0] - MODEL_TOLERANCE - sag) || !within(p)) {
+      return null
+    }
   }
   const piece = pieceSolid(first, start, null, null)
   const kept = pieceSolid(second, corner, null, null)
@@ -864,7 +905,26 @@ function truncatedCorner(
   )
   if (!sector) return null
   const hole = brepBoolean("subtract", sector, kept)
-  return hole ? brepBoolean("subtract", piece, hole) : piece
+  return hole ? brepBoolean("subtract", piece, hole) : null
+}
+
+/** Whether a ring of points in (r, h) turns one way all round: a convex polygon's corners. */
+function convexRing(ring: readonly { r: number; h: number }[]): boolean {
+  let sign = 0
+  for (let k = 0; k < ring.length; k++) {
+    const a = ring[k]
+    const b = ring[(k + 1) % ring.length]
+    const c = ring[(k + 2) % ring.length]
+    const turn = (b.r - a.r) * (c.h - b.h) - (b.h - a.h) * (c.r - b.r)
+    if (
+      Math.abs(turn) <=
+      1e-12 * Math.max(1, Math.abs(a.r), Math.abs(a.h)) ** 2
+    )
+      continue
+    if (sign === 0) sign = Math.sign(turn)
+    else if (Math.sign(turn) !== sign) return false
+  }
+  return sign !== 0
 }
 
 /** Where a corner between two arcs trims either arc ({@link arcsCut}). */
