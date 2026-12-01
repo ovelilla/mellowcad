@@ -18,7 +18,10 @@
 > fina medida desde la altura de su lazo, el perfil curvo u oblicuo por dentro de esa esquina y las
 > extrusiones de splines que comparten un tramo; la 7d-7, en parte (1/12/2026): las dos propiedades
 que fallaban al azar, las extrusiones medidas desde la altura de su lazo, la esquina entre dos
-arcos y la bola tangente en el ápice; lo siguiente es la 7d-8, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+arcos y la bola tangente en el ápice; la 7d-8, en parte (1/12/2026): la bola tangente en el ápice
+de otros conos exacta o rehusada, nunca errónea, el giro del perfil de SWEEP donde un arco sale hacia
+−X (s131–s136 por el comando) y la esquina que AutoCAD trunca, rehusada, las extrusiones de splines
+que se cruzan; lo siguiente es la 7d-9, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -725,6 +728,69 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         1,06e-7 fuera (hoy, desde su ápice); y la propiedad de las barras por el ápice, que con
         8 tiradas y un 18 % de rehúses falla «más hechas que rehusadas» una puerta de cada 25.
      6. Un perfil con splines por dentro de una esquina junto a un arco; el coste de Hidden.
+     **Hecha en parte** (1/12/2026; lo demás, la 7d-9). **Lo cerrado antes de construir**
+     (sweep/s137–s190 y ssi/i75–i78, consola con MASSPROP; MPDUMP no cargó, NETLOAD falló dos
+     veces seguidas al empezar, y la topología se leyó con EXPLODE): SWEEP recorre el camino desde
+     el extremo más cercano a la designación, en planta, por los extremos del camino entero, en
+     líneas, arcos, polilíneas de tramos o de arcos y splines (s137–s165: la regla de s36–s38, ya la
+     nuestra; en la consola, designar un arco pide PICKBOX 40, porque la designación cae en su
+     teselado); lo que difería en s131–s136 era el giro del perfil: donde un arco sale hacia −X,
+     AutoCAD pone su X en +Y, como hacia +X, gire hacia donde gire y desde cualquier extremo
+     (s166–s177), y una línea hacia −X la pone en −Y (s138): la T.y del arco allí es el seno de π.
+     Recorrida s131 desde su principio, con el primer arco encogiendo su desplazado hacia la
+     esquina, AutoCAD deja un sólido cortado cerca del cruce de los desplazados, sin la pieza del
+     segundo arco (s158 77.8282, s178 322.2290, s179 169.3996, s185, s187), con una regla sin hallar;
+     con el primero creciendo, o los dos, la regla de los desplazados recortados (s159, s182, s183,
+     s188). Dos extrusiones de splines CV por los mismos extremos que se cruzan tres veces (i75–i78):
+     ACIS las combina, 4337.0692 y 3179.5888 (7 piezas tras EXPLODE), y con una 15 de alta 6216.2430
+     y 3179.6125, las cifras de su ajuste (las exactas, 4337.0778391, 3179.5888276 y 6216.2445057).
+     **Hecho:** el punto 1: de 300 bolas tangentes en el ápice de otros conos, en los dos órdenes,
+     ninguna errónea (en `b6bcc970`, 22 y 24 fuera de 1e-9 de sus volúmenes, una un 8,5 %), 59 y 55
+     hechas a 1e-9 de su integral por secciones, las demás rehusadas; tres causas: el nodo que la
+     marcha tomaba junto al ápice, 3,8e-4 fuera de él, puesto en el lazo en su lugar; la cara de la
+     bola medida con su lazo a un seno de 0,34 de su polo, 1,4e-6 fuera (ahora sobre otro eje desde
+     0,6: medido, sin explicar); y lo que queda, la cara de la bola junto a un encuentro casi tangente
+     al cono en toda su vuelta, que la booleana mide otra vez y rehúsa si no cierra (`brepOpening`),
+     también con un cilindro por el ápice: la segunda lectura halló uno, anterior a la sesión, con el
+     ápice 1e-6 dentro de su lado, 9,18e-3 fuera, y ahora se rehúsa. El punto 2: el giro del perfil
+     en el arco, s131–s136 por el comando con las cifras de AutoCAD, y la esquina que AutoCAD trunca,
+     rehusada. Del punto 4, las extrusiones que se cruzan, exactas por el comando (ya lo eran en
+     `b6bcc970`, con JOIN y con REGION: las 20 de un barrido; la cifra de la 7d-7 no se reproduce),
+     con su sonda y su propiedad, y las páginas de UNION, SUBTRACT e INTERSECT ya no las cuentan
+     entre lo rehusado. Del punto 5, la propiedad de las barras por el ápice, con 16 tiradas y «al
+     menos tantas hechas como rehusadas» (una puerta de cada ~2.500), y la del círculo entre dos arcos,
+     que fallaba una de cada ~35 (los círculos por VALLEY rehusados un 13 %, como antes), con 6
+     tiradas y los rectángulos contados como hechos. **El punto 3, hallado en
+     parte:** desde la mitad del lazo, la regla a lo largo del encuentro perdía 1,01e-6 de la media
+     vuelta que da u junto al ápice (desde el ápice no cuesta nada: la columna es nula allí);
+     comprobada contra la carrera de u y partida, esa semilla salió exacta (4,5e-13), pero la segunda
+     lectura halló otra barra, cuyo lado pasa a 1e-5 del ápice, 1,4e-7 fuera desde la mitad (2e-11
+     desde el ápice), y los conos siguen midiéndose desde el ápice, con el porqué escrito en
+     `loopReference`. **Encontrado y sin arreglar:** por qué la cara de la bola junto a un encuentro
+     casi tangente sale fuera (ni la regla, ni la derivada, ni un salto de rama: medido y
+     descartado); algunas que la base daba exactas, ahora rehusadas (8 y 15 de 300); y de la segunda
+     lectura, anteriores a la sesión, una bola un pelo dentro de la posición tangente que tarda más de
+     un minuto, y una barra horizontal que pasa a 3,3e-6 del ápice combinada como si no se tocaran
+     (comparten 0,0044).
+   - **7d-9 — lo que queda de la 7d-8**, por este orden:
+     1. Lo que la segunda lectura halló junto al ápice, anterior a la sesión y sin arreglar: la
+        barra horizontal combinada como si no se tocara (0,0044 sin aviso) y la bola un pelo dentro
+        de la tangencia que no acaba.
+     2. La bola tangente en el ápice que se rehúsa (241 y 245 de 300, AutoCAD combina i52): por qué
+        la cara de la bola junto a un encuentro casi tangente al cono pierde hasta 1e-6, y por qué
+        medirla sobre un eje a 0,6 de su lazo lo arregla; el parche de la bola sin punto interior
+        junto a la cúspide del ápice (la 31, la 81); y el cono desde la altura de su lazo (la barra a
+        1e-5 del ápice).
+     3. La esquina entre dos arcos alcanzada por un desplazado que encoge (s158, s178, s179, s185,
+        s187): la regla con que AutoCAD la trunca.
+     4. Dos extrusiones de splines que se tocan cara contra cara en su tramo compartido (la unión
+        rehusada) y las caras de barridos, NURBS o revoluciones que coinciden en parte.
+     5. La propiedad «keep their volume and moments through a mirror and a scale» de
+        `sweeps.test.ts`, que falló en la puerta con la semilla 90905575 (un revolve de radio 0,03 a
+        mil del origen, 5,17e-8 sobre su cota de 5e-8; igual en `b6bcc970`): reproducida, sin
+        arreglar.
+     6. El círculo entre dos arcos rehusado una de cada diez veces; un perfil con splines por dentro
+        de una esquina junto a un arco; el coste de Hidden.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

@@ -1120,7 +1120,12 @@ function measuredPoints(
  * within a span, {@link meetingNodes}). WHY not a cone's, still: a bar whose
  * side runs 1e-4 past the axis takes the apex away, and the loop left round
  * it, from halfway, came 1.06e-7 off (2e-12 from the apex; the gate's seed,
- * 7d-7); why, not found.
+ * 7d-7): within 6e-4 of the apex its marched edge turns `u` half round, and
+ * the rule along it missed 1e-6 of that turn, nought times the columns from
+ * the apex. Each piece of that rule checked against `u`'s run and halved,
+ * the seed came exact, but a bar whose side passes 1e-5 from the apex still
+ * came 1.4e-7 off from halfway (2e-11 from the apex; the 7d-8's second
+ * reading), its cause not found.
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
   if (

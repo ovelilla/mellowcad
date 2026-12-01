@@ -78,8 +78,14 @@ us to walk again, whereas a command costs the same before or after it.
    that share a stretch (modify.md); 7d-7 in part (2026-12-01): two properties that failed now and
    then (a box at a sweep's corner, a circle on it), extrusions measured from their loops' own
    height, SWEEP's corner between two arcs (draw.md), the ball tangent at a cone's apex
-   (modify.md). Next, 7d-8 (the balls at an apex combined with the identity 2.5e-6 off, the end a
-   polyline of arcs is swept from, extruded splines crossing, Hidden's cost), 7c-2 (sections of
+   (modify.md); 7d-8 in part (2026-12-01): balls tangent at other cones' apexes exact or refused,
+   never off (300 each way round), a boolean through an apex measured again and refused unless it
+   closes, SWEEP's profile turned along +Y where an arc leaves along −X (s131–s136 through the
+   command, draw.md) and the corner AutoCAD cuts short refused, extruded splines crossing between
+   their ends probed and tested (modify.md). Next, 7d-9 (a level bar beside an apex combined as if
+   apart, a ball a hair inside the tangent position that runs on, the balls refused and a cone
+   measured from its loop's height, the corner AutoCAD cuts short, faces lying on each other in
+   part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

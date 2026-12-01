@@ -56,6 +56,7 @@ Traffic. La CLI no sirve: en Hobby sus métricas solo cubren 30 minutos.
 | 28/11 08:45 | el proyecto, 853K | — | el proyecto, 6,54 GB | ventana hasta el 28/11 a las 00:00, tras los cuatro pushes del 27/11; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 259K en 30 días |
 | 29/11 13:16 | el proyecto, 849K | — | el proyecto, 6,5 GB | ventana hasta el 29/11 a las 05:00, sin push desde el cuarto del 27/11; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 271K en 30 días |
 | 30/11 08:07 | el proyecto, 842K | — | el proyecto, 6,45 GB | ventana hasta el 30/11 a las 00:00, antes del push del 30/11 a las 06:37; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 276K en 30 días |
+| 1/12 08:20 | el proyecto, 830K | — | el proyecto, 6,36 GB | ventana hasta el 1/12 a las 00:00, tras el push del 30/11 a las 06:37; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 288K en 30 días |
 
 El 19/11 el panel de uso aún cerraba su ventana el 18/11 a las 16:00, así que el ritmo de después
 se leyó en Observability (últimas 12 h, todas ya con Cloudflare): **28K unidades de lectura de ISR
