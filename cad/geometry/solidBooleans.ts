@@ -736,7 +736,13 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
           )
           for (const [p0, p1] of parts) {
             const mid = trace.point((p0 + p1) / 2)
-            if (!onBoth(f.surface, g.surface, mid, tolerance * 10)) continue
+            // WHY refused, not passed over: a stretch of the meeting off
+            // the surfaces is a curve gone wrong, and the faces left uncut
+            // along it were sorted as if the solids were apart (a level bar
+            // whose side passes 5.5e-7 past a cone's apex: no intersection;
+            // a second reading's finding).
+            if (!onBoth(f.surface, g.surface, mid, tolerance * 10))
+              throw new SolidBooleanError("unsupported")
             const inF = facePlace(a, f, mid, tolerance)
             const inG = facePlace(b, g, mid, tolerance)
             if (inF === "outside" || inG === "outside") continue

@@ -1609,8 +1609,9 @@ const CUSP_TURN = -0.99
 
 /**
  * The axis about which a sphere's face whose loop turns back on itself at a
- * vertex runs along a parallel there, `n × d` with `d` the way the loop
- * leaves it; null for a face with no such cusp. WHY: a ball tangent at a
+ * cone's apex ({@link atApex}) runs along a parallel there, `n × d` with `d`
+ * the way the loop leaves it, ahead of a clearer axis; null for a face with
+ * no such cusp. WHY: a ball tangent at a
  * cone's apex to one of its rulings meets it in a loop that leaves the apex
  * along that ruling either way, its two branches apart only as the 3/2
  * power of the distance, nearer than the spline's fit within 1e-4 of it,
@@ -1644,13 +1645,28 @@ function cuspAxis(brep: Brep, face: BrepFace): Vec3 | null {
       const before = runs[(i + runs.length - 1) % runs.length]
       const { at, leave } = runs[i]
       if (!leave || !before.arrive) continue
-      if (dot3(leave, before.arrive) > CUSP_TURN) continue
+      if (dot3(leave, before.arrive) > CUSP_TURN || !atApex(brep, at)) continue
       const n = normalize3(sub3(at, s.center))
       const axis = n && normalize3(cross3(n, leave))
       if (axis) return axis
     }
   }
   return null
+}
+
+/**
+ * Whether a cone's apex of the solid lies at `p`. WHY only there: a ball's
+ * face whose two loops touch where two rods tangent to each other cut it
+ * turns back on itself too, and measured about its cusp's axis it came
+ * 4.3e-8 off where about the clearest one it was exact (a second reading's
+ * finding).
+ */
+function atApex(brep: Brep, p: Vec3): boolean {
+  return brep.faces.some(
+    (f) =>
+      f.surface.kind === "cone" &&
+      length3(sub3(f.surface.apex, p)) <= 10 * MODEL_TOLERANCE
+  )
 }
 
 /** How far from a cusp, as a share of its edge's chord box, the edge is measured on its spline. */
@@ -1676,6 +1692,7 @@ function cuspOf(
   const a = normalize3(trace.derivative(trace.t0))
   const b = normalize3(trace.derivative(trace.t1))
   if (!a || !b || dot3(a, b) >= CUSP_TURN) return null
+  if (!atApex(brep, brep.vertices[edge.start])) return null
   const ps = edge.curve.curve.controlPoints
   const extent = (k: "x" | "y" | "z") =>
     Math.max(...ps.map((p) => p[k])) - Math.min(...ps.map((p) => p[k]))

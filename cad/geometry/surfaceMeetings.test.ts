@@ -647,6 +647,82 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("refuses a level bar whose side passes 5.5e-7 past a cone's apex, either first, never as if apart (the 7d-9's second reading)", () => {
+    // The march, past the apex's tight turn, closed its loop there through
+    // points Newton never settled, 4.7e-5 off the cone, and the stretch off
+    // both surfaces was passed over: the cone first, no intersection and the
+    // union and difference 1.6e-6 off (they share 1.5948014e-6).
+    const cone = roundBrep(
+      { x: 0, y: 0, z: 0 },
+      Z,
+      X,
+      3.6507005130697507,
+      3.6507005130697507,
+      10.005155121926219,
+      0
+    )
+    const bar = roundBrep(
+      { x: -12.301401026139501, y: 0.7446790363636573, z: 10.217028201686766 },
+      X,
+      Y,
+      0.7742337599649327,
+      0.7742337599649327,
+      24.602802052279003,
+      1
+    )
+    for (const [a, b] of [
+      [cone, bar],
+      [bar, cone],
+    ] as const) {
+      for (const op of ["intersect", "union", "subtract"] as const) {
+        expect(() => brepBoolean(op, a, b)).toThrow(SolidBooleanError)
+      }
+    }
+  })
+
+  it("measures a ball cut by two tangent rods about its clearest axis, its cusp no cone's apex (the 7d-9's second reading)", () => {
+    // The ball's two loops touch where the rods do, a cusp; about the axis
+    // a cusp at an apex sets, the union came 4.3e-8 off. Figures by
+    // sections across Z (the second reading's).
+    const ball = sphereBrep(
+      { x: 0, y: 0, z: 0 },
+      { x: 0.9913506512358237, y: 0, z: 0.13123980453470752 },
+      { x: 0.13123980453470752, y: 0, z: -0.9913506512358237 },
+      2
+    )
+    const a = brepBoolean(
+      "subtract",
+      ball,
+      roundBrep(
+        { x: -1.788519993101363, y: 0, z: -3 },
+        Z,
+        X,
+        1.0105979282408952,
+        1.0105979282408952,
+        6,
+        1
+      )
+    )!
+    const b = roundBrep(
+      { x: 0.3862006299634233, y: 0, z: -3 },
+      Z,
+      X,
+      1.164122694823891,
+      1.164122694823891,
+      6,
+      1
+    )
+    for (const [op, exact] of [
+      ["intersect", 15.094794593002408],
+      ["union", 39.49743852254785],
+      ["subtract", 13.952866253342947],
+    ] as const) {
+      const r = brepBoolean(op, a, b)!
+      expect(brepIsClosed(r)).toBe(true)
+      expect(brepVolume(r)).toBeCloseTo(exact, 9)
+    }
+  })
+
   it("refuses a ball a hair inside the tangent position at a cone's apex at once, either first (the 7d-8's second reading)", () => {
     // The apex 2.2e-9 inside the ball: the meeting's two branches run
     // beside each other along the ruling, the surfaces nearly tangent, in a

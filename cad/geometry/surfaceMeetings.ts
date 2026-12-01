@@ -919,6 +919,16 @@ function refined(
       const along = normalize3(sub3(q, p))
       if (along) {
         const found = relaxed(la, lb, m, along, dot3(along, m))
+        // WHY: where Newton does not settle (beside a cone's apex, the
+        // march's loop closed there by `atPoles`) its point lay 4.7e-5 off
+        // the cone and the spline grew a span 0.12 off both surfaces, which
+        // the boolean then left uncut: refused instead.
+        if (
+          found &&
+          (Math.abs(found.a.value) > fit || Math.abs(found.b.value) > fit)
+        ) {
+          return null
+        }
         if (found && length3(sub3(found.point, m)) > fit) {
           const t0 = tangentOf(found.a, found.b)
           if (t0) {
