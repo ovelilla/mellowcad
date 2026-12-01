@@ -3,7 +3,7 @@ title: "Comando SUBTRACT (SUBTRAIR) no AutoCAD"
 metaTitle: "Comando SUBTRACT no AutoCAD: subtrair sólidos"
 description: "Como funciona o SUBTRACT do AutoCAD em português, SUBTRAIR (alias SU): o que fica, Enter e o que se subtrai, sólidos 3D ou regiões. Experimente grátis."
 figure: "Um cilindro subtraído de uma caixa pelo SUBTRAIR, deixando um furo passante: primeiro a caixa, depois o cilindro."
-sourceHash: "3a4a0d5ffccd"
+sourceHash: "40ab8521cd3c"
 ---
 
 O SUBTRACT, SUBTRAIR no AutoCAD em português, subtrai sólidos 3D de outros sólidos, ou regiões de outras regiões do mesmo plano: um cilindro subtraído de uma caixa deixa um furo passante, e um círculo subtraído de um quadrado, um quadrado com um furo. Ele pergunta duas vezes. Primeiro diz <Message id="subtractFrom" /> e pede os objetos que ficam, até o Enter; depois diz <Message id="subtractWhat" /> e pede os objetos a subtrair, até outro Enter. Como no AutoCAD 2027, ele descarta o conjunto selecionado antes do comando e volta a pedi-lo.

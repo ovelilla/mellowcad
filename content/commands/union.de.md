@@ -2,7 +2,7 @@
 title: "Befehl VEREINIG (UNION) in AutoCAD"
 description: "So arbeitet AutoCADs VEREINIG (UNION, Alias VEE): 3D-Volumenkörper oder Regionen in einer Ebene vereinen, was er übergeht, warum er zwei braucht."
 figure: "Zwei Quader, die sich überlappen, mit VEREINIG zu einem Volumenkörper vereint: von Südosten gesehen, verdeckte Kanten entfernt."
-sourceHash: "1e89367cc08d"
+sourceHash: "d8a40674b024"
 ---
 
 VEREINIG (UNION) vereint zwei oder mehr 3D-Volumenkörper zu einem Volumenkörper, oder zwei oder mehr Regionen, die in einer Ebene liegen, zu einer Region: Wo sie sich überlappen, zählt es einmal, und die Kanten im Inneren verschwinden. Er fragt nach Objekten, so vielen, wie Sie wollen, und die Eingabetaste vereint sie. Wie in AutoCAD 2027 wird eine vorher gewählte Auswahl verworfen und neu abgefragt, und alles, was weder ein Volumenkörper noch eine Region ist, wird übergangen. Volumenkörper und Regionen werden getrennt vereint: alle Volumenkörper zu einem, die Regionen Ebene für Ebene.

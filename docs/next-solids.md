@@ -833,7 +833,13 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      porqué en `loopReference`. El punto 4: la regla, construida para un camino de esos dos arcos
      (un perfil que de altura en altura no se cruza a sí mismo y cuyo final cae en el agujero),
      s158, s178, s179 y s187 por el comando, y de 300 esquinas al azar con un rectángulo, 295 hechas
-     a 3e-11 de una de dos integrales propias por secciones; s185 y lo demás, rehusado.
+     a 3e-11 de una de dos integrales propias por secciones; s185 y lo demás, rehusado. Su segunda
+     lectura (1.160 esquinas, 11 perfiles) halló el perfil leído a 63 alturas: una muesca más fina
+     que su paso o el vértice de un triángulo entre ellas, 1,5e-5 y 1e-8 fuera sin aviso; ahora se
+     lee exacto (un perfil convexo: los vértices de un polígono, los extremos de un círculo o una
+     elipse; lo demás, rehusado), en `e69bb8a9`, que arregla también una regresión de `4ec06491`: un
+     cono con una barra inclinada cuyas tapas alcanzan el otro manto rehusado (la cónica de un plano
+     sigue tras el ápice fuera de las dos caras).
      **Encontrado y sin arreglar:** la propiedad «holds vol(A ∪ B) … for splines through the same
      ends that cross between them» (`sharedStretchSolids.test.ts`) falló en la puerta de la primera
      pieza con un contraejemplo de dos splines casi a ras en un tramo (encogido: 9,12e-6 fuera sin
@@ -843,12 +849,13 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
    - **7d-10 — lo que queda de la 7d-9**, por este orden:
      1. Cifras erróneas sin aviso anteriores a la sesión: dos extrusiones de splines casi a ras en un
         tramo (9,12e-6; `within` ya sin sesgo, `e1719a94`, lo hace raro, no lo arregla), dos barras en
-        ángulo recto tangentes por dentro (4,4e-5 en un orden) y una barra junto al ápice (9e-9); y
-        las uniones de las bolas tangentes en el ápice hasta 3,5e-8 que `brepOpening` no distingue.
+        ángulo recto tangentes por dentro (4,4e-5 en un orden), una bola y una barra a 1,6e-9 de la
+        tangencia por dentro (5,6e-6 en un orden) y una barra junto al ápice (9e-9); y las uniones de
+        las bolas tangentes en el ápice hasta 3,5e-8 que `brepOpening` no distingue.
      2. Las bolas tangentes en el ápice que aún se rehúsan (198 de 600: 162 «unsupported», el tope de
         pares o la búsqueda de lazos, 36 «failed»), y las de un pelo a cada lado (297 de 400).
-     3. La esquina entre dos arcos con los dos desplazados encogiendo (s185, 90.8398) y con más
-        tramos que esos dos (sin sonda).
+     3. La esquina entre dos arcos con los dos desplazados encogiendo (s185, 90.8398), con más
+        tramos que esos dos o con un perfil no convexo (sin sonda).
      4. Dos extrusiones de splines que se tocan cara contra cara en su tramo compartido (la unión
         rehusada) y las caras de barridos, NURBS o revoluciones que coinciden en parte.
      5. La semilla 90905575 de `sweeps.test.ts` (un revolve de radio 0,03 a mil del origen, 5,17e-8

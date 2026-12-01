@@ -3,7 +3,7 @@ title: "Unión de sólidos en AutoCAD: UNION"
 metaTitle: "Unión de sólidos en AutoCAD: comando UNION"
 description: "Cómo funciona UNION (alias UNI) de AutoCAD en español: sólidos 3D, o regiones de un mismo plano, unidos en un solo objeto, y por qué pide dos. Pruébalo gratis."
 figure: "Dos prismas rectangulares que se solapan, unidos en un solo sólido con UNION: vistos desde el sudeste, sin las líneas ocultas."
-sourceHash: "1e89367cc08d"
+sourceHash: "d8a40674b024"
 ---
 
 UNION une dos o más sólidos 3D en un solo sólido, o dos o más regiones de un mismo plano en una sola región: lo que se solapa cuenta una vez, y las aristas interiores desaparecen. Pide objetos, tantos como quieras, e Intro los une. Como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo, y pasa por alto lo que no es un sólido ni una región. Los sólidos y las regiones se unen por separado: todos los sólidos en uno, y las regiones, plano a plano.

@@ -1512,8 +1512,8 @@ where AutoCAD combines i52: a result whose meeting runs through a cone's apex on
 measured once more and refused unless its faces close), and three quarters of those a hair either
 side of that position (of 200, 103 of 400 made, within 6.3e-8, the rest refused within 3 s), each
 refused as above; two rods at right angles, one tangent inside the other's side, combined one way
-round 4.4e-5 off and a rod beside a cone's apex 9e-9 off (a second reading's findings, as before the
-7d-9); a pair whose loops between the grids' lines the search cannot settle —
+round 4.4e-5 off, a ball and a rod 1.6e-9 short of tangent inside it 5.6e-6 off one way round and a
+rod beside a cone's apex 9e-9 off (a second reading's findings, as before the 7d-9); a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial

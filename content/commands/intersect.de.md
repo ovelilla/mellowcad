@@ -2,7 +2,7 @@
 title: "Befehl SCHNITTMENGE (INTERSECT) in AutoCAD"
 description: "Wie SCHNITTMENGE (INTERSECT, Alias SM) in AutoCAD funktioniert: nur das behalten, was 3D-Volumenkörper oder Regionen gemeinsam haben. Zum Testen im Browser."
 figure: "Ein Quader und eine Kugel, die ihn überlappt, mit SCHNITTMENGE verschnitten: Was sie gemeinsam haben, ist eine Kugel mit sechs ebenen Flächen, von Südosten gesehen."
-sourceHash: "533f7738e39a"
+sourceHash: "b6cb5fd02c0a"
 ---
 
 SCHNITTMENGE (INTERSECT) behält nur das, was zwei oder mehr 3D-Volumenkörper oder zwei oder mehr Regionen in einer Ebene gemeinsam haben, und löscht den Rest: Ein Quader und eine Kugel, die ihn überlappt, hinterlassen eine Kugel mit ebenen Flächen. Er fragt nach Objekten bis zur Eingabetaste, wie es <Command id="UNION" /> tut, und übergeht, was weder Volumenkörper noch Region ist. Wie in AutoCAD 2027 wird eine vorher gewählte Auswahl verworfen und erneut abgefragt. Volumenkörper und Regionen werden getrennt berechnet, die Regionen Ebene für Ebene.

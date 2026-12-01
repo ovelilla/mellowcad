@@ -3,7 +3,7 @@ title: "Diferencia de sólidos en AutoCAD: DIFERENCIA (SUBTRACT)"
 metaTitle: "Diferencia de sólidos en AutoCAD: DIFERENCIA"
 description: "Cómo funciona DIFERENCIA (SUBTRACT, alias DIF) de AutoCAD en español: lo que se queda, Intro y lo que se resta, sólidos 3D o regiones. Pruébalo gratis."
 figure: "Un cilindro restado de un prisma rectangular con DIFERENCIA, que deja un agujero pasante: primero el prisma, después el cilindro."
-sourceHash: "3a4a0d5ffccd"
+sourceHash: "40ab8521cd3c"
 ---
 
 DIFERENCIA (SUBTRACT en inglés) resta sólidos 3D de otros sólidos, o regiones de otras regiones del mismo plano: un cilindro restado de un prisma rectangular deja un agujero pasante, y un círculo restado de un cuadrado, un cuadrado con un agujero. Pregunta dos veces. Primero dice <Message id="subtractFrom" /> y pide los objetos que se quedan, hasta Intro; después dice <Message id="subtractWhat" />, la misma frase en el AutoCAD en español, y pide los objetos que se restan, hasta otro Intro. Como en AutoCAD 2027, descarta el conjunto designado antes del comando y vuelve a pedirlo.

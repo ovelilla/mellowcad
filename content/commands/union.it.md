@@ -2,7 +2,7 @@
 title: "Comando UNIONE (UNION) in AutoCAD"
 description: "Come funziona UNIONE (UNION, alias UNI) di AutoCAD: solidi 3D, o regioni in un piano, uniti in un solo oggetto, cosa ignora e perché ne chiede due. Provalo."
 figure: "Due parallelepipedi che si sovrappongono, uniti in un solo solido da UNIONE: visti da sud-est, con le linee nascoste rimosse."
-sourceHash: "1e89367cc08d"
+sourceHash: "d8a40674b024"
 ---
 
 UNIONE (UNION) unisce due o più solidi 3D in un solo solido, o due o più regioni che giacciono in un piano in una sola regione: dove si sovrappongono conta una volta sola, e gli spigoli interni spariscono. Chiede oggetti, quanti ne vuoi, e Invio li combina. Come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo, e ciò che non è né un solido né una regione viene ignorato. Solidi e regioni vengono combinati separatamente: tutti i solidi in uno, le regioni piano per piano.
