@@ -2368,7 +2368,12 @@ here against an integral of its own, 810.9539436, 758.6291299, 202.6688481 and 8
 5e-3 of ACIS's fitted surface; a triangle's slanted sides alike, no probe), the segment and the arc
 cut by the cylinder of the parabola where the distances from the segment's line and the arc's circle
 are equal (2.5 s for s120, 1.1 to 3.7 s for the circles and triangles, against 0.16 s on the
-outside) —, and faces of one surface merge (s55: one top across both legs, 8
+outside); between two arcs the same rule (s135's rectangle, 421.5763, and s136's, 554.8044, to
+MASSPROP's last digit; s131's and s132's circles, 713.7750068 and 837.0674941 here, ACIS's fitted
+surface 1e-4 and 1.5e-3 off), the arcs cut by the cylinder of the conic where the distances from
+their circles' offsets are equal, an ellipse or a hyperbola with their centres for foci, the centres'
+perpendicular bisector where both radii are equal and grow alike (s132, s136), exact as a rational
+quadratic Bézier (0.7 to 1.5 s) —, and faces of one surface merge (s55: one top across both legs, 8
 faces); a closed path has no caps (s56, s57, s60). Volume and MASSPROP exact (s01's 4712.3890, s03's torus
 789.5684, s04's 2261.9467, s14's 570.0046, s55's 638.3158, s56's 1010.6008, s57's 4523.8934, s59's
 339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720).
@@ -2405,7 +2410,11 @@ twist round a turn (s93: 720 lists `0`; s99: −90 `270`). The palette's Geometr
 (where LUPREC is 4) and no degree sign. It snaps, moves, turns, scales and mirrors as REVOLVE's does,
 its history kept (a length scaled with it, **unverified**).
 
-**Missing:** a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
+**Missing:** the end a polyline of arcs is run from: picked at 45.857864,14.142136, nearer its end
+than its start, s131–s136's runs from its start in AutoCAD (its boxes: s136's rectangle from x 13,
+west of the start), from its end here (s36–s38's rule, `pathFrom`), so each profile lies on the
+other side of the path and the probes' volumes come out swapped, s131's for s133's, s132's for
+s134's (each object measured exactly; **unverified** which rule AutoCAD follows: more probes); a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
 chords (s113: `Sweep length` 69.4920, its eight) but sweeps a volume, 867.8850, that neither those
 chords mitred nor the spline itself give (873.27): what ACIS runs it along is not known; a helix (no
 HELIX here; the console hangs at its height prompt); Bank along a curve in space, which ACIS runs by
@@ -2416,9 +2425,8 @@ that turns a corner inside (a CV spline of degree 1, a knot repeated as often as
 closed one's seam (each **unverified** in AutoCAD); a profile that at some height along a corner
 beside an arc reaches the turn's inside without reaching the path — wholly on the inside but with a
 spline in it (a SPLINE or JOIN's circle: its walls' meetings with the trimming cylinder take 10 s and
-more, and some are refused), wholly on the inside at a corner between two arcs (s131 713.7749, s132 837.0690: the same rule, the trimming cylinder that of the
-conic whose points lie as far from both arcs' circles, 713.7750068 and 837.0674941 by an integral of
-its own; s133 and s134 its outside, 864.9666 and 746.5313), a ring —, each
+more, and some are refused), a ring —, and about 1 in 10 circles wholly on the inside of a corner
+between two arcs (the union of the two trimmed pieces), each
 refused with `Unable to sweep 1 selected objects.`, as AutoCAD refuses what it cannot sweep; some
 boxes with faces both in the plane where such a corner's torus and cylinder meet tangent and in the
 path's own (s64's with one at 39.25, 0, 0), which the booleans refuse (`1 boolean operation(s)

@@ -143,6 +143,79 @@ function trimmedAlong(d: number): number {
   return s + r * (Math.PI / 2 - Math.asin(d / r)) + 20
 }
 
+/** s131's path, and s135's: a quarter of 20 turning left into a corner, a quarter of 20 turning right out of it. */
+const HILL: SweepPath = {
+  pieces: [
+    {
+      kind: "arc",
+      center: p(40, 20),
+      axis: Z,
+      start: p(20, 20),
+      angle: Math.PI / 2,
+    },
+    {
+      kind: "arc",
+      center: p(60, 0),
+      axis: { x: 0, y: 0, z: -1 },
+      start: p(40, 0),
+      angle: Math.PI / 2,
+    },
+  ],
+  closed: false,
+}
+
+/** s132's path, and s136's: both quarters turning right, the corner turning left between them. */
+const VALLEY: SweepPath = {
+  pieces: [
+    {
+      kind: "arc",
+      center: p(40, -20),
+      axis: { x: 0, y: 0, z: -1 },
+      start: p(20, -20),
+      angle: Math.PI / 2,
+    },
+    {
+      kind: "arc",
+      center: p(60, 0),
+      axis: { x: 0, y: 0, z: -1 },
+      start: p(40, 0),
+      angle: Math.PI / 2,
+    },
+  ],
+  closed: false,
+}
+
+/**
+ * The length of a path of two quarters of radius 20 meeting at 40,0 offset
+ * by `d` to the corner's inside: the first's offset, radius 20 + `sa`·d
+ * round its centre `a` from the angle `from`, to where it crosses the
+ * second's, radius 20 + d round 60,0, and that one on to the angle π/2.
+ */
+function trimmedArcs(a: Vec3, sa: number, from: number) {
+  return (d: number): number => {
+    const ra = 20 + sa * d
+    const rb = 20 + d
+    const bx = 60 - a.x
+    const by = -a.y
+    const D = Math.hypot(bx, by)
+    const ux = bx / D
+    const uy = by / D
+    const k = (D * D + ra * ra - rb * rb) / (2 * D)
+    const h = Math.sqrt(ra * ra - k * k)
+    // The crossing on the corner's side of the centres' line.
+    const side = Math.sign(ux * (0 - a.y) - uy * (40 - a.x))
+    const x = a.x + k * ux - side * h * uy
+    const y = a.y + k * uy + side * h * ux
+    const turn = (t: number) => Math.abs(Math.atan2(Math.sin(t), Math.cos(t)))
+    return (
+      ra * turn(Math.atan2(y - a.y, x - a.x) - from) +
+      rb * turn(Math.PI / 2 - Math.atan2(y, x - 60))
+    )
+  }
+}
+const hillOffset = trimmedArcs(p(40, 20), -1, Math.PI)
+const valleyOffset = trimmedArcs(p(40, -20), 1, Math.PI)
+
 /**
  * A number spread evenly over `[min, max]`. WHY not `fc.double`: it draws
  * values by their bits, near 0 in most runs (a box with faces in the planes
@@ -575,6 +648,35 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     }
   })
 
+  it("sweeps a profile on the inside of a corner between two arcs, each point along its offsets trimmed where they cross (s131, s132, s135, s136)", () => {
+    // MASSPROP 421.5763 and 554.8044, the rectangles' area between their
+    // sides' trimmed offsets times their height, to its last digit; the
+    // circles' 713.7749 and 837.0690, 1e-4 and 1.5e-3 off the rule's
+    // integral, ACIS's fitted surface there. The trimming cylinder: an
+    // ellipse's (s131, s135), the perpendicular bisector's (s132, s136).
+    // WHY the base points: laid by `alignedAxes`, VALLEY's profile from -3,0
+    // falls on the corner's outside, where AutoCAD's lies inside (s136's box
+    // from x 13); from 7,0 (3,0 the circle) it is AutoCAD's own (the probes'
+    // boxes, the rectangle's Z as AutoCAD's or mirrored).
+    for (const [path, L, rect, ring, rectBase, ringBase] of [
+      [HILL, hillOffset, 421.5763, 713.7749, -3, -3],
+      [VALLEY, valleyOffset, 554.8044, 837.069, 7, 3],
+    ] as const) {
+      const box = swept(rectangle(), p(rectBase, 0), path)!
+      expect(brepIsClosed(box)).toBe(true)
+      expect(eulerHolds(box)).toBe(true)
+      const flat = 2 * integral(L, 3, 7, 100)
+      expect(flat).toBeCloseTo(rect, 4)
+      expect(brepVolume(box) / flat).toBeCloseTo(1, 9)
+      const tube = swept(circle(2), p(ringBase, 0), path)!
+      expect(brepIsClosed(tube)).toBe(true)
+      expect(eulerHolds(tube)).toBe(true)
+      const round = roundIn(L, 3, 2)
+      expect(Math.abs(round - ring)).toBeLessThan(2e-3)
+      expect(Math.abs(brepVolume(tube) / round - 1)).toBeLessThan(1e-8)
+    }
+  })
+
   it("sweeps a triangle, its sides slanted across the path's plane, on a turn's inside beside an arc", () => {
     // Its height at d, 2 − |d − 5| from 3 to 7 (no probe: the rule of the
     // rectangles and the circles, each point along its offset).
@@ -648,6 +750,96 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
         { numRuns: 3 }
       )
     )
+  })
+
+  it("holds a rectangle or a circle on the inside of a corner between two arcs closed, Euler's and exact, or a circle refused", () => {
+    // A circle may be refused (about 1 in 10: the union of the two trimmed
+    // pieces, `1 boolean operation(s) failed.`), never a wrong figure; most
+    // are made.
+    let made = 0
+    let refused = 0
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.boolean(),
+          fc.boolean(),
+          within(1.5, 6),
+          within(0.5, 3),
+          within(-3, 1),
+          within(0.5, 3),
+          (valley, round, d, width, z, height) => {
+            // Laid from its near side `d` in, to the corner's inside: from
+            // a base on the profile's +X side along VALLEY (see above).
+            const path = valley ? VALLEY : HILL
+            const L = valley ? valleyOffset : hillOffset
+            const side = valley ? -1 : 1
+            if (round) {
+              const rho = Math.min(width, height) / 2
+              const c = d + rho
+              const ring: PlanarProfile = {
+                axes: level,
+                elevation: 0,
+                faces: [
+                  {
+                    loops: [
+                      [
+                        {
+                          kind: "arc",
+                          center: { x: side * c, y: z },
+                          radius: rho,
+                          startAngle: 0,
+                          sweep: 2 * Math.PI,
+                        },
+                      ],
+                    ],
+                  },
+                ],
+              }
+              const brep = swept(ring, p(0, 0), path)
+              if (!brep) {
+                refused++
+                return
+              }
+              made++
+              expect(brepIsClosed(brep)).toBe(true)
+              expect(eulerHolds(brep)).toBe(true)
+              const exact = roundIn(L, c, rho)
+              expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(5e-8)
+              return
+            }
+            const x0 = side > 0 ? d : -d - width
+            const corners = [
+              { x: x0, y: z },
+              { x: x0 + width, y: z },
+              { x: x0 + width, y: z + height },
+              { x: x0, y: z + height },
+            ]
+            const box: PlanarProfile = {
+              axes: level,
+              elevation: 0,
+              faces: [
+                {
+                  loops: [
+                    corners.map((start, i) => ({
+                      kind: "line" as const,
+                      start,
+                      end: corners[(i + 1) % 4],
+                    })),
+                  ],
+                },
+              ],
+            }
+            const brep = swept(box, p(0, 0), path)!
+            expect(brepIsClosed(brep)).toBe(true)
+            expect(eulerHolds(brep)).toBe(true)
+            const exact = height * integral(L, d, d + width, 100)
+            expect(brepVolume(brep) / exact).toBeCloseTo(1, 9)
+          }
+        ),
+        { numRuns: 3 }
+      )
+    )
+    expect(made).toBeGreaterThanOrEqual(refused)
   })
 
   it("holds a rectangle on a turn's inside beside an arc closed, Euler's and exact", () => {

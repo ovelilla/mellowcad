@@ -67,9 +67,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * marched edge, the cut round a torus' tube crossed on the meetings and the
  * point where two surfaces touch (2026-12-01), to 555 KB for an edge's
  * samples kept on its profile's branch and a marched edge's rule halved
- * round a pole (2026-12-01).
+ * round a pole (2026-12-01), to 556 KB for SWEEP's corner between two arcs
+ * with the profile on its inside (2026-12-01).
  */
-const ENGINE_MAX_GZIP_BYTES = 555 * KB
+const ENGINE_MAX_GZIP_BYTES = 556 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

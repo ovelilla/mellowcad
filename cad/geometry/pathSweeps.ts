@@ -28,6 +28,7 @@ import {
   revolveSide,
 } from "./sweeps"
 import {
+  type BSplineCurve,
   bsplineBreakpoints,
   bsplineDomain,
   bsplineLength,
@@ -423,12 +424,15 @@ function trimmedPiece(
     return solid ? [solid] : null
   }
   const angle = piece.angle
-  let head = cutStart ? Math.min(cutStart.split, angle) : 0
-  let tail = cutEnd ? Math.max(angle - cutEnd.split, 0) : angle
-  if (cutStart && cutEnd && head > tail) {
+  const first = cutStart?.afterArc
+  const last = cutEnd?.beforeArc
+  if ((cutStart && !first) || (cutEnd && !last)) return null
+  let head = first ? Math.min(first.split, angle) : 0
+  let tail = last ? Math.max(angle - last.split, 0) : angle
+  if (first && last && head > tail) {
     // Parted once, where both trims are done and neither tool reaches past.
-    const lo = Math.max(cutStart.reach, angle - cutEnd.split)
-    const hi = Math.min(angle - cutEnd.reach, cutStart.split)
+    const lo = Math.max(first.reach, angle - last.split)
+    const hi = Math.min(angle - last.reach, first.split)
     if (!(lo < hi)) return null
     head = tail = (lo + hi) / 2
   }
@@ -549,8 +553,8 @@ function cornerSection(
  * segment keeps what lies below it, the arc what lies above.
  * `undefined` where the profile is not wholly on the inside (the other
  * rules, {@link cornerSection}); null where a point of it runs out of either
- * piece before its offsets cross, the corner joins two arcs or the profile
- * holds a spline, refused. A
+ * piece before its offsets cross or the profile holds a spline, refused.
+ * Between two arcs, {@link arcsCut}. A
  * curved or slanted side (s122's circle) meets the parabola's cylinder along
  * a curve each trimmed piece marches apart, a loop with a vertex of its own:
  * the union takes them for one (`brepBoolean`'s pieces of one curve).
@@ -587,6 +591,10 @@ function insideCut(
     face.loops.some((loop) => loop.some((c) => c.kind === "spline"))
   )
   if (curved) return null
+  if (before.kind === "arc" && after.kind === "arc") {
+    const reach = reachFrom(profile, corner.point)
+    return arcsCut(corner, before, after, dMin, dMax, reach)
+  }
   const lineFirst = before.kind === "line"
   const line = lineFirst ? before : after
   const arc = lineFirst ? after : before
@@ -690,25 +698,320 @@ function insideCut(
     segment(at(lo, level(lo)), at(lo, bottom)),
   ])
   if (!above || !below) return null
+  const trim = { reach: reachAngle, split: (reachAngle + farAngle) / 2 }
   return {
     before: lineFirst ? above : below,
     after: lineFirst ? below : above,
-    reach: reachAngle,
-    split: (reachAngle + farAngle) / 2,
+    ...(lineFirst ? { afterArc: trim } : { beforeArc: trim }),
+  }
+}
+
+/** Where a corner between two arcs trims either arc ({@link arcsCut}). */
+interface ArcTrim {
+  readonly reach: number
+  readonly split: number
+}
+
+/** Samples of a conic's stretch checked to run along its chord, as the tools' outline needs. */
+const CONIC_SAMPLES = 32
+
+/**
+ * The tools that trim two arcs meeting at a corner where the profile lies
+ * wholly on the turn's inside, at distances `dMin` to `dMax` from it: each
+ * point of the profile runs along each arc's offset by its distance, the two
+ * offsets trimmed where they cross, as between a segment and an arc
+ * ({@link insideCut}: sweep/s131, s132's circles, s135, s136's rectangles,
+ * 421.5763 and 554.8044, to MASSPROP's last digit). The crossings, at every
+ * distance, are the points whose distances from the two offset circles'
+ * centres differ, or add up, by a constant: a hyperbola where both offsets
+ * grow inward (the perpendicular bisector of the centres where the radii
+ * are equal, s136), an ellipse where one grows and the other shrinks (s135),
+ * their foci the centres. Its stretch, as `d` runs from outside the corner
+ * to past the profile, is two rational quadratic Béziers either side of the
+ * corner, exact: each through its ends with their tangents and through the
+ * conic's point on the line from their chord's middle to the tangents'
+ * meeting. Null where an offset runs out of its arc before the crossing or
+ * the conic doubles back across its chord.
+ */
+function arcsCut(
+  corner: Corner,
+  before: Extract<AnalyticPiece, { kind: "arc" }>,
+  after: Extract<AnalyticPiece, { kind: "arc" }>,
+  dMin: number,
+  dMax: number,
+  reach: number
+): InsideCut | null {
+  const C = corner.point
+  const e1 = corner.into
+  const e2 = cross3(corner.axis, e1)
+  const flat = (p: Vec3): Vec2 => {
+    const q = sub3(p, C)
+    return { x: dot3(q, e1), y: dot3(q, e2) }
+  }
+  const sides: {
+    arc: Extract<AnalyticPiece, { kind: "arc" }>
+    c: Vec2
+    R: number
+    s: number
+    away: number
+  }[] = []
+  for (const [arc, tangent, away] of [
+    [before, corner.into, -1],
+    [after, corner.out, 1],
+  ] as const) {
+    if (length3(cross3(arc.axis, corner.axis)) > 1e-9) return null
+    const c = flat(arc.center)
+    const inward = cross3(corner.axis, tangent)
+    // The offset's radius grows inward where the centre lies outward.
+    const s = dot3(sub3(arc.center, C), inward) < 0 ? 1 : -1
+    // Round the arc away from the corner, in the corner's frame.
+    const turn = dot3(arc.axis, corner.axis) > 0 ? away : -away
+    sides.push({ arc, c, R: Math.hypot(c.x, c.y), s, away: turn })
+  }
+  const [A, B] = sides
+  const gap = { x: B.c.x - A.c.x, y: B.c.y - A.c.y }
+  const D = Math.hypot(gap.x, gap.y)
+  if (!(D > MODEL_TOLERANCE)) return null
+  const u = { x: gap.x / D, y: gap.y / D }
+  const side = (p: Vec2) => u.x * (p.y - A.c.y) - u.y * (p.x - A.c.x)
+  // The corner's side of the centres' line: the crossing that runs from it.
+  const way = side({ x: 0, y: 0 }) > 0 ? 1 : -1
+  const crossings = (d: number): { near: Vec2; far: Vec2 } | null => {
+    const ra = A.R + A.s * d
+    const rb = B.R + B.s * d
+    if (!(ra > 0 && rb > 0)) return null
+    const a = (D * D + ra * ra - rb * rb) / (2 * D)
+    const h2 = ra * ra - a * a
+    if (!(h2 >= 0)) return null
+    const h = Math.sqrt(h2)
+    const base = { x: A.c.x + a * u.x, y: A.c.y + a * u.y }
+    const at = (k: number) => ({
+      x: base.x - k * h * u.y,
+      y: base.y + k * h * u.x,
+    })
+    return { near: at(way), far: at(-way) }
+  }
+  const along = (S: (typeof sides)[number], p: Vec2) => {
+    const a0 = { x: -S.c.x, y: -S.c.y }
+    const a1 = { x: p.x - S.c.x, y: p.y - S.c.y }
+    const turn =
+      S.away * Math.atan2(a0.x * a1.y - a0.y * a1.x, a0.x * a1.x + a0.y * a1.y)
+    return turn > 0 ? turn : turn + 2 * Math.PI
+  }
+  const trims: ArcTrim[] = []
+  for (const S of sides) {
+    let reachAngle = 0
+    let farAngle = Infinity
+    for (const d of [dMin, dMax]) {
+      const x = crossings(d)
+      if (!x) return null
+      const at = along(S, x.near)
+      if (!(at < S.arc.angle)) return null
+      reachAngle = Math.max(reachAngle, at)
+      farAngle = Math.min(farAngle, along(S, x.far))
+    }
+    if (!(farAngle > reachAngle)) return null
+    trims.push({ reach: reachAngle, split: (reachAngle + farAngle) / 2 })
+  }
+  // The conic's level, nought on it, and its normal.
+  const level = (p: Vec2) =>
+    B.s * Math.hypot(p.x - A.c.x, p.y - A.c.y) -
+    A.s * Math.hypot(p.x - B.c.x, p.y - B.c.y) -
+    (B.s * A.R - A.s * B.R)
+  const tangentAt = (p: Vec2): Vec2 => {
+    const da = Math.hypot(p.x - A.c.x, p.y - A.c.y)
+    const db = Math.hypot(p.x - B.c.x, p.y - B.c.y)
+    const g = {
+      x: (B.s * (p.x - A.c.x)) / da - (A.s * (p.x - B.c.x)) / db,
+      y: (B.s * (p.y - A.c.y)) / da - (A.s * (p.y - B.c.y)) / db,
+    }
+    return { x: -g.y, y: g.x }
+  }
+  // From outside the corner to past the profile, where both offsets last.
+  const size = dMax + 2 * reach + MODEL_TOLERANCE
+  let d0 = -size
+  let d1 = size
+  for (const S of sides) {
+    if (S.s < 0) d1 = Math.min(d1, 0.9 * S.R)
+    else d0 = Math.max(d0, -0.9 * S.R)
+  }
+  // And where the offsets still cross: an ellipse's ends, the circles
+  // tangent there. Short of them, its stretch turns less.
+  const lasting = (from: number, to: number) => {
+    if (crossings(to)) return to
+    let ok = from
+    let past = to
+    for (let k = 0; k < 60; k++) {
+      const m = (ok + past) / 2
+      if (crossings(m)) ok = m
+      else past = m
+    }
+    return from + 0.9 * (ok - from)
+  }
+  d1 = lasting(dMax, d1)
+  d0 = lasting(0, d0)
+  if (!(d1 > dMax + MODEL_TOLERANCE) || !(d0 < 0)) return null
+  const onConic = (d: number) => crossings(d)?.near ?? null
+  const ends = [d0, 0, d1].map(onConic)
+  if (ends.some((p) => !p)) return null
+  const [P0, PC, P2] = ends as Vec2[]
+  const chord = { x: P2.x - P0.x, y: P2.y - P0.y }
+  const span = Math.hypot(chord.x, chord.y)
+  if (!(span > 0)) return null
+  const e = { x: chord.x / span, y: chord.y / span }
+  const f = { x: -e.y, y: e.x }
+  // The tools' outline needs the conic to run along its chord throughout.
+  let last = -Infinity
+  for (let k = 0; k <= CONIC_SAMPLES; k++) {
+    const p = onConic(d0 + ((d1 - d0) * k) / CONIC_SAMPLES)
+    if (!p) return null
+    const x = p.x * e.x + p.y * e.y
+    if (!(x > last)) return null
+    last = x
+  }
+  const bezier = (da: number, db: number): BSplineCurve | null => {
+    const p = onConic(da)!
+    const q = onConic(db)!
+    const dir = { x: q.x - p.x, y: q.y - p.y }
+    const orient = (t: Vec2) =>
+      t.x * dir.x + t.y * dir.y < 0 ? { x: -t.x, y: -t.y } : t
+    const tp = orient(tangentAt(p))
+    const tq = orient(tangentAt(q))
+    // Where the ends' tangents meet: p + a tp = q − b tq.
+    const det = tp.x * tq.y - tp.y * tq.x
+    if (!(Math.abs(det) > 1e-12)) return null
+    const a = (dir.x * tq.y - dir.y * tq.x) / det
+    const b = (tp.x * dir.y - tp.y * dir.x) / det
+    if (!(a > 0 && b > 0)) return null
+    const m1 = { x: p.x + a * tp.x, y: p.y + a * tp.y }
+    const mid = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }
+    // The conic's point on the line from the chord's middle to `m1`, by
+    // halving `d` across it: B(½) = (mid + w m1) / (1 + w).
+    const across = (r: Vec2) =>
+      (r.x - mid.x) * (m1.y - mid.y) - (r.y - mid.y) * (m1.x - mid.x)
+    let lo = da
+    let hi = db
+    const sign = Math.sign(across(p))
+    for (let k = 0; k < 80; k++) {
+      const m = (lo + hi) / 2
+      if (Math.sign(across(onConic(m)!)) === sign) lo = m
+      else hi = m
+    }
+    const sh = onConic((lo + hi) / 2)!
+    const w =
+      Math.hypot(sh.x - mid.x, sh.y - mid.y) /
+      Math.hypot(m1.x - sh.x, m1.y - sh.y)
+    if (!(w > 0 && Number.isFinite(w))) return null
+    const lift = (r: Vec2) => ({ x: r.x, y: r.y, z: 0 })
+    return {
+      degree: 2,
+      knots: [0, 0, 0, 1, 1, 1],
+      controlPoints: [lift(p), lift(m1), lift(q)],
+      weights: [1, w, 1],
+    }
+  }
+  // Equal radii growing alike leave the centres' perpendicular bisector
+  // (s132, s136): a segment, its ends' tangents along it.
+  const straight =
+    Math.abs(level({ x: (P0.x + P2.x) / 2, y: (P0.y + P2.y) / 2 })) <=
+      MODEL_TOLERANCE &&
+    Math.abs(tangentAt(P0).x * e.y - tangentAt(P0).y * e.x) <=
+      1e-12 * Math.hypot(tangentAt(P0).x, tangentAt(P0).y)
+  const whole = straight ? null : bezier(d0, d1)
+  if (!straight && !whole) return null
+  void PC
+  // The outline in the profile's plane coordinates of the frame (e1, e2).
+  const origin = { x: dot3(C, e1), y: dot3(C, e2) }
+  const shiftCurve = (c: BSplineCurve): BSplineCurve => ({
+    ...c,
+    controlPoints: c.controlPoints.map((p) => ({
+      x: p.x + origin.x,
+      y: p.y + origin.y,
+      z: 0,
+    })),
+  })
+  const at = (p: Vec2): Vec2 => ({ x: p.x + origin.x, y: p.y + origin.y })
+  const H = 2 * size
+  const up = (p: Vec2, k: number) =>
+    at({ x: p.x + k * H * f.x, y: p.y + k * H * f.y })
+  const segment = (a: Vec2, b: Vec2): PlanarCurve => ({
+    kind: "line",
+    start: a,
+    end: b,
+  })
+  const axes: Axes3 = { x: e1, y: e2, z: corner.axis }
+  const tool = (loop: PlanarCurve[]): Brep | null =>
+    extrusionBrep(
+      {
+        axes,
+        elevation: dot3(C, corner.axis) - size,
+        faces: [{ loops: [loop] }],
+      },
+      scale3(corner.axis, 2 * size)
+    )
+  const cut = (forward: boolean): PlanarCurve =>
+    whole
+      ? {
+          kind: "spline",
+          curve: shiftCurve(whole),
+          from: forward ? 0 : 1,
+          to: forward ? 1 : 0,
+        }
+      : forward
+        ? segment(at(P0), at(P2))
+        : segment(at(P2), at(P0))
+  const plus = tool([
+    cut(true),
+    segment(at(P2), up(P2, 1)),
+    segment(up(P2, 1), up(P0, 1)),
+    segment(up(P0, 1), at(P0)),
+  ])
+  const minus = tool([
+    segment(at(P0), up(P0, -1)),
+    segment(up(P0, -1), up(P2, -1)),
+    segment(up(P2, -1), at(P2)),
+    cut(false),
+  ])
+  if (!plus || !minus) return null
+  // Each arc loses the side where the other's offsets run on past the
+  // crossing: B's, halfway through its profile, halfway to where it is cut
+  // again.
+  const dm = (dMin + dMax) / 2
+  const probe = (S: (typeof sides)[number], T: ArcTrim) => {
+    const angle = (T.reach + Math.min(T.split, S.arc.angle)) / 2
+    const r = S.R + S.s * dm
+    const a0 = Math.atan2(-S.c.y, -S.c.x) + S.away * angle
+    return { x: S.c.x + r * Math.cos(a0), y: S.c.y + r * Math.sin(a0) }
+  }
+  const shoulder = onConic(d1 / 2)!
+  const plusSign = Math.sign(
+    level({
+      x: shoulder.x + 1e-3 * size * f.x,
+      y: shoulder.y + 1e-3 * size * f.y,
+    })
+  )
+  const ofB = Math.sign(level(probe(B, trims[1])))
+  const ofA = Math.sign(level(probe(A, trims[0])))
+  if (!(plusSign !== 0 && ofA !== 0 && ofA === -ofB)) return null
+  return {
+    before: ofB === plusSign ? plus : minus,
+    after: ofA === plusSign ? plus : minus,
+    beforeArc: trims[0],
+    afterArc: trims[1],
   }
 }
 
 /**
- * What trims the pieces either side of a corner ({@link insideCut}): how far
- * round its arc from the corner the trim reaches, and where the arc may be
- * parted for it, short of where its offsets come back to the segment's side
- * of the parabola, which the tool would cut too.
+ * What trims the pieces either side of a corner ({@link insideCut}), and for
+ * an arc either side how far round from the corner the trim reaches and
+ * where it may be parted for it, short of where its offsets come back to
+ * the other piece's side of the cut, which the tool would cut too.
  */
 interface InsideCut {
   readonly before: Brep
   readonly after: Brep
-  readonly reach: number
-  readonly split: number
+  readonly beforeArc?: ArcTrim
+  readonly afterArc?: ArcTrim
 }
 
 /**
@@ -776,8 +1079,7 @@ function cornerFill(
  * arc trimmed where the offsets cross ({@link insideCut}, s120, s122,
  * s125). Null where the kernel cannot make it: a profile across an arc's
  * axis, a turn back, a profile reaching the inside of a turn beside an arc
- * without reaching the path and not wholly there ({@link cornerSection}),
- * one wholly there at a corner between two arcs.
+ * without reaching the path and not wholly there ({@link cornerSection}).
  */
 export function pathSweepBrep(
   profile: PlanarProfile,
