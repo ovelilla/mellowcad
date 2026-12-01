@@ -242,6 +242,48 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     )
   })
 
+  it("combines extruded splines that leave a shared end along one tangent, either first, exact (the 7d-9's second reading)", () => {
+    // Their last or first two control points alike, they part as the square
+    // or the cube of the distance and run within the tolerance of each other
+    // for a stretch by that end. WHY: where the caps lie in one plane the
+    // splines' meeting was sought there, and Newton, wandering along the
+    // stretch, stopped at points up to 6.6e-7 apart: the cap's loop went on
+    // from one spline to the other past that jump, 1.15e-5 off the volume
+    // (and 1.9e-6, a stretch of three alike), closed and Euler's.
+    for (const [ya, yb, ha, hb] of [
+      [
+        [17.64496142277494, 20.960525086382404, 2, 5.176889042370021, 2],
+        [12.751193676376715, 20.99137864052318, 2, 2, 2],
+        10.066392973065376,
+        10.066392973065376,
+      ],
+      [
+        [2, 2, 2, 13.12589483638294, 5.075692534446716],
+        [2, 2, 19.70473673567176, 6.085157888242975, 19.946630985941738],
+        9.839250533375889,
+        6.839250533375889,
+      ],
+    ] as const) {
+      const pa = [0, ...ya, 0]
+      const pb = [0, ...yb, 0]
+      const [sa, sb, low] = crossedAreas(pa, pb)
+      const a = prism(pa, ha)
+      const b = prism(pb, hb)
+      const common = Math.min(ha, hb) * low
+      for (const [x, y, vx] of [
+        [a, b, ha * sa],
+        [b, a, hb * sb],
+      ] as const) {
+        expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(common, 9)
+        expect(sound(brepBoolean("union", x, y))).toBeCloseTo(
+          ha * sa + hb * sb - common,
+          9
+        )
+        expect(sound(brepBoolean("subtract", x, y))).toBeCloseTo(vx - common, 9)
+      }
+    }
+  })
+
   it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B), exact, for splines that share their first or last stretch", () => {
     withTimeLimit(SOLIDS_TIME_LIMIT, () =>
       fc.assert(

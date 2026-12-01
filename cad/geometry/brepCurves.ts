@@ -273,6 +273,7 @@ export function traceMeetings(
       if (length3(sub3(pa[i], pb[j])) > 2 * reach) continue
       let s = (sa[i] + sa[i + 1]) / 2
       let t = (sb[j] + sb[j + 1]) / 2
+      let settled = false
       for (let step = 0; step < 30; step++) {
         const r = sub3(a.point(s), b.point(t))
         const da = a.derivative(s)
@@ -288,13 +289,27 @@ export function traceMeetings(
         const dt = (aa * rb - ab * ra) / det
         s -= ds
         t -= dt
+        settled =
+          Math.abs(ds) + Math.abs(dt) <= 1e-12 * (1 + Math.abs(s) + Math.abs(t))
         if (Math.abs(ds) + Math.abs(dt) < 1e-15) break
       }
       const inA =
         s >= Math.min(a.t0, a.t1) - 1e-12 && s <= Math.max(a.t0, a.t1) + 1e-12
       const inB =
         t >= Math.min(b.t0, b.t1) - 1e-12 && t <= Math.max(b.t0, b.t1) + 1e-12
-      if (inA && inB && length3(sub3(a.point(s), b.point(t))) <= tolerance) {
+      const gap = length3(sub3(a.point(s), b.point(t)))
+      // WHY settled, or as near as a touch: two curves leaving a shared end
+      // along one tangent run within the tolerance of each other for a
+      // stretch, where Newton wanders without settling and stopped at points
+      // up to 6.6e-7 apart (two extruded splines ending on one tangent): the
+      // loop cut there, one curve's piece on to the other's past a jump, came
+      // 1.15e-5 off the volume (a second reading's finding, before the 7d-9).
+      if (
+        inA &&
+        inB &&
+        gap <= tolerance &&
+        (settled || gap <= tolerance * 1e-6)
+      ) {
         // Running along each other, they meet nowhere but at the ends.
         const ahead = (a.t1 - a.t0) * 0.01
         const along = [round(s - ahead), round(s + ahead)].some(

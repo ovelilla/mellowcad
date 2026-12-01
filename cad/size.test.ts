@@ -71,9 +71,12 @@ const ISLAND_MAX_BYTES = 1 * KB
  * with the profile on its inside (2026-12-01), to 557 KB for a boolean
  * through a cone's apex measured once more and refused unless it closes
  * (2026-12-01), to 558 KB for a ball's face measured along its cusp and
- * SWEEP's corner between two arcs cut short as AutoCAD cuts it (2026-12-01).
+ * SWEEP's corner between two arcs cut short as AutoCAD cuts it (2026-12-01),
+ * to 559 KB for the neck by a node where two surfaces touch, measured on the
+ * meeting's spline, and a meeting checked again once its nodes are in
+ * (2026-12-01).
  */
-const ENGINE_MAX_GZIP_BYTES = 558 * KB
+const ENGINE_MAX_GZIP_BYTES = 559 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

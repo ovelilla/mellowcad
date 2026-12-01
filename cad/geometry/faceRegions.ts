@@ -1,8 +1,17 @@
-import { Vec3, cross3, dot3, length3, normalize3, scale3, sub3 } from "./Vec3"
+import {
+  Vec3,
+  add3,
+  cross3,
+  dot3,
+  length3,
+  normalize3,
+  scale3,
+  sub3,
+} from "./Vec3"
 import { BSplineCurve, bsplineBreakpoints, bsplineDomain } from "./nurbs"
 import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
-import { relaxedOnBoth, sameSurface } from "./surfaces"
+import { relaxedOnBoth, sameSurface, surfaceLevel } from "./surfaces"
 import {
   motionCloses,
   railBreaks,
@@ -1705,6 +1714,86 @@ function cuspOf(
   }
 }
 
+/** How near to parallel, as the sine of their angle, two surfaces' normals are at an edge's end where they touch. */
+const TOUCH_END = 1e-4
+
+/**
+ * How far from such an end the spans are measured on the spline: while the
+ * distance times the sine the normals part by stays within this many
+ * tolerances. The surfaces' gap there at most the tolerance, their neck is
+ * √(gap / κ) across, the sine growing as κ times the distance: some thirty
+ * necks. WHY not ten: three necks left a rod's side 3.4e-9 off its flux
+ * where the meeting's points ran on past the neck (a sweep's find).
+ */
+const TOUCH_NECK = 1000
+
+/**
+ * The spline's breaks split where the meeting is measured: on the spline
+ * from an end where the surfaces touch through the neck their meeting may
+ * make there ({@link TOUCH_NECK}), cut by bisection where it ends, and on
+ * the meeting between (`inner`). WHY: surfaces taken to touch within the
+ * tolerance may cross by less, and their meeting there is no node but a
+ * neck: a rod 1.5e-9 past tangent inside another's side meets it in two
+ * branches 4e-5 apart by the node, where Newton's points landed on the neck,
+ * `u` along the edge ran unevenly and the rule left 4.5e-5 of its turn out:
+ * the rod's side 3.8e-5 of its area short, the union 4.4e-5 off measured
+ * about a far vertex (exact about the node, by chance; a second reading's
+ * finding). There the surfaces lie within the tolerance of each other, so
+ * the spline is on both. WHY no further: the spline lies only within its fit
+ * of the meeting, and taken over whole spans, or until the normals parted
+ * by 0.05, a rod nearly tangent inside a bar of 2.6 came 4.5e-8 off.
+ */
+function touchReach(
+  trace: EdgeTrace,
+  spans: readonly number[],
+  s: Curved,
+  other: BrepSurface
+): { before: number[]; inner: number[]; after: number[] } {
+  const apart = (p: Vec3) => {
+    const na = normalize3(surfaceLevel(s, p).gradient)
+    const nb = normalize3(surfaceLevel(other, p).gradient)
+    return na && nb ? length3(cross3(na, nb)) : Infinity
+  }
+  const within = (t: number, end: Vec3) => {
+    const p = trace.point(t)
+    return length3(sub3(p, end)) * apart(p) <= TOUCH_NECK * MODEL_TOLERANCE
+  }
+  // From `breaks[0]`, a touch, the breaks within its neck and the one where it ends.
+  const through = (breaks: readonly number[]): number[] => {
+    const end = trace.point(breaks[0])
+    if (apart(end) > TOUCH_END) return []
+    let k = 1
+    while (k < breaks.length && within(breaks[k], end)) k++
+    if (k === breaks.length) return [...breaks]
+    let a = breaks[k - 1]
+    let b = breaks[k]
+    for (let step = 0; step < 50; step++) {
+      const m = (a + b) / 2
+      if (within(m, end)) a = m
+      else b = m
+    }
+    return [...breaks.slice(0, k), a]
+  }
+  const before = through(spans)
+  if (before.length === spans.length) {
+    return { before, inner: [], after: [] }
+  }
+  const after = through([...spans].reverse()).reverse()
+  const from = before.length > 0 ? before[before.length - 1] : spans[0]
+  const to = after.length > 0 ? after[0] : spans[spans.length - 1]
+  const rising = spans[spans.length - 1] > spans[0]
+  // Necks from both ends that meet: the spline all along.
+  if (rising ? !(to > from) : !(to < from)) {
+    return { before: [...spans], inner: [], after: [] }
+  }
+  const inner = [
+    from,
+    ...spans.filter((t) => (rising ? t > from && t < to : t < from && t > to)),
+    to,
+  ]
+  return { before, inner, after }
+}
+
 /** Axes tried, in the sphere's own frame (x, y, axis): its three and the diagonals between them. */
 const CANDIDATE_AXES: readonly (readonly [number, number, number])[] = [
   [1, 0, 0],
@@ -1767,9 +1856,56 @@ function meetingNodes(
   // Each point's parameters start the next one's search.
   const hint: { a?: UV; b?: UV } = { a: start }
   const cusp = cuspOf(brep, edge)
-  for (const [g0, g1] of spanGroups(trace, spans, uvAt, piece)) {
-    const r0 = meetingPoint(brep, edge, trace, s, other, spans[g0], hint)
-    const r1 = meetingPoint(brep, edge, trace, s, other, spans[g1], hint)
+  const { before, inner, after } = touchReach(trace, spans, s, other)
+  // Where the spline gives way to the meeting off its breaks, it is bent
+  // onto the meeting's point there across the spans on either side: the
+  // loop comes closed, both faces taking the same curve.
+  const joins = new Map<number, Vec3>()
+  const bends: { at: number; from: number; to: number; by: Vec3 }[] = []
+  for (const [t, k] of [
+    [inner[0], 0],
+    [inner[inner.length - 1], inner.length - 1],
+  ] as const) {
+    if (t === undefined || spans.includes(t)) continue
+    const m = meetingPoint(brep, edge, trace, s, other, t, hint)
+    joins.set(t, m)
+    const by = sub3(m, trace.point(t))
+    const near = k === 0 ? before[before.length - 2] : after[1]
+    const far = inner.length > 1 ? inner[k === 0 ? 1 : inner.length - 2] : t
+    bends.push({ at: t, from: near, to: far, by })
+  }
+  const curve = (t: number): { p: Vec3; d: Vec3 } => {
+    let p = trace.point(t)
+    let d = trace.derivative(t)
+    for (const { at, from, to, by } of bends) {
+      for (const end of [from, to]) {
+        const lo = Math.min(at, end)
+        const hi = Math.max(at, end)
+        if (!(t >= lo && t <= hi && hi > lo)) continue
+        const k = (t - end) / (at - end)
+        p = add3(p, scale3(by, k))
+        d = add3(d, scale3(by, 1 / (at - end)))
+        break
+      }
+    }
+    return { p, d }
+  }
+  for (const breaks of [before, after]) {
+    for (let k = 1; k < breaks.length; k++) {
+      for (const { t, w } of aside(breaks[k - 1], breaks[k])) {
+        out.push({ t, ...curve(t), w })
+      }
+    }
+  }
+  for (const [g0, g1] of inner.length > 1
+    ? spanGroups(trace, inner, uvAt, piece)
+    : []) {
+    const r0 =
+      joins.get(inner[g0]) ??
+      meetingPoint(brep, edge, trace, s, other, inner[g0], hint)
+    const r1 =
+      joins.get(inner[g1]) ??
+      meetingPoint(brep, edge, trace, s, other, inner[g1], hint)
     const chord = sub3(r1, r0)
     const size = length3(chord)
     const along = size > 0 ? scale3(chord, 1 / size) : chord
@@ -1783,17 +1919,17 @@ function meetingNodes(
     // So a closed edge of one span, its chord nought (an extruded Bézier's).
     if (
       !(size > 0) ||
-      turnOf(trace, spans[g0], spans[g1]) > GROUP_TURN ||
-      !runsAlong(trace, spans[g0], along) ||
-      !runsAlong(trace, spans[g1], along)
+      turnOf(trace, inner[g0], inner[g1]) > GROUP_TURN ||
+      !runsAlong(trace, inner[g0], along) ||
+      !runsAlong(trace, inner[g1], along)
     ) {
-      for (const { t, w } of aside(spans[g0], spans[g1])) {
-        out.push({ t, p: trace.point(t), d: trace.derivative(t), w })
+      for (const { t, w } of aside(inner[g0], inner[g1])) {
+        out.push({ t, ...curve(t), w })
       }
       continue
     }
     // The spline's spans along the chord, to start each point from.
-    const ts = spans.slice(g0, g1 + 1)
+    const ts = inner.slice(g0, g1 + 1)
     const sigmas = ts.map((t, j) =>
       j === 0
         ? dot3(along, r0)
@@ -2056,6 +2192,20 @@ function spanGroups(
     const cos = (a.u * b.u + a.v * b.v) / (la * lb)
     return cos >= Math.cos(GROUP_TURN) && lb <= 1.5 * la && la <= 1.5 * lb
   }
+  // WHY no longer than its spans beside it allow: past a sharp turn the
+  // march's spans are refined fine and then 27 times longer at once, and one
+  // rule over eight of those from 0.013 beside the turn's tip (a bar's side
+  // passing 3e-5 from a cone's apex) left 2e-9 of `u`'s run out: the bar's
+  // side 1.7e-8 off its area along X, the cone first (a second reading's
+  // finding, before the 7d-9). One span alone there came exact (5e-13).
+  const length = (k: number) =>
+    k >= 0 && k < spans.length - 1
+      ? Math.abs(spans[k + 1] - spans[k])
+      : Infinity
+  const within = (from: number, to: number) => {
+    const run = Math.abs(spans[to + 1] - spans[from])
+    return run <= GROUP_SPANS * Math.min(length(from - 1), length(to + 1))
+  }
   const out: [number, number][] = []
   let from = 0
   while (from < spans.length - 1) {
@@ -2065,6 +2215,7 @@ function spanGroups(
       to - from < GROUP_SPANS &&
       turnOf(trace, spans[from], spans[to + 1]) <= GROUP_TURN &&
       alike(to - 1) &&
+      within(from, to) &&
       piece(uv[to + 1]) === piece(uv[from])
     ) {
       to++

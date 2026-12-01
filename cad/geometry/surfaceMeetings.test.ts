@@ -753,6 +753,163 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar tangent inside another's side, 1.5e-9 past, either first, exact (the 7d-9's second reading)", () => {
+    // The X bar's side reaches 1.49e-9 past the Z bar's: within the
+    // tolerance a node, where the meeting is a neck 4e-5 across. WHY: the Z
+    // bar first, the union and difference came 4.4e-5 off, closed and
+    // Euler's: Newton's points on the neck left 4.5e-5 of `u`'s turn out of
+    // the X bar's side (`touchReach`). What they share by sections across X,
+    // the X bar's disc between y = ±w; the same by slices across Y.
+    const rb = 1.6086059650829216
+    const ra = 1.0209017015512412
+    const y0 = 0.5877042650199327
+    const zBar = roundBrep(
+      { x: 0, y: 0, z: -4.041803403102483 },
+      Z,
+      X,
+      rb,
+      rb,
+      8.083606806204966,
+      1
+    )
+    const xBar = roundBrep(
+      { x: -5.217211930165844, y: y0, z: 0 },
+      X,
+      Y,
+      ra,
+      ra,
+      10.434423860331687,
+      1
+    )
+    const beyond = (R: number, d: number) => {
+      const a = Math.acos(Math.max(-1, Math.min(1, d / R)))
+      return R * R * (a - Math.sin(a) * Math.cos(a))
+    }
+    const section = (x: number) => {
+      const w = Math.sqrt(Math.max(0, rb * rb - x * x))
+      return Math.PI * ra * ra - beyond(ra, w - y0) - beyond(ra, y0 + w)
+    }
+    const k = Math.sqrt(rb * rb - (ra - y0) ** 2)
+    const shared =
+      adaptive(section, -rb, -k, 1e-15) +
+      adaptive(section, -k, 0, 1e-15) +
+      adaptive(section, 0, k, 1e-15) +
+      adaptive(section, k, rb, 1e-15)
+    for (const [a, b] of [
+      [zBar, xBar],
+      [xBar, zBar],
+    ] as const) {
+      const measured = (op: "union" | "intersect" | "subtract") => {
+        const r = brepBoolean(op, a, b)!
+        expect(brepIsClosed(r)).toBe(true)
+        expect(eulerHolds(r)).toBe(true)
+        return brepVolume(r)
+      }
+      expect(measured("intersect")).toBeCloseTo(shared, 9)
+      expect(measured("union")).toBeCloseTo(
+        brepVolume(zBar) + brepVolume(xBar) - shared,
+        9
+      )
+      expect(measured("subtract")).toBeCloseTo(brepVolume(a) - shared, 9)
+    }
+  })
+
+  it("makes a bar a hair past tangent inside a ball exact or refuses it, either first (the 7d-9's second reading)", () => {
+    // Within 1e-3 of the touch the ball and the bar lie within the
+    // tolerance of each other. WHY: 1.6e-9 past, the ball first, the union
+    // and differences came 1e-5 off, closed and Euler's: Newton's points on
+    // the neck by the node (`touchReach`), and what is left refused unless
+    // its faces close (`touchesAt`). What they share by sections across Z,
+    // the lens of the two discs.
+    const rb = 2.230330982711166
+    const q = 0.7664842484487798
+    const psi = 3.4348187698973764
+    const axis = normalize3({
+      x: 0.17149643304783646,
+      y: 0.6552715212326016,
+      z: 0.7356685441918671,
+    })!
+    const ball = sphereBrep(
+      { x: 0, y: 0, z: 0 },
+      axis,
+      normalize3({ x: axis.z, y: 0, z: -axis.x })!,
+      rb
+    )
+    let made = 0
+    for (const delta of [1.6424944651170385e-9, 1e-10]) {
+      const d = rb - q + delta
+      const bar = roundBrep(
+        { x: d * Math.cos(psi), y: d * Math.sin(psi), z: -3 },
+        Z,
+        X,
+        q,
+        q,
+        6,
+        1
+      )
+      const section = (z: number) =>
+        lens(Math.sqrt(Math.max(0, rb * rb - z * z)), q, d)
+      const top = Math.sqrt(rb * rb - (d - q) ** 2)
+      const cuts = [-rb, -top, -1e-3, -1e-5, 0, 1e-5, 1e-3, top, rb]
+      let shared = 0
+      for (let i = 1; i < cuts.length; i++) {
+        shared += adaptive(section, cuts[i - 1], cuts[i], 1e-15)
+      }
+      for (const [a, b] of [
+        [ball, bar],
+        [bar, ball],
+      ] as const) {
+        for (const [op, want] of [
+          ["intersect", shared],
+          ["union", brepVolume(ball) + brepVolume(bar) - shared],
+          ["subtract", brepVolume(a) - shared],
+        ] as const) {
+          let r: Brep
+          try {
+            r = brepBoolean(op, a, b)!
+          } catch (e) {
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          made++
+          expect(brepIsClosed(r)).toBe(true)
+          expect(brepVolume(r)).toBeCloseTo(want, 9)
+        }
+      }
+    }
+    expect(made).toBeGreaterThan(0)
+  })
+
+  it("combines a bar of 2 whose side passes 3e-5 from a cone's apex, either first, exact (the 7d-9's second reading)", () => {
+    // WHY: the cone first, the intersection came 9e-9 off: one rule over
+    // eight spans 27 times longer than the one before them, 0.013 beside the
+    // meeting's sharp tip by the apex, left 2e-9 of `u`'s run out of the
+    // bar's side (`spanGroups`). What they share by sections across Z.
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    for (const e of [3e-5, -3e-5]) {
+      const bar = roundBrep({ x: 2 + e, y: 0, z: -1 }, Z, X, 2, 2, 12, 1)
+      const section = (z: number) => lens(0.5 * (10 - z), 2, 2 + e)
+      const cuts = [0, 10 - 2 * (4 + e), 10 - 2 * Math.abs(e), 10 - 1e-6, 10]
+      let shared = 0
+      for (let i = 1; i < cuts.length; i++) {
+        shared += adaptive(section, cuts[i - 1], cuts[i], 1e-15)
+      }
+      for (const [a, b] of [
+        [cone, bar],
+        [bar, cone],
+      ] as const) {
+        const measured = (op: "union" | "intersect" | "subtract") =>
+          brepVolume(brepBoolean(op, a, b)!)
+        expect(measured("intersect")).toBeCloseTo(shared, 9)
+        expect(measured("union")).toBeCloseTo(
+          brepVolume(cone) + brepVolume(bar) - shared,
+          9
+        )
+        expect(measured("subtract")).toBeCloseTo(brepVolume(a) - shared, 9)
+      }
+    }
+  })
+
   it("combines big balls tangent at a cone's apex, either first, within 1e-9 (the 7d-9's second reading)", () => {
     // WHY: their unions and differences came up to 3.5e-8 off, what they
     // share exact: the ball's face round the cone reaches a pole of the axis
@@ -780,6 +937,35 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
         expect(measured("intersect")).toBeCloseTo(shared, 9)
         expect(measured("union")).toBeCloseTo(vc + vb - shared, 9)
         expect(measured("subtract")).toBeCloseTo(va - shared, 9)
+      }
+    }
+  })
+
+  it("refuses a ball tangent at a cone's apex whose faces were all sorted outside, never an empty intersection (a sweep's find)", () => {
+    // The ball by the formula above. WHY: the ball first, its meeting by
+    // the apex doubled by a loop 0.0094 long, the intersection came back
+    // empty where they share 0.21 (before the 7d-9 too).
+    const [r, h, rho] = [
+      2.7246461627073586, 10.270976600935683, 2.3936066353926435,
+    ]
+    const L = Math.hypot(r, h)
+    const c = { x: (rho * h) / L, y: 0, z: h - (rho * r) / L }
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0)
+    const ball = sphereBrep(c, Z, X, rho)
+    expect(ballConeShared(r, h, rho, c)).toBeCloseTo(0.2124, 3)
+    for (const [a, b] of [
+      [ball, cone],
+      [cone, ball],
+    ] as const) {
+      for (const op of ["intersect", "subtract"] as const) {
+        let made: Brep | null
+        try {
+          made = brepBoolean(op, a, b)
+        } catch (e) {
+          expect(e).toBeInstanceOf(SolidBooleanError)
+          continue
+        }
+        expect(made).not.toBeNull()
       }
     }
   })

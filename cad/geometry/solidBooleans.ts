@@ -588,6 +588,10 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   // extruded spline circle and a cylinder, ssi/i35): sorted as one surface,
   // never merged, as ACIS keeps a face of each.
   const lying = new Map<BrepSurface, Set<BrepSurface>>()
+  // Whether a meeting was cut where its surfaces touch ({@link touchesAt}).
+  let touched = false
+  // Whether a meeting runs inside both faces: the solids cross there.
+  let crossed = false
   a.faces.forEach((f, fi) => {
     b.faces.forEach((g, gi) => {
       const box = overlapOf(boxes[0][fi], boxes[1][gi], tolerance)
@@ -645,6 +649,14 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
       for (const curve of meeting) {
         const trace = spaceTrace(curve, box)
         if (!(trace.t1 > trace.t0)) continue
+        if (
+          !isClosedCurve(curve) &&
+          [trace.t0, trace.t1].some((t) =>
+            touchesAt(f.surface, g.surface, trace.point(t))
+          )
+        ) {
+          touched = true
+        }
         const at: number[] = []
         for (let i = 0; i < pool.points.length; i++) {
           const q = pool.points[i]
@@ -770,6 +782,13 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
             const index = addPiece(start, end, meetingCurve(curve, p0, p1), mid)
             if (inF === "inside") cuts[0][fi].add(index)
             if (inG === "inside") cuts[1][gi].add(index)
+            if (
+              inF === "inside" &&
+              inG === "inside" &&
+              normalsApart(f.surface, g.surface, mid) > CROSS_SINE
+            ) {
+              crossed = true
+            }
           }
         }
       }
@@ -843,16 +862,59 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     const way = keeps(op, where, patch.solid === 0)
     if (way !== null) kept.push({ patch, flip: way === "reversed" })
   }
-  if (kept.length === 0) return null
+  // WHY: solids whose faces cross share some volume and leave some of each
+  // out, so neither their intersection nor a difference is empty: a ball
+  // tangent at a cone's apex, its meeting there doubled by a loop 0.0094
+  // long, was split into patches sorted all outside, the intersection
+  // nought where they share 0.21 (a sweep's find, before the 7d-9).
+  if (kept.length === 0) {
+    if (crossed && op !== "union") throw new SolidBooleanError("failed")
+    return null
+  }
   const made = assembled(work, kept, tolerance)
-  if (apexTouched(a, b, tolerance) && brepOpening(made) > MAX_OPENING) {
+  if (
+    (touched || apexTouched(a, b, tolerance)) &&
+    brepOpening(made) > MAX_OPENING
+  ) {
     throw new SolidBooleanError("failed")
   }
   return made
 }
 
-/** How open, as {@link brepOpening} says, a result whose meeting runs through a cone's apex may be measured. */
+/** How open, as {@link brepOpening} says, a result whose meeting runs through a cone's apex or where its surfaces touch may be measured. */
 const MAX_OPENING = 3e-9
+
+/** How near to parallel, as the sine of their angle, two surfaces' normals are where a meeting is cut at a touch. */
+const TOUCH_SINE = 1e-4
+
+/**
+ * Whether two surfaces touch at `p`, their normals parallel: a node a
+ * meeting was cut at. WHY: within the tolerance there the surfaces may
+ * cross by less than it or keep apart, and their faces bound no one curve:
+ * a ball whose side a bar's reaches 1.6e-9 past tangent inside it, each
+ * face within the tolerance of the other over 1e-3 round the touch, came
+ * 1e-5 off vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B), closed and Euler's
+ * (6e-8 with both faces on the spline by the node, `touchReach` in
+ * `faceRegions.ts`). Such a result is measured once more and refused unless
+ * its faces close.
+ */
+function touchesAt(a: BrepSurface, b: BrepSurface, p: Vec3): boolean {
+  return normalsApart(a, b, p) <= TOUCH_SINE
+}
+
+/** The sine of the angle between two surfaces' normals at `p`; Infinity where one has none. */
+function normalsApart(a: BrepSurface, b: BrepSurface, p: Vec3): number {
+  const na = normalize3(surfaceLevel(a, p).gradient)
+  const nb = normalize3(surfaceLevel(b, p).gradient)
+  return na !== null && nb !== null ? length3(cross3(na, nb)) : Infinity
+}
+
+/**
+ * How far apart, as a sine, two surfaces' normals are where their meeting
+ * is a crossing: below it, the faces may only touch along it (an extruded
+ * spline wholly inside another, touching it where they part, ssi/i62).
+ */
+const CROSS_SINE = 1e-3
 
 /**
  * Whether a cone's apex of either solid lies on a curved face of the other:

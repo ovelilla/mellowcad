@@ -1198,7 +1198,19 @@ export function marchedMeeting(
   }
   const noded = withNodes(la, lb, fine, poles, size, tolerance)
   if (!noded) return "unsupported"
-  return noded.map((track) => ({
+  // WHY again: a node put on a span cuts it in two the march never checked
+  // against the meeting. A rod 7e-12 past tangent inside a bar of 2.6 was
+  // marched straight through the node in spans 0.126 long, and the node
+  // 6.9e-5 from the touch left a span bowed 1e-2 off the meeting beside it:
+  // measured on the spline by the node, the union came 4.5e-8 off.
+  const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
+  const checked: Track[] = []
+  for (const track of noded) {
+    const again = refined(la, lb, track, fit * tolerance)
+    if (!again) return "unsupported"
+    checked.push(again)
+  }
+  return checked.map((track) => ({
     curve: hermite(track.points, track.tangents),
     closed: track.closed,
   }))
