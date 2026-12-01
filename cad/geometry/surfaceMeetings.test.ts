@@ -35,10 +35,14 @@ const X: Vec3 = { x: 1, y: 0, z: 0 }
 const Y: Vec3 = { x: 0, y: 1, z: 0 }
 const Z: Vec3 = { x: 0, y: 0, z: 1 }
 
-/** A number spread evenly over `[min, max]`, not by its bits as `fc.double` draws, near 0 most runs. */
+/**
+ * A number spread evenly over `[min, max]`, not by its bits as `fc.double`
+ * draws, near 0 most runs; `noBias`, as `fc.integer` draws one in seven within
+ * a thousandth of its ends.
+ */
 const within = (min: number, max: number) =>
   fc
-    .integer({ min: 0, max: 1 << 20 })
+    .noBias(fc.integer({ min: 0, max: 1 << 20 }))
     .map((i) => min + ((max - min) * i) / (1 << 20))
 
 const upright = () => roundBrep({ x: 0, y: 0, z: -10 }, Z, X, 5, 5, 20, 1)

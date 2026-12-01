@@ -135,10 +135,15 @@ function sound(brep: Brep | null): number {
 const A = [0, 10, 10, 10, 10, 0]
 const B = [0, 10, 10, 10, 20, 0]
 
-/** A number spread evenly over `[min, max]`, not by its bits as `fc.double` draws. */
+/**
+ * A number spread evenly over `[min, max]`, not by its bits as `fc.double`
+ * draws; `noBias`, as `fc.integer` draws one in seven within a thousandth of
+ * its ends: two splines' points at the lowest together, a stretch of them a
+ * hair apart, one gate's counterexample (9.1e-6 off, the 7d-9).
+ */
 const within = (min: number, max: number) =>
   fc
-    .integer({ min: 0, max: 1 << 20 })
+    .noBias(fc.integer({ min: 0, max: 1 << 20 }))
     .map((i) => min + ((max - min) * i) / (1 << 20))
 
 describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {

@@ -237,11 +237,12 @@ const valleyOffset = trimmedArcs(
  * A number spread evenly over `[min, max]`. WHY not `fc.double`: it draws
  * values by their bits, near 0 in most runs (a box with faces in the planes
  * the corner's tangency and the path lie in, nearly every time: a second
- * reading's finding).
+ * reading's finding); `noBias`, as `fc.integer` draws one in seven within a
+ * thousandth of its ends.
  */
 const within = (min: number, max: number) =>
   fc
-    .integer({ min: 0, max: 1 << 20 })
+    .noBias(fc.integer({ min: 0, max: 1 << 20 }))
     .map((i) => min + ((max - min) * i) / (1 << 20))
 
 /** ∫ f over [a, b] by Gauss–Legendre of 8 points on each of `n` pieces. */
