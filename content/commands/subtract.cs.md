@@ -2,7 +2,7 @@
 title: "Příkaz ROZDÍL (SUBTRACT) v AutoCADu"
 description: "Jak funguje příkaz ROZDÍL (SUBTRACT, zkratka RZ) v AutoCADu: tělesa nebo oblasti, které zůstanou, Enter, pak ty, které se odečtou, i s otvory."
 figure: "Válec odečtený od kvádru příkazem ROZDÍL, průchozí otvor: nejprve vybraný kvádr, pak válec."
-sourceHash: "dc69fc6d784e"
+sourceHash: "d09953ce4dbc"
 ---
 
 Příkaz ROZDÍL (SUBTRACT) odečte 3D tělesa od jiných těles, nebo oblasti od oblastí ve stejné rovině: válec odečtený od kvádru v něm zanechá průchozí otvor, kružnice odečtená od čtverce čtverec s otvorem. Ptá se dvakrát. Nejprve vypíše <Message id="subtractFrom" /> a ptá se na objekty, které mají zůstat, dokud nestisknete Enter; pak <Message id="subtractWhat" /> a ptá se na objekty, které se odečtou, dokud znovu nestisknete Enter. Jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu.

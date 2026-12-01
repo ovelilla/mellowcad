@@ -2,7 +2,7 @@
 title: "AutoCAD KIVON (SUBTRACT) parancs"
 description: "Így működik az AutoCAD KIVON (SUBTRACT, KV) parancsa: a megtartandó szilárdtestek vagy lemezek, Enter, majd a kivonandók, furatokkal is. Próbálja ki ingyen."
 figure: "Téglatestből a KIVON paranccsal kivont henger, átmenő furat: előbb a téglatest kijelölve, aztán a henger."
-sourceHash: "dc69fc6d784e"
+sourceHash: "d09953ce4dbc"
 ---
 
 A KIVON (SUBTRACT) parancs 3D szilárdtesteket von ki más szilárdtestekből, vagy lemezeket az ugyanabban a síkban lévő lemezekből: a téglatestből kivont henger átmenő furatot hagy benne, a négyzetből kivont kör pedig lyukas négyzetet. Kétszer kérdez. Először ezt írja ki: <Message id="subtractFrom" />, és a megtartandó objektumokat kéri, amíg meg nem nyomja az Enter billentyűt; aztán ezt: <Message id="subtractWhat" />, és a kivonandó objektumokat kéri, ismét az Enter billentyűig. Ahogy az AutoCAD 2027-ben, az előre kijelölt halmazt elveti, és újra rákérdez.

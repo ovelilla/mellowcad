@@ -50,6 +50,56 @@ function volumes(a: Brep, b: Brep) {
   return { u: brepVolume(u), i: brepVolume(i), d: brepVolume(d) }
 }
 
+/** The area two discs of radii `p` and `q` share, their centres `d` apart. */
+function lens(p: number, q: number, d: number): number {
+  if (!(p > 0 && q > 0) || d >= p + q) return 0
+  if (d <= Math.abs(p - q)) return Math.PI * Math.min(p, q) ** 2
+  const a = Math.acos((d * d + p * p - q * q) / (2 * d * p))
+  const b = Math.acos((d * d + q * q - p * p) / (2 * d * q))
+  return p * p * (a - Math.sin(2 * a) / 2) + q * q * (b - Math.sin(2 * b) / 2)
+}
+
+/** ∫ f over [a, b], each piece halved while its rule and its halves' differ by more than `tol`. */
+function adaptive(f: (x: number) => number, a: number, b: number, tol = 1e-13) {
+  const on = (x: number, y: number) =>
+    gaussRule(x, y).reduce((s, { t, w }) => s + w * f(t), 0)
+  const piece = (
+    x: number,
+    y: number,
+    whole: number,
+    depth: number
+  ): number => {
+    const m = (x + y) / 2
+    const left = on(x, m)
+    const right = on(m, y)
+    if (Math.abs(left + right - whole) <= tol || depth > 40) return left + right
+    return piece(x, m, left, depth + 1) + piece(m, y, right, depth + 1)
+  }
+  return piece(a, b, on(a, b), 0)
+}
+
+/**
+ * What a cone of radius `r` and height `h` on Z shares with a ball of radius
+ * `rho` at `c` on the XZ plane: its sections across Z, the lens of the
+ * cone's disc and the ball's, over `z = c.z + ρ sin θ` (the ball's poles no
+ * square-root ends then).
+ */
+function ballConeShared(r: number, h: number, rho: number, c: Vec3): number {
+  return adaptive(
+    (theta) => {
+      const z = c.z + rho * Math.sin(theta)
+      if (z <= 0 || z >= h) return 0
+      return (
+        lens((r * (h - z)) / h, rho * Math.cos(theta), c.x) *
+        rho *
+        Math.cos(theta)
+      )
+    },
+    -Math.PI / 2,
+    Math.PI / 2
+  )
+}
+
 function circle(z: number, r: number): LoftSection {
   return {
     kind: "ellipse",
@@ -413,6 +463,87 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     // WHY 15 s: 0.6 s alone; under the gate's coverage with every worker
     // busy several times that, and minutes is what it guards against.
     expect(performance.now() - started).toBeLessThan(15_000)
+  })
+
+  it("makes a ball tangent at another cone's apex exact or refuses it, never a wrong figure (the 7d-8's sweep)", () => {
+    // Cones of radius r and height h, balls of radius ρ centred at
+    // (ρh/L, 0, h − ρr/L), L = √(r² + h²): through the apex, tangent there
+    // to the ruling along +X. Each figure against what they share by
+    // sections across Z, the lens of two discs. WHY: of 100 such pairs, 19
+    // were combined, 11 of them off vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B)
+    // by up to 2.3e-6, closed and Euler's: a node the march found 3.8e-4
+    // from the apex put on the loop in its place (the third), the ball's
+    // face measured with its loop passing its pole at a sine of 0.34 (the
+    // first), or nearly tangent to the cone all round (the second).
+    for (const [r, h, rho, made] of [
+      [4.646365927532315, 10.715893670450896, 2.551579798804596, true],
+      [4.342469602357596, 7.222558373585343, 0.5285869643557817, true],
+      [3.368253424298018, 11.641341783106327, 2.465769012225792, false],
+      [3.029332894133404, 9.735867601353675, 1.3544911599019542, false],
+    ] as const) {
+      const L = Math.hypot(r, h)
+      const c = { x: (rho * h) / L, y: 0, z: h - (rho * r) / L }
+      const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0)
+      const ball = sphereBrep(c, Z, X, rho)
+      const shared = ballConeShared(r, h, rho, c)
+      const vc = (Math.PI * r * r * h) / 3
+      const vb = (4 * Math.PI * rho ** 3) / 3
+      for (const [a, b, va] of [
+        [cone, ball, vc],
+        [ball, cone, vb],
+      ] as const) {
+        const measured = (op: "union" | "intersect" | "subtract") => {
+          const result = brepBoolean(op, a, b)!
+          expect(brepIsClosed(result)).toBe(true)
+          expect(eulerHolds(result)).toBe(true)
+          return brepVolume(result)
+        }
+        if (!made) {
+          expect(() => measured("union")).toThrow(SolidBooleanError)
+          continue
+        }
+        expect(measured("intersect")).toBeCloseTo(shared, 9)
+        expect(measured("union")).toBeCloseTo(vc + vb - shared, 8)
+        expect(measured("subtract")).toBeCloseTo(va - shared, 8)
+      }
+    }
+  })
+
+  it("makes a bar whose side passes just past a cone's apex exact or refuses it, either first (a second reading's finding)", () => {
+    // A bar of 2 at 1.999999 from the axis, the apex 1e-6 inside its side:
+    // the bar first, its union, intersection and difference came 9.18e-3
+    // off, closed and Euler's (before this session too); the cone first,
+    // exact. What they share by sections across Z, the lens of two discs.
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const bar = roundBrep({ x: 1.999999, y: 0, z: -1 }, Z, X, 2, 2, 12, 1)
+    const shared = adaptive(
+      (z) => lens(0.5 * (10 - z), 2, 1.999999),
+      0,
+      10,
+      1e-12
+    )
+    for (const [a, b, va] of [
+      [cone, bar, brepVolume(cone)],
+      [bar, cone, brepVolume(bar)],
+    ] as const) {
+      let made: number[]
+      try {
+        made = (["intersect", "union", "subtract"] as const).map((op) => {
+          const r = brepBoolean(op, a, b)!
+          expect(brepIsClosed(r)).toBe(true)
+          return brepVolume(r)
+        })
+      } catch (e) {
+        expect(e).toBeInstanceOf(SolidBooleanError)
+        continue
+      }
+      expect(made[0]).toBeCloseTo(shared, 8)
+      expect(made[1]).toBeCloseTo(
+        brepVolume(cone) + brepVolume(bar) - shared,
+        8
+      )
+      expect(made[2]).toBeCloseTo(va - shared, 8)
+    }
   })
 
   it("measures a meeting that runs near a ball's pole exactly (a second reading's finding)", () => {

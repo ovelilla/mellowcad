@@ -1162,7 +1162,7 @@ export function marchedMeeting(
       fine.push(again)
     }
   }
-  const noded = withNodes(la, lb, fine, tolerance)
+  const noded = withNodes(la, lb, fine, poles, size, tolerance)
   if (!noded) return "unsupported"
   return noded.map((track) => ({
     curve: hermite(track.points, track.tangents),
@@ -1460,6 +1460,8 @@ function withNodes(
   la: Level,
   lb: Level,
   tracks: readonly Track[],
+  poles: readonly Vec3[],
+  size: number,
   tolerance: number
 ): Track[] | null {
   type Hit = { track: number; span: number; s: number }
@@ -1614,7 +1616,29 @@ function withNodes(
     )
   const endOf = (h: Hit) =>
     h.s <= 1e-9 ? h.span : h.s >= 1 - 1e-9 ? h.span + 1 : null
+  // A closed track's own start and end, both at an apex or a pole where
+  // `atPoles` cut and closed it, are no node: the loop's corner there, its
+  // two passes either side of its start. WHY: a ball tangent at a cone's
+  // apex to one of its rulings meets it in a loop leaving the apex along
+  // that ruling either way; taken for a node, the touch Newton found beside
+  // the apex, 3.8e-4 along the ruling where the cone's level folds, went on
+  // the loop in its place, and the faces round it no longer closed: the
+  // union 2.3e-6 off vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B).
+  const reach = Math.max(100 * tolerance, 1e-3 * size)
+  const atPole = (q: Vec3) =>
+    poles.some(
+      (pole) =>
+        length3(sub3(pole, q)) <= reach &&
+        Math.abs(la(pole).value) <= tolerance &&
+        Math.abs(lb(pole).value) <= tolerance
+    )
+  const closing = (h: Hit) => {
+    const t = tracks[h.track]
+    const end = endOf(h)
+    return t.closed && (end === 0 || end === t.points.length - 1)
+  }
   for (const node of found) {
+    if (atPole(node.point) && node.hits.every(closing)) continue
     const point =
       touchPoint(la, lb, node.point, tolerance) ??
       ontoBothWith(la, lb, node.point, tolerance) ??
@@ -1735,12 +1759,17 @@ function cutAtSelfCrossings(
     }
     if (from < last) out.push(slice(from, last))
   }
-  // A piece from a node back to it is a loop.
-  return out.map((t) =>
-    length3(sub3(t.points[0], t.points[t.points.length - 1])) === 0
-      ? { ...t, closed: true }
-      : t
-  )
+  // A piece from a node back to it is a loop; one of a single point (a
+  // closed track's start and end both the node, a ball's loop through a
+  // cone's apex) is none: an edge of no length, a face round it with no
+  // inside.
+  return out
+    .filter((t) => t.points.length > 1)
+    .map((t) =>
+      length3(sub3(t.points[0], t.points[t.points.length - 1])) === 0
+        ? { ...t, closed: true }
+        : t
+    )
 }
 
 /** The least distance between two segments, by sampling: enough to tell which spans to look at. */

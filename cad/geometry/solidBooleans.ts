@@ -71,6 +71,7 @@ import {
   BrepSurface,
   FaceDomain,
   boxOfPoints,
+  brepOpening,
   planarFace,
   sweptSpan,
   unsigned0,
@@ -820,7 +821,47 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     if (way !== null) kept.push({ patch, flip: way === "reversed" })
   }
   if (kept.length === 0) return null
-  return assembled(work, kept, tolerance)
+  const made = assembled(work, kept, tolerance)
+  if (apexTouched(a, b, tolerance) && brepOpening(made) > MAX_OPENING) {
+    throw new SolidBooleanError("failed")
+  }
+  return made
+}
+
+/** How open, as {@link brepOpening} says, a result whose meeting runs through a cone's apex may be measured. */
+const MAX_OPENING = 3e-9
+
+/**
+ * Whether a cone's apex of either solid lies on a curved face of the other:
+ * a surface through the apex, maybe touching one of its rulings there. WHY:
+ * a ball tangent at the apex to a ruling meets the cone in a loop leaving
+ * the apex along that ruling either way, the surfaces nearly tangent all
+ * along it, and the ball's face, measured on that meeting, came out up to
+ * 2e-6 off its flux where it ran past its own pole within a sine of 0.6, or
+ * by the apex itself: the union that far off vol(A ∪ B) = vol(A) + vol(B) −
+ * vol(A ∩ B), closed and Euler's; a bar of 2 whose side the apex lies 1e-6
+ * inside, the bar first, 9.18e-3 off (a second reading's finding). Such a
+ * result is measured once more and refused unless its faces close. A bar
+ * through the apex (ssi/i38), the apex well inside it, is not asked.
+ */
+function apexTouched(a: Brep, b: Brep, tolerance: number): boolean {
+  for (const [x, y] of [
+    [a, b],
+    [b, a],
+  ] as const) {
+    for (const f of x.faces) {
+      if (f.surface.kind !== "cone") continue
+      const apex = f.surface.apex
+      for (const g of y.faces) {
+        const k = g.surface.kind
+        if (k === "plane") continue
+        if (Math.abs(surfaceLevel(g.surface, apex).value) <= 10 * tolerance) {
+          return true
+        }
+      }
+    }
+  }
+  return false
 }
 
 /** The box where two boxes overlap, null when they do not. */

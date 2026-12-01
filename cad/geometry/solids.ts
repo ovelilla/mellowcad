@@ -42,6 +42,7 @@ import {
   FaceRegion,
   faceRegion,
   faceRegionMeasures,
+  faceSamples,
   isoRuns,
   planeMeetingNodes,
   regionContains,
@@ -1447,6 +1448,52 @@ export function brepAnchor(brep: Brep): Vec3 {
     }
   }
   return ORIGIN
+}
+
+/**
+ * How far its faces, as measured, leave it open: the most its volume
+ * changes as the point it is measured about moves within its box, as a
+ * share of the volume (of 1 for less). Nought for a closed boundary measured
+ * right. The flux about a point moves with the point by `∑ ∫ n dA`: a curved
+ * face's from its samples, measured once; a plane's, a cheap face's, from
+ * its flux about four points.
+ */
+export function brepOpening(brep: Brep): number {
+  const box = brepBox(brep)
+  if (!box) return 0
+  const o = brepAnchor(brep)
+  let at = 0
+  let sum: Vec3 = { x: 0, y: 0, z: 0 }
+  const unit = [
+    { x: 1, y: 0, z: 0 },
+    { x: 0, y: 1, z: 0 },
+    { x: 0, y: 0, z: 1 },
+  ]
+  for (const face of brep.faces) {
+    if (face.surface.kind !== "plane" && face.domain) {
+      for (const { p, n, w } of faceSamples(brep, face, true)) {
+        at += dot3(sub3(p, o), n) * w
+        sum = add3(sum, scale3(n, w))
+      }
+      continue
+    }
+    const f0 = faceMeasures(brep, face, o, "flux").flux
+    at += f0
+    const [x, y, z] = unit.map(
+      (d) => f0 - faceMeasures(brep, face, add3(o, d), "flux").flux
+    )
+    sum = add3(sum, { x, y, z })
+  }
+  let most = 0
+  for (const x of [box.min.x, box.max.x]) {
+    for (const y of [box.min.y, box.max.y]) {
+      for (const z of [box.min.z, box.max.z]) {
+        const moved = dot3(sub3({ x, y, z }, o), sum) / 3
+        most = Math.max(most, Math.abs(moved))
+      }
+    }
+  }
+  return most / Math.max(1, Math.abs(at / 3))
 }
 
 /** The area of its whole boundary: AREA's Object of a solid (solid/p01). */

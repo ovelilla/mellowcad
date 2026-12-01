@@ -1502,10 +1502,15 @@ that cross between them, refused more often than not (a sweep of them, 12 of 20,
 stretch; unprobed in AutoCAD); two faces a hair apart, within ten times the tolerance (two such prisms
 whose tops lie 1e-5 apart), a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
-2 s) and most balls tangent at a cone's apex to one of its rulings other than i52's (of 100 on
-other cones, 81 refused within 1.3 s, where AutoCAD combines i52; of the 19 combined, five break
-vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) by 3.6e-7 to 2.5e-6, three of them as before, the cause not
-found), each refused as above; a pair whose loops between the grids' lines the search cannot settle —
+2 s) and most balls tangent at a cone's apex to one of its rulings other than i52's (of 300 on
+other cones, each either way round, 59 and 55 made, each within 1e-9 of an integral of its own by
+sections, the rest refused, where AutoCAD combines i52: a result whose meeting runs through a
+cone's apex on such a face is measured once more and refused unless its faces close, the
+ball's face along a meeting nearly tangent to the cone all round coming out up to 1.4e-6 off its
+flux), each refused as above; a ball a hair inside that tangent position (2.2e-9 to 4.9e-7), whose
+booleans run past a minute, and a level bar whose side passes 3.3e-6 beside a cone's apex, combined
+as if they did not touch where they share 0.0044 (both found by a second reading, as before the
+7d-8); a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial

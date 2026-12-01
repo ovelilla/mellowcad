@@ -1487,8 +1487,17 @@ function faceSamplesNow(
   return out
 }
 
-/** How near a sphere's pole, as the sine of the angle from its axis, a face's edges may come before it is measured about another. */
-const POLE_CLEARANCE = 0.25
+/**
+ * How near a sphere's pole, as the sine of the angle from its axis, a face's
+ * edges may come before it is measured about another. WHY 0.6, not 0.25: a
+ * ball touching a cone's ruling at its apex meets it in a loop along which
+ * the surfaces are nearly tangent, and the ball's face, its loop passing its
+ * pole at a sine of 0.34, came 1.4e-6 off its flux (its two pieces each
+ * other's, the cone's exact against the loop's closed form); about an axis
+ * clear by 0.6, exact. Measured, not explained: a rod's loop passing at that
+ * sine is exact about either (2e-12).
+ */
+const POLE_CLEARANCE = 0.6
 
 /** Samples along each edge a sphere's face is checked for its poles' clearance at. */
 const CLEARANCE_SAMPLES = 32
