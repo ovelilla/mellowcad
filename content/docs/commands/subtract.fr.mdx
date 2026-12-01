@@ -24,7 +24,7 @@ Le moteur la dessine et écrit son historique tel que vous le taperiez : les in
 
 ## Ce qu'elle ne fait pas encore [#missing]
 
-Les surfaces, qui n'existent pas ici. Une rencontre que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent. Ce cas est refusé, et les solides restent tels qu'ils étaient ; de même pour une lamelle très fine entre une coupe et une arête. Précédent juste après SOUSTRACTION dit qu'il n'y a pas de jeu de sélection précédent, là où AutoCAD ne trouve aucun des objets effacés. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY).
+Les surfaces, qui n'existent pas ici. Des rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent, sauf si ce sont toutes deux des faces latérales de splines extrudées, et deux splines extrudées passant par les mêmes extrémités et qui se croisent entre celles-ci. Ces cas sont refusés, et les solides restent tels qu'ils étaient ; de même pour une lamelle très fine entre une coupe et une arête. Précédent juste après SOUSTRACTION dit qu'il n'y a pas de jeu de sélection précédent, là où AutoCAD ne trouve aucun des objets effacés. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY).
 
 [Ce qu'elle fait et ce qui lui manque, en détail (en anglais)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#subtract--su--es-diferencia--dif--pt-br-subtrair--su--fr-soustraction--su--it-sottrai--sot--de-differenz--di--ru-вычитание--выч--pl-różnica--roz--cs-rozdíl--rz--hu-kivon--kv)
 

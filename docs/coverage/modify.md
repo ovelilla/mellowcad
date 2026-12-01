@@ -1440,7 +1440,11 @@ their B-rep's topology unprobed, MPDUMP's plugin blocked by Windows' application
 surfaces, is cut there with a vertex, as ACIS cuts it: a rod of 3 through both poles of a ball of 5
 leaves two edges from pole to pole (i36, i37: 173.8949731 and 349.7038025, V2 E2 F2), a rod through a
 cone's apex one closed edge whose vertex is the apex (i38, i39: 68.7748173 and 193.0245705, V2 E2 F3
-and V3 E3 F3); a rod passing beside a pole is measured exactly too. A loop of the meeting between
+and V3 E3 F3); a rod passing beside a pole is measured exactly too. Where the surfaces touch, their
+meeting crossing itself there, the node is the point whose normals run along each other, put once
+on each pass through it: a ball tangent at a cone's apex to one of its rulings combines either way
+round (i52–i55: what they share 0.8π exactly, the union 306.1182119 and the cone less the ball
+259.2861137, ACIS's 1e-3 off). A loop of the meeting between
 the lines of both surfaces' grids is found from the point where their normals are parallel that it
 surrounds, each cell of the grids the other surface comes within reach of, and whose gradients do
 not all run one way, halved down to a 512th: a rod of 0.05 grazing a loft's waist by a thousandth
@@ -1498,10 +1502,10 @@ that cross between them, refused more often than not (a sweep of them, 12 of 20,
 stretch; unprobed in AutoCAD); two faces a hair apart, within ten times the tolerance (two such prisms
 whose tops lie 1e-5 apart), a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
-2 s) and a ball tangent at a cone's apex to one of its rulings (more than eight points where the
-surfaces touch, taken as a tangency along a curve: AutoCAD combines it, i52–i55, its intersection
-2.5133, 0.8π exactly, its union and difference 1e-3 off the exact 306.1182119 and 259.2861137),
-each refused as above; a pair whose loops between the grids' lines the search cannot settle —
+2 s) and most balls tangent at a cone's apex to one of its rulings other than i52's (of 100 on
+other cones, 81 refused within 1.3 s, where AutoCAD combines i52; of the 19 combined, five break
+vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) by 3.6e-7 to 2.5e-6, three of them as before, the cause not
+found), each refused as above; a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial

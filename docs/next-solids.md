@@ -16,7 +16,9 @@
 > (30/11/2026): los sólidos de una spline cerrada sujeta, que se medían mal, y el perfil de lados a
 > escuadra por dentro de una esquina junto a un arco; la 7d-6, en gran parte (30/11/2026): la lente
 > fina medida desde la altura de su lazo, el perfil curvo u oblicuo por dentro de esa esquina y las
-> extrusiones de splines que comparten un tramo; lo siguiente es la 7d-7, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+> extrusiones de splines que comparten un tramo; la 7d-7, en parte (1/12/2026): las dos propiedades
+que fallaban al azar, las extrusiones medidas desde la altura de su lazo, la esquina entre dos
+arcos y la bola tangente en el ápice; lo siguiente es la 7d-8, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -680,6 +682,49 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      5. Un perfil con splines por dentro de una esquina junto a un arco, rehusado al momento (sus
         encuentros tardan más de 10 s y alguno se rehúsa).
      6. El coste de Hidden, sin tocar.
+     **Hecha en parte** (1/12/2026; lo demás, la 7d-8). **Lo cerrado antes de construir**
+     (sweep/s135, s136, consola con MASSPROP; MPDUMP carga, dos sondas seguidas al empezar): el
+     rectángulo entre dos arcos sigue la regla de los desplazados recortados a la última cifra
+     (421.5763 y 554.8044). **Hecho:** el punto 1 de raíz, las dos propiedades: el vértice donde
+     una cara corta una arista marchada quedaba en su spline, a 2–3e-7 del punto de las tres
+     superficies, y el corte con que se desenrolla la cara del toro (cerrada en u y en v) cruzaba
+     las aristas marchadas en su spline y no en su encuentro (el tubo de s64, 2,6e-7 sobre su
+     integral; ahora 5,6e-10): 1.300 cajas, ninguna rehusada, la peor a 7,9e-10 (antes 7,9e-7) y
+     la cota de la propiedad a 5e-9; el círculo de 1.6956, un nodo de tangencia tomado de un punto
+     difuso a 1,2e-6 y puesto dos veces en cada pasada: ahora el punto donde las normales son
+     paralelas, una vez por pasada (600 radios, ninguno rehusado, el peor a 5,6e-10, cota 5e-9).
+     De ahí salió el punto 4: la bola tangente en el ápice (i52–i55) se combina en los dos
+     órdenes, exacta (0,8π, 306.1182119, 259.2861137); la lectura de su revisión halló la pasada
+     partida en el arranque de una pista cerrada. Las del punto 1, segunda parte: el lado de una
+     extrusión leía el final de su arista en la rama equivocada del perfil (u 14,24 de 17), la
+     arista marchada junto al ápice de un cono giraba media vuelta de u dentro de un tramo, y
+     `sameSurface` no reconocía una extrusión consigo misma (6839.45 donde es 6839.41): las tres
+     arregladas, y las extrusiones se miden desde la altura propia de su lazo; los conos vuelven a
+     su ápice (una barra que les quita el ápice salía 1,06e-7 fuera desde la mitad; sin hallar).
+     El punto 2:
+     el cilindro de la cónica (elipse, hipérbola o mediatriz) como Bézier racional cuadrática,
+     exacta: s131 713.7750068, s132 837.0674941, s135 y s136 a 1e-9 de su integral; uno de cada
+     diez círculos ahí se rehúsa, y su segunda lectura halló una esquina de más de unos 145° medida un
+     5,7 % larga sin aviso y piezas que se solapan: ahora se rehúsan (600 esquinas al azar, 461
+     hechas a 1,2e-10 de su integral). **Encontrado y sin arreglar:** el comando SWEEP recorre una
+     polilínea de arcos designada más cerca de su final desde ese final (la regla de s36–s38) y
+     AutoCAD, en s131–s136, desde su principio: el perfil cae al otro lado (nuestra s131 es su
+     s133); de 100 bolas tangentes en el ápice de otros conos, 81 se rehúsan (en 1,3 s; antes
+     hasta 86 s) y de las 19 combinadas, cinco rompen la identidad de volúmenes entre 3,6e-7 y
+     2,5e-6 (tres ya antes).
+   - **7d-8 — lo que queda de la 7d-7**, por este orden:
+     1. Las bolas tangentes en el ápice que se combinan con la identidad rota hasta 2,5e-6
+        (cinco de 100, tres ya en la 7d-6): hallarlo, o rehusar. Un resultado erróneo sin aviso.
+     2. El sentido en que SWEEP recorre una polilínea designada más cerca de su final (s131–s136
+        frente a s36–s38): sondear la regla de AutoCAD (¿por segmento?, ¿por tipo de objeto?).
+     3. Dos extrusiones de splines con los mismos extremos que se cruzan entre ellos (sin sonda),
+        dos que se tocan cara contra cara en su tramo compartido, y las caras de barridos, NURBS o
+        revoluciones que coinciden en parte.
+     4. El círculo entre dos arcos rehusado una de cada diez veces (la unión de las dos piezas).
+     5. Por qué un cono al que una barra quita el ápice, medido desde la mitad de su lazo, sale
+        1,06e-7 fuera (hoy, desde su ápice); y la propiedad de las barras por el ápice, que con
+        8 tiradas y un 18 % de rehúses falla «más hechas que rehusadas» una puerta de cada 25.
+     6. Un perfil con splines por dentro de una esquina junto a un arco; el coste de Hidden.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

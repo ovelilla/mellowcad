@@ -75,8 +75,11 @@ us to walk again, whereas a command costs the same before or after it.
    and SWEEP's square profile on a corner's inside beside an arc (draw.md); 7d-6 in large part
    (2026-11-30): a thin lens measured from its loop's own height (a rod grazing a ball, up to 47 %
    short before), SWEEP's circle or slanted profile on that inside (draw.md), two extruded splines
-   that share a stretch (modify.md). Next, what 7d-6 leaves (a corner between two arcs, the ball
-   tangent at a cone's apex, extruded splines crossing, Hidden's cost), 7c-2 (sections of
+   that share a stretch (modify.md); 7d-7 in part (2026-12-01): two properties that failed now and
+   then (a box at a sweep's corner, a circle on it), extrusions measured from their loops' own
+   height, SWEEP's corner between two arcs (draw.md), the ball tangent at a cone's apex
+   (modify.md). Next, 7d-8 (the balls at an apex combined with the identity 2.5e-6 off, the end a
+   polyline of arcs is swept from, extruded splines crossing, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

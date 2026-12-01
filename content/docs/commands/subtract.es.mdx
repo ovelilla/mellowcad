@@ -25,7 +25,7 @@ El motor lo dibuja y escribe su historial tal como lo teclearías: las solicitud
 
 ## Lo que aún no hace [#missing]
 
-Las superficies, que aquí no existen. Un encuentro que MellowCAD aún no sabe resolver, donde AutoCAD combina los sólidos: dos caras curvas que coinciden en un tramo y luego se separan. Se rechaza, y los sólidos se quedan como estaban; igual que una lámina muy fina entre un corte y una arista. Previo justo después de DIFERENCIA dice que no hay un conjunto de selección previo, donde AutoCAD no encuentra ninguno de los objetos borrados. No se guarda el historial del sólido (SOLIDHIST, SHOWHISTORY).
+Las superficies, que aquí no existen. Encuentros que MellowCAD aún no sabe resolver, donde AutoCAD combina los sólidos: dos caras curvas que coinciden en un tramo y luego se separan, salvo que ambas sean caras laterales de splines extruidas, y dos splines extruidas que pasan por los mismos extremos y se cruzan entre esos extremos. Se rechazan, y los sólidos se quedan como estaban; igual que una lámina muy fina entre un corte y una arista. Previo justo después de DIFERENCIA dice que no hay un conjunto de selección previo, donde AutoCAD no encuentra ninguno de los objetos borrados. No se guarda el historial del sólido (SOLIDHIST, SHOWHISTORY).
 
 [Qué hace y qué le falta, en detalle (en inglés)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#subtract--su--es-diferencia--dif--pt-br-subtrair--su--fr-soustraction--su--it-sottrai--sot--de-differenz--di--ru-вычитание--выч--pl-różnica--roz--cs-rozdíl--rz--hu-kivon--kv)
 

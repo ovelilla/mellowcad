@@ -2,7 +2,7 @@
 title: "Comando INTERSEZIONE (INTERSECT) in AutoCAD"
 description: "Come funziona INTERSEZIONE (INTERSECT, alias IT) di AutoCAD in italiano: due o più solidi 3D, o regioni in un piano, ridotti a ciò che condividono. Provalo."
 figure: "Un parallelepipedo e una sfera che lo sovrappone, intersecati: ciò che condividono è una palla con sei facce piane, vista da sud-est."
-sourceHash: "79b81ad3aca4"
+sourceHash: "33175267273b"
 ---
 
 INTERSEZIONE (INTERSECT in inglese) mantiene solo ciò che due o più solidi 3D hanno in comune, o due o più regioni in un piano, ed elimina il resto: un parallelepipedo e una sfera che lo sovrappone lasciano una palla con facce piane. Chiede oggetti fino a Invio, come fa <Command id="UNION" />, e salta ciò che non è né un solido né una regione. Come in AutoCAD 2027, un insieme selezionato prima viene scartato e richiesto di nuovo. Solidi e regioni sono calcolati separatamente, le regioni piano per piano.
@@ -11,7 +11,7 @@ L'oggetto selezionato per primo diventa il risultato, con il suo layer e il suo 
 
 ## Missing
 
-Le superfici, che qui non esistono. Un incontro che MellowCAD non sa ancora risolvere, dove AutoCAD combina i solidi: due facce curve che corrono insieme e poi si separano. Viene rifiutato con un messaggio che dice che un'operazione booleana è fallita, con i solidi lasciati com'erano; così pure una scheggia molto sottile tra un taglio e uno spigolo. Un cilindro appoggiato lungo la faccia di un parallelepipedo si unisce nel volume giusto, ma con uno spigolo e una faccia in meno di quelli di AutoCAD. Nessuna cronologia dei solidi viene conservata (SOLIDHIST, SHOWHISTORY), e quale oggetto mantengano Fence o Previous non è verificato.
+Le superfici, che qui non esistono. Incontri che MellowCAD non sa ancora risolvere, dove AutoCAD combina i solidi: due facce curve che corrono insieme e poi si separano, a meno che entrambe non siano facce laterali di spline estruse, e due spline estruse passanti per gli stessi estremi che si incrociano tra un estremo e l'altro. Vengono rifiutati con un messaggio che dice che un'operazione booleana è fallita, con i solidi lasciati com'erano; così pure una scheggia molto sottile tra un taglio e uno spigolo. Un cilindro appoggiato lungo la faccia di un parallelepipedo si unisce nel volume giusto, ma con uno spigolo e una faccia in meno di quelli di AutoCAD. Nessuna cronologia dei solidi viene conservata (SOLIDHIST, SHOWHISTORY), e quale oggetto mantengano Fence o Previous non è verificato.
 
 ## Questions
 

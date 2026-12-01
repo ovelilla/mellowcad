@@ -2,7 +2,7 @@
 title: "Příkaz SJEDNOCENÍ (UNION) v AutoCADu"
 description: "Jak v AutoCADu sjednotit 3D tělesa nebo oblasti v jedné rovině příkazem SJEDNOCENÍ (UNION, zkratka SJE), co přeskočí a proč chce dva objekty."
 figure: "Dva kvádry, které se překrývají, sjednocené příkazem SJEDNOCENÍ do jednoho tělesa: pohled od jihovýchodu, se skrytými čarami odstraněnými."
-sourceHash: "75e1ce6e0014"
+sourceHash: "964f18c5a9ad"
 ---
 
 Příkaz SJEDNOCENÍ (UNION) spojí dvě nebo více 3D těles do jednoho tělesa, nebo dvě nebo více oblastí ležících v jedné rovině do jedné oblasti: společná část se počítá jednou a hrany uvnitř zmizí. Ptá se na libovolný počet objektů a Enter je sjednotí. Jako v AutoCADu 2027 se sada vybraná předem zahodí a příkaz se zeptá znovu, a co není těleso ani oblast, se přeskočí. Tělesa a oblasti se sjednocují zvlášť: všechna tělesa do jednoho, oblasti rovinu po rovině.
@@ -11,7 +11,7 @@ Objekt vybraný jako první se stane výsledkem, se svou hladinou a barvou, a os
 
 ## Missing
 
-Povrchy, které zde nejsou. Jeden případ setkání těles, který MellowCAD zatím neumí spočítat, ačkoli AutoCAD s ním operaci provede: dvě zakřivené plochy, které nejprve splývají a pak se rozcházejí. Ten se odmítne a tělesa zůstanou beze změny; stejně tak velmi tenký pásek mezi řezem a hranou. Válec ležící podél plochy kvádru se sjednotí do správného objemu, ale s jednou hranou a jednou plochou méně než v AutoCADu. Historie těles se neuchovává (SOLIDHIST, SHOWHISTORY).
+Povrchy, které zde nejsou. Případy setkání těles, které MellowCAD zatím neumí spočítat, ačkoli AutoCAD s nimi operaci provede: dvě zakřivené plochy, které nejprve splývají a pak se rozcházejí, pokud nejsou obě bočními plochami vytažených křivek spline; dvě takové boční plochy, které k sobě přiléhají podél úseku, jenž sdílejí; a dvě vytažené křivky spline se stejnými koncovými body, které se mezi těmito body kříží. Ty se odmítnou a tělesa zůstanou beze změny; stejně tak velmi tenký pásek mezi řezem a hranou. Válec ležící podél plochy kvádru se sjednotí do správného objemu, ale s jednou hranou a jednou plochou méně než v AutoCADu. Historie těles se neuchovává (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 
