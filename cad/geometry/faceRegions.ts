@@ -1129,13 +1129,16 @@ function measuredPoints(
  * halving a piece with its peak inside, Gauss on it 1e-4 of its run short
  * (7.6e-7 of `u` over a group). At 1e-6 of a turn that bar came exact from
  * halfway (3.9e-11), but of 300 such bars 22 more were refused than from
- * the apex, none made better, in three times the time (7d-9): kept.
+ * the apex, none made better, in three times the time (7d-9): kept. A face
+ * that reaches a pole at its top too: a ball's round a cone tangent at its
+ * apex, its columns from its other pole as long as the ball, came up to
+ * 3.5e-8 off where the face inside the loop came exact (a second reading's
+ * finding, the 7d-9); from the loop's own height, exact (6e-11).
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
   if (
     region.surface.kind === "cone" ||
     region.periods.v !== null ||
-    region.top !== null ||
     region.cut
   ) {
     return null

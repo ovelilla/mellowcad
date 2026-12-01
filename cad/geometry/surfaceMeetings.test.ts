@@ -753,6 +753,37 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines big balls tangent at a cone's apex, either first, within 1e-9 (the 7d-9's second reading)", () => {
+    // WHY: their unions and differences came up to 3.5e-8 off, what they
+    // share exact: the ball's face round the cone reaches a pole of the axis
+    // it is measured about, and its columns, from that pole up to its loop,
+    // were as long as the ball (`loopReference`). The ball by the formula of
+    // the sweep above; what they share by sections, by θ round the ball.
+    for (const [r, h, rho] of [
+      [4.570197300701402, 5.328088886667974, 3.7863741003506584],
+      [2.8016509020375087, 5.5939517228351905, 3.9136781245394374],
+      [4.035129351750948, 5.605285302418052, 3.8038845981692426],
+    ] as const) {
+      const L = Math.hypot(r, h)
+      const c = { x: (rho * h) / L, y: 0, z: h - (rho * r) / L }
+      const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0)
+      const ball = sphereBrep(c, Z, X, rho)
+      const shared = ballConeShared(r, h, rho, c)
+      const vc = (Math.PI * r * r * h) / 3
+      const vb = (4 * Math.PI * rho ** 3) / 3
+      for (const [a, b, va] of [
+        [cone, ball, vc],
+        [ball, cone, vb],
+      ] as const) {
+        const measured = (op: "union" | "intersect" | "subtract") =>
+          brepVolume(brepBoolean(op, a, b)!)
+        expect(measured("intersect")).toBeCloseTo(shared, 9)
+        expect(measured("union")).toBeCloseTo(vc + vb - shared, 9)
+        expect(measured("subtract")).toBeCloseTo(va - shared, 9)
+      }
+    }
+  })
+
   it("refuses a ball a hair inside the tangent position at a cone's apex at once, either first (the 7d-8's second reading)", () => {
     // The apex 2.2e-9 inside the ball: the meeting's two branches run
     // beside each other along the ruling, the surfaces nearly tangent, in a
