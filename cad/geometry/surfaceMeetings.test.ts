@@ -552,6 +552,124 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a level bar whose side passes 3.3e-6 beside a cone's apex, either first, exact (the 7d-8's second reading)", () => {
+    // WHY: the meeting is a loop whose tip, by the apex, bends with a radius
+    // of 9.5e-7; the march, its turn per step capped even at its shortest,
+    // was lost there both ways, and the loop, open with no edge on its ends,
+    // was dropped: no intersection, the union and differences as if apart.
+    // What they share by sections across Z: the cone's disc beyond the
+    // bar's strip, two circular segments.
+    const r = 2.3226990401744843
+    const h = 8.128236649557948
+    const cy = 1.5494743855988806
+    const R = 1.549471075925976
+    const len = 4 * r + 10
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0)
+    const bar = roundBrep({ x: -len / 2, y: cy, z: h }, X, Y, R, R, len, 1)
+    const segment = (rho: number, c: number) =>
+      c >= rho
+        ? 0
+        : rho * rho * Math.acos(c / rho) - c * Math.sqrt(rho * rho - c * c)
+    const section = (z: number) => {
+      const rho = (r / h) * (h - z)
+      const w = Math.sqrt(Math.max(0, R * R - (z - h) ** 2))
+      return segment(rho, cy - w) - segment(rho, cy + w)
+    }
+    const shared =
+      adaptive(section, h - R, h - 1e-4, 1e-15) +
+      adaptive(section, h - 1e-4, h, 1e-15)
+    for (const [a, b, va] of [
+      [cone, bar, brepVolume(cone)],
+      [bar, cone, brepVolume(bar)],
+    ] as const) {
+      const measured = (op: "union" | "intersect" | "subtract") => {
+        const result = brepBoolean(op, a, b)!
+        expect(brepIsClosed(result)).toBe(true)
+        expect(eulerHolds(result)).toBe(true)
+        return brepVolume(result)
+      }
+      expect(measured("intersect")).toBeCloseTo(shared, 11)
+      expect(measured("union")).toBeCloseTo(
+        brepVolume(cone) + brepVolume(bar) - shared,
+        9
+      )
+      expect(measured("subtract")).toBeCloseTo(va - shared, 9)
+    }
+  })
+
+  it("combines a cone whose apex pokes 2.5e-6 through a level bar's side as touching there, either first", () => {
+    // The loop round the cone's tip is within ten tolerances all round, a
+    // point of contact: refused while it was a curve (no point of its
+    // patches clear of the other's boundary). What they share, 8e-18.
+    const r = 3.399558291770518
+    const h = 10.094745835289359
+    const R = 2.7028886161744596
+    const d = R - 2.503965689244785e-6
+    const beta = 1.4472041249693173
+    const len = 4 * r + 10
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0)
+    const bar = roundBrep(
+      { x: -len / 2, y: d * Math.cos(beta), z: h + d * Math.sin(beta) },
+      X,
+      Y,
+      R,
+      R,
+      len,
+      1
+    )
+    for (const [a, b] of [
+      [cone, bar],
+      [bar, cone],
+    ] as const) {
+      const union = brepBoolean("union", a, b)!
+      expect(brepIsClosed(union)).toBe(true)
+      expect(brepVolume(union)).toBeCloseTo(
+        brepVolume(cone) + brepVolume(bar),
+        9
+      )
+      expect(brepVolume(brepBoolean("subtract", a, b)!)).toBeCloseTo(
+        brepVolume(a),
+        9
+      )
+      const shared = brepBoolean("intersect", a, b)
+      expect(shared ? brepVolume(shared) : 0).toBeCloseTo(0, 12)
+    }
+  })
+
+  it("refuses a ball a hair inside the tangent position at a cone's apex at once, either first (the 7d-8's second reading)", () => {
+    // The apex 2.2e-9 inside the ball: the meeting's two branches run
+    // beside each other along the ruling, the surfaces nearly tangent, in a
+    // track of 33,664 points whose every pair of near spans was searched
+    // for a node (past 70 s; another past 14 minutes). Past
+    // `MAX_NODE_PAIRS` such pairs the surfaces are taken to touch along a
+    // curve, as past eight nodes: refused.
+    const cone = roundBrep(
+      { x: 0, y: 0, z: 0 },
+      Z,
+      X,
+      2.1637798314914107,
+      2.1637798314914107,
+      6.136570263653994,
+      0
+    )
+    const ball = sphereBrep(
+      { x: 1.812455711008722, y: 0, z: 5.4974909498913735 },
+      Z,
+      X,
+      1.9218267564894633
+    )
+    const started = performance.now()
+    for (const [a, b] of [
+      [cone, ball],
+      [ball, cone],
+    ] as const) {
+      expect(() => brepBoolean("union", a, b)).toThrow(SolidBooleanError)
+    }
+    // WHY 15 s: 1.3 s alone; under the gate's coverage with every worker
+    // busy several times that, and minutes is what it guards against.
+    expect(performance.now() - started).toBeLessThan(15_000)
+  })
+
   it("measures a meeting that runs near a ball's pole exactly (a second reading's finding)", () => {
     // The overlap by rings round the ball's axis: ∫ r · 2α(r) · 2√(25 − r²) dr.
     for (const [r, exact] of [

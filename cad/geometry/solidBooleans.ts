@@ -693,6 +693,21 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
             }
           }
         } else {
+          // WHY: an open curve is cut only between the points on it, so an
+          // end inside both faces that no edge marks would drop its stretch
+          // unasked: a march lost short of where its loop closes (a bar whose
+          // side passes 3.3e-6 beside a cone's apex, combined as if apart
+          // where they share 0.0044) is refused instead.
+          for (const t of [trace.t0, trace.t1]) {
+            const end = trace.point(t)
+            if (at.some((x) => length3(sub3(trace.point(x), end)) <= tolerance))
+              continue
+            if (
+              facePlace(a, f, end, tolerance) !== "outside" &&
+              facePlace(b, g, end, tolerance) !== "outside"
+            )
+              throw new SolidBooleanError("unsupported")
+          }
           const sorted = [...new Set(at)].sort((x, y) => x - y)
           stretches = []
           for (let i = 1; i < sorted.length; i++) {

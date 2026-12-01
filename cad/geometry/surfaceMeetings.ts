@@ -59,6 +59,15 @@ const SEED_STEPS = 40
 /** The largest turn of the tangent over one step, in radians. */
 const MAX_TURN = 0.12
 
+/**
+ * The largest turn over the shortest step, where the curve bends tighter
+ * than the tolerance. WHY: a bar whose side passes 3.3e-6 beside a cone's
+ * apex meets it in a loop whose tip there bends with a radius of 9.5e-7
+ * (the cone's slope squared times the tip's depth); a quarter of the
+ * tolerance turns 0.26 there, and the march was lost both ways.
+ */
+const MAX_TIGHT_TURN = 0.6
+
 /** Points one curve may take before the march is given up. */
 const MAX_MARCH_POINTS = 20000
 
@@ -833,7 +842,7 @@ function march(
         ) {
           const tq = dot3(tq0, t) < 0 ? scale3(tq0, -1) : tq0
           const turn = Math.acos(Math.min(1, Math.max(-1, dot3(tq, t))))
-          if (turn <= MAX_TURN) {
+          if (turn <= (h / 2 < hMin ? MAX_TIGHT_TURN : MAX_TURN)) {
             next = { q, tq }
             if (turn < MAX_TURN / 3) h = Math.min(hMax, h * 1.5)
             break
@@ -928,6 +937,14 @@ function refined(
     if (!split) return { points, tangents, closed: track.closed }
   }
   return { points, tangents, closed: track.closed }
+}
+
+/** The widest a loop may be, as tolerances, and be a point of contact. */
+const SPECK = 10
+
+/** The largest distance from the first point to another. */
+function spread(points: readonly Vec3[]): number {
+  return Math.max(...points.map((p) => length3(sub3(p, points[0]))))
 }
 
 /** How far `p` lies from the track's polyline. */
@@ -1148,6 +1165,13 @@ export function marchedMeeting(
   const fine: Track[] = []
   for (const track of tracks) {
     if (track.points.length < 2) continue
+    // A loop within a few tolerances all round is a point of contact, no
+    // curve. WHY: once the march went round a bend tighter than the
+    // tolerance, the loop round a cone's tip poking 2.5e-6 through a bar's
+    // side closed, and its patches, no point of them clear of the other
+    // solid's boundary, were refused; lost, it had left the tip whole, a
+    // volume of 1e-17.
+    if (track.closed && spread(track.points) <= SPECK * tolerance) continue
     // A region in a plane is measured on the spline itself (a solid's face
     // is not: `planeMeetingNodes`).
     const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
@@ -1356,6 +1380,17 @@ const NODE_REACH = 0.5
 /** Nodes of one meeting past which its surfaces are taken to touch along a curve. */
 const MAX_NODES = 8
 
+/**
+ * Pairs of spans of a meeting near each other, the normals nearly parallel
+ * there, past which its surfaces are taken to touch along a curve, as past
+ * {@link MAX_NODES}. WHY: a ball a hair inside the tangent position at a
+ * cone's apex (2.2e-9) meets it in two branches beside each other along a
+ * ruling, a track of 33,664 points whose every near pair was searched for a
+ * node: past 70 s, and another past 14 minutes. Those combined in sweeps of
+ * such balls asked 410 at most, two of them some 1,600.
+ */
+const MAX_NODE_PAIRS = 2000
+
 /** How far from parallel, as the sine of their angle, the normals beside a node may be. */
 const NODE_APART = 0.5
 
@@ -1465,6 +1500,7 @@ function withNodes(
   tolerance: number
 ): Track[] | null {
   type Hit = { track: number; span: number; s: number }
+  let asked = 0
   const found: { point: Vec3; hits: Hit[] }[] = []
   const span = (t: Track, i: number, s: number) =>
     spanAt(t.points[i], t.tangents[i], t.points[i + 1], t.tangents[i + 1], s)
@@ -1556,6 +1592,7 @@ function withNodes(
       }
       if (apart(scale3(add3(a0, a1), 0.5)) && apart(scale3(add3(b0, b1), 0.5)))
         continue
+      if (++asked > MAX_NODE_PAIRS) return null
       let best = { s: 0, r: 0, gap: Infinity }
       for (let m = 0; m <= NODE_SAMPLES; m++) {
         for (let n = 0; n <= NODE_SAMPLES; n++) {
