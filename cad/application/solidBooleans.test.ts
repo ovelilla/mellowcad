@@ -372,17 +372,41 @@ describe("INTERSECT and SUBTRACT of solids", () => {
     }
   })
 
-  it("leaves the solids when it cannot combine them (a ball tangent at a cone's apex to a ruling)", () => {
+  it("leaves the solids when it cannot combine them (a cylinder whose top lies a hair above a box's)", () => {
     const cad = console()
-    // WHY this pair: they touch along the cone's ruling from the apex, which
-    // the kernel refuses (modify.md, UNION's Missing). Through a ball's poles
-    // it once refused, the 7d-3 combines (ssi/i36).
-    answer(cad, "CONE", "0,0,0", "5", "10")
-    answer(cad, "SPHERE", "2,0,9", "2.2360679774997898")
+    // WHY this pair: two faces within ten times the tolerance of each other,
+    // which the kernel refuses (modify.md, UNION's Missing). A ball tangent
+    // at a cone's apex to a ruling, refused until the 7d-7, is combined
+    // (below).
+    answer(cad, "BOX", "0,0,0", "10,10", "10")
+    answer(cad, "CYLINDER", "5,5,0", "5", "10.00001")
     expect(written(cad, "UNION", "ALL", "").at(-1)).toBe(
       "1 boolean operation(s) failed."
     )
     expect(solids(cad)).toHaveLength(2)
+  })
+
+  it("combines a ball tangent at a cone's apex to a ruling (ssi/i52–i55)", () => {
+    // MASSPROP 306.1182, 2.5133 and 259.2861: the cone's 250π/3 and the
+    // ball's 4π5^(3/2)/3, what they share 0.8π exactly.
+    const shared = 0.8 * Math.PI
+    const cone = (250 * Math.PI) / 3
+    const ball = (4 * Math.PI * 5 ** 1.5) / 3
+    for (const [run, exact] of [
+      [["UNION", "ALL", ""], cone + ball - shared],
+      [["INTERSECT", "ALL", ""], shared],
+      // The cone by its base's rim, the ball by its outline's far side.
+      [["SUBTRACT", "-5,0", "", "2,2.2360679774997898", ""], cone - shared],
+    ] as const) {
+      const cad = console()
+      answer(cad, "CONE", "0,0,0", "5", "10")
+      answer(cad, "SPHERE", "2,0,9", "2.2360679774997898")
+      answer(cad, ...run)
+      const [joined] = solids(cad)
+      expect(solids(cad)).toHaveLength(1)
+      expect(brepIsClosed(joined.brep)).toBe(true)
+      expect(brepVolume(joined.brep)).toBeCloseTo(exact, 9)
+    }
   })
 
   it("unites a cylinder tangent to a box's sides along its top edges (union/s04, ssi/i32)", () => {

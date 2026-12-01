@@ -872,7 +872,7 @@ export function faceRegion(brep: Brep, face: BrepFace): FaceRegion | null {
   const hi = Math.max(domain.v[0], domain.v[1])
   let region: FaceRegion
   if (closedBothWays) {
-    region = cutRegion(s, domain, sense, periods, loops)
+    region = cutRegion(brep, face, s, domain, sense, periods, loops)
   } else {
     const poles = facePoles(s, domain, periods)
     const poleLo = poles.includes(lo)
@@ -932,6 +932,8 @@ function withoutSeams(face: BrepFace): BrepFace {
  * area (a doughnut's face, which no loop bounds).
  */
 function cutRegion(
+  brep: Brep,
+  face: BrepFace,
   s: Curved,
   domain: FaceDomain,
   sense: 1 | -1,
@@ -969,7 +971,13 @@ function cutRegion(
   for (const loop of loops) {
     for (const c of loop.runs) {
       if (c.kind === "pole" || c.iso === "v") continue
-      for (const x of cutCrossings(s, c, cut, P)) {
+      for (const x of cutCrossings(
+        s,
+        c,
+        cut,
+        P,
+        measuredPoints(brep, face, s, c)
+      )) {
         crossings.push({ u: x.u, down: sense * x.dv < 0 })
       }
     }
@@ -1005,12 +1013,21 @@ function cutRegion(
 /** Bisections that pin where a coedge crosses a line of its face's parameters. */
 const CROSSING_STEPS = 60
 
-/** Where a coedge crosses `v ≡ cut`: the edge's parameter, `u` there and which way `v` runs. */
+/**
+ * Where a coedge crosses `v ≡ cut`: the edge's parameter, `u` there and
+ * which way `v` runs. A marched edge's crossing is its meeting's, as
+ * {@link meetingNodes} measures it from there (`pointAt`). WHY: found on its
+ * spline, a quarter of the tolerance off the meeting, the cut's runs and the
+ * edge's own measure parted by that much times a whole column round the
+ * tube: a sweep's torus round a corner 2.6e-7 off its volume, and a box
+ * taking that corner away 1e-6 off vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B).
+ */
 function cutCrossings(
   s: Curved,
   c: EdgeRun,
   cut: number,
-  P: number
+  P: number,
+  pointAt: (t: number) => Vec3 = (t) => c.trace.point(t)
 ): { t: number; u: number; dv: number }[] {
   const out: { t: number; u: number; dv: number }[] = []
   const band = (v: number) => Math.floor((v - cut) / P)
@@ -1024,7 +1041,7 @@ function cutCrossings(
     let near: UV = a
     for (let step = 0; step < CROSSING_STEPS; step++) {
       const m = (lo + hi) / 2
-      const uv = surfaceParams(s, c.trace.point(m), near)
+      const uv = surfaceParams(s, pointAt(m), near)
       if ((uv.v - level) * (a.v - level) > 0) {
         lo = m
         near = uv
@@ -1033,11 +1050,27 @@ function cutCrossings(
     const t = (lo + hi) / 2
     out.push({
       t,
-      u: surfaceParams(s, c.trace.point(t), near).u,
+      u: surfaceParams(s, pointAt(t), near).u,
       dv: b.v - a.v,
     })
   }
   return out
+}
+
+/** A coedge's points as its face measures them: on the meeting with the face across a marched edge, else on its curve. */
+function measuredPoints(
+  brep: Brep,
+  face: BrepFace,
+  s: Curved,
+  c: EdgeRun
+): (t: number) => Vec3 {
+  const edge = brep.edges[c.edge]
+  const other =
+    edge.curve.kind === "spline" ? meetingSurface(brep, face, c.edge) : null
+  if (!other) return (t) => c.trace.point(t)
+  // Each point's parameters start the next one's search, as along the edge.
+  const hint: { a?: UV; b?: UV } = {}
+  return (t) => meetingPoint(brep, edge, c.trace, s, other, t, hint)
 }
 
 /**
@@ -1304,9 +1337,13 @@ function faceSamplesNow(
       }
       const stops = [c.from]
       if (cut) {
-        const ts = cutCrossings(s, c, cut.v, periods.v as number).map(
-          (x) => x.t
-        )
+        const ts = cutCrossings(
+          s,
+          c,
+          cut.v,
+          periods.v as number,
+          measuredPoints(brep, face, s, c)
+        ).map((x) => x.t)
         stops.push(...(c.to > c.from ? ts : ts.reverse()))
       }
       stops.push(c.to)

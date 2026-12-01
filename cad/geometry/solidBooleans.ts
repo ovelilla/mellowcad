@@ -55,7 +55,12 @@ import {
   spaceTrace,
   surfacesMeet,
 } from "./intersections"
-import { curveSurfaceHits, sameSurface, surfaceLevel } from "./surfaces"
+import {
+  curveSurfaceHits,
+  onThree,
+  sameSurface,
+  surfaceLevel,
+} from "./surfaces"
 import {
   Box3,
   Brep,
@@ -203,6 +208,21 @@ function piecesOf(
   const out: [number, number][] = []
   for (let i = 1; i < stops.length; i++) out.push([stops[i - 1], stops[i]])
   return out
+}
+
+/** The two surfaces an edge's faces meet along, null where it has not two or they are one. */
+function edgeSurfaces(
+  brep: Brep,
+  edge: number
+): [BrepSurface, BrepSurface] | null {
+  const found = brep.faces.filter((f) =>
+    f.loops.some((loop) => loop.some((c) => c.edge === edge))
+  )
+  if (found.length !== 2) return null
+  const [f, g] = found
+  return sameSurface(f.surface, g.surface, MODEL_TOLERANCE)
+    ? null
+    : [f.surface, g.surface]
 }
 
 /** The curve of an edge's stretch from `a` to `b` of its own parameter. */
@@ -428,6 +448,14 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
       const trace = edgeTrace(brep, edge)
       const box = traceBoxOf(trace)
       const cuts: number[] = []
+      // WHY: a marched edge's spline lies up to its fit (a quarter of the
+      // tolerance) off its two surfaces' meeting, and a face crossing it
+      // there left the vertex that far off the point the three share: the
+      // faces measured round it, on the meeting itself, came 3e-9 off their
+      // flux, and a box at a sweep's corner 1e-6 off vol(A ∪ B) = vol(A) +
+      // vol(B) − vol(A ∩ B). The crossing is that point, found anew.
+      const meets = edge.curve.kind === "spline" ? edgeSurfaces(brep, e) : null
+      const crossings = new Map<number, Vec3>()
       other.faces.forEach((g, gi) => {
         if (!boxesOverlap(box, boxes[1 - x][gi], tolerance)) return
         const rulings = partners(x, e, gi)
@@ -470,7 +498,12 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         }
         for (const t of hits) {
           const p = trace.point(t)
-          if (facePlace(other, g, p, tolerance) !== "outside") cuts.push(t)
+          if (facePlace(other, g, p, tolerance) === "outside") continue
+          cuts.push(t)
+          if (meets) {
+            const q = onThree([...meets, g.surface], p, tolerance)
+            if (q) crossings.set(t, q)
+          }
         }
       })
       for (const q of other.vertices) {
@@ -487,13 +520,24 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         closed,
         tolerance
       )
+      // The crossing found anew only where it keeps clear of the stops
+      // beside it, as `piecesOf` kept its point: within the tolerance of one
+      // it would be that vertex, a piece from it back to it.
+      const stops = [stretches[0][0], ...stretches.map(([, s]) => s)]
+      const placed = (k: number): Vec3 => {
+        const t = stops[k]
+        const q = crossings.get(t)
+        if (!q) return trace.point(t)
+        const clear = [stops[k - 1], stops[k + 1]].every(
+          (s) => length3(sub3(q, trace.point(s))) > tolerance
+        )
+        return clear ? q : trace.point(t)
+      }
       edgePieces[x][e] = stretches.map(([s0, s1], i) => {
         const first = i === 0
         const last = i === stretches.length - 1
-        const start = first
-          ? vertexIds[x][edge.start]
-          : pool.add(trace.point(s0))
-        const end = last ? vertexIds[x][edge.end] : pool.add(trace.point(s1))
+        const start = first ? vertexIds[x][edge.start] : pool.add(placed(i))
+        const end = last ? vertexIds[x][edge.end] : pool.add(placed(i + 1))
         return pieceUse(
           start,
           end,

@@ -382,17 +382,35 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
-  it("refuses a ball tangent at a cone's apex to one of its rulings, at once (a second reading's finding)", () => {
-    // Nodes all along the two branches leaving the apex: hundreds of
-    // pieces, minutes; AutoCAD's own answer unprobed.
+  it("combines a ball tangent at a cone's apex to one of its rulings, either first, exact (ssi/i52–i55)", () => {
+    // MASSPROP 2.5133, 0.8π exactly, what they share; the union and the
+    // cone less the ball, 306.1182 and 259.2861, ACIS's 1e-3 off. WHY:
+    // refused before, the meeting's loop crossing itself where the surfaces
+    // touch at the apex, a pass through that node either side of the loop's
+    // start put there twice (a loop of no size), and first, nodes all along
+    // the two branches leaving the apex (minutes).
     const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
     const ball = sphereBrep({ x: 2, y: 0, z: 9 }, Z, X, Math.sqrt(5))
+    const shared = 0.8 * Math.PI
+    const vc = (250 * Math.PI) / 3
+    const vb = (4 * Math.PI * 5 ** 1.5) / 3
     const started = performance.now()
-    expect(() => brepBoolean("intersect", cone, ball)).toThrow(
-      SolidBooleanError
-    )
-    // WHY 15 s: 0.9 s alone, past 5 s twice under the gate's coverage with
-    // every worker busy (6.5 s and 5.1 s); minutes is what it guards against.
+    for (const [a, b, va] of [
+      [cone, ball, vc],
+      [ball, cone, vb],
+    ] as const) {
+      const measured = (op: "union" | "intersect" | "subtract") => {
+        const r = brepBoolean(op, a, b)!
+        expect(brepIsClosed(r)).toBe(true)
+        expect(eulerHolds(r)).toBe(true)
+        return brepVolume(r)
+      }
+      expect(measured("intersect")).toBeCloseTo(shared, 9)
+      expect(measured("union")).toBeCloseTo(vc + vb - shared, 9)
+      expect(measured("subtract")).toBeCloseTo(va - shared, 9)
+    }
+    // WHY 15 s: 0.6 s alone; under the gate's coverage with every worker
+    // busy several times that, and minutes is what it guards against.
     expect(performance.now() - started).toBeLessThan(15_000)
   })
 

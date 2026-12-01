@@ -63,9 +63,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * loop marched again from its flattest point (2026-11-30), to 552 KB for
  * SWEEP's square profile on a corner's inside beside an arc (2026-11-30), to
  * 553 KB for two extruded splines' faces lying on each other along a shared
- * stretch (2026-11-30).
+ * stretch (2026-11-30), to 554 KB for the point a face's cut shares with a
+ * marched edge, the cut round a torus' tube crossed on the meetings and the
+ * point where two surfaces touch (2026-12-01).
  */
-const ENGINE_MAX_GZIP_BYTES = 553 * KB
+const ENGINE_MAX_GZIP_BYTES = 554 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

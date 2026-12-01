@@ -1365,6 +1365,90 @@ const NODE_LOBE = 10
 /** How nearly parallel, as the sine of their angle, the normals are at a node. */
 const NODE_TOUCH = 0.05
 
+/** Newton steps onto the point where two surfaces touch. */
+const TOUCH_STEPS = 24
+
+/**
+ * The point near `seed` where both surfaces pass and their normals run
+ * along each other: on the first, the second's normal with no part along
+ * it. Newton, its Jacobian by differences; null where it does not settle
+ * on both as near as a node's passes are matched (surfaces nearly tangent that cross,
+ * or touch along a curve). WHY not any point on both: round a node the
+ * surfaces part as the square of the distance, within the tolerance over
+ * 4e-5 of it, and a march's point there, on both to 1e-9, lay 1.2e-6 off
+ * the node, past the tolerance from the vertex the faces' edges make there
+ * (a circle of 1.6955734 swept by an arc with corners: refused).
+ */
+function touchPoint(
+  la: Level,
+  lb: Level,
+  seed: Vec3,
+  tolerance: number
+): Vec3 | null {
+  const n0 = normalize3(la(seed).gradient)
+  const m0 = normalize3(lb(seed).gradient)
+  if (!n0 || !m0) return null
+  const sign = dot3(n0, m0) < 0 ? -1 : 1
+  // The tangent plane's frame, from the axis least along the normal.
+  const axes = [
+    { x: 1, y: 0, z: 0 },
+    { x: 0, y: 1, z: 0 },
+    { x: 0, y: 0, z: 1 },
+  ]
+  const e = axes.reduce((best, ax) =>
+    Math.abs(dot3(ax, n0)) < Math.abs(dot3(best, n0)) ? ax : best
+  )
+  const residual = (p: Vec3): [number, number, number] | null => {
+    const ga = la(p)
+    const n = normalize3(ga.gradient)
+    const m = normalize3(lb(p).gradient)
+    if (!n || !m) return null
+    const t1 = normalize3(cross3(n, e))
+    if (!t1) return null
+    const t2 = cross3(n, t1)
+    const gap = sub3(n, scale3(m, sign))
+    return [ga.value, dot3(t1, gap), dot3(t2, gap)]
+  }
+  const h = 1e-6 * Math.max(1, length3(seed))
+  let p = seed
+  for (let step = 0; step < TOUCH_STEPS; step++) {
+    const r = residual(p)
+    if (!r) return null
+    const cols: Vec3[] = []
+    for (const ax of axes) {
+      const plus = residual(add3(p, scale3(ax, h)))
+      const minus = residual(sub3(p, scale3(ax, h)))
+      if (!plus || !minus) return null
+      cols.push({
+        x: (plus[0] - minus[0]) / (2 * h),
+        y: (plus[1] - minus[1]) / (2 * h),
+        z: (plus[2] - minus[2]) / (2 * h),
+      })
+    }
+    // Rows of J: each residual's gradient; J δ = r by Cramer's rule.
+    const rows: Vec3[] = [0, 1, 2].map((i) => {
+      const pick = (c: Vec3) => (i === 0 ? c.x : i === 1 ? c.y : c.z)
+      return { x: pick(cols[0]), y: pick(cols[1]), z: pick(cols[2]) }
+    })
+    const c0 = cross3(rows[1], rows[2])
+    const det = dot3(rows[0], c0)
+    if (!(Math.abs(det) > 0)) return null
+    const c1 = cross3(rows[2], rows[0])
+    const c2 = cross3(rows[0], rows[1])
+    const delta = scale3(
+      add3(add3(scale3(c0, r[0]), scale3(c1, r[1])), scale3(c2, r[2])),
+      1 / det
+    )
+    p = sub3(p, delta)
+    if (!Number.isFinite(p.x + p.y + p.z)) return null
+    if (length3(delta) <= 1e-15 * Math.max(1, length3(p))) break
+  }
+  if (length3(sub3(p, seed)) > 100 * tolerance) return null
+  if (Math.abs(la(p).value) > tolerance * 1e-3) return null
+  if (Math.abs(lb(p).value) > tolerance * 1e-3) return null
+  return p
+}
+
 /**
  * Where the meeting crosses itself — at a point where the surfaces touch,
  * two branches through it (two cylinders tangent inside, ssi/i26: a figure
@@ -1524,10 +1608,53 @@ function withNodes(
   const inserts = tracks.map(
     () => [] as { span: number; s: number; point: Vec3 }[]
   )
+  const spanLength = (h: Hit) =>
+    length3(
+      sub3(tracks[h.track].points[h.span + 1], tracks[h.track].points[h.span])
+    )
+  const endOf = (h: Hit) =>
+    h.s <= 1e-9 ? h.span : h.s >= 1 - 1e-9 ? h.span + 1 : null
   for (const node of found) {
-    const point = ontoBothWith(la, lb, node.point, tolerance) ?? node.point
-    for (const h of node.hits) {
-      const end = h.s <= 1e-9 ? h.span : h.s >= 1 - 1e-9 ? h.span + 1 : null
+    const point =
+      touchPoint(la, lb, node.point, tolerance) ??
+      ontoBothWith(la, lb, node.point, tolerance) ??
+      node.point
+    // One pass through the node, found from two pairs of spans either side
+    // of a point of it, is one: put there twice, it cut a loop of no size
+    // out of the curve at the node.
+    const passes: Hit[][] = []
+    const byPlace = [...node.hits].sort(
+      (p, q) => p.track - q.track || p.span - q.span || p.s - q.s
+    )
+    const place = (h: Hit) => along[h.track][h.span] + h.s * spanLength(h)
+    const near = (a: Hit, b: Hit) => {
+      const reach = NODE_LOBE * Math.max(spanLength(a), spanLength(b))
+      let apart = Math.abs(place(b) - place(a))
+      // Round a closed track a pass may straddle its start.
+      const round = along[a.track][along[a.track].length - 1]
+      if (tracks[a.track].closed) apart = Math.min(apart, round - apart)
+      return apart <= Math.max(reach, 100 * tolerance)
+    }
+    for (const h of byPlace) {
+      const last = passes[passes.length - 1]?.at(-1)
+      if (last && last.track === h.track && near(last, h)) {
+        passes[passes.length - 1].push(h)
+      } else passes.push([h])
+    }
+    // A closed track's first pass and its last, either side of its start.
+    for (let k = passes.length - 1; k > 0; k--) {
+      const h = passes[k][0]
+      if (!tracks[h.track].closed) continue
+      const head = passes.findIndex((x) => x[0].track === h.track)
+      const isLast =
+        k + 1 === passes.length || passes[k + 1][0].track !== h.track
+      if (head < k && isLast && near(passes[head][0], passes[k].at(-1)!)) {
+        passes[head].push(...passes.splice(k, 1)[0])
+      }
+    }
+    for (const pass of passes) {
+      const h = pass.find((x) => endOf(x) !== null) ?? pass[0]
+      const end = endOf(h)
       if (end !== null) {
         moved[h.track].set(end, point)
         continue

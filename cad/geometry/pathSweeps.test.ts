@@ -698,9 +698,56 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     const brep = swept(circle(2), p(0, 0), ELL)!
     expect(brepIsClosed(brep)).toBe(true)
     expect(eulerHolds(brep)).toBe(true)
-    // MASSPROP's 897.7274, by an integral of its own.
+    // MASSPROP's 897.7274, by an integral of its own; the torus' face, round
+    // its tube both ways, cut where the marched edges' meetings cross its
+    // cut (2.6e-7 off where their splines did).
     expect(onPath(2)).toBeCloseTo(897.7274121, 7)
-    expect(brepVolume(brep)).toBeCloseTo(onPath(2), 6)
+    expect(brepVolume(brep)).toBeCloseTo(onPath(2), 8)
+  })
+
+  it("sweeps a circle by such an arc where its march meets the touching point twice (the gate's seed 158228354)", () => {
+    // The leg's cylinder and the arc's torus touch at the circle's top and
+    // bottom: a node 1.2e-6 off where both marches passed, and put there
+    // twice, refused it.
+    const r = 1.6955734252929688
+    const brep = swept(circle(r), p(0, 0), ELL)!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(eulerHolds(brep)).toBe(true)
+    expect(brepVolume(brep) / onPath(r)).toBeCloseTo(1, 10)
+  })
+
+  it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B) for the boxes the gate found at such a corner", () => {
+    // A box's face crossing the torus' marched edge with the leg's cylinder:
+    // the vertex was left on its spline, 2e-7 off the point the three share.
+    const tube = swept(circle(2), p(0, 0), ELL)!
+    const vt = brepVolume(tube)
+    for (const [x, y, z, size] of [
+      [
+        38.30974197387695, 1.6706218719482422, -2.5319671630859375,
+        2.855020046234131,
+      ],
+      [
+        35.36137771606445, 1.6660728454589844, -2.999950408935547,
+        5.016612529754639,
+      ],
+    ]) {
+      const box = boxBrep(
+        p(x, y, z),
+        p(size, 0, 0),
+        p(0, size, 0),
+        p(0, 0, size)
+      )
+      const [u, i, d] = (["union", "intersect", "subtract"] as const).map(
+        (op) => {
+          const r = brepBoolean(op, tube, box)!
+          expect(brepIsClosed(r)).toBe(true)
+          expect(eulerHolds(r)).toBe(true)
+          return brepVolume(r)
+        }
+      )
+      expect(u).toBeCloseTo(vt + size ** 3 - i, 8)
+      expect(d).toBeCloseTo(vt - i, 8)
+    }
   })
 
   it("holds a curved profile's corners beside an arc, on the path or off it, closed, Euler's and exact", () => {
@@ -712,9 +759,10 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
           const brep = swept(circle(r), p(d, 0), ELL)!
           expect(brepIsClosed(brep)).toBe(true)
           expect(eulerHolds(brep)).toBe(true)
-          // Within a few parts in 10⁸: the corners' marched meetings, 40 off the origin.
+          // Within 5e-9: the worst of 1,000 swept, 5.6e-10 (2.3e-9 before
+          // the marched edges crossed the torus' cut on their meetings).
           const exact = d === 0 ? onPath(r) : offPath(r, d)
-          expect(brepVolume(brep) / exact).toBeCloseTo(1, 7)
+          expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(5e-9)
         }),
         { numRuns: 6 }
       )
@@ -759,9 +807,11 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
               return
             }
             made++
+            // Within 5e-9: the worst of 1,300 swept, 7.9e-10 (7.9e-7 before
+            // a face crossing a marched edge was put where the three meet).
             const vt = brepVolume(tube)
-            expect(u).toBeCloseTo(vt + size ** 3 - i, 6)
-            expect(d).toBeCloseTo(vt - i, 6)
+            expect(u).toBeCloseTo(vt + size ** 3 - i, 8)
+            expect(d).toBeCloseTo(vt - i, 8)
           }
         ),
         { numRuns: 4 }

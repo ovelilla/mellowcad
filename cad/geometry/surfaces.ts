@@ -352,6 +352,51 @@ export function curveSurfaceHits(
 const GOLDEN = (1 + Math.sqrt(5)) / 2
 
 /**
+ * The point the three surfaces share near `seed`, by Newton on their
+ * levels; null where two of them meet too nearly tangent there, or it does
+ * not settle within `reach` of the seed.
+ */
+export function onThree(
+  surfaces: readonly [BrepSurface, BrepSurface, BrepSurface],
+  seed: Vec3,
+  reach: number
+): Vec3 | null {
+  let p = seed
+  const near: (UV | undefined)[] = [undefined, undefined, undefined]
+  for (let step = 0; step < RELAX_STEPS; step++) {
+    const levels = surfaces.map((s, i) => surfaceLevel(s, p, near[i]))
+    levels.forEach((l, i) => (near[i] = l.uv))
+    const [g0, g1, g2] = levels.map((l) => normalize3(l.gradient))
+    if (!g0 || !g1 || !g2) return null
+    const rows = levels.map((l) => l.gradient)
+    const det = dot3(rows[0], cross3(rows[1], rows[2]))
+    // Two of them tangent there: the point slides along their touch.
+    if (!(Math.abs(dot3(g0, cross3(g1, g2))) > 1e-6)) return null
+    const c0 = cross3(rows[1], rows[2])
+    const c1 = cross3(rows[2], rows[0])
+    const c2 = cross3(rows[0], rows[1])
+    const delta = scale3(
+      add3(
+        add3(scale3(c0, levels[0].value), scale3(c1, levels[1].value)),
+        scale3(c2, levels[2].value)
+      ),
+      1 / det
+    )
+    p = sub3(p, delta)
+    if (!Number.isFinite(p.x + p.y + p.z)) return null
+    if (length3(delta) <= 1e-15 * Math.max(1, length3(p))) break
+  }
+  if (!(length3(sub3(p, seed)) <= reach)) return null
+  // Settled on all three, not left bouncing where a level's value and its
+  // gradient disagree (past a swept face's ends).
+  return surfaces.every(
+    (s, i) => Math.abs(surfaceLevel(s, p, near[i]).value) <= reach * 1e-3
+  )
+    ? p
+    : null
+}
+
+/**
  * The point on both surfaces nearest `seed`, where `along · p = sigma`
  * holds too: Newton on the two levels and that plane, which pins a point of
  * their intersection curve by a coordinate along it. Null where the
