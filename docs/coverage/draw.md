@@ -2425,8 +2425,11 @@ that turns a corner inside (a CV spline of degree 1, a knot repeated as often as
 closed one's seam (each **unverified** in AutoCAD); a profile that at some height along a corner
 beside an arc reaches the turn's inside without reaching the path — wholly on the inside but with a
 spline in it (a SPLINE or JOIN's circle: its walls' meetings with the trimming cylinder take 10 s and
-more, and some are refused), a ring —, and about 1 in 10 circles wholly on the inside of a corner
-between two arcs (the union of the two trimmed pieces), each
+more, and some are refused), a ring —, and between two arcs about 1 in 10 circles wholly on the
+inside (the union of the two trimmed pieces), a corner sharper than some 145° where the ellipse's
+stretch ends short of what a piece loses, and two arcs whose offsets cross again within both, the
+pieces overlapping (AutoCAD unprobed): of 600 random corners 461 made, each within 1.2e-10 of its
+integral, 139 refused; each
 refused with `Unable to sweep 1 selected objects.`, as AutoCAD refuses what it cannot sweep; some
 boxes with faces both in the plane where such a corner's torus and cylinder meet tangent and in the
 path's own (s64's with one at 39.25, 0, 0), which the booleans refuse (`1 boolean operation(s)

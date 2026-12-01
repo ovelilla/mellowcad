@@ -619,11 +619,14 @@ function followed(
     period !== null && Math.abs(uv.u - uv0.u) > FOLLOW_SHARE * period
   // Off the edge's point, halved only where a search from afar finds it on
   // the face: a point the face does not pass through (a revolution's axis
-  // beside a cylinder) is no branch taken wrong.
+  // beside a cylinder) is no branch taken wrong; nor from a start off the
+  // face itself, which no nearer start mends (each later sample would pay
+  // the whole tree of halvings: a second reading's finding).
   if (
     !jumps &&
     (depth >= FOLLOW_OFF_HALVINGS ||
       onFace(s, uv, q) ||
+      !onFace(s, uv0, trace.point(t0)) ||
       !onFace(s, surfaceParams(s, q), q))
   ) {
     return uv
@@ -1114,10 +1117,18 @@ function measuredPoints(
  * pole every run along it adds a column of nought, so what was wrong there
  * showed only from halfway (an extruded side's edge read on the wrong branch
  * of its profile, {@link onFace}; a marched edge turning round a cone's apex
- * within a span, {@link meetingNodes}).
+ * within a span, {@link meetingNodes}). WHY not a cone's, still: a bar whose
+ * side runs 1e-4 past the axis takes the apex away, and the loop left round
+ * it, from halfway, came 1.06e-7 off (2e-12 from the apex; the gate's seed,
+ * 7d-7); why, not found.
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
-  if (region.periods.v !== null || region.top !== null || region.cut) {
+  if (
+    region.surface.kind === "cone" ||
+    region.periods.v !== null ||
+    region.top !== null ||
+    region.cut
+  ) {
     return null
   }
   if (loop.winding.u !== 0 && region.periods.u === null) return null

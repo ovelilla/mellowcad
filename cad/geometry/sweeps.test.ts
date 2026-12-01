@@ -2,6 +2,7 @@ import fc from "fast-check"
 import { describe, expect, it } from "vitest"
 
 import { sweep } from "../../test/arbitraries"
+import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
 import { Vec3, dot3, length3, scale3, sub3 } from "./Vec3"
 import { domainSamples, turnIsolines } from "./faceDomains"
 import { brepBoolean } from "./solidBooleans"
@@ -717,36 +718,44 @@ describe("swept solids, any", () => {
   }, 30_000)
 
   it("box their every point", () => {
-    fc.assert(
-      fc.property(sweep, (s) => {
-        const box = brepBox(s.brep)!
-        const pad =
-          1e-6 *
-          Math.max(
-            1,
-            ...[box.min, box.max].flatMap((p) => [
-              Math.abs(p.x),
-              Math.abs(p.y),
-              Math.abs(p.z),
-            ])
-          )
-        for (const face of s.brep.faces) {
-          if (!face.domain || face.surface.kind === "plane") continue
-          for (const { p } of domainSamples(face.surface, face.domain, false)) {
-            expect(p.x).toBeGreaterThanOrEqual(box.min.x - pad)
-            expect(p.x).toBeLessThanOrEqual(box.max.x + pad)
-            expect(p.y).toBeGreaterThanOrEqual(box.min.y - pad)
-            expect(p.y).toBeLessThanOrEqual(box.max.y + pad)
-            expect(p.z).toBeGreaterThanOrEqual(box.min.z - pad)
-            expect(p.z).toBeLessThanOrEqual(box.max.z + pad)
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(sweep, (s) => {
+          const box = brepBox(s.brep)!
+          const pad =
+            1e-6 *
+            Math.max(
+              1,
+              ...[box.min, box.max].flatMap((p) => [
+                Math.abs(p.x),
+                Math.abs(p.y),
+                Math.abs(p.z),
+              ])
+            )
+          for (const face of s.brep.faces) {
+            if (!face.domain || face.surface.kind === "plane") continue
+            for (const { p } of domainSamples(
+              face.surface,
+              face.domain,
+              false
+            )) {
+              expect(p.x).toBeGreaterThanOrEqual(box.min.x - pad)
+              expect(p.x).toBeLessThanOrEqual(box.max.x + pad)
+              expect(p.y).toBeGreaterThanOrEqual(box.min.y - pad)
+              expect(p.y).toBeLessThanOrEqual(box.max.y + pad)
+              expect(p.z).toBeGreaterThanOrEqual(box.min.z - pad)
+              expect(p.z).toBeLessThanOrEqual(box.max.z + pad)
+            }
           }
-        }
-      }),
-      // 2.5 to 6.2 s alone with coverage at 40 runs (1/11/2026), over the
-      // 10 s limit with the whole suite beside it: half as many keep it under.
-      { numRuns: 20 }
+        }),
+        // 2.5 to 6.2 s alone with coverage at 40 runs (1/11/2026), over the
+        // 10 s limit with the whole suite beside it: half as many kept it under
+        // until a loaded gate interrupted it past 10 s again (seed 611935106,
+        // 2.6 s alone): every run sweeps a solid, under the limit of their own.
+        { numRuns: 20 }
+      )
     )
-  }, 30_000)
+  }, 90_000)
 })
 
 describe("a swept face's isolines", () => {

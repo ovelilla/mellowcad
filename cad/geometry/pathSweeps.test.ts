@@ -185,36 +185,52 @@ const VALLEY: SweepPath = {
   closed: false,
 }
 
+/** An arc of a path as the offsets read it: its centre, radius, how its offset to the corner's inside grows (±1), and the angle at its far end. */
+interface OffsetArc {
+  readonly c: Vec3
+  readonly r: number
+  readonly grows: number
+  readonly far: number
+}
+
 /**
- * The length of a path of two quarters of radius 20 meeting at 40,0 offset
- * by `d` to the corner's inside: the first's offset, radius 20 + `sa`·d
- * round its centre `a` from the angle `from`, to where it crosses the
- * second's, radius 20 + d round 60,0, and that one on to the angle π/2.
+ * The length of a path of two arcs meeting at `corner` offset by `d` to the
+ * corner's inside: each arc's offset, radius r ± d round its centre, from
+ * its far end to where the two cross on the corner's side of the centres'
+ * line.
  */
-function trimmedArcs(a: Vec3, sa: number, from: number) {
+function trimmedArcs(a: OffsetArc, b: OffsetArc, corner: Vec3) {
   return (d: number): number => {
-    const ra = 20 + sa * d
-    const rb = 20 + d
-    const bx = 60 - a.x
-    const by = -a.y
+    const ra = a.r + a.grows * d
+    const rb = b.r + b.grows * d
+    const bx = b.c.x - a.c.x
+    const by = b.c.y - a.c.y
     const D = Math.hypot(bx, by)
     const ux = bx / D
     const uy = by / D
     const k = (D * D + ra * ra - rb * rb) / (2 * D)
     const h = Math.sqrt(ra * ra - k * k)
-    // The crossing on the corner's side of the centres' line.
-    const side = Math.sign(ux * (0 - a.y) - uy * (40 - a.x))
-    const x = a.x + k * ux - side * h * uy
-    const y = a.y + k * uy + side * h * ux
+    const side = Math.sign(ux * (corner.y - a.c.y) - uy * (corner.x - a.c.x))
+    const x = a.c.x + k * ux - side * h * uy
+    const y = a.c.y + k * uy + side * h * ux
     const turn = (t: number) => Math.abs(Math.atan2(Math.sin(t), Math.cos(t)))
     return (
-      ra * turn(Math.atan2(y - a.y, x - a.x) - from) +
-      rb * turn(Math.PI / 2 - Math.atan2(y, x - 60))
+      ra * turn(Math.atan2(y - a.c.y, x - a.c.x) - a.far) +
+      rb * turn(Math.atan2(y - b.c.y, x - b.c.x) - b.far)
     )
   }
 }
-const hillOffset = trimmedArcs(p(40, 20), -1, Math.PI)
-const valleyOffset = trimmedArcs(p(40, -20), 1, Math.PI)
+const SECOND: OffsetArc = { c: p(60, 0), r: 20, grows: 1, far: Math.PI / 2 }
+const hillOffset = trimmedArcs(
+  { c: p(40, 20), r: 20, grows: -1, far: Math.PI },
+  SECOND,
+  p(40, 0)
+)
+const valleyOffset = trimmedArcs(
+  { c: p(40, -20), r: 20, grows: 1, far: Math.PI },
+  SECOND,
+  p(40, 0)
+)
 
 /**
  * A number spread evenly over `[min, max]`. WHY not `fc.double`: it draws
@@ -750,6 +766,94 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
         { numRuns: 3 }
       )
     )
+  })
+
+  it("sweeps a profile between two arcs reaching near a shrinking offset's centre, and refuses a corner too sharp for its tools (a second reading's findings)", () => {
+    // A quarter of 20 turning left into a corner of 30° to the left, a
+    // quarter of 5 turning right out of it; the rectangle 15 to 19 in, past
+    // 0.9 of the first arc's radius: refused before, its offsets crossing.
+    const into = Math.PI / 6
+    const out = { x: Math.cos(into), y: Math.sin(into) }
+    const left = { x: -out.y, y: out.x }
+    const near: SweepPath = {
+      pieces: [
+        {
+          kind: "arc",
+          center: p(0, 20),
+          axis: Z,
+          start: p(-20, 20),
+          angle: Math.PI / 2,
+        },
+        {
+          kind: "arc",
+          center: p(-5 * left.x, -5 * left.y),
+          axis: { x: 0, y: 0, z: -1 },
+          start: p(0, 0),
+          angle: Math.PI / 2,
+        },
+      ],
+      closed: false,
+    }
+    const L = trimmedArcs(
+      { c: p(0, 20), r: 20, grows: -1, far: Math.PI },
+      {
+        c: p(-5 * left.x, -5 * left.y),
+        r: 5,
+        grows: 1,
+        far: Math.atan2(left.y, left.x) - Math.PI / 2,
+      },
+      p(0, 0)
+    )
+    const corners = [
+      { x: 15, y: 0 },
+      { x: 19, y: 0 },
+      { x: 19, y: 2 },
+      { x: 15, y: 2 },
+    ]
+    const box: PlanarProfile = {
+      axes: level,
+      elevation: 0,
+      faces: [
+        {
+          loops: [
+            corners.map((start, i) => ({
+              kind: "line" as const,
+              start,
+              end: corners[(i + 1) % 4],
+            })),
+          ],
+        },
+      ],
+    }
+    const brep = swept(box, p(0, 0), near)!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(eulerHolds(brep)).toBe(true)
+    expect(brepVolume(brep) / (2 * integral(L, 15, 19, 100))).toBeCloseTo(1, 9)
+    // A corner of 155°: the wedge the second arc loses ran past the tools'
+    // outline, 132.364 for 125.239, closed and without a word. Refused.
+    const sharp = 2.7
+    const o2 = { x: Math.cos(sharp), y: Math.sin(sharp) }
+    const l2 = { x: -o2.y, y: o2.x }
+    const steep: SweepPath = {
+      pieces: [
+        {
+          kind: "arc",
+          center: p(0, 20),
+          axis: Z,
+          start: p(20 * Math.sin(-1.5), 20 - 20 * Math.cos(-1.5)),
+          angle: 1.5,
+        },
+        {
+          kind: "arc",
+          center: p(-10 * l2.x, -10 * l2.y),
+          axis: { x: 0, y: 0, z: -1 },
+          start: p(0, 0),
+          angle: 1.5,
+        },
+      ],
+      closed: false,
+    }
+    expect(swept(rectangle(), p(-3, 0), steep)).toBeNull()
   })
 
   it("holds a rectangle or a circle on the inside of a corner between two arcs closed, Euler's and exact, or a circle refused", () => {

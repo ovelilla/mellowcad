@@ -1155,6 +1155,27 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
 })
 
 describe("a cone cut beside its apex", () => {
+  it("holds the identity of volumes for a bar taking a cone's apex away by 1e-4 (the gate's 7d-7 seed)", () => {
+    // Measured from halfway up its loop the cone's face came 1.06e-7 off;
+    // from its apex, 2e-12.
+    const r = 0.6567056504486893
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const bar = roundBrep(
+      { x: r - 1e-4, y: 0, z: -1 },
+      Z,
+      X,
+      r,
+      r,
+      13.654922444067875,
+      1
+    )
+    const [u, i, d] = (["union", "intersect", "subtract"] as const).map((op) =>
+      brepVolume(brepBoolean(op, cone, bar)!)
+    )
+    expect(u).toBeCloseTo(brepVolume(cone) + brepVolume(bar) - i, 9)
+    expect(d).toBeCloseTo(brepVolume(cone) - i, 9)
+  })
+
   it("measures a cone less a bar a thousandth beside its apex exact (the gate's seed -143611804)", () => {
     // The cut turns the cone's angle half a turn within a span of its
     // marched edge: with the cone measured from the loop's own height, not

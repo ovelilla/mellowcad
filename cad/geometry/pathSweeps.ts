@@ -715,6 +715,9 @@ interface ArcTrim {
 /** Samples of a conic's stretch checked to run along its chord, as the tools' outline needs. */
 const CONIC_SAMPLES = 32
 
+/** Samples of each wedge a piece loses at the corner checked to lie within the tools' outline. */
+const WEDGE_SAMPLES = 16
+
 /**
  * The tools that trim two arcs meeting at a corner where the profile lies
  * wholly on the turn's inside, at distances `dMin` to `dMax` from it: each
@@ -799,6 +802,7 @@ function arcsCut(
     return turn > 0 ? turn : turn + 2 * Math.PI
   }
   const trims: ArcTrim[] = []
+  const fars: boolean[] = []
   for (const S of sides) {
     let reachAngle = 0
     let farAngle = Infinity
@@ -812,7 +816,13 @@ function arcsCut(
     }
     if (!(farAngle > reachAngle)) return null
     trims.push({ reach: reachAngle, split: (reachAngle + farAngle) / 2 })
+    fars.push(farAngle < S.arc.angle)
   }
+  // Offsets that cross again within both arcs run through each other past
+  // there: the pieces overlap, which the union counts once where the rule
+  // would count it twice, and what AutoCAD makes of it is unprobed (two long
+  // arcs turning the corner's way). Refused.
+  if (fars.every(Boolean)) return null
   // The conic's level, nought on it, and its normal.
   const level = (p: Vec2) =>
     B.s * Math.hypot(p.x - A.c.x, p.y - A.c.y) -
@@ -831,8 +841,11 @@ function arcsCut(
   const size = dMax + 2 * reach + MODEL_TOLERANCE
   let d0 = -size
   let d1 = size
+  // WHY halfway past the profile, not 0.9 of the radius: a profile
+  // reaching past that towards a shrinking offset's centre was refused
+  // where its offsets still cross (a second reading's finding).
   for (const S of sides) {
-    if (S.s < 0) d1 = Math.min(d1, 0.9 * S.R)
+    if (S.s < 0) d1 = Math.min(d1, (S.R + dMax) / 2)
     else d0 = Math.max(d0, -0.9 * S.R)
   }
   // And where the offsets still cross: an ellipse's ends, the circles
@@ -868,6 +881,33 @@ function arcsCut(
     const x = p.x * e.x + p.y * e.y
     if (!(x > last)) return null
     last = x
+  }
+  // And what each piece loses, from its section at the corner round its
+  // offsets to where they cross, to lie within the outline: between its
+  // ends, and nearer the chord than its far side. WHY: an
+  // ellipse's offsets part just outside the corner, its stretch ending
+  // there, and at a corner sharper than some 145° the wedge one piece loses
+  // ran past that end, kept: 132.364 for 125.239, closed, without a word (a
+  // second reading's finding). Refused instead.
+  const lo = P0.x * e.x + P0.y * e.y
+  const hi = P2.x * e.x + P2.y * e.y
+  const margin = 1e-6 * size
+  for (const S of sides) {
+    for (const d of [dMin, (dMin + dMax) / 2, dMax]) {
+      const x = crossings(d)
+      if (!x) return null
+      const r = S.R + S.s * d
+      const a0 = Math.atan2(-S.c.y, -S.c.x)
+      const upto = along(S, x.near)
+      for (let k = 0; k <= WEDGE_SAMPLES; k++) {
+        const a = a0 + (S.away * upto * k) / WEDGE_SAMPLES
+        const q = { x: S.c.x + r * Math.cos(a), y: S.c.y + r * Math.sin(a) }
+        const t = q.x * e.x + q.y * e.y
+        const off = (q.x - P0.x) * f.x + (q.y - P0.y) * f.y
+        if (!(t > lo + margin && t < hi - margin)) return null
+        if (!(Math.abs(off) < 2 * size - margin)) return null
+      }
+    }
   }
   const bezier = (da: number, db: number): BSplineCurve | null => {
     const p = onConic(da)!
