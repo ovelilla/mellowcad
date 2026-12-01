@@ -14,6 +14,7 @@ import {
   PathPiece,
   SweepPath,
   alignedAxes,
+  pathReversed,
   pathSweepBrep,
   profileMoved,
   sweepPlacement,
@@ -296,6 +297,11 @@ describe("alignedAxes", () => {
     expect(alignedAxes(p(0, 1, 0)).y.z).toBeCloseTo(-1, 12)
     expect(alignedAxes(p(1, 0, 0)).x.y).toBeCloseTo(1, 12)
     expect(alignedAxes(p(-1, 0, 0)).x.y).toBeCloseTo(-1, 12)
+    // An arc's along −X lays X along +Y, as along +X (s138, s167).
+    expect(alignedAxes(p(-1, 0, 0), true).x.y).toBeCloseTo(1, 12)
+    expect(alignedAxes(p(1, 0, 0), true).x.y).toBeCloseTo(1, 12)
+    expect(alignedAxes(p(-1, 1e-3, 0), true).x.y).toBeCloseTo(1, 5)
+    expect(alignedAxes(p(-1, -1e-3, 0), true).x.y).toBeCloseTo(-1, 5)
     const slant = alignedAxes(p(0, 1, 1))
     expect(slant.x).toEqual(p(1, 0, 0))
     expect(slant.y.y).toBeCloseTo(Math.SQRT1_2, 12)
@@ -670,27 +676,30 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     // circles' 713.7749 and 837.0690, 1e-4 and 1.5e-3 off the rule's
     // integral, ACIS's fitted surface there. The trimming cylinder: an
     // ellipse's (s131, s135), the perpendicular bisector's (s132, s136).
-    // WHY the base points: laid by `alignedAxes`, VALLEY's profile from -3,0
-    // falls on the corner's outside, where AutoCAD's lies inside (s136's box
-    // from x 13); from 7,0 (3,0 the circle) it is AutoCAD's own (the probes'
-    // boxes, the rectangle's Z as AutoCAD's or mirrored).
-    for (const [path, L, rect, ring, rectBase, ringBase] of [
-      [HILL, hillOffset, 421.5763, 713.7749, -3, -3],
-      [VALLEY, valleyOffset, 554.8044, 837.069, 7, 3],
+    // Run as SWEEP runs them, picked nearer their end: from (60, 20), the
+    // tangent along −X, the profile's X along +Y (s167, s169).
+    for (const [path, L, rect, ring] of [
+      [pathReversed(HILL), hillOffset, 421.5763, 713.7749],
+      [pathReversed(VALLEY), valleyOffset, 554.8044, 837.069],
     ] as const) {
-      const box = swept(rectangle(), p(rectBase, 0), path)!
+      const box = swept(rectangle(), p(-3, 0), path)!
       expect(brepIsClosed(box)).toBe(true)
       expect(eulerHolds(box)).toBe(true)
       const flat = 2 * integral(L, 3, 7, 100)
       expect(flat).toBeCloseTo(rect, 4)
       expect(brepVolume(box) / flat).toBeCloseTo(1, 9)
-      const tube = swept(circle(2), p(ringBase, 0), path)!
+      const tube = swept(circle(2), p(-3, 0), path)!
       expect(brepIsClosed(tube)).toBe(true)
       expect(eulerHolds(tube)).toBe(true)
       const round = roundIn(L, 3, 2)
       expect(Math.abs(round - ring)).toBeLessThan(2e-3)
       expect(Math.abs(brepVolume(tube) / round - 1)).toBeLessThan(1e-8)
     }
+    // Run from HILL's start the first offset shrinks into the corner, where
+    // AutoCAD keeps a solid cut short past the crossing (s178 322.2290, s179
+    // 169.3996): refused.
+    expect(swept(circle(2), p(-3, 0), HILL)).toBeNull()
+    expect(swept(rectangle(), p(-3, 0), HILL)).toBeNull()
   })
 
   it("sweeps a triangle, its sides slanted across the path's plane, on a turn's inside beside an arc", () => {
@@ -825,7 +834,10 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
         },
       ],
     }
-    const brep = swept(box, p(0, 0), near)!
+    // Run back, as SWEEP runs it picked nearer that end: from its start the
+    // first offset shrinks into the corner, refused (s178).
+    expect(swept(box, p(0, 0), near)).toBeNull()
+    const brep = swept(box, p(0, 0), pathReversed(near))!
     expect(brepIsClosed(brep)).toBe(true)
     expect(eulerHolds(brep)).toBe(true)
     expect(brepVolume(brep) / (2 * integral(L, 15, 19, 100))).toBeCloseTo(1, 9)
@@ -853,7 +865,9 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       ],
       closed: false,
     }
-    expect(swept(rectangle(), p(-3, 0), steep)).toBeNull()
+    // Run back, its second arc's offset growing first: the wedge it loses
+    // gave 132.3635 there, refused.
+    expect(swept(rectangle(), p(7, 0), pathReversed(steep))).toBeNull()
   })
 
   it("holds a rectangle or a circle on the inside of a corner between two arcs closed, Euler's and exact, or a circle refused", () => {
@@ -872,9 +886,10 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
           within(-3, 1),
           within(0.5, 3),
           (valley, round, d, width, z, height) => {
-            // Laid from its near side `d` in, to the corner's inside: from
-            // a base on the profile's +X side along VALLEY (see above).
-            const path = valley ? VALLEY : HILL
+            // Laid from its near side `d` in, to the corner's inside: on the
+            // profile's −X side along VALLEY run from its start (s182,
+            // s183), on its +X side along HILL run back (s131).
+            const path = valley ? VALLEY : pathReversed(HILL)
             const L = valley ? valleyOffset : hillOffset
             const side = valley ? -1 : 1
             if (round) {

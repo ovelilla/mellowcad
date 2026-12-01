@@ -205,14 +205,23 @@ const WORLD_Z: Vec3 = { x: 0, y: 0, z: 1 }
  * X along Z × T if T.y ≤ 0 or T × Z if T.y > 0 (so X never points to −X),
  * the WCS's X when T runs along Z, and Y = T × X. The profile's own OCS axes
  * go to them, whatever it was turned to: a vertical profile and a level one
- * end alike (s29, s31).
+ * end alike (s29, s31). `arc`: T is an arc's tangent, whose T.y nought along
+ * −X counts as above it (below).
  */
-export function alignedAxes(tangent: Vec3): Axes3 {
+export function alignedAxes(tangent: Vec3, arc = false): Axes3 {
   const t = normalize3(tangent)!
   const level = Math.abs(t.x) <= 1e-12 && Math.abs(t.y) <= 1e-12
+  // WHY: a line running along −X lays X along −Y (s138), but an arc leaving
+  // a point where it runs along −X lays it along +Y, whichever way round it
+  // turns and whichever end it starts from (s167, s169, s171, s173, s175,
+  // s177; along +X, +Y as a line: s166, s168, s170, s172, s174, s176): its
+  // T.y there is the sine of its heading, π's (1.2e-16), never 0. That is
+  // s131's turn (its path run back from (60, 20), the profile on the
+  // corner's inside as AutoCAD lays it), where it seemed run from its start.
+  const above = t.y > 1e-12 || (arc && Math.abs(t.y) <= 1e-12 && t.x < 0)
   const x = level
     ? { x: 1, y: 0, z: 0 }
-    : normalize3(t.y > 1e-12 ? cross3(t, WORLD_Z) : cross3(WORLD_Z, t))!
+    : normalize3(above ? cross3(t, WORLD_Z) : cross3(WORLD_Z, t))!
   return { x, y: cross3(t, x), z: t }
 }
 
@@ -235,7 +244,7 @@ export function sweepPlacement(
   const square = length3(cross3(axes.z, tangent)) <= 1e-9
   let turn = IDENTITY
   if (align && !square) {
-    const to = alignedAxes(tangent)
+    const to = alignedAxes(tangent, path.pieces[0].kind === "arc")
     turn = (d) => axesToWorld(to, worldToAxes(axes, d))
   }
   return { turn, shift: sub3(start, turn(base)) }
@@ -772,6 +781,13 @@ function arcsCut(
     sides.push({ arc, c, R: Math.hypot(c.x, c.y), s, away: turn })
   }
   const [A, B] = sides
+  // WHY refused: where the first arc's offset shrinks into the corner,
+  // AutoCAD keeps a solid cut short past the crossing, its second arc's
+  // piece gone (s158 77.8282, s178 322.2290, s179 169.3996, s187 77.6092,
+  // s185: s131's path and others run from their start), which no rule here
+  // gives; run the other way, its offset growing first, it follows the rule
+  // (s131, s159, s188), as where both grow (s182, s183).
+  if (A.s < 0) return null
   const gap = { x: B.c.x - A.c.x, y: B.c.y - A.c.y }
   const D = Math.hypot(gap.x, gap.y)
   if (!(D > MODEL_TOLERANCE)) return null

@@ -248,6 +248,162 @@ describe("SWEEP", () => {
     expect(box("-30,20", "30,20").max.y).toBeCloseTo(24 - 36 / 19, 9)
   })
 
+  it("runs a path from the end nearer its pick, a polyline of arcs as a line (s36–s38, s137–s165)", () => {
+    // A circle of 1 laid from 3 to the left of the path: the box tells the
+    // way it ran. MASSPROP's boxes, each probe's.
+    const swept = (path: string[], at: string) => {
+      const cad = console()
+      answer(cad, ...path, "CIRCLE", "0,0", "1", "ZOOM", "_E")
+      answer(cad, "SWEEP", "_L", "", "_B", "-3,0", at)
+      const { min, max } = brepBox(last(cad).brep)!
+      return [min.x, max.x, min.y, max.y].map((x) => +x.toFixed(4) + 0)
+    }
+    const line = ["LINE", "0,0", "60,0", ""]
+    expect(swept(line, "29,0")).toEqual([0, 60, 2, 4])
+    expect(swept(line, "31,0")).toEqual([0, 60, -4, -2])
+    const arc = ["ARC", "_C", "0,0", "30,0", "-30,0"]
+    expect(swept(arc, "5.209445,29.544233")).toEqual([-34, 34, 0, 34])
+    expect(swept(arc, "-5.209445,29.544233")).toEqual([-28, 28, 0, 28])
+    // Nearer the end in plan, though not along the path (s146–s148, s151).
+    const steps = ["PLINE", "0,0", "40,0", "40,10", "60,10", ""]
+    expect(swept(steps, "25,0")).toEqual([0, 60, 2, 14])
+    expect(swept(steps, "38,0")).toEqual([0, 60, -4, 8])
+    expect(swept(["PLINE", "0,0", "50,0", "50,2", "5,2", ""], "20,0")).toEqual([
+      0, 54, -4, 6,
+    ])
+    // A line then an arc picked at the arc's middle, nearer the end (s161).
+    const bend = ["PLINE", "0,0", "40,0", "_A", "50,10", ""]
+    expect(swept(bend, "47.071068,2.928932")).toEqual([0, 54, -4, 10])
+  })
+
+  it("lays X along +Y where an arc starts along either ±X, a line along −X along −Y (s138, s166–s177)", () => {
+    const box = (path: string[], at: string) => {
+      const cad = console()
+      answer(cad, ...path, "CIRCLE", "0,0", "1", "ZOOM", "_E")
+      answer(cad, "SWEEP", "_L", "", "_B", "-3,0", at)
+      const { min, max } = brepBox(last(cad).brep)!
+      return {
+        y: [+min.y.toFixed(4) + 0, +max.y.toFixed(4) + 0],
+        v: brepVolume(last(cad).brep),
+      }
+    }
+    expect(box(["LINE", "60,0", "0,0", ""], "55,0").y).toEqual([-4, -2])
+    // Counterclockwise from 270° (+X) and from 90° (−X), each picked near
+    // its start: the circle 3 above either start, inside and outside.
+    const inside = box(
+      ["ARC", "_C", "0,0", "0,-30", "30,0"],
+      "5.209445,-29.544233"
+    )
+    expect(inside.y).toEqual([-28, 0])
+    expect(inside.v).toBeCloseTo(133.2397, 4)
+    const outside = box(
+      ["ARC", "_C", "0,0", "0,30", "-30,0"],
+      "-5.209445,29.544233"
+    )
+    expect(outside.y).toEqual([0, 34])
+    expect(outside.v).toBeCloseTo(162.8485, 4)
+    // A polyline's arcs, clockwise, from 270° (−X) and run back to 90° (−X).
+    for (const [path, at, v] of [
+      [
+        ["PLINE", "0,-30", "_A", "_CE", "0,0", "_A", "-90", ""],
+        "-5.209445,-29.544233",
+        133.2397,
+      ],
+      [
+        ["PLINE", "-30,0", "_A", "_CE", "0,0", "_A", "-90", ""],
+        "-5.209445,29.544233",
+        162.8485,
+      ],
+    ] as const) {
+      expect(box([...path], at).v).toBeCloseTo(v, 4)
+    }
+  })
+
+  it("sweeps s131–s136 through the command as AutoCAD does, the corner between two arcs", () => {
+    // Each path picked at its second arc's middle, nearer its end: run from
+    // (60, 20), its tangent along −X, X along +Y (above). MASSPROP's figures;
+    // s131's and s132's circles ACIS's fitted surface, 1e-4 and 1.5e-3 from
+    // the rule's 713.7750068 and 837.0674941.
+    const hill = [
+      "PLINE",
+      "20,20",
+      "_A",
+      "_D",
+      "20,10",
+      "40,0",
+      "_D",
+      "40,10",
+      "60,20",
+      "",
+    ]
+    const valley = [
+      "PLINE",
+      "20,-20",
+      "_A",
+      "_D",
+      "20,-10",
+      "40,0",
+      "_D",
+      "40,10",
+      "60,20",
+      "",
+    ]
+    const circle = ["CIRCLE", "0,0", "2"]
+    const rectangle = ["RECTANG", "0,0", "4,2"]
+    for (const [path, profile, base, volume, digits] of [
+      [hill, circle, "-3,0", 713.7749, 3],
+      [valley, circle, "-3,0", 837.069, 2],
+      [hill, circle, "3,0", 864.9666, 4],
+      [valley, circle, "3,0", 746.5313, 4],
+      [hill, rectangle, "-3,0", 421.5763, 4],
+      [valley, rectangle, "-3,0", 554.8044, 4],
+    ] as const) {
+      const cad = console()
+      answer(cad, ...path, ...profile, "ZOOM", "_E")
+      answer(cad, "SWEEP", "_L", "", "_B", base, "45.857864,14.142136")
+      expect(brepIsClosed(last(cad).brep)).toBe(true)
+      expect(brepVolume(last(cad).brep)).toBeCloseTo(volume, digits)
+    }
+    // WHY 120 s: six corners between two arcs, 1 to 3 s each alone; under
+    // the gate's coverage beside every other file, 37 s.
+  }, 120_000)
+
+  it("refuses the corner between two arcs reached through an offset shrinking into it (s158, s178, s179, s185, s187)", () => {
+    // AutoCAD keeps a solid cut short past the offsets' crossing there
+    // (s178 322.2290 where the rule gives 713.7750): no rule found.
+    const cad = console()
+    answer(
+      cad,
+      "PLINE",
+      "20,20",
+      "_A",
+      "_D",
+      "20,10",
+      "40,0",
+      "_D",
+      "40,10",
+      "60,20",
+      ""
+    )
+    answer(
+      cad,
+      "CIRCLE",
+      "0,0",
+      "2",
+      "ZOOM",
+      "_E",
+      "SWEEP",
+      "_L",
+      "",
+      "_B",
+      "-3,0"
+    )
+    expect(written(cad, "20.303845,16.527036")).toEqual([
+      `${PATH} 20.303845,16.527036`,
+      "Unable to sweep 1 selected objects.",
+    ])
+  })
+
   it("mitres a rectangle round a polyline's corner and runs on round a closed one (s55, s60)", () => {
     const cad = console()
     answer(cad, "PLINE", "20,0", "60,0", "60,40", "")

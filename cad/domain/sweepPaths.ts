@@ -161,7 +161,8 @@ export function sweepPathOf(
 
 /**
  * The path run from the end nearer `pick`, the point it was picked with,
- * in plan (s36–s38); a mode's find has none and is taken as picked at the WCS's
+ * in plan (s36–s38): its whole ends, a polyline's of arcs as a line's, not
+ * along it nor by the segment picked (s137–s165); a mode's find has none and is taken as picked at the WCS's
  * origin, in space (s40–s44: `Last` starts at the end nearer 0,0,0 of the
  * WCS, not of the UCS), a tie from the start (s23, s39). A closed path starts where it
  * was drawn, wherever it was picked (s60, s61).

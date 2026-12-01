@@ -2326,8 +2326,11 @@ keeps both (0), asks `Erase defining objects? [Yes/No] <Yes>:` when negative, -3
 says it erases a solid's unasked (s52–s54, s71, s72); a profile that made no solid is kept
 (s108). One undo step.
 
-Where the profile goes (s13–s44, s55–s70): the path runs from its end nearer the point it was picked
-with, in plan (s36–s38); one a mode found (Last, s40–s44) from its end nearer the WCS's origin, a tie
+Where the profile goes (s13–s44, s55–s70, s137–s177): the path runs from its end nearer the point it
+was picked with, in plan, whatever it is — a line (s36–s38, s139, s140: 29,0 and 31,0 on one of 60),
+an arc (s141–s144), a polyline of segments or arcs, by its whole ends, not along it nor by the
+segment picked (s146–s152: 25,0 on the first of three legs runs from the start, 38,0 from the end;
+20,0 on a U from 0,0 to 5,2 from the end; s153–s165), a spline (s156, s157, s165) —; one a mode found (Last, s40–s44) from its end nearer the WCS's origin, a tie
 from its start (s23, s39), a window's alike (s102), a fence's from its end nearer where the fence
 crosses it (s103); a closed one from where it was
 drawn, wherever picked (s60, s61). The profile's base (EXTRUDE's, or Base point's point in its plane:
@@ -2335,7 +2338,9 @@ s16, s17; a point off the plane taken onto it, s106) goes to the path's start, t
 unless it already lies square to the path (its normal along the tangent either way: s25, s27, s29,
 s30), its own axes in the UCS's frame go to Z along the tangent T, X along Z × T if T.y ≤ 0, else T × Z
 (the UCS's X with T along its Z), Y = T × X (s13, s16–s26, s31–s35, s38, s59; the UCS's, not the
-WCS's, s70); not aligned, it is only moved and swept slanted (s58, s62), a path leaving it along its
+WCS's, s70), but where an arc starts running along −X, X goes along +Y as along +X — whichever way
+it turns, run from either end, an ARC or a polyline's (s166–s177) —, where a line leaves it along −Y
+(s138): the arc's T.y there is π's sine, not nought; not aligned, it is only moved and swept slanted (s58, s62), a path leaving it along its
 plane saying `Path curve is coplanar with or tangent to the plane of the profile curve.` and `Unable to
 sweep 1 selected objects.` (s02, s09). Several profiles move as one, from their bases weighed by their
 perimeters (s66, two circles; three of different shapes, s107's circle, rectangle and ellipse, were
@@ -2368,12 +2373,14 @@ here against an integral of its own, 810.9539436, 758.6291299, 202.6688481 and 8
 5e-3 of ACIS's fitted surface; a triangle's slanted sides alike, no probe), the segment and the arc
 cut by the cylinder of the parabola where the distances from the segment's line and the arc's circle
 are equal (2.5 s for s120, 1.1 to 3.7 s for the circles and triangles, against 0.16 s on the
-outside); between two arcs the same rule (s135's rectangle, 421.5763, and s136's, 554.8044, to
-MASSPROP's last digit; s131's and s132's circles, 713.7750068 and 837.0674941 here, ACIS's fitted
-surface 1e-4 and 1.5e-3 off), the arcs cut by the cylinder of the conic where the distances from
-their circles' offsets are equal, an ellipse or a hyperbola with their centres for foci, the centres'
-perpendicular bisector where both radii are equal and grow alike (s132, s136), exact as a rational
-quadratic Bézier (0.7 to 1.5 s) —, and faces of one surface merge (s55: one top across both legs, 8
+outside); between two arcs the same rule where the first arc's offset grows into the corner
+(s131–s136 through the command, each path run back from (60, 20) as its pick asks: s135's rectangle,
+421.5763, and s136's, 554.8044, to MASSPROP's last digit; s131's and s132's circles, 713.7750068 and
+837.0674941 here, ACIS's fitted surface 1e-4 and 1.5e-3 off; s133 864.9666, s134 746.5313, the
+profile on the outside; s159, s182, s183, s188, s190), the arcs cut by the cylinder of the conic where
+the distances from their circles' offsets are equal, an ellipse or a hyperbola with their centres
+for foci, the centres' perpendicular bisector where both radii are equal and grow alike (s132, s136),
+exact as a rational quadratic Bézier (0.7 to 1.5 s) —, and faces of one surface merge (s55: one top across both legs, 8
 faces); a closed path has no caps (s56, s57, s60). Volume and MASSPROP exact (s01's 4712.3890, s03's torus
 789.5684, s04's 2261.9467, s14's 570.0046, s55's 638.3158, s56's 1010.6008, s57's 4523.8934, s59's
 339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720).
@@ -2410,11 +2417,12 @@ twist round a turn (s93: 720 lists `0`; s99: −90 `270`). The palette's Geometr
 (where LUPREC is 4) and no degree sign. It snaps, moves, turns, scales and mirrors as REVOLVE's does,
 its history kept (a length scaled with it, **unverified**).
 
-**Missing:** the end a polyline of arcs is run from: picked at 45.857864,14.142136, nearer its end
-than its start, s131–s136's runs from its start in AutoCAD (its boxes: s136's rectangle from x 13,
-west of the start), from its end here (s36–s38's rule, `pathFrom`), so each profile lies on the
-other side of the path and the probes' volumes come out swapped, s131's for s133's, s132's for
-s134's (each object measured exactly; **unverified** which rule AutoCAD follows: more probes); a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
+**Missing:** the corner between two arcs reached through an offset shrinking into it, the first
+arc turning the corner's way with the profile on the inside: AutoCAD keeps a solid cut short near
+where the offsets cross, the second arc's piece gone (s158 77.8282, s178 322.2290 and s179 169.3996
+along s131's path from its start, s185, s187), whose rule no probe pinned, refused here with `Unable
+to sweep 1 selected objects.`; the tie of a level tangent along a spline, an ellipse or an arc out of
+the XY plane (**unverified**: probed on arcs in it); a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
 chords (s113: `Sweep length` 69.4920, its eight) but sweeps a volume, 867.8850, that neither those
 chords mitred nor the spline itself give (873.27): what ACIS runs it along is not known; a helix (no
 HELIX here; the console hangs at its height prompt); Bank along a curve in space, which ACIS runs by
