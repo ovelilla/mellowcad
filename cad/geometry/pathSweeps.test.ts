@@ -871,9 +871,11 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
   })
 
   it("holds a rectangle or a circle on the inside of a corner between two arcs closed, Euler's and exact, or a circle refused", () => {
-    // A circle may be refused (about 1 in 10: the union of the two trimmed
-    // pieces, `1 boolean operation(s) failed.`), never a wrong figure; most
-    // are made.
+    // A circle may be refused (along VALLEY 4 of 30: the union of the two
+    // trimmed pieces, `1 boolean operation(s) failed.`), never a wrong
+    // figure; most are made. WHY 6 runs, a rectangle counted made (it never
+    // is refused): over 3, a circle refused and none made failed one gate in
+    // some 35 (the 7d-8's); over 6, one in some 60,000.
     let made = 0
     let refused = 0
     withTimeLimit(SOLIDS_TIME_LIMIT, () =>
@@ -949,13 +951,14 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
               ],
             }
             const brep = swept(box, p(0, 0), path)!
+            made++
             expect(brepIsClosed(brep)).toBe(true)
             expect(eulerHolds(brep)).toBe(true)
             const exact = height * integral(L, d, d + width, 100)
             expect(brepVolume(brep) / exact).toBeCloseTo(1, 9)
           }
         ),
-        { numRuns: 3 }
+        { numRuns: 6 }
       )
     )
     expect(made).toBeGreaterThanOrEqual(refused)

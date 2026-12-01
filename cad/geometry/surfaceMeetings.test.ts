@@ -35,6 +35,12 @@ const X: Vec3 = { x: 1, y: 0, z: 0 }
 const Y: Vec3 = { x: 0, y: 1, z: 0 }
 const Z: Vec3 = { x: 0, y: 0, z: 1 }
 
+/** A number spread evenly over `[min, max]`, not by its bits as `fc.double` draws, near 0 most runs. */
+const within = (min: number, max: number) =>
+  fc
+    .integer({ min: 0, max: 1 << 20 })
+    .map((i) => min + ((max - min) * i) / (1 << 20))
+
 const upright = () => roundBrep({ x: 0, y: 0, z: -10 }, Z, X, 5, 5, 20, 1)
 const across = (y: number, r = 3) =>
   roundBrep({ x: -10, y, z: 0 }, X, Y, r, r, 20, 1)
@@ -790,11 +796,15 @@ describe("the identity of volumes across lofts, tangencies and faces lying on ea
     expect(v.u).toBeCloseTo(va + vb - v.i, 6)
     expect(v.d).toBeCloseTo(va - v.i, 6)
   }
-  // Not held by refusing: most pairs are combined.
+  // Not held by refusing: most pairs are combined (at least as many as
+  // refused where a test says `tied`).
+  let tied = false
   afterEach(() => {
-    expect(made).toBeGreaterThan(refused)
+    if (tied) expect(made).toBeGreaterThanOrEqual(refused)
+    else expect(made).toBeGreaterThan(refused)
     made = 0
     refused = 0
+    tied = false
   })
 
   it("holds for a loft and a box, flush with its ends or through it", () => {
@@ -878,16 +888,21 @@ describe("the identity of volumes across lofts, tangencies and faces lying on ea
   })
 
   it("holds for bars through a cone's apex or beside it, tilted or not", () => {
+    // WHY 16 runs and `tied`: about 1 in 6 is refused (a vertical bar
+    // beside the apex), and over 8 runs "more made than refused" failed one
+    // gate in 25 (4 refused); over 16, at least as many made fails one in
+    // some 2,500.
+    tied = true
     const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
     withTimeLimit(SOLIDS_TIME_LIMIT, () =>
       fc.assert(
         fc.property(
-          fc.double({ min: 0.5, max: 3, noNaN: true }),
+          within(0.5, 3),
           // WHY not a millionth beside it: the curve comes back past the
           // apex in hundreds of tiny spans, seconds a pair.
           fc.constantFrom(0, 0, 1e-9, 1e-4, 1e-3, 0.01, -1e-4, -0.01),
           fc.constantFrom(0, 0, 0.1, 0.3),
-          fc.double({ min: 11, max: 14, noNaN: true }),
+          within(11, 14),
           (r, delta, tilt, h) => {
             const axis = normalize3({ x: tilt, y: 0, z: 1 })!
             const bar = roundBrep(
@@ -902,7 +917,7 @@ describe("the identity of volumes across lofts, tangencies and faces lying on ea
             holds(cone, bar)
           }
         ),
-        { numRuns: 8 }
+        { numRuns: 16 }
       )
     )
   })
@@ -1036,12 +1051,6 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
       hi
     )
   }
-
-  /** A number spread evenly over `[min, max]`, not by its bits as `fc.double` draws. */
-  const within = (min: number, max: number) =>
-    fc
-      .integer({ min: 0, max: 1 << 20 })
-      .map((i) => min + ((max - min) * i) / (1 << 20))
 
   /** ∫ f over [a, b] by Gauss–Legendre of 8 points on each of 400 pieces. */
   function integral(f: (x: number) => number, a: number, b: number) {
