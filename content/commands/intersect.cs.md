@@ -2,7 +2,7 @@
 title: "Příkaz PRŮNIK (INTERSECT) v AutoCADu"
 description: "Jak funguje PRŮNIK (INTERSECT) v AutoCADu: ze dvou nebo více 3D těles nebo oblastí v jedné rovině zůstane jen společná část, zbytek zmizí."
 figure: "Kvádr a koule, která do něj zasahuje, po průniku: jejich společná část je koule se šesti rovinnými plochami, viděná od jihovýchodu."
-sourceHash: "444705c04ed2"
+sourceHash: "f71fc3a23009"
 ---
 
 Příkaz PRŮNIK (INTERSECT) ponechá jen to, co mají dvě nebo více 3D těles nebo dvě nebo více oblastí v jedné rovině společné, a zbytek vymaže: kvádr a koule, která do něj zasahuje, zanechají kouli s rovinnými plochami. Ptá se na objekty až do Enter, jako příkaz <Command id="UNION" />, a vynechá to, co není těleso ani oblast. Jako v AutoCADu 2027 se sada vybraná před příkazem zahodí a otázka na objekty se zopakuje. Tělesa a oblasti se počítají zvlášť, oblasti rovinu po rovině.
@@ -11,7 +11,7 @@ Objekt vybraný jako první se stane výsledkem, se svou hladinou a barvou, a os
 
 ## Missing
 
-Povrchy, které zde neexistují. Případy setkání těles, které MellowCAD zatím neumí spočítat, ačkoli AutoCAD s nimi operaci provede: dvě zakřivené plochy, které nejprve splývají a pak se rozcházejí, pokud nejsou obě bočními plochami vytažených křivek spline, a dvě vytažené křivky spline se stejnými koncovými body, které se mezi těmito body kříží. Ty se odmítnou se zprávou, že jedna booleovská operace selhala, a tělesa zůstanou beze změny; stejně tak velmi tenký proužek mezi řezem a hranou. Válec ležící podél plochy kvádru se sjednotí do správného objemu, ale s jednou hranou a jednou plochou méně než v AutoCADu. Historie těles se neuchovává (SOLIDHIST, SHOWHISTORY) a který objekt zůstane při výběru napříč nebo sadou Předchozí, není ověřeno.
+Povrchy, které zde neexistují. Případy setkání těles, které MellowCAD zatím neumí spočítat, ačkoli AutoCAD s nimi operaci provede: dvě zakřivené plochy, které nejprve splývají a pak se rozcházejí, pokud nejsou obě bočními plochami vytažených křivek spline. Ty se odmítnou se zprávou, že jedna booleovská operace selhala, a tělesa zůstanou beze změny; stejně tak velmi tenký proužek mezi řezem a hranou. Válec ležící podél plochy kvádru se sjednotí do správného objemu, ale s jednou hranou a jednou plochou méně než v AutoCADu. Historie těles se neuchovává (SOLIDHIST, SHOWHISTORY) a který objekt zůstane při výběru napříč nebo sadou Předchozí, není ověřeno.
 
 ## Questions
 

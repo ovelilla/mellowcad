@@ -2,7 +2,7 @@
 title: "Commande INTERSECT dans AutoCAD"
 description: "Comment fonctionne INTERSECT (alias IR) d'AutoCAD en français : des solides 3D, ou des régions d'un plan, réduits à ce qu'ils partagent. Essayez-le en ligne."
 figure: "Une boîte et une sphère qui la déborde, intersectées : ce qu'elles partagent est une boule à six faces planes, vue du sud-est."
-sourceHash: "444705c04ed2"
+sourceHash: "f71fc3a23009"
 ---
 
 INTERSECT ne garde que ce que deux solides 3D ou plus ont en commun, ou deux régions ou plus dans un même plan, et efface le reste : une boîte et une sphère qui la déborde laissent une boule aux faces planes. Elle demande des objets jusqu'à Entrée, comme <Command id="UNION" />, et ignore ce qui n'est ni un solide ni une région. Comme dans AutoCAD 2027, un jeu sélectionné avant elle est abandonné et redemandé. Les solides et les régions sont calculés à part, les régions plan par plan.
@@ -11,7 +11,7 @@ L'objet sélectionné en premier devient le résultat, avec son calque et sa cou
 
 ## Missing
 
-Les surfaces, qui n'existent pas ici. Des rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent, sauf si ce sont toutes deux des faces latérales de splines extrudées, et deux splines extrudées passant par les mêmes extrémités et qui se croisent entre celles-ci. Ces cas sont refusés avec un message disant qu'une opération booléenne a échoué, et les solides restent tels quels ; de même une lamelle très fine entre une coupe et une arête. Un cylindre couché le long d'une face d'une boîte s'unit avec le bon volume, mais avec une arête et une face de moins que dans AutoCAD. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY), et l'objet que gardent Trajet ou Précédent n'est pas vérifié.
+Les surfaces, qui n'existent pas ici. Des rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent, sauf si ce sont toutes deux des faces latérales de splines extrudées. Ces cas sont refusés avec un message disant qu'une opération booléenne a échoué, et les solides restent tels quels ; de même une lamelle très fine entre une coupe et une arête. Un cylindre couché le long d'une face d'une boîte s'unit avec le bon volume, mais avec une arête et une face de moins que dans AutoCAD. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY), et l'objet que gardent Trajet ou Précédent n'est pas vérifié.
 
 ## Questions
 

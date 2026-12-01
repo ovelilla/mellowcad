@@ -1470,7 +1470,11 @@ extrusions of splines that share a stretch and part at a knot (i62–i64: CV spl
 first four points, C2 where they part) lie on each other along it and meet along the rulings where
 they part: 4646.875, 3758.3333 and 888.5417 as ACIS (the union is B, the intersection A), exact
 against the splines' own areas; the union keeps a face of each surface with the ruling between them,
-V6 E9 F5, where ACIS keeps B's one face, its top and bottom edges cut where they part (V6 E8 F4). A result of nothing says `Null region created - deleted` (es `Región nula creada -
+V6 E9 F5, where ACIS keeps B's one face, its top and bottom edges cut where they part (V6 E8 F4). Two
+that cross between their shared ends combine too (i75–i78: CV splines crossing three times; ACIS
+4337.0692 for the union and 3179.5888 for what they share, 6216.2430 and 3179.6125 with one 15 high,
+its fitted curves' figures, 7 objects exploded; 4337.0778391, 3179.5888276 and 6216.2445057 here, exact
+against the splines' own areas). A result of nothing says `Null region created - deleted` (es `Región nula creada -
 eliminada.`, pt-BR `Foi criada uma região nula - excluída`) or `Null solid created - deleted` (es
 `Sólido nulo creado - eliminado`, pt-BR `Foi criado um sólido nulo - excluído`) and erases them
 (b05, b06, s02, s08). One undo step each, one that makes nothing too (b09, s06; regions/p307,
@@ -1497,9 +1501,7 @@ leaves the solids as they were.
 part of where their faces overlap and part away but extrusions of splines (two general sweeps, NURBS
 or revolutions that run together and then apart), and two such extrusions touching face to face
 along their shared stretch, each on its own side (their union refused; their intersection and
-differences made); two extrusions of splines through the same ends
-that cross between them, refused more often than not (a sweep of them, 12 of 20, none sharing a
-stretch; unprobed in AutoCAD); two faces a hair apart, within ten times the tolerance (two such prisms
+differences made); two faces a hair apart, within ten times the tolerance (two such prisms
 whose tops lie 1e-5 apart), a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
 2 s) and most balls tangent at a cone's apex to one of its rulings other than i52's (of 300 on

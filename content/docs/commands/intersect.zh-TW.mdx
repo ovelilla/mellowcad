@@ -24,7 +24,7 @@ INTERSECT（交集）指令只保留兩個以上 3D 實體，或同一平面上�
 
 ## 尚未支援的功能 [#missing]
 
-曲面，此處不存在。MellowCAD 目前還無法計算、而 AutoCAD 會將實體合併的幾種相交方式：先貼合在一起、隨後又分開的兩個曲面，除非兩者都是擠出後的雲形線的側面，以及通過相同端點、並在端點之間交叉的兩條擠出後的雲形線。這些情況會被拒絕，並顯示布林運算失敗的訊息，實體保持原狀；切割與邊之間非常薄的薄片也是如此。沿方塊的面放置的圓柱會聯集為正確的體積，但比 AutoCAD 的結果少一條邊與一個面。不保留實體歷程（SOLIDHIST、SHOWHISTORY），以籬選或前一個選取時保留哪個物件，尚未驗證。
+曲面，此處不存在。MellowCAD 目前還無法計算、而 AutoCAD 會將實體合併的幾種相交方式：先貼合在一起、隨後又分開的兩個曲面，除非兩者都是擠出後的雲形線的側面。這些情況會被拒絕，並顯示布林運算失敗的訊息，實體保持原狀；切割與邊之間非常薄的薄片也是如此。沿方塊的面放置的圓柱會聯集為正確的體積，但比 AutoCAD 的結果少一條邊與一個面。不保留實體歷程（SOLIDHIST、SHOWHISTORY），以籬選或前一個選取時保留哪個物件，尚未驗證。
 
 [功能與尚缺項目的詳細說明（英文）](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#intersect--in--es-intersec--int--pt-br-intersec--int--fr-intersect--ir--it-intersezione--it--de-schnittmenge--sm--ru-пересечение--пер--pl-iloczyn--il--cs-průnik--pn--hu-közösrész--ko)
 

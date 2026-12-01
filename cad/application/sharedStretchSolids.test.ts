@@ -78,6 +78,52 @@ function areaUnder(curve: BSplineCurve): number {
   return sum
 }
 
+/**
+ * The areas under two CV splines of one count of points, and under the lower
+ * of them at each x: their points' x the same, so is x along their common
+ * parameter, and the lower one changes only where they cross, sought by
+ * bisection; Gauss on each piece between crossings and knots, exact.
+ */
+function crossedAreas(
+  ya: readonly number[],
+  yb: readonly number[]
+): [number, number, number] {
+  const a = splineOf(ya)
+  const b = splineOf(yb)
+  const gap = (t: number) => bsplinePoint(a, t).y - bsplinePoint(b, t).y
+  const breaks = bsplineBreakpoints(a)
+  const cuts = [...breaks]
+  for (let k = 1; k < breaks.length; k++) {
+    const steps = 200
+    for (let i = 0; i < steps; i++) {
+      let lo = breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * i) / steps
+      let hi = breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * (i + 1)) / steps
+      if (!(gap(lo) * gap(hi) < 0)) continue
+      for (let j = 0; j < 100; j++) {
+        const m = (lo + hi) / 2
+        if (gap(lo) * gap(m) <= 0) hi = m
+        else lo = m
+      }
+      cuts.push((lo + hi) / 2)
+    }
+  }
+  cuts.sort((p, q) => p - q)
+  let sa = 0
+  let sb = 0
+  let low = 0
+  for (let k = 1; k < cuts.length; k++) {
+    for (const { t, w } of gaussRule(cuts[k - 1], cuts[k], 2)) {
+      const dx = bsplineDerivative(a, t).x
+      const ay = bsplinePoint(a, t).y
+      const by = bsplinePoint(b, t).y
+      sa += w * ay * dx
+      sb += w * by * dx
+      low += w * Math.min(ay, by) * dx
+    }
+  }
+  return [sa, sb, low]
+}
+
 function sound(brep: Brep | null): number {
   if (!brep) return 0
   expect(brepIsClosed(brep)).toBe(true)
@@ -134,6 +180,61 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     const whole = brepVolume(a) + brepVolume(b) - common
     expect(sound(brepBoolean("union", a, b))).toBeCloseTo(whole, 8)
     expect(sound(brepBoolean("union", b, a))).toBeCloseTo(whole, 8)
+  })
+
+  it("combines two that cross between their shared ends exactly, AutoCAD's within its fit (ssi/i75–i78)", () => {
+    // Three crossings, no stretch shared. ACIS combines them: the union
+    // 4337.0692, 6216.2430 with B 15 high, its fitted curves' figures; what
+    // they share 3179.5888, and 3179.6125 with B 15 high (the same solid).
+    const pa = [0, 15, 5, 15, 5, 0]
+    const pb = [0, 5, 15, 5, 15, 0]
+    const [sa, sb, low] = crossedAreas(pa, pb)
+    for (const hb of [10, 15]) {
+      const a = prism(pa, 10)
+      const b = prism(pb, hb)
+      const common = 10 * low
+      expect(common).toBeCloseTo(3179.5888276, 6)
+      expect(sound(brepBoolean("intersect", a, b))).toBeCloseTo(common, 8)
+      const whole = 10 * sa + hb * sb - common
+      expect(whole).toBeCloseTo(hb === 10 ? 4337.0778391 : 6216.2445057, 6)
+      expect(sound(brepBoolean("union", a, b))).toBeCloseTo(whole, 8)
+      expect(sound(brepBoolean("subtract", a, b))).toBeCloseTo(
+        10 * sa - common,
+        8
+      )
+    }
+  })
+
+  it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B), exact, for splines through the same ends that cross between them", () => {
+    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+      fc.assert(
+        fc.property(
+          fc.array(within(2, 25), { minLength: 5, maxLength: 5 }),
+          fc.array(within(2, 25), { minLength: 5, maxLength: 5 }),
+          within(5, 12),
+          fc.integer({ min: -1, max: 1 }),
+          (ya, yb, ha, taller) => {
+            const hb = ha + 3 * taller
+            const pa = [0, ...ya, 0]
+            const pb = [0, ...yb, 0]
+            const [sa, sb, low] = crossedAreas(pa, pb)
+            const a = prism(pa, ha)
+            const b = prism(pb, hb)
+            const common = Math.min(ha, hb) * low
+            expect(sound(brepBoolean("intersect", a, b))).toBeCloseTo(common, 7)
+            expect(sound(brepBoolean("union", a, b))).toBeCloseTo(
+              ha * sa + hb * sb - common,
+              7
+            )
+            expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(
+              hb * sb - common,
+              7
+            )
+          }
+        ),
+        { numRuns: 4 }
+      )
+    )
   })
 
   it("holds vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B), exact, for splines that share their first or last stretch", () => {

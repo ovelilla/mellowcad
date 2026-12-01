@@ -24,7 +24,7 @@ SUBTRACT（差集）命令从实体中减去其他三维实体，或从同一平
 
 ## 尚不支持的功能 [#missing]
 
-没有曲面，这里尚不具备。MellowCAD 还无法计算的几种相交方式（AutoCAD 会合并这些实体）：先贴合在一起、随后又分开的两个弯曲的面，除非二者都是拉伸后的样条曲线的侧面，以及经过相同端点、并在端点之间交叉的两条拉伸后的样条曲线。这些情况会被拒绝，实体保持原样；剖切与边之间的极薄的条片也是如此。SUBTRACT 之后选择“上一个”，会提示没有上一个选择集；AutoCAD 则找不到任何已删除的对象。不保留实体历史记录（SOLIDHIST、SHOWHISTORY）。
+没有曲面，这里尚不具备。MellowCAD 还无法计算的几种相交方式（AutoCAD 会合并这些实体）：先贴合在一起、随后又分开的两个弯曲的面，除非二者都是拉伸后的样条曲线的侧面。这些情况会被拒绝，实体保持原样；剖切与边之间的极薄的条片也是如此。SUBTRACT 之后选择“上一个”，会提示没有上一个选择集；AutoCAD 则找不到任何已删除的对象。不保留实体历史记录（SOLIDHIST、SHOWHISTORY）。
 
 [功能及尚缺部分详解（英文）](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#subtract--su--es-diferencia--dif--pt-br-subtrair--su--fr-soustraction--su--it-sottrai--sot--de-differenz--di--ru-вычитание--выч--pl-różnica--roz--cs-rozdíl--rz--hu-kivon--kv)
 

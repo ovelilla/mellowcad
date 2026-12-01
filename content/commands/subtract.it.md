@@ -2,7 +2,7 @@
 title: "Comando SOTTRAI (SUBTRACT) in AutoCAD"
 description: "Come funziona SOTTRAI (SUBTRACT, alias SOT) di AutoCAD: i solidi o le regioni da conservare, Invio, poi quelli da togliere, fori e aree compresi. Provalo."
 figure: "Un cilindro tolto da un parallelepipedo da SOTTRAI, un foro passante: prima il parallelepipedo indicato, poi il cilindro."
-sourceHash: "d09953ce4dbc"
+sourceHash: "08041fe6e065"
 ---
 
 SOTTRAI (SUBTRACT) toglie solidi 3D da altri solidi, o regioni da regioni nello stesso piano: un cilindro tolto da un parallelepipedo lascia un foro passante, un cerchio tolto da un quadrato un quadrato con un foro. Chiede due volte. Prima mostra <Message id="subtractFrom" /> e chiede gli oggetti da conservare, fino a Invio; poi <Message id="subtractWhat" /> e chiede gli oggetti da togliere, fino a Invio di nuovo. Come in AutoCAD 2027, un insieme selezionato prima viene scartato e chiesto di nuovo.
@@ -11,7 +11,7 @@ I solidi del primo insieme diventano un solo solido, e ogni solido del secondo i
 
 ## Missing
 
-Superfici, che qui non esistono. Incontri che MellowCAD non sa ancora risolvere, dove AutoCAD combina i solidi: due facce curve che corrono insieme e poi si separano, a meno che entrambe non siano facce laterali di spline estruse, e due spline estruse passanti per gli stessi estremi che si incrociano tra un estremo e l'altro. Vengono rifiutati, e i solidi lasciati com'erano; così pure una scheggia molto sottile tra un taglio e uno spigolo. Precedente dopo SOTTRAI segnala che non c'è un insieme di selezione precedente, dove AutoCAD non trova nessuno degli oggetti cancellati. Non viene conservata alcuna cronologia dei solidi (SOLIDHIST, SHOWHISTORY).
+Superfici, che qui non esistono. Incontri che MellowCAD non sa ancora risolvere, dove AutoCAD combina i solidi: due facce curve che corrono insieme e poi si separano, a meno che entrambe non siano facce laterali di spline estruse. Vengono rifiutati, e i solidi lasciati com'erano; così pure una scheggia molto sottile tra un taglio e uno spigolo. Precedente dopo SOTTRAI segnala che non c'è un insieme di selezione precedente, dove AutoCAD non trova nessuno degli oggetti cancellati. Non viene conservata alcuna cronologia dei solidi (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

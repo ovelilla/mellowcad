@@ -3,7 +3,7 @@ title: "AutoCAD KÖZÖSRÉSZ (INTERSECT) parancs"
 metaTitle: "AutoCAD KÖZÖSRÉSZ: szilárdtestek közös része"
 description: "Az AutoCAD KÖZÖSRÉSZ (INTERSECT, KO) parancsa: két vagy több 3D szilárdtestből vagy egy síkban fekvő lemezekből csak a közös rész marad, a többi törlődik."
 figure: "Egy téglatest és egy belé nyúló gömb közös része: hat sík lappal határolt gömb, délkeletről nézve."
-sourceHash: "444705c04ed2"
+sourceHash: "f71fc3a23009"
 ---
 
 A KÖZÖSRÉSZ (INTERSECT) parancs csak azt tartja meg, ami két vagy több 3D szilárdtestben, illetve két vagy több egy síkban fekvő lemezben közös, a többit törli: egy téglatestből és egy belé nyúló gömbből sík lapokkal határolt gömb marad. Az Enter billentyűig kér objektumokat, ahogy az <Command id="UNION" /> parancs, és átugorja, ami sem szilárdtest, sem lemez. Ahogy az AutoCAD 2027-ben, a parancs előtt kijelölt objektumokat elveti, és újra kéri őket. A szilárdtesteket és a lemezeket külön dolgozza fel, a lemezeket síkonként.
@@ -12,7 +12,7 @@ Az elsőként kiválasztott objektum lesz az eredmény, a fóliájával és a sz
 
 ## Missing
 
-A felületek, amelyek itt nem léteznek. Olyan találkozások, amelyeket a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: az előbb együtt futó, majd szétváló két görbe lap, kivéve, ha mindkettő egy-egy kihúzott spline oldallapja, valamint két, ugyanazokon a végpontokon átmenő kihúzott spline, amelyek a végpontok között keresztezik egymást. Ezeket a parancs azzal az üzenettel utasítja el, hogy egy logikai művelet nem sikerült, és a szilárdtesteket változatlanul hagyja; ugyanígy jár a vágás és egy él közötti nagyon vékony szelet is. Az egy téglatest lapján fekvő henger egyesítése a helyes térfogatot adja, de eggyel kevesebb éllel és lappal, mint az AutoCAD-ben. A szilárdtest előzményei nem őrződnek meg (SOLIDHIST, SHOWHISTORY), és hogy Felfűz vagy Előző kijelöléskor melyik objektum marad meg, nincs ellenőrizve.
+A felületek, amelyek itt nem léteznek. Olyan találkozások, amelyeket a MellowCAD még nem tud kiszámítani, míg az AutoCAD elvégzi a műveletet a szilárdtestekkel: az előbb együtt futó, majd szétváló két görbe lap, kivéve, ha mindkettő egy-egy kihúzott spline oldallapja. Ezeket a parancs azzal az üzenettel utasítja el, hogy egy logikai művelet nem sikerült, és a szilárdtesteket változatlanul hagyja; ugyanígy jár a vágás és egy él közötti nagyon vékony szelet is. Az egy téglatest lapján fekvő henger egyesítése a helyes térfogatot adja, de eggyel kevesebb éllel és lappal, mint az AutoCAD-ben. A szilárdtest előzményei nem őrződnek meg (SOLIDHIST, SHOWHISTORY), és hogy Felfűz vagy Előző kijelöléskor melyik objektum marad meg, nincs ellenőrizve.
 
 ## Questions
 

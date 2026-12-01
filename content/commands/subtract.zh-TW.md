@@ -3,7 +3,7 @@ title: "AutoCAD SUBTRACT（差集）指令"
 metaTitle: "CAD 差集（SUBTRACT）：挖除實體與面域"
 description: "AutoCAD SUBTRACT（差集，SU）的用法：要保留的實體或面域、按 Enter，再選取要從中減去的物件，包括挖孔與減去面積。可以在瀏覽器中免費試用。"
 figure: "以 SUBTRACT 從方塊中減去圓柱，在方塊上留下貫穿的孔：先點選方塊，再點選圓柱。"
-sourceHash: "d09953ce4dbc"
+sourceHash: "08041fe6e065"
 ---
 
 SUBTRACT 從其他實體中減去 3D 實體，或從同一平面的面域中減去面域：從方塊中減去圓柱，會留下貫穿方塊的孔；從正方形中減去圓，會得到有孔的正方形。它詢問兩次。先顯示 <Message id="subtractFrom" />，要求選取要保留的物件，直到按 Enter；再顯示 <Message id="subtractWhat" />，要求選取要減去的物件，直到再次按 Enter。與 AutoCAD 2027 相同，在指令之前選取的選集會被捨棄並重新詢問。
@@ -12,7 +12,7 @@ SUBTRACT 從其他實體中減去 3D 實體，或從同一平面的面域中減�
 
 ## Missing
 
-曲面：此處沒有曲面。MellowCAD 目前還無法計算、而 AutoCAD 會將實體合併的幾種相接方式：先貼合在一起、隨後又分開的兩個曲面，除非兩者都是擠出後的雲形線的側面，以及通過相同端點、並在端點之間交叉的兩條擠出後的雲形線。這些情況會被拒絕，實體保持原狀；切割與邊之間非常薄的狹條也是如此。SUBTRACT 之後的「前一個」會說明沒有前一個選集，AutoCAD 則找不到任何已刪除的物件。不保留實體歷程記錄（SOLIDHIST、SHOWHISTORY）。
+曲面：此處沒有曲面。MellowCAD 目前還無法計算、而 AutoCAD 會將實體合併的幾種相接方式：先貼合在一起、隨後又分開的兩個曲面，除非兩者都是擠出後的雲形線的側面。這些情況會被拒絕，實體保持原狀；切割與邊之間非常薄的狹條也是如此。SUBTRACT 之後的「前一個」會說明沒有前一個選集，AutoCAD 則找不到任何已刪除的物件。不保留實體歷程記錄（SOLIDHIST、SHOWHISTORY）。
 
 ## Questions
 

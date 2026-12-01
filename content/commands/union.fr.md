@@ -2,7 +2,7 @@
 title: "Commande UNION dans AutoCAD"
 description: "Comment fonctionne UNION (UNI) d'AutoCAD : solides 3D ou régions d'un même plan réunis en un seul objet, ce qu'elle ignore et pourquoi elle en demande deux."
 figure: "Deux boîtes qui se chevauchent, réunies en un seul solide par UNION : vues du sud-est, lignes cachées supprimées."
-sourceHash: "0afe395bc4af"
+sourceHash: "1ef8968dc57c"
 ---
 
 UNION réunit deux solides 3D ou plus en un seul solide, ou deux régions ou plus situées dans un même plan en une seule région : leur partie commune ne compte qu'une fois, et les arêtes intérieures disparaissent. La commande demande des objets, autant que vous voulez, et Entrée les combine. Comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé, et ce qui n'est ni un solide ni une région est ignoré. Les solides et les régions sont combinés séparément : tous les solides en un seul, les régions plan par plan.
@@ -11,7 +11,7 @@ L'objet sélectionné en premier devient le résultat, avec son calque et sa cou
 
 ## Missing
 
-Les surfaces, qui n'existent pas ici. Des rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent, sauf si ce sont toutes deux des faces latérales de splines extrudées ; deux de ces faces latérales qui s'appliquent l'une contre l'autre le long du tronçon qu'elles partagent ; et deux splines extrudées passant par les mêmes extrémités et qui se croisent entre celles-ci. Ces cas sont refusés, et les solides restent tels qu'ils étaient ; de même pour une lamelle très fine entre une coupe et une arête. Un cylindre couché le long d'une face d'une boîte se réunit en un volume correct, mais avec une arête et une face de moins que dans AutoCAD. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY).
+Les surfaces, qui n'existent pas ici. Des rencontres que MellowCAD ne sait pas encore résoudre, là où AutoCAD combine les solides : deux faces courbes qui se confondent puis se séparent, sauf si ce sont toutes deux des faces latérales de splines extrudées, et deux de ces faces latérales qui s'appliquent l'une contre l'autre le long du tronçon qu'elles partagent. Ces cas sont refusés, et les solides restent tels qu'ils étaient ; de même pour une lamelle très fine entre une coupe et une arête. Un cylindre couché le long d'une face d'une boîte se réunit en un volume correct, mais avec une arête et une face de moins que dans AutoCAD. Aucun historique de solide n'est gardé (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

@@ -2,7 +2,7 @@
 title: "Polecenie RÓŻNICA (SUBTRACT) w AutoCADzie"
 description: "Jak działa polecenie RÓŻNICA (SUBTRACT, skrót ROZ) w AutoCADzie: bryły lub regiony, które zostają, Enter, potem te do odjęcia, z otworami."
 figure: "Walec odjęty od prostopadłościanu poleceniem RÓŻNICA, otwór na wylot: najpierw wskazany prostopadłościan, potem walec."
-sourceHash: "d09953ce4dbc"
+sourceHash: "08041fe6e065"
 ---
 
 Polecenie RÓŻNICA (SUBTRACT) odejmuje bryły 3D od innych brył albo regiony od regionów w tej samej płaszczyźnie: walec odjęty od prostopadłościanu zostawia w nim otwór na wylot, okrąg odjęty od kwadratu – kwadrat z otworem. Pyta dwa razy. Najpierw wyświetla <Message id="subtractFrom" /> i pyta o obiekty, które mają zostać, aż naciśniesz Enter; potem <Message id="subtractWhat" /> i pyta o obiekty do odjęcia, aż ponownie naciśniesz Enter. Jak w AutoCADzie 2027 zbiór wybrany wcześniej zostaje odrzucony i pytanie pada ponownie.
@@ -11,7 +11,7 @@ Bryły pierwszego zbioru stają się jedną bryłą, a każda bryła drugiego zb
 
 ## Missing
 
-Powierzchnie, których tu nie ma. Układy brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: dwie zakrzywione ściany, które biegną razem, a potem się rozchodzą, chyba że obie są ścianami bocznymi wyciągniętych splajnów oraz dwa wyciągnięte splajny przechodzące przez te same końce, które przecinają się między tymi końcami. Są one odrzucane, a bryły pozostają bez zmian; tak samo bardzo cienki pasek między cięciem a krawędzią. Poprzedni po poleceniu RÓŻNICA informuje, że nie ma poprzedniego zbioru wskazań, podczas gdy AutoCAD nie znajduje żadnego z usuniętych obiektów. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
+Powierzchnie, których tu nie ma. Układy brył, których MellowCAD nie potrafi jeszcze obliczyć, choć AutoCAD wykonuje na nich operację: dwie zakrzywione ściany, które biegną razem, a potem się rozchodzą, chyba że obie są ścianami bocznymi wyciągniętych splajnów. Są one odrzucane, a bryły pozostają bez zmian; tak samo bardzo cienki pasek między cięciem a krawędzią. Poprzedni po poleceniu RÓŻNICA informuje, że nie ma poprzedniego zbioru wskazań, podczas gdy AutoCAD nie znajduje żadnego z usuniętych obiektów. Historia brył nie jest przechowywana (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 
