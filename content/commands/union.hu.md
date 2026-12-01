@@ -2,7 +2,7 @@
 title: "AutoCAD EGYESÍT (UNION) parancs"
 description: "Így működik az AutoCAD EGYESÍT (UNION, EG) parancsa: 3D szilárdtestek vagy egy síkban lévő lemezek egy objektummá, mit hagy ki, miért kér kettőt. Próbálja ki!"
 figure: "Két egymást átfedő téglatest az EGYESÍT paranccsal egy szilárdtestté egyesítve: délkeletről nézve, takart vonalak nélkül."
-sourceHash: "d8a40674b024"
+sourceHash: "58396e93e405"
 ---
 
 Az EGYESÍT (UNION) parancs két vagy több 3D szilárdtestet egyetlen szilárdtestté egyesít, vagy két vagy több, egy síkban fekvő lemezt egyetlen lemezzé: ahol átfedik egymást, az egyszer számít, és a belső élek eltűnnek. Objektumokat kér, annyit, amennyit akar, és az Enter egyesíti őket. Ahogy az AutoCAD 2027-ben, az előre kijelölt halmazt elveti, és újra rákérdez, ami pedig se nem szilárdtest, se nem lemez, azt kihagyja. A szilárdtesteket és a lemezeket külön egyesíti: az összes szilárdtestet egybe, a lemezeket síkonként.

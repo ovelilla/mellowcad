@@ -24,8 +24,11 @@ de otros conos exacta o rehusada, nunca errónea, el giro del perfil de SWEEP do
 que se cruzan; la 7d-9, en parte (1/12/2026): la barra junto al ápice exacta y la bola un pelo dentro de
 la tangencia rehusada al momento, las bolas tangentes en el ápice hechas donde se rehusaban (402 de
 600, la cúspide medida a lo largo de un paralelo), por qué el cono sigue midiéndose desde su ápice,
-y la esquina que AutoCAD trunca entre dos arcos, sondeada y construida; lo siguiente es la 7d-10, la
-7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+y la esquina que AutoCAD trunca entre dos arcos, sondeada y construida; la 7d-10, en parte (1/12/2026):
+las cifras erróneas sin aviso anteriores a la 7d-9 (las barras y la bola tangentes por dentro, la
+barra junto al ápice, las extrusiones de splines que salen de un extremo con una tangente, una
+intersección vacía) arregladas o rehusadas, y las bolas grandes tangentes en el ápice exactas; lo
+siguiente es la 7d-11, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -862,6 +865,77 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         sobre su cota de 5e-8), sin tocar.
      6. El círculo entre dos arcos rehusado un 13 % por VALLEY; un perfil con splines por dentro de
         una esquina junto a un arco; el coste de Hidden.
+     **Hecha en parte** (1/12/2026; lo demás, la 7d-11). **Lo cerrado antes de construir**
+     (sweep/s185 otra vez con MPDUMP, que carga: dos sondas seguidas al empezar): con los dos
+     desplazados encogiendo, AutoCAD deja cuatro caras: la tapa de entrada entera, el toro del primer
+     arco (R 17) hasta su encuentro con el del segundo, que pasa por el cruce de los desplazados
+     ((36.087119, 3.456440), arriba y abajo del tubo), el toro del segundo (R 7) desde allí, y la
+     tapa de salida cortada por el tubo del primero (1.06774 de π). La regla candidata, la unión de
+     los dos tramos menos la cola del primero más allá del tubo del segundo y la cabeza del segundo
+     antes del primero, da esas cuatro caras con sus áreas a 6e-5, pero 90.83707 donde MPDUMP da
+     90.8397527: AutoCAD guarda 2,7e-3 más, una rebanada entre los dos tubos junto al cruce, sin
+     hallar (nuestras cifras de esas piezas, contrastadas con una integral propia por rebanadas).
+     **Hecho:** el punto 1 de raíz, cada contraejemplo como test fijo que falla sin el arreglo: el
+     encuentro cortado en un nodo donde las superficies se tocan, que con una holgura menor que la
+     tolerancia es un cuello, se mide sobre la spline a través de él (`touchReach`, la spline doblada
+     sobre el encuentro donde cede a él), y las pistas donde se pone un nodo se comprueban otra vez
+     contra el encuentro (un tramo de 0,126 marchado a través del nodo quedaba combado 1e-2 junto a
+     él); un resultado cortado así se mide otra vez y se rehúsa si no cierra; un grupo de tramos no
+     mide más de ocho de los que tiene al lado (la barra junto al ápice, 2e-9 de `u` perdidos); el
+     encuentro de dos curvas se toma solo donde Newton se asienta (las splines que salen de un
+     extremo con una tangente, empalmadas en un punto a 6,6e-7 de la otra); y dos sólidos cuyas
+     caras se cruzan nunca dan una intersección ni una diferencia vacías (una bola tangente en el
+     ápice, su encuentro duplicado por un lazo de 0,0094, vacía donde comparten 0,21). El punto 2,
+     hallado: la cara de fuera de la bola alcanza un polo del eje con que se mide y sus columnas
+     subían desde él, tan largas como la bola; desde la altura de su lazo, exactas (6e-11). Barridos
+     de 300 semillas por familia, en los dos órdenes, contra integrales propias comprobadas de dos
+     maneras (la base `bccc07d8` y ahora; por semilla y orden, hechas a 1e-9, rehusadas, erróneas):
+     barras tangentes por dentro, 187, 259 y 154 (una 22 fuera), ahora 331, 269 y 0 (la peor a
+     2,7e-10; `571d457b`, como la base); una bola y una barra así, 31, 334 y 235, ahora 252, 347 y 1
+     (1,4e-9); la barra junto al ápice, 292, 300 y 8, ahora 300, 300 y 0; las bolas tangentes en el
+     ápice, 395, 198 y 7, ahora 404, 196 y 0 (2e-10); un pelo a cada lado (200), 88, 292 y 20, ahora
+     102, 296 y 2 (7e-9 y 1,5e-9, las dos ya en la base); las extrusiones de splines, 5 y 1 erróneas
+     de 300, ahora ninguna (98 de la tanda uniforme). **Encontrado y sin arreglar:** las dos bolas
+     de un pelo de arriba (lo compartido 7e-9 corto, en los dos órdenes), la bola con la barra a
+     1,4e-9; la semilla 90905575 de `sweeps.test.ts` reproducida (una revolución de volumen 7e-8 a 244
+     del origen a lo largo de su eje, 5,9e-8 sobre su cota relativa), sin arreglar. La segunda lectura
+     (una hora, sus integrales propias, dos maneras cada una) confirmó las cinco familias, unas 600
+     cifras erróneas de la base hechas exactas o rehusadas sin coste, y halló, anteriores a la sesión
+     e iguales en la base: dos barras en ángulo recto de ejes que se cortan y radios a 6e-6, lo
+     compartido 2,4e-4 corto en los dos órdenes; una barra cuyo lado pasa a menos de 1e-7 del ápice,
+     la barra primero, hasta 3,3e-7; dos extrusiones de splines con sus dos primeros puntos comunes y
+     alturas distintas, una unión 8,4e-8 fuera (la base, 1,2e-7); dos que se cruzan a ángulo rasante,
+     una diferencia vacía donde es 5,9e-4 (las normales casi paralelas: la negativa de la vacía no
+     la ve); y dos bolas con barra a 1,2 y 1,8e-9. La comprobación otra vez tras los nodos rehúsa
+     algunos casos que la base hacía en parte bien (15 de 612 operaciones en sus barras; esos casos
+     tenían otras a 4e-5). La puerta del commit de documentación halló una regresión de la primera
+     pieza: una caja en la esquina de s64 (la semilla 1573079614 de `pathSweeps.test.ts`), 6,1e-5
+     fuera, donde el toro y el cilindro del relleno se tocan exactamente y no hay cuello: el tramo
+     sobre la spline crece ahora con la holgura de las superficies en el nodo (nada donde es cero);
+     un umbral de la holgura, probado antes, dejaba fuera cuellos de 1e-14 (6,2e-9; su segunda
+     lectura). Su segunda lectura (3.000 casos más, girados y lejos del origen) no halló nada contra
+     él, y sí, anteriores: el tubo de s64 girado en el espacio, cajas hasta 4,3e-6 fuera (girado y a
+     1.000 del origen, el tubo no se hace), y dos barras de un mismo radio a 1e-10–1e-9 del toque,
+     hasta 1,06e-8. Otra semilla de esa puerta, una caja con un toro enorme (1455761761 de
+     `solidBooleans.test.ts`, 1,06e-5 fuera de la identidad), es anterior: igual en la base.
+   - **7d-11 — lo que queda de la 7d-10**, por este orden:
+     1. Cifras erróneas sin aviso anteriores, halladas por la segunda lectura de la 7d-10: las barras
+        en ángulo recto de radios a 6e-6 (2,4e-4), la barra a menos de 1e-7 del ápice (3,3e-7), las
+        extrusiones de splines con dos puntos comunes y alturas distintas (8,4e-8) y las que se
+        cruzan a ángulo rasante (una diferencia vacía, 5,9e-4); las bolas de un pelo junto a la
+        tangencia en el ápice con lo compartido 7e-9 corto (dos de 400), y la bola con la barra
+        tangente por dentro a 1,2–1,8e-9; la caja con el toro enorme (semilla 1455761761, 1,06e-5),
+        el tubo de s64 girado (4,3e-6; a 1.000, sin hacer) y las barras de un mismo radio a 1e-10 del
+        toque (1,06e-8).
+     2. Las bolas tangentes en el ápice que aún se rehúsan (196 de 600, casi todas «unsupported» en
+        el encuentro: el tope de pares, la búsqueda de lazos o el encuentro sin verificar), y las de
+        un pelo a cada lado (296 de 400).
+     3. La esquina entre dos arcos con los dos desplazados encogiendo (s185: la rebanada de 2,7e-3
+        entre los tubos que AutoCAD guarda), con más tramos o con un perfil no convexo.
+     4. Dos extrusiones de splines que se tocan cara contra cara en su tramo compartido y las caras
+        de barridos, NURBS o revoluciones que coinciden en parte.
+     5. La semilla 90905575 de `sweeps.test.ts`; el círculo entre dos arcos rehusado un 13 % por
+        VALLEY; un perfil con splines por dentro de una esquina junto a un arco; el coste de Hidden.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

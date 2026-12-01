@@ -2,7 +2,7 @@
 title: "Příkaz PRŮNIK (INTERSECT) v AutoCADu"
 description: "Jak funguje PRŮNIK (INTERSECT) v AutoCADu: ze dvou nebo více 3D těles nebo oblastí v jedné rovině zůstane jen společná část, zbytek zmizí."
 figure: "Kvádr a koule, která do něj zasahuje, po průniku: jejich společná část je koule se šesti rovinnými plochami, viděná od jihovýchodu."
-sourceHash: "b6cb5fd02c0a"
+sourceHash: "3ca99cf66e93"
 ---
 
 Příkaz PRŮNIK (INTERSECT) ponechá jen to, co mají dvě nebo více 3D těles nebo dvě nebo více oblastí v jedné rovině společné, a zbytek vymaže: kvádr a koule, která do něj zasahuje, zanechají kouli s rovinnými plochami. Ptá se na objekty až do Enter, jako příkaz <Command id="UNION" />, a vynechá to, co není těleso ani oblast. Jako v AutoCADu 2027 se sada vybraná před příkazem zahodí a otázka na objekty se zopakuje. Tělesa a oblasti se počítají zvlášť, oblasti rovinu po rovině.

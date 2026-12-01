@@ -86,9 +86,12 @@ us to walk again, whereas a command costs the same before or after it.
    combined exactly, a ball a hair inside the tangent position refused at once, balls tangent at
    other cones' apexes made where they were refused (402 of 600, the cusp measured along a
    parallel), why a cone is still measured from its apex (modify.md), SWEEP's corner AutoCAD cuts
-   short between two arcs, probed and built (draw.md). Next, 7d-10 (two extruded splines a hair
-   apart along a stretch, the balls still refused, the corner where both offsets shrink, faces
-   lying on each other in part, Hidden's cost), 7c-2 (sections of
+   short between two arcs, probed and built (draw.md); 7d-10 in part (2026-12-01): the wrong figures
+   found from before the 7d-9 fixed or refused (bars and a ball tangent inside, a bar beside an apex,
+   extruded splines leaving a shared end along one tangent, an empty intersection), the big balls
+   tangent at an apex exact (modify.md). Next, 7d-11 (two balls a hair from that tangency 7e-9 off,
+   the balls still refused, the corner where both offsets shrink, faces lying on each other in
+   part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own
