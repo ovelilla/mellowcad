@@ -2380,7 +2380,15 @@ outside); between two arcs the same rule where the first arc's offset grows into
 profile on the outside; s159, s182, s183, s188, s190), the arcs cut by the cylinder of the conic where
 the distances from their circles' offsets are equal, an ellipse or a hyperbola with their centres
 for foci, the centres' perpendicular bisector where both radii are equal and grow alike (s132, s136),
-exact as a rational quadratic Bézier (0.7 to 1.5 s) —, and faces of one surface merge (s55: one top across both legs, 8
+exact as a rational quadratic Bézier (0.7 to 1.5 s); where the first arc's offset shrinks into
+the corner and the second's grows, along a path of those two arcs alone, AutoCAD's own cut: the first
+piece alone, less the second's hole, what lies towards the second arc's centre from its inner wall
+within its angles, nothing else of the second piece but that wall (s178's MPDUMP: the two tori and
+the start's cap; s158 77.8282, s178 322.2290, s179 169.3996, s187 77.6092 by the command, here
+77.8275932, 322.2257390, 169.3995704 and 77.6072295, exact against an integral of that region by
+sections, ACIS's tori 2e-3 off and MPDUMP's 322.2257117), a profile whose inner side, height by
+height, comes no further out than its outer side ever does, and whose end at the corner lies in the
+hole —, and faces of one surface merge (s55: one top across both legs, 8
 faces); a closed path has no caps (s56, s57, s60). Volume and MASSPROP exact (s01's 4712.3890, s03's torus
 789.5684, s04's 2261.9467, s14's 570.0046, s55's 638.3158, s56's 1010.6008, s57's 4523.8934, s59's
 339.4113, s60's 1273.2632, s63's 569.5636, s75's 2261.9467, s76's 720).
@@ -2417,11 +2425,11 @@ twist round a turn (s93: 720 lists `0`; s99: −90 `270`). The palette's Geometr
 (where LUPREC is 4) and no degree sign. It snaps, moves, turns, scales and mirrors as REVOLVE's does,
 its history kept (a length scaled with it, **unverified**).
 
-**Missing:** the corner between two arcs reached through an offset shrinking into it, the first
-arc turning the corner's way with the profile on the inside: AutoCAD keeps a solid cut short near
-where the offsets cross, the second arc's piece gone (s158 77.8282, s178 322.2290 and s179 169.3996
-along s131's path from its start, s185, s187), whose rule no probe pinned, refused here with `Unable
-to sweep 1 selected objects.`; the tie of a level tangent along a spline, an ellipse or an arc out of
+**Missing:** the corner between two arcs reached through an offset shrinking into it where the
+second's shrinks too (s185, 90.8398: both pieces kept, cut by a rule no probe pinned), or with more
+pieces than those two arcs, or a profile leaning across itself or whose end at the corner does not
+lie in the second piece's hole (each **unverified** in AutoCAD), refused here with `Unable to sweep 1
+selected objects.`; the tie of a level tangent along a spline, an ellipse or an arc out of
 the XY plane (**unverified**: probed on arcs in it); a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
 chords (s113: `Sweep length` 69.4920, its eight) but sweeps a volume, 867.8850, that neither those
 chords mitred nor the spline itself give (873.27): what ACIS runs it along is not known; a helix (no

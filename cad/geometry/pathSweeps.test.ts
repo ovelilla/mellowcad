@@ -697,10 +697,19 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       expect(Math.abs(brepVolume(tube) / round - 1)).toBeLessThan(1e-8)
     }
     // Run from HILL's start the first offset shrinks into the corner, where
-    // AutoCAD keeps a solid cut short past the crossing (s178 322.2290, s179
-    // 169.3996): refused.
-    expect(swept(circle(2), p(-3, 0), HILL)).toBeNull()
-    expect(swept(rectangle(), p(-3, 0), HILL)).toBeNull()
+    // AutoCAD keeps the first piece less the second's hole (s178 322.2290,
+    // MPDUMP 322.2257117, ACIS's fitted surfaces; s179 169.3996): by an
+    // integral of that region across Z, ray by ray from the first arc's
+    // centre, 322.2257390 and 169.3995704.
+    for (const [profile, exact] of [
+      [circle(2), 322.225739],
+      [rectangle(), 169.3995704],
+    ] as const) {
+      const cut = swept(profile, p(-3, 0), HILL)!
+      expect(brepIsClosed(cut)).toBe(true)
+      expect(eulerHolds(cut)).toBe(true)
+      expect(brepVolume(cut)).toBeCloseTo(exact, 6)
+    }
   })
 
   it("sweeps a triangle, its sides slanted across the path's plane, on a turn's inside beside an arc", () => {
@@ -836,7 +845,8 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       ],
     }
     // Run back, as SWEEP runs it picked nearer that end: from its start the
-    // first offset shrinks into the corner, refused (s178).
+    // first offset shrinks into the corner, but the first piece's end does not
+    // lie in the second's hole, where s178's cut was never probed: refused.
     expect(swept(box, p(0, 0), near)).toBeNull()
     const brep = swept(box, p(0, 0), pathReversed(near))!
     expect(brepIsClosed(brep)).toBe(true)

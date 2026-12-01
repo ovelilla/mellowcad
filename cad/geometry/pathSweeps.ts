@@ -16,6 +16,7 @@ import {
   PlanarSimilarity,
   curveBox,
   curveMapped,
+  curvePoint,
   rayCrossings,
 } from "./planarCurves"
 import { Brep, RailCurve, SweepMotion, boxBrep, brepIsClosed } from "./solids"
@@ -573,7 +574,7 @@ function insideCut(
   before: AnalyticPiece,
   after: AnalyticPiece,
   profile: PlanarProfile
-): InsideCut | null | undefined {
+): InsideCut | "truncated" | null | undefined {
   const inward = cross3(corner.axis, corner.out)
   let dMin = Infinity
   let dMax = -Infinity
@@ -715,6 +716,157 @@ function insideCut(
   }
 }
 
+/** Heights across the profile it is cut at, to find the radius the hole's cylinder may take. */
+const HOLE_HEIGHTS = 64
+
+/** Samples along each of the profile's curves the cuts and the end's check read. */
+const HOLE_SAMPLES = 64
+
+/**
+ * Where a path of two arcs turns a corner with the profile wholly on its
+ * inside, the first arc's offset shrinking into it and the second's
+ * growing: AutoCAD keeps the first piece alone, less the second piece's
+ * hole, what lies towards the second arc's centre from its inner wall
+ * within its angles, and nothing else of the second piece but that wall
+ * (sweep/s158 77.8282, s178 322.2290, s179 169.3996, s187 77.6092: an
+ * integral of that region, by sections across the axis, 77.8275932,
+ * 322.2257390, 169.3995704 and 77.6072295, MPDUMP's 77.8275937, 322.2257117
+ * and 77.6072335). The hole is a sector of the cylinder about the second
+ * arc's axis, as high as the profile and of a radius between the most its
+ * inner side and the least its outer side reach at any height, less the
+ * second piece. Null where no such radius is (a profile that leans across
+ * itself), where the first piece's end does not lie wholly in the hole, or
+ * where both offsets shrink (s185 90.8398: both pieces kept, cut otherwise,
+ * the rule not found).
+ */
+function truncatedCorner(
+  first: Extract<AnalyticPiece, { kind: "arc" }>,
+  second: Extract<AnalyticPiece, { kind: "arc" }>,
+  start: PlanarProfile,
+  corner: PlanarProfile,
+  end: PlanarProfile
+): Brep | null {
+  const loops = corner.faces.flatMap((f) => f.loops)
+  if (loops.length !== 1) return null
+  const axis = second.axis
+  const toStart = sub3(second.start, second.center)
+  const x = normalize3(sub3(toStart, scale3(axis, dot3(toStart, axis))))
+  if (!x) return null
+  const radial = (p: Vec3) => {
+    const q = sub3(p, second.center)
+    return {
+      r: length3(sub3(q, scale3(axis, dot3(q, axis)))),
+      h: dot3(q, axis),
+    }
+  }
+  const outline = (profile: PlanarProfile) =>
+    profile.faces.flatMap((f) =>
+      f.loops.flatMap((loop) =>
+        loop.flatMap((c) =>
+          Array.from({ length: HOLE_SAMPLES }, (_, k) =>
+            axesToWorld(profile.axes, {
+              ...curvePoint(c, k / HOLE_SAMPLES),
+              z: profile.elevation,
+            })
+          )
+        )
+      )
+    )
+  const ring = outline(corner).map(radial)
+  // The heights from the curves' boxes: the first piece reaches no further.
+  const heights = loops.flatMap((loop) =>
+    loop.flatMap((c) => {
+      const box = curveBox(c)
+      return [box.min.x, box.max.x].flatMap((x) =>
+        [box.min.y, box.max.y].map(
+          (y) =>
+            radial(axesToWorld(corner.axes, { x, y, z: corner.elevation })).h
+        )
+      )
+    })
+  )
+  const lo = Math.min(...heights)
+  const hi = Math.max(...heights)
+  if (!(hi - lo > MODEL_TOLERANCE)) return null
+  // Each height's run across the profile: its inner and outer reach.
+  const cutAt = (h: number): [number, number] | null => {
+    const rs: number[] = []
+    for (let k = 0; k < ring.length; k++) {
+      const a = ring[k]
+      const b = ring[(k + 1) % ring.length]
+      // Half open, so a sample on the height counts once.
+      if (a.h <= h === b.h <= h) continue
+      rs.push(a.r + ((b.r - a.r) * (h - a.h)) / (b.h - a.h))
+    }
+    return rs.length === 2 ? [Math.min(...rs), Math.max(...rs)] : null
+  }
+  let inner = -Infinity
+  let outer = Infinity
+  for (let k = 1; k < HOLE_HEIGHTS; k++) {
+    const run = cutAt(lo + ((hi - lo) * k) / HOLE_HEIGHTS)
+    if (!run) return null
+    inner = Math.max(inner, run[0])
+    outer = Math.min(outer, run[1])
+  }
+  if (!(outer > inner)) return null
+  const radius = (inner + outer) / 2
+  // The first piece's end, where it meets the corner, lies in the hole.
+  const y = cross3(axis, x)
+  const within = (p: Vec3) => {
+    const q = sub3(p, second.center)
+    const turn = Math.atan2(dot3(q, y), dot3(q, x))
+    return turn >= 0 && turn <= second.angle
+  }
+  for (const p of outline(end)) {
+    const { r, h } = radial(p)
+    const inset = (hi - lo) * 1e-6
+    const run = cutAt(Math.min(hi - inset, Math.max(lo + inset, h)))
+    if (!run || !(r < run[0] - MODEL_TOLERANCE) || !within(p)) return null
+  }
+  const piece = pieceSolid(first, start, null, null)
+  const kept = pieceSolid(second, corner, null, null)
+  if (!piece || !kept) return null
+  const centre = { x: dot3(second.center, x), y: dot3(second.center, y) }
+  const sector = extrusionBrep(
+    {
+      axes: { x, y, z: axis },
+      elevation: dot3(second.center, axis) + lo,
+      faces: [
+        {
+          loops: [
+            [
+              {
+                kind: "line",
+                start: centre,
+                end: { x: centre.x + radius, y: centre.y },
+              },
+              {
+                kind: "arc",
+                center: centre,
+                radius,
+                startAngle: 0,
+                sweep: second.angle,
+              },
+              {
+                kind: "line",
+                start: {
+                  x: centre.x + radius * Math.cos(second.angle),
+                  y: centre.y + radius * Math.sin(second.angle),
+                },
+                end: centre,
+              },
+            ],
+          ],
+        },
+      ],
+    },
+    scale3(axis, hi - lo)
+  )
+  if (!sector) return null
+  const hole = brepBoolean("subtract", sector, kept)
+  return hole ? brepBoolean("subtract", piece, hole) : piece
+}
+
 /** Where a corner between two arcs trims either arc ({@link arcsCut}). */
 interface ArcTrim {
   readonly reach: number
@@ -752,7 +904,7 @@ function arcsCut(
   dMin: number,
   dMax: number,
   reach: number
-): InsideCut | null {
+): InsideCut | "truncated" | null {
   const C = corner.point
   const e1 = corner.into
   const e2 = cross3(corner.axis, e1)
@@ -781,13 +933,12 @@ function arcsCut(
     sides.push({ arc, c, R: Math.hypot(c.x, c.y), s, away: turn })
   }
   const [A, B] = sides
-  // WHY refused: where the first arc's offset shrinks into the corner,
-  // AutoCAD keeps a solid cut short past the crossing, its second arc's
-  // piece gone (s158 77.8282, s178 322.2290, s179 169.3996, s187 77.6092,
-  // s185: s131's path and others run from their start), which no rule here
-  // gives; run the other way, its offset growing first, it follows the rule
-  // (s131, s159, s188), as where both grow (s182, s183).
-  if (A.s < 0) return null
+  // Where the first arc's offset shrinks into the corner and the second's
+  // grows, AutoCAD keeps a solid cut short, its second arc's piece gone
+  // ({@link truncatedCorner}); both shrinking, its rule not found (s185);
+  // run the other way, the first growing, the rule here (s131, s159, s188),
+  // as where both grow (s182, s183).
+  if (A.s < 0) return B.s > 0 ? "truncated" : null
   const gap = { x: B.c.x - A.c.x, y: B.c.y - A.c.y }
   const D = Math.hypot(gap.x, gap.y)
   if (!(D > MODEL_TOLERANCE)) return null
@@ -1194,6 +1345,17 @@ export function pathSweepBrep(
         starts[i]
       )
       if (cut === null) return null
+      if (cut === "truncated") {
+        if (n !== 2 || path.closed) return null
+        const made = truncatedCorner(
+          pieces[0] as Extract<AnalyticPiece, { kind: "arc" }>,
+          pieces[1] as Extract<AnalyticPiece, { kind: "arc" }>,
+          starts[0],
+          starts[1],
+          ends[0]
+        )
+        return made && brepIsClosed(made) ? made : null
+      }
       inside[i] = cut
     }
     for (let i = 0; i < n; i++) {

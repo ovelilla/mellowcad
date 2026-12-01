@@ -368,12 +368,12 @@ describe("SWEEP", () => {
     // the gate's coverage beside every other file, 37 s.
   }, 120_000)
 
-  it("refuses the corner between two arcs reached through an offset shrinking into it (s158, s178, s179, s185, s187)", () => {
-    // AutoCAD keeps a solid cut short past the offsets' crossing there
-    // (s178 322.2290 where the rule gives 713.7750): no rule found.
-    const cad = console()
-    answer(
-      cad,
+  it("cuts short the corner between two arcs reached through an offset shrinking into it as AutoCAD does (s158, s178, s179, s187), and refuses it where both shrink (s185)", () => {
+    // The first piece less the second's hole, nothing else of the second
+    // piece but the wall it is cut by (s178's MPDUMP: the two tori and the
+    // start's cap). MASSPROP's figures, its tori fitted: by an integral of
+    // that region, 77.8275932, 322.2257390, 169.3995704 and 77.6072295.
+    const path = (end: string) => [
       "PLINE",
       "20,20",
       "_A",
@@ -382,27 +382,33 @@ describe("SWEEP", () => {
       "40,0",
       "_D",
       "40,10",
-      "60,20",
-      ""
-    )
-    answer(
-      cad,
-      "CIRCLE",
-      "0,0",
-      "2",
-      "ZOOM",
-      "_E",
-      "SWEEP",
-      "_L",
+      end,
       "",
-      "_B",
-      "-3,0"
-    )
+    ]
+    const circle = (r: string) => ["CIRCLE", "0,0", r]
+    for (const [end, profile, volume, digits] of [
+      ["60,20", circle("1"), 77.8282, 2],
+      ["60,20", circle("2"), 322.229, 2],
+      ["60,20", ["RECTANG", "0,0", "4,2"], 169.3996, 4],
+      ["70,30", circle("1"), 77.6092, 2],
+    ] as const) {
+      const cad = console()
+      answer(cad, ...path(end), ...profile, "ZOOM", "_E")
+      answer(cad, "SWEEP", "_L", "", "_B", "-3,0", "20.303845,16.527036")
+      expect(brepIsClosed(last(cad).brep)).toBe(true)
+      expect(brepVolume(last(cad).brep)).toBeCloseTo(volume, digits)
+    }
+    // Both offsets shrinking (s185, 90.8398): both pieces kept, cut by a
+    // rule no probe pinned.
+    const cad = console()
+    answer(cad, ...path("30,10"), ...circle("1"), "ZOOM", "_E")
+    answer(cad, "SWEEP", "_L", "", "_B", "-3,0")
     expect(written(cad, "20.303845,16.527036")).toEqual([
       `${PATH} 20.303845,16.527036`,
       "Unable to sweep 1 selected objects.",
     ])
-  })
+    // WHY 120 s: four sweeps cut by booleans, 1 to 3 s each alone.
+  }, 120_000)
 
   it("mitres a rectangle round a polyline's corner and runs on round a closed one (s55, s60)", () => {
     const cad = console()
