@@ -1125,7 +1125,11 @@ function measuredPoints(
  * the apex. Each piece of that rule checked against `u`'s run and halved,
  * the seed came exact, but a bar whose side passes 1e-5 from the apex still
  * came 1.4e-7 off from halfway (2e-11 from the apex; the 7d-8's second
- * reading), its cause not found.
+ * reading): there `u` turns within 1e-5, and {@link PIECE_UNEVENNESS} stops
+ * halving a piece with its peak inside, Gauss on it 1e-4 of its run short
+ * (7.6e-7 of `u` over a group). At 1e-6 of a turn that bar came exact from
+ * halfway (3.9e-11), but of 300 such bars 22 more were refused than from
+ * the apex, none made better, in three times the time (7d-9): kept.
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
   if (
@@ -1494,13 +1498,13 @@ function faceSamplesNow(
 
 /**
  * How near a sphere's pole, as the sine of the angle from its axis, a face's
- * edges may come before it is measured about another. WHY 0.6, not 0.25: a
- * ball touching a cone's ruling at its apex meets it in a loop along which
- * the surfaces are nearly tangent, and the ball's face, its loop passing its
- * pole at a sine of 0.34, came 1.4e-6 off its flux (its two pieces each
- * other's, the cone's exact against the loop's closed form); about an axis
- * clear by 0.6, exact. Measured, not explained: a rod's loop passing at that
- * sine is exact about either (2e-12).
+ * edges may come before it is measured about another. 0.6 since the 7d-8,
+ * for a ball tangent at a cone's apex whose face came 1.4e-6 off about its
+ * own axis with its loop passing the pole at a sine of 0.34, exact about an
+ * axis clear by 0.6: the cause was the loop's cusp at the apex, which such
+ * a face is now measured about an axis of its own for ({@link cuspAxis}),
+ * not the pole (a rod's loop passing at that sine is exact about either,
+ * 2e-12). Left at 0.6: nothing else was measured between.
  */
 const POLE_CLEARANCE = 0.6
 
@@ -1551,22 +1555,31 @@ function measuredNow(brep: Brep, face: BrepFace): BrepFace {
   const dirs = points.flatMap((p) => normalize3(sub3(p, s.center)) ?? [])
   const clearance = (axis: Vec3) =>
     Math.min(...dirs.map((d) => length3(cross3(d, axis))))
-  if (clearance(s.axis) >= POLE_CLEARANCE) return face
   const y = cross3(s.axis, s.xAxis)
-  let best = { axis: s.axis, xAxis: s.xAxis, clear: clearance(s.axis) }
-  for (const [a, b, c] of CANDIDATE_AXES) {
-    const axis = normalize3({
-      x: s.xAxis.x * a + y.x * b + s.axis.x * c,
-      y: s.xAxis.y * a + y.y * b + s.axis.y * c,
-      z: s.xAxis.z * a + y.z * b + s.axis.z * c,
-    })
-    if (!axis) continue
-    const clear = clearance(axis)
-    if (clear <= best.clear) continue
-    // Any X square to it: the frame's handedness, and so the face's side, is kept.
+  // Any X square to it: the frame's handedness, and so the face's side, is kept.
+  const frame = (axis: Vec3, clear: number) => {
     const other = Math.abs(dot3(axis, s.xAxis)) < 0.9 ? s.xAxis : y
     const xAxis = normalize3(sub3(other, scale3(axis, dot3(other, axis))))
-    if (xAxis) best = { axis, xAxis, clear }
+    return xAxis ? { axis, xAxis, clear } : null
+  }
+  const cusp = cuspAxis(brep, face)
+  let best =
+    cusp && clearance(cusp) >= CUSP_CLEARANCE
+      ? frame(cusp, clearance(cusp))
+      : null
+  if (!best) {
+    best = { axis: s.axis, xAxis: s.xAxis, clear: clearance(s.axis) }
+    if (best.clear >= POLE_CLEARANCE) return face
+    for (const [a, b, c] of CANDIDATE_AXES) {
+      const axis = normalize3({
+        x: s.xAxis.x * a + y.x * b + s.axis.x * c,
+        y: s.xAxis.y * a + y.y * b + s.axis.y * c,
+        z: s.xAxis.z * a + y.z * b + s.axis.z * c,
+      })
+      if (!axis) continue
+      const clear = clearance(axis)
+      if (clear > best.clear) best = frame(axis, clear) ?? best
+    }
   }
   if (best.axis === s.axis) return face
   // The whole sphere's domain about the new axis, each way as the face's
@@ -1585,6 +1598,90 @@ function measuredNow(brep: Brep, face: BrepFace): BrepFace {
     ...face,
     surface: { ...s, axis: best.axis, xAxis: best.xAxis },
     domain: { u, v },
+  }
+}
+
+/** How near its poles, as a sine, a face's edges may come about the axis its cusp sets. */
+const CUSP_CLEARANCE = 0.25
+
+/** How nearly back on itself, as the cosine of the turn, a loop runs at a vertex that is a cusp. */
+const CUSP_TURN = -0.99
+
+/**
+ * The axis about which a sphere's face whose loop turns back on itself at a
+ * vertex runs along a parallel there, `n × d` with `d` the way the loop
+ * leaves it; null for a face with no such cusp. WHY: a ball tangent at a
+ * cone's apex to one of its rulings meets it in a loop that leaves the apex
+ * along that ruling either way, its two branches apart only as the 3/2
+ * power of the distance, nearer than the spline's fit within 1e-4 of it,
+ * where the meeting's points fall on one branch or the other. About an axis
+ * whose meridian runs along the cusp the branches part in `u`, and the
+ * points' mix left the rule's ∮ du 7e-7 short of its turn: the face 2e-7
+ * off its flux, the columns' height times that (1.4e-6 with the loop
+ * passing its own pole at a sine of 0.34, what {@link POLE_CLEARANCE} was
+ * raised for). Along a parallel they part in `v`, `u` runs alike on both,
+ * and the face came exact (2e-10).
+ */
+function cuspAxis(brep: Brep, face: BrepFace): Vec3 | null {
+  const s = face.surface
+  if (s.kind !== "sphere") return null
+  for (const loop of face.loops) {
+    const runs = loop.flatMap((c) => {
+      const e = brep.edges[c.edge]
+      if (e.curve.kind === "point") return []
+      const trace = edgeTrace(brep, e)
+      const [t0, t1] = c.reversed ? [trace.t1, trace.t0] : [trace.t0, trace.t1]
+      const sign = c.reversed ? -1 : 1
+      return [
+        {
+          at: trace.point(t0),
+          leave: normalize3(scale3(trace.derivative(t0), sign)),
+          arrive: normalize3(scale3(trace.derivative(t1), sign)),
+        },
+      ]
+    })
+    for (let i = 0; i < runs.length; i++) {
+      const before = runs[(i + runs.length - 1) % runs.length]
+      const { at, leave } = runs[i]
+      if (!leave || !before.arrive) continue
+      if (dot3(leave, before.arrive) > CUSP_TURN) continue
+      const n = normalize3(sub3(at, s.center))
+      const axis = n && normalize3(cross3(n, leave))
+      if (axis) return axis
+    }
+  }
+  return null
+}
+
+/** How far from a cusp, as a share of its edge's chord box, the edge is measured on its spline. */
+const CUSP_REACH = 1e-4
+
+/**
+ * The vertex a closed edge turns back on itself at, and how far round it
+ * the edge is measured on its spline, if it does. WHY: there the meeting's
+ * two branches run nearer than the spline's fit, and Newton's point in the
+ * plane square to a chord fell on one or the other: about the axis its
+ * cusp sets ({@link cuspAxis}) a ball's face still came up to 1.6e-8 off
+ * where its columns were long (the union with a cone tangent at its apex),
+ * by `u`'s second-order part. On the spline, which keeps to one, both faces
+ * bound the same curve there, within its fit times that stretch: at most
+ * 8.6e-9, most within 1e-11.
+ */
+function cuspOf(
+  brep: Brep,
+  edge: BrepEdge
+): { at: Vec3; reach: number } | null {
+  if (edge.start !== edge.end || edge.curve.kind !== "spline") return null
+  const trace = edgeTrace(brep, edge)
+  const a = normalize3(trace.derivative(trace.t0))
+  const b = normalize3(trace.derivative(trace.t1))
+  if (!a || !b || dot3(a, b) >= CUSP_TURN) return null
+  const ps = edge.curve.curve.controlPoints
+  const extent = (k: "x" | "y" | "z") =>
+    Math.max(...ps.map((p) => p[k])) - Math.min(...ps.map((p) => p[k]))
+  return {
+    at: brep.vertices[edge.start],
+    reach: CUSP_REACH * Math.hypot(extent("x"), extent("y"), extent("z")),
   }
 }
 
@@ -1649,6 +1746,7 @@ function meetingNodes(
   const out: MeetingNode[] = []
   // Each point's parameters start the next one's search.
   const hint: { a?: UV; b?: UV } = { a: start }
+  const cusp = cuspOf(brep, edge)
   for (const [g0, g1] of spanGroups(trace, spans, uvAt, piece)) {
     const r0 = meetingPoint(brep, edge, trace, s, other, spans[g0], hint)
     const r1 = meetingPoint(brep, edge, trace, s, other, spans[g1], hint)
@@ -1711,6 +1809,13 @@ function meetingNodes(
           )
     for (const { t: sigma, w } of rule) {
       const t = tAt(sigma)
+      // Within reach of a cusp both faces take the spline, which keeps to a
+      // branch ({@link cuspOf}).
+      if (cusp && length3(sub3(trace.point(t), cusp.at)) <= cusp.reach) {
+        const d = trace.derivative(t)
+        out.push({ t, p: trace.point(t), d: scale3(d, 1 / dot3(along, d)), w })
+        continue
+      }
       const relaxed = relaxedOnBoth(
         s,
         other,

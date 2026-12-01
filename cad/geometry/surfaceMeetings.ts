@@ -1669,10 +1669,22 @@ function withNodes(
         Math.abs(la(pole).value) <= tolerance &&
         Math.abs(lb(pole).value) <= tolerance
     )
+  // WHY within `reach` along it, not only at its first and last points: the
+  // loop leaves the apex along one ruling either way, its two branches
+  // apart only as the 3/2 power of the distance, and where they run nearer
+  // than the fit with the normals nearly parallel a pair of their spans
+  // 1.5e-4 from the apex was taken for a node: the loop cut there left a
+  // sliver of the cone between the branches, apex to node and back, with no
+  // point inside it clear of its edges (refused, a ball tangent at the apex
+  // of other cones, 1 of 3).
   const closing = (h: Hit) => {
     const t = tracks[h.track]
-    const end = endOf(h)
-    return t.closed && (end === 0 || end === t.points.length - 1)
+    const start = t.points[0]
+    if (!t.closed || !poles.some((p) => length3(sub3(p, start)) <= tolerance))
+      return false
+    const run = along[h.track]
+    const at = run[h.span] + h.s * (run[h.span + 1] - run[h.span])
+    return at <= reach || run[run.length - 1] - at <= reach
   }
   for (const node of found) {
     if (atPole(node.point) && node.hits.every(closing)) continue

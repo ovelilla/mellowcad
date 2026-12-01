@@ -480,12 +480,19 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     // by up to 2.3e-6, closed and Euler's: a node the march found 3.8e-4
     // from the apex put on the loop in its place (the third), the ball's
     // face measured with its loop passing its pole at a sine of 0.34 (the
-    // first), or nearly tangent to the cone all round (the second).
+    // first), or nearly tangent to the cone all round (the second). The
+    // third and fourth, refused in the 7d-8 (the ball's face 1e-6 off, or a
+    // sliver of the cone between the cusp's branches with no point inside),
+    // are made since the 7d-9 (the cusp's axis and spline in `faceRegions.ts`,
+    // and `withNodes`); the sixth's union 1.1e-8 off without the spline; the
+    // fifth is still refused.
     for (const [r, h, rho, made] of [
       [4.646365927532315, 10.715893670450896, 2.551579798804596, true],
       [4.342469602357596, 7.222558373585343, 0.5285869643557817, true],
-      [3.368253424298018, 11.641341783106327, 2.465769012225792, false],
-      [3.029332894133404, 9.735867601353675, 1.3544911599019542, false],
+      [3.368253424298018, 11.641341783106327, 2.465769012225792, true],
+      [3.029332894133404, 9.735867601353675, 1.3544911599019542, true],
+      [5.073220730759203, 10.104587087407708, 1.5656550872372463, false],
+      [4.016319229267538, 6.645957929547876, 3.827056991169229, true],
     ] as const) {
       const L = Math.hypot(r, h)
       const c = { x: (rho * h) / L, y: 0, z: h - (rho * r) / L }
