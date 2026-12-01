@@ -21,7 +21,11 @@ que fallaban al azar, las extrusiones medidas desde la altura de su lazo, la esq
 arcos y la bola tangente en el ápice; la 7d-8, en parte (1/12/2026): la bola tangente en el ápice
 de otros conos exacta o rehusada, nunca errónea, el giro del perfil de SWEEP donde un arco sale hacia
 −X (s131–s136 por el comando) y la esquina que AutoCAD trunca, rehusada, las extrusiones de splines
-que se cruzan; lo siguiente es la 7d-9, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+que se cruzan; la 7d-9, en parte (1/12/2026): la barra junto al ápice exacta y la bola un pelo dentro de
+la tangencia rehusada al momento, las bolas tangentes en el ápice hechas donde se rehusaban (402 de
+600, la cúspide medida a lo largo de un paralelo), por qué el cono sigue midiéndose desde su ápice,
+y la esquina que AutoCAD trunca entre dos arcos, sondeada y construida; lo siguiente es la 7d-10, la
+7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -791,6 +795,66 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         arreglar.
      6. El círculo entre dos arcos rehusado una de cada diez veces; un perfil con splines por dentro
         de una esquina junto a un arco; el coste de Hidden.
+     **Hecha en parte** (1/12/2026; lo demás, la 7d-10). **Lo cerrado antes de construir**
+     (sweep/s158, s178, s179, s185 y s187 otra vez, con MPDUMP, que vuelve a cargar: tres sondas
+     seguidas al empezar): la esquina entre dos arcos alcanzada por un desplazado que encoge, con el
+     segundo creciendo, es el primer tramo menos el agujero del segundo, lo que queda hacia su centro
+     desde su pared interior dentro de sus ángulos, y del segundo tramo solo esa pared (las caras de
+     s178: el toro del primer arco, un trozo del toro del segundo, R 23, y la tapa de salida); por una
+     integral propia de esa región, s158 77.8275932, s178 322.2257390, s179 169.3995704 y s187
+     77.6072295 (MPDUMP 77.8275937, 322.2257117 y 77.6072335); con los dos encogiendo (s185, 90.8398)
+     AutoCAD guarda los dos tramos, cortados por otra regla, sin hallar. **Hecho:** el punto 1: la
+     barra horizontal, exacta en los dos órdenes (la punta de su lazo junto al ápice se curva con un
+     radio de 9,5e-7 y la marcha, con su giro por paso limitado aun en el paso más corto, se perdía:
+     ahora toma hasta 0,6 ahí); un lazo de diez tolerancias es un punto de contacto, y un encuentro
+     abierto con un extremo dentro de las dos caras se rehúsa en vez de perderse sin aviso; la bola
+     un pelo dentro de la tangencia, rehusada en 1 s (más de 2.000 pares de tramos casi tangentes es
+     tocarse a lo largo de una curva). De 400 barras al azar junto al ápice, 23 erróneas sin aviso en
+     `571d457b` (26 en `b6bcc970`), ninguna ahora, 682 hechas. El punto 2, hallado de raíz: la
+     cúspide del lazo en el ápice, sus dos ramas más cerca que el ajuste de la spline, donde los
+     puntos de Newton caían en una u otra; sobre un eje cuyo meridiano sigue la cúspide las ramas se
+     separan en `u` y la regla perdía 7e-7 de su vuelta (por eso salía exacta «sobre otro eje»): la
+     cara de la bola se mide sobre `n × d`, donde siguen un paralelo, y a 1e-4 de la arista de la
+     cúspide las dos caras miden sobre la spline; el nodo que `withNodes` tomaba a 1,5e-4 del ápice
+     dejaba una astilla del cono sin punto interior (la 31, la 81): ya no. De 300 bolas tangentes en
+     los dos órdenes, 402 de 600 hechas (109 en `571d457b`), ninguna errónea, lo compartido a 1e-12
+     y la unión y las diferencias a 8,8e-9 en el mío y hasta 3,5e-8 (1,2e-10 de los volúmenes) en el
+     de la segunda lectura; un pelo a cada lado, 103 de 400 (31; 57 pasaban de dos minutos). La
+     segunda lectura (una hora, sus integrales propias) halló dos cifras erróneas nuevas, arregladas
+     en `4ec06491`: una barra horizontal a 5,5e-7 del ápice combinada como si no se tocaran (la marcha
+     cerrada en el ápice por puntos que Newton no asentó; ahora `refined` los rehúsa y un tramo de
+     encuentro fuera de las dos superficies se rehúsa en vez de saltarse), y una bola cortada por dos
+     barras tangentes entre sí, cuya cúspide no está en un ápice, medida sobre el eje de la cúspide
+     4,3e-8 fuera (el eje y la spline de la cúspide, solo en el ápice de un cono). El punto 3,
+     hallado: `u` gira media vuelta en 1e-5 junto al ápice y `PIECE_UNEVENNESS` deja la pieza con
+     ese pico entera, Gauss 1e-4 corto en ella; a 1e-6 de vuelta
+     el cono desde la mitad sale exacto (3,9e-11 la barra a 1e-5), pero de 300 barras rehúsa 22 más
+     que desde el ápice, en el triple de tiempo: el cono sigue midiéndose desde el ápice, con el
+     porqué en `loopReference`. El punto 4: la regla, construida para un camino de esos dos arcos
+     (un perfil que de altura en altura no se cruza a sí mismo y cuyo final cae en el agujero),
+     s158, s178, s179 y s187 por el comando, y de 300 esquinas al azar con un rectángulo, 295 hechas
+     a 3e-11 de una de dos integrales propias por secciones; s185 y lo demás, rehusado.
+     **Encontrado y sin arreglar:** la propiedad «holds vol(A ∪ B) … for splines through the same
+     ends that cross between them» (`sharedStretchSolids.test.ts`) falló en la puerta de la primera
+     pieza con un contraejemplo de dos splines casi a ras en un tramo (encogido: 9,12e-6 fuera sin
+     aviso, igual en `571d457b`; 1 de 300 en un barrido): su `within` tomaba `fc.integer`, que
+     fast-check sesga hacia los extremos y llevaba varias medidas al mínimo, como el de
+     `surfaceMeetings.test.ts` y el de `pathSweeps.test.ts` (sin sesgo desde `e1719a94`).
+   - **7d-10 — lo que queda de la 7d-9**, por este orden:
+     1. Cifras erróneas sin aviso anteriores a la sesión: dos extrusiones de splines casi a ras en un
+        tramo (9,12e-6; `within` ya sin sesgo, `e1719a94`, lo hace raro, no lo arregla), dos barras en
+        ángulo recto tangentes por dentro (4,4e-5 en un orden) y una barra junto al ápice (9e-9); y
+        las uniones de las bolas tangentes en el ápice hasta 3,5e-8 que `brepOpening` no distingue.
+     2. Las bolas tangentes en el ápice que aún se rehúsan (198 de 600: 162 «unsupported», el tope de
+        pares o la búsqueda de lazos, 36 «failed»), y las de un pelo a cada lado (297 de 400).
+     3. La esquina entre dos arcos con los dos desplazados encogiendo (s185, 90.8398) y con más
+        tramos que esos dos (sin sonda).
+     4. Dos extrusiones de splines que se tocan cara contra cara en su tramo compartido (la unión
+        rehusada) y las caras de barridos, NURBS o revoluciones que coinciden en parte.
+     5. La semilla 90905575 de `sweeps.test.ts` (un revolve de radio 0,03 a mil del origen, 5,17e-8
+        sobre su cota de 5e-8), sin tocar.
+     6. El círculo entre dos arcos rehusado un 13 % por VALLEY; un perfil con splines por dentro de
+        una esquina junto a un arco; el coste de Hidden.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

@@ -3,7 +3,7 @@ title: "AutoCAD SUBTRACT(차집합) 명령"
 metaTitle: "오토캐드 차집합(SUBTRACT)으로 솔리드와 영역 빼기"
 description: "AutoCAD SUBTRACT(차집합, SU)의 사용법을 설명합니다: 남길 솔리드나 영역, Enter 키, 그다음 뺄 객체. 구멍과 면적 빼기도 다룹니다. 브라우저에서 무료로 해 볼 수 있습니다."
 figure: "SUBTRACT로 상자에서 원통을 빼 구멍을 뚫은 모습: 상자를 먼저 선택하고 그다음 원통을 선택합니다."
-sourceHash: "08041fe6e065"
+sourceHash: "3a4a0d5ffccd"
 ---
 
 SUBTRACT(차집합) 명령은 3D 솔리드에서 다른 솔리드를, 또는 같은 평면의 영역에서 다른 영역을 뺍니다. 상자에서 원통을 빼면 상자에 구멍이 뚫리고, 정사각형에서 원을 빼면 구멍 난 정사각형이 됩니다. 두 번 묻습니다. 먼저 <Message id="subtractFrom" />라는 메시지를 표시하고 Enter 키를 누를 때까지 남길 객체를 묻습니다. 그다음 <Message id="subtractWhat" />라는 메시지를 표시하고 다시 Enter 키를 누를 때까지 뺄 객체를 묻습니다. AutoCAD 2027과 마찬가지로 명령 전에 선택한 세트는 버리고 다시 묻습니다.

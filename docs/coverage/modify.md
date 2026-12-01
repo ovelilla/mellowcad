@@ -1504,15 +1504,16 @@ along their shared stretch, each on its own side (their union refused; their int
 differences made); two faces a hair apart, within ten times the tolerance (two such prisms
 whose tops lie 1e-5 apart), a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
-2 s) and most balls tangent at a cone's apex to one of its rulings other than i52's (of 300 on
-other cones, each either way round, 59 and 55 made, each within 1e-9 of an integral of its own by
-sections, the rest refused, where AutoCAD combines i52: a result whose meeting runs through a
-cone's apex on such a face is measured once more and refused unless its faces close, the
-ball's face along a meeting nearly tangent to the cone all round coming out up to 1.4e-6 off its
-flux), each refused as above; a ball a hair inside that tangent position (2.2e-9 to 4.9e-7), whose
-booleans run past a minute, and a level bar whose side passes 3.3e-6 beside a cone's apex, combined
-as if they did not touch where they share 0.0044 (both found by a second reading, as before the
-7d-8); a pair whose loops between the grids' lines the search cannot settle —
+2 s) and a third of the balls tangent at a cone's apex to one of its rulings other than i52's (of
+300 on other cones, each either way round, 402 of 600 made, what they share within 1e-12 of an
+integral of its own by sections and their unions and differences within 3.5e-8, 1.2e-10 of the
+volumes, as a second reading measured, the rest refused,
+where AutoCAD combines i52: a result whose meeting runs through a cone's apex on such a face is
+measured once more and refused unless its faces close), and three quarters of those a hair either
+side of that position (of 200, 103 of 400 made, within 6.3e-8, the rest refused within 3 s), each
+refused as above; two rods at right angles, one tangent inside the other's side, combined one way
+round 4.4e-5 off and a rod beside a cone's apex 9e-9 off (a second reading's findings, as before the
+7d-9); a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial

@@ -3,7 +3,7 @@ title: "Comando UNION (UNIAO) no AutoCAD"
 metaTitle: "Comando UNION no AutoCAD: união de sólidos 3D"
 description: "Como funciona o UNION do AutoCAD em português, UNIAO (alias U): sólidos 3D, ou regiões de um mesmo plano, unidos num só objeto. Experimente grátis online."
 figure: "Duas caixas que se sobrepõem, unidas num só sólido pelo UNIAO: vistas do sudeste, sem as linhas ocultas."
-sourceHash: "1ef8968dc57c"
+sourceHash: "1e89367cc08d"
 ---
 
 O UNION, UNIAO no AutoCAD em português, une dois ou mais sólidos 3D num só sólido, ou duas ou mais regiões de um mesmo plano numa só região: o que se sobrepõe conta uma vez, e as arestas internas desaparecem. Ele pede objetos, quantos você quiser, e o Enter os une. Como no AutoCAD 2027, ele descarta o conjunto selecionado antes do comando e volta a pedi-lo, e ignora o que não é um sólido nem uma região. Os sólidos e as regiões são unidos à parte: todos os sólidos num só, e as regiões, plano a plano.

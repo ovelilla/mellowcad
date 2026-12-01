@@ -82,10 +82,13 @@ us to walk again, whereas a command costs the same before or after it.
    never off (300 each way round), a boolean through an apex measured again and refused unless it
    closes, SWEEP's profile turned along +Y where an arc leaves along −X (s131–s136 through the
    command, draw.md) and the corner AutoCAD cuts short refused, extruded splines crossing between
-   their ends probed and tested (modify.md). Next, 7d-9 (a level bar beside an apex combined as if
-   apart, a ball a hair inside the tangent position that runs on, the balls refused and a cone
-   measured from its loop's height, the corner AutoCAD cuts short, faces lying on each other in
-   part, Hidden's cost), 7c-2 (sections of
+   their ends probed and tested (modify.md); 7d-9 in part (2026-12-01): a level bar beside an apex
+   combined exactly, a ball a hair inside the tangent position refused at once, balls tangent at
+   other cones' apexes made where they were refused (402 of 600, the cusp measured along a
+   parallel), why a cone is still measured from its apex (modify.md), SWEEP's corner AutoCAD cuts
+   short between two arcs, probed and built (draw.md). Next, 7d-10 (two extruded splines a hair
+   apart along a stretch, the balls still refused, the corner where both offsets shrink, faces
+   lying on each other in part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

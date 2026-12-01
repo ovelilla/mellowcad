@@ -515,6 +515,10 @@ el dueño dio a las sesiones el 6/11).
    japonés y coreano, LAYER en italiano, CIRCLE en inglés, LINE en español, MTEXT y DIMLINEAR en
    francés, BLOCK en polaco) hasta la cuota, en la undécima (`/zh-cn/docs/commands/block`): 1.716
    en la cola, rehecha del sitemap.
+   **1/12, 12:44 UTC (sesión de la 7d-9):** la tanda del día, 11 pedidas (BLOCK en chino
+   simplificado, PLINE y LINE en portugués, CIRCLE en español, MTEXT y DIMLINEAR en italiano, COPY y
+   MOVE en inglés, SCALE y HATCH en ruso, SCALE en alemán) hasta la cuota, en la duodécima
+   (`/de/docs/commands/hatch`): 1.705 en la cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
