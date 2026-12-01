@@ -172,8 +172,9 @@ describe("a JOIN of a CV spline and a line, as a solid (ssi/i65–i71)", () => {
   const area = regionOf(TOP).area
 
   it("extrudes one of twenty points to the area times the height (a second reading's finding)", () => {
-    // WHY: its side measured from halfway up, as the 7d-6's first fix had
-    // every surface's loops, came out 4447.34 for 4662.90.
+    // WHY: its side measured from halfway up came out 4447.34 for 4662.90,
+    // the bottom edge's end read at u 14.24 of 17, on the wrong branch of
+    // the profile (from the base that edge adds nought).
     const n = 20
     const ys = Array.from({ length: n }, (_, i) =>
       i === 0 || i === n - 1 ? 0 : 10 + 5 * Math.sin(i)

@@ -575,10 +575,29 @@ const FOLLOW_SHARE = 1 / 8
 /** Halvings at most in following an edge's angle, as `PIECE_HALVINGS`. */
 const FOLLOW_HALVINGS = 40
 
+/** How far off its edge's point, as a share of its distance from the origin, a sample's point on the face may lie. */
+const FOLLOW_OFF = 1e-6
+
+/** Halvings at most where the point found is not the edge's: a closer start that does not reach it is no branch error. */
+const FOLLOW_OFF_HALVINGS = 8
+
+/**
+ * Whether the face's point at `uv` is the edge's `q`. WHY: a spline
+ * profile's nearest point found from the last sample's is the nearest of
+ * its branch: twenty control points over sixteen samples, an extruded
+ * side's edge read its end at u 14.24 of 17, which a column from the base
+ * measured as nought and one from halfway up as 4.6 % of the prism.
+ */
+function onFace(s: Curved, uv: UV, q: Vec3): boolean {
+  const { p } = surfaceFrame(s, uv.u, uv.v)
+  return length3(sub3(p, q)) <= FOLLOW_OFF * Math.max(1, length3(q))
+}
+
 /**
  * The parameters at `t`, the angle carried on from `uv0` at `t0` through
  * halvings where it runs more than {@link FOLLOW_SHARE} of `period` at once,
- * a `u` that does not close read as it comes. Within half
+ * or where the point found is not the edge's ({@link onFace}), a `u` that
+ * does not close read as it comes. Within half
  * a turn of the last sample's is no answer where an edge passes a pole
  * between two samples, turning nearly half a turn round it either way:
  * read the wrong way, a cap round a pole lost the whole sphere (a plane
@@ -593,11 +612,19 @@ function followed(
   period: number | null,
   depth: number
 ): UV {
-  const uv = surfaceParams(s, trace.point(t), uv0)
+  const q = trace.point(t)
+  const uv = surfaceParams(s, q, uv0)
+  if (depth >= FOLLOW_HALVINGS) return uv
+  const jumps =
+    period !== null && Math.abs(uv.u - uv0.u) > FOLLOW_SHARE * period
+  // Off the edge's point, halved only where a search from afar finds it on
+  // the face: a point the face does not pass through (a revolution's axis
+  // beside a cylinder) is no branch taken wrong.
   if (
-    period === null ||
-    depth >= FOLLOW_HALVINGS ||
-    Math.abs(uv.u - uv0.u) <= FOLLOW_SHARE * period
+    !jumps &&
+    (depth >= FOLLOW_OFF_HALVINGS ||
+      onFace(s, uv, q) ||
+      !onFace(s, surfaceParams(s, q), q))
   ) {
     return uv
   }
@@ -1075,30 +1102,22 @@ function measuredPoints(
 
 /**
  * Where a loop's columns may start instead of the region's `vRef`: halfway
- * up its own span of `v`, on any surface but an extrusion whose `v` is open
- * and reaches no pole. WHY: each point of a loop integrates a column up to
- * it, and from the rail's start that is the whole rail for a loop near its
- * end (a spring of five turns cut in half: 24 s a half's MASSPROP); from a
- * ball's pole, for a lens a thousandth deep at its equator, columns of 10³
- * whose sum round the loop is 10⁻⁶, which Gauss along the loop left up to
- * 4e-5 out, and up to 47 % with the loop starting at its sharp tip (a rod of
- * 0.02 grazing the ball, by where it lay round it). Green holds from any
- * height for a loop that does not turn round `u`, and one that does adds the
- * band below (`faceSamples`). Null where `vRef` stays. WHY not an
- * extrusion's or a cone's: their columns are heights, exact from the base or
- * the apex, and from halfway up the side of a prism of a CV spline of twenty
- * points came out 4.6 % short (a second reading's finding), a cone's beside
- * a bar through its apex 1.4e-9 (the gate's seed -143611804); why, not yet
- * found (the 7d-7).
+ * up its own span of `v`. WHY: each point of a loop integrates a column up
+ * to it, and from the rail's start that is the whole rail for a loop near
+ * its end (a spring of five turns cut in half: 24 s a half's MASSPROP);
+ * from a ball's pole, for a lens a thousandth deep at its equator, columns
+ * of 10³ whose sum round the loop is 10⁻⁶, which Gauss along the loop left
+ * up to 4e-5 out, and up to 47 % with the loop starting at its sharp tip (a
+ * rod of 0.02 grazing the ball, by where it lay round it). Green holds from
+ * any height for a loop that does not turn round `u`, and one that does adds
+ * the band below (`faceSamples`). Null where `vRef` stays. From a base or a
+ * pole every run along it adds a column of nought, so what was wrong there
+ * showed only from halfway (an extruded side's edge read on the wrong branch
+ * of its profile, {@link onFace}; a marched edge turning round a cone's apex
+ * within a span, {@link meetingNodes}).
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
-  if (
-    region.surface.kind === "extrusion" ||
-    region.surface.kind === "cone" ||
-    region.periods.v !== null ||
-    region.top !== null ||
-    region.cut
-  ) {
+  if (region.periods.v !== null || region.top !== null || region.cut) {
     return null
   }
   if (loop.winding.u !== 0 && region.periods.u === null) return null
@@ -1197,6 +1216,20 @@ function edgeRule(
     const uv = surfaceParams(s, c.trace.point(t))
     return pinched(s, uv.v, uv.u) ? NaN : uv.u
   }
+  return unevenRule(a, b, parts, u, period)
+}
+
+/**
+ * Gauss's rule on `parts` pieces of `[a, b]`, each halved while `u(x)`, a
+ * closed angle of `period`, runs unevenly over it ({@link PIECE_UNEVENNESS}).
+ */
+function unevenRule(
+  a: number,
+  b: number,
+  parts: number,
+  u: (x: number) => number,
+  period: number
+): Rule {
   const run = (u0: number, u1: number) => nearest(u1, u0, period) - u0
   const rule: { t: number; w: number }[] = []
   const piece = (
@@ -1279,6 +1312,12 @@ function faceSamplesNow(
   if (!region) return []
   const { surface: s, sense, periods, vRef, cut } = region
   const [pu, pv] = parameters(s)
+  // Round a pole a marched edge's `u` may turn half a turn within a span,
+  // as an analytic edge's does ({@link edgeRule}).
+  const poleTurn =
+    periods.u !== null && facePoles(s, region.domain, periods).length > 0
+      ? periods.u
+      : null
   const out: FaceSample[] = []
   const reduce = cut
     ? (v: number) => {
@@ -1386,7 +1425,8 @@ function faceSamplesNow(
               (t) => surfaceParams(s, c.trace.point(t), sampledAt(c, t)),
               pieceOf(s, periods),
               sampledAt(c, spans[0]),
-              (x, y) => edgeRule(s, c, x, y, 2, periods.u)
+              (x, y) => edgeRule(s, c, x, y, 2, periods.u),
+              poleTurn
             )) {
               at(n.t, n.p, n.d, n.w, n.known)
             }
@@ -1562,7 +1602,11 @@ export interface MeetingNode {
  * meeting, so the solid they bound closes to the rules' accuracy (a plane's
  * cap measured on the spline and the curved face on the meeting left it open
  * by the fit times the cap's reach: a volume off by 6e-7 that changed with
- * the point it was taken about).
+ * the point it was taken about). On a face with a pole (`poleTurn`, its
+ * `u`'s period) each piece is halved where `u` runs unevenly over it, as
+ * {@link edgeRule} does: a bar a thousandth beside a cone's apex turned the
+ * cone's `u` half a turn within a span, and with columns from halfway up
+ * the cone less the bar came 5.8e-7 short.
  */
 function meetingNodes(
   brep: Brep,
@@ -1574,7 +1618,8 @@ function meetingNodes(
   uvAt: (t: number) => UV,
   piece: (at: UV) => string,
   start: UV | undefined,
-  aside: (a: number, b: number) => Rule
+  aside: (a: number, b: number) => Rule,
+  poleTurn: number | null = null
 ): MeetingNode[] {
   const out: MeetingNode[] = []
   // Each point's parameters start the next one's search.
@@ -1625,7 +1670,21 @@ function meetingNodes(
     }
     const s0 = sigmas[0]
     const s1 = sigmas[ts.length - 1]
-    for (const { t: sigma, w } of gaussRule(s0, s1, g1 - g0 > 1 ? 1 : 2)) {
+    const parts = g1 - g0 > 1 ? 1 : 2
+    const rule =
+      poleTurn === null
+        ? gaussRule(s0, s1, parts)
+        : unevenRule(
+            s0,
+            s1,
+            parts,
+            (sigma) => {
+              const uv = uvAt(tAt(sigma))
+              return pinched(s, uv.v, uv.u) ? NaN : uv.u
+            },
+            poleTurn
+          )
+    for (const { t: sigma, w } of rule) {
       const t = tAt(sigma)
       const relaxed = relaxedOnBoth(
         s,

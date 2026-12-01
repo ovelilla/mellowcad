@@ -209,8 +209,11 @@ export function sameSurface(
     const d = sub3(p, o)
     return length3(sub3(d, scale3(axis, dot3(d, axis)))) <= tolerance
   }
-  // A general sweep or a NURBS is one with itself: the pieces of a face cut.
-  if (a === b && (a.kind === "sweep" || a.kind === "nurbs")) return true
+  // Any surface is one with itself: the pieces of a face cut. WHY every
+  // kind: two faces of an extruded spline's side, neighbours after a cut,
+  // were measured on the surface's "meeting" with itself, ill-conditioned
+  // (6839.45 where it is 6839.41, sweeps and NURBS the only kinds told so).
+  if (a === b) return true
   if (a.kind === "plane" && b.kind === "plane") {
     return (
       parallel(a.normal, b.normal) &&

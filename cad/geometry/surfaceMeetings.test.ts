@@ -24,6 +24,7 @@ import { bsplineDomain, bsplinePoint } from "./nurbs"
 import { LoftSection, loftBrep } from "./lofts"
 import { extrusionBrep, revolutionBrep } from "./sweeps"
 import { MODEL_TOLERANCE } from "./planarCurves"
+import { gaussRule } from "./quadrature"
 
 // WHY: each test builds solids whose meetings are marched and measured, a
 // few seconds alone; under the gate's coverage, beside every other file, one
@@ -1149,6 +1150,49 @@ describe("the loops of a meeting between both surfaces' grid lines (phase 7d-4)"
         ),
         { numRuns: 6 }
       )
+    )
+  })
+})
+
+describe("a cone cut beside its apex", () => {
+  it("measures a cone less a bar a thousandth beside its apex exact (the gate's seed -143611804)", () => {
+    // The cut turns the cone's angle half a turn within a span of its
+    // marched edge: with the cone measured from the loop's own height, not
+    // its apex, the difference came 5.8e-7 short.
+    const r = 2.6588455405179383
+    const c = r + 0.001
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const bar = roundBrep({ x: c, y: 0, z: -1 }, Z, X, r, r, 11, 1)
+    // ∫ the lens of the cone's section, 5(1 − z/10) round the axis, and the
+    // bar's, r round c, up to where they part at 0.001; graded towards
+    // there, where the lens closes as a root.
+    const lens = (r1: number) => {
+      const at = (a: number, b: number) =>
+        Math.acos(Math.min(1, (c * c + a * a - b * b) / (2 * c * a)))
+      const k = (-c + r1 + r) * (c + r1 - r) * (c - r1 + r) * (c + r1 + r)
+      return (
+        r1 * r1 * at(r1, r) + r * r * at(r, r1) - Math.sqrt(Math.max(0, k)) / 2
+      )
+    }
+    const top = 10 * (1 - (c - r) / 5)
+    const cuts = [
+      0,
+      ...Array.from({ length: 41 }, (_, k) => top - top * 2 ** -k * 0.999999),
+      top,
+    ]
+    let inside = 0
+    for (let k = 1; k < cuts.length; k++) {
+      for (const { t, w } of gaussRule(cuts[k - 1], cuts[k], 8)) {
+        inside += w * lens(5 * (1 - t / 10))
+      }
+    }
+    const cut = brepBoolean("subtract", cone, bar)!
+    expect(brepIsClosed(cut)).toBe(true)
+    expect(eulerHolds(cut)).toBe(true)
+    expect(brepVolume(cut)).toBeCloseTo((250 * Math.PI) / 3 - inside, 9)
+    expect(brepVolume(brepBoolean("intersect", cone, bar)!)).toBeCloseTo(
+      inside,
+      9
     )
   })
 })
