@@ -32,6 +32,7 @@
     "locales/ja.ts",
     "locales/ko.ts",
     "locales/zh-CN.ts",
-    "locales/zh-TW.ts"
+    "locales/zh-TW.ts",
+    "locales/vi.ts"
   ]
 }

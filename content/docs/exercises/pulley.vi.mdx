@@ -1,0 +1,48 @@
+---
+title: "Bài tập AutoCAD 3D: puly"
+metaTitle: "Bài tập AutoCAD 3D: puly bằng lệnh REVOLVE"
+description: "Dựng puly trong AutoCAD 3D: nửa mặt cắt là một đa tuyến kín, xoay quanh trục Y thành khối rắn, lời giải từng bước. Luyện tập 3D miễn phí online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Dựng puly này bằng cách xoay nửa mặt cắt của nó quanh trục, theo milimét: lỗ trục đường kính 20, moay-ơ dài 30 và đường kính 40, vách dày 10 và vành rộng 24, đường kính từ 90 đến 110, nằm giữa moay-ơ. Mặt cắt được vẽ theo khoảng cách tới trục, chạy dọc trục Y, nên mỗi đường kính được vẽ bằng một nửa của nó.
+
+- **Bài tập:** Trung cấp · Cơ khí · Khối rắn 3D
+- **Lệnh:** [`PLINE`](/docs/commands/pline), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`REVOLVE`](/docs/commands/revolve), [`ZOOM`](/docs/commands/zoom)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=pulley), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/pulley" caption="Nửa mặt cắt của puly bên cạnh trục của nó, có ghi kích thước khoảng cách tới trục." />
+
+<Session name="exercises/pulley/model" caption="Puly dưới dạng khối rắn, nhìn từ hướng đông nam ở dạng hiển thị Khái niệm." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ nửa mặt cắt [#profile]
+
+Trên lớp “Nét cơ bản”, một đa tuyến kín bằng lệnh [`PLINE`](/docs/commands/pline) từ `10,0`, mỗi điểm sau đó là một bước tính từ điểm trước: `10,0`, `0,10`, `25,0`, `0,-7`, `10,0`, `0,24`, `-10,0`, `0,-7`, `-25,0`, `0,10` và `-10,0`, rồi `Close`.
+
+<Session name="exercises/pulley/profile" caption="1. Vẽ nửa mặt cắt" />
+
+### 2. Xoay hướng nhìn [#view]
+
+`-VIEW` và `SEIso` nhìn nó từ hướng đông nam và từ trên xuống; [`VSCURRENT`](/docs/commands/vscurrent) và `Conceptual` tô bóng các mặt, cách thể hiện tốt nhất một chi tiết tiện.
+
+<Session name="exercises/pulley/view" caption="2. Xoay hướng nhìn" />
+
+### 3. Tạo khối tròn xoay [#revolve]
+
+Lệnh [`REVOLVE`](/docs/commands/revolve) (tạo khối tròn xoay): chọn mặt cắt và nhấn Enter, rồi `Y`: trục Y là trục của puly. Enter nhận góc mặc định, trọn một vòng. [`ZOOM`](/docs/commands/zoom) `Extents` đặt nó vừa khung nhìn, và tỷ lệ 0.8x để chừa khoảng trống xung quanh.
+
+<Session name="exercises/pulley/revolve" caption="3. Tạo khối tròn xoay" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: thanh nối với đường tiếp tuyến](/docs/exercises/link): Nâng cao · Cơ khí · 2D
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block): Nâng cao · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD 2D: tấm đệm](/docs/exercises/gasket): Cơ bản · Cơ khí · 2D
+- [Bài tập AutoCAD](/docs/exercises)

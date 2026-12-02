@@ -1,0 +1,58 @@
+---
+title: "Bài tập AutoCAD 2D: mặt bằng cầu thang"
+metaTitle: "Bài tập AutoCAD kiến trúc: mặt bằng cầu thang"
+description: "Vẽ mặt bằng một vế cầu thang thẳng trong AutoCAD: mười bậc từ một đoạn thẳng và một dãy chữ nhật, mũi tên hướng lên và kích thước. Miễn phí, từng bước."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ mặt bằng một vế cầu thang thẳng, theo centimet: dài 280 và rộng 100, mười bậc rộng 28, và mũi tên chỉ hướng đi lên. Tỷ lệ kích thước của bản vẽ được đặt cho một mặt bằng theo centimet, nên các kích thước đọc được ở cỡ này. Vẽ mép của một bậc; một dãy chữ nhật đặt các bậc còn lại.
+
+- **Bài tập:** Cơ bản · Kiến trúc · 2D
+- **Lệnh:** [`RECTANG`](/docs/commands/rectang), [`LINE`](/docs/commands/line), [`ARRAYRECT`](/docs/commands/arrayrect), [`PLINE`](/docs/commands/pline), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=stairs), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/stairs" caption="Mặt bằng một vế cầu thang thẳng, 280 × 100 centimet, mũi tên chỉ hướng đi lên." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ đường bao [#outline]
+
+Trên lớp “Nét cơ bản”, lệnh [`RECTANG`](/docs/commands/rectang) từ `0,0` đến `280,100`: đường bao của vế thang.
+
+<Session name="exercises/stairs/outline" caption="1. Vẽ đường bao" />
+
+### 2. Vẽ bậc đầu tiên [#tread]
+
+Mép của bậc đầu tiên, một đoạn thẳng bằng [`LINE`](/docs/commands/line) từ `28,0`, `0,100` hướng lên, và Enter.
+
+<Session name="exercises/stairs/tread" caption="2. Vẽ bậc đầu tiên" />
+
+### 3. Tạo dãy bậc [#array]
+
+Lệnh [`ARRAYRECT`](/docs/commands/arrayrect) (sao chép dãy chữ nhật) sao chép nó dọc theo vế thang: chọn đoạn thẳng và nhấn Enter, rồi chọn `COUnt`, `9` cột và `1` hàng, và `Spacing`, `28` giữa các cột và `1` giữa các hàng, giá trị này không có tác dụng khi chỉ có một hàng. `eXit` giữ nó là một dãy liên kết, mà sau này các grip của nó chỉnh sửa được.
+
+<Session name="exercises/stairs/array" caption="3. Tạo dãy bậc" />
+
+### 4. Vẽ mũi tên [#arrow]
+
+Lệnh [`PLINE`](/docs/commands/pline) từ `14,50`, dọc theo vế thang tới `226,0` tính tiếp từ đó; rồi `Width`, `10` ở đầu và `0` ở cuối, và một phân đoạn cuối `24,0`: đầu mũi tên. Enter kết thúc lệnh.
+
+<Session name="exercises/stairs/arrow" caption="4. Vẽ mũi tên" />
+
+### 5. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMLINEAR`](/docs/commands/dimlinear) ba lần: chiều dài ở dưới, chiều rộng ở bên phải và một bậc, 28, ở trên.
+
+<Session name="exercises/stairs/dimensions" caption="5. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 3D: tấm đế lắp](/docs/exercises/mounting-plate): Cơ bản · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange): Trung cấp · Cơ khí · 2D
+- [Bài tập AutoCAD 2D: bàn tròn và ghế](/docs/exercises/round-table): Trung cấp · Kiến trúc · 2D
+- [Bài tập AutoCAD](/docs/exercises)

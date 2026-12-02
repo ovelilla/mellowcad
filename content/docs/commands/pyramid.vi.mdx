@@ -1,0 +1,84 @@
+---
+title: "Lệnh PYRAMID (hình chóp) trong AutoCAD"
+metaTitle: "Lệnh PYRAMID (PYR) vẽ hình chóp trong CAD"
+description: "Cách dùng lệnh PYRAMID (PYR) vẽ khối rắn hình chóp 3D trong AutoCAD theo từng dòng nhắc: số cạnh, đáy, chiều cao, Edge, Inscribed và Top cho chóp cụt. Dùng thử."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của PYRAMID trong CAD là gì?","answer":"PYR. Gõ nó rồi nhấn Enter hoặc Space, sau đó cho tâm đáy, bán kính và chiều cao."},{"question":"Cách vẽ hình chóp lục giác trong CAD?","answer":"Chọn Sides trước tâm đáy và gõ 6, rồi cho tâm, bán kính và chiều cao: 0,0, 25 và 40 vẽ hình chóp trong phần minh họa. Lệnh PYRAMID kế tiếp giữ sáu cạnh."},{"question":"Cách vẽ hình chóp theo cạnh đáy cho trước?","answer":"Chọn Edge và cho hai đầu của một cạnh: một cạnh từ 0,0 đến 50,0 tạo đáy vuông cạnh 50, với 4 cạnh mặc định."},{"question":"Cách vẽ hình chóp cụt trong CAD?","answer":"Ở dòng nhắc chiều cao, chọn Top, gõ bán kính đỉnh, rồi chiều cao. Hình chóp kết thúc bằng một đa giác nhỏ hơn, có số cạnh bằng số cạnh của đáy."}]
+---
+
+Lệnh PYRAMID vẽ một khối rắn hình chóp 3D: dòng đầu tiên cho biết đáy có bao nhiêu cạnh và bán kính được đọc thế nào, rồi lệnh hỏi tâm đáy, bán kính và chiều cao. Đáy là một đa giác đều, như [`POLYGON`](/docs/commands/polygon) vẽ, ban đầu có 4 cạnh: bán kính gõ vào xoay đáy về phía con trỏ, bán kính cho bằng điểm xoay đáy về phía điểm đó. Chiều cao đi lên theo trục Z của UCS, chiều cao âm đi xuống, và một điểm cho chiều cao bằng khoảng cách của nó đến đáy. Số cạnh và cách đọc bán kính được giữ cho lệnh PYRAMID kế tiếp; bán kính và chiều cao là mặc định chung của các khối cơ sở. Hình chóp nằm trên lớp hiện hành, và Hoàn tác lấy lại nó trong một bước.
+
+[`LIST`](/docs/commands/list) hiện vị trí, cả bán kính đáy và bán kính đỉnh, chiều cao, góc xoay và số cạnh của nó, và bảng Thuộc tính cho phép gõ các bán kính, số cạnh và chiều cao. Các grip của nó di chuyển nó, đặt chiều cao, và định cỡ đáy từ một góc hoặc từ giữa một cạnh. Đây là một khối rắn 3D dùng được với [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) và phần còn lại của 3D trong MellowCAD, vốn chỉ có khối rắn và vẫn mới một phần; [`EXPLODE`](/docs/commands/explode) biến nó thành một miền cho mỗi mặt.
+
+- **Lệnh:** `PYRAMID`
+- **Lệnh tắt:** `PYR`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `PYR` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="pyramid" caption="Một hình chóp sáu cạnh, đáy 25 đến giữa mỗi cạnh và cao 40, nhìn từ hướng đông nam ở dạng hiển thị Ẩn nét khuất." />
+
+## Các lựa chọn [#options]
+
+### `Edge` (`E`) [#edge]
+
+Ở dòng nhắc tâm đáy: hỏi hai đầu của một cạnh đáy, và đáy được vẽ ở phía bên trái cạnh đó.
+
+### `Sides` (`S`) [#sides]
+
+Ở dòng nhắc tâm đáy: hỏi số cạnh, từ 3 đến 32, rồi hỏi lại tâm.
+
+### `Inscribed` (`I`) [#inscribed]
+
+Ở dòng nhắc bán kính: đọc bán kính đến một góc của đáy, đa giác nội tiếp đường tròn đó, rồi hỏi lại bán kính.
+
+### `Circumscribed` (`C`) [#circumscribed]
+
+Ở dòng nhắc bán kính, khi đã chọn `Inscribed`: đọc bán kính đến giữa một cạnh, đa giác ngoại tiếp đường tròn đó, như lúc đầu, rồi hỏi lại bán kính.
+
+### `2Point` (`2P`) [#2point]
+
+Ở dòng nhắc chiều cao: hỏi hai điểm, và chiều cao là khoảng cách giữa chúng.
+
+### `Axis endpoint` (`A`) [#axis]
+
+Ở dòng nhắc chiều cao: hỏi đỉnh chóp. Hình chóp đi từ tâm đáy đến điểm đó theo bất kỳ hướng nào, đáy vuông góc với trục.
+
+### `Top radius` (`T`) [#top]
+
+Ở dòng nhắc chiều cao: hỏi bán kính đỉnh, đọc như bán kính đáy, rồi hỏi lại chiều cao. Hình chóp kết thúc bằng một đa giác nhỏ hơn thay cho một điểm, thành hình chóp cụt; đỉnh lớn bằng đáy tạo thành lăng trụ.
+
+## Những gì chưa làm được [#missing]
+
+Những gì [`BOX`](/docs/commands/box) thiếu: Move, Rotate, Scale và Mirror từ một grip nóng, các lệnh 3D riêng của nó, và các dạng hiển thị mà [`VSCURRENT`](/docs/commands/vscurrent) thiếu. Loại của nó, nội tiếp hay ngoại tiếp, gõ trong bảng Thuộc tính. Các kích thước nét chấm mà AutoCAD vẽ trong lúc bạn nhập bán kính và một cạnh.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#pyramid--pyr--es-piramide--pir--pt-br-piramide--pir--fr-pyramide--pyr--it-piramide--pir--de-pyramide--pyr--ru-пирамида--пи--pl-ostrosłup--ost--cs-jehlan--je--hu-gúla--gú)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của PYRAMID trong CAD là gì?
+
+`PYR`. Gõ nó rồi nhấn Enter hoặc Space, sau đó cho tâm đáy, bán kính và chiều cao.
+
+### Cách vẽ hình chóp lục giác trong CAD?
+
+Chọn `Sides` trước tâm đáy và gõ `6`, rồi cho tâm, bán kính và chiều cao: `0,0`, `25` và `40` vẽ hình chóp trong phần minh họa. Lệnh PYRAMID kế tiếp giữ sáu cạnh.
+
+### Cách vẽ hình chóp theo cạnh đáy cho trước?
+
+Chọn `Edge` và cho hai đầu của một cạnh: một cạnh từ `0,0` đến `50,0` tạo đáy vuông cạnh 50, với 4 cạnh mặc định.
+
+### Cách vẽ hình chóp cụt trong CAD?
+
+Ở dòng nhắc chiều cao, chọn `Top`, gõ bán kính đỉnh, rồi chiều cao. Hình chóp kết thúc bằng một đa giác nhỏ hơn, có số cạnh bằng số cạnh của đáy.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh CONE (vẽ hình nón 3D) trong AutoCAD](/docs/commands/cone)
+- [Lệnh POLYGON (đa giác) trong AutoCAD](/docs/commands/polygon)
+- [Lệnh BOX (vẽ hình hộp 3D) trong AutoCAD](/docs/commands/box)
+- [Lệnh WEDGE (hình nêm) trong AutoCAD](/docs/commands/wedge)

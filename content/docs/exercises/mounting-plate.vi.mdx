@@ -1,0 +1,60 @@
+---
+title: "Bài tập AutoCAD 3D: tấm đế lắp"
+metaTitle: "Bài tập AutoCAD 3D cơ bản: tấm đế lắp"
+description: "Dựng tấm đế lắp trong AutoCAD 3D: các miền, một phép trừ cho các lỗ và một lần đùn tạo nên khối rắn, lời giải từng bước. Luyện tập 3D miễn phí online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Dựng một tấm đế lắp dày 10, theo milimét: đường bao 100 × 60 với các góc bo bán kính 8, và bốn lỗ đường kính 10 có tâm cách mép 15. Tấm bắt đầu ở dạng phẳng. Đường bao và các đường tròn trở thành miền, các lỗ được trừ đi khi tấm vẫn còn phẳng, và một lần đùn biến nó thành khối rắn cùng các lỗ.
+
+- **Bài tập:** Cơ bản · Cơ khí · Khối rắn 3D
+- **Lệnh:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=mounting-plate), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/mounting-plate" caption="Đường bao của tấm, 100 × 60 với bốn lỗ, có ghi kích thước." />
+
+<Session name="exercises/mounting-plate/model" caption="Tấm dưới dạng khối rắn, dày 10, nhìn từ hướng đông nam với các nét khuất được ẩn." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ biên dạng [#profile]
+
+Trên lớp “Nét cơ bản”, lệnh [`RECTANG`](/docs/commands/rectang) với `Fillet` bằng `8`, từ `0,0` đến `100,60`. Rồi một đường tròn tại `15,15` với `Diameter` bằng `10`, và dùng [`COPY`](/docs/commands/copy) sao chép nó từ tâm tới `70,0`, `70,30` và `0,30`.
+
+<Session name="exercises/mounting-plate/profile" caption="1. Vẽ biên dạng" />
+
+### 2. Tạo miền [#region]
+
+Lệnh [`REGION`](/docs/commands/region) (tạo miền) biến các đối tượng kín thành miền: chọn đường bao và bốn đường tròn, rồi Enter. Năm vòng kín, năm miền.
+
+<Session name="exercises/mounting-plate/region" caption="2. Tạo miền" />
+
+### 3. Trừ các lỗ [#subtract]
+
+Lệnh [`SUBTRACT`](/docs/commands/subtract) (trừ khối): chọn miền của tấm và nhấn Enter, rồi chọn các miền của bốn đường tròn và Enter. Còn lại một miền, với bốn lỗ trong đó.
+
+<Session name="exercises/mounting-plate/subtract" caption="3. Trừ các lỗ" />
+
+### 4. Xoay hướng nhìn [#view]
+
+`-VIEW` và `SEIso` nhìn nó từ hướng đông nam và từ trên xuống; [`VSCURRENT`](/docs/commands/vscurrent) và `Hidden` ẩn những gì bị các mặt che khuất. ViewCube cũng xoay hướng nhìn chỉ với một cú nhấp.
+
+<Session name="exercises/mounting-plate/view" caption="4. Xoay hướng nhìn" />
+
+### 5. Đùn tấm [#extrude]
+
+Lệnh [`EXTRUDE`](/docs/commands/extrude) (đùn): chọn miền, nhấn Enter và gõ chiều cao, `10`. Tấm thành một khối rắn, cùng với các lỗ. [`ZOOM`](/docs/commands/zoom) `Extents` đặt nó vừa khung nhìn, và tỷ lệ 0.8x để chừa khoảng trống xung quanh.
+
+<Session name="exercises/mounting-plate/extrude" caption="5. Đùn tấm" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange): Trung cấp · Cơ khí · 2D
+- [Bài tập AutoCAD 2D: bàn tròn và ghế](/docs/exercises/round-table): Trung cấp · Kiến trúc · 2D
+- [Bài tập AutoCAD 2D: thửa đất](/docs/exercises/plot-of-land): Trung cấp · Xây dựng · 2D
+- [Bài tập AutoCAD](/docs/exercises)

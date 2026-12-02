@@ -21,6 +21,18 @@ and docs/i18n/hu.md, "Script and font"). The next language in Latin Extended-A a
 its letters here, and the `unicode-range` of both layouts. The OFL allows the subset, and neither
 font reserves its name.
 
+**Vietnamese's letters** (`inter-vietnamese-wght.woff2`, `geist-mono-vietnamese-wght.woff2`) are
+the faces both root layouts declare by `next/font/local` before Inter and Geist Mono on a
+Vietnamese page, and `inter-vietnamese-600-normal.woff` and `geist-mono-vietnamese-400-normal.woff`
+the card's: Fontsource's Vietnamese subset files as published, uncut
+(`@fontsource-variable/inter@5.2.8` `inter-vietnamese-wght-normal.woff2`, 10,252 bytes;
+`@fontsource-variable/geist-mono@5.3.0` `geist-mono-vietnamese-wght-normal.woff2`, 7,696;
+`@fontsource/inter@5.2.8` and `@fontsource/geist-mono@5.3.0`'s static ones, 6,640 and 5,308), with
+their `unicode-range`. WHY a face of their own: Inter's Latin Extended face also holds ă, đ, ĩ and
+ũ and is checked first, so a Vietnamese page fetched its 85 KB for four letters; folded into
+Polish's letters face, each language's page would fetch the other's (docs/i18n/vi.md, "Script and
+font").
+
 **The Japanese cards' kana and kanji** (`noto-sans-jp-card-600.woff`): Satori draws no system face,
 and the pages take the system's Japanese one (docs/i18n/ja.md), so the card alone has a Japanese
 face: Noto Sans JP (Google Fonts' `ofl/notosansjp/NotoSansJP[wght].ttf`, SIL OFL 1.1,

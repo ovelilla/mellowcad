@@ -1,0 +1,95 @@
+---
+title: "Lệnh RECTANG (vẽ hình chữ nhật) trong AutoCAD"
+metaTitle: "Lệnh REC (RECTANG) vẽ hình chữ nhật trong CAD"
+description: "Cách dùng lệnh RECTANG (REC) vẽ hình chữ nhật trong AutoCAD: hai góc, Dimensions, Area, Rotation, bo tròn với Fillet hoặc vát với Chamfer. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt vẽ hình chữ nhật trong CAD là gì?","answer":"REC, rồi Enter hoặc Space; RECTANGLE cũng dùng được. Tên đầy đủ cũng được, và _RECTANG trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách vẽ hình chữ nhật đúng kích thước trong CAD?","answer":"Cho góc thứ nhất, rồi gõ góc còn lại tương đối theo nó: 100,50 khi bật nhập liệu động, như lúc bắt đầu, hoặc @100,50 khi tắt, tạo hình dài 100 rộng 50. Hoặc chọn Dimensions và gõ hai cạnh."},{"question":"Cách vẽ hình chữ nhật bo góc trong CAD?","answer":"Chọn Fillet ở dòng nhắc đầu tiên và gõ bán kính, rồi cho hai góc."},{"question":"Vì sao hình chữ nhật bị bo tròn hoặc vát góc?","answer":"RECTANG giữ Fillet và Chamfer trong suốt phiên làm việc, nên hình chữ nhật vẽ sau đó cũng mang theo: dòng đầu tiên của lệnh cho biết điều đó. Chọn Fillet và gõ 0 để vẽ lại góc vuông thường."},{"question":"Hình chữ nhật trong AutoCAD có phải là đa tuyến không?","answer":"Có: một đa tuyến kín. EXPLODE tách nó thành bốn đoạn thẳng, và OFFSET sao chép song song cả hình."}]
+---
+
+Lệnh RECTANG vẽ một hình chữ nhật từ hai góc đối diện, chọn hoặc gõ vào: `0,0` rồi `100,50`, tương đối theo góc thứ nhất khi bật nhập liệu động, tạo một hình 100 x 50. Đó là một đa tuyến kín có bốn đỉnh, tạo trên lớp hiện hành. Các lựa chọn của dòng nhắc đầu tiên đặt cách vẽ các hình chữ nhật kế tiếp, và mỗi lựa chọn giữ giá trị trong suốt phiên làm việc: lệnh RECTANG kế tiếp cho biết các giá trị đang áp dụng ở dòng đầu tiên. Lựa chọn bề rộng cho mọi cạnh một bề rộng đa tuyến. Trong lúc bạn đặt góc còn lại, hình chữ nhật đi theo con trỏ; khi bật nhập liệu động, bạn có thể gõ chiều dài, Tab, rồi chiều rộng.
+
+- **Lệnh:** `RECTANG`
+- **Lệnh tắt:** `REC`, `RECTANGLE`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `REC` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="rectang" caption="Hai hình chữ nhật vẽ từ hai góc, góc thứ hai gõ tương đối theo góc thứ nhất: một hình với Fillet 8, hình kế tiếp với Chamfer 8." />
+
+## Các lựa chọn [#options]
+
+### `Chamfer` (`C`) [#chamfer]
+
+Hỏi khoảng cách vát thứ nhất và thứ hai, rồi vát mỗi góc theo các khoảng cách đó: tám đỉnh. Khoảng cách 0 tắt nó. Lựa chọn này thay cho Fillet.
+
+### `Elevation` (`E`) [#elevation]
+
+Hỏi cao độ mà hình chữ nhật được vẽ tại đó, tọa độ Z của nó.
+
+### `Fillet` (`F`) [#fillet]
+
+Hỏi bán kính và bo tròn mỗi góc theo bán kính đó. Bán kính 0 tắt nó. Lựa chọn này thay cho Chamfer.
+
+### `Thickness` (`T`) [#thickness]
+
+Hỏi chiều dày: hình chữ nhật đứng cao chừng đó, như một bức tường, trong góc nhìn 3D.
+
+### `Area` (`A`) [#area]
+
+Ở dòng nhắc góc còn lại: hỏi diện tích, rồi hỏi cho `Length` hay `Width`, rồi cạnh đó. Cạnh còn lại được tính ra, kể cả các góc, và hình chữ nhật được tạo ngay.
+
+### `Dimensions` (`D`) [#dimensions]
+
+Ở dòng nhắc góc còn lại: hỏi chiều dài và chiều rộng, rồi một điểm định hướng hình chữ nhật nằm về phía nào so với góc thứ nhất.
+
+### `Rotation` (`R`) [#rotation]
+
+Ở dòng nhắc góc còn lại: hỏi góc xoay của hình chữ nhật, gõ vào hoặc cho bằng một điểm tính từ góc thứ nhất, hoặc hai điểm với `Pick`. Góc được giữ trong suốt phiên làm việc.
+
+## Những gì chưa làm được [#missing]
+
+Chiều dài hoặc chiều rộng bằng 0 với `Area`, ở đây không vẽ gì còn AutoCAD vẽ một đa tuyến lỗi. Sau một câu trả lời bị từ chối ở dòng nhắc của Rotation, MellowCAD hỏi lại toàn bộ dòng nhắc, còn AutoCAD không ghi gì thêm.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#rectang--rec--rectangle--es-rectang--rec--rectangle--pt-br-retangulo--ret--fr-rectangle--rec--rectang--it-rettangolo--rt--rettang--de-rechteck--re--ru-прямоугольник--прямоуг--пря--pl-prostok--pro--prostokąt--cs-obd--obdélník--hu-tégl--te--téglalap)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt vẽ hình chữ nhật trong CAD là gì?
+
+`REC`, rồi Enter hoặc Space; `RECTANGLE` cũng dùng được. Tên đầy đủ cũng được, và `_RECTANG` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách vẽ hình chữ nhật đúng kích thước trong CAD?
+
+Cho góc thứ nhất, rồi gõ góc còn lại tương đối theo nó: `100,50` khi bật nhập liệu động, như lúc bắt đầu, hoặc `@100,50` khi tắt, tạo hình dài 100 rộng 50. Hoặc chọn `Dimensions` và gõ hai cạnh.
+
+### Cách vẽ hình chữ nhật bo góc trong CAD?
+
+Chọn `Fillet` ở dòng nhắc đầu tiên và gõ bán kính, rồi cho hai góc.
+
+### Vì sao hình chữ nhật bị bo tròn hoặc vát góc?
+
+RECTANG giữ Fillet và Chamfer trong suốt phiên làm việc, nên hình chữ nhật vẽ sau đó cũng mang theo: dòng đầu tiên của lệnh cho biết điều đó. Chọn `Fillet` và gõ `0` để vẽ lại góc vuông thường.
+
+### Hình chữ nhật trong AutoCAD có phải là đa tuyến không?
+
+Có: một đa tuyến kín. [`EXPLODE`](/docs/commands/explode) tách nó thành bốn đoạn thẳng, và [`OFFSET`](/docs/commands/offset) sao chép song song cả hình.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: tấm đệm](/docs/exercises/gasket)
+- [Bài tập AutoCAD 2D: mặt bằng cầu thang](/docs/exercises/stairs)
+- [Bài tập AutoCAD 3D: tấm đế lắp](/docs/exercises/mounting-plate)
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange)
+- [Bài tập AutoCAD 2D: bàn tròn và ghế](/docs/exercises/round-table)
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh POLYGON (đa giác) trong AutoCAD](/docs/commands/polygon)
+- [Lệnh PLINE (đa tuyến) trong AutoCAD](/docs/commands/pline)
+- [Lệnh EXPLODE (phá vỡ) trong AutoCAD](/docs/commands/explode)
+- [Lệnh FILLET (bo góc) trong AutoCAD](/docs/commands/fillet)

@@ -1,0 +1,113 @@
+---
+title: "Lệnh PLINE (đa tuyến) trong AutoCAD"
+metaTitle: "Lệnh PLINE (PL) vẽ đa tuyến trong CAD"
+description: "Cách dùng lệnh PLINE (PL) trong AutoCAD theo từng dòng nhắc: đoạn thẳng và cung trong một đa tuyến, Width, Halfwidth, Length, Close, Undo. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của PLINE trong CAD là gì?","answer":"PL, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _PLINE trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách vẽ đa tuyến cong trong CAD?","answer":"Chọn Arc: mỗi điểm khi đó kết thúc một cung tiếp tuyến với phân đoạn trước nó, cho đến khi chọn Line. Để làm trơn một đa tuyến đã vẽ đi qua các đỉnh của nó, dùng PEDIT với Fit hoặc Spline."},{"question":"Vì sao đa tuyến bị vẽ dày?","answer":"Bề rộng đã nhập trong một lệnh PLINE trước được giữ lại, và đa tuyến kế tiếp bắt đầu với bề rộng đó, như dòng sau điểm đầu cho biết. Chọn Width và nhập 0 hai lần để vẽ mảnh trở lại. Khi FILL tắt, các đa tuyến có bề rộng hiện ra dưới dạng đường viền."},{"question":"Cách nối các đoạn thẳng thành đa tuyến trong CAD?","answer":"Chạy JOIN và chọn các đoạn thẳng, cung và đa tuyến gặp nhau đầu với cuối: mỗi chuỗi trở thành một đa tuyến. Hoặc chạy PEDIT trên một đoạn thẳng, trả lời Yes để biến nó thành đa tuyến, rồi thêm phần còn lại bằng Join."},{"question":"Cách đo diện tích hoặc chiều dài đa tuyến trong CAD?","answer":"Chạy AREA, nhấn Enter để chọn Object và chọn đa tuyến: đa tuyến kín báo diện tích và chu vi, đa tuyến hở báo chiều dài."}]
+---
+
+Lệnh PLINE vẽ một đa tuyến: một đối tượng gồm các phân đoạn thẳng và cung nối tiếp nhau đầu với cuối, mỗi phân đoạn có một bề rộng. Sau điểm đầu, lệnh báo bề rộng hiện hành; rồi mỗi điểm thêm một phân đoạn, cho đến khi Enter hoặc `Close` kết thúc lệnh. Như trong AutoCAD, lệnh bắt đầu bằng đoạn thẳng: `Arc` chuyển sang cung, mỗi cung tiếp tuyến với phân đoạn trước nó, và `Line` chuyển trở lại. Enter tại điểm đầu vẽ tiếp từ điểm cuối của đoạn thẳng, cung hoặc đa tuyến vẽ sau cùng.
+
+- **Lệnh:** `PLINE`
+- **Lệnh tắt:** `PL`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `PL` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="pline" caption="Một đoạn thẳng, một cung tiếp tuyến và một đoạn thẳng quay lại, rồi một đầu mũi tên rộng 10 thu nhỏ về 0: một đa tuyến." />
+
+## Các lựa chọn [#options]
+
+### `Arc` (`A`) [#arc]
+
+Chế độ cung: mỗi điểm cuối vẽ một cung tiếp tuyến với phân đoạn trước đó, hoặc, nếu là phân đoạn đầu tiên, đi theo hướng kết thúc của đoạn thẳng, cung hoặc đa tuyến vẽ sau cùng. Giữ Ctrl để đổi hướng cung. Các lựa chọn bên dưới định hình cung kế tiếp.
+
+### `Close` (`C`) [#close]
+
+Có trong danh sách khi đã có một phân đoạn: khép đa tuyến về điểm đầu và kết thúc lệnh; trong chế độ cung, khép bằng một cung tiếp tuyến.
+
+### `Halfwidth` (`H`) [#halfwidth]
+
+Như `Width`, nhưng mỗi bề rộng đo từ tâm phân đoạn đến mép.
+
+### `Length` (`L`) [#length]
+
+Một đoạn thẳng có chiều dài bạn nhập, theo hướng đa tuyến đang đi: dọc theo phân đoạn sau cùng, hoặc tiếp tuyến với cung sau cùng. Chiều dài âm đi ngược lại.
+
+### `Undo` (`U`) [#undo]
+
+Hủy phân đoạn sau cùng và vẽ tiếp theo chế độ của phân đoạn trước đó. Khi không còn phân đoạn nào, lệnh báo `All segments already undone.`
+
+### `Width` (`W`) [#width]
+
+Bề rộng đầu, rồi bề rộng cuối, mỗi giá trị gõ vào hoặc chọn từ đỉnh sau cùng: 10 về 0 thu nhỏ thành một điểm, như đầu mũi tên. Bề rộng cuối được giữ cho các phân đoạn kế tiếp và, qua PLINEWID, cho lệnh PLINE kế tiếp.
+
+### `Angle` (`A`) [#angle]
+
+Chế độ cung: góc ở tâm của cung, rồi điểm cuối, tâm hoặc bán kính của cung.
+
+### `CEnter` (`CE`) [#center]
+
+Chế độ cung: tâm của cung, rồi điểm cuối, góc ở tâm hoặc chiều dài dây cung.
+
+### `Direction` (`D`) [#direction]
+
+Chế độ cung: hướng cung rời khỏi đỉnh sau cùng, thay cho hướng tiếp tuyến, rồi điểm cuối của cung.
+
+### `Line` (`L`) [#line]
+
+Chế độ cung: trở lại các phân đoạn thẳng.
+
+### `Radius` (`R`) [#radius]
+
+Chế độ cung: bán kính của cung, rồi điểm cuối hoặc góc ở tâm. Bán kính âm vẽ cung lớn.
+
+### `Second pt` (`S`) [#second-pt]
+
+Chế độ cung: một điểm cung đi qua, rồi điểm cuối: cung qua ba điểm.
+
+## Những gì chưa làm được [#missing]
+
+PLINEGEN: một đa tuyến mới đặt kiểu đường theo từng phân đoạn, như với PLINEGEN 0 (lựa chọn Ltype gen của PEDIT bật nó cho một đa tuyến). Kiểu đường nét đứt trên một phân đoạn có bề rộng được vẽ liền. Bản xem trước của phân đoạn có bề rộng không được vẽ bằng màu nhạt hơn, và dòng nhắc của chế độ cung nằm trên một dòng, còn AutoCAD ngắt thành hai.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#pline--pl--es-pol--pl--pt-br-plinha--pl--fr-polyligne--po--polylign--it-plinea--pl--de-plinie--pl--ru-плиния--пл--pl-plinia--pl--cs-křivka--k--hu-vlánc--vl)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của PLINE trong CAD là gì?
+
+`PL`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_PLINE` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách vẽ đa tuyến cong trong CAD?
+
+Chọn `Arc`: mỗi điểm khi đó kết thúc một cung tiếp tuyến với phân đoạn trước nó, cho đến khi chọn `Line`. Để làm trơn một đa tuyến đã vẽ đi qua các đỉnh của nó, dùng [`PEDIT`](/docs/commands/pedit) với `Fit` hoặc `Spline`.
+
+### Vì sao đa tuyến bị vẽ dày?
+
+Bề rộng đã nhập trong một lệnh PLINE trước được giữ lại, và đa tuyến kế tiếp bắt đầu với bề rộng đó, như dòng sau điểm đầu cho biết. Chọn `Width` và nhập 0 hai lần để vẽ mảnh trở lại. Khi `FILL` tắt, các đa tuyến có bề rộng hiện ra dưới dạng đường viền.
+
+### Cách nối các đoạn thẳng thành đa tuyến trong CAD?
+
+Chạy [`JOIN`](/docs/commands/join) và chọn các đoạn thẳng, cung và đa tuyến gặp nhau đầu với cuối: mỗi chuỗi trở thành một đa tuyến. Hoặc chạy [`PEDIT`](/docs/commands/pedit) trên một đoạn thẳng, trả lời `Yes` để biến nó thành đa tuyến, rồi thêm phần còn lại bằng `Join`.
+
+### Cách đo diện tích hoặc chiều dài đa tuyến trong CAD?
+
+Chạy [`AREA`](/docs/commands/area), nhấn Enter để chọn `Object` và chọn đa tuyến: đa tuyến kín báo diện tích và chu vi, đa tuyến hở báo chiều dài.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: mặt bằng cầu thang](/docs/exercises/stairs)
+- [Bài tập AutoCAD 2D: thửa đất](/docs/exercises/plot-of-land)
+- [Bài tập AutoCAD 2D: trục bậc](/docs/exercises/shaft)
+- [Bài tập AutoCAD 3D: puly](/docs/exercises/pulley)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PEDIT (hiệu chỉnh đa tuyến) trong AutoCAD](/docs/commands/pedit)
+- [Lệnh JOIN (nối đối tượng) trong AutoCAD](/docs/commands/join)
+- [Lệnh RECTANG (vẽ hình chữ nhật) trong AutoCAD](/docs/commands/rectang)
+- [Lệnh EXPLODE (phá vỡ) trong AutoCAD](/docs/commands/explode)

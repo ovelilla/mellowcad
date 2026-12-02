@@ -1,0 +1,58 @@
+---
+title: "Bài tập AutoCAD 2D: thanh nối với đường tiếp tuyến"
+metaTitle: "Bài tập AutoCAD nâng cao: thanh nối, tiếp tuyến"
+description: "Vẽ thanh nối trong AutoCAD: hai vấu nối bằng các đường tiếp tuyến nhờ truy bắt điểm Tangent, cắt bỏ các cung ở giữa và ghi kích thước. Miễn phí, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ thanh nối này, theo milimét: hai vấu cách nhau 90, bán kính 20 và 12, có lỗ bán kính 10 và 6, nối bằng các đường tiếp tuyến với cả hai, và các cung nằm giữa hai đường đó được cắt bỏ. Các đường tiếp tuyến dùng truy bắt điểm tiếp tuyến (Tangent) ở cả hai đầu; sau đó lệnh [`TRIM`](/docs/commands/trim) biến đường tròn của mỗi vấu thành một cung.
+
+- **Bài tập:** Nâng cao · Cơ khí · 2D
+- **Lệnh:** [`CIRCLE`](/docs/commands/circle), [`LINE`](/docs/commands/line), [`TRIM`](/docs/commands/trim), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=link), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/link" caption="Thanh nối gồm hai vấu cách nhau 90, nối bằng các đường tiếp tuyến, có ghi kích thước." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ các vấu [#bosses]
+
+Trên lớp “Nét cơ bản”, bốn đường tròn bằng lệnh [`CIRCLE`](/docs/commands/circle), mỗi đường theo bán kính: `20` và `10` tại `0,0`, `12` và `6` tại `90,0`.
+
+<Session name="exercises/link/bosses" caption="1. Vẽ các vấu" />
+
+### 2. Vẽ các đường tiếp tuyến [#tangents]
+
+Lệnh [`LINE`](/docs/commands/line), rồi gõ `_TAN`, truy bắt điểm tiếp tuyến (Tangent) cho một điểm, và chọn đường tròn lớn gần đỉnh của nó; gõ `_TAN` lần nữa và chọn đường tròn nhỏ gần đỉnh của nó. Đoạn thẳng tiếp xúc với cả hai. Làm tương tự ở phía dưới.
+
+<Session name="exercises/link/tangents" caption="2. Vẽ các đường tiếp tuyến" />
+
+### 3. Cắt các cung [#trim]
+
+Lệnh [`TRIM`](/docs/commands/trim) (cắt xén): chọn mỗi vấu ở giữa hai đường, phía quay về vấu kia. Các cung bên trong biến mất và mỗi đường tròn thành một cung.
+
+<Session name="exercises/link/trim" caption="3. Cắt các cung" />
+
+### 4. Vẽ các đường tâm [#centreLines]
+
+Trên lớp “Đường tâm”, trục qua cả hai tâm và một đường ngang qua mỗi vấu.
+
+<Session name="exercises/link/centreLines" caption="4. Vẽ các đường tâm" />
+
+### 5. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, khoảng cách giữa hai tâm bằng [`DIMLINEAR`](/docs/commands/dimlinear), bán kính các vấu bằng [`DIMRADIUS`](/docs/commands/dimradius) và các lỗ của chúng bằng [`DIMDIAMETER`](/docs/commands/dimdiameter).
+
+<Session name="exercises/link/dimensions" caption="5. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block): Nâng cao · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD 2D: tấm đệm](/docs/exercises/gasket): Cơ bản · Cơ khí · 2D
+- [Bài tập AutoCAD 2D: giá đỡ chữ L](/docs/exercises/l-bracket): Cơ bản · Cơ khí · 2D
+- [Bài tập AutoCAD](/docs/exercises)

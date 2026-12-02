@@ -1,0 +1,64 @@
+---
+title: "Bài tập AutoCAD 2D: trục bậc"
+metaTitle: "Bài tập AutoCAD 2D cơ khí: trục bậc"
+description: "Vẽ trục bậc trong AutoCAD: nửa đường bao là một đa tuyến, vát mép, lấy đối xứng qua trục, và các chiều dài ghi kích thước nối tiếp. Miễn phí, từng bước."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ trục bậc này trên hình chiếu cạnh, theo milimét: dài 150, với các đường kính 30, 40 và 30 trên các đoạn dài 40, 60 và 50, và cả hai đầu vát mép 2 × 2. Vẽ nửa phía trên trục là một đa tuyến, vát mép nó và lấy đối xứng; rồi các cạnh nhìn thấy ngang qua trục, đường trục và các chiều dài. Các đường kính là những giá trị cho ở đây.
+
+- **Bài tập:** Trung cấp · Cơ khí · 2D
+- **Lệnh:** [`PLINE`](/docs/commands/pline), [`CHAMFER`](/docs/commands/chamfer), [`MIRROR`](/docs/commands/mirror), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMCONTINUE`](/docs/commands/dimcontinue)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=shaft), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/shaft" caption="Một trục bậc trên hình chiếu cạnh, dài 150, các chiều dài ghi kích thước nối tiếp." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ nửa trên [#half]
+
+Trên lớp “Nét cơ bản”, một đa tuyến bằng lệnh [`PLINE`](/docs/commands/pline) từ `0,0`: lên `0,15`, dọc `40,0`, lên `0,5`, dọc `60,0`, xuống `0,-5`, dọc `50,0` và xuống `0,-15`, trở về trục. Enter kết thúc lệnh.
+
+<Session name="exercises/shaft/half" caption="1. Vẽ nửa trên" />
+
+### 2. Vát mép hai đầu [#chamfers]
+
+Lệnh [`CHAMFER`](/docs/commands/chamfer) (vát mép), rồi `Distance`: `2`, và Enter nhận `2` cho cả khoảng cách thứ hai. `Multiple` vát mép góc này đến góc khác mà không phải bắt đầu lại: chọn hai phân đoạn tại góc ở mỗi đầu.
+
+<Session name="exercises/shaft/chamfers" caption="2. Vát mép hai đầu" />
+
+### 3. Lấy đối xứng [#mirror]
+
+Lệnh [`MIRROR`](/docs/commands/mirror) (lấy đối xứng): chọn đa tuyến, nhấn Enter, rồi trục đối xứng từ `0,0` đến `150,0`, đường trục, và Enter để giữ bản gốc.
+
+<Session name="exercises/shaft/mirror" caption="3. Lấy đối xứng" />
+
+### 4. Vẽ các cạnh [#edges]
+
+Bằng [`LINE`](/docs/commands/line), các cạnh nhìn thấy ngang qua trục, mỗi cạnh `0,30` hướng lên từ phía dưới: từ `2,-15` và `148,-15` tại các chỗ vát mép, và từ `40,-15` và `100,-15` tại các vai trục.
+
+<Session name="exercises/shaft/edges" caption="4. Vẽ các cạnh" />
+
+### 5. Vẽ đường trục [#axis]
+
+Trên lớp “Đường tâm”, đường trục: một đoạn thẳng từ `-8,0` tới `166,0` tính tiếp từ đó.
+
+<Session name="exercises/shaft/axis" caption="5. Vẽ đường trục" />
+
+### 6. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMLINEAR`](/docs/commands/dimlinear) cho chiều dài thứ nhất, 40, đặt ở dưới. Lệnh [`DIMCONTINUE`](/docs/commands/dimcontinue) (ghi kích thước nối tiếp) tiếp tục từ đường gióng thứ hai của nó: `#100,-20`, rồi `#150,-15`, gõ tính từ gốc tọa độ với #, và Enter hai lần để kết thúc. Một lệnh [`DIMLINEAR`](/docs/commands/dimlinear) cuối cùng ghi chiều dài toàn bộ, 150, xa hơn về phía dưới.
+
+<Session name="exercises/shaft/dimensions" caption="6. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD hình chiếu trục đo: khối bậc](/docs/exercises/isometric-block): Trung cấp · Cơ khí · Hình chiếu trục đo
+- [Bài tập AutoCAD 3D: puly](/docs/exercises/pulley): Trung cấp · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD 2D: thanh nối với đường tiếp tuyến](/docs/exercises/link): Nâng cao · Cơ khí · 2D
+- [Bài tập AutoCAD](/docs/exercises)

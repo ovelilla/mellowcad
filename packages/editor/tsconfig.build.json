@@ -33,6 +33,7 @@
     "src/locales/ja.ts",
     "src/locales/ko.ts",
     "src/locales/zh-CN.ts",
-    "src/locales/zh-TW.ts"
+    "src/locales/zh-TW.ts",
+    "src/locales/vi.ts"
   ]
 }

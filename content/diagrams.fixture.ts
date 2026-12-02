@@ -13,6 +13,7 @@ import ja from "@/messages/ja.json"
 import ko from "@/messages/ko.json"
 import zhCN from "@/messages/zh-CN.json"
 import zhTW from "@/messages/zh-TW.json"
+import vi from "@/messages/vi.json"
 import ptBR from "@/messages/pt-BR.json"
 
 import { DIAGRAMS, type FigureSpec } from "./figures"
@@ -36,6 +37,7 @@ const CATALOGS: Readonly<Record<AppLocale, Catalog>> = {
   ko,
   "zh-CN": zhCN,
   "zh-TW": zhTW,
+  vi,
 }
 
 /** The diagrams as a language's messages word them, keyed `name.locale`. */

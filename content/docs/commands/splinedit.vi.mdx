@@ -1,0 +1,90 @@
+---
+title: "Lệnh SPLINEDIT (sửa spline) trong AutoCAD"
+metaTitle: "Lệnh SPLINEDIT (SPE) sửa spline trong CAD"
+description: "Lệnh SPLINEDIT (SPE) sửa spline theo từng dòng nhắc: Close, Join, Fit data, Edit vertex, chuyển thành polyline và Reverse. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của SPLINEDIT trong CAD là gì?","answer":"SPE, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _SPLINEDIT trong AutoCAD ở mọi ngôn ngữ. Nhấp đúp vào một spline cũng chạy lệnh này."},{"question":"Cách chuyển spline thành polyline trong CAD?","answer":"Chạy SPLINEDIT, chọn spline và chọn Polyline; độ chính xác 10 cho một đa tuyến trơn. PEDIT chạy trên một spline cũng đề nghị chuyển đổi nó."},{"question":"Cách thêm hoặc dời điểm trên spline?","answer":"Chọn Fit để làm việc với các điểm mà spline đi qua, rồi Add hoặc Move. Chọn Edit để làm việc với các đỉnh điều khiển tạo khung cho nó."},{"question":"Cách đóng một spline?","answer":"Chọn Close: spline đóng lại một cách trơn, không có góc gãy ở chỗ nó gặp chính nó. Open mở nó ra lại."},{"question":"Cách nối hai spline với nhau?","answer":"Chọn Join và chọn spline có đầu mút gặp đầu mút của spline này, hoặc dùng JOIN."}]
+---
+
+Lệnh SPLINEDIT sửa một spline. Chọn spline ở `Select spline:`, hoặc chọn nó trước khi chạy lệnh; nhấp đúp vào một spline cũng chạy SPLINEDIT cho nó. Đối tượng khác thì lệnh báo `Object selected is not a spline.` và hỏi lại; một đa tuyến đã được làm khớp bằng lựa chọn Spline của PEDIT được biến thành một spline có cùng đường cong, không báo gì. Sau đó lệnh hỏi lựa chọn hết lần này đến lần khác, mỗi lựa chọn được áp dụng ngay, cho đến khi chọn `EXit` hoặc nhấn Enter. Spline hiện grip ở các điểm khớp, và trong lúc bạn sửa đỉnh, hiện các đỉnh điều khiển và khung của chúng. Cả lần sửa là một bước mà `U` hoàn tác. Nhập `'ZOOM` dùng được ở mọi dòng nhắc của lệnh.
+
+- **Lệnh:** `SPLINEDIT`
+- **Lệnh tắt:** `SPE`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `SPE` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="splinedit" caption="Một spline đi qua năm điểm khớp, được SPLINEDIT đóng lại: một vòng trơn đi qua tất cả các điểm." />
+
+## Các lựa chọn [#options]
+
+### `Close` (`C`) [#close]
+
+Đóng spline một cách trơn: spline điểm khớp qua các điểm khớp của nó, spline CV trên các đỉnh của nó. Với spline đã đóng, lựa chọn này là `Open`, và Join không được đưa ra.
+
+### `Join` (`J`) [#join]
+
+Nối các đường cong hở gặp hai đầu của spline, theo quy tắc của JOIN cho spline, và báo đã nối bao nhiêu đối tượng.
+
+### `Fit data` (`F`) [#fit-data]
+
+Sửa các điểm mà spline đi qua. Một spline CV, vốn không có điểm khớp, trước hết được gán điểm khớp trên đường cong của nó. Các lựa chọn: `Add` chọn một điểm khớp rồi thêm điểm mới sau nó, lặp lại nhiều lần (ở điểm đầu của spline hở thì chọn `After` hoặc `Before`); `Delete` xóa điểm khớp, còn tối thiểu hai điểm, ba điểm với spline đóng (`Cannot delete beyond this.`); `Move` đi qua các điểm khớp bằng `Next` và `Previous`, hoặc `Select`, và dời điểm hiện tại đến điểm bạn cho; `Purge` bỏ dữ liệu khớp, còn lại một spline CV; `Tangents` đặt hướng ở đầu và cuối, hoặc `System`; `Close` và `EXit` như ở dòng nhắc đầu tiên. Chọn vào chỗ không phải điểm khớp thì lệnh báo `Not a fit point.`.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+Sửa các đỉnh điều khiển; spline điểm khớp mất dữ liệu khớp ở lần sửa đầu tiên. `Add` đặt một đỉnh tại điểm bạn chọn trên spline; `Delete` xóa một đỉnh, còn tối thiểu hai, ba với spline đóng; `Elevate` nâng cấp của spline, tối đa 26, không bao giờ hạ; `Move` dời các đỉnh, đi qua từng đỉnh như Move của Fit data; `Weight` đặt trọng số của một đỉnh, sau khi báo `Spline is not rational. Will make it so.`, để đường cong bị kéo lại gần hoặc ra xa đỉnh đó. Chọn vào chỗ không phải đỉnh thì lệnh báo `Not a control vertex.`.
+
+### `convert to Polyline` (`P`) [#convert-to-polyline]
+
+Hỏi độ chính xác từ 0 đến 99, mặc định là 10, rồi thay spline bằng một đa tuyến gồm các đoạn thẳng, độ chính xác càng cao thì càng nhiều đoạn; là đa tuyến 3D khi spline không nằm phẳng, song song với mặt phẳng XY. Lựa chọn này kết thúc lệnh. Độ chính xác được giữ cho đến hết phiên làm việc, và lệnh chuyển đổi của PEDIT cũng dùng nó.
+
+### `Reverse` (`RE`) [#reverse]
+
+Đảo chiều spline, điểm đầu thành điểm cuối: `Spline has been reversed.`.
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác lựa chọn vừa làm, cả một lần Fit data hoặc Edit vertex cùng lúc. Khi không còn gì: `Command has been completely undone.`.
+
+### `eXit` (`EX`) [#exit]
+
+Kết thúc lệnh, như Enter.
+
+## Những gì chưa làm được [#missing]
+
+Kink, đặt một góc gãy tại một điểm khớp hoặc một đỉnh; toLerance, làm khớp lại spline trong một dung sai; Tangents của spline đóng. convert to Polyline tạo ra nhiều đỉnh hơn hẳn AutoCAD với spline điểm khớp, không bao giờ tạo cung tròn, và luôn thay thế spline. Group ở `Select spline:`. Dấu `+` mà AutoCAD vẽ trên điểm hiện tại khi bạn đi qua từng điểm.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#splinedit--spe--es-editspline--spe--pt-br-editarspline--espl--fr-editspline--esi--it-editspline--esi--de-splineedit--sie--ru-редсплайн--рсп--pl-edsplajn--spe--cs-splinedit--spe--hu-splinedit--spe)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của SPLINEDIT trong CAD là gì?
+
+`SPE`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_SPLINEDIT` trong AutoCAD ở mọi ngôn ngữ. Nhấp đúp vào một spline cũng chạy lệnh này.
+
+### Cách chuyển spline thành polyline trong CAD?
+
+Chạy SPLINEDIT, chọn spline và chọn `Polyline`; độ chính xác 10 cho một đa tuyến trơn. [`PEDIT`](/docs/commands/pedit) chạy trên một spline cũng đề nghị chuyển đổi nó.
+
+### Cách thêm hoặc dời điểm trên spline?
+
+Chọn `Fit` để làm việc với các điểm mà spline đi qua, rồi `Add` hoặc `Move`. Chọn `Edit` để làm việc với các đỉnh điều khiển tạo khung cho nó.
+
+### Cách đóng một spline?
+
+Chọn `Close`: spline đóng lại một cách trơn, không có góc gãy ở chỗ nó gặp chính nó. `Open` mở nó ra lại.
+
+### Cách nối hai spline với nhau?
+
+Chọn `Join` và chọn spline có đầu mút gặp đầu mút của spline này, hoặc dùng [`JOIN`](/docs/commands/join).
+
+## Lệnh liên quan [#related]
+
+- [Lệnh SPLINE (đường cong spline) trong AutoCAD](/docs/commands/spline)
+- [Lệnh PEDIT (hiệu chỉnh đa tuyến) trong AutoCAD](/docs/commands/pedit)
+- [Lệnh JOIN (nối đối tượng) trong AutoCAD](/docs/commands/join)
+- [Lệnh LIST trong AutoCAD](/docs/commands/list)

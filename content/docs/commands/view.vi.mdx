@@ -1,0 +1,83 @@
+---
+title: "Lệnh VIEW (góc nhìn) trong AutoCAD"
+metaTitle: "Lệnh VIEW trong CAD: góc nhìn 3D, trục đo"
+description: "Lệnh VIEW (V, -VIEW) xoay vùng nhìn về sáu hình chiếu vuông góc và bốn góc nhìn trục đo, và UCS mỗi hình chiếu đặt. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cách xem 3D trục đo (isometric) trong CAD?","answer":"Gõ -VIEW, rồi SWIso cho trục đo tây nam; SEIso, NEIso và NWIso cho ba góc còn lại. Hoặc chọn SW Isometric trong điều khiển góc nhìn ở góc trên bên trái, hoặc nhấp vào một góc trên của ViewCube. VSCURRENT với Hidden ẩn các cạnh phía sau."},{"question":"Lệnh nhìn từ trên xuống (Top) trong CAD là gì?","answer":"-VIEW, rồi Top, lựa chọn này cũng đặt UCS theo các trục của hệ tọa độ thế giới. PLAN thì nhìn xuống UCS hiện hành, và giữ nguyên nó."},{"question":"Vì sao UCS bị thay đổi sau khi xem mặt trước (Front)?","answer":"Một hình chiếu vuông góc xoay UCS quay mặt về phía bạn, để những gì bạn vẽ nằm trên màn hình. UCS rồi Enter trở về World; U lấy lại góc nhìn cùng với UCS của nó."},{"question":"Góc nhìn trục đo có giống bản vẽ trục đo không?","answer":"Không. Góc nhìn trục đo nhìn một mô hình 3D từ một góc. Bản vẽ trục đo là 2D, vẽ trên các mặt phẳng trục đo bằng kiểu isometric của SNAP, mà MellowCAD chưa có."},{"question":"View Manager ở đâu?","answer":"VIEW chạy -VIEW ở dòng lệnh: không có View Manager, và các góc nhìn có tên (Save, Restore) chưa có ở đây."}]
+---
+
+Lệnh VIEW xoay vùng nhìn về một trong mười góc nhìn đặt sẵn của AutoCAD: sáu hình chiếu vuông góc, nhìn thẳng vào một mặt của mô hình, và bốn góc nhìn trục đo (isometric), nhìn xuống từ một góc. Không có gì trong bản vẽ di chuyển. VIEW chạy `-VIEW`, dạng dòng lệnh: dòng nhắc đầu tiên của nó liệt kê `Orthographic`, sau đó hỏi mặt cần nhìn, và nó cũng nhận ngay tên một góc nhìn, như các menu của AutoCAD trả lời nó: `-VIEW`, rồi `SWIso`. Mỗi góc nhìn bao trọn cả bản vẽ và báo `Regenerating model.`.
+
+Điều khiển góc nhìn ở góc trên bên trái vùng vẽ liệt kê cùng mười góc nhìn đó và chạy `-VIEW`, và các mặt và góc của ViewCube cũng xoay về chúng, giữ nguyên UCS. Mỗi lần VIEW là một bước hoàn tác, nên `U` lấy lại góc nhìn, cùng với UCS mà nó đã đặt. Khi nhập với dấu nháy đơn bên trong một lệnh khác, nó từ chối với `** Requires a regen, cannot be transparent.`. Phần 3D của MellowCAD chỉ có khối rắn và vẫn chưa đầy đủ.
+
+- **Lệnh:** `VIEW`
+- **Lệnh tắt:** `V`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `V` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="view" caption="Một khối bậc thang vẽ ở hình chiếu bằng: -VIEW và SW Isometric, và khối được nhìn từ hướng tây nam và từ trên xuống, ở dạng hiển thị Ẩn nét khuất." />
+
+## Các lựa chọn [#options]
+
+### `Orthographic` (`O`) [#orthographic]
+
+Hỏi mặt cần nhìn, mặc định là `Top`, nên Enter ở đó cho hình chiếu bằng: `Top`, `Bottom`, `Front`, `BAck`, `Left` hoặc `RIght`. Mỗi hình chiếu đều đứng thẳng: Top hiện X sang phải và Y lên trên, Front hiện X sang phải và Z lên trên, còn Bottom, nhìn từ dưới lên, hiện X sang trái. Khi gõ ở dòng nhắc đầu tiên, mỗi mặt đều dùng được mà không cần chọn lựa chọn này.
+
+Mỗi hình chiếu cũng xoay UCS quay mặt về phía bạn, tính từ các trục của hệ tọa độ thế giới dù UCS trước đó là gì, với gốc tại `0,0,0`, như lựa chọn hình chiếu vuông góc của [`UCS`](/docs/commands/ucs): sau Front, mặt phẳng XY của nó là mặt trước, nên những gì bạn vẽ nằm phẳng trên màn hình, và UCS được đặt tên `*FRONT*`. Sau Top, nó có các trục của hệ tọa độ thế giới, tên là `*TOP*`.
+
+### `SWIso` (`SWI`) [#swiso]
+
+Trục đo tây nam: nhìn xuống từ góc phía trước bên trái, thấy mặt trước, mặt trái và mặt trên. UCS giữ nguyên. Đây là góc nhìn trong phần minh họa.
+
+### `SEIso` (`SEI`) [#seiso]
+
+Trục đo đông nam: nhìn xuống từ góc phía trước bên phải, thấy mặt trước, mặt phải và mặt trên. UCS giữ nguyên.
+
+### `NEIso` (`NEI`) [#neiso]
+
+Trục đo đông bắc: nhìn xuống từ góc phía sau bên phải, thấy mặt sau, mặt phải và mặt trên. UCS giữ nguyên.
+
+### `NWIso` (`NWI`) [#nwiso]
+
+Trục đo tây bắc: nhìn xuống từ góc phía sau bên trái, thấy mặt sau, mặt trái và mặt trên. UCS giữ nguyên.
+
+## Những gì chưa làm được [#missing]
+
+Các góc nhìn có tên: `Orthographic` là lựa chọn duy nhất dòng nhắc đầu tiên liệt kê, trong khi AutoCAD còn liệt kê `?`, Delete, Restore, Save, sEttings và Window, và một tên gõ ở đó bị từ chối. View Manager, mà VIEW mở trong AutoCAD. Khi chưa vẽ gì, góc nhìn giữ nguyên mức thu phóng, trong khi AutoCAD bao trọn giới hạn bản vẽ. UCSORTHO và UCSBASE dưới dạng biến: một hình chiếu vuông góc luôn căn UCS, tính từ các trục của hệ tọa độ thế giới. UCS đã căn trong danh sách `Previous` của [`UCS`](/docs/commands/ucs).
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
+
+## Câu hỏi [#questions]
+
+### Cách xem 3D trục đo (isometric) trong CAD?
+
+Gõ `-VIEW`, rồi `SWIso` cho trục đo tây nam; `SEIso`, `NEIso` và `NWIso` cho ba góc còn lại. Hoặc chọn SW Isometric trong điều khiển góc nhìn ở góc trên bên trái, hoặc nhấp vào một góc trên của ViewCube. [`VSCURRENT`](/docs/commands/vscurrent) với `Hidden` ẩn các cạnh phía sau.
+
+### Lệnh nhìn từ trên xuống (Top) trong CAD là gì?
+
+`-VIEW`, rồi `Top`, lựa chọn này cũng đặt UCS theo các trục của hệ tọa độ thế giới. [`PLAN`](/docs/commands/plan) thì nhìn xuống UCS hiện hành, và giữ nguyên nó.
+
+### Vì sao UCS bị thay đổi sau khi xem mặt trước (Front)?
+
+Một hình chiếu vuông góc xoay UCS quay mặt về phía bạn, để những gì bạn vẽ nằm trên màn hình. [`UCS`](/docs/commands/ucs) rồi Enter trở về World; `U` lấy lại góc nhìn cùng với UCS của nó.
+
+### Góc nhìn trục đo có giống bản vẽ trục đo không?
+
+Không. Góc nhìn trục đo nhìn một mô hình 3D từ một góc. Bản vẽ trục đo là 2D, vẽ trên các mặt phẳng trục đo bằng kiểu isometric của SNAP, mà MellowCAD chưa có.
+
+### View Manager ở đâu?
+
+VIEW chạy `-VIEW` ở dòng lệnh: không có View Manager, và các góc nhìn có tên (Save, Restore) chưa có ở đây.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PLAN (góc nhìn mặt bằng) trong AutoCAD](/docs/commands/plan)
+- [Lệnh 3DORBIT (quay quanh 3D) trong AutoCAD](/docs/commands/3dorbit)
+- [Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD](/docs/commands/ucs)
+- [Lệnh VSCURRENT (dạng hiển thị) trong AutoCAD](/docs/commands/vscurrent)
+- [Lệnh ZOOM (thu phóng) trong AutoCAD](/docs/commands/zoom)

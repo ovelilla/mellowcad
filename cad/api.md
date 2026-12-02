@@ -3841,6 +3841,13 @@ export { zhTW }
 export declare const zhTW: EngineLocale;
 ```
 
+## ./locales/vi
+
+```ts
+export { vi }
+export declare const vi: EngineLocale;
+```
+
 ## Reached, not exported
 
 What the exports' types name. A host cannot import these names, but their shape is API.

@@ -169,6 +169,16 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "vietnamese",
+    sources: [
+      { file: "docs/i18n/vi.md", quote: "there is no Vietnamese AutoCAD" },
+      {
+        file: "docs/i18n/vi.md",
+        quote: "the courses tell their readers to switch it to English first",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

@@ -1,0 +1,72 @@
+---
+title: "Lệnh LINE (vẽ đường thẳng) trong AutoCAD"
+metaTitle: "Lệnh LINE (L) vẽ đường thẳng trong CAD"
+description: "Lệnh LINE (L) theo từng dòng nhắc: điểm chọn hoặc nhập, Undo và Close, và Enter để vẽ tiếp từ đường cuối cùng. Dùng thử miễn phí ngay trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của LINE trong CAD là gì?","answer":"L, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _LINE trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách vẽ đường thẳng theo góc và chiều dài trong CAD?","answer":"Cho điểm đầu, rồi nhập điểm tiếp theo dưới dạng chiều dài và góc: @100<30 vẽ 100 ở góc 30°. Hoặc bật theo dõi góc, đi theo đường dẫn hướng ở góc đó và chỉ nhập chiều dài."},{"question":"Cách vẽ tiếp từ đường vừa vẽ?","answer":"Chạy LINE và nhấn Enter ở điểm đầu: lệnh bắt đầu từ điểm cuối của đoạn thẳng, đa tuyến hoặc cung tròn cuối cùng. Từ một cung, đoạn thẳng đi tiếp tiếp tuyến với cung và LINE chỉ hỏi chiều dài. Khi không có gì để vẽ tiếp, lệnh báo “No line or arc to continue.”."},{"question":"Vì sao đường vẽ bằng LINE bị rời thành nhiều đoạn?","answer":"Mỗi đoạn LINE vẽ là một đối tượng riêng, như trong AutoCAD. Để có một đối tượng, vẽ bằng PLINE, hoặc nối các đoạn lại sau đó bằng JOIN."}]
+---
+
+Lệnh LINE vẽ các đoạn thẳng, mỗi đoạn là một đối tượng riêng: cho điểm đầu, rồi từng điểm tiếp theo, cho đến khi nhấn Enter. Một điểm được nhấp chọn, lấy bằng truy bắt điểm hoặc nhập vào. Như trong AutoCAD khi bật nhập liệu động, một điểm nhập sau điểm đầu được đo từ điểm cuối cùng, nên `80,0` vẽ 80 theo X và lịch sử lệnh ghi là `@80,0`; một số đứng riêng là khoảng cách theo hướng của con trỏ, và `<30` giữ điểm tiếp theo ở góc 30°. Enter hoặc nhấp phải ở điểm đầu sẽ vẽ tiếp từ điểm cuối của đoạn thẳng, đa tuyến hoặc cung tròn cuối cùng, tiếp tuyến với cung và chỉ hỏi chiều dài. Dù vẽ bao nhiêu đoạn, một lần U hoàn tác cả lệnh.
+
+- **Lệnh:** `LINE`
+- **Lệnh tắt:** `L`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `L` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="line" caption="Một tam giác: điểm đầu được nhập, hai điểm tiếp theo tính từ điểm cuối cùng, rồi Close." />
+
+## Các lựa chọn [#options]
+
+### `Undo` (`U`) [#undo]
+
+Hủy đoạn cuối cùng và hỏi lại từ điểm trước đó. Khi không còn đoạn nào, lệnh báo `All segments already undone.` và hỏi lại điểm đầu.
+
+### `Close` (`C`) [#close]
+
+Có từ đoạn thứ hai trở đi: vẽ đoạn cuối quay về điểm đầu và kết thúc lệnh, khép kín hình.
+
+## Những gì chưa làm được [#missing]
+
+Tiếp tuyến hoặc Vuông góc nhập ở điểm đầu sẽ chờ điểm tiếp theo (truy bắt điểm trì hoãn), như trong AutoCAD, nhưng chỉ với đoạn thẳng, đường tròn và cung tròn, không với phân đoạn đa tuyến, elip hay spline, và hai Vuông góc trì hoãn không được giải.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#line--l--es-linea--l--pt-br-linha--l--fr-ligne--l--it-linea--l--de-linie--l--ru-отрезок--от--pl-linia--l--cs-úsečka--u--hu-vonal--vo)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của LINE trong CAD là gì?
+
+`L`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_LINE` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách vẽ đường thẳng theo góc và chiều dài trong CAD?
+
+Cho điểm đầu, rồi nhập điểm tiếp theo dưới dạng chiều dài và góc: `@100<30` vẽ 100 ở góc 30°. Hoặc bật theo dõi góc, đi theo đường dẫn hướng ở góc đó và chỉ nhập chiều dài.
+
+### Cách vẽ tiếp từ đường vừa vẽ?
+
+Chạy LINE và nhấn Enter ở điểm đầu: lệnh bắt đầu từ điểm cuối của đoạn thẳng, đa tuyến hoặc cung tròn cuối cùng. Từ một cung, đoạn thẳng đi tiếp tiếp tuyến với cung và LINE chỉ hỏi chiều dài. Khi không có gì để vẽ tiếp, lệnh báo `No line or arc to continue.`.
+
+### Vì sao đường vẽ bằng LINE bị rời thành nhiều đoạn?
+
+Mỗi đoạn LINE vẽ là một đối tượng riêng, như trong AutoCAD. Để có một đối tượng, vẽ bằng [`PLINE`](/docs/commands/pline), hoặc nối các đoạn lại sau đó bằng [`JOIN`](/docs/commands/join).
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: tấm đệm](/docs/exercises/gasket)
+- [Bài tập AutoCAD 2D: giá đỡ chữ L](/docs/exercises/l-bracket)
+- [Bài tập AutoCAD 2D: mặt bằng cầu thang](/docs/exercises/stairs)
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange)
+- [Bài tập AutoCAD 2D: trục bậc](/docs/exercises/shaft)
+- [Bài tập AutoCAD hình chiếu trục đo: khối bậc](/docs/exercises/isometric-block)
+- [Bài tập AutoCAD 2D: thanh nối với đường tiếp tuyến](/docs/exercises/link)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PLINE (đa tuyến) trong AutoCAD](/docs/commands/pline)
+- [Lệnh OFFSET (sao chép song song) trong AutoCAD](/docs/commands/offset)
+- [Lệnh TRIM (cắt xén) trong AutoCAD](/docs/commands/trim)
+- [Lệnh JOIN (nối đối tượng) trong AutoCAD](/docs/commands/join)

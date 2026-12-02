@@ -108,6 +108,38 @@ const fontLettersMono = localFont({
   ],
 })
 
+// Vietnamese's letters alone, before Inter and Geist Mono on its pages: Inter's
+// Latin Extended face also holds ă đ ĩ ũ and is checked first, 85 KB for four
+// letters (lib/fonts.ts, assets/fonts/README.md). The range is Fontsource's
+// Vietnamese subset's, a literal for next/font.
+const fontVietnameseSans = localFont({
+  src: "../../../assets/fonts/inter-vietnamese-wght.woff2",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+    },
+  ],
+})
+
+const fontVietnameseMono = localFont({
+  src: "../../../assets/fonts/geist-mono-vietnamese-wght.woff2",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB",
+    },
+  ],
+})
+
 export default async function AppLayout({
   children,
 }: Readonly<{
@@ -129,6 +161,7 @@ export default async function AppLayout({
         mono: fontMono,
         arabic: fontArabic,
         "latin-ext": { sans: fontLettersSans, mono: fontLettersMono },
+        vietnamese: { sans: fontVietnameseSans, mono: fontVietnameseMono },
       })}
     >
       <head>

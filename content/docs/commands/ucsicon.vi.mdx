@@ -1,0 +1,70 @@
+---
+title: "Lệnh UCSICON (biểu tượng UCS) trong AutoCAD"
+metaTitle: "Lệnh UCSICON: tắt, bật biểu tượng UCS trong CAD"
+description: "Lệnh UCSICON bật, tắt biểu tượng UCS, đặt nó tại gốc tọa độ hoặc ở góc: ON, OFF, Noorigin, ORigin, và ý nghĩa của nó. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cách tắt biểu tượng UCS trong CAD?","answer":"Gõ UCSICON, nhấn Enter, rồi chọn OFF. ON hiện nó trở lại."},{"question":"Cách đưa biểu tượng UCS về gốc tọa độ?","answer":"UCSICON, rồi ORigin: biểu tượng nằm tại gốc tọa độ của UCS. Nếu nó vẫn ở góc, gốc đang nằm ngoài màn hình hoặc quá sát mép: hãy di chuyển vùng nhìn hoặc thu nhỏ. Noorigin giữ nó ở góc."},{"question":"Hình vuông trên biểu tượng UCS có ý nghĩa gì?","answer":"Nghĩa là UCS là hệ tọa độ thế giới. Dời hoặc xoay UCS bằng UCS thì hình vuông biến mất; UCS rồi Enter đưa hệ tọa độ thế giới trở lại, cùng với hình vuông."},{"question":"Cách đổi kiểu, kích thước hoặc màu của biểu tượng UCS?","answer":"Trong AutoCAD, bằng Properties của UCSICON, tức hộp thoại UCS Icon. MellowCAD chưa có nó: biểu tượng được vẽ như AutoCAD 2027 vẽ theo mặc định, kiểu 3D."}]
+---
+
+Lệnh UCSICON hiện hoặc ẩn biểu tượng UCS, hai nhánh X và Y cho biết UCS hiện hành nằm ở đâu và hướng về phía nào, và cho biết biểu tượng nằm ở đâu: tại gốc tọa độ của UCS, hay ở góc dưới bên trái của vùng vẽ. Dòng nhắc duy nhất của lệnh đề xuất trạng thái hiện tại làm mặc định, nên Enter giữ nguyên nó. Thiết lập được lưu trong bản vẽ, và mỗi lần UCSICON là một bước hoàn tác.
+
+Biểu tượng là biểu tượng 3D của AutoCAD 2027: một nhánh cho X và một nhánh cho Y, một chữ cái ở mỗi đầu, và một hình vuông tại gốc khi UCS là hệ tọa độ thế giới. Khi không ở hình chiếu bằng, một nhánh Z cho biết trục Z của UCS hướng về đâu, và nhánh nào nhìn thấy từ đầu mút thì bị bỏ đi. Ở Khung dây 2D biểu tượng màu trắng; ở Ẩn nét khuất và Khái niệm, X màu đỏ, Y màu xanh lá và Z màu xanh dương. Khi nhập với dấu nháy đơn, `'UCSICON` đặt biến UCSICON thay vào đó, kể cả bên trong một lệnh khác: từ 0 đến 3, trong đó 1 hiện biểu tượng và 2 đặt nó tại gốc tọa độ.
+
+- **Lệnh:** `UCSICON`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `UCSICON` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="ucsicon" caption="UCSICON Noorigin đưa biểu tượng về góc; UCS dời gốc tọa độ lên bậc của khối, và ORigin vẽ biểu tượng ở đó, X màu đỏ, Y màu xanh lá và Z màu xanh dương." />
+
+## Các lựa chọn [#options]
+
+### `ON` [#on]
+
+Hiện biểu tượng.
+
+### `OFF` [#off]
+
+Ẩn biểu tượng. UCS vẫn còn đó, và những gì bạn vẽ vẫn nằm trong nó.
+
+### `Noorigin` (`N`) [#noorigin]
+
+Giữ biểu tượng ở góc dưới bên trái của vùng vẽ, dù gốc tọa độ ở đâu.
+
+### `ORigin` (`OR`) [#origin]
+
+Vẽ biểu tượng tại gốc tọa độ của UCS, là mặc định. Khi gốc nằm ngoài màn hình, hoặc sát mép đến mức biểu tượng không vừa, biểu tượng chuyển về góc dưới bên trái cho đến khi gốc trở lại trong tầm nhìn.
+
+## Những gì chưa làm được [#missing]
+
+All, mà trong AutoCAD áp dụng thiết lập cho mọi khung nhìn (ở đây chỉ có một); Selectable, các grip của biểu tượng; và Properties, hộp thoại UCS Icon, với kiểu 2D, kích thước, độ rộng nét và màu sắc.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucsicon--es-simbscp--pt-br-iconeucs--fr-iconescu--it-iconaucs--de-bksymbol--ru-знакпск--pl-luwsymb--cs-ussi--hu-fkrikon)
+
+## Câu hỏi [#questions]
+
+### Cách tắt biểu tượng UCS trong CAD?
+
+Gõ `UCSICON`, nhấn Enter, rồi chọn `OFF`. `ON` hiện nó trở lại.
+
+### Cách đưa biểu tượng UCS về gốc tọa độ?
+
+UCSICON, rồi `ORigin`: biểu tượng nằm tại gốc tọa độ của UCS. Nếu nó vẫn ở góc, gốc đang nằm ngoài màn hình hoặc quá sát mép: hãy di chuyển vùng nhìn hoặc thu nhỏ. `Noorigin` giữ nó ở góc.
+
+### Hình vuông trên biểu tượng UCS có ý nghĩa gì?
+
+Nghĩa là UCS là hệ tọa độ thế giới. Dời hoặc xoay UCS bằng [`UCS`](/docs/commands/ucs) thì hình vuông biến mất; [`UCS`](/docs/commands/ucs) rồi Enter đưa hệ tọa độ thế giới trở lại, cùng với hình vuông.
+
+### Cách đổi kiểu, kích thước hoặc màu của biểu tượng UCS?
+
+Trong AutoCAD, bằng Properties của UCSICON, tức hộp thoại UCS Icon. MellowCAD chưa có nó: biểu tượng được vẽ như AutoCAD 2027 vẽ theo mặc định, kiểu 3D.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD](/docs/commands/ucs)
+- [Lệnh PLAN (góc nhìn mặt bằng) trong AutoCAD](/docs/commands/plan)
+- [Lệnh VIEW (góc nhìn) trong AutoCAD](/docs/commands/view)

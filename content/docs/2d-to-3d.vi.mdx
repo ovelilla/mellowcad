@@ -1,0 +1,42 @@
+---
+title: Từ 2D sang 3D trong AutoCAD
+metaTitle: "Vẽ 3D trong CAD: từ bản vẽ 2D đến khối rắn"
+description: "Cách biến bản vẽ 2D thành khối rắn 3D trong AutoCAD: đùn, nhấn kéo và xoay tròn một biên dạng kín, cộng và trừ khối. Khối rắn 3D online miễn phí, chưa đầy đủ."
+type: howTo
+sourceHash: "0bd5e23c7dfd"
+---
+
+Trong AutoCAD, một khối rắn thường bắt đầu từ một bản vẽ 2D: một biên dạng kín, vẽ như mọi bản vẽ mặt bằng, rồi đùn lên một chiều cao hoặc xoay quanh một trục, và cộng với các khối rắn khác hoặc bị chúng cắt bớt. Khối rắn 3D của MellowCAD được tạo theo cùng cách, bằng cùng các lệnh. Chúng vẫn chưa đầy đủ: loft chỉ nối các tiết diện cùng một loại, và chưa có mặt lưới hay kết xuất (render). Mỗi phần hiển thị một phiên vẽ do MellowCAD tự vẽ, cùng lịch sử lệnh đúng như bạn sẽ gõ.
+
+## Vẽ một biên dạng kín [#profile]
+
+Một khối rắn cần một biên dạng kín: một đa tuyến kín, một hình chữ nhật, một đường tròn hoặc một miền. Các đoạn thẳng nối đầu với nhau vẫn là những đối tượng riêng: lệnh <Command id="JOIN" /> (nối) gộp chúng thành một đa tuyến, hoặc lệnh <Command id="REGION" /> (tạo miền) thành một miền. Vẽ biên dạng trên mặt bằng, nơi gõ các điểm dễ nhất.
+
+## Đùn biên dạng [#extrude]
+
+Lệnh <Command id="EXTRUDE" /> (đùn): chọn biên dạng, nhấn Enter và gõ chiều cao. Nhìn từ trên xuống, khối rắn trông giống hệt biên dạng của nó: xoay hướng nhìn bằng lệnh <Command id="VIEW" /> hoặc ViewCube để thấy nó, và chọn cách hiển thị bằng lệnh <Command id="VSCURRENT" /> (dạng hiển thị).
+
+<Session name="solidExtrude" caption="Một biên dạng chữ L là một đa tuyến kín, đùn cao 30, nhìn từ hướng đông nam." />
+
+## Nhấn kéo một vùng [#presspull]
+
+Lệnh <Command id="PRESSPULL" /> (nhấn kéo) không cần biên dạng: nhấp vào bên trong một vùng kín bất kỳ, kể cả vùng bao bởi các đoạn thẳng rời nhau, rồi gõ chiều cao. Nhấp vào một mặt của khối rắn, lệnh sẽ đẩy vào hoặc kéo ra mặt đó.
+
+<Session name="presspull" caption="Một vùng kín, nhấn kéo từ bên trong: nó trở thành khối rắn." />
+
+## Tạo khối tròn xoay [#revolve]
+
+Lệnh <Command id="REVOLVE" /> (tạo khối tròn xoay) xoay một biên dạng quanh một trục: chọn biên dạng, cho trục bằng hai điểm, một đối tượng hoặc trục X, Y hay Z, rồi cho góc, mặc định là trọn một vòng.
+
+<Session name="revolve" caption="Một nửa mặt cắt xoay quanh trục Y." />
+
+## Cộng và trừ khối rắn [#booleans]
+
+Lệnh <Command id="UNION" /> (cộng khối) gộp nhiều khối rắn thành một, <Command id="SUBTRACT" /> (trừ khối) lấy một hoặc nhiều khối ra khỏi một khối khác, và <Command id="INTERSECT" /> (giao khối) giữ lại phần chung của chúng. Một lỗ là một hình trụ được trừ khỏi khối rắn mà nó xuyên qua.
+
+<Session name="subtract" caption="Một hình trụ trừ khỏi một hình hộp: một lỗ xuyên qua." />
+
+## Tiếp theo [#next]
+
+- Các [bài tập](/docs/exercises) 3D: [một tấm đế lắp](/docs/exercises/mounting-plate) làm từ các miền và một lần đùn, [một puly](/docs/exercises/pulley) xoay từ mặt cắt của nó và [một gối đỡ trục](/docs/exercises/bearing-block) được cộng khối và khoan lỗ.
+- Lệnh <Command id="3DORBIT" /> xoay hướng nhìn bằng chuột, và <Command id="VSCURRENT" /> tô bóng các mặt.

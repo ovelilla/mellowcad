@@ -1,0 +1,68 @@
+---
+title: "Lệnh PLAN (góc nhìn mặt bằng) trong AutoCAD"
+metaTitle: "Lệnh PLAN trong CAD: về góc nhìn mặt bằng"
+description: "Lệnh PLAN trong AutoCAD nhìn thẳng xuống UCS hiện hành, một UCS đã lưu hoặc hệ tọa độ gốc: Current ucs, Ucs, World. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cách đưa bản vẽ về góc nhìn mặt bằng trong CAD?","answer":"Gõ PLAN rồi nhấn Enter hai lần: Enter thứ hai chọn Current. Nếu UCS đang xoay và bạn muốn xem mặt bằng của hệ tọa độ gốc, hãy chọn World."},{"question":"Lệnh nào xem mặt bằng theo UCS trong CAD?","answer":"PLAN với Current: lệnh nhìn xuống UCS hiện hành, trục X hướng sang phải. Xoay UCS trước bằng UCS, rồi chạy PLAN và nhấn Enter hai lần, bạn sẽ vẽ trên mặt bằng đã xoay như thể nó nằm ngay ngắn."},{"question":"Vì sao bản vẽ bị xoay khi về mặt bằng?","answer":"Góc nhìn đó là mặt bằng của một UCS đã xoay. Chạy PLAN và chọn World để thấy lại bản vẽ với trục X của hệ tọa độ gốc hướng sang phải; UCS rồi Enter cũng đưa UCS về World."},{"question":"Lệnh PLAN có thay đổi UCS không?","answer":"Không. Lệnh chỉ xoay góc nhìn; UCS vẫn giữ nguyên. Các góc nhìn hình chiếu vuông góc của VIEW mới là những góc nhìn xoay cả UCS."}]
+---
+
+Lệnh PLAN nhìn thẳng xuống mặt phẳng XY của một UCS, trục X hướng sang phải: góc nhìn mặt bằng, đúng như khi bạn vẽ. Lệnh hỏi UCS nào — UCS hiện hành, một UCS đã lưu hay hệ tọa độ gốc — và Enter chọn UCS hiện hành. Sau đó lệnh thu toàn bộ bản vẽ vào màn hình và báo `Regenerating model.`.
+
+Không đối tượng nào trong bản vẽ di chuyển, UCS vẫn giữ nguyên: PLAN chỉ xoay góc nhìn. Lệnh là một bước hoàn tác, nên `U` đưa góc nhìn trở lại, và [`ZOOM`](/docs/commands/zoom) `Previous` lùi về góc nhìn trước đó. Đây là cách quay về mặt bằng sau [`3DORBIT`](/docs/commands/3dorbit) hoặc một góc nhìn trục đo của [`VIEW`](/docs/commands/view). 3D của MellowCAD chỉ có khối rắn, và vẫn mới một phần.
+
+- **Lệnh:** `PLAN`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `PLAN` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="plan" caption="Khối bậc thang nhìn từ hướng tây nam, UCS đã xoay 30 độ quanh trục Z: PLAN và Enter nhìn thẳng xuống UCS đó, trục X hướng sang phải, nên khối hiện ra bị xoay." />
+
+## Các lựa chọn [#options]
+
+### `Current ucs` (`C`) [#current-ucs]
+
+Mặt bằng của UCS hiện hành, là mặc định. Sau khi [`UCS`](/docs/commands/ucs) xoay UCS 30 độ quanh trục Z, bản vẽ hiện ra xoay 30 độ theo chiều kim đồng hồ để trục X của UCS hướng sang phải; sau một UCS đặt trên mặt nghiêng, góc nhìn vuông góc với mặt đó.
+
+### `Ucs` (`U`) [#ucs]
+
+Mặt bằng của một UCS đã lưu bằng lựa chọn `NAmed` của [`UCS`](/docs/commands/ucs), bạn gõ tên của nó. Với một tên chưa được lưu, lệnh báo không tìm thấy UCS đó và hỏi lại; `?` liệt kê các UCS đã lưu, như UCS làm, rồi cũng hỏi lại. UCS hiện hành không thay đổi.
+
+### `World` (`W`) [#world]
+
+Mặt bằng của hệ tọa độ gốc: bản vẽ như lúc ban đầu, X sang phải và Y lên trên, dù UCS hiện hành là gì, và UCS đó vẫn giữ nguyên.
+
+## Những gì chưa làm được [#missing]
+
+Khi chưa vẽ gì, PLAN giữ nguyên mức thu phóng, còn AutoCAD thu giới hạn bản vẽ vào màn hình.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#plan--es-planta--pt-br-planta--fr-repere--it-piana--de-drsicht--ru-план--pl-plan--cs-půdorys--hu-nnézet)
+
+## Câu hỏi [#questions]
+
+### Cách đưa bản vẽ về góc nhìn mặt bằng trong CAD?
+
+Gõ `PLAN` rồi nhấn Enter hai lần: Enter thứ hai chọn `Current`. Nếu UCS đang xoay và bạn muốn xem mặt bằng của hệ tọa độ gốc, hãy chọn `World`.
+
+### Lệnh nào xem mặt bằng theo UCS trong CAD?
+
+PLAN với `Current`: lệnh nhìn xuống UCS hiện hành, trục X hướng sang phải. Xoay UCS trước bằng [`UCS`](/docs/commands/ucs), rồi chạy PLAN và nhấn Enter hai lần, bạn sẽ vẽ trên mặt bằng đã xoay như thể nó nằm ngay ngắn.
+
+### Vì sao bản vẽ bị xoay khi về mặt bằng?
+
+Góc nhìn đó là mặt bằng của một UCS đã xoay. Chạy PLAN và chọn `World` để thấy lại bản vẽ với trục X của hệ tọa độ gốc hướng sang phải; [`UCS`](/docs/commands/ucs) rồi Enter cũng đưa UCS về World.
+
+### Lệnh PLAN có thay đổi UCS không?
+
+Không. Lệnh chỉ xoay góc nhìn; UCS vẫn giữ nguyên. Các góc nhìn hình chiếu vuông góc của [`VIEW`](/docs/commands/view) mới là những góc nhìn xoay cả UCS.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD](/docs/commands/ucs)
+- [Lệnh VIEW (góc nhìn) trong AutoCAD](/docs/commands/view)
+- [Lệnh 3DORBIT (quay quanh 3D) trong AutoCAD](/docs/commands/3dorbit)
+- [Lệnh ZOOM (thu phóng) trong AutoCAD](/docs/commands/zoom)
+- [Lệnh UCSICON (biểu tượng UCS) trong AutoCAD](/docs/commands/ucsicon)

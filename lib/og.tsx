@@ -235,8 +235,20 @@ export async function ogImage({
     script in CJK_CARD_FONTS
       ? CJK_CARD_FONTS[script as keyof typeof CJK_CARD_FONTS]
       : undefined
-  const sans = cjk ? `${SANS_FAMILY}, ${cjk.family}` : SANS_FAMILY
-  const monoFamily = cjk ? `${MONO_FAMILY}, ${cjk.family}` : MONO_FAMILY
+  // A Vietnamese card's letters behind those: Fontsource's Vietnamese subsets
+  // of the same Inter 600 and Geist Mono 400 (assets/fonts/README.md), loaded
+  // for that card alone.
+  const vietnamese = script === "vietnamese"
+  const sans = cjk
+    ? `${SANS_FAMILY}, ${cjk.family}`
+    : vietnamese
+      ? `${SANS_FAMILY}, Inter Vietnamese`
+      : SANS_FAMILY
+  const monoFamily = cjk
+    ? `${MONO_FAMILY}, ${cjk.family}`
+    : vietnamese
+      ? `${MONO_FAMILY}, Geist Mono Vietnamese`
+      : MONO_FAMILY
   const [
     { src, texts },
     model,
@@ -248,6 +260,8 @@ export async function ogImage({
     monoLetters,
     arabic,
     kanji,
+    interVietnamese,
+    monoVietnamese,
   ] = await Promise.all([
     flange(),
     solid(),
@@ -261,6 +275,8 @@ export async function ogImage({
     // Arabic subset as soon as a word meets a character the subset lacks.
     rtl ? font("readex-pro-600.ttf") : undefined,
     cjk ? font(cjk.file) : undefined,
+    vietnamese ? font("inter-vietnamese-600-normal.woff") : undefined,
+    vietnamese ? font("geist-mono-vietnamese-400-normal.woff") : undefined,
   ])
   const face = arabic && parse(arrayBufferOf(arabic))
   const sentences = cardSentences(title, locale)
@@ -491,6 +507,22 @@ export async function ogImage({
           weight: 400,
           style: "normal",
         },
+        ...(interVietnamese && monoVietnamese
+          ? [
+              {
+                name: "Inter Vietnamese",
+                data: interVietnamese,
+                weight: 600 as const,
+                style: "normal" as const,
+              },
+              {
+                name: "Geist Mono Vietnamese",
+                data: monoVietnamese,
+                weight: 400 as const,
+                style: "normal" as const,
+              },
+            ]
+          : []),
         // WHY last: Satori shapes Arabic into contextual forms that have no
         // code point, takes each for a missing glyph and asks its fallback
         // resolver for a face for `undefined`, which answers with the last

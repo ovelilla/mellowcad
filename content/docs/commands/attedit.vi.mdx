@@ -1,0 +1,54 @@
+---
+title: "Lệnh ATTEDIT (sửa thuộc tính khối) trong AutoCAD"
+metaTitle: "Lệnh ATTEDIT (ATE) sửa thuộc tính khối trong CAD"
+description: "Lệnh ATTEDIT (ATE) trong AutoCAD đổi giá trị thuộc tính của một tham chiếu khối, mỗi ô một câu nhắc, trong một bước hoàn tác. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của ATTEDIT trong CAD là gì?","answer":"ATE, rồi Enter hoặc Space; DDATTE cũng được. _ATTEDIT dùng được trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách sửa thuộc tính khối trong CAD?","answer":"Gõ ATE và chọn tham chiếu, hoặc nhấp đúp vào nó, thao tác này chạy EATTEDIT. Đổi các giá trị trong hộp và nhấn Enter. Để đổi chính các thuộc tính, nhãn, câu nhắc hay vị trí của chúng, hãy sửa các định nghĩa và định nghĩa lại khối bằng BLOCK."},{"question":"Vì sao ATTEDIT báo khối không có thuộc tính để sửa?","answer":"Vì khối của tham chiếu bạn chọn không có thuộc tính nào: ATTEDIT sửa giá trị của tham chiếu đến một khối có thuộc tính. Một định nghĩa chưa được đưa vào khối thì sửa bằng TEXTEDIT, bằng cách nhấp đúp vào nó."},{"question":"ATTEDIT và EATTEDIT khác nhau thế nào?","answer":"Cả hai đều sửa giá trị của một tham chiếu. Hộp của ATTEDIT ghi mỗi ô theo câu nhắc của thuộc tính, như hộp thoại Edit Attributes của AutoCAD; hộp của EATTEDIT, Enhanced Attribute Editor, ghi theo nhãn. Trong AutoCAD, EATTEDIT còn có các tab cho tùy chọn chữ và thuộc tính của từng thuộc tính khối."}]
+---
+
+ATTEDIT đổi giá trị thuộc tính của một tham chiếu khối. Lệnh yêu cầu bạn chọn tham chiếu, rồi mở một hộp có một ô cho mỗi thuộc tính của nó, ghi theo câu nhắc của thuộc tính và điền sẵn giá trị, như hộp thoại Edit Attributes của AutoCAD. Gõ lại các giá trị, Tab chuyển từ ô này sang ô tiếp theo, và Enter, nút OK của AutoCAD, áp dụng chúng trong một bước mà `U` hoàn tác; Escape, nút Cancel của nó, không thay đổi gì.
+
+Lần chọn lấy đối tượng nằm dưới ô chọn. Bất cứ thứ gì không phải tham chiếu khối đều bị từ chối, một tham chiếu mà khối của nó không có thuộc tính cũng vậy, và câu hỏi được lặp lại; chọn vào chỗ trống thì lệnh hỏi lại mà không báo gì. Định nghĩa khối không bị thay đổi, các tham chiếu khác cũng không: mỗi tham chiếu giữ giá trị riêng. [`EATTEDIT`](/docs/commands/eattedit) sửa cùng các giá trị đó trong một hộp ghi theo nhãn, và nhấp đúp vào một tham chiếu có thuộc tính sẽ chạy lệnh này.
+
+- **Lệnh:** `ATTEDIT`
+- **Lệnh tắt:** `ATE`, `DDATTE`
+- **Nhóm:** [Tổ chức](/docs/commands#organize)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `ATE` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="attedit" caption="Ba ký hiệu cửa, tham chiếu đến một khối có thuộc tính NUM: ATTEDIT chọn cái cuối, được chèn với số 2, và hộp của lệnh đổi nó thành 3." />
+
+## Những gì chưa làm được [#missing]
+
+`-ATTEDIT`, dạng dòng lệnh sửa thuộc tính từng cái một hoặc hàng loạt, và các lệnh tắt `-ATE` và `ATTE` của nó. Các nút Previous và Next của Edit Attributes, cho khối có nhiều thuộc tính hơn sức chứa một trang, và dòng Block name. ATTIPEDIT, sửa một thuộc tính tại chỗ, và Ctrl+nhấp đúp của nó. Grip riêng của một thuộc tính không khóa trên tham chiếu, và các hàng thuộc tính khối trong bảng Thuộc tính.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attedit--ate--ddatte--eattedit--es-atredit--atr--ddatte--editatr--pt-br-editaratrib--eat--eatribd--editaratriba--fr-attedit--ate--ddatte--eattedit--it-editatt--ea--ddatte--eattedit--modifattbl--de-attedit--ae--ddatte--eattedit--ru-атред--атр--диалатр--атредакт--pl-atrred--ate--odatr--ratrred--cs-atredit--ate--diatr--eatredit--hu-attedit--ate--battedit)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của ATTEDIT trong CAD là gì?
+
+`ATE`, rồi Enter hoặc Space; `DDATTE` cũng được. `_ATTEDIT` dùng được trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách sửa thuộc tính khối trong CAD?
+
+Gõ `ATE` và chọn tham chiếu, hoặc nhấp đúp vào nó, thao tác này chạy [`EATTEDIT`](/docs/commands/eattedit). Đổi các giá trị trong hộp và nhấn Enter. Để đổi chính các thuộc tính, nhãn, câu nhắc hay vị trí của chúng, hãy sửa các định nghĩa và định nghĩa lại khối bằng [`BLOCK`](/docs/commands/block).
+
+### Vì sao ATTEDIT báo khối không có thuộc tính để sửa?
+
+Vì khối của tham chiếu bạn chọn không có thuộc tính nào: ATTEDIT sửa giá trị của tham chiếu đến một khối có thuộc tính. Một định nghĩa chưa được đưa vào khối thì sửa bằng [`TEXTEDIT`](/docs/commands/textedit), bằng cách nhấp đúp vào nó.
+
+### ATTEDIT và EATTEDIT khác nhau thế nào?
+
+Cả hai đều sửa giá trị của một tham chiếu. Hộp của ATTEDIT ghi mỗi ô theo câu nhắc của thuộc tính, như hộp thoại Edit Attributes của AutoCAD; hộp của [`EATTEDIT`](/docs/commands/eattedit), Enhanced Attribute Editor, ghi theo nhãn. Trong AutoCAD, EATTEDIT còn có các tab cho tùy chọn chữ và thuộc tính của từng thuộc tính khối.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh EATTEDIT (sửa thuộc tính khối) trong AutoCAD](/docs/commands/eattedit)
+- [Lệnh ATTDEF (định nghĩa thuộc tính) trong AutoCAD](/docs/commands/attdef)
+- [Lệnh INSERT (chèn khối) trong AutoCAD](/docs/commands/insert)
+- [Lệnh ATTDISP (hiện thuộc tính khối) trong AutoCAD](/docs/commands/attdisp)

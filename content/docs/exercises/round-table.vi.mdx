@@ -1,0 +1,52 @@
+---
+title: "Bài tập AutoCAD 2D: bàn tròn và ghế"
+metaTitle: "Bài tập AutoCAD 2D: bàn tròn, sáu ghế"
+description: "Vẽ bàn tròn với sáu ghế trong AutoCAD: một ghế, rồi một dãy tròn quanh tâm bàn, và các kích thước, từng bước. Miễn phí, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ một bàn tròn đường kính 120 với sáu ghế, theo centimet: mỗi ghế có mặt ngồi 44 × 40 với các góc bo 4 và lưng tựa sâu 8, mép trước cách mép bàn 8. Vẽ một ghế phía trên bàn và để một dãy tròn đặt cả sáu ghế. Tỷ lệ kích thước của bản vẽ được đặt cho đơn vị centimet.
+
+- **Bài tập:** Trung cấp · Kiến trúc · 2D
+- **Lệnh:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=round-table), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/round-table" caption="Bàn tròn đường kính 120 với sáu ghế, trên mặt bằng, ghi kích thước theo centimet." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ bàn [#table]
+
+Trên lớp “Nét cơ bản”, lệnh [`CIRCLE`](/docs/commands/circle) tại `0,0`, `Diameter` `120`.
+
+<Session name="exercises/round-table/table" caption="1. Vẽ bàn" />
+
+### 2. Vẽ một ghế [#chair]
+
+Mặt ngồi, phía trên bàn: lệnh [`RECTANG`](/docs/commands/rectang) với `Fillet` bằng `4`, từ `-22,68` tới `44,40` tính tiếp từ đó. Rồi lưng tựa, với bán kính bo đặt lại về `0`, từ `-22,108` tới `44,8` tính tiếp từ đó. Lệnh [`RECTANG`](/docs/commands/rectang) giữ bán kính bo cho đến khi bạn thay đổi nó.
+
+<Session name="exercises/round-table/chair" caption="2. Vẽ một ghế" />
+
+### 3. Tạo dãy ghế [#array]
+
+Lệnh [`ARRAYPOLAR`](/docs/commands/arraypolar) (sao chép dãy tròn): chọn mặt ngồi và lưng tựa, nhấn Enter, cho tâm bàn, `0,0`, rồi `Items`, `6`. Mỗi ghế xoay theo khi được đặt, nên cả sáu ghế đều hướng vào bàn.
+
+<Session name="exercises/round-table/array" caption="3. Tạo dãy ghế" />
+
+### 4. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMDIAMETER`](/docs/commands/dimdiameter) cho bàn, đặt ở bên trong, và [`DIMLINEAR`](/docs/commands/dimlinear) cho chiều rộng của ghế phía trên, 44, và chiều sâu của nó tính cả lưng tựa, 48.
+
+<Session name="exercises/round-table/dimensions" caption="4. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: thửa đất](/docs/exercises/plot-of-land): Trung cấp · Xây dựng · 2D
+- [Bài tập AutoCAD 2D: trục bậc](/docs/exercises/shaft): Trung cấp · Cơ khí · 2D
+- [Bài tập AutoCAD hình chiếu trục đo: khối bậc](/docs/exercises/isometric-block): Trung cấp · Cơ khí · Hình chiếu trục đo
+- [Bài tập AutoCAD](/docs/exercises)

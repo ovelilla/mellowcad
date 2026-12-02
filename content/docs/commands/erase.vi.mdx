@@ -1,0 +1,52 @@
+---
+title: "Lệnh ERASE (xóa) trong AutoCAD"
+metaTitle: "Lệnh ERASE (E) xóa đối tượng trong CAD"
+description: "Cách dùng lệnh ERASE (E): chọn đối tượng, Enter, đã xóa; phím Delete, ALL, và cách lấy lại đối tượng đã xóa. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của lệnh xóa (ERASE) trong CAD là gì?","answer":"E, rồi Enter hoặc Space; DELETE cũng là một lệnh tắt. Hoặc chọn đối tượng tại Command: và nhấn phím Delete. Gõ tên đầy đủ cũng được, và _ERASE trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách xóa toàn bộ bản vẽ trong CAD?","answer":"Chạy ERASE và gõ ALL tại “Select objects:”, rồi Enter. Đối tượng trên lớp bị khóa được bỏ qua, và phần chọn báo có bao nhiêu đối tượng như vậy."},{"question":"Cách lấy lại đối tượng đã xóa trong CAD?","answer":"Gõ U hoặc nhấn Ctrl+Z ngay: lần xóa là một bước hoàn tác. OOPS, lệnh khôi phục tập đối tượng xóa gần nhất kể cả sau các lệnh khác, chưa có."},{"question":"ERASE và TRIM khác nhau thế nào?","answer":"ERASE xóa toàn bộ đối tượng. TRIM (cắt xén) chỉ xóa phần đối tượng vượt qua các cạnh nó gặp, và giữ phần còn lại."}]
+---
+
+Lệnh ERASE (xóa) loại bỏ các đối tượng bạn chọn khỏi bản vẽ. Chọn chúng tại `Select objects:`, bằng cách nhấp vào hoặc dùng bất kỳ chế độ chọn nào của AutoCAD, trong đó có chọn cửa sổ và chọn cắt, rồi nhấn Enter hoặc Space: chúng biến mất, và lệnh không báo gì thêm. Esc kết thúc lệnh mà không xóa gì. Như trong AutoCAD, đối tượng được chọn trước lệnh bị xóa ngay, và phím Delete khi đang có đối tượng được chọn sẽ chạy ERASE với chúng. Trong khi chọn, đối tượng dưới con trỏ và các đối tượng đã chọn được vẽ mờ đi, như AutoCAD xem trước những gì sẽ bị xóa. Toàn bộ lần xóa là một bước hoàn tác.
+
+- **Lệnh:** `ERASE`
+- **Lệnh tắt:** `E`, `DELETE`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `E` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="erase" caption="Một hình chữ nhật và hai đường chéo: chọn một đường chéo, rồi Enter, và nó bị xóa." />
+
+## Những gì chưa làm được [#missing]
+
+OOPS, lệnh của AutoCAD khôi phục tập đối tượng mà ERASE xóa gần nhất, kể cả sau các lệnh khác. Ở đây `U` hoặc Ctrl+Z hoàn tác lần xóa, cùng mọi thao tác làm sau nó.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#erase--e--delete--es-borra--b--delete--pt-br-apagar--apg--delete--fr-effacer--ef--delete--it-cancella--ca--delete--de-löschen--lö--delete--ru-стереть--с--delete--pl-wymaż--wy--delete--cs-vymaž--v--delete--hu-radír--r--delete)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của lệnh xóa (ERASE) trong CAD là gì?
+
+`E`, rồi Enter hoặc Space; `DELETE` cũng là một lệnh tắt. Hoặc chọn đối tượng tại `Command:` và nhấn phím Delete. Gõ tên đầy đủ cũng được, và `_ERASE` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách xóa toàn bộ bản vẽ trong CAD?
+
+Chạy ERASE và gõ `ALL` tại `Select objects:`, rồi Enter. Đối tượng trên lớp bị khóa được bỏ qua, và phần chọn báo có bao nhiêu đối tượng như vậy.
+
+### Cách lấy lại đối tượng đã xóa trong CAD?
+
+Gõ `U` hoặc nhấn Ctrl+Z ngay: lần xóa là một bước hoàn tác. OOPS, lệnh khôi phục tập đối tượng xóa gần nhất kể cả sau các lệnh khác, chưa có.
+
+### ERASE và TRIM khác nhau thế nào?
+
+ERASE xóa toàn bộ đối tượng. [`TRIM`](/docs/commands/trim) (cắt xén) chỉ xóa phần đối tượng vượt qua các cạnh nó gặp, và giữ phần còn lại.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh TRIM (cắt xén) trong AutoCAD](/docs/commands/trim)
+- [Lệnh BREAK (ngắt đối tượng) trong AutoCAD](/docs/commands/break)
+- [Lệnh EXPLODE (phá vỡ) trong AutoCAD](/docs/commands/explode)
+- [Lệnh UNDO (hoàn tác) trong AutoCAD](/docs/commands/undo)

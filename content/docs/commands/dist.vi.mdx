@@ -1,0 +1,82 @@
+---
+title: "Lệnh DIST (đo khoảng cách) trong AutoCAD"
+metaTitle: "Lệnh DI (DIST) đo khoảng cách trong CAD"
+description: "Cách dùng lệnh DIST (DI): khoảng cách giữa hai điểm kèm các góc và số gia X, Y, Z, hoặc chiều dài một chuỗi điểm. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của DIST trong CAD là gì?","answer":"DI, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _DIST trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách đo khoảng cách trong CAD?","answer":"Gõ DI, rồi chọn hai điểm, dùng truy bắt điểm để bắt đúng điểm cuối hoặc tâm của đối tượng. Khoảng cách được ghi tại dòng lệnh cùng góc và các số gia."},{"question":"Cách đo tổng chiều dài nhiều đoạn?","answer":"Tại điểm thứ hai, chọn Multiple điểm và tiếp tục chọn: tổng khoảng cách đến lúc đó hiện tại mỗi điểm, và Enter ghi tổng."},{"question":"Cách đo khoảng cách trong 3D?","answer":"Chỉ định các điểm kèm Z, hoặc truy bắt vào đối tượng ở cao độ của chúng: DIST đo khoảng cách thực trong không gian và ghi góc so với mặt phẳng XY và số gia theo Z."},{"question":"Vì sao DIST hiển thị ít số thập phân?","answer":"Lệnh ghi chiều dài theo độ chính xác của bản vẽ, ở đây là hai chữ số trong bản vẽ mới. Đặt nhiều hơn trong UNITS, tối đa tám."}]
+---
+
+Lệnh DIST (đo khoảng cách) đo khoảng cách giữa hai điểm. Chọn, truy bắt hoặc gõ điểm thứ nhất và điểm thứ hai, và lệnh ghi tại dòng lệnh khoảng cách, góc trong mặt phẳng XY và góc so với mặt phẳng đó, cùng các số gia theo X, Y và Z, rồi kết thúc. Mỗi điểm được đo đúng vị trí của nó, kể cả Z, nên khoảng cách là khoảng cách thực trong không gian. Enter tại điểm thứ nhất bắt đầu từ điểm được chỉ định gần nhất, và tại điểm thứ hai thì đo ngược về điểm thứ nhất. Các số theo độ chính xác của bản vẽ, còn các góc theo AUPREC.
+
+- **Lệnh:** `DIST`
+- **Lệnh tắt:** `DI`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `DI` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="dist" caption="DIST theo đường chéo của tấm 100 x 60: khoảng cách, góc trong mặt phẳng XY và các số gia." />
+
+## Các lựa chọn [#options]
+
+### `Multiple points` (`M`) [#multiple]
+
+`Multiple` điểm, tại dòng nhắc thứ hai: một chuỗi điểm thay vì một khoảng, tổng khoảng cách đến lúc đó được ghi trước mỗi điểm tiếp theo và hiển thị phía trên con trỏ, cho đến Enter hoặc `Total`.
+
+### `Arc` (`A`) [#arc]
+
+Đo dọc theo các cung tròn thay vào đó, với các lựa chọn cung của PLINE: `Angle`, `CEnter`, `Close`, `Direction`, `Line`, `Radius`, `Second pt`, `Undo`. Chiều dài mỗi cung được cộng vào chuỗi.
+
+### `Close` (`C`) [#close]
+
+Quay về điểm thứ nhất, cộng khoảng cuối cùng đó, ghi tổng và kết thúc.
+
+### `Length` (`L`) [#length]
+
+Thêm một khoảng có chiều dài bạn gõ, theo hướng của khoảng trước.
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác điểm cuối cùng của chuỗi.
+
+### `Total` (`T`) [#total]
+
+Ghi tổng của chuỗi và kết thúc; Enter cũng vậy.
+
+## Những gì chưa làm được [#missing]
+
+MEASUREGEOM, các công cụ đo trên thanh Ribbon, hỏi các dòng nhắc của DIST trong một vòng lặp cùng Radius, Angle, Area, Volume và Quick: ở đây nút “Khoảng cách” trên thanh Ribbon chạy DIST. Tại `CEnter` của lựa chọn Arc, góc ở tâm được đọc bằng độ, còn AutoCAD 2027 đọc một số tại đó là khoảng cách theo hướng con trỏ.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#dist--es-dist--di--area--aa--pt-br-dist--di--fr-dist--di--it-dist--di--de-abstand--ab--ru-дист--ди--pl-odleg--odl--cs-vzd--vz--hu-távs--tá)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của DIST trong CAD là gì?
+
+`DI`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_DIST` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách đo khoảng cách trong CAD?
+
+Gõ `DI`, rồi chọn hai điểm, dùng truy bắt điểm để bắt đúng điểm cuối hoặc tâm của đối tượng. Khoảng cách được ghi tại dòng lệnh cùng góc và các số gia.
+
+### Cách đo tổng chiều dài nhiều đoạn?
+
+Tại điểm thứ hai, chọn `Multiple` điểm và tiếp tục chọn: tổng khoảng cách đến lúc đó hiện tại mỗi điểm, và Enter ghi tổng.
+
+### Cách đo khoảng cách trong 3D?
+
+Chỉ định các điểm kèm Z, hoặc truy bắt vào đối tượng ở cao độ của chúng: DIST đo khoảng cách thực trong không gian và ghi góc so với mặt phẳng XY và số gia theo Z.
+
+### Vì sao DIST hiển thị ít số thập phân?
+
+Lệnh ghi chiều dài theo độ chính xác của bản vẽ, ở đây là hai chữ số trong bản vẽ mới. Đặt nhiều hơn trong [`UNITS`](/docs/commands/units), tối đa tám.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh AREA (đo diện tích) trong AutoCAD](/docs/commands/area)
+- [Lệnh ID trong AutoCAD](/docs/commands/id)
+- [Lệnh LIST trong AutoCAD](/docs/commands/list)
+- [Lệnh UNITS (đơn vị bản vẽ) trong AutoCAD](/docs/commands/units)

@@ -1,0 +1,65 @@
+---
+title: Khác biệt so với AutoCAD
+metaTitle: "Khác biệt so với AutoCAD, và lý do"
+description: "Những chỗ MellowCAD hoạt động khác AutoCAD, và lý do: những gì trình duyệt giữ lại cho riêng nó, và những gì không có ở đây."
+type: concept
+sourceHash: "916d4d93466a"
+---
+
+MellowCAD theo AutoCAD 2027: cùng các lệnh và lệnh tắt, cùng thứ tự dòng nhắc, cùng các chữ cái của lựa chọn và giá trị mặc định. Nó chỉ khác AutoCAD ở những chỗ trình duyệt buộc phải khác hoặc ở những chỗ tính năng bao quanh không có ở đây. Mỗi khác biệt dưới đây nói AutoCAD làm gì, MellowCAD làm gì thay vào đó, và vì sao. Những gì một lệnh còn thiếu được liên kết từ mục của lệnh đó trên [trang các lệnh](/docs/commands).
+
+## Mỗi lần một bản vẽ [#one-drawing]
+
+AutoCAD mở bản vẽ mới trong một tab riêng và giữ bản vẽ cũ vẫn mở. MellowCAD giữ một bản vẽ: <Command id="NEW" /> và <Command id="OPEN" /> thay thế nó, và sau <Command id="NEW" />, một lần <Command id="U" /> đưa bản vẽ trước đó trở lại.
+
+## Lưu là tải file xuống [#saving]
+
+MellowCAD giữ bản vẽ trong trình duyệt này trong khi bạn làm việc, chỉ trên thiết bị này. <Command id="QSAVE" /> tải ngay một file theo định dạng riêng, có đánh phiên bản, của MellowCAD, như với một bản vẽ đã có tên: ở đây không có gì giữ tên của bản vẽ. <Command id="SAVEAS" /> và <Command id="SAVE" /> mở hộp thoại Lưu bản vẽ dưới dạng (Save Drawing As), với tên file và các loại file, trong đó có DXF, nhưng không có thư mục: trình duyệt đặt file vào nơi nó đặt mọi file tải xuống.
+
+## Các phím trình duyệt giữ lại [#browser-keys]
+
+Trang web không bao giờ nhận được `Ctrl+W`, phím đóng tab, hay `Ctrl+N`, phím mở cửa sổ. Chọn xoay vòng (Selection Cycling), là `Ctrl+W` trong AutoCAD, ở đây là `F4`; AutoCAD dùng `F4` cho truy bắt điểm 3D, thứ mà MellowCAD chưa có. Bản vẽ mới là lệnh <Command id="NEW" />, gõ vào.
+
+## Nhập liệu động luôn bật [#dynamic-input]
+
+Nhập liệu động không tắt được, nên phím của nó, `F12`, được để lại cho trình duyệt.
+
+## Chỉ có không gian mô hình [#model-space]
+
+Không có layout và không có in ấn (plot): màn hình là nơi duy nhất để xem bản vẽ. Vì vậy độ dày nét hiển thị ngay từ đầu (`LWDISPLAY` bật, trong khi AutoCAD bắt đầu với nó tắt), và `MODEL` trên thanh trạng thái là một nhãn chứ không phải nút chuyển sang layout.
+
+## Phiên bản dòng lệnh của một số hộp thoại [#dialogs]
+
+Khi AutoCAD mở một hộp thoại không có ở đây, lệnh đặt các câu hỏi của nó trên dòng lệnh, như phiên bản có dấu gạch ngang của nó: <Command id="COLOR" /> chạy <Command id="-COLOR" />, <Command id="LWEIGHT" /> chạy <Command id="-LWEIGHT" />, và <Command id="LINETYPE" /> chạy <Command id="-LINETYPE" />.
+
+## Sáu kiểu đường trong mọi bản vẽ [#linetypes]
+
+Một bản vẽ AutoCAD mới chỉ có một kiểu đường, nét liền, và các kiểu khác được nạp từ một file khi bạn chọn một kiểu trong Linetype Manager hoặc mục Other… của một danh sách thả xuống. Ở đây không có cả hai, nên mọi bản vẽ đều có sáu kiểu — Continuous, DASHED, HIDDEN, CENTER, PHANTOM và DASHDOT — để các danh sách thả xuống đưa ra; lựa chọn Load của <Command id="LINETYPE" /> nạp các kiểu khác từ acadiso.lin.
+
+## Tọa độ trên thanh trạng thái [#coordinates]
+
+Từ năm 2015, AutoCAD đã ẩn tọa độ của con trỏ khỏi thanh trạng thái. MellowCAD hiển thị chúng, vì nó không có cách nào khác để đọc vị trí con trỏ; mục Tùy chỉnh (Customization) của thanh trạng thái có thể ẩn chúng.
+
+## Tiếng Ả Rập dùng các lệnh của AutoCAD tiếng Anh [#arabic]
+
+Không có AutoCAD tiếng Ả Rập, và ai vẽ bằng tiếng Ả Rập đều làm việc trên bản tiếng Anh. Vì vậy trong tiếng Ả Rập, giao diện nói tiếng Ả Rập còn dòng lệnh nói như AutoCAD tiếng Anh: cùng tên lệnh, lệnh tắt, dòng nhắc và các chữ cái của lựa chọn. Phím tắt với `Ctrl` hoạt động với mọi bố cục bàn phím, như ở một chương trình trên máy tính: `Ctrl+Z` vẫn là hoàn tác ngay cả khi bố cục tiếng Ả Rập gõ ra một chữ cái.
+
+## Dòng nhắc tiếng Nhật là của AutoCAD tiếng Anh [#japanese]
+
+AutoCAD tiếng Nhật giữ tên lệnh, lệnh tắt và các chữ cái của lựa chọn bằng tiếng Anh, và viết dòng nhắc bằng tiếng Nhật: `[元に戻す(U)]` ở chỗ AutoCAD tiếng Anh ghi `[Undo]`. Trong MellowCAD tiếng Nhật, giao diện nói tiếng Nhật, còn dòng lệnh nói như AutoCAD tiếng Anh: những gì bạn gõ là những gì bạn gõ trong AutoCAD tiếng Nhật, và dòng nhắc hiển thị như trong bản tiếng Anh, cho đến khi dòng nhắc của AutoCAD tiếng Nhật được sao chép sang.
+
+## Dòng nhắc tiếng Hàn là của AutoCAD tiếng Anh [#korean]
+
+AutoCAD tiếng Hàn cũng giữ tên lệnh, lệnh tắt và các chữ cái của lựa chọn bằng tiếng Anh, và viết dòng nhắc bằng tiếng Hàn: `[명령 취소(U)]` ở chỗ AutoCAD tiếng Anh ghi `[Undo]`. Trong MellowCAD tiếng Hàn, giao diện nói tiếng Hàn, còn dòng lệnh nói như AutoCAD tiếng Anh: những gì bạn gõ là những gì bạn gõ trong AutoCAD tiếng Hàn, và dòng nhắc hiển thị như trong bản tiếng Anh, cho đến khi dòng nhắc của AutoCAD tiếng Hàn được sao chép sang.
+
+## Dòng nhắc tiếng Trung giản thể là của AutoCAD tiếng Anh [#chinese]
+
+AutoCAD tiếng Trung cũng giữ tên lệnh, lệnh tắt và các chữ cái của lựa chọn bằng tiếng Anh, và viết dòng nhắc bằng tiếng Trung: `[放弃(U)]` ở chỗ AutoCAD tiếng Anh ghi `[Undo]`. Trong MellowCAD tiếng Trung giản thể, giao diện nói tiếng Trung, còn dòng lệnh nói như AutoCAD tiếng Anh: những gì bạn gõ là những gì bạn gõ trong AutoCAD tiếng Trung, và dòng nhắc hiển thị như trong bản tiếng Anh, cho đến khi dòng nhắc của AutoCAD tiếng Trung được sao chép sang.
+
+## Dòng nhắc tiếng Trung phồn thể là của AutoCAD tiếng Anh [#traditional-chinese]
+
+AutoCAD bản Đài Loan cũng giữ tên lệnh, lệnh tắt và các chữ cái của lựa chọn bằng tiếng Anh, và viết dòng nhắc bằng tiếng Trung phồn thể: `[退回(U)]` ở chỗ AutoCAD tiếng Anh ghi `[Undo]`. Trong MellowCAD tiếng Trung phồn thể, giao diện nói tiếng Trung, còn dòng lệnh nói như AutoCAD tiếng Anh: những gì bạn gõ là những gì bạn gõ trong AutoCAD bản Đài Loan, và dòng nhắc hiển thị như trong bản tiếng Anh, cho đến khi dòng nhắc của AutoCAD bản Đài Loan được sao chép sang.
+
+## Tiếng Việt dùng các lệnh của AutoCAD tiếng Anh [#vietnamese]
+
+Cũng không có AutoCAD tiếng Việt, và ai vẽ bằng tiếng Việt đều làm việc trên bản tiếng Anh. Vì vậy trong tiếng Việt, giao diện nói tiếng Việt còn dòng lệnh nói như AutoCAD tiếng Anh: cùng tên lệnh, lệnh tắt, dòng nhắc và các chữ cái của lựa chọn. Hãy tắt bộ gõ tiếng Việt (Telex hoặc VNI) khi gõ lệnh, như trong AutoCAD: khi bộ gõ bật, các chữ như `S` hay `F` đứng sau một nguyên âm sẽ thành dấu thanh.

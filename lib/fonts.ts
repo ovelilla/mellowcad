@@ -34,8 +34,9 @@ export function scriptFontStack(
 
 /**
  * The page's font with a face of a few letters before it: that face's
- * `unicode-range` holds only them, so a Polish, Czech or Hungarian letter finds it first and
- * Inter's whole Latin Extended file (85 KB) is never fetched, while every
+ * `unicode-range` holds only them, so a Polish, Czech, Hungarian or
+ * Vietnamese letter finds it first and Inter's whole Latin Extended file
+ * (85 KB) is never fetched, while every
  * other character falls through to Inter. No fallback of its own: Inter's
  * follows.
  */
@@ -136,10 +137,14 @@ export function systemFontStack(
   return [face, ...faces, ...fallbacks].join(", ")
 }
 
+/** A face of a few letters for each of Inter and Geist Mono. */
+type LettersFaces = { readonly sans: FontFamily; readonly mono: FontFamily }
+
 /** The faces of the scripts Inter and Geist Mono lack, or draw too heavily. */
 type ScriptFaces = {
   readonly arabic: FontFamily
-  readonly "latin-ext": { readonly sans: FontFamily; readonly mono: FontFamily }
+  readonly "latin-ext": LettersFaces
+  readonly vietnamese: LettersFaces
 }
 
 /**
@@ -162,8 +167,8 @@ export function scriptFontVariables(
       "--font-mono": systemFontStack(fonts.mono, SYSTEM_FACES[script]),
     } as CSSProperties
   }
-  if (script === "latin-ext") {
-    const letters = fonts["latin-ext"]
+  if (script === "latin-ext" || script === "vietnamese") {
+    const letters = fonts[script]
     return {
       "--font-sans": lettersFontStack(fonts.sans, letters.sans),
       "--font-mono": lettersFontStack(fonts.mono, letters.mono),

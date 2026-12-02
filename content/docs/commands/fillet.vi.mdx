@@ -1,0 +1,78 @@
+---
+title: "Lệnh FILLET (bo góc) trong AutoCAD"
+metaTitle: "Lệnh FILLET (F) bo góc trong CAD: cách dùng"
+description: "Cách lệnh FILLET (F) bo góc, từng dòng nhắc: bán kính, hai đoạn thẳng, các góc của đa tuyến, bán kính 0 và Multiple. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của lệnh bo góc (FILLET) trong CAD là gì?","answer":"F, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _FILLET trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách bo góc hai đường thẳng trong CAD?","answer":"Chọn Radius, gõ bán kính, rồi chọn từng đoạn thẳng ở phía bạn muốn giữ. Các đoạn thẳng không gặp nhau được kéo dài đến cung, và các đoạn cắt nhau được cắt xén lùi về cung. Hai đoạn thẳng song song được nối bằng nửa đường tròn, dù bán kính là bao nhiêu. Một đoạn thẳng và một phân đoạn đa tuyến được nối thành một đa tuyến."},{"question":"Bo góc với bán kính 0 để làm gì?","answer":"Để tạo góc nhọn: mỗi đoạn thẳng được cắt xén hoặc kéo dài đến khi chúng gặp nhau, và không vẽ cung nào. Để tạo một góc nhọn mà không đổi bán kính, giữ Shift khi chọn đối tượng thứ hai."},{"question":"Vì sao lệnh FILLET không bo góc được?","answer":"Lệnh báo lý do tại dòng lệnh. “Fillet radius is too large” nghĩa là cung không vừa giữa hai đường; “Lines belonging to polylines must be consecutive or separated by one segment” nghĩa là hai phân đoạn của một đa tuyến cách nhau quá xa; văn bản, khối, kích thước và mặt cắt bị từ chối, đối tượng ở các cao độ khác nhau được báo là không đồng phẳng, và đối tượng trên lớp bị khóa không được nhận."},{"question":"Cách bo góc các cạnh của khối rắn 3D?","answer":"Chạy FILLETEDGE: chọn Radius nếu bán kính không phải giá trị lệnh báo, chọn các cạnh của khối rắn, rồi nhấn Enter, và Enter lần nữa để chấp nhận phần bo. Lệnh hoạt động trên khối rắn 3D, phần vẫn chưa đầy đủ ở đây."}]
+---
+
+Lệnh FILLET (bo góc) bo tròn góc giữa hai đối tượng bằng một cung có bán kính bạn chỉ định, cắt xén hoặc kéo dài từng đối tượng đến cung đó. Dòng đầu tiên cho biết chế độ và bán kính hiện hành; sau đó bạn chọn đối tượng thứ nhất rồi đối tượng thứ hai, mỗi đối tượng ở phía cần giữ, và lệnh kết thúc. Lệnh nhận đoạn thẳng, cung tròn, đường tròn, elip, spline và các phân đoạn của đa tuyến 2D. Hai đoạn thẳng không cần gặp nhau: chúng được kéo dài đến cung, như trong AutoCAD. Với bán kính 0, hoặc khi giữ Shift lúc chọn đối tượng thứ hai, lệnh tạo góc nhọn thay vì cung.
+
+- **Lệnh:** `FILLET`
+- **Lệnh tắt:** `F`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `F` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="fillet" caption="Bốn đoạn thẳng, rồi Radius 15 và Multiple: hai góc được bo tròn, hai góc để nhọn." />
+
+## Các lựa chọn [#options]
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác lần bo góc, `Polyline` hoặc bán kính được chỉ định gần nhất trong lần chạy FILLET này, từng cái một. Khi không còn gì để hoàn tác, lệnh báo `Command has been completely undone.`
+
+### `Polyline` (`P`) [#polyline]
+
+Hỏi một đa tuyến 2D và bo tròn mọi góc nơi hai phân đoạn của nó gặp nhau, trong một bước, rồi báo đã bo bao nhiêu góc và bỏ qua bao nhiêu góc, do song song hoặc quá ngắn so với bán kính. Hình chữ nhật vẽ bằng [`RECTANG`](/docs/commands/rectang) là một đa tuyến như vậy.
+
+### `Radius` (`R`) [#radius]
+
+Hỏi bán kính, cũng có ở dòng nhắc thứ hai. Bán kính thuộc về bản vẽ (FILLETRAD): lần FILLET sau bắt đầu với nó, và nó được lưu cùng bản vẽ. 0 tạo góc nhọn; bán kính âm bị từ chối.
+
+### `Multiple` (`M`) [#multiple]
+
+Hỏi lại đối tượng thứ nhất sau mỗi lần bo, để bạn bo hết góc này đến góc khác mà không phải chạy lại lệnh, cho đến Enter.
+
+## Những gì chưa làm được [#missing]
+
+Trim: các đối tượng luôn được cắt xén hoặc kéo dài đến cung, như TRIMMODE 1, mặc định của AutoCAD; No trim không có. Cung không lấy tỷ lệ kiểu đường của đối tượng thứ hai, vì ở đây không đối tượng nào có tỷ lệ riêng. Trước khi nhấp, chú giải công cụ hiện dòng nhắc thay vì lý do một cặp đối tượng không bo được, và không có biểu tượng ổ khóa đánh dấu đối tượng trên lớp bị khóa. Một vài cặp elip hoặc spline hiếm gặp cho kết quả khác: spline kín với đoạn thẳng ở bán kính 0, cung chỉ tiếp xúc với đường offset của elip, và một cặp như vậy trong mặt phẳng nghiêng.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#fillet--f--es-empalme--mp--pt-br-concord--cnc--fr-raccord--rd--it-raccordo--ra--de-abrunden--ar--ru-сопряжение--соп--pl-zaokrągl--za--cs-zaobli--za--hu-lekerekít--lk)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của lệnh bo góc (FILLET) trong CAD là gì?
+
+`F`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_FILLET` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách bo góc hai đường thẳng trong CAD?
+
+Chọn `Radius`, gõ bán kính, rồi chọn từng đoạn thẳng ở phía bạn muốn giữ. Các đoạn thẳng không gặp nhau được kéo dài đến cung, và các đoạn cắt nhau được cắt xén lùi về cung. Hai đoạn thẳng song song được nối bằng nửa đường tròn, dù bán kính là bao nhiêu. Một đoạn thẳng và một phân đoạn đa tuyến được nối thành một đa tuyến.
+
+### Bo góc với bán kính 0 để làm gì?
+
+Để tạo góc nhọn: mỗi đoạn thẳng được cắt xén hoặc kéo dài đến khi chúng gặp nhau, và không vẽ cung nào. Để tạo một góc nhọn mà không đổi bán kính, giữ Shift khi chọn đối tượng thứ hai.
+
+### Vì sao lệnh FILLET không bo góc được?
+
+Lệnh báo lý do tại dòng lệnh. `Fillet radius is too large` nghĩa là cung không vừa giữa hai đường; `Lines belonging to polylines must be consecutive or separated by one segment` nghĩa là hai phân đoạn của một đa tuyến cách nhau quá xa; văn bản, khối, kích thước và mặt cắt bị từ chối, đối tượng ở các cao độ khác nhau được báo là không đồng phẳng, và đối tượng trên lớp bị khóa không được nhận.
+
+### Cách bo góc các cạnh của khối rắn 3D?
+
+Chạy [`FILLETEDGE`](/docs/commands/filletedge): chọn `Radius` nếu bán kính không phải giá trị lệnh báo, chọn các cạnh của khối rắn, rồi nhấn Enter, và Enter lần nữa để chấp nhận phần bo. Lệnh hoạt động trên khối rắn 3D, phần vẫn chưa đầy đủ ở đây.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: giá đỡ chữ L](/docs/exercises/l-bracket)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh CHAMFER (vát mép) trong AutoCAD](/docs/commands/chamfer)
+- [Lệnh FILLETEDGE (bo cạnh khối 3D) trong AutoCAD](/docs/commands/filletedge)
+- [Lệnh TRIM (cắt xén) trong AutoCAD](/docs/commands/trim)
+- [Lệnh OFFSET (sao chép song song) trong AutoCAD](/docs/commands/offset)

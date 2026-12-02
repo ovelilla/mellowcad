@@ -1,0 +1,86 @@
+---
+title: Sửa file DXF online
+metaTitle: "Sửa file DXF online miễn phí và lưu lại DXF"
+description: "Sửa file DXF miễn phí trên trình duyệt bằng các lệnh của AutoCAD, rồi lưu lại thành DXF, AutoCAD R12 đến 2018. Không cần cài đặt, không tải gì lên."
+type: howTo
+sourceHash: "0d867e1a9660"
+faq:
+  - question: "Làm sao sửa file DXF online?"
+    answer: "Chọn file hoặc kéo thả nó vào đầu trang này: file mở trong trình vẽ của MellowCAD, ngay trên trình duyệt. Thay đổi nó bằng các lệnh của AutoCAD, rồi SAVEAS (Ctrl+Shift+S) hoặc DXFOUT lưu lại thành file DXF."
+  - question: "Có miễn phí không? Có cần tài khoản không?"
+    answer: "Miễn phí, không cần tài khoản và không có gì để cài đặt. File được đọc ngay trên máy tính của bạn và không bao giờ bị tải lên."
+  - question: "Lưu được những phiên bản DXF nào?"
+    answer: "AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 và R12, dạng văn bản (ASCII) hoặc nhị phân. Không có DWG."
+  - question: "AutoCAD có mở được file DXF tôi lưu không?"
+    answer: "Có. Mọi loại đối tượng mà MellowCAD ghi, ở mọi phiên bản, cả dạng văn bản lẫn nhị phân, đều đã được AutoCAD 2027 mở mà lệnh AUDIT của nó không tìm thấy lỗi nào."
+  - question: "Khi lưu có mất gì không?"
+    answer: "Những gì không mở được thì không có trong file bạn lưu: multiline, dung sai hình học và các đối tượng khác mà dòng lệnh đã đếm khi file mở. Khối rắn 3D và miền cũng không được ghi, và dòng lệnh liệt kê chúng. Hãy giữ lại file gốc."
+  - question: "Có tạo được file DXF mới từ đầu không?"
+    answer: "Có. Mở trình vẽ, vẽ, rồi lưu bằng SAVEAS, chọn loại file DXF."
+---
+
+<OpenDxf />
+
+MellowCAD sửa file DXF ngay trong trình duyệt của bạn, bằng các lệnh, dòng nhắc và lựa chọn của AutoCAD, gõ như trong AutoCAD tiếng Anh, và lưu lại thành DXF cho AutoCAD và mọi chương trình đọc được DXF. File được đọc ngay trên máy tính của bạn: không có gì bị tải lên, không có gì để cài đặt và không cần tạo tài khoản.
+
+## Sửa bản vẽ [#edit]
+
+Chọn hoặc kéo thả một file DXF vào phía trên và file mở trong trình vẽ, hoặc mở nó tại đó bằng <Command id="OPEN" /> (`Ctrl+O`) hay <Command id="DXFIN" />. Từ đó nó là một bản vẽ như mọi bản vẽ khác:
+
+- **Thay đổi nó** bằng <Command id="MOVE" />, <Command id="COPY" />, <Command id="ROTATE" />, <Command id="SCALE" />, <Command id="STRETCH" />, <Command id="TRIM" />, <Command id="EXTEND" />, <Command id="OFFSET" /> hoặc <Command id="ERASE" />, và vẽ thêm lên đó.
+- **Sửa chữ và các lớp** bằng <Command id="TEXTEDIT" />, <Command id="LAYER" />, <Command id="PROPERTIES" /> và <Command id="MATCHPROP" />.
+- **Đo đạc** bằng <Command id="DIST" /> và <Command id="AREA" />.
+
+[Những gì mở được và những gì bị bỏ ra](/docs/open-dxf#opens) có trên trang về việc mở file DXF. Trong khi bạn làm việc, bản vẽ được giữ trong trình duyệt này.
+
+## Lưu thành DXF [#save]
+
+<Command id="SAVEAS" /> (`Ctrl+Shift+S`), <Command id="SAVE" /> và <Command id="DXFOUT" /> mở hộp thoại Lưu bản vẽ dưới dạng (Save Drawing As), như trong AutoCAD: một tên file, và một loại file trong số AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 và R12/LT2 DXF (<Command id="DXFOUT" /> mở sẵn ở AutoCAD 2018 DXF). Công cụ ▸ Tùy chọn… mở tab Tùy chọn DXF của hộp thoại Tùy chọn lưu dưới dạng:
+
+- **Định dạng**: ASCII, dạng văn bản mà hầu hết các chương trình đọc được, hoặc NHỊ PHÂN (binary).
+- **Chọn đối tượng**: khi hộp thoại đóng, lệnh yêu cầu bạn chọn đối tượng, và file chỉ chứa những đối tượng đó.
+- **Số chữ số thập phân (0 đến 16)**: dưới 16, dòng lệnh cảnh báo, như AutoCAD, và tọa độ, góc và cỡ chữ được làm tròn đến số chữ số đó.
+
+File được tải xuống, như mọi thứ được lưu ở đây ([cách lưu không hoàn toàn giống AutoCAD](/docs/differences#saving)). Còn `Ctrl+S` lưu bản vẽ theo định dạng riêng, có đánh phiên bản, của MellowCAD: để giữ một file DXF, hãy dùng <Command id="SAVEAS" />.
+
+## File DXF chứa những gì [#holds]
+
+Mọi đối tượng mà MellowCAD có, ghi như AutoCAD ghi: đoạn thẳng, cung tròn, đường tròn, elip, đa tuyến cùng độ rộng và dạng làm trơn, đa tuyến 3D, spline, văn bản một dòng và nhiều dòng, khối cùng thuộc tính khối, kích thước cùng những gì mỗi kích thước ghi đè lên kiểu của nó, mặt cắt cùng mẫu của nó, điểm, hình đặc 2D, mặt lưới đa giác, và dãy dưới dạng một khối gồm các phần tử của nó. Cùng với đó là mỗi màu như ban đầu, theo số chỉ mục hoặc màu thực, các lớp (bật, tắt, khóa) cùng màu, kiểu đường và độ dày nét của chúng, các kiểu đường của bản vẽ, kể cả kiểu phức hợp, tỷ lệ kiểu đường của từng đối tượng, kiểu chữ và kiểu kích thước, các khối, và đơn vị cùng các thiết lập của bản vẽ. Chữ giữ nguyên ký tự: đến bản 2004 theo bảng mã Windows mà AutoCAD dùng, với mã thoát cho các ký tự còn lại, và từ bản 2007 theo UTF-8.
+
+## Những gì không giữ lại được [#lost]
+
+- **Những gì không mở được thì không được lưu.** Những gì MellowCAD chưa có đối tượng tương ứng — multiline, dung sai hình học và [phần còn lại của danh sách đó](/docs/open-dxf#left-out) — được đếm trên dòng lệnh khi file mở, và không có trong file bạn lưu. Hãy giữ lại file gốc.
+- **Khối rắn 3D và miền không được ghi**: dòng lệnh liệt kê có bao nhiêu đối tượng bị bỏ ra.
+- Các tham số của dãy không được ghi: AutoCAD mở dãy như một khối gồm các phần tử của nó. Những gì kích thước ghi đè lên kiểu của nó mà MellowCAD không có thiết lập tương ứng, như màu, cũng không được ghi.
+- **R12 không có đối tượng cho nhiều thứ ra đời sau nó**, nên chúng được chuyển đổi mà không báo, như AutoCAD làm: elip hoặc spline thành đa tuyến 3D; văn bản nhiều dòng, mặt cắt, đường dẫn chú thích, đa đường dẫn chú thích (multileader), bảng, miền hoặc khối rắn 3D thành một khối gồm những gì nó vẽ; XLINE hoặc RAY thành một đoạn thẳng vắt ngang bản vẽ. Hình ảnh và vùng che phủ bị bỏ ra, và tên lớp, khối và kiểu được ghi bằng chữ in hoa, tối đa 26 ký tự. Mặt cắt chuyển màu (gradient) được ghi thành một vùng tô đặc bằng màu của mặt cắt, mất các màu riêng của nó, như AutoCAD ghi.
+- Không có ảnh xem trước thu nhỏ, và không có DWG.
+
+## Tạo file DXF từ đầu [#new]
+
+Để tạo một file DXF mà không cần file nào để bắt đầu, [mở trình vẽ](/vi/draw), vẽ, rồi lưu bằng <Command id="SAVEAS" /> với loại file DXF. [Bắt đầu](/docs/getting-started) là trang để làm quen.
+
+## Câu hỏi thường gặp [#questions]
+
+### Làm sao sửa file DXF online? [#how]
+
+Chọn file hoặc kéo thả nó vào đầu trang này: file mở trong trình vẽ của MellowCAD, ngay trên trình duyệt. Thay đổi nó bằng các lệnh của AutoCAD, rồi <Command id="SAVEAS" /> (`Ctrl+Shift+S`) hoặc <Command id="DXFOUT" /> lưu lại thành file DXF.
+
+### Có miễn phí không? Có cần tài khoản không? [#free]
+
+Miễn phí, không cần tài khoản và không có gì để cài đặt. File được đọc ngay trên máy tính của bạn và không bao giờ bị tải lên.
+
+### Lưu được những phiên bản DXF nào? [#versions]
+
+AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 và R12, dạng văn bản (ASCII) hoặc nhị phân. Không có DWG.
+
+### AutoCAD có mở được file DXF tôi lưu không? [#autocad]
+
+Có. Mọi loại đối tượng mà MellowCAD ghi, ở mọi phiên bản, cả dạng văn bản lẫn nhị phân, đều đã được AutoCAD 2027 mở mà lệnh AUDIT của nó không tìm thấy lỗi nào.
+
+### Khi lưu có mất gì không? [#lost-on-save]
+
+Những gì không mở được thì không có trong file bạn lưu: multiline, dung sai hình học và các đối tượng khác mà dòng lệnh đã đếm khi file mở. Khối rắn 3D và miền cũng không được ghi, và dòng lệnh liệt kê chúng. Hãy giữ lại file gốc.
+
+### Có tạo được file DXF mới từ đầu không? [#from-scratch]
+
+Có. [Mở trình vẽ](/vi/draw), vẽ, rồi lưu bằng <Command id="SAVEAS" />, chọn loại file DXF.

@@ -1,0 +1,66 @@
+---
+title: "Lệnh ROTATE (xoay) trong AutoCAD"
+metaTitle: "Lệnh ROTATE (RO) xoay đối tượng trong CAD"
+description: "Cách dùng lệnh ROTATE (RO) xoay đối tượng trong AutoCAD theo từng dòng nhắc: điểm cơ sở và góc, Copy giữ bản gốc, Reference xoay về một góc. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của ROTATE trong CAD là gì?","answer":"RO, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _ROTATE trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách xoay đối tượng theo đối tượng khác trong CAD?","answer":"Chọn Reference, chọn hai điểm dọc theo cạnh của đối tượng, rồi chọn Points và chọn hai điểm dọc theo đường mà nó cần theo."},{"question":"Cách xoay đối tượng mà vẫn giữ bản gốc trong CAD?","answer":"Chọn Copy trước khi cho góc: bản sao xoay đi và bản gốc được giữ lại."},{"question":"Vì sao lệnh ROTATE xoay ngược chiều?","answer":"Góc dương xoay ngược chiều kim đồng hồ, như ANGDIR ở dòng đầu tiên cho biết. Gõ góc âm, -30, để xoay theo chiều kim đồng hồ."}]
+---
+
+Lệnh ROTATE xoay các đối tượng bạn chọn quanh một điểm cơ sở: chọn đối tượng, cho điểm cơ sở, rồi cho góc — gõ vào, hoặc chọn một điểm mà hướng của nó tính từ điểm cơ sở là góc xoay. Dòng đầu tiên của lệnh cho biết chiều nào là dương, mặc định ngược chiều kim đồng hồ (ANGDIR), và góc 0 nằm ở đâu (ANGBASE). Enter ở dòng nhắc góc lặp lại góc xoay trước, là 0 trong bản vẽ mới. Các đối tượng xoay quanh một trục song song với trục Z của UCS đi qua điểm cơ sở, nên trong 3D chúng giữ nguyên cao độ. Lần xoay là một bước mà Hoàn tác lấy lại.
+
+- **Lệnh:** `ROTATE`
+- **Lệnh tắt:** `RO`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `RO` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="rotate" caption="Một hình chữ nhật xoay 30° quanh góc của nó với Copy, bản gốc được giữ." />
+
+## Các lựa chọn [#options]
+
+### `Copy` (`C`) [#copy]
+
+Xoay một bản sao và để các đối tượng ở nguyên chỗ cũ, báo `Rotating a copy of the selected objects.`. Sau đó dòng nhắc hỏi lại góc.
+
+### `Reference` (`R`) [#reference]
+
+Xoay từ một góc bạn đang có sang góc bạn muốn: hỏi góc tham chiếu (gõ vào, hoặc hai điểm đo góc đó), rồi góc mới, và xoay theo hiệu của hai góc. Để đặt một cạnh nghiêng về nằm ngang, chọn hai đầu của cạnh làm tham chiếu và gõ 0.
+
+### `Points` (`P`) [#points]
+
+Ở dòng nhắc góc mới của Reference: góc mới là góc của đường nối hai điểm bạn chọn, để các đối tượng thẳng hàng với một cạnh đã vẽ.
+
+## Những gì chưa làm được [#missing]
+
+Trong lúc bạn cho góc, nhóm đối tượng xoay đi theo con trỏ với màu của từng đối tượng, nhưng không với kiểu đường hay độ dày nét của nó.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#rotate--ro--es-gira--gi--pt-br-rotac--ro--fr-rotation--ri--it-ruota--ru--de-drehen--dh--ru-повернуть--пов--pl-obróć--ob--cs-otoč--ot--hu-forgat--for)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của ROTATE trong CAD là gì?
+
+`RO`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_ROTATE` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách xoay đối tượng theo đối tượng khác trong CAD?
+
+Chọn `Reference`, chọn hai điểm dọc theo cạnh của đối tượng, rồi chọn `Points` và chọn hai điểm dọc theo đường mà nó cần theo.
+
+### Cách xoay đối tượng mà vẫn giữ bản gốc trong CAD?
+
+Chọn `Copy` trước khi cho góc: bản sao xoay đi và bản gốc được giữ lại.
+
+### Vì sao lệnh ROTATE xoay ngược chiều?
+
+Góc dương xoay ngược chiều kim đồng hồ, như ANGDIR ở dòng đầu tiên cho biết. Gõ góc âm, `-30`, để xoay theo chiều kim đồng hồ.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh MOVE (di chuyển) trong AutoCAD](/docs/commands/move)
+- [Lệnh COPY (sao chép) trong AutoCAD](/docs/commands/copy)
+- [Lệnh MIRROR (đối xứng) trong AutoCAD](/docs/commands/mirror)
+- [Lệnh SCALE (phóng to, thu nhỏ) trong AutoCAD](/docs/commands/scale)

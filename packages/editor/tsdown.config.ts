@@ -21,6 +21,7 @@ export default defineConfig({
     "locales/ko": "src/locales/ko.ts",
     "locales/zh-CN": "src/locales/zh-CN.ts",
     "locales/zh-TW": "src/locales/zh-TW.ts",
+    "locales/vi": "src/locales/vi.ts",
   },
   format: "esm",
   platform: "neutral",

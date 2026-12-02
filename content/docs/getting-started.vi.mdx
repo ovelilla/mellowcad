@@ -1,0 +1,61 @@
+---
+title: Bắt đầu
+metaTitle: "Bắt đầu vẽ CAD online: bản vẽ đầu tiên"
+description: "Bản vẽ đầu tiên trong MellowCAD: dòng lệnh, dòng nhắc và lựa chọn, các công cụ hỗ trợ vẽ, hoàn tác và lưu bản vẽ."
+type: gettingStarted
+sourceHash: "527b2d24b274"
+---
+
+MellowCAD hoạt động như AutoCAD: bạn gõ một lệnh, trả lời các dòng nhắc của nó, và bản vẽ hình thành theo đó. Nếu bạn đã dùng AutoCAD, chỉ cần xem [các lệnh](/docs/commands) và [những khác biệt](/docs/differences); trang này dành cho mười phút đầu tiên.
+
+## Mở trình vẽ [#open]
+
+[Mở trình vẽ](/vi/draw) trong trình duyệt trên máy tính để bàn. Không có gì để cài đặt và không cần tạo tài khoản. Bản vẽ được giữ trong trình duyệt này trong khi bạn làm việc, và vẫn còn đó vào lần sau bạn mở lại.
+
+## Gõ một lệnh [#command]
+
+Gõ ngay trên bản vẽ, con trỏ ở đâu cũng được: các chữ cái đi xuống dòng lệnh ở phía dưới, nơi gợi ý những lệnh bắt đầu bằng các chữ đó. Enter hoặc Space chạy lệnh. Lệnh <Command id="LINE" /> vẽ các đoạn thẳng, và lệnh tắt ngắn hơn của nó cũng vậy; mọi lệnh tắt đều có trên [trang các lệnh](/docs/commands).
+
+## Trả lời dòng nhắc [#prompts]
+
+Lệnh hỏi từng điều một, trên dòng lệnh và bên cạnh con trỏ. Một điểm là một cú nhấp trên bản vẽ, hoặc hai tọa độ gõ dưới dạng `x,y`. Sau điểm đầu tiên, tọa độ gõ vào được tính từ điểm trước đó, như nhập liệu động của AutoCAD tính, và lịch sử lệnh ghi chúng với `@`; còn `#x,y` thì được tính từ gốc tọa độ. Một khoảng cách gõ riêng sẽ đi đúng chừng đó theo hướng của con trỏ.
+
+<Session name="firstLine" />
+
+## Chọn một lựa chọn [#options]
+
+Các lựa chọn mà dòng nhắc đưa ra nằm trong ngoặc vuông, mỗi lựa chọn có các chữ in hoa của nó: gõ các chữ đó và nhấn Enter. Giá trị trong ngoặc nhọn là giá trị mặc định, và Enter nhận giá trị đó.
+
+<Session name="circleDiameter" />
+
+## Kết thúc, lặp lại, hủy [#end]
+
+Enter hoặc Space kết thúc một lệnh còn tiếp tục hỏi, như <Command id="LINE" />, và khi không có lệnh nào đang chạy thì chúng lặp lại lệnh vừa dùng. Nhấp chuột phải mở một menu với cùng các mục đó. Esc hủy lệnh. Mọi phím đều có trên [trang phím tắt](/docs/shortcuts).
+
+## Vẽ chính xác [#precision]
+
+Truy bắt điểm đưa con trỏ tới đúng các điểm của những gì đã vẽ: điểm cuối, trung điểm, tâm. `F3` bật và tắt truy bắt điểm, `F8` chế độ trực giao (Ortho) và `F10` theo dõi góc (Polar Tracking), như các nút của chúng trên thanh trạng thái.
+
+<Session name="endpointSnap" />
+
+## Sửa những gì đã vẽ [#modify]
+
+Một lệnh hiệu chỉnh hỏi các đối tượng cần xử lý, hoặc hỏi một giá trị trước, như lệnh <Command id="OFFSET" /> (sao chép song song): khoảng cách, đối tượng, rồi phía đặt bản sao.
+
+<Session name="offsetRectangle" />
+
+## Hoàn tác và làm lại [#undo]
+
+<Command id="U" /> hoặc `Ctrl+Z` hoàn tác trọn vẹn lệnh vừa thực hiện, và `Ctrl+Y` làm lại lệnh đó. Bên trong một lệnh có lựa chọn hoàn tác riêng, lựa chọn đó lùi lại một bước, chẳng hạn một đoạn của <Command id="LINE" />.
+
+## Lưu bản vẽ [#save]
+
+Bản vẽ được giữ trong trình duyệt này trong khi bạn làm việc. <Command id="QSAVE" /> hoặc `Ctrl+S` tải bản vẽ xuống thành một file theo định dạng riêng, có đánh phiên bản, của MellowCAD, và <Command id="OPEN" /> hoặc `Ctrl+O` mở một file như vậy, hoặc [một file DXF](/docs/open-dxf), mà <Command id="SAVEAS" /> có thể [lưu lại thành DXF](/docs/edit-dxf); [cách lưu không hoàn toàn giống AutoCAD](/docs/differences#saving).
+
+## Tiếp theo [#next]
+
+- [Bài tập thực hành](/docs/exercises): các bản vẽ để luyện tập, mỗi bài có lời giải từng bước và mở trong trình vẽ cùng bản vẽ của nó.
+- [Tọa độ](/docs/coordinates): mọi cách nhập một điểm, và một đoạn thẳng theo một góc.
+- [Các lệnh](/docs/commands): mọi lệnh, các lệnh tắt của chúng và điều đầu tiên mỗi lệnh hỏi.
+- [Phím tắt](/docs/shortcuts): các phím mà trình vẽ phản hồi.
+- [Khác biệt so với AutoCAD](/docs/differences): những chỗ hoạt động khác, và lý do.

@@ -1,0 +1,66 @@
+---
+title: "Bài tập AutoCAD 3D: gối đỡ trục"
+metaTitle: "Bài tập AutoCAD 3D nâng cao: gối đỡ trục"
+description: "Dựng gối đỡ trục trong AutoCAD 3D: đùn, cộng khối, rồi trừ lỗ trục và hai lỗ bu lông là các hình trụ, lời giải từng bước. Luyện tập khối rắn 3D miễn phí online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Dựng gối đỡ trục này, theo milimét: một đế 100 × 60 với các góc bo bán kính 10, dày 12; một vấu đường kính 40 cao 40 đứng ở giữa; một lỗ trục đường kính 20 xuyên qua vấu và hai lỗ bu lông đường kính 10 xuyên qua đế, cách nhau 76. Đế và vấu được đùn từ đường bao của chúng và cộng thành một khối rắn; lỗ trục và các lỗ bu lông là những hình trụ được trừ khỏi khối đó.
+
+- **Bài tập:** Nâng cao · Cơ khí · Khối rắn 3D
+- **Lệnh:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=bearing-block), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/bearing-block" caption="Gối đỡ trục trên mặt bằng, 100 × 60, với kích thước của vấu, lỗ trục và các lỗ bu lông." />
+
+<Session name="exercises/bearing-block/model" caption="Gối đỡ trục dưới dạng khối rắn, nhìn từ hướng đông nam ở dạng hiển thị Khái niệm." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ mặt bằng [#plan]
+
+Trên lớp “Nét cơ bản”, lệnh [`RECTANG`](/docs/commands/rectang) với `Fillet` bằng `10`, từ `0,0` đến `100,60`, và một đường tròn tại tâm của nó, `50,30`, với `Diameter` bằng `40`.
+
+<Session name="exercises/bearing-block/plan" caption="1. Vẽ mặt bằng" />
+
+### 2. Đùn đế và vấu [#extrude]
+
+Lệnh [`EXTRUDE`](/docs/commands/extrude) (đùn) đường bao cao `12`, rồi đường tròn cao `40`: hai khối rắn.
+
+<Session name="exercises/bearing-block/extrude" caption="2. Đùn đế và vấu" />
+
+### 3. Cộng khối [#union]
+
+Lệnh [`UNION`](/docs/commands/union) (cộng khối): chọn cả hai và nhấn Enter. Chúng thành một khối rắn.
+
+<Session name="exercises/bearing-block/union" caption="3. Cộng khối" />
+
+### 4. Vẽ các hình trụ [#holes]
+
+Lỗ trục và một lỗ bu lông là các hình trụ, vẽ bằng lệnh [`CYLINDER`](/docs/commands/cylinder): lỗ trục tại `50,30`, `Diameter` `20` và cao `40`; một lỗ bu lông tại `12,30`, đường kính `10` và cao `12`. Rồi dùng [`COPY`](/docs/commands/copy) sao chép lỗ từ `12,30` tới `76,0` tính tiếp từ đó.
+
+<Session name="exercises/bearing-block/holes" caption="4. Vẽ các hình trụ" />
+
+### 5. Trừ khối [#subtract]
+
+Lệnh [`SUBTRACT`](/docs/commands/subtract) (trừ khối): chọn khối và nhấn Enter, rồi chọn ba hình trụ và Enter. Lỗ trục và các lỗ bu lông xuyên suốt.
+
+<Session name="exercises/bearing-block/subtract" caption="5. Trừ khối" />
+
+### 6. Xoay hướng nhìn [#view]
+
+`-VIEW` và `SEIso`, [`VSCURRENT`](/docs/commands/vscurrent) và `Conceptual`, rồi [`ZOOM`](/docs/commands/zoom) `Extents` và 0.8x để đặt khối vừa khung nhìn.
+
+<Session name="exercises/bearing-block/view" caption="6. Xoay hướng nhìn" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: tấm đệm](/docs/exercises/gasket): Cơ bản · Cơ khí · 2D
+- [Bài tập AutoCAD 2D: giá đỡ chữ L](/docs/exercises/l-bracket): Cơ bản · Cơ khí · 2D
+- [Bài tập AutoCAD 2D: mặt bằng cầu thang](/docs/exercises/stairs): Cơ bản · Kiến trúc · 2D
+- [Bài tập AutoCAD](/docs/exercises)

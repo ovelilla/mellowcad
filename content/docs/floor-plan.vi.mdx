@@ -1,0 +1,55 @@
+---
+title: Cách vẽ mặt bằng nhà trong AutoCAD
+metaTitle: "Vẽ mặt bằng nhà trong AutoCAD từng bước"
+description: "Cách vẽ mặt bằng nhà trong AutoCAD: tường bằng lệnh OFFSET, tường ngăn, lỗ cửa cắt bằng TRIM, cửa đi với cung mở cửa, cửa sổ và kích thước."
+type: howTo
+sourceHash: "41b2bdb216d4"
+---
+
+Mặt bằng là ngôi nhà được cắt ngang ở độ cao khoảng một mét rưỡi và nhìn từ trên xuống: mỗi bức tường là hai đường với bề dày tường ở giữa, các lỗ cửa trên tường, cửa đi vẽ ở trạng thái mở cùng cung mở cửa, cửa sổ và kích thước. Hướng dẫn này vẽ một ngôi nhà hai phòng, 8 × 6 mét, theo centimet: một đơn vị là một centimet, nên tường ngoài dày 20 và tường ngăn dày 10. Mỗi bước hiển thị bản vẽ và lịch sử dòng lệnh đúng như bạn sẽ gõ. [Mở trình vẽ](/vi/draw) bên cạnh trang này và làm theo.
+
+## Tạo các lớp [#layers]
+
+Mỗi loại đối tượng nằm trên một lớp riêng, với màu riêng, để bạn có thể tắt bất kỳ lớp nào: “Tường”, “Cửa đi”, “Cửa sổ” và “Kích thước”. Tạo chúng trong Trình quản lý thuộc tính lớp, lệnh <Command id="LAYER" />, và trước mỗi bước, đặt lớp phù hợp làm lớp hiện hành trong danh sách thả xuống Lớp. Để kích thước đọc được ở cỡ một ngôi nhà, đặt tỷ lệ tổng thể của kiểu kích thước trong lệnh <Command id="DIMSTYLE" />: ở đây là 12, nên chữ kích thước cao 30.
+
+## Vẽ tường ngoài [#walls]
+
+Trên lớp “Tường”, lệnh <Command id="RECTANG" /> (vẽ hình chữ nhật) từ `0,0` đến `800,600`: mặt ngoài của tường. Lệnh <Command id="OFFSET" /> (sao chép song song) tạo mặt trong: gõ bề dày, `20`, chọn hình chữ nhật và nhấp vào bên trong nó.
+
+<Session name="floorPlanWalls" caption="Tường ngoài: một hình chữ nhật và bản sao song song của nó, cách 20 vào trong." />
+
+## Vẽ tường ngăn [#inner-wall]
+
+Một đoạn thẳng bằng lệnh <Command id="LINE" /> từ `500,20`, `0,560` lên tới mặt trong của tường ngoài, và <Command id="OFFSET" /> `10` sang bên phải nó: bức tường giữa hai phòng.
+
+<Session name="floorPlanInnerWall" caption="Tường ngăn: một đoạn thẳng và bản sao song song, cách 10 về bên phải." />
+
+## Cắt lỗ cửa [#openings]
+
+Một lỗ cửa được cắt giữa hai đường ngang qua tường, là hai mép của lỗ cửa. Vẽ chúng bằng <Command id="LINE" />, rồi dùng lệnh <Command id="TRIM" /> (cắt xén) cắt các đường của tường nằm giữa chúng, mỗi đoạn một lần chọn: cửa chính, rộng 90, từ `100,0`; cửa đi bên trong, rộng 80, từ `500,200`; các cửa sổ, rộng 120, từ `200,580` ở tường phía trên và `780,250` ở tường bên phải.
+
+<Session name="floorPlanOpenings" caption="Bốn lỗ cửa: mỗi lỗ hai mép, và các đường của tường được cắt giữa chúng." />
+
+## Vẽ cửa đi [#doors]
+
+Trên lớp “Cửa đi”, mỗi cửa gồm cánh cửa, vẽ ở trạng thái mở bằng <Command id="LINE" />, và cung mở cửa, một cung tròn vẽ bằng lệnh <Command id="ARC" />: chọn lựa chọn tâm (Center), rồi cho bản lề làm tâm, điểm đầu và điểm cuối của cung. Cả hai đầu cung đều là những điểm đã vẽ, góc của mép lỗ cửa và đầu cánh cửa: gõ `_END`, truy bắt điểm cuối (Endpoint) cho một điểm, và chọn từng điểm.
+
+<Session name="floorPlanDoors" caption="Mỗi cửa: cánh cửa mở 90° và cung mở cửa." />
+
+## Vẽ cửa sổ [#windows]
+
+Trên lớp “Cửa sổ”, lệnh <Command id="RECTANG" /> lấp đầy mỗi lỗ cửa tính từ mép của nó, và một đoạn thẳng qua giữa thể hiện tấm kính.
+
+<Session name="floorPlanWindows" caption="Các cửa sổ: một hình chữ nhật trong mỗi lỗ cửa và một đường cho tấm kính." />
+
+## Ghi kích thước mặt bằng [#dimensions]
+
+Trên lớp “Kích thước”, dùng <Command id="DIMLINEAR" /> ghi các kích thước bao ngoài, rồi các phòng từ phía trong: chiều rộng phòng thứ nhất bằng <Command id="DIMLINEAR" />, rồi tường ngăn và phòng thứ hai bằng <Command id="DIMCONTINUE" /> (ghi kích thước nối tiếp), gõ tính từ gốc tọa độ với `#`.
+
+<Session name="floorPlanDimensions" caption="Mặt bằng đã ghi kích thước: 800 × 600 bên ngoài, các phòng bên trong." />
+
+## Tiếp theo [#next]
+
+- Ghi tên từng phòng bằng <Command id="TEXT" />, và tô tường bằng <Command id="HATCH" /> (vẽ mặt cắt), chọn một điểm giữa hai đường của tường.
+- Luyện tập với các [bài tập](/docs/exercises): [mặt bằng cầu thang](/docs/exercises/stairs) và [bàn tròn và ghế](/docs/exercises/round-table) cũng được vẽ theo centimet.
+- [Tọa độ](/docs/coordinates): mọi cách nhập một điểm.

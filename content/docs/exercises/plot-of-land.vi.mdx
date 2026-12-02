@@ -1,0 +1,46 @@
+---
+title: "Bài tập AutoCAD 2D: thửa đất"
+metaTitle: "Bài tập AutoCAD: diện tích và cạnh thửa đất"
+description: "Vẽ thửa đất trong AutoCAD từ chiều dài và góc của các cạnh bằng tọa độ cực, rồi đo diện tích và ghi kích thước. Miễn phí, từng bước, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ thửa đất này, theo mét, từ chiều dài và hướng của các cạnh: 40 ở 0°, 30 ở 80°, 35 ở 155° và 25 ở 230°, rồi quay về điểm đầu. Đo diện tích và chu vi của nó, và ghi kích thước từng cạnh cùng góc tại đỉnh thứ hai. Tọa độ cực, một chiều dài và một góc, vẽ mỗi cạnh từ đầu mút của cạnh trước. Tỷ lệ kích thước của bản vẽ được đặt cho đơn vị mét.
+
+- **Bài tập:** Trung cấp · Xây dựng · 2D
+- **Lệnh:** [`PLINE`](/docs/commands/pline), [`AREA`](/docs/commands/area), [`DIMALIGNED`](/docs/commands/dimaligned), [`DIMANGULAR`](/docs/commands/dimangular)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=plot-of-land), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/plot-of-land" caption="Một thửa đất năm cạnh, theo mét, có kích thước từng cạnh và một góc." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ ranh giới [#boundary]
+
+Trên lớp “Nét cơ bản”, lệnh [`PLINE`](/docs/commands/pline) (vẽ đa tuyến) từ `0,0`, rồi mỗi cạnh theo chiều dài và góc của nó: `40<0`, `30<80`, `35<155` và `25<230`, mỗi cạnh tính từ điểm trước. `Close` vẽ cạnh thứ năm và khép kín ranh giới: một đối tượng duy nhất, mà lệnh [`AREA`](/docs/commands/area) đo được.
+
+<Session name="exercises/plot-of-land/boundary" caption="1. Vẽ ranh giới" />
+
+### 2. Đo diện tích [#area]
+
+Lệnh [`AREA`](/docs/commands/area) (đo diện tích), rồi `Object`, và chọn ranh giới: dòng lệnh cho biết diện tích, theo mét vuông, và chu vi của nó.
+
+<Session name="exercises/plot-of-land/area" caption="2. Đo diện tích" />
+
+### 3. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMALIGNED`](/docs/commands/dimaligned) và Enter ở dòng nhắc đầu tiên: sau đó lệnh hỏi một đối tượng, và chọn một cạnh sẽ ghi kích thước cạnh đó, song song với nó. Đặt mỗi kích thước ở phía ngoài thửa đất. Lệnh [`DIMANGULAR`](/docs/commands/dimangular) cho hai cạnh gặp nhau tại `40,0` ghi góc giữa chúng, 100°.
+
+<Session name="exercises/plot-of-land/dimensions" caption="3. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: trục bậc](/docs/exercises/shaft): Trung cấp · Cơ khí · 2D
+- [Bài tập AutoCAD hình chiếu trục đo: khối bậc](/docs/exercises/isometric-block): Trung cấp · Cơ khí · Hình chiếu trục đo
+- [Bài tập AutoCAD 3D: puly](/docs/exercises/pulley): Trung cấp · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD](/docs/exercises)

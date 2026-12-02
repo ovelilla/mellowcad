@@ -50,6 +50,10 @@ const ENGINE_LOCALES: Partial<Record<AppLocale, () => Promise<EngineLocale>>> =
     // (docs/i18n/zh-TW.md).
     "zh-TW": () =>
       import("@mellowcad/engine/locales/zh-TW").then((module) => module.zhTW),
+    // WHY interface only: Arabic's reason, there is no Vietnamese AutoCAD
+    // either (docs/i18n/vi.md).
+    vi: () =>
+      import("@mellowcad/engine/locales/vi").then((module) => module.vi),
   }
 
 export async function loadEngineLocale(

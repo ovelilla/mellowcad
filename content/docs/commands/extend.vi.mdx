@@ -1,0 +1,78 @@
+---
+title: "Lệnh EXTEND (kéo dài) trong AutoCAD"
+metaTitle: "Lệnh EXTEND (EX) kéo dài đối tượng trong CAD"
+description: "Cách lệnh EXTEND (EX) hoạt động, từng dòng nhắc: chế độ Quick và Standard, cạnh biên, Fence, Crossing, Edge, Shift để cắt xén. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của EXTEND trong CAD là gì?","answer":"EX, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _EXTEND trong AutoCAD ở mọi ngôn ngữ."},{"question":"Vì sao lệnh EXTEND không kéo dài được, báo không có cạnh?","answer":"Vì không có gì nằm ngang qua hướng mà đầu đó sẽ đi. Đoạn thẳng báo “No edge in that direction.” khi đầu kia của nó sẽ chạm tới một cạnh, và đoạn thẳng hoặc cung tròn báo “Path does not intersect with the bounding edge.” trong trường hợp khác; đa tuyến hoặc spline báo “Object does not intersect an edge.”. Hãy chọn gần đầu kia hơn, hoặc ở chế độ Standard chọn Edge và Extend để một đường biên ngắn hơn được tính như thể nó kéo dài ra. Đường tròn, đa tuyến kín, elip trọn vẹn, văn bản hoặc mặt cắt hoàn toàn không kéo dài được: “Cannot EXTEND this object.”"},{"question":"Cách kéo dài nhiều đường cùng lúc?","answer":"Nhấp vào một chỗ trống và chọn điểm thứ hai: mọi đối tượng mà hàng rào đó cắt qua được kéo dài từ đầu gần hơn, trong một bước. Hoặc chọn Crossing và vẽ một cửa sổ bao các đầu cần kéo dài."},{"question":"Cách cắt xén bằng lệnh EXTEND?","answer":"Giữ Shift khi chọn: phần đó bị cắt xén đến các giao điểm gần nhất, như TRIM, và đối tượng không bị gì cắt qua thì bị xóa. Lần chọn tiếp theo không giữ Shift lại kéo dài."}]
+---
+
+Lệnh EXTEND (kéo dài) kéo dài một đối tượng đến khi gặp đối tượng khác: bạn chọn nó gần đầu cần kéo dài, và đầu đó kéo tới cạnh gần nhất trên đường đi. Lệnh kéo dài đoạn thẳng, cung tròn, cung elip, đa tuyến hở (theo phân đoạn cuối của nó, thẳng hoặc theo cung), đa tuyến 3D và spline hở. Lệnh bắt đầu ở chế độ Quick, như của AutoCAD: mọi đối tượng đều là đường biên. Giữ Shift khi chọn thì cắt xén thay vì kéo dài, như [`TRIM`](/docs/commands/trim). Mỗi lần chọn là một bước hoàn tác; Enter kết thúc lệnh.
+
+- **Lệnh:** `EXTEND`
+- **Lệnh tắt:** `EX`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `EX` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="extend" caption="Hai đoạn thẳng kéo dài đến đường cắt ngang hướng đi của chúng: mỗi đoạn được chọn một lần gần đầu cần kéo dài, ở chế độ Quick." />
+
+## Các lựa chọn [#options]
+
+### `Boundary edges` (`B`) [#boundary]
+
+Chọn những đối tượng làm đường biên: chọn chúng, hoặc nhấn Enter để lấy mọi đối tượng. Từ đó chỉ những đối tượng này làm biên, ở bất kỳ chế độ nào, cho đến khi lệnh kết thúc.
+
+### `Fence` (`F`) [#fence]
+
+Hỏi các điểm của một đường, bao nhiêu cũng được cho đến Enter: mọi đối tượng đường hàng rào này cắt qua được kéo dài từ đầu gần chỗ hàng rào cắt qua nó hơn, trong một bước. Chế độ Standard liệt kê lựa chọn này; chế độ Quick cũng nhận nó.
+
+### `Crossing` (`C`) [#crossing]
+
+Hỏi hai góc của một cửa sổ: mọi đối tượng mà viền cửa sổ cắt qua được kéo dài, trong một bước.
+
+### `mOde` (`O`) [#mode]
+
+Chuyển giữa `Quick` và `Standard`. Ở chế độ Standard, EXTEND trước tiên hỏi các cạnh biên (Enter lấy tất cả) và liệt kê Fence và Edge. Chế độ này dùng chung cho EXTEND và TRIM, và giữ trong suốt phiên làm việc.
+
+### `Edge` (`E`) [#edge]
+
+Chỉ ở chế độ Standard. Với `Extend`, đối tượng còn dừng tại nơi một đường biên sẽ tới nếu nó kéo dài ra — đoạn thẳng về cả hai phía, cung tròn quanh đường tròn của nó — nên một đoạn thẳng có thể kéo tới một đường không chạm tới hướng đi của nó; `No extend` là mặc định.
+
+### `Undo` (`U`) [#undo]
+
+Xuất hiện khi dòng nhắc đã có câu trả lời — một lần chọn, một hàng rào, một cửa sổ: hoàn tác lần kéo dài gần nhất, và khi không còn gì để hoàn tác thì báo như vậy.
+
+## Những gì chưa làm được [#missing]
+
+Project: lựa chọn chiếu của AutoCAD (None, Ucs, View) không có, và mọi thứ được tính khi chiếu lên mặt phẳng XY của UCS, là mặc định của AutoCAD, Ucs. Hàng rào chưa thể kéo bằng con trỏ, chỉ chọn từng điểm. Chế độ và lựa chọn của Edge giữ trong phiên làm việc, còn AutoCAD giữ chúng từ phiên này sang phiên sau. Đối tượng nghiêng so với UCS, trừ spline, không làm biên cũng không được kéo dài, và đa tuyến được làm trơn bằng `Fit` của [`PEDIT`](/docs/commands/pedit) bị từ chối, còn AutoCAD kéo dài cung cuối của nó.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#trim--extend--es-recorta--rr--alarga--al--pt-br-aparar--ap--estender--est--fr-ajuster--aj--prolonger--pr--prolonge--it-taglia--ta--estendi--es--de-stutzen--su--dehnen--de--ru-обрезать--обр--удлинить--у--pl-utnij--ut--wydłuż--wyd--cs-ořež--or--prodluž--pd--hu-metsz--me--elér--el)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của EXTEND trong CAD là gì?
+
+`EX`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_EXTEND` trong AutoCAD ở mọi ngôn ngữ.
+
+### Vì sao lệnh EXTEND không kéo dài được, báo không có cạnh?
+
+Vì không có gì nằm ngang qua hướng mà đầu đó sẽ đi. Đoạn thẳng báo `No edge in that direction.` khi đầu kia của nó sẽ chạm tới một cạnh, và đoạn thẳng hoặc cung tròn báo `Path does not intersect with the bounding edge.` trong trường hợp khác; đa tuyến hoặc spline báo `Object does not intersect an edge.`. Hãy chọn gần đầu kia hơn, hoặc ở chế độ Standard chọn `Edge` và `Extend` để một đường biên ngắn hơn được tính như thể nó kéo dài ra. Đường tròn, đa tuyến kín, elip trọn vẹn, văn bản hoặc mặt cắt hoàn toàn không kéo dài được: `Cannot EXTEND this object.`
+
+### Cách kéo dài nhiều đường cùng lúc?
+
+Nhấp vào một chỗ trống và chọn điểm thứ hai: mọi đối tượng mà hàng rào đó cắt qua được kéo dài từ đầu gần hơn, trong một bước. Hoặc chọn `Crossing` và vẽ một cửa sổ bao các đầu cần kéo dài.
+
+### Cách cắt xén bằng lệnh EXTEND?
+
+Giữ Shift khi chọn: phần đó bị cắt xén đến các giao điểm gần nhất, như [`TRIM`](/docs/commands/trim), và đối tượng không bị gì cắt qua thì bị xóa. Lần chọn tiếp theo không giữ Shift lại kéo dài.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh TRIM (cắt xén) trong AutoCAD](/docs/commands/trim)
+- [Lệnh OFFSET (sao chép song song) trong AutoCAD](/docs/commands/offset)
+- [Lệnh FILLET (bo góc) trong AutoCAD](/docs/commands/fillet)
+- [Lệnh JOIN (nối đối tượng) trong AutoCAD](/docs/commands/join)

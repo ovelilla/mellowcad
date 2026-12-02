@@ -188,9 +188,11 @@
    one Cyrillic letter fetched both on every landing (31.6 KB of its first
    load). Arabic's name needs no rule: its face exists only on its pages.
    «Čeština», in the language links, the same: its Č is in Inter's Latin
-   Extended file (85 KB); Czech's EKVID, in the commands sentence, has none. */
+   Extended file (85 KB); Czech's EKVID, in the commands sentence, has none.
+   «Tiếng Việt» too: its ế and ệ are in Inter's Vietnamese file. */
 html:not(:lang(ru)) :lang(ru),
-html:not(:lang(cs)) a:lang(cs) {
+html:not(:lang(cs)) a:lang(cs),
+html:not(:lang(vi)) a:lang(vi) {
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 

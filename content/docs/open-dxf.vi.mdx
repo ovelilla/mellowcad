@@ -1,0 +1,84 @@
+---
+title: Mở file DXF online
+metaTitle: "Xem file DXF online miễn phí trên trình duyệt"
+description: "Mở và xem file DXF online miễn phí, không tải file lên: AutoCAD R12 đến 2018, dạng văn bản hoặc nhị phân, với lớp, chữ, kích thước, mặt cắt và khối."
+type: howTo
+sourceHash: "0d6bc654ece6"
+faq:
+  - question: "Làm sao mở file DXF mà không cần AutoCAD?"
+    answer: "Chọn file hoặc kéo thả nó vào đầu trang này: MellowCAD mở nó trong trình vẽ, ngay trên trình duyệt, không cần cài đặt và không cần tài khoản. Trong trình vẽ, OPEN (Ctrl+O) và DXFIN cũng mở được file DXF."
+  - question: "File DXF của tôi có bị tải lên không?"
+    answer: "Không. Trình duyệt đọc file và chuyển nó cho trình vẽ trên chính thiết bị này; file không bao giờ được gửi lên máy chủ."
+  - question: "Có mở được file DWG không?"
+    answer: "Chưa. Hãy lưu nó thành DXF trong chương trình đã tạo ra nó (trong AutoCAD, dùng SAVEAS với loại file DXF) rồi mở file đó."
+  - question: "Có lưu được các thay đổi thành file DXF không?"
+    answer: "Có. SAVEAS (Ctrl+Shift+S) hoặc DXFOUT lưu bản vẽ thành DXF của AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân, mà AutoCAD mở được. Khối rắn 3D và miền bị bỏ ra, và dòng lệnh báo điều đó."
+  - question: "Vì sao một số đối tượng bị thiếu?"
+    answer: "Những gì MellowCAD chưa có đối tượng tương ứng, như multiline, dung sai hình học hay khối rắn 3D, bị bỏ ra, và khi file mở, dòng lệnh cho biết có bao nhiêu đối tượng mỗi loại. Những gì nằm trong layout được đếm riêng: hiện chưa có layout."
+---
+
+<OpenDxf />
+
+MellowCAD mở file DXF trong trình duyệt của bạn và vẽ chúng trong trình vẽ, nơi bạn có thể xem quanh bản vẽ, đo đạc và thay đổi nó bằng các lệnh của AutoCAD, gõ như trong AutoCAD tiếng Anh. File được đọc ngay trên máy tính của bạn: không có gì bị tải lên, không có gì để cài đặt và không cần tạo tài khoản.
+
+## Những gì mở được [#opens]
+
+- **DXF từ AutoCAD R12 đến 2018**, định dạng DXF mới nhất mà AutoCAD ghi, dạng văn bản (ASCII) hoặc nhị phân, do AutoCAD hay một chương trình khác tạo ra. Chữ trong file giữ nguyên ký tự: đến bản 2004 theo bảng mã (code page) mà file chỉ định, từ bản 2007 theo UTF-8.
+- **Đoạn thẳng, cung tròn, đường tròn, elip và đa tuyến**, với độ rộng và các dạng làm trơn theo cung (curve fit) và theo spline (spline fit), đa tuyến 3D và spline, và các điểm, vẽ theo [kiểu điểm](/docs/commands/ptype) của bản vẽ, các hình đặc 2D (2D solid), tô đặc theo FILLMODE, mặt 3D (3D face), mặt lưới đa giác (polygon mesh), vùng che phủ (wipeout), đường dựng hình (XLINE) và tia (RAY).
+- **Văn bản một dòng và nhiều dòng**, đường dẫn chú thích cùng chữ của chúng, khối cùng thuộc tính khối, kích thước thẳng, xiên, góc, bán kính và đường kính cùng những gì mỗi kích thước ghi đè lên kiểu của nó, và mặt cắt (hatch), mỗi mặt cắt với các đường mẫu mà nó chứa, vẽ như AutoCAD vẽ: kể cả mẫu do người dùng định nghĩa hoặc mẫu của chương trình khác.
+- **Lớp của mỗi đối tượng**, màu theo số chỉ mục hoặc màu thực (True Color), kiểu đường và tỷ lệ của nó, độ dày nét, chiều dày (thickness) và cao độ (elevation), cùng các lớp đang bật, tắt hoặc khóa; lớp bị đóng băng sẽ mở ở trạng thái tắt.
+- **Các kiểu đường của bản vẽ**, vẽ với nét gạch, chấm và khoảng hở theo tỷ lệ kiểu đường của bản vẽ, cùng chữ trong các kiểu đường phức hợp như GAS_LINE.
+- **Kiểu chữ và kiểu kích thước của bản vẽ**, và đơn vị của bản vẽ khi đó là milimét, centimet hoặc mét.
+
+## Những gì bị bỏ ra [#left-out]
+
+Khi file DXF chứa thứ mà MellowCAD chưa có đối tượng tương ứng, nó mở phần còn lại và báo trên dòng lệnh đã bỏ ra bao nhiêu đối tượng mỗi loại. Hiện nay đó là:
+
+- trace, mặt lưới đa diện (polyface mesh) và đối tượng MESH;
+- multiline (MLINE);
+- dung sai hình học;
+- khối rắn 3D, miền và bề mặt;
+- kích thước tọa độ (ordinate) và kích thước chiều dài cung.
+
+Những gì nằm trong layout được đếm riêng, vì hiện chưa có layout: một bản vẽ có mọi đối tượng nằm trong layout sẽ mở ra trống.
+
+Một số thứ mở được, nhưng không hoàn toàn như cũ:
+
+- Các hình (shape) trong kiểu đường phức hợp như BATTING hay ZIGZAG không được vẽ, chỉ có các nét gạch và khoảng hở quanh chúng.
+- ByBlock mở thành ByLayer, và những gì kích thước ghi đè lên kiểu của nó mà MellowCAD không có thiết lập tương ứng, như màu, sẽ bị bỏ.
+- Bản vẽ theo inch hoặc feet giữ nguyên các con số, đọc như milimét.
+- Chữ được vẽ theo kích thước ký tự của phông Arial, bất kể kiểu chữ chỉ định phông nào, không có hệ số chiều rộng và góc nghiêng.
+- Tham chiếu ngoài (xref) giữ vị trí và đường dẫn, vẽ như AutoCAD vẽ một tham chiếu không tìm thấy bản vẽ: `Xref` và đường dẫn tại điểm chèn. Trang chỉ đọc file được đưa cho nó, không bao giờ đọc các bản vẽ bên cạnh; khi lưu lại thành DXF, tham chiếu được giữ nguyên.
+- Hình ảnh giữ vị trí, kích thước và đường dẫn file, vẽ như AutoCAD vẽ một hình ảnh không tìm thấy file: khung của nó, như IMAGEFRAME hiển thị, và đường dẫn vắt ngang khung. Khi lưu lại thành DXF, hình ảnh được giữ nguyên.
+- Bảng giữ các hàng, cột, ô và kiểu bảng, vẽ từ đó như AutoCAD vẽ: chữ trong mỗi ô theo căn lề của ô, khối trong ô được co vừa ô. Khi lưu lại thành DXF, bảng được giữ nguyên.
+- Đa đường dẫn chú thích (multileader) giữ các đường dẫn, chữ hoặc khối và kiểu của nó, vẽ từ đó như AutoCAD vẽ: mỗi đường dẫn với đầu mũi tên và đoạn nằm ngang (landing). Khi lưu lại thành DXF, đa đường dẫn chú thích được giữ nguyên.
+
+## Mở trong trình vẽ [#editor]
+
+Trong trình vẽ, file DXF mở như một bản vẽ: <Command id="OPEN" /> (`Ctrl+O`) đưa ra cả bản vẽ và file DXF, như hộp thoại chọn file (Select File) của AutoCAD, còn <Command id="DXFIN" /> chỉ đưa ra file DXF. File mở từ trang này hoặc bằng <Command id="OPEN" /> sẽ thay thế bản vẽ trong trình vẽ, nên hãy giữ bản vẽ của bạn trước bằng `Ctrl+S`: [mỗi lần chỉ một bản vẽ](/docs/differences#one-drawing).
+
+## Sửa và giữ lại [#keep]
+
+Khi đã mở, file DXF là một bản vẽ như mọi bản vẽ khác: đo bằng <Command id="DIST" /> và <Command id="AREA" />, thay đổi bằng <Command id="MOVE" />, <Command id="TRIM" /> hoặc <Command id="OFFSET" />, và vẽ thêm lên đó. Bản vẽ được giữ trong trình duyệt này trong khi bạn làm việc, và `Ctrl+S` lưu nó thành một file theo định dạng riêng, có đánh phiên bản, của MellowCAD. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) và <Command id="DXFOUT" /> lưu lại thành DXF, AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân: [sửa file DXF online](/docs/edit-dxf) nói cách làm, và file giữ lại những gì. File DWG thì chưa có.
+
+## Câu hỏi thường gặp [#questions]
+
+### Làm sao mở file DXF mà không cần AutoCAD? [#without-autocad]
+
+Chọn file hoặc kéo thả nó vào đầu trang này: MellowCAD mở nó trong trình vẽ, ngay trên trình duyệt, không cần cài đặt và không cần tài khoản. Trong trình vẽ, <Command id="OPEN" /> (`Ctrl+O`) và <Command id="DXFIN" /> cũng mở được file DXF.
+
+### File DXF của tôi có bị tải lên không? [#uploaded]
+
+Không. Trình duyệt đọc file và chuyển nó cho trình vẽ trên chính thiết bị này; file không bao giờ được gửi lên máy chủ.
+
+### Có mở được file DWG không? [#dwg]
+
+Chưa. Hãy lưu nó thành DXF trong chương trình đã tạo ra nó (trong AutoCAD, dùng <Command id="SAVEAS" /> với loại file DXF) rồi mở file đó.
+
+### Có lưu được các thay đổi thành file DXF không? [#save-dxf]
+
+Có. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) hoặc <Command id="DXFOUT" /> lưu bản vẽ thành DXF của AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân, mà AutoCAD mở được. Khối rắn 3D và miền bị bỏ ra, và dòng lệnh báo điều đó. [Sửa file DXF online](/docs/edit-dxf) nói thêm chi tiết.
+
+### Vì sao một số đối tượng bị thiếu? [#missing]
+
+Những gì MellowCAD chưa có đối tượng tương ứng, như multiline, dung sai hình học hay khối rắn 3D, bị bỏ ra, và khi file mở, dòng lệnh cho biết có bao nhiêu đối tượng mỗi loại. Những gì nằm trong layout được đếm riêng: hiện chưa có layout.

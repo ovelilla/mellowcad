@@ -1,0 +1,88 @@
+---
+title: "Lệnh CYLINDER (vẽ hình trụ) trong AutoCAD"
+metaTitle: "Lệnh CYLINDER (CYL) vẽ hình trụ 3D trong CAD"
+description: "Cách lệnh CYLINDER (CYL) vẽ khối rắn hình trụ 3D, từng dòng nhắc: đáy, bán kính, chiều cao, 3P, 2P, Ttr, Elliptical và Axis. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của CYLINDER trong CAD là gì?","answer":"CYL. Gõ lệnh này rồi nhấn Enter hoặc Space, sau đó chỉ định tâm đáy, bán kính và chiều cao: 0,0, 20 và 40 vẽ hình trụ của phiên minh họa."},{"question":"Cách vẽ hình trụ nằm ngang trong CAD?","answer":"Chọn Axis tại dòng nhắc chiều cao và chỉ định đầu kia của trục: với đáy tại 0,0,0, điểm 60,0,0 đặt hình trụ dọc theo X."},{"question":"Cách vẽ hình trụ rỗng hoặc ống tròn?","answer":"Vẽ hai hình trụ cùng tâm, hình bên trong nhỏ hơn, rồi chạy SUBTRACT: chọn hình bên ngoài, Enter, hình bên trong, Enter."},{"question":"Vì sao hình trụ trông như một đường tròn?","answer":"Bạn đang nhìn nó từ trên xuống, ở hình chiếu bằng. Hãy xoay góc nhìn: một góc của ViewCube, -VIEW và SEIso, hoặc 3DORBIT."}]
+---
+
+Lệnh CYLINDER (hình trụ) vẽ một khối rắn hình trụ 3D: chỉ định tâm đáy, rồi bán kính, rồi chiều cao. Đáy nằm trên mặt phẳng XY của UCS, tại cao độ Z của tâm, và chiều cao dựng lên theo trục Z của nó; chiều cao âm thì đi xuống, và một điểm cho chiều cao bằng khoảng cách từ điểm đó đến đáy, như ở [`BOX`](/docs/commands/box). Bán kính và chiều cao được đề xuất làm giá trị mặc định mà Enter chấp nhận, dùng chung với các khối cơ bản khác và [`EXTRUDE`](/docs/commands/extrude). Hình trụ nằm trên lớp hiện hành, và Undo hoàn tác nó trong một bước.
+
+Hình trụ giữ các số đo của nó: [`LIST`](/docs/commands/list) hiển thị vị trí, pháp tuyến, bán kính và chiều cao, và bảng Thuộc tính cho phép gõ bán kính và chiều cao. Các grip của nó dùng để di chuyển, đặt chiều cao và, tại mỗi điểm phần tư của đáy, đặt bán kính. Nó là một khối rắn 3D cho [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) và phần 3D còn lại của MellowCAD, vốn chỉ có khối rắn và vẫn chưa đầy đủ.
+
+- **Lệnh:** `CYLINDER`
+- **Lệnh tắt:** `CYL`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `CYL` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="cylinder" caption="Hình trụ bán kính 20, cao 40, vẽ từ tâm đáy, nhìn từ hướng đông nam ở dạng hiển thị Ẩn nét khuất." />
+
+## Các lựa chọn [#options]
+
+### `3P` [#3p]
+
+Tại dòng nhắc tâm đáy: hỏi ba điểm, và đáy là đường tròn đi qua chúng, trong mặt phẳng của chúng. Ba điểm trên mặt phẳng XY của UCS vẫn cho hình trụ dựng lên theo Z.
+
+### `2P` [#2p]
+
+Tại dòng nhắc tâm đáy: hỏi hai đầu đường kính của đáy; điểm thứ hai được đọc trong mặt phẳng của điểm thứ nhất.
+
+### `Ttr` (`T`) [#ttr]
+
+Tại dòng nhắc tâm đáy: chọn hai đoạn thẳng, đường tròn hoặc cung tròn, với truy bắt điểm Tiếp tuyến, và chỉ định bán kính: đáy tiếp xúc với cả hai, gần các điểm đã chọn nhất, ở cao độ của chúng.
+
+### `Elliptical` (`E`) [#elliptical]
+
+Tại dòng nhắc tâm đáy: đáy là một elip. Chỉ định hai đầu của trục thứ nhất, rồi đầu của trục thứ hai; hoặc chọn `Center` và chỉ định tâm, nửa chiều dài trục thứ nhất, rồi đầu của trục thứ hai.
+
+### `Diameter` (`D`) [#diameter]
+
+Tại dòng nhắc bán kính: hỏi đường kính thay vào đó, đề xuất gấp đôi bán kính gần nhất.
+
+### `2Point` (`2P`) [#2point]
+
+Tại dòng nhắc chiều cao: hỏi hai điểm, và chiều cao là khoảng cách giữa chúng.
+
+### `Axis endpoint` (`A`) [#axis]
+
+Tại dòng nhắc chiều cao: hỏi đầu kia của trục. Hình trụ chạy từ tâm đáy đến điểm đó theo bất kỳ hướng nào, đáy vuông góc với trục.
+
+## Những gì chưa làm được [#missing]
+
+[`EXPLODE`](/docs/commands/explode) một hình trụ, mà AutoCAD biến thành hai mặt đầu và một bề mặt: MellowCAD không có bề mặt, nên lệnh báo không phá vỡ được. Move, Rotate, Scale và Mirror từ một grip nóng, và kéo chiều cao vượt qua đáy. Các kích thước nét chấm mà AutoCAD vẽ khi bạn chỉ định bán kính, các điểm của elip và trục. Gõ trong bảng Thuộc tính để biến hình trụ tròn thành hình trụ elip. Các đường bao mà `DISPSILH` của AutoCAD vẽ. Ở hình chiếu bằng, nơi đường tròn mặt trên che đường tròn đáy, truy bắt Gần nhất tìm đường tròn đáy, còn AutoCAD tìm đường tròn mặt trên. Các dạng hiển thị mà [`VSCURRENT`](/docs/commands/vscurrent) còn thiếu ngoài Khung dây 2D, Ẩn nét khuất và Khái niệm.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#cylinder--cyl--es-cilindro--cil--pt-br-cilindro--cil--fr-cylindre--cyl--it-cilindro--cil--de-zylinder--zyl--ru-цилиндр--ци--pl-walec--wal--cs-válec--val--hu-henger--hen)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của CYLINDER trong CAD là gì?
+
+`CYL`. Gõ lệnh này rồi nhấn Enter hoặc Space, sau đó chỉ định tâm đáy, bán kính và chiều cao: `0,0`, `20` và `40` vẽ hình trụ của phiên minh họa.
+
+### Cách vẽ hình trụ nằm ngang trong CAD?
+
+Chọn `Axis` tại dòng nhắc chiều cao và chỉ định đầu kia của trục: với đáy tại `0,0,0`, điểm `60,0,0` đặt hình trụ dọc theo X.
+
+### Cách vẽ hình trụ rỗng hoặc ống tròn?
+
+Vẽ hai hình trụ cùng tâm, hình bên trong nhỏ hơn, rồi chạy [`SUBTRACT`](/docs/commands/subtract): chọn hình bên ngoài, Enter, hình bên trong, Enter.
+
+### Vì sao hình trụ trông như một đường tròn?
+
+Bạn đang nhìn nó từ trên xuống, ở hình chiếu bằng. Hãy xoay góc nhìn: một góc của ViewCube, `-VIEW` và `SEIso`, hoặc [`3DORBIT`](/docs/commands/3dorbit).
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh CONE (vẽ hình nón 3D) trong AutoCAD](/docs/commands/cone)
+- [Lệnh BOX (vẽ hình hộp 3D) trong AutoCAD](/docs/commands/box)
+- [Lệnh SUBTRACT (trừ khối) trong AutoCAD](/docs/commands/subtract)
+- [Lệnh EXTRUDE (đùn khối) trong AutoCAD](/docs/commands/extrude)

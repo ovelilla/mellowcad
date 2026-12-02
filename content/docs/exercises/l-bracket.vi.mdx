@@ -1,0 +1,52 @@
+---
+title: "Bài tập AutoCAD 2D: giá đỡ chữ L"
+metaTitle: "Bài tập AutoCAD 2D cơ bản: giá đỡ chữ L"
+description: "Vẽ giá đỡ chữ L trong AutoCAD bằng tọa độ tương đối: đường bao, bo góc, hai lỗ và kích thước song song, lời giải từng bước. Luyện tập miễn phí online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ giá đỡ này, theo milimét: dài 100, chân đế cao 20 và thân đứng rộng 30, cao 80, góc trong bo bán kính 10, một lỗ đường kính 8 ở chân đế và một lỗ đường kính 10 ở thân đứng, mỗi lỗ nằm giữa nhánh của nó. Đường bao là một lượt lệnh [`LINE`](/docs/commands/line), mỗi điểm gõ theo khoảng cách tính từ điểm trước, và các kích thước của nó đều bắt đầu từ góc dưới bên trái.
+
+- **Bài tập:** Cơ bản · Cơ khí · 2D
+- **Lệnh:** [`LINE`](/docs/commands/line), [`FILLET`](/docs/commands/fillet), [`CIRCLE`](/docs/commands/circle), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMBASELINE`](/docs/commands/dimbaseline), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=l-bracket), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/l-bracket" caption="Giá đỡ chữ L, 100 × 80, ghi kích thước từ góc dưới bên trái." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ đường bao [#outline]
+
+Trên lớp “Nét cơ bản”, lệnh [`LINE`](/docs/commands/line) từ `0,0`, rồi mỗi điểm là một bước tính từ điểm trước: `100,0`, `0,20`, `-70,0`, `0,60` và `-30,0`. `Close` vẽ cạnh cuối về điểm đầu và kết thúc lệnh.
+
+<Session name="exercises/l-bracket/outline" caption="1. Vẽ đường bao" />
+
+### 2. Bo góc trong [#fillet]
+
+Lệnh [`FILLET`](/docs/commands/fillet) (bo góc): chọn `Radius`, gõ `10`, rồi chọn hai đoạn thẳng gặp nhau ở góc trong, cạnh trên của chân đế và cạnh bên của thân đứng.
+
+<Session name="exercises/l-bracket/fillet" caption="2. Bo góc trong" />
+
+### 3. Vẽ các lỗ [#holes]
+
+Hai đường tròn bằng lệnh [`CIRCLE`](/docs/commands/circle), mỗi đường theo `Diameter` của nó: `8` tại `80,10`, ở chân đế, và `10` tại `15,65`, ở thân đứng.
+
+<Session name="exercises/l-bracket/holes" caption="3. Vẽ các lỗ" />
+
+### 4. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMLINEAR`](/docs/commands/dimlinear) từ `0,0` tới lỗ ở chân đế, `80,10`, đặt ở dưới: 80. Lệnh [`DIMBASELINE`](/docs/commands/dimbaseline) (ghi kích thước song song) tiếp tục từ cùng đường gióng thứ nhất: gõ đầu bên phải, `#100,0`, trong đó # tính từ gốc tọa độ, rồi Enter hai lần để kết thúc. Làm tương tự dọc cạnh trái, tới lỗ phía trên rồi tới đỉnh, `#0,80`. Lệnh [`DIMRADIUS`](/docs/commands/dimradius) cho góc bo và [`DIMDIAMETER`](/docs/commands/dimdiameter) cho từng lỗ là xong.
+
+<Session name="exercises/l-bracket/dimensions" caption="4. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: mặt bằng cầu thang](/docs/exercises/stairs): Cơ bản · Kiến trúc · 2D
+- [Bài tập AutoCAD 3D: tấm đế lắp](/docs/exercises/mounting-plate): Cơ bản · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange): Trung cấp · Cơ khí · 2D
+- [Bài tập AutoCAD](/docs/exercises)

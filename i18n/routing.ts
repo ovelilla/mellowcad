@@ -31,6 +31,7 @@ export const routing = defineRouting({
     "ko",
     "zh-CN",
     "zh-TW",
+    "vi",
   ],
   defaultLocale: "en",
   localePrefix: { mode: "as-needed", prefixes: PREFIXES },
@@ -94,6 +95,7 @@ export const DIRECTION: Readonly<Record<AppLocale, "ltr" | "rtl">> = {
   ko: "ltr",
   "zh-CN": "ltr",
   "zh-TW": "ltr",
+  vi: "ltr",
 }
 
 /**
@@ -117,6 +119,7 @@ export const LOCALE_STATUS: Readonly<Record<AppLocale, "live" | "draft">> = {
   ko: "live",
   "zh-CN": "live",
   "zh-TW": "live",
+  vi: "draft",
 }
 
 export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
@@ -128,7 +131,8 @@ export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
  * AutoCAD's, copied whole into the engine's catalog — a user of that AutoCAD
  * types its names, so a language that has one never goes live without it.
  * `global`: the global commands, for English, for a language Autodesk does
- * not ship (Arabic: docs/i18n/ar.md), and for one whose AutoCAD keeps the
+ * not ship (Arabic and Vietnamese: docs/i18n/ar.md, docs/i18n/vi.md), and
+ * for one whose AutoCAD keeps the
  * global names, aliases and keyword letters and words only its prompts
  * (Japanese, Korean and Chinese, until their prompts are copied:
  * docs/i18n/ja.md, docs/i18n/ko.md, docs/i18n/zh-CN.md, docs/i18n/zh-TW.md).
@@ -153,6 +157,7 @@ export const COMMAND_LANGUAGE: Readonly<
   ko: "global",
   "zh-CN": "global",
   "zh-TW": "global",
+  vi: "global",
 }
 
 /**
@@ -162,7 +167,10 @@ export const COMMAND_LANGUAGE: Readonly<
  * letters of Latin Extended-A (Polish ą ł ń ś ż, Czech č ě ř š ů ž, Hungarian ő ű): Inter
  * has them, but in one file of every such letter, 85 KB such a page would fetch by its
  * `unicode-range`; a face of the language's letters alone goes before Inter
- * instead (docs/i18n/pl.md, "Script and font"). `japanese`, `korean`,
+ * instead (docs/i18n/pl.md, "Script and font"). `vietnamese` is latin
+ * with Vietnamese's letters, a face of its own for the same reason: Inter's
+ * `latin-ext` holds ă đ ĩ ũ too and is checked first (docs/i18n/vi.md,
+ * "Script and font"). `japanese`, `korean`,
  * `simplified-chinese` and `traditional-chinese` take the system's faces,
  * never a web font
  * (docs/i18n/ja.md, "Script and font").
@@ -178,6 +186,7 @@ export const SCRIPT: Readonly<
     | "korean"
     | "simplified-chinese"
     | "traditional-chinese"
+    | "vietnamese"
   >
 > = {
   en: "latin",
@@ -195,6 +204,7 @@ export const SCRIPT: Readonly<
   ko: "korean",
   "zh-CN": "simplified-chinese",
   "zh-TW": "traditional-chinese",
+  vi: "vietnamese",
 }
 
 /**
@@ -241,6 +251,7 @@ export const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
   ko: "한국어",
   "zh-CN": "简体中文",
   "zh-TW": "繁體中文",
+  vi: "Tiếng Việt",
 }
 
 /** Open Graph wants language and territory. */
@@ -260,4 +271,5 @@ export const OG_LOCALE: Readonly<Record<AppLocale, string>> = {
   ko: "ko_KR",
   "zh-CN": "zh_CN",
   "zh-TW": "zh_TW",
+  vi: "vi_VN",
 }

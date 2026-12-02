@@ -1,0 +1,80 @@
+---
+title: "Lệnh XLINE (đường dựng hình) trong AutoCAD"
+metaTitle: "Lệnh XLINE (XL) vẽ đường thẳng vô hạn CAD"
+description: "Lệnh XLINE (XL) vẽ đường dựng hình dài vô hạn: qua hai điểm, nằm ngang, thẳng đứng, theo góc, phân giác hoặc song song. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của XLINE trong CAD là gì?","answer":"XL, rồi Enter hoặc Space. Thanh Ribbon của AutoCAD gọi nó là Construction Line, trong phần mở rộng của nhóm Draw; ở đây nó là Đường dựng hình, trong các công cụ của nhóm Vẽ, cạnh Tia."},{"question":"Cách vẽ đường dựng hình nằm ngang hoặc thẳng đứng?","answer":"Chạy XLINE, gõ H cho Hor hoặc V cho Ver, rồi chọn các điểm mà đường đi qua. Nằm ngang và thẳng đứng là theo UCS hiện hành."},{"question":"Cách cắt đường dựng hình?","answer":"Bằng TRIM như với bất kỳ đoạn thẳng nào: cắt một phía, đường xline thành một tia; cắt cả hai phía, thành một đoạn thẳng. Với BREAK cũng vậy."},{"question":"Vì sao ZOOM Extents bỏ qua các đường dựng hình?","answer":"Đường xline không có phạm vi: nó chạy vô hạn về cả hai phía. AutoCAD bỏ xline và tia ra khỏi phạm vi của bản vẽ, MellowCAD cũng vậy."},{"question":"XLINE và RAY khác nhau thế nào?","answer":"Đường xline chạy vô hạn về cả hai phía; một RAY bắt đầu từ một điểm và chỉ chạy về một phía."}]
+---
+
+Lệnh XLINE vẽ đường dựng hình (construction line): đường thẳng dài vô hạn, chạy ngang qua toàn bộ vùng nhìn dù bạn di chuyển hay thu phóng bao xa, để bố trí bản vẽ trước khi vẽ các đường thật. Chọn một điểm, rồi một điểm đi qua: đường xline đi qua cả hai, và mỗi điểm tiếp theo tạo thêm một đường khác qua điểm thứ nhất, cho đến khi Enter kết thúc lệnh. Một điểm đi qua trùng với điểm thứ nhất bị từ chối với `*Invalid*`. Mỗi đường xline nằm trên lớp hiện hành với màu, kiểu đường và độ dày nét hiện hành.
+
+Đường xline không có đầu mút: thu phóng về phạm vi của bản vẽ thì nó bị bỏ ra ngoài, như trong AutoCAD. Truy bắt Trung điểm tìm thấy điểm mà nó được vẽ đi qua, Gần nhất, Vuông góc và Giao điểm hoạt động dọc theo nó, và [`TRIM`](/docs/commands/trim) hoặc [`BREAK`](/docs/commands/break) biến nó thành một tia, hoặc hai tia, đó là cách đường dựng hình trở thành đường của bản vẽ. [`RAY`](/docs/commands/ray) vẽ một nửa của nó, bắt đầu từ một điểm.
+
+- **Lệnh:** `XLINE`
+- **Lệnh tắt:** `XL`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `XL` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="xline" caption="Các đường dựng hình qua một điểm, một đường nằm ngang, và đường phân giác của góc giữa hai đoạn thẳng, mỗi đường chạy ngang qua toàn bộ vùng nhìn." />
+
+## Các lựa chọn [#options]
+
+### `Hor` (`H`) [#hor]
+
+Các đường xline nằm ngang, theo trục X của UCS, mỗi đường qua một điểm bạn cho, cho đến khi nhấn Enter.
+
+### `Ver` (`V`) [#ver]
+
+Các đường xline thẳng đứng, theo trục Y của UCS, mỗi đường qua một điểm bạn cho.
+
+### `Ang` (`A`) [#ang]
+
+Các đường xline theo một góc: nhập góc, hoặc cho hai điểm, rồi các điểm đi qua. Enter ở dòng nhắc góc lấy 0. `Reference` đo góc từ một đối tượng thẳng bạn chọn, một đoạn thẳng, một xline hoặc một tia, ngược chiều kim đồng hồ: mọi thứ khác bị từ chối với `No usable object selected`.
+
+### `Bisect` (`B`) [#bisect]
+
+Đường xline chia đôi một góc: cho đỉnh góc, một điểm trên cạnh thứ nhất, rồi một điểm trên cạnh thứ hai, và đường phân giác đi qua đỉnh. Mỗi điểm tiếp theo trên cạnh thứ hai tạo thêm một đường phân giác khác với cùng cạnh thứ nhất.
+
+### `Offset` (`O`) [#offset]
+
+Các đường xline song song với một đối tượng thẳng, một đoạn thẳng, một xline hoặc một tia: cho khoảng cách, chọn đối tượng và chọn phía, lặp lại cho đến khi nhấn Enter. `Through` cho mỗi đường đi qua một điểm bạn cho thay vào đó. Khoảng cách là khoảng cách mà [`OFFSET`](/docs/commands/offset) ghi nhớ, và là khoảng cách nó đề xuất lần sau.
+
+## Những gì chưa làm được [#missing]
+
+LENGTHEN và JOIN trên đường dựng hình chưa được đối chiếu với AutoCAD, các menu grip của nó cũng vậy.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#xline--xl--es-lineax--xl--pt-br-linhainf--linf--fr-droite--do--it-xlinea--xl--de-klinie--kl--ru-прямая--пр--pl-prosta--prt--cs-přímka--pk--hu-szvonal--sv)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của XLINE trong CAD là gì?
+
+`XL`, rồi Enter hoặc Space. Thanh Ribbon của AutoCAD gọi nó là Construction Line, trong phần mở rộng của nhóm Draw; ở đây nó là Đường dựng hình, trong các công cụ của nhóm Vẽ, cạnh Tia.
+
+### Cách vẽ đường dựng hình nằm ngang hoặc thẳng đứng?
+
+Chạy XLINE, gõ `H` cho Hor hoặc `V` cho Ver, rồi chọn các điểm mà đường đi qua. Nằm ngang và thẳng đứng là theo UCS hiện hành.
+
+### Cách cắt đường dựng hình?
+
+Bằng [`TRIM`](/docs/commands/trim) như với bất kỳ đoạn thẳng nào: cắt một phía, đường xline thành một tia; cắt cả hai phía, thành một đoạn thẳng. Với [`BREAK`](/docs/commands/break) cũng vậy.
+
+### Vì sao ZOOM Extents bỏ qua các đường dựng hình?
+
+Đường xline không có phạm vi: nó chạy vô hạn về cả hai phía. AutoCAD bỏ xline và tia ra khỏi phạm vi của bản vẽ, MellowCAD cũng vậy.
+
+### XLINE và RAY khác nhau thế nào?
+
+Đường xline chạy vô hạn về cả hai phía; một [`RAY`](/docs/commands/ray) bắt đầu từ một điểm và chỉ chạy về một phía.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh RAY (tia) trong AutoCAD](/docs/commands/ray)
+- [Lệnh LINE (vẽ đường thẳng) trong AutoCAD](/docs/commands/line)
+- [Lệnh OFFSET (sao chép song song) trong AutoCAD](/docs/commands/offset)
+- [Lệnh TRIM (cắt xén) trong AutoCAD](/docs/commands/trim)

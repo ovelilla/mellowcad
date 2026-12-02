@@ -1,0 +1,67 @@
+---
+title: "Lệnh DIMALIGNED (kích thước xiên) trong AutoCAD"
+metaTitle: "Lệnh DIMALIGNED (DAL) ghi kích thước xiên"
+description: "Cách lệnh DIMALIGNED (DAL) ghi kích thước cạnh xiên, từng dòng nhắc: hai gốc hoặc một đối tượng, rồi đường kích thước song song. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của DIMALIGNED trong CAD là gì?","answer":"DAL, hoặc DIMALI, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _DIMALIGNED trong AutoCAD ở mọi ngôn ngữ."},{"question":"DIMLINEAR và DIMALIGNED khác nhau thế nào?","answer":"Trên một cạnh xiên, DIMLINEAR cho chiều rộng hoặc chiều cao của cạnh, vì đường kích thước của nó nằm ngang hoặc thẳng đứng; DIMALIGNED cho chiều dài của cạnh, với đường kích thước song song với cạnh. Trên một cạnh dọc theo X hoặc Y, cả hai cho cùng một số."},{"question":"Cách ghi kích thước đường xiên trong CAD?","answer":"Dùng DIMALIGNED: nhấn Enter tại dòng nhắc đầu tiên, chọn đường đó và đặt kích thước ở phía bạn muốn. Hoặc chọn hai đầu của nó, với truy bắt Điểm cuối để các gốc chính xác."},{"question":"Cách sửa số kích thước (dim) thành chữ tùy ý?","answer":"Chọn Text trước khi đặt kích thước và gõ chữ: <> thay cho giá trị đo, nên “<> mm” ghi giá trị đo kèm đơn vị theo sau, và Enter khi chưa gõ gì chỉ giữ giá trị đo. Sau khi đặt, hàng “Văn bản thay thế” trong bảng Thuộc tính thay đổi nó."}]
+---
+
+Lệnh DIMALIGNED (ghi kích thước xiên) đo khoảng cách thực giữa hai điểm: đường kích thước chạy song song với đường đi qua chúng, ở bất kỳ góc nào, còn [`DIMLINEAR`](/docs/commands/dimlinear) chỉ đo theo X hoặc Y. Các dòng nhắc giống của [`DIMLINEAR`](/docs/commands/dimlinear): gốc đường gióng thứ nhất và thứ hai, hoặc Enter rồi chọn một đoạn thẳng, cung tròn hay phân đoạn đa tuyến để lấy hai đầu của nó, sau đó vị trí đường kích thước, ở phía nào cũng được. Chọn một đường tròn thì được đường kính đi qua điểm đã chọn. Dòng lệnh báo giá trị đo, và lệnh kết thúc.
+
+- **Lệnh:** `DIMALIGNED`
+- **Lệnh tắt:** `DIMALI`, `DAL`
+- **Nhóm:** [Chú thích](/docs/commands#annotate)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `DAL` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="dimaligned" caption="Cạnh xiên của một tam giác được ghi kích thước theo chiều dài: hai đầu của cạnh, rồi vị trí đường kích thước." />
+
+## Các lựa chọn [#options]
+
+### `Text` (`T`) [#text]
+
+Hỏi chữ sẽ ghi thay cho giá trị đo, giá trị này được đề xuất làm mặc định: Enter giữ giá trị đo. Trong chữ bạn gõ, `<>` thay cho giá trị đo.
+
+### `Angle` (`A`) [#angle]
+
+Hỏi góc của chữ, chữ khi đó được vẽ theo góc này thay vì dọc theo đường kích thước. 0 đưa chữ về lại dọc theo đường.
+
+## Những gì chưa làm được [#missing]
+
+Mtext: chữ kích thước chỉ có một dòng, đặt bằng `Text` tại dòng lệnh, không bao giờ trong trình soạn thảo văn bản. Với góc đặt bằng `Angle`, AutoCAD đặt chữ vào giữa đường kích thước; ở đây chữ vẫn nằm phía trên, như khi không có góc. Kích thước không liên kết: nó không đi theo đối tượng mà nó đo.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimaligned--dal--es-acoalineada--acoali--pt-br-cotaalin--coa--dimali--fr-cotali--cota--it-dimallineata--dal--de-bemausg--bma--ru-рзмпарал--рпа--pl-wymnormalny--wn--wymno--cs-kótysrovnej--kso--kotyso--hu-méretilleszt--mil--mill)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của DIMALIGNED trong CAD là gì?
+
+`DAL`, hoặc `DIMALI`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_DIMALIGNED` trong AutoCAD ở mọi ngôn ngữ.
+
+### DIMLINEAR và DIMALIGNED khác nhau thế nào?
+
+Trên một cạnh xiên, [`DIMLINEAR`](/docs/commands/dimlinear) cho chiều rộng hoặc chiều cao của cạnh, vì đường kích thước của nó nằm ngang hoặc thẳng đứng; DIMALIGNED cho chiều dài của cạnh, với đường kích thước song song với cạnh. Trên một cạnh dọc theo X hoặc Y, cả hai cho cùng một số.
+
+### Cách ghi kích thước đường xiên trong CAD?
+
+Dùng DIMALIGNED: nhấn Enter tại dòng nhắc đầu tiên, chọn đường đó và đặt kích thước ở phía bạn muốn. Hoặc chọn hai đầu của nó, với truy bắt Điểm cuối để các gốc chính xác.
+
+### Cách sửa số kích thước (dim) thành chữ tùy ý?
+
+Chọn `Text` trước khi đặt kích thước và gõ chữ: `<>` thay cho giá trị đo, nên `<> mm` ghi giá trị đo kèm đơn vị theo sau, và Enter khi chưa gõ gì chỉ giữ giá trị đo. Sau khi đặt, hàng “Văn bản thay thế” trong bảng Thuộc tính thay đổi nó.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: thửa đất](/docs/exercises/plot-of-land)
+- [Bài tập AutoCAD hình chiếu trục đo: khối bậc](/docs/exercises/isometric-block)
+
+## Lệnh liên quan [#related]
+
+- [Ghi kích thước trong AutoCAD: lệnh DIMLINEAR](/docs/commands/dimlinear)
+- [Lệnh DIMANGULAR (kích thước góc) trong AutoCAD](/docs/commands/dimangular)
+- [Lệnh DIMCONTINUE (kích thước nối tiếp) trong AutoCAD](/docs/commands/dimcontinue)
+- [Lệnh DIMSTYLE (kiểu kích thước) trong AutoCAD](/docs/commands/dimstyle)

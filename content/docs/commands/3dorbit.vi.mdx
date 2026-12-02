@@ -1,0 +1,54 @@
+---
+title: "Lệnh 3DORBIT (quay quanh 3D) trong AutoCAD"
+metaTitle: "Lệnh 3DORBIT (3DO) xoay góc nhìn 3D trong CAD"
+description: "Lệnh 3DORBIT (3DO, ORBIT) trong AutoCAD xoay góc nhìn khi bạn kéo chuột: cách thoát, quay quanh bằng Shift và nút cuộn, trở về mặt bằng. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt xoay 3D trong CAD là gì?","answer":"3DO hoặc ORBIT, rồi Enter hoặc Space. Không cần gõ gì: giữ Shift và nút cuộn chuột rồi kéo."},{"question":"Làm sao xoay góc nhìn 3D bằng chuột?","answer":"Giữ Shift, nhấn nút cuộn chuột và kéo: kéo ngang để xoay mô hình, kéo lên xuống để nhìn nó từ cao hơn hoặc thấp hơn. Thả ra là bạn trở lại lệnh đang dùng."},{"question":"Làm sao thoát lệnh 3DORBIT?","answer":"Nhấn Enter hoặc Escape. Góc nhìn giữ nguyên ở chỗ bạn để lại."},{"question":"Làm sao trở về góc nhìn mặt bằng sau khi xoay 3D?","answer":"Chạy PLAN và nhấn Enter, hoặc -VIEW và Top, hoặc nhấp vào mặt trên của ViewCube. ZOOM Previous lùi lại từng lần kéo một."}]
+---
+
+3DORBIT xoay góc nhìn quanh bản vẽ khi bạn kéo chuột; không có gì trong bản vẽ di chuyển hay thay đổi. Kéo ngang quay camera quanh trục Z của hệ tọa độ thế giới, kéo lên xuống nâng hoặc hạ camera, quanh phần giữa của bản vẽ nằm dưới tâm màn hình, theo phép chiếu song song. Lệnh bắt đầu bằng việc cho biết cách thoát: trong khi lệnh chạy bạn chỉ có thể quay quanh, và Enter hoặc Escape kết thúc lệnh, dù đã kéo hay chưa.
+
+Giữ Shift và nút cuộn chuột sẽ quay quanh từ bất kỳ đâu, kể cả bên trong một lệnh khác, và nút Quay quanh 3D trên thanh điều hướng cũng chạy lệnh này. Gõ kèm dấu nháy đơn, `'3DORBIT`, lệnh chạy được bên trong một lệnh khác, và lệnh đó tiếp tục sau nó. Mỗi lần kéo là một bước cho `Previous` của [`ZOOM`](/docs/commands/zoom), và cả lần chạy là một bước hoàn tác, nên `U` đưa góc nhìn trở lại. Để thấy các khối rắn là khối rắn, không phải khung dây, hãy dùng [`VSCURRENT`](/docs/commands/vscurrent); 3D của MellowCAD chỉ có khối rắn, và vẫn còn một phần.
+
+- **Lệnh:** `3DORBIT`
+- **Lệnh tắt:** `3DO`, `ORBIT`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `3DO` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="3dorbit" caption="Một hình hộp nhìn từ mặt bằng: 3DORBIT, kéo ngang và xuống, rồi Enter, và hình hộp được nhìn từ phía trên góc trước của nó." />
+
+## Những gì chưa làm được [#missing]
+
+Menu chuột phải, với các phép chiếu, dạng hiển thị và các chế độ điều hướng khác. Quay quanh chỉ các đối tượng đã chọn. Phối cảnh. 3DFORBIT, 3DCORBIT và phần còn lại của điều hướng 3D trong AutoCAD.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#3dorbit--3do--orbit--es-3dorbita--3do--orbit--pt-br-orbita3d--o3d--fr-orbite3d--3o--it-3dorbita--3do--orbit--de-3dorbit--ru-3dорбита--3о--орбита--3-орбита--pl-3dorbita--3do--or--cs-3dorbit--3do--orbit--hu-3dkeringés--3dk--3do--kering)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt xoay 3D trong CAD là gì?
+
+`3DO` hoặc `ORBIT`, rồi Enter hoặc Space. Không cần gõ gì: giữ Shift và nút cuộn chuột rồi kéo.
+
+### Làm sao xoay góc nhìn 3D bằng chuột?
+
+Giữ Shift, nhấn nút cuộn chuột và kéo: kéo ngang để xoay mô hình, kéo lên xuống để nhìn nó từ cao hơn hoặc thấp hơn. Thả ra là bạn trở lại lệnh đang dùng.
+
+### Làm sao thoát lệnh 3DORBIT?
+
+Nhấn Enter hoặc Escape. Góc nhìn giữ nguyên ở chỗ bạn để lại.
+
+### Làm sao trở về góc nhìn mặt bằng sau khi xoay 3D?
+
+Chạy [`PLAN`](/docs/commands/plan) và nhấn Enter, hoặc `-VIEW` và `Top`, hoặc nhấp vào mặt trên của ViewCube. [`ZOOM`](/docs/commands/zoom) `Previous` lùi lại từng lần kéo một.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh VSCURRENT (dạng hiển thị) trong AutoCAD](/docs/commands/vscurrent)
+- [Lệnh VIEW (góc nhìn) trong AutoCAD](/docs/commands/view)
+- [Lệnh PLAN (góc nhìn mặt bằng) trong AutoCAD](/docs/commands/plan)
+- [Lệnh ZOOM (thu phóng) trong AutoCAD](/docs/commands/zoom)

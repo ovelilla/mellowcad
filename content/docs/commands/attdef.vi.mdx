@@ -1,0 +1,85 @@
+---
+title: "Lệnh ATTDEF (định nghĩa thuộc tính) trong AutoCAD"
+metaTitle: "Lệnh ATTDEF (ATT) tạo thuộc tính khối trong CAD"
+description: "Lệnh ATTDEF (ATT) trong AutoCAD định nghĩa thuộc tính khối: các chế độ, nhãn, câu nhắc và giá trị mặc định, rồi vị trí văn bản. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của ATTDEF trong CAD là gì?","answer":"ATT, rồi Enter hoặc Space; DDATTDEF cũng được. -ATT là -ATTDEF, dạng dòng lệnh, mà ở đây ATTDEF cũng chạy. _ATTDEF dùng được trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách tạo khối có thuộc tính trong CAD?","answer":"Vẽ ký hiệu, rồi chạy ATTDEF cho mỗi thuộc tính và đặt văn bản của nó ở chỗ giá trị cần hiện. Chạy BLOCK, chọn điểm cơ sở và chọn ký hiệu cùng các thuộc tính, theo thứ tự mà INSERT cần hỏi. Sau đó mỗi lần INSERT khối sẽ hỏi một giá trị cho mỗi thuộc tính, đề xuất giá trị mặc định của nó."},{"question":"Nhãn, câu nhắc và giá trị mặc định khác nhau thế nào?","answer":"Nhãn đặt tên cho thuộc tính, như một mã định danh: đó là thứ định nghĩa hiện ra, và là tên ô mà EATTEDIT ghi. Câu nhắc là câu hỏi INSERT đặt ra để lấy giá trị. Giá trị mặc định là giá trị được đề xuất, mà Enter chấp nhận."},{"question":"Cách sửa định nghĩa thuộc tính trong CAD?","answer":"Nhấp đúp vào nó trước khi đưa vào khối: TEXTEDIT mở nhãn, câu nhắc và giá trị mặc định của nó. Khi đã ở trong khối, giá trị của từng tham chiếu được sửa bằng ATTEDIT hoặc EATTEDIT."}]
+---
+
+ATTDEF định nghĩa một thuộc tính khối: một nhãn, một câu nhắc và một giá trị mặc định, đặt trong bản vẽ thành một dòng văn bản. Chọn nó cùng các đối tượng khác khi bạn tạo khối bằng [`BLOCK`](/docs/commands/block), và mỗi tham chiếu đến khối đó giữ một giá trị riêng cho thuộc tính: số hiệu cửa, mã chi tiết, tên phòng. Cho đến lúc đó, định nghĩa hiện nhãn của nó.
+
+ATTDEF của AutoCAD mở hộp thoại Attribute Definition, mà MellowCAD không có: ở đây ATTDEF hỏi tại dòng lệnh những gì `-ATTDEF` hỏi, như bản console của AutoCAD. Lệnh cho biết các chế độ hiện hành và hỏi chế độ cần đổi, cho đến khi Enter đi tiếp. Rồi đến nhãn: không có khoảng trắng, vì khoảng trắng kết thúc nó, và chữ thường được đổi thành chữ in hoa; chỉ nhấn Enter sẽ báo `Tag cannot be null`. Rồi đến câu nhắc mà [`INSERT`](/docs/commands/insert) sẽ dùng để hỏi giá trị, Enter lấy nhãn, và giá trị mặc định. Cuối cùng là vị trí của văn bản, với các câu hỏi của [`TEXT`](/docs/commands/text): điểm bắt đầu, chiều cao và góc xoay. Chiều cao và cách căn lề là của TEXT, dùng chung theo cả hai chiều. Enter tại điểm bắt đầu đặt định nghĩa xuống một dòng dưới định nghĩa vừa tạo, với chiều cao, góc xoay, kiểu chữ và cách căn lề của nó, nên các thuộc tính của một khối xếp dòng này dưới dòng kia.
+
+- **Lệnh:** `ATTDEF`
+- **Lệnh tắt:** `ATT`, `DDATTDEF`
+- **Nhóm:** [Tổ chức](/docs/commands#organize)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `ATT` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="attdef" caption="Ký hiệu cửa: thuộc tính NUM căn giữa trong một đường tròn, câu nhắc là chính nhãn và giá trị mặc định là 1, sẵn sàng đưa vào một khối." />
+
+## Các lựa chọn [#options]
+
+### `Invisible` (`I`) [#invisible]
+
+Giá trị không hiện trên các tham chiếu, cho đến khi [`ATTDISP`](/docs/commands/attdisp) bật nó. Mỗi chế độ là một công tắc: chọn nó sẽ đổi giữa `Y` và `N`, ghi lại các chế độ và hỏi thêm một lần. Các chế độ được giữ cho lần ATTDEF tiếp theo.
+
+### `Constant` (`C`) [#constant]
+
+Mọi tham chiếu giữ cùng một giá trị, mà ATTDEF hỏi thay cho câu nhắc và giá trị mặc định; INSERT không bao giờ hỏi giá trị đó.
+
+### `Verify` (`V`) [#verify]
+
+INSERT hỏi giá trị lần thứ hai để kiểm tra, sau khi đã hỏi mỗi giá trị một lần.
+
+### `Preset` (`P`) [#preset]
+
+INSERT không hỏi giá trị: mỗi tham chiếu lấy giá trị mặc định.
+
+### `Lock position` (`L`) [#lock-position]
+
+Bật từ đầu: thuộc tính nằm yên ở chỗ khối đặt nó.
+
+### `Justify` (`J`) [#justify]
+
+Hỏi văn bản được căn theo điểm của nó thế nào, như TEXT: `Left`, `Center`, `Right`, `Middle`, hoặc một trong chín điểm theo trên, giữa và dưới, trái, giữa và phải. Dòng nhắc điểm bắt đầu khi đó hỏi điểm mà cách căn lề chỉ định: giữa chính giữa căn giá trị vào giữa một ký hiệu.
+
+### `Style` (`S`) [#style]
+
+Hỏi kiểu chữ cần dùng, kiểu này trở thành kiểu hiện hành; `?` liệt kê các kiểu chữ của bản vẽ.
+
+## Những gì chưa làm được [#missing]
+
+Hộp thoại Attribute Definition: ATTDEF hỏi tại dòng lệnh. Các chế độ Annotative và Multiple lines, mà AutoCAD 2027 liệt kê sau Lock position, và các dòng của thuộc tính nhiều dòng. Field, các cách căn lề Align và Fit, và `?` của Style hỏi liệt kê những kiểu chữ nào.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attdef--att--ddattdef---attdef---att--es-atrdef--at---atrdef---at--pt-br-defatrib--da--defatr--defatribd---defatrib---da---defatr--fr-attdef--at--ddattdef---attdef---at--it-defatt--de--ddattdef---defatt---de--de-attdef--ad--ddattdef---attdef---att--ru-атопр--ат--диалатоп---атопр---ат--pl-atrdef--atr--odatrdef---atrdef--cs-atrdef--at--ddattdef--diatrdef---atrdef---at--hu-attdef--att--dpattdef---attdef---att)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của ATTDEF trong CAD là gì?
+
+`ATT`, rồi Enter hoặc Space; `DDATTDEF` cũng được. `-ATT` là `-ATTDEF`, dạng dòng lệnh, mà ở đây ATTDEF cũng chạy. `_ATTDEF` dùng được trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách tạo khối có thuộc tính trong CAD?
+
+Vẽ ký hiệu, rồi chạy ATTDEF cho mỗi thuộc tính và đặt văn bản của nó ở chỗ giá trị cần hiện. Chạy [`BLOCK`](/docs/commands/block), chọn điểm cơ sở và chọn ký hiệu cùng các thuộc tính, theo thứ tự mà INSERT cần hỏi. Sau đó mỗi lần [`INSERT`](/docs/commands/insert) khối sẽ hỏi một giá trị cho mỗi thuộc tính, đề xuất giá trị mặc định của nó.
+
+### Nhãn, câu nhắc và giá trị mặc định khác nhau thế nào?
+
+Nhãn đặt tên cho thuộc tính, như một mã định danh: đó là thứ định nghĩa hiện ra, và là tên ô mà [`EATTEDIT`](/docs/commands/eattedit) ghi. Câu nhắc là câu hỏi INSERT đặt ra để lấy giá trị. Giá trị mặc định là giá trị được đề xuất, mà Enter chấp nhận.
+
+### Cách sửa định nghĩa thuộc tính trong CAD?
+
+Nhấp đúp vào nó trước khi đưa vào khối: [`TEXTEDIT`](/docs/commands/textedit) mở nhãn, câu nhắc và giá trị mặc định của nó. Khi đã ở trong khối, giá trị của từng tham chiếu được sửa bằng [`ATTEDIT`](/docs/commands/attedit) hoặc [`EATTEDIT`](/docs/commands/eattedit).
+
+## Lệnh liên quan [#related]
+
+- [Lệnh BLOCK (tạo khối) trong AutoCAD](/docs/commands/block)
+- [Lệnh INSERT (chèn khối) trong AutoCAD](/docs/commands/insert)
+- [Lệnh ATTEDIT (sửa thuộc tính khối) trong AutoCAD](/docs/commands/attedit)
+- [Lệnh ATTDISP (hiện thuộc tính khối) trong AutoCAD](/docs/commands/attdisp)
+- [Lệnh EATTEDIT (sửa thuộc tính khối) trong AutoCAD](/docs/commands/eattedit)

@@ -1,0 +1,58 @@
+---
+title: "Bài tập AutoCAD 2D: mặt bích"
+metaTitle: "Bài tập AutoCAD cơ khí: mặt bích có rãnh then"
+description: "Vẽ mặt bích trong AutoCAD: lỗ trục có rãnh then cắt vào, tám lỗ sắp theo dãy tròn, đường tâm và đường kính, lời giải từng bước. Miễn phí, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ mặt bích này, theo milimét: đường kính 140, một lỗ trục đường kính 60 có rãnh then rộng 16 với đỉnh rãnh cách tâm 36, tám lỗ đường kính 14 trên đường tròn tâm lỗ đường kính 110, và các đường tâm. Rãnh then là một hình chữ nhật được cắt vào lỗ trục; các lỗ là một đường tròn và một dãy tròn.
+
+- **Bài tập:** Trung cấp · Cơ khí · 2D
+- **Lệnh:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`TRIM`](/docs/commands/trim), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`LINE`](/docs/commands/line), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=flange), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/flange" caption="Mặt bích đường kính 140, với rãnh then, tám lỗ và các kích thước đường kính." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ các đường tròn [#circles]
+
+Trên lớp “Nét cơ bản”, hai đường tròn tại `0,0`, mỗi đường theo `Diameter` của nó: `140` và `60`.
+
+<Session name="exercises/flange/circles" caption="1. Vẽ các đường tròn" />
+
+### 2. Cắt rãnh then [#keyway]
+
+Lệnh [`RECTANG`](/docs/commands/rectang) từ `-8,20` tới `16,16` tính tiếp từ đó: nó cắt ngang lỗ trục. Lệnh [`TRIM`](/docs/commands/trim) (cắt xén) cắt một đối tượng tại chỗ các đối tượng khác cắt qua nó: chọn cung của lỗ trục nằm giữa hai cạnh của hình chữ nhật, rồi cạnh dưới của hình chữ nhật, phần nằm trong lỗ trục. Phần còn lại là rãnh then, với hai cạnh bên và đỉnh của nó.
+
+<Session name="exercises/flange/keyway" caption="2. Cắt rãnh then" />
+
+### 3. Tạo dãy lỗ [#holes]
+
+Một lỗ trên đường tròn tâm lỗ: một đường tròn tại `55<22.5`, cách gốc 55 ở góc 22.5°, với `Diameter` bằng `14`. Lệnh [`ARRAYPOLAR`](/docs/commands/arraypolar) (sao chép dãy tròn): chọn nó, nhấn Enter và cho tâm, `0,0`; `ASsociative` và `No` để lại tám đường tròn rời nhau, mà kích thước có thể chọn được, và `Items`, `8`, rải chúng quanh trọn đường tròn. Rồi trên lớp “Đường tâm”, vẽ đường tròn tâm lỗ tại `0,0`, đường kính `110`.
+
+<Session name="exercises/flange/holes" caption="3. Tạo dãy lỗ" />
+
+### 4. Vẽ các đường tâm [#centreLines]
+
+Vẫn trên lớp “Đường tâm”, hai đoạn thẳng bằng [`LINE`](/docs/commands/line) qua tâm, dài 156: từ `-78,0`, `156,0` theo chiều ngang; từ `0,-78`, `0,156` hướng lên.
+
+<Session name="exercises/flange/centreLines" caption="4. Vẽ các đường tâm" />
+
+### 5. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMDIAMETER`](/docs/commands/dimdiameter) cho lỗ trục, một lỗ, đường tròn tâm lỗ và đường bao, mỗi lần chọn ở chỗ chưa có kích thước nào cắt qua, rồi [`DIMLINEAR`](/docs/commands/dimlinear) ngang qua đỉnh rãnh then: 16.
+
+<Session name="exercises/flange/dimensions" caption="5. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 2D: bàn tròn và ghế](/docs/exercises/round-table): Trung cấp · Kiến trúc · 2D
+- [Bài tập AutoCAD 2D: thửa đất](/docs/exercises/plot-of-land): Trung cấp · Xây dựng · 2D
+- [Bài tập AutoCAD 2D: trục bậc](/docs/exercises/shaft): Trung cấp · Cơ khí · 2D
+- [Bài tập AutoCAD](/docs/exercises)

@@ -1,0 +1,67 @@
+---
+title: "Lệnh ARRAY (sao chép dãy) trong AutoCAD"
+metaTitle: "Lệnh ARRAY (AR) sao chép dãy trong CAD"
+description: "Lệnh ARRAY (AR) trong AutoCAD theo từng dòng nhắc: dãy chữ nhật, dãy tròn và dãy theo đường dẫn, hiệu chỉnh trực tiếp trước khi tạo. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt sao chép dãy trong CAD là gì?","answer":"AR, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _ARRAY trong AutoCAD ở bất kỳ ngôn ngữ nào. ARRAYRECT, ARRAYPOLAR và ARRAYPATH không có lệnh tắt, và khi gõ đầy đủ chúng bỏ qua câu hỏi về loại dãy."},{"question":"Cách sao chép dãy tròn trong CAD?","answer":"Chọn POlar, hoặc chạy ARRAYPOLAR, và chọn điểm tâm: nhóm đã chọn được sao chép quanh tâm, ban đầu 6 phần tử. Đổi số lượng bằng Items, và đặt góc chúng trải ra bằng Fill."},{"question":"Cách phá vỡ một dãy trong CAD?","answer":"Chọn dãy và chạy EXPLODE: dãy trở thành các đối tượng của các phần tử, mỗi đối tượng trên lớp riêng của nó. Để có bản sao rời ngay từ đầu, trả lời No cho ASsociative trước khi nhấn Enter."},{"question":"Làm sao sửa một dãy sau khi đã tạo?","answer":"Chọn dãy. Các grip của nó thay đổi nó: hình vuông ở điểm cơ sở di chuyển dãy, các mũi tên đặt số lượng và khoảng cách, và một số gõ vào khi một mũi tên số lượng đang được kích hoạt là số lượng. Bảng Thuộc tính liệt kê số cột, số hàng và khoảng cách, hoặc số phần tử và các góc, để gõ lại. ARRAYEDIT chưa có."}]
+---
+
+ARRAY sao chép một nhóm đối tượng đã chọn theo một mẫu: theo cột và hàng, quanh một tâm, hoặc dọc một đường dẫn. Lệnh hỏi các đối tượng, rồi loại dãy, Enter chọn dãy chữ nhật, và chuyển nhóm đã chọn cho [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) hoặc [`ARRAYPATH`](/docs/commands/arraypath), các lệnh này tiếp tục mà không hỏi lại đối tượng. Mỗi lệnh hiện dãy ngay lập tức và hiệu chỉnh nó trực tiếp, qua các lựa chọn và grip của nó, cho đến khi Enter tạo dãy: một đối tượng dãy, hoặc các bản sao rời nếu bạn chọn không liên kết. Cả lần chạy là một bước hoàn tác, và Enter tại dòng lệnh lặp lại ARRAY.
+
+- **Lệnh:** `ARRAY`
+- **Lệnh tắt:** `AR`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `AR` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="array" caption="Một hình vuông và đường tròn của nó được sao chép dãy theo mặc định: Enter cho dãy chữ nhật, 4 cột và 3 hàng." />
+
+## Các lựa chọn [#options]
+
+### `Rectangular` (`R`) [#rectangular]
+
+Cột và hàng, và các tầng xếp chồng theo Z nếu bạn muốn: [`ARRAYRECT`](/docs/commands/arrayrect). Lệnh bắt đầu với 4 cột và 3 hàng, cách nhau một lần rưỡi kích thước của nhóm đã chọn.
+
+### `PAth` (`PA`) [#path]
+
+Dọc theo một đoạn thẳng, cung tròn, đường tròn hoặc đa tuyến: [`ARRAYPATH`](/docs/commands/arraypath). Lệnh hỏi đường dẫn, rồi đặt các phần tử dọc theo nó, mỗi phần tử xoay theo hướng của đường dẫn.
+
+### `POlar` (`PO`) [#polar]
+
+Quanh một điểm tâm: [`ARRAYPOLAR`](/docs/commands/arraypolar). Lệnh hỏi tâm và bắt đầu với 6 phần tử trên một vòng đầy đủ.
+
+## Những gì chưa làm được [#missing]
+
+Loại được đề xuất luôn là Rectangular: ARRAYTYPE, biến đặt mặc định của AutoCAD, không được đọc.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#array--ar--es-matriz--ma--pt-br-matriz--ma--fr-reseau--re--it-serie--sr--de-reihe--rh--ru-массив--мс--pl-szyk--sz--cs-pole--po--hu-kioszt--ki)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt sao chép dãy trong CAD là gì?
+
+`AR`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_ARRAY` trong AutoCAD ở bất kỳ ngôn ngữ nào. [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) và [`ARRAYPATH`](/docs/commands/arraypath) không có lệnh tắt, và khi gõ đầy đủ chúng bỏ qua câu hỏi về loại dãy.
+
+### Cách sao chép dãy tròn trong CAD?
+
+Chọn `POlar`, hoặc chạy [`ARRAYPOLAR`](/docs/commands/arraypolar), và chọn điểm tâm: nhóm đã chọn được sao chép quanh tâm, ban đầu 6 phần tử. Đổi số lượng bằng `Items`, và đặt góc chúng trải ra bằng `Fill`.
+
+### Cách phá vỡ một dãy trong CAD?
+
+Chọn dãy và chạy [`EXPLODE`](/docs/commands/explode): dãy trở thành các đối tượng của các phần tử, mỗi đối tượng trên lớp riêng của nó. Để có bản sao rời ngay từ đầu, trả lời `No` cho `ASsociative` trước khi nhấn Enter.
+
+### Làm sao sửa một dãy sau khi đã tạo?
+
+Chọn dãy. Các grip của nó thay đổi nó: hình vuông ở điểm cơ sở di chuyển dãy, các mũi tên đặt số lượng và khoảng cách, và một số gõ vào khi một mũi tên số lượng đang được kích hoạt là số lượng. Bảng Thuộc tính liệt kê số cột, số hàng và khoảng cách, hoặc số phần tử và các góc, để gõ lại. ARRAYEDIT chưa có.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh ARRAYRECT (dãy chữ nhật) trong AutoCAD](/docs/commands/arrayrect)
+- [Lệnh ARRAYPOLAR (dãy tròn) trong AutoCAD](/docs/commands/arraypolar)
+- [Lệnh ARRAYPATH (dãy theo đường dẫn) trong AutoCAD](/docs/commands/arraypath)
+- [Lệnh COPY (sao chép) trong AutoCAD](/docs/commands/copy)
+- [Lệnh EXPLODE (phá vỡ) trong AutoCAD](/docs/commands/explode)

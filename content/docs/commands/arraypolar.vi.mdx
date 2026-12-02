@@ -1,0 +1,82 @@
+---
+title: "Lệnh ARRAYPOLAR (dãy tròn) trong AutoCAD"
+metaTitle: "Lệnh ARRAYPOLAR: sao chép dãy tròn trong CAD"
+description: "Lệnh ARRAYPOLAR trong AutoCAD theo từng dòng nhắc: tâm, số phần tử, góc giữa các phần tử hoặc góc trải, xoay phần tử. Dùng thử miễn phí ngay trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cách sao chép dãy tròn trong CAD?","answer":"Gõ ARRAYPOLAR, chọn các đối tượng, nhấn Enter và chọn điểm tâm; hoặc gõ AR cho ARRAY và chọn POlar sau khi chọn đối tượng. Rồi chọn Items để đặt số lượng, và nhấn Enter để tạo dãy."},{"question":"Cách sao chép dãy trên một phần đường tròn?","answer":"Chọn Fill và gõ góc: 180 đặt các phần tử trên nửa đường tròn theo ngược chiều kim đồng hồ, -180 theo chiều kim đồng hồ. Số phần tử được giữ nguyên, phần tử đầu và cuối nằm ở hai đầu của góc."},{"question":"Làm sao để các phần tử không bị xoay?","answer":"Chọn ROTate và trả lời No: mỗi phần tử được di chuyển quanh tâm mà không xoay."},{"question":"Làm sao đổi bán kính của dãy tròn?","answer":"Chọn dãy và kéo grip hình vuông ở điểm cơ sở lại gần hoặc ra xa tâm: khoảng cách đến tâm là bán kính mới. Hoặc gõ lại Bán kính trong bảng Thuộc tính."}]
+---
+
+ARRAYPOLAR sao chép một nhóm đối tượng đã chọn quanh một điểm tâm, thành một đối tượng dãy. Lệnh hỏi các đối tượng, cho biết loại dãy và dãy có liên kết hay không, hỏi điểm tâm và hiện dãy ngay lập tức: 6 phần tử trên một vòng đầy đủ, mỗi phần tử xoay khi đi quanh tâm. Sau đó một dòng nhắc hiệu chỉnh dãy trực tiếp cho đến khi Enter tạo dãy, qua các lựa chọn hoặc grip của bản xem trước, như trong AutoCAD. Các đối tượng đã chọn trở thành phần tử đầu tiên.
+
+- **Lệnh:** `ARRAYPOLAR`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `ARRAYPOLAR` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="arraypolar" caption="Một lỗ trên mặt bích được sao chép dãy quanh tâm mặt bích: 8 phần tử trên một vòng đầy đủ." />
+
+## Các lựa chọn [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+`Yes`, mặc định, tạo một đối tượng dãy, mà grip và bảng Thuộc tính có thể thay đổi sau này; `No` tạo các bản sao riêng bên cạnh các đối tượng đã chọn. Câu trả lời được giữ trong suốt phiên làm việc, cả cho ARRAYRECT và ARRAYPATH.
+
+### `Items` (`I`) [#items]
+
+Số phần tử, từ 1 đến 32767; góc trải được giữ nguyên.
+
+### `Angle between` (`A`) [#angle-between]
+
+Góc từ một phần tử đến phần tử tiếp theo. Góc trải trở thành bấy nhiêu bước, giữ nguyên chiều, và là một vòng đầy đủ khi đạt 360°.
+
+### `Fill angle` (`F`) [#fill-angle]
+
+Góc mà các phần tử trải ra, dương là ngược chiều kim đồng hồ và âm là theo chiều kim đồng hồ; số phần tử được giữ nguyên. Trên một vòng đầy đủ, các phần tử cách nhau một vòng chia cho số phần tử; trên góc nhỏ hơn, phần tử cuối nằm ở cuối góc.
+
+### `ROTate items` (`ROT`) [#rotate-items]
+
+`Yes`, mặc định, xoay mỗi phần tử khi nó đi quanh tâm; `No` chỉ di chuyển nó, nên mọi phần tử đứng như phần tử đầu tiên.
+
+### `eXit` (`X`) [#exit]
+
+Tạo dãy và kết thúc lệnh, như Enter.
+
+## Những gì chưa làm được [#missing]
+
+Base point; Axis of rotation, cho dãy quanh một trục trong không gian; ROWs và Levels, cho các vòng phần tử và các bản sao xếp chồng theo Z; Expression, gắn một giá trị với các tham số của bản vẽ. Menu của các grip của dãy (Stretch Radius, Item Count, Fill Angle…) và Ctrl để chuyển vòng qua chúng.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arraypolar--es-matrizpolar--pt-br-matrizpolar--fr-reseaupolaire--it-seriepolare--de-reihekreis--ru-массивкруг--pl-szykbiegun--cs-polárpole--hu-kiosztpoláris)
+
+## Câu hỏi [#questions]
+
+### Cách sao chép dãy tròn trong CAD?
+
+Gõ `ARRAYPOLAR`, chọn các đối tượng, nhấn Enter và chọn điểm tâm; hoặc gõ `AR` cho [`ARRAY`](/docs/commands/array) và chọn `POlar` sau khi chọn đối tượng. Rồi chọn `Items` để đặt số lượng, và nhấn Enter để tạo dãy.
+
+### Cách sao chép dãy trên một phần đường tròn?
+
+Chọn `Fill` và gõ góc: 180 đặt các phần tử trên nửa đường tròn theo ngược chiều kim đồng hồ, -180 theo chiều kim đồng hồ. Số phần tử được giữ nguyên, phần tử đầu và cuối nằm ở hai đầu của góc.
+
+### Làm sao để các phần tử không bị xoay?
+
+Chọn `ROTate` và trả lời `No`: mỗi phần tử được di chuyển quanh tâm mà không xoay.
+
+### Làm sao đổi bán kính của dãy tròn?
+
+Chọn dãy và kéo grip hình vuông ở điểm cơ sở lại gần hoặc ra xa tâm: khoảng cách đến tâm là bán kính mới. Hoặc gõ lại Bán kính trong bảng Thuộc tính.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange)
+- [Bài tập AutoCAD 2D: bàn tròn và ghế](/docs/exercises/round-table)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh ARRAY (sao chép dãy) trong AutoCAD](/docs/commands/array)
+- [Lệnh ARRAYRECT (dãy chữ nhật) trong AutoCAD](/docs/commands/arrayrect)
+- [Lệnh ARRAYPATH (dãy theo đường dẫn) trong AutoCAD](/docs/commands/arraypath)
+- [Lệnh ROTATE (xoay) trong AutoCAD](/docs/commands/rotate)

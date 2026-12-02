@@ -1,0 +1,52 @@
+---
+title: "Bài tập AutoCAD hình chiếu trục đo: khối bậc"
+metaTitle: "Bài tập vẽ isometric trong CAD: khối bậc"
+description: "Vẽ khối bậc trong hình chiếu trục đo trong AutoCAD bằng LINE và tọa độ cực theo các trục 30°, 90° và 150°, rồi ghi kích thước. Miễn phí, từng bước, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Vẽ khối bậc này trong hình chiếu trục đo, theo milimét: dài 60, sâu 40 và cao 40, với một bậc sâu 20 và cao 20 dọc mặt trước. Mọi cạnh đều chạy theo một trong các trục đo: 30° và 210° cho chiều dài, 150° và 330° cho chiều sâu, 90° và 270° cho chiều cao. MellowCAD chưa có chế độ vẽ isometric của AutoCAD, tức bước nhảy isometric và đường tròn isometric, nên các cạnh là những đoạn thẳng gõ bằng tọa độ cực, một chiều dài và một góc.
+
+- **Bài tập:** Trung cấp · Cơ khí · Hình chiếu trục đo
+- **Lệnh:** [`LINE`](/docs/commands/line), [`DIMALIGNED`](/docs/commands/dimaligned)
+- **Trong trình vẽ:** [Mở cùng bản vẽ của nó](/vi/draw?drawing=isometric-block), đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình
+
+## Bản vẽ [#drawing]
+
+<Session name="exercises/isometric-block" caption="Một khối bậc trong hình chiếu trục đo, dài 60, sâu 40 và cao 40, kích thước ghi dọc theo các cạnh." />
+
+## Từng bước [#steps]
+
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+
+### 1. Vẽ mặt trước của bậc [#front]
+
+Trên lớp “Nét cơ bản”, lệnh [`LINE`](/docs/commands/line) từ `0,0`, góc dưới phía trước: `60<30`, `20<90`, `60<210`, rồi `Close`.
+
+<Session name="exercises/isometric-block/front" caption="1. Vẽ mặt trước của bậc" />
+
+### 2. Vẽ mặt bên [#side]
+
+Lại từ `0,0`, mặt bên trái: `40<150`, `40<90`, `20<330`, `20<270` và `20<330`. Enter kết thúc đoạn thẳng trên cạnh trước của bậc.
+
+<Session name="exercises/isometric-block/side" caption="2. Vẽ mặt bên" />
+
+### 3. Vẽ mặt trên [#top]
+
+Phần còn lại bắt đầu tại các góc đã vẽ: gõ `_END`, truy bắt điểm cuối (Endpoint) cho một điểm, và chọn góc đó. Từ góc trên bên phải của mặt trước: `20<150`, `20<90`, `20<150` và `60<210`. Rồi hai đoạn `60<210`, từ chân của mặt đứng bậc và từ đỉnh của nó.
+
+<Session name="exercises/isometric-block/top" caption="3. Vẽ mặt trên" />
+
+### 4. Ghi kích thước [#dimensions]
+
+Trên lớp “Kích thước”, lệnh [`DIMALIGNED`](/docs/commands/dimaligned) (ghi kích thước xiên) dọc theo các cạnh, mỗi kích thước đặt bên cạnh mà nó đo: 60 và 40 ở dưới, 40 dọc bên trái, 20 dọc bên phải.
+
+<Session name="exercises/isometric-block/dimensions" caption="4. Ghi kích thước" />
+
+## Bài tập khác [#more]
+
+- [Bài tập AutoCAD 3D: puly](/docs/exercises/pulley): Trung cấp · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD 2D: thanh nối với đường tiếp tuyến](/docs/exercises/link): Nâng cao · Cơ khí · 2D
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block): Nâng cao · Cơ khí · Khối rắn 3D
+- [Bài tập AutoCAD](/docs/exercises)

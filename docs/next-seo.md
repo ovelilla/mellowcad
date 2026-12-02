@@ -1223,4 +1223,7 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   vietnamitas de AutoCAD, marcadas como las del árabe; una fuente de sus letras sola (las de Inter
   están en `latin-ext`, que costaría 85 KB a cada página); las búsquedas, «vẽ cad online», «lệnh
   offset trong cad», «các lệnh cơ bản trong cad», «bài tập autocad 2d», «mở file dxf online».
+  Borrador en `/vi` el 2/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
+  los 12 ejercicios, por nueve agentes con un brief y una pasada de coherencia; falta la fase 6
+  (medir, la segunda lectura, `live`).
 - 10 Medición: la primera, un mes después del push de 01–02.

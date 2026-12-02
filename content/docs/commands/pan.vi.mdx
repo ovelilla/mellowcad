@@ -1,0 +1,53 @@
+---
+title: "Lệnh PAN (di chuyển vùng nhìn) trong AutoCAD"
+metaTitle: "Lệnh PAN (P) di chuyển vùng nhìn trong CAD"
+description: "Lệnh PAN (P): kéo vùng nhìn bằng con trỏ bàn tay hoặc nút cuộn chuột, -PAN theo hai điểm, và PAN bên trong lệnh khác. Dùng thử miễn phí ngay trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của PAN trong CAD là gì?","answer":"P, rồi Enter hoặc Space. Hoặc không cần lệnh nào: giữ nút cuộn chuột và kéo. Tên đầy đủ cũng dùng được, và _PAN trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách di chuyển màn hình bằng chuột trong CAD?","answer":"Giữ nút cuộn chuột và kéo: vùng nhìn đi theo con trỏ. Lăn nút cuộn để phóng to, thu nhỏ quanh con trỏ. Trên bàn di chuột (trackpad), chạy PAN và kéo bằng nút trái."},{"question":"Cách di chuyển vùng nhìn khi đang vẽ?","answer":"Kéo bằng nút cuộn chuột, hoặc nhập 'P ở dòng nhắc của lệnh: lệnh chờ trong khi bạn di chuyển vùng nhìn, rồi hỏi lại đúng chỗ đang dừng."},{"question":"Cách di chuyển vùng nhìn một khoảng chính xác?","answer":"Dùng -PAN: nhập độ dời, như 100,0, và nhấn Enter ở điểm thứ hai. Vùng nhìn dời 100 đơn vị theo X."}]
+---
+
+Lệnh PAN trượt vùng nhìn; không có gì trong bản vẽ di chuyển. Lệnh bắt đầu với `Press ESC or ENTER to exit, or right-click to display shortcut menu.` và không hỏi gì thêm: con trỏ thành hình bàn tay, và kéo bằng nút trái sẽ dời vùng nhìn theo, bao nhiêu lần tùy ý, cho đến khi Enter hoặc Esc kết thúc lệnh. Không cần PAN, kéo bằng nút cuộn chuột cũng di chuyển vùng nhìn bất cứ lúc nào, kể cả giữa chừng một lệnh. Mỗi lần PAN là một bước hoàn tác, gộp với các lần ZOOM và PAN liền kề, nên `U` đưa vùng nhìn trở lại. Khi nhập kèm dấu nháy đơn, `'PAN` hoặc `'P`, lệnh chạy bên trong một lệnh khác, và lệnh đó tiếp tục sau đó.
+
+`-PAN` di chuyển vùng nhìn theo hai điểm: một điểm cơ sở và một điểm thứ hai, vùng nhìn dời theo khoảng cách giữa chúng; hoặc một độ dời nhập ở dòng nhắc đầu tiên, như `50,0`, và Enter ở dòng nhắc thứ hai. Lệnh này cũng là lệnh trong suốt, và là một bước hoàn tác riêng.
+
+- **Lệnh:** `PAN`
+- **Lệnh tắt:** `P`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `P` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="pan" caption="PAN kéo sang phải và xuống dưới, rồi Enter: tấm trượt trong vùng nhìn, tọa độ của nó không đổi." />
+
+## Những gì chưa làm được [#missing]
+
+Menu ngữ cảnh AutoCAD hiển thị khi nhấp phải trong lúc PAN, với Exit, Pan, Zoom, 3D Orbit, Zoom Window, Zoom Original và Zoom Extents.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#pan--p---pan---p--es-encuadre--e---encuadre---e--pt-br-pan--p---pan---p--fr-pan--p---pan---p--it-pan--p---pan---p--de-pan--p---pan---p--ru-пан---пан--pl-nfragm--nf---nfragm---nf--cs-pp--p---pp---p--hu-tol---tol---t)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của PAN trong CAD là gì?
+
+`P`, rồi Enter hoặc Space. Hoặc không cần lệnh nào: giữ nút cuộn chuột và kéo. Tên đầy đủ cũng dùng được, và `_PAN` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách di chuyển màn hình bằng chuột trong CAD?
+
+Giữ nút cuộn chuột và kéo: vùng nhìn đi theo con trỏ. Lăn nút cuộn để phóng to, thu nhỏ quanh con trỏ. Trên bàn di chuột (trackpad), chạy PAN và kéo bằng nút trái.
+
+### Cách di chuyển vùng nhìn khi đang vẽ?
+
+Kéo bằng nút cuộn chuột, hoặc nhập `'P` ở dòng nhắc của lệnh: lệnh chờ trong khi bạn di chuyển vùng nhìn, rồi hỏi lại đúng chỗ đang dừng.
+
+### Cách di chuyển vùng nhìn một khoảng chính xác?
+
+Dùng `-PAN`: nhập độ dời, như `100,0`, và nhấn Enter ở điểm thứ hai. Vùng nhìn dời 100 đơn vị theo X.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh ZOOM (thu phóng) trong AutoCAD](/docs/commands/zoom)
+- [Lệnh VIEW (góc nhìn) trong AutoCAD](/docs/commands/view)
+- [Lệnh 3DORBIT (quay quanh 3D) trong AutoCAD](/docs/commands/3dorbit)

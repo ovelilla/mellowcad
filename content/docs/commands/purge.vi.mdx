@@ -1,0 +1,64 @@
+---
+title: "Lệnh PURGE (dọn rác) trong AutoCAD"
+metaTitle: "Lệnh PU (PURGE) dọn rác trong CAD"
+description: "Cách dùng lệnh PURGE (PU) xóa khối và kiểu đường không dùng trong AutoCAD, theo tên hoặc tất cả, có xác nhận hay không, kể cả khối lồng. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của PURGE trong CAD là gì?","answer":"PU, rồi Enter hoặc Space. -PU là -PURGE, dạng dòng lệnh, mà ở đây PURGE cũng chạy. _PURGE dùng được trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách xóa block không dùng trong CAD?","answer":"Gõ PU, chọn Blocks, nhấn Enter cho mọi tên và trả lời No để xóa tất cả mà không hỏi từng cái."},{"question":"Vì sao không purge được block?","answer":"Vì khối đang được dùng: một tham chiếu trong bản vẽ đặt nó, hoặc một khối đang dùng chứa nó, có thể lồng nhiều cấp. Xóa các tham chiếu của nó, hoặc phá vỡ các khối chứa nó, rồi PURGE có thể xóa nó."},{"question":"Cách xóa layer không dùng trong CAD?","answer":"Trong AutoCAD, bằng loại Layers của PURGE. Ở đây chưa có, PURGE chỉ dọn khối và kiểu đường; thay vào đó hãy xóa lớp trống trong Trình quản lý thuộc tính lớp."}]
+---
+
+Lệnh PURGE xóa những gì bản vẽ định nghĩa nhưng không dùng; ở đây là các khối và kiểu đường. PURGE của AutoCAD mở hộp thoại Purge; MellowCAD không có hộp thoại đó, nên PURGE hỏi ở dòng lệnh những gì `-PURGE` hỏi, như bản console của AutoCAD. Lệnh báo các thiết lập Nested items và Orphaned data, cả hai đều tắt, rồi hỏi loại đối tượng không dùng nào cần dọn, đưa ra `Blocks` và `LTypes`; Enter ở đó kết thúc lệnh.
+
+Một khối đang được dùng khi có một tham chiếu trong bản vẽ đặt nó, hoặc định nghĩa của một khối đang dùng chứa nó, dù sâu đến đâu. Xóa tham chiếu cuối cùng của một khối vẫn để lại định nghĩa trong bản vẽ, nơi [`INSERT`](/docs/commands/insert) có thể đặt lại nó: PURGE mới là lệnh xóa nó. Một khối nằm trong một khối được giữ không bao giờ bị lấy đi, và một chuỗi khối chỉ chứa lẫn nhau bị xóa trong một lần chạy. Khi không có gì để xóa, lệnh báo `No unreferenced blocks found.`. Mỗi lần chạy là một bước mà `U` lấy lại.
+
+- **Lệnh:** `PURGE`
+- **Lệnh tắt:** `PU`
+- **Nhóm:** [Tổ chức](/docs/commands#organize)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `PU` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="purge" caption="Hai khối, TAG đặt trên một bức tường và BOX có tham chiếu duy nhất đã bị xóa: PURGE, mọi tên, không xác nhận, chỉ xóa BOX." />
+
+## Các lựa chọn [#options]
+
+### `Blocks` (`B`) [#blocks]
+
+Hỏi các tên cần dọn, mặc định `*` cho mọi khối không dùng, hoặc các tên có ký tự đại diện, cách nhau bằng dấu phẩy. Sau đó hỏi có xác nhận từng tên không: `Yes`, mặc định, hỏi về từng khối trước khi xóa, `No` xóa tất cả và báo từng tên và số lượng.
+
+### `LTypes` (`LT`) [#ltypes]
+
+Hỏi các tên và có xác nhận từng tên không, như `Blocks`, rồi xóa các kiểu đường không dùng. Continuous, kiểu đường hiện hành và kiểu đường mà một lớp hoặc một đối tượng dùng, kể cả bên trong khối, luôn được giữ; khi không có gì để xóa, lệnh báo `No unreferenced linetypes found.`. Lựa chọn Load của [`LINETYPE`](/docs/commands/linetype) nạp lại một kiểu đường.
+
+## Những gì chưa làm được [#missing]
+
+Hộp thoại Purge, và mọi loại khác: lớp, kiểu chữ và kiểu kích thước, nhóm, vật liệu, kiểu đa đường dẫn chú thích, kiểu bảng và dạng hiển thị, ứng dụng đã đăng ký, hình học có chiều dài bằng không, đối tượng văn bản rỗng, dữ liệu mồ côi, và All. Không đổi được các thiết lập Nested items và Orphaned data.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#purge--pu--purge---pu--es-limpia--li--limpia---li--pt-br-eliminar--elm--eliminar---elm--fr-purger--ur--purger---pu--it-elimina--en--elimina---en--de-bereinig--bereinig--ru-очистить--оч--удали--очистить--pl-usuń--us--usuń--cs-čisti--ci--čisti--hu-tisztít--tt--tisztít---tt)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của PURGE trong CAD là gì?
+
+`PU`, rồi Enter hoặc Space. `-PU` là `-PURGE`, dạng dòng lệnh, mà ở đây PURGE cũng chạy. `_PURGE` dùng được trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách xóa block không dùng trong CAD?
+
+Gõ `PU`, chọn `Blocks`, nhấn Enter cho mọi tên và trả lời `No` để xóa tất cả mà không hỏi từng cái.
+
+### Vì sao không purge được block?
+
+Vì khối đang được dùng: một tham chiếu trong bản vẽ đặt nó, hoặc một khối đang dùng chứa nó, có thể lồng nhiều cấp. Xóa các tham chiếu của nó, hoặc phá vỡ các khối chứa nó, rồi PURGE có thể xóa nó.
+
+### Cách xóa layer không dùng trong CAD?
+
+Trong AutoCAD, bằng loại Layers của PURGE. Ở đây chưa có, PURGE chỉ dọn khối và kiểu đường; thay vào đó hãy xóa lớp trống trong Trình quản lý thuộc tính lớp.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh BLOCK (tạo khối) trong AutoCAD](/docs/commands/block)
+- [Lệnh INSERT (chèn khối) trong AutoCAD](/docs/commands/insert)
+- [Lệnh ERASE (xóa) trong AutoCAD](/docs/commands/erase)
+- [BLOCKSPALETTE](/docs/commands#blockspalette): Hiển thị bảng Khối

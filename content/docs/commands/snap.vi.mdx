@@ -1,0 +1,73 @@
+---
+title: "Lệnh SNAP (bước nhảy con trỏ) trong AutoCAD"
+metaTitle: "Lệnh SNAP (SN, F9) trong CAD: bước nhảy"
+description: "Cách dùng lệnh SNAP (SN, F9) trong AutoCAD: con trỏ bám vào mạng điểm theo khoảng cách bạn đặt, Aspect cho X và Y riêng, bước nhảy theo góc. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của SNAP trong CAD là gì?","answer":"F9 bật và tắt chế độ bước nhảy. Lệnh là SN, rồi Enter hoặc Space, để đặt khoảng cách; tên đầy đủ cũng dùng được, và _SNAP trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"SNAP và OSNAP khác nhau thế nào?","answer":"Chế độ bước nhảy làm tròn con trỏ về một mạng điểm trong không gian. Truy bắt điểm (F3) khóa con trỏ vào các điểm trên đối tượng: điểm cuối, trung điểm, tâm. Hai chế độ làm việc cùng nhau, và truy bắt điểm thắng khi cả hai cùng tìm thấy một điểm."},{"question":"Vì sao con trỏ chuột trong CAD bị nhảy?","answer":"Chế độ bước nhảy đang bật: nhấn F9, hoặc nút Chế độ bước nhảy trên thanh trạng thái, để tắt nó. Đặt khoảng cách nhỏ hơn bằng SNAP nếu bạn muốn bước nhảy mịn hơn."},{"question":"Cách đặt khoảng cách bước nhảy X và Y khác nhau?","answer":"Chạy SNAP, chọn Aspect, rồi cho khoảng cách ngang, sau đó khoảng cách dọc."},{"question":"Có bước nhảy trục đo không?","answer":"Chưa có: lựa chọn Style của SNAP, lựa chọn xoay mạng điểm để vẽ trục đo, chưa được cung cấp."}]
+---
+
+Chế độ bước nhảy giữ con trỏ trên một mạng điểm: mỗi lần chọn rơi vào điểm gần nhất của mạng, nên với khoảng cách 10, một cú nhấp tại 13,7 là 10,10. Mạng điểm là của UCS hiện hành, tính từ gốc tọa độ dọc theo các trục của nó. F9 bật và tắt chế độ bước nhảy, ghi `<Snap on>` hoặc `<Snap off>`, nút của nó trên thanh trạng thái cũng vậy. Chỉ các lần chọn được làm tròn: tọa độ gõ vào được nhận đúng như đã gõ, và truy bắt điểm thắng mạng điểm. Lưới (F7) vẽ một mạng điểm riêng, và hiện nó dù chế độ bước nhảy bật hay tắt.
+
+Lệnh SNAP đặt khoảng cách: gõ nó, hoặc cho hai điểm cách nhau chừng đó, và chế độ bước nhảy bật với khoảng cách đó theo cả X và Y. Enter bật chế độ với khoảng cách như hiện tại. Khoảng cách bằng 0 hoặc nhỏ hơn bị từ chối với `Value must be positive and nonzero.`. Gõ kèm dấu nháy đơn, `'SNAP`, lệnh chạy được bên trong một lệnh khác. Chế độ bước nhảy và khoảng cách của nó được lưu cùng bản vẽ, và U lấy lại một lần SNAP.
+
+Menu của nút Chế độ bước nhảy trên thanh trạng thái chọn Bước nhảy cực (Polar Snap) thay thế: dọc theo một đường theo dõi góc, con trỏ nhảy từng bước POLARDIST hoặc, khi POLARDIST là 0, theo khoảng cách X của bước nhảy.
+
+- **Lệnh:** `SNAP`
+- **Lệnh tắt:** `SN`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `SN` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="snap" caption="SNAP 10 với lưới bật, rồi LINE chọn điểm lệch khỏi mạng điểm: mọi điểm đều rơi vào mạng điểm, con trỏ cũng vậy." />
+
+## Các lựa chọn [#options]
+
+### `ON` [#on]
+
+Bật chế độ bước nhảy với khoảng cách hiện tại, như Enter.
+
+### `OFF` (`OF`) [#off]
+
+Tắt chế độ bước nhảy; khoảng cách được giữ.
+
+### `Aspect` (`A`) [#aspect]
+
+Hỏi khoảng cách ngang, rồi khoảng cách dọc, và bật chế độ bước nhảy: một mạng điểm cao hoặc rộng hơn là vuông. Mặc định của dòng nhắc khi đó là Aspect, nên Enter hỏi lại hai khoảng cách.
+
+## Những gì chưa làm được [#missing]
+
+Style, bước nhảy trục đo, và Type, lưới hoặc theo góc, ở dòng nhắc: menu của thanh trạng thái chọn loại. Legacy, lựa chọn ẩn Rotate (SNAPANG) và SNAPBASE. POLARDIST âm, mà bước nhảy theo góc của AutoCAD lấy theo độ lớn: −10 nhảy từng bước 10.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/drafting-aids.md#snap--sn--es-forzcursor--fc--pt-br-snap--sn--snap-mode-f9--fr-resol--rl--snap-mode-f9--it-snap--sn--snap-mode-f9--de-fang--f--snap-mode-f9--ru-шаг--snap-mode-f9--pl-skok--sko--snap-mode-f9--cs-krok--snap-mode-f9--hu-raszter--ra--snap-mode-f9)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của SNAP trong CAD là gì?
+
+F9 bật và tắt chế độ bước nhảy. Lệnh là `SN`, rồi Enter hoặc Space, để đặt khoảng cách; tên đầy đủ cũng dùng được, và `_SNAP` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### SNAP và OSNAP khác nhau thế nào?
+
+Chế độ bước nhảy làm tròn con trỏ về một mạng điểm trong không gian. Truy bắt điểm (F3) khóa con trỏ vào các điểm trên đối tượng: điểm cuối, trung điểm, tâm. Hai chế độ làm việc cùng nhau, và truy bắt điểm thắng khi cả hai cùng tìm thấy một điểm.
+
+### Vì sao con trỏ chuột trong CAD bị nhảy?
+
+Chế độ bước nhảy đang bật: nhấn F9, hoặc nút Chế độ bước nhảy trên thanh trạng thái, để tắt nó. Đặt khoảng cách nhỏ hơn bằng SNAP nếu bạn muốn bước nhảy mịn hơn.
+
+### Cách đặt khoảng cách bước nhảy X và Y khác nhau?
+
+Chạy SNAP, chọn `Aspect`, rồi cho khoảng cách ngang, sau đó khoảng cách dọc.
+
+### Có bước nhảy trục đo không?
+
+Chưa có: lựa chọn Style của SNAP, lựa chọn xoay mạng điểm để vẽ trục đo, chưa được cung cấp.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD](/docs/commands/ucs)
+- [Lệnh LINE (vẽ đường thẳng) trong AutoCAD](/docs/commands/line)
+- [FROM](/docs/commands#from): Chọn một điểm cách một điểm cơ sở

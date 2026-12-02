@@ -7,6 +7,8 @@ const mono = { style: { fontFamily: "'Geist Mono', 'Geist Mono Fallback'" } }
 const readex = { style: { fontFamily: "'Readex Pro', 'Readex Pro Fallback'" } }
 const interLetters = { style: { fontFamily: "'Inter Letters'" } }
 const monoLetters = { style: { fontFamily: "'Geist Mono Letters'" } }
+const interVietnamese = { style: { fontFamily: "'Inter Vietnamese'" } }
+const monoVietnamese = { style: { fontFamily: "'Geist Mono Vietnamese'" } }
 
 describe("scriptFontStack", () => {
   it("puts the script's face behind the page's, before both fallbacks", () => {
@@ -22,6 +24,7 @@ describe("scriptFontVariables", () => {
     mono,
     arabic: readex,
     "latin-ext": { sans: interLetters, mono: monoLetters },
+    vietnamese: { sans: interVietnamese, mono: monoVietnamese },
   }
 
   it("puts the letters' faces before Inter and Geist Mono on a Polish, Czech or Hungarian page", () => {
@@ -35,6 +38,14 @@ describe("scriptFontVariables", () => {
       "--font-sans": "'Inter Letters', 'Inter', 'Inter Fallback'",
       "--font-mono":
         "'Geist Mono Letters', 'Geist Mono', 'Geist Mono Fallback'",
+    })
+  })
+
+  it("puts Vietnamese's own letters' faces before Inter and Geist Mono, never Polish's", () => {
+    expect(scriptFontVariables("vi", fonts)).toEqual({
+      "--font-sans": "'Inter Vietnamese', 'Inter', 'Inter Fallback'",
+      "--font-mono":
+        "'Geist Mono Vietnamese', 'Geist Mono', 'Geist Mono Fallback'",
     })
   })
 

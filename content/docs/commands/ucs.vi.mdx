@@ -1,0 +1,95 @@
+---
+title: "Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD"
+metaTitle: "Lệnh UCS trong CAD: xoay hệ tọa độ, về World"
+description: "Lệnh UCS dời và xoay hệ tọa độ người dùng theo từng dòng nhắc: gốc và 3 điểm, Object, View, X, Y, Z, ZAxis, Named, World. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cách đưa UCS về World trong CAD?","answer":"Chạy UCS và nhấn Enter: World là mặc định. Để lại nhìn thẳng xuống bản vẽ, chạy PLAN và chọn World."},{"question":"Cách xoay UCS trong CAD?","answer":"Chạy UCS, chọn Z và nhập góc: 30 xoay X và Y 30 độ ngược chiều kim đồng hồ. X và Y dựng nghiêng mặt phẳng XY lên, mặc định 90 độ."},{"question":"UCS và WCS khác nhau thế nào?","answer":"Hệ tọa độ thế giới (WCS) không bao giờ di chuyển; hệ tọa độ người dùng (UCS) là hệ bạn dời và xoay. Lúc đầu hai hệ trùng nhau, và UCS báo UCS hiện hành là *WORLD*. Tọa độ bạn nhập được hiểu trong UCS, và những gì bạn vẽ nằm trên mặt phẳng XY của nó."},{"question":"Cách vẽ trên một mặt của khối 3D?","answer":"Dời UCS lên mặt đó. UCS, Face, rồi nhấp vào mặt và nhấn Enter: UCS nằm trên mặt đó, Z hướng ra ngoài khối rắn. Với mặt trên của hình hộp, chỉ cần gốc tọa độ cũng đủ: UCS, rồi một góc của mặt trên, rồi Enter, như phần minh họa. Sau đó hãy vẽ: những gì bạn vẽ nằm trên mặt đó."}]
+---
+
+Lệnh UCS đặt hệ tọa độ người dùng: một gốc tọa độ cùng các trục X và Y ở bất kỳ đâu trong không gian, nên mặt phẳng XY của nó có thể nghiêng. Các tọa độ bạn nhập được hiểu trong hệ này, và những gì bạn vẽ nằm trên mặt phẳng XY của nó: khi gốc được dời lên mặt trên của một hình hộp, đường tròn có tâm tại `30,20` nằm trên mặt trên. Trước hết lệnh báo tên của UCS hiện hành, `*WORLD*`, `*NO NAME*` hoặc tên đã lưu, rồi hỏi gốc mới hoặc một lựa chọn; Enter ở đó trở về World. Một điểm là gốc tọa độ, với Z của nó, và một điểm không có Z nằm ở cao độ hiện hành. Sau đó là một điểm trên chiều dương của trục X và một điểm trên mặt phẳng XY, được hiểu trong UCS hiện hành: Enter ở dòng nhắc nào cũng giữ nguyên các trục. Một điểm thì dời UCS; ba điểm thì xoay nó theo bất kỳ hướng nào.
+
+Các lệnh sau đó làm việc trên mặt phẳng XY của UCS: [`LINE`](/docs/commands/line) và [`CIRCLE`](/docs/commands/circle) vẽ trên đó, còn [`BOX`](/docs/commands/box) và [`EXTRUDE`](/docs/commands/extrude) dựng lên từ đó theo trục Z của nó. Mỗi đối tượng giữ mặt phẳng riêng của nó khi UCS thay đổi, và [`PLAN`](/docs/commands/plan) nhìn thẳng xuống UCS hiện hành. UCS được lưu trong bản vẽ, và mỗi lần chạy là một bước hoàn tác. Phần 3D của MellowCAD chỉ có khối rắn và vẫn chưa đầy đủ.
+
+- **Lệnh:** `UCS`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `UCS` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="ucs" caption="Một hình hộp nhìn từ hướng đông nam: UCS dời gốc tọa độ lên mặt trên của nó, và đường tròn vẽ tại 30,20 sau đó nằm trên mặt trên, không nằm dưới nền." />
+
+## Các lựa chọn [#options]
+
+### `Face` (`F`) [#face]
+
+Căn UCS theo một mặt của khối rắn: mặt dưới con trỏ sáng lên và biểu tượng UCS cho thấy UCS sẽ nằm ở đâu, và một cú nhấp chấp nhận nó, gốc tại điểm đã chọn và Z hướng ra ngoài khối rắn. X chạy dọc theo cạnh của mặt gần chỗ con trỏ đi vào mặt nhất, hoặc nằm ngang khi cạnh đó dựng đứng. Sau đó `Next` chuyển sang mặt kế tiếp phía sau theo hướng nhìn của bạn (trên một cạnh thì sang mặt còn lại của cạnh đó), `Xflip` và `Yflip` xoay UCS nửa vòng quanh trục X hoặc Y của nó, và Enter chấp nhận. Một điểm không có mặt khối rắn nào bên dưới thì lệnh báo `No 3D solid, surface or mesh detected.`, và UCS kết thúc.
+
+### `NAmed` (`NA`) [#named]
+
+Các UCS đã lưu, theo tên. `Save` lưu UCS hiện hành, hỏi `Yes` hoặc `No` trước khi thay thế một tên đã lưu; `Restore` đặt một UCS đã lưu làm hiện hành, tên viết hoa hay thường đều được; `Delete` nhận các tên, với dấu phẩy và ký tự đại diện; `?` liệt kê chúng, mỗi cái với gốc và các trục. Tên có thể chứa dấu cách, nhưng không chứa `<>/\":;|,=*?` hay dấu backquote: `Invalid UCS name.`.
+
+### `OBject` (`OB`) [#object]
+
+Căn UCS theo một đối tượng bạn chọn: đoạn thẳng, đường tròn, cung tròn, elip, đa tuyến, spline, văn bản, văn bản nhiều dòng, định nghĩa thuộc tính hoặc tham chiếu khối. Gốc và trục X được đặt ở nơi AutoCAD đặt cho từng loại, và Z là pháp tuyến riêng của đối tượng, nên UCS nằm trên mặt phẳng của đối tượng. Có thể chọn đối tượng nằm trên lớp bị khóa. Với mặt cắt, lệnh báo `This object does not define a coordinate system`, và UCS kết thúc với UCS như cũ.
+
+### `Previous` (`P`) [#previous]
+
+Trở về UCS trước đó, tối đa mười lần trong một phiên làm việc, kể cả các UCS có tên và các UCS hình chiếu vuông góc. Khi không còn: `No previous coordinate system saved.`.
+
+### `View` (`V`) [#view]
+
+Xoay mặt phẳng XY vuông góc với hướng nhìn của bạn, X theo phương ngang của màn hình, giữ nguyên gốc: văn bản vẽ sau đó nằm phẳng trên màn hình của một góc nhìn 3D.
+
+### `World` (`W`) [#world]
+
+Trở về hệ tọa độ thế giới, hệ không bao giờ di chuyển. Đây là mặc định của dòng nhắc đầu tiên, nên Enter ở đó chọn nó, và nó cũng đặt cao độ về 0.
+
+### `X` [#x]
+
+Xoay UCS quanh trục X của nó: mặc định 90 độ, một góc nhập vào, hoặc một điểm cho ra góc đó. Góc dương xoay theo quy tắc bàn tay phải, nên 90 dựng mặt phẳng XY đứng lên trên trục X cũ.
+
+### `Y` [#y]
+
+Xoay UCS quanh trục Y của nó, như `X` làm với trục X.
+
+### `Z` [#z]
+
+Xoay UCS quanh trục Z của nó, như `X` làm với trục X: 30 xoay X và Y 30 độ ngược chiều kim đồng hồ, nhìn từ trên xuống.
+
+### `ZAxis` (`ZA`) [#zaxis]
+
+Một gốc mới, Enter giữ gốc hiện hành, rồi một điểm trên chiều dương của trục Z: mặt phẳng XY đứng vuông góc với nó, trục X của nó giữ nằm ngang so với mặt phẳng XY của hệ tọa độ thế giới. Hai điểm trùng nhau thì lệnh báo `Points are coincident`. `Object` của nó nhận một đoạn thẳng, một cung tròn, một đa tuyến hở hoặc một spline: gốc ở đầu mút gần chỗ chọn nhất, Z chạy dọc theo đối tượng, hướng ra xa.
+
+## Những gì chưa làm được [#missing]
+
+`Face` trên bề mặt và mặt lưới, mà MellowCAD chưa có, cùng các chế độ cửa sổ và Fence của nó trên khối rắn. Apply và SEction, được liệt kê ở dòng nhắc đầu tiên nhưng bị từ chối ở đây, vì chỉ có một khung nhìn và không có đối tượng tiết diện. Hộp thoại UCS (UCSMAN), các grip của biểu tượng và menu chuột phải của nó, và việc biểu tượng hiển thị UCS mới trong lúc bạn đặt nó. Sợi tóc con trỏ xoay theo UCS: nó vẫn đứng thẳng trên màn hình cho đến khi [`PLAN`](/docs/commands/plan) căn góc nhìn theo UCS. UCSFOLLOW và UCSVP. `OBject` trên kích thước, và Group khi chọn. Độ sâu mà một UCS hình chiếu vuông góc giữ. Lần dừng Press ENTER to continue trong một danh sách dài.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucs--es-scp--pt-br-ucs--ucsdd--fr-scu--dducs--it-ucs--dducs--de-bks--dducs--ru-пск--диалпск--pl-luw--cs-uss--hu-fkr--dpfkr)
+
+## Câu hỏi [#questions]
+
+### Cách đưa UCS về World trong CAD?
+
+Chạy UCS và nhấn Enter: `World` là mặc định. Để lại nhìn thẳng xuống bản vẽ, chạy [`PLAN`](/docs/commands/plan) và chọn `World`.
+
+### Cách xoay UCS trong CAD?
+
+Chạy UCS, chọn `Z` và nhập góc: `30` xoay X và Y 30 độ ngược chiều kim đồng hồ. `X` và `Y` dựng nghiêng mặt phẳng XY lên, mặc định 90 độ.
+
+### UCS và WCS khác nhau thế nào?
+
+Hệ tọa độ thế giới (WCS) không bao giờ di chuyển; hệ tọa độ người dùng (UCS) là hệ bạn dời và xoay. Lúc đầu hai hệ trùng nhau, và UCS báo UCS hiện hành là `*WORLD*`. Tọa độ bạn nhập được hiểu trong UCS, và những gì bạn vẽ nằm trên mặt phẳng XY của nó.
+
+### Cách vẽ trên một mặt của khối 3D?
+
+Dời UCS lên mặt đó. UCS, `Face`, rồi nhấp vào mặt và nhấn Enter: UCS nằm trên mặt đó, Z hướng ra ngoài khối rắn. Với mặt trên của hình hộp, chỉ cần gốc tọa độ cũng đủ: UCS, rồi một góc của mặt trên, rồi Enter, như phần minh họa. Sau đó hãy vẽ: những gì bạn vẽ nằm trên mặt đó.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PLAN (góc nhìn mặt bằng) trong AutoCAD](/docs/commands/plan)
+- [Lệnh 3DORBIT (quay quanh 3D) trong AutoCAD](/docs/commands/3dorbit)
+- [Lệnh BOX (vẽ hình hộp 3D) trong AutoCAD](/docs/commands/box)
+- [Lệnh EXTRUDE (đùn khối) trong AutoCAD](/docs/commands/extrude)

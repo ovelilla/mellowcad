@@ -1,0 +1,64 @@
+---
+title: "Lệnh 3DPOLY (đa tuyến 3D) trong AutoCAD"
+metaTitle: "Lệnh 3DPOLY (3P) vẽ đa tuyến 3D trong CAD"
+description: "Lệnh 3DPOLY (3P) trong AutoCAD vẽ đa tuyến 3D gồm các đoạn thẳng, mỗi điểm có Z riêng, với Close và Undo, và khác gì PLINE. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của 3DPOLY trong CAD là gì?","answer":"3P, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _3DPOLY trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"PLINE và 3DPOLY khác nhau thế nào?","answer":"Một PLINE nằm trong một mặt phẳng và có thể có cung tròn và độ rộng. Một đa tuyến 3D chỉ có đoạn thẳng, nhưng mỗi đỉnh có thể ở một độ cao khác: một tuyến ống, tim đường, một đường cáp."},{"question":"Cách vẽ đa tuyến 3D ở các độ cao khác nhau?","answer":"Gõ mỗi điểm kèm Z, x,y,z, hoặc bắt điểm vào các đối tượng ở độ cao bạn muốn. Khi bật nhập liệu động, một điểm sau điểm đầu là tương đối: 60,0,15 đi 60 theo X và lên 15 so với điểm trước."},{"question":"Làm sao làm trơn đa tuyến 3D?","answer":"Dùng PEDIT cho nó và chọn Spline curve: một đường cong trơn nằm trong khung các đỉnh. Decurve làm nó thẳng trở lại."}]
+---
+
+3DPOLY vẽ một đa tuyến 3D: các đoạn thẳng đi qua những điểm mà mỗi điểm có Z riêng, thành một đối tượng. Chọn điểm đầu, rồi điểm cuối của từng đoạn, cho đến khi Enter kết thúc lệnh; ngay cả một điểm đầu duy nhất cũng được giữ lại, thành đa tuyến một đỉnh. Enter tại điểm đầu bị từ chối với `Invalid point.`: không có lựa chọn Continue như LINE. Một điểm gõ kèm Z sẽ giữ Z đó, `30,0,15`; điểm gõ không có Z, hoặc được nhấp, nằm ở cao độ của mặt phẳng làm việc, và điểm bắt vào một đối tượng lấy Z của đối tượng tại đó. Các điểm được đọc theo UCS hiện hành.
+
+Khác với [`PLINE`](/docs/commands/pline), nó không có mặt phẳng, không có cung tròn, không có độ rộng và không có độ dày, và luôn được vẽ nét liền dù kiểu đường của nó là gì, kiểu đường vẫn được giữ. Cả đa tuyến là một bước mà `U` hoàn tác; Escape giữ lại phần đã vẽ. PEDIT hiệu chỉnh nó với danh sách lựa chọn ngắn hơn, và lựa chọn Spline curve của PEDIT làm khớp một đường cong trơn với nó.
+
+- **Lệnh:** `3DPOLY`
+- **Lệnh tắt:** `3P`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `3P` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="3dpoly" caption="Một đa tuyến 3D leo lên 15 ở mỗi góc của một hình chữ nhật 60 x 40 trên mặt đất, nhìn từ hướng đông nam." />
+
+## Các lựa chọn [#options]
+
+### `Close` (`C`) [#close]
+
+Từ đoạn thứ hai trở đi: vẽ một đoạn trở về điểm đầu và kết thúc.
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác đỉnh cuối cùng, và tiếp tục từ đỉnh trước nó. Khi không còn đoạn nào: `All segments already undone.`.
+
+## Những gì chưa làm được [#missing]
+
+Một đa tuyến 3D đã làm khớp đường cong hiện Không ở hàng Khớp/Làm trơn của bảng Thuộc tính, nơi AutoCAD ghi Quadratic hoặc Cubic, và không thể đổi ở đó. Nó không thể làm biên mặt cắt hay đường dẫn của ARRAYPATH, và bảng không có hàng Vật liệu. Nhập liệu động hỏi điểm đầu trong một ô, Z gõ sau dấu phẩy thứ hai, trong khi AutoCAD hiện các ô X, Y và Z. Menu khi rê chuột lên grip, Stretch, Add Vertex, Remove Vertex và các mục còn lại.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#3dpoly--3p--es-3dpol--3p--pt-br-poli3d--p3--fr-poly3d--3p--it-3dpoli--3p--de-3dpoly--3dp--ru-3dплиния--3п--3-плиния--pl-3wplinia--3p--cs-3dkřivka--3k--hu-3dvlánc--3v)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của 3DPOLY trong CAD là gì?
+
+`3P`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_3DPOLY` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### PLINE và 3DPOLY khác nhau thế nào?
+
+Một [`PLINE`](/docs/commands/pline) nằm trong một mặt phẳng và có thể có cung tròn và độ rộng. Một đa tuyến 3D chỉ có đoạn thẳng, nhưng mỗi đỉnh có thể ở một độ cao khác: một tuyến ống, tim đường, một đường cáp.
+
+### Cách vẽ đa tuyến 3D ở các độ cao khác nhau?
+
+Gõ mỗi điểm kèm Z, `x,y,z`, hoặc bắt điểm vào các đối tượng ở độ cao bạn muốn. Khi bật nhập liệu động, một điểm sau điểm đầu là tương đối: `60,0,15` đi 60 theo X và lên 15 so với điểm trước.
+
+### Làm sao làm trơn đa tuyến 3D?
+
+Dùng [`PEDIT`](/docs/commands/pedit) cho nó và chọn Spline curve: một đường cong trơn nằm trong khung các đỉnh. Decurve làm nó thẳng trở lại.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PLINE (đa tuyến) trong AutoCAD](/docs/commands/pline)
+- [Lệnh PEDIT (hiệu chỉnh đa tuyến) trong AutoCAD](/docs/commands/pedit)
+- [Lệnh SPLINE (đường cong spline) trong AutoCAD](/docs/commands/spline)
+- [Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD](/docs/commands/ucs)

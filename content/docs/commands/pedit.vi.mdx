@@ -1,0 +1,102 @@
+---
+title: "Lệnh PEDIT (hiệu chỉnh đa tuyến) trong AutoCAD"
+metaTitle: "Lệnh PEDIT (PE) nối và sửa đa tuyến trong CAD"
+description: "Lệnh PEDIT (PE) theo từng dòng nhắc: biến đoạn thẳng thành đa tuyến, Join, Width, Fit và Spline, Edit vertex, Multiple. Dùng thử miễn phí ngay trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của PEDIT trong CAD là gì?","answer":"PE, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _PEDIT trong AutoCAD ở mọi ngôn ngữ. Nhấp đúp vào một đa tuyến cũng chạy lệnh này."},{"question":"Cách nối các đoạn thẳng thành đa tuyến bằng PEDIT?","answer":"Chạy PEDIT, chọn một trong các đoạn thẳng và nhấn Enter để chuyển nó thành đa tuyến, rồi chọn Join và chọn các đoạn còn lại: những đoạn nối đầu với đầu trở thành một đa tuyến. JOIN làm việc này trong một bước."},{"question":"Vì sao lệnh PEDIT không dùng được với đối tượng?","answer":"PEDIT hiệu chỉnh đa tuyến, và đề nghị chuyển đổi đoạn thẳng, cung tròn và spline; mọi thứ khác, văn bản, đường tròn, khối, đều bị từ chối và được hỏi lại. Đối tượng trên lớp bị khóa nhận “The object is on a locked layer.”. Join chỉ thêm các đối tượng có đầu gặp chính xác đầu của đa tuyến: với khe hở, dùng Multiple và một khoảng cách dung sai."},{"question":"Cách đổi bề rộng của đa tuyến?","answer":"Chọn Width và nhập bề rộng: mọi phân đoạn nhận giá trị đó. Với một phân đoạn, dùng Edit, dời đến đỉnh nơi phân đoạn bắt đầu và chọn Width của nó."},{"question":"Cách làm cong một đa tuyến?","answer":"Fit cho các cung tròn đi qua mọi đỉnh; Spline tạo một đường cong trơn hơn được các đỉnh định khung. Decurve làm thẳng lại."}]
+---
+
+Lệnh PEDIT hiệu chỉnh một đa tuyến. Chọn một đa tuyến tại `Select polyline or [Multiple]:`, hoặc chọn nó trước khi chạy lệnh; nhấp đúp vào một đa tuyến cũng chạy PEDIT trên nó. Nếu chọn một đoạn thẳng, cung tròn hoặc spline, lệnh báo `Object selected is not a polyline` và hỏi có chuyển nó thành đa tuyến hay không, mặc định là Yes: đa tuyến mới thế chỗ và lấy các thuộc tính của nó. Sau đó lệnh hỏi lựa chọn lặp đi lặp lại, mỗi lựa chọn được áp dụng ngay, cho đến khi Enter kết thúc. Đa tuyến 3D có danh sách ngắn hơn, không có bề rộng, không làm trơn bằng cung và không có phát sinh kiểu đường, và lựa chọn spline của nó là `Spline`. Esc giữ lại những gì đã làm; toàn bộ việc hiệu chỉnh là một bước mà `U` hoàn tác.
+
+- **Lệnh:** `PEDIT`
+- **Lệnh tắt:** `PE`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `PE` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="pedit" caption="Ba đoạn thẳng nối đầu với đầu: PEDIT biến đoạn thứ nhất thành đa tuyến, nối hai đoạn còn lại vào nó và cho nó bề rộng 2." />
+
+## Các lựa chọn [#options]
+
+### `Multiple` (`M`) [#multiple]
+
+Hiệu chỉnh nhiều đa tuyến cùng lúc: chọn chúng, cho biết có chuyển các đoạn thẳng, cung tròn và spline trong số đó hay không, rồi mỗi lựa chọn được áp dụng cho tất cả. Join của nó hỏi khoảng cách dung sai (fuzz distance) và một `Jointype`: `Extend` cắt xén hoặc kéo dài các phân đoạn cuối cho gặp nhau, `Add` nối khe hở bằng một phân đoạn mới, `Both` kéo dài ở chỗ được và thêm ở chỗ không được.
+
+### `Close` (`C`) [#close]
+
+Khép kín đa tuyến bằng một phân đoạn từ đỉnh cuối về đỉnh đầu, là cung tròn khi phân đoạn cuối là cung tròn. Với đa tuyến kín, lựa chọn là `Open`, bỏ phân đoạn đó đi.
+
+### `Join` (`J`) [#join]
+
+Thêm các đoạn thẳng, cung tròn và đa tuyến hở gặp hai đầu của đa tuyến, đầu với đầu, và cho biết đã thêm bao nhiêu phân đoạn. Không nối được vào một đa tuyến kín: `Can't join to a closed polyline`.
+
+### `Width` (`W`) [#width]
+
+Một bề rộng cho mọi phân đoạn, nhập số hoặc đo bằng hai điểm; 0 bỏ bề rộng.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+Đặt một dấu X tại đỉnh đầu tiên và hỏi làm gì tại đó: `Next` và `Previous` dời dấu X, `Move` di chuyển đỉnh, `Insert` thêm một đỉnh sau nó, `Break` và `Straighten` ghi nhớ đỉnh, bạn dời dấu X sang đỉnh khác, và `Go` ngắt đa tuyến giữa hai đỉnh hoặc biến phần nằm giữa thành một phân đoạn thẳng, `Width` đặt bề rộng đầu và cuối của phân đoạn tiếp theo, `Tangent` cho đỉnh một hướng để dùng cho Fit sau này, và `eXit` quay lại.
+
+### `Fit` (`F`) [#fit]
+
+Vẽ một đường cong trơn gồm các cung tròn đi qua mọi đỉnh, tiếp tuyến tại chỗ chúng gặp nhau, như cách làm trơn của AutoCAD đặt chúng. Các đỉnh vẫn còn, và sửa chúng sẽ thay đổi hình dạng đường cong.
+
+### `Spline` (`S`) [#spline]
+
+Khớp một đường B-spline vào đa tuyến, được các đỉnh định khung thay vì đi qua chúng: bậc hai hoặc bậc ba, theo SPLINETYPE, và mịn theo SPLINESEGS. Của đa tuyến 3D là `Spline`. Object của SPLINE biến một đa tuyến như vậy thành một spline thực sự.
+
+### `Decurve` (`D`) [#decurve]
+
+Bỏ đường cong Fit hoặc Spline: trở lại các phân đoạn thẳng giữa các đỉnh.
+
+### `Ltype gen` (`L`) [#ltype-gen]
+
+`ON` rải kiểu đường thành một mẫu liên tục dọc theo toàn bộ đa tuyến, nên một đa tuyến nét đứt có các phân đoạn ngắn vẫn hiện nét gạch; `OFf`, mặc định, bắt đầu lại mẫu ở mỗi đỉnh.
+
+### `Reverse` (`R`) [#reverse]
+
+Đảo chiều đa tuyến: các đỉnh theo thứ tự ngược lại, các cung tròn và bề rộng đi theo.
+
+### `Undo` (`U`) [#undo]
+
+Hủy lựa chọn cuối cùng của lần chạy này, và tiếp tục hỏi.
+
+## Những gì chưa làm được [#missing]
+
+PEDITACCEPT: chọn một đoạn thẳng, cung tròn hoặc spline luôn được hỏi trước khi chuyển đổi. PLINECONVERTMODE: một spline trở thành đa tuyến gồm các phân đoạn thẳng, nhiều hơn hẳn so với AutoCAD tạo ra, không bao giờ là cung tròn. Một đa tuyến đã làm trơn hiển thị trong bảng Thuộc tính như một đa tuyến thường, không có tiêu đề 2D Polyline và hàng Fit/Smooth của AutoCAD. Multiple khi tập chọn chỉ có đa tuyến 3D hỏi dòng nhắc 3D, trong khi AutoCAD hỏi dòng nhắc 2D. `Multiple` không hiệu chỉnh lưới đa giác (polygon mesh).
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#pedit--pe--es-editpol--pe--pt-br-editarp--edp--fr-pedit--pe--it-editpl--ep--de-pedit--pe--ru-полред--прд--pl-edplin--edp--cs-kedit--ke--hu-vledit--ve)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của PEDIT trong CAD là gì?
+
+`PE`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_PEDIT` trong AutoCAD ở mọi ngôn ngữ. Nhấp đúp vào một đa tuyến cũng chạy lệnh này.
+
+### Cách nối các đoạn thẳng thành đa tuyến bằng PEDIT?
+
+Chạy PEDIT, chọn một trong các đoạn thẳng và nhấn Enter để chuyển nó thành đa tuyến, rồi chọn `Join` và chọn các đoạn còn lại: những đoạn nối đầu với đầu trở thành một đa tuyến. [`JOIN`](/docs/commands/join) làm việc này trong một bước.
+
+### Vì sao lệnh PEDIT không dùng được với đối tượng?
+
+PEDIT hiệu chỉnh đa tuyến, và đề nghị chuyển đổi đoạn thẳng, cung tròn và spline; mọi thứ khác, văn bản, đường tròn, khối, đều bị từ chối và được hỏi lại. Đối tượng trên lớp bị khóa nhận `The object is on a locked layer.`. Join chỉ thêm các đối tượng có đầu gặp chính xác đầu của đa tuyến: với khe hở, dùng `Multiple` và một khoảng cách dung sai.
+
+### Cách đổi bề rộng của đa tuyến?
+
+Chọn `Width` và nhập bề rộng: mọi phân đoạn nhận giá trị đó. Với một phân đoạn, dùng `Edit`, dời đến đỉnh nơi phân đoạn bắt đầu và chọn `Width` của nó.
+
+### Cách làm cong một đa tuyến?
+
+`Fit` cho các cung tròn đi qua mọi đỉnh; `Spline` tạo một đường cong trơn hơn được các đỉnh định khung. `Decurve` làm thẳng lại.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PLINE (đa tuyến) trong AutoCAD](/docs/commands/pline)
+- [Lệnh JOIN (nối đối tượng) trong AutoCAD](/docs/commands/join)
+- [Lệnh EXPLODE (phá vỡ) trong AutoCAD](/docs/commands/explode)
+- [Lệnh SPLINE (đường cong spline) trong AutoCAD](/docs/commands/spline)

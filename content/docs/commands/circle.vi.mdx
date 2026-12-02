@@ -1,0 +1,80 @@
+---
+title: "Lệnh CIRCLE (vẽ đường tròn) trong AutoCAD"
+metaTitle: "Lệnh CIRCLE (C) vẽ đường tròn trong CAD"
+description: "Lệnh CIRCLE (C) trong AutoCAD theo từng dòng nhắc: tâm và bán kính hoặc Diameter, 2P, 3P và Ttr, đường tròn tiếp xúc hai đối tượng. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt vẽ đường tròn trong CAD là gì?","answer":"C, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _CIRCLE trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách vẽ đường tròn tiếp xúc với hai đường thẳng?","answer":"Chọn Ttr, chọn đoạn thẳng thứ nhất, rồi đoạn thứ hai, gần chỗ đường tròn cần tiếp xúc, và gõ bán kính."},{"question":"Cách vẽ đường tròn tiếp xúc với ba đối tượng?","answer":"Chọn 3P và gõ _TAN trước mỗi điểm trong ba điểm, chọn mỗi đối tượng gần chỗ đường tròn cần tiếp xúc."},{"question":"Cách vẽ đường tròn theo đường kính trong CAD?","answer":"Cho tâm, rồi chọn Diameter và gõ đường kính. Hoặc chọn 2P và cho hai đầu của đường kính."}]
+---
+
+CIRCLE vẽ một đường tròn từ tâm và bán kính, gõ vào hoặc cho bằng một điểm trên đường tròn, hoặc theo một trong các cách khác mà dòng nhắc đầu tiên đề xuất. Enter tại bán kính lặp lại kích thước của đường tròn vừa vẽ, được giữ cho bản vẽ. Trong khi bạn cho bán kính, một đường nét đứt màu hổ phách chạy từ tâm đến con trỏ, vượt qua vành khi bạn cho đường kính, như AutoCAD vẽ. Đường tròn nằm trong mặt phẳng của điểm thứ nhất, ở cao độ hiện hành nếu điểm đó không có Z riêng.
+
+- **Lệnh:** `CIRCLE`
+- **Lệnh tắt:** `C`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `C` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="circle" caption="Ba đường tròn: tâm và bán kính, hai đầu của một đường kính (2P), tâm và Diameter." />
+
+## Các lựa chọn [#options]
+
+### `3P` [#3p]
+
+Qua ba điểm. Gõ kèm truy bắt điểm Tiếp tuyến, `_TAN` tại mỗi điểm, đó là Tan, Tan, Tan của AutoCAD: đường tròn tiếp xúc ba đối tượng.
+
+### `2P` [#2p]
+
+Từ hai đầu của một đường kính.
+
+### `Ttr (tan tan radius)` (`T`) [#ttr]
+
+Tiếp xúc hai đối tượng, với một bán kính: chọn từng đoạn thẳng, đường tròn hoặc cung tròn gần chỗ đường tròn cần tiếp xúc, rồi cho bán kính. Trong các đường tròn phù hợp, lệnh vẽ đường tròn tiếp xúc gần các điểm chọn nhất; khi không có đường tròn nào, lệnh báo `Circle does not exist.`.
+
+### `Diameter` (`D`) [#diameter]
+
+Tại dòng nhắc bán kính: cho đường kính thay vào, gõ vào hoặc bằng một điểm.
+
+## Những gì chưa làm được [#missing]
+
+Ttr trên một phân đoạn đa tuyến, mà AutoCAD nhận còn MellowCAD từ chối; mục Tan, Tan, Tan trên thanh Ribbon (gõ vào, 3P với ba truy bắt điểm Tiếp tuyến, vẫn dùng được); Quick Properties khi nhấp đúp vào đường tròn.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#circle--c--es-circulo--c--pt-br-circulo--ci--fr-cercle--c--it-cerchio--c--de-kreis--k--ru-круг--к--pl-okrąg--o--cs-kružnice--kr--hu-kör--k)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt vẽ đường tròn trong CAD là gì?
+
+`C`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_CIRCLE` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách vẽ đường tròn tiếp xúc với hai đường thẳng?
+
+Chọn `Ttr`, chọn đoạn thẳng thứ nhất, rồi đoạn thứ hai, gần chỗ đường tròn cần tiếp xúc, và gõ bán kính.
+
+### Cách vẽ đường tròn tiếp xúc với ba đối tượng?
+
+Chọn `3P` và gõ `_TAN` trước mỗi điểm trong ba điểm, chọn mỗi đối tượng gần chỗ đường tròn cần tiếp xúc.
+
+### Cách vẽ đường tròn theo đường kính trong CAD?
+
+Cho tâm, rồi chọn `Diameter` và gõ đường kính. Hoặc chọn `2P` và cho hai đầu của đường kính.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: tấm đệm](/docs/exercises/gasket)
+- [Bài tập AutoCAD 2D: giá đỡ chữ L](/docs/exercises/l-bracket)
+- [Bài tập AutoCAD 3D: tấm đế lắp](/docs/exercises/mounting-plate)
+- [Bài tập AutoCAD 2D: mặt bích](/docs/exercises/flange)
+- [Bài tập AutoCAD 2D: bàn tròn và ghế](/docs/exercises/round-table)
+- [Bài tập AutoCAD 2D: thanh nối với đường tiếp tuyến](/docs/exercises/link)
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh ARC (vẽ cung tròn) trong AutoCAD](/docs/commands/arc)
+- [Lệnh ELLIPSE (vẽ elip) trong AutoCAD](/docs/commands/ellipse)
+- [Lệnh OFFSET (sao chép song song) trong AutoCAD](/docs/commands/offset)
+- [Lệnh DIMRADIUS (kích thước bán kính) trong AutoCAD](/docs/commands/dimradius)

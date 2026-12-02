@@ -30,6 +30,7 @@ const catalogs: Record<AppLocale, () => Promise<{ default: object }>> = {
   ko: () => import("@/messages/ko.json"),
   "zh-CN": () => import("@/messages/zh-CN.json"),
   "zh-TW": () => import("@/messages/zh-TW.json"),
+  vi: () => import("@/messages/vi.json"),
 }
 
 export function mergeMessages(base: Tree, override: Tree): Tree {

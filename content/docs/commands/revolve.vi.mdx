@@ -1,0 +1,92 @@
+---
+title: "Lệnh REVOLVE (tạo khối tròn xoay) trong AutoCAD"
+metaTitle: "Lệnh REVOLVE (REV) tạo khối tròn xoay CAD"
+description: "Cách dùng lệnh REVOLVE (REV) xoay biên dạng 2D quanh một trục thành khối rắn 3D trong AutoCAD theo từng dòng nhắc: trục, Object, X, Y, Z. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của REVOLVE trong CAD là gì?","answer":"REV, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _REVOLVE trong AutoCAD ở bất kỳ ngôn ngữ nào."},{"question":"Cách xoay biên dạng quanh một trục trong CAD?","answer":"Vẽ một nửa mặt cắt thành một đối tượng kín cạnh đường trục, một đa tuyến kín hoặc một miền. Chạy REVOLVE, chọn biên dạng và nhấn Enter; nhấn Enter lần nữa để chọn Object và chọn đường trục, hoặc cho hai đầu của trục; rồi Enter để xoay trọn một vòng."},{"question":"Vì sao lệnh REVOLVE bị lỗi?","answer":"Thường gặp nhất là trục cắt qua biên dạng: REVOLVE báo “The object should be on one side of the axis.” và kết thúc. Dời trục ra mép biên dạng hoặc xa hơn; một cạnh nằm trên trục thì được chấp nhận. Trục vuông góc với mặt phẳng của biên dạng nhận “Axis of revolution is perpendicular to plane of revolve curve.”, và biên dạng hở bị từ chối, vì MellowCAD chưa có bề mặt."},{"question":"Cách xoay biên dạng không trọn vòng trong CAD?","answer":"Gõ góc, 90 hoặc 270, ở dòng nhắc góc. STart bắt đầu vòng xoay ở vị trí xa hơn, và Reverse xoay theo chiều ngược lại."}]
+---
+
+Lệnh REVOLVE xoay các biên dạng 2D kín quanh một trục thành khối rắn 3D: một hình chữ nhật có một cạnh nằm trên trục tạo thành hình trụ, một đường tròn đặt cạnh trục tạo thành vành khuyên. Chọn các biên dạng — đường tròn, elip, đa tuyến hoặc spline kín, miền — rồi nhấn Enter; cho trục bằng hai điểm hoặc bằng một lựa chọn của nó, rồi cho góc, Enter lấy trọn một vòng. Mỗi biên dạng trở thành một khối rắn trên lớp hiện hành và bị xóa, như DELOBJ quy định theo mặc định. Cả lệnh là một bước mà Hoàn tác lấy lại.
+
+Trục nằm trong mặt phẳng của biên dạng, với toàn bộ biên dạng ở một phía của trục, nếu không lệnh kết thúc với `The object should be on one side of the axis.` trước khi hỏi góc. Góc xoay theo quy tắc bàn tay phải quanh trục, từ điểm thứ nhất đến điểm thứ hai của trục; góc âm xoay theo chiều ngược lại. 3D của MellowCAD chỉ có khối rắn, và vẫn mới một phần: các biên dạng hở, mà AutoCAD biến thành bề mặt, bị từ chối.
+
+- **Lệnh:** `REVOLVE`
+- **Lệnh tắt:** `REV`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `REV` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="revolve" caption="Một biên dạng có gờ xoay trọn một vòng quanh trục Y: một ống cuộn, nhìn từ hướng đông nam ở dạng hiển thị Ẩn nét khuất." />
+
+## Các lựa chọn [#options]
+
+### `MOde` (`MO`) [#mode]
+
+Hỏi `SOlid` hoặc `SUrface`, như [`EXTRUDE`](/docs/commands/extrude): vì chưa có đối tượng bề mặt, chỉ `SOlid`, mặc định, được nhận.
+
+### `Object` (`O`) [#object]
+
+Mặc định của dòng nhắc trục, nên Enter chọn nó: chọn một đoạn thẳng, đa tuyến, cung tròn hoặc spline, và trục chạy thẳng giữa hai đầu của nó, từ đầu gần chỗ bạn chọn hơn. Một đối tượng kín không có đầu: `Cannot get axis direction from a closed curve or edge.`, và lệnh kết thúc.
+
+### `X` [#x]
+
+Trục X của UCS, đi qua gốc tọa độ.
+
+### `Y` [#y]
+
+Trục Y của UCS, đi qua gốc tọa độ: một biên dạng vẽ ở bên phải trục, như trong phần minh họa, xoay thành một chi tiết nằm dọc theo Y.
+
+### `Z` [#z]
+
+Trục Z của UCS, đi qua gốc tọa độ. Một biên dạng trên mặt phẳng XY của UCS vuông góc với trục này, nên REVOLVE trả lời `Axis of revolution is perpendicular to plane of revolve curve.` và kết thúc: Z dành cho biên dạng đứng thẳng.
+
+### `STart angle` (`ST`) [#start]
+
+Ở dòng nhắc góc: góc bắt đầu, mặc định luôn là 0. Biên dạng được xoay đến đó trước, rồi góc được hỏi lại.
+
+### `Reverse` (`R`) [#reverse]
+
+Đảo chiều trục, để góc chạy theo chiều ngược lại, rồi hỏi lại góc.
+
+### `EXpression` (`EX`) [#expression]
+
+Góc dưới dạng một biểu thức số học, như trong [`EXTRUDE`](/docs/commands/extrude).
+
+## Những gì chưa làm được [#missing]
+
+Trục nằm ngoài mặt phẳng của biên dạng, mà AutoCAD xoay biên dạng quanh nó thành bề mặt: ở đây REVOLVE báo `Unable to revolve the selected object.` và kết thúc. Cung elip hoặc cạnh của khối rắn làm trục Object. Chế độ SUrface và các biên dạng hở, vì chưa có đối tượng bề mặt. Bản xem trước xoay theo con trỏ: trong lúc bạn cho góc, trọn một vòng được hiện ra. [`EXPLODE`](/docs/commands/explode) một khối tròn xoay, mà AutoCAD biến thành bề mặt và miền. Các grip của nó, và sửa góc của nó trong bảng Thuộc tính.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#revolve--rev--es-revolucion--rv--pt-br-revolucao--rev--fr-revolution--rev--it-rivoluzione--riv--de-rotation--rot--ru-вращать--вщ--pl-przekręć--przk--cs-orotuj--ort--hu-megforgat--mfr)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của REVOLVE trong CAD là gì?
+
+`REV`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_REVOLVE` trong AutoCAD ở bất kỳ ngôn ngữ nào.
+
+### Cách xoay biên dạng quanh một trục trong CAD?
+
+Vẽ một nửa mặt cắt thành một đối tượng kín cạnh đường trục, một đa tuyến kín hoặc một miền. Chạy REVOLVE, chọn biên dạng và nhấn Enter; nhấn Enter lần nữa để chọn `Object` và chọn đường trục, hoặc cho hai đầu của trục; rồi Enter để xoay trọn một vòng.
+
+### Vì sao lệnh REVOLVE bị lỗi?
+
+Thường gặp nhất là trục cắt qua biên dạng: REVOLVE báo `The object should be on one side of the axis.` và kết thúc. Dời trục ra mép biên dạng hoặc xa hơn; một cạnh nằm trên trục thì được chấp nhận. Trục vuông góc với mặt phẳng của biên dạng nhận `Axis of revolution is perpendicular to plane of revolve curve.`, và biên dạng hở bị từ chối, vì MellowCAD chưa có bề mặt.
+
+### Cách xoay biên dạng không trọn vòng trong CAD?
+
+Gõ góc, 90 hoặc 270, ở dòng nhắc góc. `STart` bắt đầu vòng xoay ở vị trí xa hơn, và `Reverse` xoay theo chiều ngược lại.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 3D: puly](/docs/exercises/pulley)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh EXTRUDE (đùn khối) trong AutoCAD](/docs/commands/extrude)
+- [Lệnh PRESSPULL (nhấn kéo) trong AutoCAD](/docs/commands/presspull)
+- [Lệnh REGION (tạo miền) trong AutoCAD](/docs/commands/region)
+- [Lệnh UNION (cộng khối) trong AutoCAD](/docs/commands/union)

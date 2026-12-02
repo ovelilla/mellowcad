@@ -1,0 +1,52 @@
+---
+title: "Lệnh EXPLODE (phá vỡ) trong AutoCAD"
+metaTitle: "Lệnh EXPLODE (X) phá khối, phá vỡ trong CAD"
+description: "Cách dùng lệnh EXPLODE (X): đa tuyến thành đoạn thẳng và cung, khối thành các đối tượng, văn bản thành từng dòng, mặt cắt thành đường. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của EXPLODE trong CAD là gì?","answer":"X, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _EXPLODE trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách hoàn tác lệnh phá vỡ (EXPLODE)?","answer":"Gõ U hoặc nhấn Ctrl+Z ngay: lần phá vỡ là một bước hoàn tác. Về sau, JOIN nối các đoạn thẳng và cung gặp nhau đầu nối đầu trở lại thành một đa tuyến, và BLOCK gộp các đối tượng thành một khối lần nữa."},{"question":"Có phá vỡ được văn bản (text) trong CAD không?","answer":"Văn bản nhiều dòng thì được: mỗi dòng thành một văn bản một dòng. Văn bản một dòng đã là phần nhỏ nhất, và EXPLODE từ chối nó."},{"question":"Cách phá khối (block) trong CAD?","answer":"Chọn tham chiếu khối và nhấn Enter: nó thành các đối tượng của khối, tại nơi tham chiếu vẽ chúng. Khối lồng bên trong vẫn là khối: phá vỡ nó thêm lần nữa. Thuộc tính khối trở lại dạng định nghĩa, không có giá trị."}]
+---
+
+Lệnh EXPLODE (phá vỡ) tách một đối tượng phức hợp thành các đối tượng tạo nên nó. Chọn đối tượng và nhấn Enter: đa tuyến thành các đoạn thẳng và cung tròn dọc theo đường tâm của nó, tham chiếu khối thành các đối tượng của khối, xuống một cấp, văn bản nhiều dòng thành một văn bản một dòng cho mỗi dòng hiển thị, và mặt cắt dạng mẫu thành các đường của mẫu. Mỗi phần giữ lớp và thuộc tính của đối tượng; các phần của khối giữ thuộc tính riêng của chúng. Đa tuyến có bề rộng mất bề rộng, và EXPLODE báo điều đó. Đoạn thẳng, đường tròn, cung tròn, văn bản một dòng và kích thước không phá vỡ được: chúng bị từ chối khi được chọn, còn spline, elip hoặc mặt cắt tô đặc bị từ chối khi kết thúc chọn. Lần phá vỡ là một bước hoàn tác.
+
+- **Lệnh:** `EXPLODE`
+- **Lệnh tắt:** `X`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `X` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="explode" caption="Một hình chữ nhật, là một đa tuyến, được phá vỡ thành bốn đoạn thẳng, rồi xóa riêng một đoạn." />
+
+## Những gì chưa làm được [#missing]
+
+Kích thước, mà AutoCAD phá vỡ thành đường, mũi tên và chữ còn MellowCAD từ chối. Mặt cắt có mẫu không có sẵn ở đây bị từ chối như mặt cắt tô đặc, và văn bản nhiều dòng sau khi phá vỡ nằm ở chỗ phông chữ vẽ nó, lệch rất nhỏ so với vị trí của AutoCAD.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#explode--x--es-descomp--dp--pt-br-explodir--x--fr-decomposer--de--decompos--it-esplodi--e--de-ursprung--ur--ru-расчленить--расч--pl-rozbij--r--cs-rozlož--x--hu-szétvet--szv)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của EXPLODE trong CAD là gì?
+
+`X`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_EXPLODE` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách hoàn tác lệnh phá vỡ (EXPLODE)?
+
+Gõ `U` hoặc nhấn Ctrl+Z ngay: lần phá vỡ là một bước hoàn tác. Về sau, [`JOIN`](/docs/commands/join) nối các đoạn thẳng và cung gặp nhau đầu nối đầu trở lại thành một đa tuyến, và [`BLOCK`](/docs/commands/block) gộp các đối tượng thành một khối lần nữa.
+
+### Có phá vỡ được văn bản (text) trong CAD không?
+
+Văn bản nhiều dòng thì được: mỗi dòng thành một văn bản một dòng. Văn bản một dòng đã là phần nhỏ nhất, và EXPLODE từ chối nó.
+
+### Cách phá khối (block) trong CAD?
+
+Chọn tham chiếu khối và nhấn Enter: nó thành các đối tượng của khối, tại nơi tham chiếu vẽ chúng. Khối lồng bên trong vẫn là khối: phá vỡ nó thêm lần nữa. Thuộc tính khối trở lại dạng định nghĩa, không có giá trị.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh JOIN (nối đối tượng) trong AutoCAD](/docs/commands/join)
+- [Lệnh BLOCK (tạo khối) trong AutoCAD](/docs/commands/block)
+- [Lệnh PEDIT (hiệu chỉnh đa tuyến) trong AutoCAD](/docs/commands/pedit)
+- [Lệnh INSERT (chèn khối) trong AutoCAD](/docs/commands/insert)

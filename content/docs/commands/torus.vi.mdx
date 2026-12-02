@@ -1,0 +1,76 @@
+---
+title: "Lệnh TORUS (hình xuyến) trong AutoCAD"
+metaTitle: "Lệnh TORUS (TOR) vẽ hình xuyến 3D trong CAD"
+description: "Lệnh TORUS (TOR) vẽ hình xuyến 3D theo từng dòng nhắc: tâm, bán kính vòng, bán kính ống, Diameter, 3P, 2P và Ttr. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của TORUS trong CAD là gì?","answer":"TOR. Gõ nó rồi nhấn Enter hoặc Space, sau đó cho tâm, bán kính vòng và bán kính ống: 0,0,0, 30 và 8 vẽ hình xuyến trong phần minh họa."},{"question":"Bán kính và bán kính ống khác nhau thế nào?","answer":"Bán kính chạy từ tâm hình xuyến đến giữa ống; bán kính ống là bán kính của chính ống. Một hình xuyến có đường kính ngoài 76 với ống dày 16 có bán kính 30 và bán kính ống 8."},{"question":"Cách vẽ hình xuyến như quả bóng bầu dục?","answer":"Cho một bán kính âm, rồi một bán kính ống lớn hơn độ lớn của nó: -5 và 8 tạo một hình kín nhọn ở hai đầu. Bán kính ống không lớn hơn thì bị từ chối và được hỏi lại."},{"question":"Vì sao hình xuyến trông như hai đường tròn?","answer":"Bạn đang nhìn nó từ trên xuống, ở hình chiếu bằng. Hãy xoay góc nhìn: một góc của ViewCube, -VIEW và SEIso, hoặc 3DORBIT. VSCURRENT với Conceptual tô bóng nó."}]
+---
+
+Lệnh TORUS (hình xuyến) vẽ một khối rắn 3D hình vòng, như chiếc bánh vòng: cho tâm, rồi bán kính của vòng, từ tâm đến giữa ống, rồi bán kính của ống. Vòng nằm trên mặt phẳng XY của UCS, ở cao độ Z của tâm. Một điểm cho ở dòng nhắc của ống được đo từ điểm trên vòng, điểm mà bán kính đã được cho ở đó. Bán kính vòng là mặc định dùng chung của các khối cơ bản, còn bán kính ống có mặc định riêng, mà Enter chấp nhận. Hình xuyến nằm trên lớp hiện hành, và Hoàn tác lấy lại nó trong một bước.
+
+Bán kính vòng âm với ống rộng hơn tạo ra một khối như quả bóng bầu dục, hai đầu nhọn; vòng hẹp hơn ống tạo ra hình quả táo. Ở Khung dây 2D và Ẩn nét khuất, nó được vẽ bằng các đường quanh ống và quanh vòng, với số đường theo `ISOLINES`. [`LIST`](/docs/commands/list) hiện vị trí, pháp tuyến, bán kính xuyến và bán kính ống của nó, và bảng Thuộc tính cho phép nhập cả hai bán kính. Grip của nó dùng để di chuyển nó, đặt bán kính vòng và đặt bán kính ống. Nó là một khối rắn 3D cho [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) và phần còn lại của 3D trong MellowCAD, vốn chỉ có khối rắn và vẫn chưa đầy đủ.
+
+- **Lệnh:** `TORUS`
+- **Lệnh tắt:** `TOR`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `TOR` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="torus" caption="Một hình xuyến bán kính 30 với ống bán kính 8, nhìn từ hướng đông nam ở dạng hiển thị Khái niệm." />
+
+## Các lựa chọn [#options]
+
+### `3P` [#3p]
+
+Ở dòng nhắc tâm: hỏi ba điểm, và vòng là đường tròn đi qua chúng, trong mặt phẳng của chúng.
+
+### `2P` [#2p]
+
+Ở dòng nhắc tâm: hỏi hai đầu mút của đường kính vòng.
+
+### `Ttr` (`T`) [#ttr]
+
+Ở dòng nhắc tâm: chọn hai đoạn thẳng, đường tròn hoặc cung tròn, với truy bắt Tangent, và cho một bán kính: vòng tiếp xúc với cả hai, ở cao độ của chúng.
+
+### `Diameter` (`D`) [#diameter]
+
+Ở dòng nhắc bán kính vòng: hỏi đường kính của hình xuyến thay vào đó. Ở dòng nhắc của ống: hỏi đường kính của ống. Mỗi dòng nhắc đề xuất gấp đôi mặc định của nó.
+
+### `2Point` (`2P`) [#2point]
+
+Ở dòng nhắc bán kính ống: hỏi hai điểm, và bán kính ống là khoảng cách giữa chúng.
+
+## Những gì chưa làm được [#missing]
+
+[`EXPLODE`](/docs/commands/explode) một hình xuyến, mà AutoCAD biến thành một bề mặt: MellowCAD không có bề mặt, nên lệnh báo không phá vỡ được. Move, Rotate, Scale và Mirror từ một grip nóng, và đường viền bao mà `DISPSILH` của AutoCAD vẽ.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#torus--tor--es-toroide--tor--pt-br-toroide--toro--fr-tore--tor--it-toro--tor--de-torus--tor--ru-тор--pl-torus--tor--cs-anuloid--anu--hu-tórusz--tor)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của TORUS trong CAD là gì?
+
+`TOR`. Gõ nó rồi nhấn Enter hoặc Space, sau đó cho tâm, bán kính vòng và bán kính ống: `0,0,0`, `30` và `8` vẽ hình xuyến trong phần minh họa.
+
+### Bán kính và bán kính ống khác nhau thế nào?
+
+Bán kính chạy từ tâm hình xuyến đến giữa ống; bán kính ống là bán kính của chính ống. Một hình xuyến có đường kính ngoài 76 với ống dày 16 có bán kính 30 và bán kính ống 8.
+
+### Cách vẽ hình xuyến như quả bóng bầu dục?
+
+Cho một bán kính âm, rồi một bán kính ống lớn hơn độ lớn của nó: `-5` và `8` tạo một hình kín nhọn ở hai đầu. Bán kính ống không lớn hơn thì bị từ chối và được hỏi lại.
+
+### Vì sao hình xuyến trông như hai đường tròn?
+
+Bạn đang nhìn nó từ trên xuống, ở hình chiếu bằng. Hãy xoay góc nhìn: một góc của ViewCube, `-VIEW` và `SEIso`, hoặc [`3DORBIT`](/docs/commands/3dorbit). [`VSCURRENT`](/docs/commands/vscurrent) với `Conceptual` tô bóng nó.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh SPHERE (hình cầu) trong AutoCAD](/docs/commands/sphere)
+- [Lệnh CYLINDER (vẽ hình trụ) trong AutoCAD](/docs/commands/cylinder)
+- [Lệnh REVOLVE (tạo khối tròn xoay) trong AutoCAD](/docs/commands/revolve)
+- [Lệnh SUBTRACT (trừ khối) trong AutoCAD](/docs/commands/subtract)

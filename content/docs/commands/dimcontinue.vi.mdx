@@ -1,0 +1,68 @@
+---
+title: "Lệnh DIMCONTINUE (kích thước nối tiếp) trong AutoCAD"
+metaTitle: "Lệnh DIMCONTINUE (DCO): kích thước nối tiếp"
+description: "Cách lệnh DIMCONTINUE (DCO) ghi chuỗi kích thước nối tiếp từ kích thước cuối, từng dòng nhắc: gốc tiếp theo, Select và Undo. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của DIMCONTINUE trong CAD là gì?","answer":"DCO, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _DIMCONTINUE trong AutoCAD ở mọi ngôn ngữ."},{"question":"DIMCONTINUE và DIMBASELINE khác nhau thế nào?","answer":"DIMCONTINUE đặt các kích thước nối tiếp nhau trên một đường, mỗi kích thước bắt đầu từ chỗ kích thước trước kết thúc. DIMBASELINE đo tất cả từ cùng một đường gióng, mỗi kích thước trên một đường xa hơn."},{"question":"Cách nối tiếp từ một kích thước không phải kích thước cuối?","answer":"Nhấn Enter tại dòng nhắc đầu tiên, hoặc chọn Select, rồi chọn kích thước gần đường gióng sẽ nối tiếp từ đó: chuỗi kích thước kéo dài từ đó."},{"question":"Vì sao DIMCONTINUE yêu cầu chọn kích thước?","answer":"Lệnh không có kích thước nào để nối tiếp: chưa có kích thước thẳng hoặc xiên nào được tạo kể từ khi mở bản vẽ, như AutoCAD sau khi mở một bản vẽ, hoặc kích thước tạo gần nhất là kích thước góc. Hãy chọn kích thước để nối tiếp."}]
+---
+
+Lệnh DIMCONTINUE (ghi kích thước nối tiếp) vẽ một chuỗi kích thước nối tiếp nhau: mỗi kích thước bắt đầu tại đường gióng thứ hai của kích thước trước và đo đến điểm tiếp theo bạn chỉ định, trên cùng một đường kích thước. Lệnh nối tiếp kích thước thẳng hoặc xiên được tạo gần nhất kể từ khi mở bản vẽ, nên thường dùng sau [`DIMLINEAR`](/docs/commands/dimlinear) hoặc [`DIMALIGNED`](/docs/commands/dimaligned); nếu không có, lệnh hỏi nối tiếp kích thước nào. Dòng lệnh báo từng giá trị đo khi kích thước được tạo. Enter tại dòng nhắc gốc chọn `Select`, và Enter tại đó kết thúc lệnh, như Esc.
+
+Như trong AutoCAD, mỗi kích thước mới đo theo hướng của kích thước gốc, và lấy kiểu kích thước và lớp của kích thước gốc, với màu, kiểu đường và độ dày nét hiện hành.
+
+- **Lệnh:** `DIMCONTINUE`
+- **Lệnh tắt:** `DCO`
+- **Nhóm:** [Chú thích](/docs/commands#annotate)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `DCO` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="dimcontinue" caption="Một biên dạng bậc được ghi kích thước 30, rồi nối tiếp 40 và 30 trên cùng đường: hai gốc, rồi Enter hai lần." />
+
+## Các lựa chọn [#options]
+
+### `Select` (`S`) [#select]
+
+Hỏi kích thước để nối tiếp: chọn một kích thước thẳng hoặc xiên, gần đường gióng sẽ nối tiếp từ đó. Gõ một điểm tại đó cũng là chọn. Kích thước bán kính hoặc đường kính bị từ chối với `Linear, ordinate, or angular associative dimension required.`, và câu hỏi được lặp lại.
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác kích thước cuối của chuỗi và tiếp tục từ kích thước trước đó, bao nhiêu lần tùy số kích thước đã tạo. Khi không còn kích thước nào, lệnh trả lời `Command has been completely undone.` và dòng nhắc vẫn giữ nguyên.
+
+## Những gì chưa làm được [#missing]
+
+Kích thước không liên kết: chuỗi kích thước không đi theo đối tượng mà nó đo. Không nối tiếp được kích thước góc: AutoCAD nối tiếp kích thước góc vừa tạo hoặc được chọn; ở đây, nếu nó là kích thước vừa tạo, lệnh hỏi một kích thước, còn nếu được chọn thì nó bị từ chối như kích thước bán kính. Kích thước tọa độ (ordinate) chưa có.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimcontinue--dco--es-acocontinua--acocont--pt-br-cotaserie--cse--dimcont--fr-cotcont--cotn--it-dimcontinua--dco--de-bemweiter--bmwt--ru-рзмцепь--рцп--pl-wymszereg--ws--wymsz--cs-kótyřet--kre--kotyre--hu-méretfolytat--mfo--mfoly)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của DIMCONTINUE trong CAD là gì?
+
+`DCO`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_DIMCONTINUE` trong AutoCAD ở mọi ngôn ngữ.
+
+### DIMCONTINUE và DIMBASELINE khác nhau thế nào?
+
+DIMCONTINUE đặt các kích thước nối tiếp nhau trên một đường, mỗi kích thước bắt đầu từ chỗ kích thước trước kết thúc. [`DIMBASELINE`](/docs/commands/dimbaseline) đo tất cả từ cùng một đường gióng, mỗi kích thước trên một đường xa hơn.
+
+### Cách nối tiếp từ một kích thước không phải kích thước cuối?
+
+Nhấn Enter tại dòng nhắc đầu tiên, hoặc chọn `Select`, rồi chọn kích thước gần đường gióng sẽ nối tiếp từ đó: chuỗi kích thước kéo dài từ đó.
+
+### Vì sao DIMCONTINUE yêu cầu chọn kích thước?
+
+Lệnh không có kích thước nào để nối tiếp: chưa có kích thước thẳng hoặc xiên nào được tạo kể từ khi mở bản vẽ, như AutoCAD sau khi mở một bản vẽ, hoặc kích thước tạo gần nhất là kích thước góc. Hãy chọn kích thước để nối tiếp.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: trục bậc](/docs/exercises/shaft)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh DIMBASELINE (kích thước song song) trong AutoCAD](/docs/commands/dimbaseline)
+- [Ghi kích thước trong AutoCAD: lệnh DIMLINEAR](/docs/commands/dimlinear)
+- [Lệnh DIMSPACE (giãn cách kích thước) trong AutoCAD](/docs/commands/dimspace)
+- [Lệnh DIMALIGNED (kích thước xiên) trong AutoCAD](/docs/commands/dimaligned)

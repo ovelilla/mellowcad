@@ -1,0 +1,95 @@
+---
+title: "Lệnh SOLIDEDIT (sửa khối rắn) trong AutoCAD"
+metaTitle: "Lệnh SOLIDEDIT trong CAD: sửa mặt khối 3D"
+description: "Cách dùng lệnh SOLIDEDIT sửa các mặt của khối rắn 3D trong AutoCAD theo từng dòng nhắc: Extrude, Move, Rotate, Offset, Taper, Delete và Copy. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cách sửa khối 3D trong CAD?","answer":"Chạy SOLIDEDIT, chọn Face rồi chọn việc cần làm: Extrude hoặc Move một mặt để khối cao hơn, Delete để lấp một lỗ, Taper để làm nghiêng một mặt bên. Chọn các mặt, nhấn Enter và trả lời các dòng nhắc của lựa chọn. Để nhấn hoặc kéo nhanh, PRESSPULL cũng kéo được một mặt."},{"question":"Cách đùn một mặt của khối 3D trong CAD?","answer":"SOLIDEDIT, Face, Extrude, chọn mặt và nhấn Enter, rồi chiều cao và góc côn: 15 và 15 trong phần minh họa dựng một hình chóp cụt trên mặt trên của hình hộp."},{"question":"Cách xóa lỗ trên khối rắn trong CAD?","answer":"SOLIDEDIT, Face, Delete, chọn thành lỗ và nhấn Enter: lỗ được lấp. Cách đó cũng bỏ được một bo góc hoặc vát mép."},{"question":"Lệnh SOLIDEDIT và PRESSPULL khác nhau thế nào?","answer":"PRESSPULL dời một mặt bằng cách kéo hoặc theo một khoảng cách, vuông góc với chính nó. SOLIDEDIT làm được điều đó và hơn thế: làm côn, xoay, dời song song, xóa và sao chép các mặt, nhiều mặt cùng lúc."}]
+---
+
+Lệnh SOLIDEDIT sửa một khối rắn 3D theo các mặt của nó. Lệnh cho biết mỗi lần sửa có được kiểm tra không, rồi hỏi sửa gì: `Face`, rồi lựa chọn mặt, rồi các mặt, rồi những gì lựa chọn đó cần. Mỗi lần sửa được thực hiện ngay, và các lựa chọn mặt được hỏi lại, nên một lượt chạy có thể sửa nhiều lần; `eXit` hoặc Enter rời các lựa chọn mặt, rồi rời lệnh. Các mặt kề bên đi theo một mặt: dời mặt trên của hình hộp lên thì các mặt bên dài ra để gặp nó.
+
+Khối rắn giữ lớp và thuộc tính của nó nhưng mất những gì đã tạo ra nó: một hình hộp không còn là hình hộp. Cả lượt chạy là một bước hoàn tác, và `Undo` của nó lấy lại từng lần sửa bên trong lượt đó. Enter ở dòng nhắc `Command:` chạy lại lệnh từ câu hỏi đầu tiên. Nút các mặt của nhóm Sửa khối rắn chạy trực tiếp từng lựa chọn mặt. 3D của MellowCAD chỉ có khối rắn, và vẫn mới một phần.
+
+- **Lệnh:** `SOLIDEDIT`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `SOLIDEDIT` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="solidedit" caption="Mặt trên của một hình hộp được SOLIDEDIT đùn lên 15 với độ côn 15 độ: một hình chóp cụt trên hình hộp, nhìn từ hướng đông nam." />
+
+## Các lựa chọn [#options]
+
+### `Face` (`F`) [#face]
+
+Các lựa chọn mặt. Mỗi lựa chọn hỏi các mặt, cho đến khi Enter: một cú nhấp hoặc một điểm gõ vào lấy mặt gần bạn nhất bên dưới nó, hoặc hai mặt của một cạnh ở đó, và một mặt đã lấy rồi thì cho mặt phía sau nó. Khi đã lấy một mặt, `ALL` lấy mọi mặt của khối rắn đó; `Remove` thay vào đó bỏ các mặt khỏi nhóm, và `Undo` lấy lại lần chọn sau cùng. Chọn vào chỗ trống báo `No solids detected.`. Chỉ các mặt của một khối rắn.
+
+### `Extrude` (`E`) [#extrude]
+
+Hỏi chiều cao và góc côn: mỗi mặt mọc thành một lăng trụ, thêm vào khối rắn hoặc, với chiều cao âm, lấy đi khỏi khối, thu hẹp dần khi đi lên với góc dương. Enter ở dòng nhắc chiều cao lấy chiều cao mà các khối cơ sở hoặc [`EXTRUDE`](/docs/commands/extrude) dùng lần trước.
+
+### `Move` (`M`) [#move]
+
+Hỏi điểm cơ sở và điểm thứ hai: một mặt phẳng dời đi một khoảng bằng hình chiếu của đoạn đó lên pháp tuyến của nó, các mặt kề bên đi theo. Enter ở điểm thứ hai lấy điểm cơ sở làm độ dời.
+
+### `Rotate` (`R`) [#rotate]
+
+Hỏi một trục, bằng hai điểm hoặc dọc theo `Xaxis`, `Yaxis` hoặc `Zaxis` của UCS, hoặc vuông góc với màn hình bằng `View`, rồi một góc: mặt xoay quanh trục theo quy tắc bàn tay phải.
+
+### `Offset` (`O`) [#offset]
+
+Hỏi khoảng cách: mặt dời ra ngoài theo pháp tuyến, hoặc vào trong với khoảng cách âm, các mặt kề bên đi theo, cả mặt cong quanh trục của nó. Một lần dời vào trong bằng nửa cạnh lớn nhất của hộp bao quanh khối rắn bị từ chối, và lệnh cho biết được dời tối đa bao xa.
+
+### `Taper` (`T`) [#taper]
+
+Hỏi điểm cơ sở, một điểm dọc theo trục côn và một góc: mặt nghiêng quanh đường nó gặp mặt phẳng qua điểm cơ sở, góc dương làm nó nghiêng vào trong dọc theo trục.
+
+### `Delete` (`D`) [#delete]
+
+Bỏ thành của một lỗ, lấp lỗ lại, hoặc dải bo góc hay vát mép, trả lại cạnh mà nó đã thay thế.
+
+### `Copy` (`C`) [#copy]
+
+Tạo một miền từ mỗi mặt phẳng, tại chỗ nó nằm hoặc dời đi bằng hai điểm, trên lớp hiện hành và với thuộc tính hiện hành.
+
+### `Undo` (`U`) [#undo]
+
+Ở các lựa chọn mặt, lấy lại lần sửa sau cùng của lượt chạy này; khi không còn lần nào, `Command has been completely undone.`.
+
+### `eXit` (`X`) [#exit]
+
+Rời các lựa chọn mặt về câu hỏi đầu tiên, và eXit của câu hỏi đó rời lệnh; Enter cũng vậy.
+
+## Những gì chưa làm được [#missing]
+
+`Edge` và `Body`, và `coLor` và `mAterial` của các mặt, được đưa ra nhưng bị từ chối, cũng như `Path` của Extrude, trục theo đối tượng và góc `Reference` của Rotate. Crossing, Fence và CPolygon để chọn mặt. Dời, xoay, làm côn hoặc sao chép một mặt cong, dời song song một mặt cong giữa các mặt kề bên khác, xóa một mặt không phải thành lỗ hay dải bo, và một lần sửa thay đổi hình khối rắn nhiều đến mức một mặt làm mất một mặt khác. Các lần sửa bên cạnh một mặt đã đùn có độ côn. Một lần dời ra ngoài quá xa không tạo được, mà AutoCAD bỏ qua không báo còn MellowCAD vẫn tạo. Bản xem trước trong lúc bạn cho khoảng cách hoặc góc.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#solidedit--es-editsolido--pt-br-editarsolido--fr-editsolide--it-modifsolidi--de-volkörperbearb--ru-редтел--pl-edbryła--cs-objedit--hu-sztestszerkeszt)
+
+## Câu hỏi [#questions]
+
+### Cách sửa khối 3D trong CAD?
+
+Chạy SOLIDEDIT, chọn `Face` rồi chọn việc cần làm: `Extrude` hoặc `Move` một mặt để khối cao hơn, `Delete` để lấp một lỗ, `Taper` để làm nghiêng một mặt bên. Chọn các mặt, nhấn Enter và trả lời các dòng nhắc của lựa chọn. Để nhấn hoặc kéo nhanh, [`PRESSPULL`](/docs/commands/presspull) cũng kéo được một mặt.
+
+### Cách đùn một mặt của khối 3D trong CAD?
+
+SOLIDEDIT, `Face`, `Extrude`, chọn mặt và nhấn Enter, rồi chiều cao và góc côn: `15` và `15` trong phần minh họa dựng một hình chóp cụt trên mặt trên của hình hộp.
+
+### Cách xóa lỗ trên khối rắn trong CAD?
+
+SOLIDEDIT, `Face`, `Delete`, chọn thành lỗ và nhấn Enter: lỗ được lấp. Cách đó cũng bỏ được một bo góc hoặc vát mép.
+
+### Lệnh SOLIDEDIT và PRESSPULL khác nhau thế nào?
+
+[`PRESSPULL`](/docs/commands/presspull) dời một mặt bằng cách kéo hoặc theo một khoảng cách, vuông góc với chính nó. SOLIDEDIT làm được điều đó và hơn thế: làm côn, xoay, dời song song, xóa và sao chép các mặt, nhiều mặt cùng lúc.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PRESSPULL (nhấn kéo) trong AutoCAD](/docs/commands/presspull)
+- [Lệnh FILLETEDGE (bo cạnh khối 3D) trong AutoCAD](/docs/commands/filletedge)
+- [Lệnh EXTRUDE (đùn khối) trong AutoCAD](/docs/commands/extrude)
+- [Lệnh SUBTRACT (trừ khối) trong AutoCAD](/docs/commands/subtract)

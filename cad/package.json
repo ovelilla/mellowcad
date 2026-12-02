@@ -96,6 +96,10 @@
       "types": "./dist/locales/zh-TW.d.ts",
       "default": "./dist/locales/zh-TW.js"
     },
+    "./locales/vi": {
+      "types": "./dist/locales/vi.d.ts",
+      "default": "./dist/locales/vi.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

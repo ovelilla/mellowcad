@@ -1,0 +1,76 @@
+---
+title: "Lệnh HATCH (vẽ mặt cắt) trong AutoCAD"
+metaTitle: "Lệnh HATCH (H) vẽ mặt cắt trong CAD: cách dùng"
+description: "Cách lệnh HATCH (H) tô một vùng, từng dòng nhắc: một điểm bên trong hoặc các đối tượng biên, mẫu, tỷ lệ và góc của mẫu, đảo. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của HATCH trong CAD là gì?","answer":"H, rồi Enter hoặc Space; cả BH. Lệnh mở tab “Tạo mặt cắt”; -H (-HATCH) hỏi mọi thứ tại dòng lệnh. _HATCH dùng được trong AutoCAD ở mọi ngôn ngữ."},{"question":"Vì sao lệnh HATCH không tô được vùng?","answer":"Thường là vì vùng chưa khép kín: lệnh báo “Valid hatch boundary not found.”, và khe hở nhỏ nhất cũng đủ gây lỗi, vì không có gì nối qua khe hở. Hãy khép kín đường bao và chọn lại. Vùng khép kín bởi elip hoặc spline chưa được tìm thấy, và đối tượng trên lớp đang tắt không được nhận ra."},{"question":"Có những mẫu hatch nào, và có tải thêm được không?","answer":"Một phần của acadiso.pat, file mẫu hệ mét của AutoCAD: SOLID, ANGLE, ANSI31 đến ANSI38, AR-CONC, AR-SAND, BRICK, CROSS, DASH, DOTS, EARTH, HONEY, LINE, NET, NET3, SQUARE, STEEL và ZIGZAG. Tab “Tạo mặt cắt” hiển thị chúng; ? trong Properties liệt kê chúng. Chưa nạp được file mẫu của riêng bạn hay tải về, nhưng mặt cắt của file DXF mở ra với mẫu mà nó chứa, bất kể là mẫu nào, như AutoCAD vẽ."},{"question":"Cách chỉnh tỷ lệ hatch trong CAD?","answer":"Trong khi chọn, ở ô “Tỷ lệ mẫu mặt cắt” của tab “Tạo mặt cắt”, hoặc trong Properties với -HATCH, sau tên mẫu. Sau khi tạo, chọn mặt cắt và gõ lại “Tỷ lệ” trong bảng Thuộc tính, hoặc cho nó mẫu, tỷ lệ và góc của một mặt cắt khác bằng MATCHPROP. Tỷ lệ nhỏ đến mức mẫu cần quá nhiều đường thì lệnh báo “Hatch spacing too dense, or dash size too small.” và không tạo mặt cắt."},{"question":"Cách tính diện tích hatch trong CAD?","answer":"Chọn nó và đọc “Diện tích” trong nhóm “Hình học” của bảng Thuộc tính, không tính các đảo; khi chọn nhiều mặt cắt, “Diện tích cộng dồn” cộng chúng lại. Hoặc chạy AREA, chọn Object và chọn mặt cắt."}]
+---
+
+Lệnh HATCH (vẽ mặt cắt) tô một vùng kín bằng một mẫu đường, hoặc tô đặc. Chọn một điểm bên trong vùng và lệnh tìm đường biên trong các đối tượng xung quanh, để trống những gì nằm bên trong như một đảo — một đường tròn trong hình chữ nhật, một dòng văn bản; hoặc chọn các đối tượng bao quanh vùng. Chọn bao nhiêu vùng cũng được: Enter, hoặc Esc, tạo một mặt cắt cho tất cả, trên lớp hiện hành, nằm dưới đường biên của nó. Toàn bộ lệnh là một bước hoàn tác.
+
+Khi lệnh chạy, thanh Ribbon hiện tab “Tạo mặt cắt”, như của AutoCAD: “Chọn điểm” và “Chọn”, thư viện mẫu, “Loại mặt cắt” (“Tô đặc” hoặc “Mẫu”), “Góc”, “Tỷ lệ mẫu mặt cắt” và “Đóng Tạo mặt cắt”. Khi thanh Ribbon đóng, AutoCAD mở hộp thoại “Mặt cắt và chuyển màu”, mà MellowCAD không có: khi đó HATCH hỏi tại dòng lệnh những gì `-HATCH` hỏi, mẫu nằm trong `Properties`. Esc giữ lại mặt cắt, còn với `-HATCH` thì bỏ các vùng. Mỗi mặt cắt bắt đầu với mẫu, tỷ lệ và góc đã chỉ định cho mặt cắt trước: ANGLE, tỷ lệ 1 và góc 0, trong bản vẽ mới.
+
+Chọn các mặt cắt và thanh Ribbon hiện tab “Sửa mặt cắt”, như của AutoCAD: mẫu, “Loại mặt cắt”, “Góc” hoặc “Tỷ lệ mẫu mặt cắt” được chọn ở đó thay đổi chúng qua -HATCHEDIT, lệnh cũng gõ được, và các mặt cắt vẫn được chọn; “Đóng Sửa mặt cắt” bỏ chọn chúng.
+
+- **Lệnh:** `HATCH`
+- **Lệnh tắt:** `H`, `BH`, `BHATCH`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `H` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="hatch" caption="Một hình chữ nhật có đường tròn bên trong, vẽ mặt cắt ANSI31 từ một điểm bên trong: đường tròn được để trống, thành một đảo." />
+
+## Các lựa chọn [#options]
+
+### `Properties` (`P`) [#properties]
+
+Được hỏi tại dòng lệnh khi thanh Ribbon đóng, hoặc với `-HATCH`; khi thanh Ribbon mở, tab đặt cùng ba giá trị này. Hỏi tên mẫu, chữ hoa hay chữ thường đều được, đề xuất mẫu hiện hành: `Solid` tô đặc vùng, và `?` liệt kê các mẫu kèm mô tả, rồi quay lại dòng nhắc điểm. Với một mẫu, lệnh hỏi tiếp tỷ lệ — một số lớn hơn 0, hoặc hai điểm được đo — và góc, gõ vào hoặc bằng hai điểm. Mặt cắt tiếp theo giữ cả ba.
+
+<Session name="hatchPatterns" caption="SOLID và mười một mẫu của acadiso.pat, mỗi mẫu vẽ trong một hình vuông cạnh 30 ở tỷ lệ 1, AR-CONC và AR-SAND ở 0.08 và 0.1." />
+
+### `Select objects` (`S`) [#select-objects]
+
+Thay cho một điểm bên trong, chọn các đối tượng bao quanh vùng; khi thanh Ribbon mở, lệnh hỏi lại sau mỗi lần chọn, `picK` quay lại dòng nhắc điểm và Enter kết thúc lệnh, còn khi thanh Ribbon đóng, Enter quay lại dòng nhắc điểm. Đối tượng không khép kín vùng nào bị bỏ qua; khi không đối tượng nào bao được một vùng, Enter báo `Unable to hatch the boundary.` và không tạo gì. Một miền cho đường bao của nó, các lỗ của nó thành đảo.
+
+### `Undo` (`U`) [#undo]
+
+Có trong danh sách ở dòng nhắc của thanh Ribbon, và được nhận dù không liệt kê ở dòng nhắc của `-HATCH`: hoàn tác các vùng của điểm được chọn gần nhất và hỏi lại, vẫn giữ các đối tượng được chọn; khi đang chọn đối tượng, nó hoàn tác lần chọn gần nhất. Lệnh báo `No boundary to Undo.` khi không còn điểm nào để hoàn tác.
+
+## Những gì chưa làm được [#missing]
+
+Elip và spline làm đường biên: vùng do chúng khép kín không được tìm thấy, và miền có cạnh như vậy bị bỏ qua. Dung sai khe hở (HPGAPTOL): vùng phải khép kín chính xác. Mặt cắt liên kết, các kiểu đảo Normal và Ignore. Chuyển màu, mẫu do người dùng định nghĩa và các mẫu còn lại của acadiso.pat không tạo được ở đây: chỉ mặt cắt của file DXF mang chúng vào, chuyển màu với màu của chúng và mẫu với các đường của chúng. Các lựa chọn khác của -HATCH: vẽ đường biên, bỏ đường biên, Advanced, thứ tự vẽ, điểm gốc, chú thích theo tỷ lệ (annotative), màu, lớp và độ trong suốt; Draw và Settings của dòng nhắc thanh Ribbon. Trong “Tạo mặt cắt”: “Bỏ” và “Tạo lại”, các loại “Chuyển màu” và “Do người dùng định nghĩa”, màu, độ trong suốt, điểm gốc và tùy chọn. Hộp thoại của HATCHEDIT, và cú nhấp đúp mở “Sửa mặt cắt” trong AutoCAD; trong “Sửa mặt cắt”: đường biên, màu, độ trong suốt, điểm gốc và tùy chọn. MIRRHATCH 1: mặt cắt được lấy đối xứng luôn giữ góc của mẫu. Các menu của grip mặt cắt.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#hatch--h--bh--bhatch--hatch---h---bh---bhatch--es-sombrea--sb--smb---smb--sombrea--pt-br-hachura--hc--hachura---h--fr-hachures--h--hachures---h--it-tratteggio--ptr--re--retino--tratteggio---re--de-schraff--gs--sch--schraff---sch--ru-штрих--штрих---ш--pl-kreskuj--kreskuj---kre--cs-šrafy--hs--sf--hšrafy--šrafy---hs---sf--hu-sraffoz--sf--sr--sraffoz---sf)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của HATCH trong CAD là gì?
+
+`H`, rồi Enter hoặc Space; cả `BH`. Lệnh mở tab “Tạo mặt cắt”; `-H` (`-HATCH`) hỏi mọi thứ tại dòng lệnh. `_HATCH` dùng được trong AutoCAD ở mọi ngôn ngữ.
+
+### Vì sao lệnh HATCH không tô được vùng?
+
+Thường là vì vùng chưa khép kín: lệnh báo `Valid hatch boundary not found.`, và khe hở nhỏ nhất cũng đủ gây lỗi, vì không có gì nối qua khe hở. Hãy khép kín đường bao và chọn lại. Vùng khép kín bởi elip hoặc spline chưa được tìm thấy, và đối tượng trên lớp đang tắt không được nhận ra.
+
+### Có những mẫu hatch nào, và có tải thêm được không?
+
+Một phần của acadiso.pat, file mẫu hệ mét của AutoCAD: SOLID, ANGLE, ANSI31 đến ANSI38, AR-CONC, AR-SAND, BRICK, CROSS, DASH, DOTS, EARTH, HONEY, LINE, NET, NET3, SQUARE, STEEL và ZIGZAG. Tab “Tạo mặt cắt” hiển thị chúng; `?` trong `Properties` liệt kê chúng. Chưa nạp được file mẫu của riêng bạn hay tải về, nhưng mặt cắt của file DXF mở ra với mẫu mà nó chứa, bất kể là mẫu nào, như AutoCAD vẽ.
+
+### Cách chỉnh tỷ lệ hatch trong CAD?
+
+Trong khi chọn, ở ô “Tỷ lệ mẫu mặt cắt” của tab “Tạo mặt cắt”, hoặc trong `Properties` với `-HATCH`, sau tên mẫu. Sau khi tạo, chọn mặt cắt và gõ lại “Tỷ lệ” trong bảng Thuộc tính, hoặc cho nó mẫu, tỷ lệ và góc của một mặt cắt khác bằng [`MATCHPROP`](/docs/commands/matchprop). Tỷ lệ nhỏ đến mức mẫu cần quá nhiều đường thì lệnh báo `Hatch spacing too dense, or dash size too small.` và không tạo mặt cắt.
+
+### Cách tính diện tích hatch trong CAD?
+
+Chọn nó và đọc “Diện tích” trong nhóm “Hình học” của bảng Thuộc tính, không tính các đảo; khi chọn nhiều mặt cắt, “Diện tích cộng dồn” cộng chúng lại. Hoặc chạy [`AREA`](/docs/commands/area), chọn `Object` và chọn mặt cắt.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh AREA (đo diện tích) trong AutoCAD](/docs/commands/area)
+- [Lệnh REGION (tạo miền) trong AutoCAD](/docs/commands/region)
+- [Lệnh MATCHPROP (sao chép thuộc tính) trong AutoCAD](/docs/commands/matchprop)
+- [Lệnh EXPLODE (phá vỡ) trong AutoCAD](/docs/commands/explode)

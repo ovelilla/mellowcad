@@ -1,0 +1,44 @@
+---
+title: Tọa độ trong AutoCAD
+metaTitle: "Tọa độ tương đối, tuyệt đối, cực trong CAD"
+description: "Cách nhập điểm trong AutoCAD: tọa độ tuyệt đối, tương đối và tọa độ cực, đoạn thẳng có chiều dài và góc cho trước, theo dõi góc. Luyện tập miễn phí online."
+type: howTo
+sourceHash: "357757f5ae4d"
+---
+
+Mọi điểm mà một lệnh yêu cầu đều có thể chọn trên bản vẽ hoặc gõ vào. Khi gõ, một điểm là hai số, X và Y, cách nhau bằng dấu phẩy, và điểm đó được tính từ đâu tùy vào cách bạn viết: từ gốc tọa độ, từ điểm trước đó, hoặc bằng một chiều dài và một góc tính từ điểm đó. MellowCAD đọc chúng như AutoCAD khi bật nhập liệu động, chế độ mặc định của nó. Mỗi phần vẽ một hình và hiển thị lịch sử lệnh của hình đó.
+
+## Tọa độ tuyệt đối [#absolute]
+
+Tính từ gốc tọa độ, `0,0`. Điểm đầu tiên mà một lệnh yêu cầu được đọc theo cách này: `20,10` là 20 theo trục X và 10 theo trục Y. Sau điểm đó, nhập liệu động đọc điểm gõ vào tính từ điểm trước đó, nên một điểm tính từ gốc tọa độ cần có `#` phía trước: `#120,10`.
+
+<Session name="coordinatesAbsolute" caption="Một tam giác, mỗi đỉnh tính từ gốc tọa độ." />
+
+## Tọa độ tương đối [#relative]
+
+Tính từ điểm trước đó: đi bao xa theo X, rồi theo Y. Sau điểm đầu tiên của một lệnh, điểm gõ vào mang nghĩa đó, và lịch sử lệnh ghi nó với `@` phía trước, đúng như dòng lệnh đọc: `100,0` là 100 về bên phải điểm trước đó, `-50,70` là lùi lại 50 và lên 70. Khi bạn tự gõ `@`, điểm đó là tương đối dù bạn gõ ở đâu.
+
+<Session name="coordinatesRelative" caption="Vẫn tam giác đó, mỗi đỉnh tính từ đỉnh trước." />
+
+## Tọa độ cực [#polar]
+
+Một chiều dài và một góc, tính từ điểm trước đó: `100<0` đi 100 theo trục X, `60<120` đi 60 theo góc 120°. Góc được đo từ trục X, ngược chiều kim đồng hồ: 90° là hướng lên, 180° sang trái và 270°, hay -90°, hướng xuống. Lịch sử lệnh cũng ghi chúng với `@`.
+
+<Session name="coordinatesPolar" caption="Ba cạnh, mỗi cạnh là một chiều dài và một góc tính từ đầu mút của cạnh trước." />
+
+## Đoạn thẳng theo một góc [#angle]
+
+Để vẽ một đoạn thẳng có chiều dài và góc cho trước, gõ điểm cuối dưới dạng tọa độ cực, `100<30`. Hoặc giữ góc trước: gõ `<30` rồi Enter, và điểm tiếp theo nằm trên hướng đó, về phía con trỏ; sau đó gõ chiều dài, `100`.
+
+<Session name="coordinatesAngle" caption="Một đoạn thẳng được giữ ở góc 30°, rồi nhận chiều dài 100." />
+
+## Theo dõi góc [#tracking]
+
+Khi bật theo dõi góc (Polar Tracking), bằng `F10` hoặc nút của nó trên thanh trạng thái, con trỏ hiện một đường gióng tại mọi bội số của góc đặt trong menu của nút đó, và chiều dài gõ vào sẽ đi theo đường gióng. Chú giải bên con trỏ cho biết con trỏ cách bao xa và ở góc nào.
+
+<Session name="coordinatesTracking" caption="Theo dõi góc 30°: đường gióng, và khoảng cách cùng góc tại con trỏ." />
+
+## Tiếp theo [#next]
+
+- Các [bài tập](/docs/exercises) gõ từ đầu đến cuối: [một giá đỡ chữ L](/docs/exercises/l-bracket) bằng tọa độ tương đối, [một thửa đất](/docs/exercises/plot-of-land) bằng tọa độ cực và [một khối bậc trong hình chiếu trục đo](/docs/exercises/isometric-block) theo các góc của trục đo.
+- Trang riêng của lệnh <Command id="LINE" />, và [Bắt đầu](/docs/getting-started) cho những bước đầu với dòng lệnh.

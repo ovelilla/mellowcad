@@ -1,0 +1,68 @@
+---
+title: "Lệnh DIMBASELINE (kích thước song song) trong AutoCAD"
+metaTitle: "Lệnh DIMBASELINE (DBA): kích thước song song"
+description: "Cách lệnh DIMBASELINE (DBA) xếp kích thước song song từ một đường gióng gốc, từng dòng nhắc: gốc tiếp theo, Select và Undo. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của DIMBASELINE trong CAD là gì?","answer":"DBA, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và _DIMBASELINE trong AutoCAD ở mọi ngôn ngữ."},{"question":"Cách chỉnh khoảng cách giữa các kích thước song song?","answer":"Đó là khoảng cách song song của kiểu kích thước: DIMSTYLE (D) mở Trình quản lý kiểu kích thước, nơi giá trị này nằm ở tab “Đường”, như trong AutoCAD. Các kích thước đã vẽ giữ nguyên vị trí; DIMSPACE giãn cách lại chúng cho đều."},{"question":"Cách bắt đầu từ một kích thước khác?","answer":"Nhấn Enter tại dòng nhắc đầu tiên, hoặc chọn Select, rồi chọn kích thước gần đường gióng sẽ đo từ đó: mọi kích thước mới đều bắt đầu từ đó."},{"question":"DIMBASELINE và DIMCONTINUE khác nhau thế nào?","answer":"DIMBASELINE đo mọi kích thước từ cùng một đường gióng, mỗi kích thước trên một đường xa hơn. DIMCONTINUE đặt chúng nối tiếp nhau trên một đường, mỗi kích thước bắt đầu từ chỗ kích thước trước kết thúc."}]
+---
+
+Lệnh DIMBASELINE (ghi kích thước song song) vẽ các kích thước cùng đo từ một đường gióng, đường gốc: mỗi kích thước đi từ đường gióng thứ nhất của kích thước trước đó đến điểm tiếp theo bạn chỉ định, đường kích thước của nó xa ra thêm một bậc. Lệnh bắt đầu từ kích thước thẳng hoặc xiên được tạo gần nhất kể từ khi mở bản vẽ, nên thường dùng sau [`DIMLINEAR`](/docs/commands/dimlinear) hoặc [`DIMALIGNED`](/docs/commands/dimaligned); nếu không có, lệnh hỏi bắt đầu từ kích thước nào. Dòng lệnh báo từng giá trị đo khi kích thước được tạo. Enter tại dòng nhắc gốc chọn `Select`, và Enter tại đó kết thúc lệnh, như Esc.
+
+Mỗi bậc bằng khoảng cách song song của kiểu kích thước hiện hành, 3.75 trong ISO-25, nhân với tỷ lệ tổng thể của kích thước gốc. Như trong AutoCAD, mỗi kích thước mới đo theo hướng của kích thước gốc, và lấy kiểu kích thước và lớp của kích thước gốc, với màu, kiểu đường và độ dày nét hiện hành.
+
+- **Lệnh:** `DIMBASELINE`
+- **Lệnh tắt:** `DBA`
+- **Nhóm:** [Chú thích](/docs/commands#annotate)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `DBA` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="dimbaseline" caption="Một biên dạng bậc được ghi kích thước 30 từ cạnh trái, rồi 70 và 100 từ cùng cạnh đó, mỗi kích thước xa ra thêm một bậc." />
+
+## Các lựa chọn [#options]
+
+### `Select` (`S`) [#select]
+
+Hỏi kích thước gốc: chọn một kích thước thẳng hoặc xiên, gần đường gióng sẽ đo từ đó. Gõ một điểm tại đó cũng là chọn. Kích thước bán kính hoặc đường kính bị từ chối với `Linear, ordinate, or angular associative dimension required.`, và câu hỏi được lặp lại.
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác kích thước vừa tạo và tiếp tục từ kích thước trước đó, bao nhiêu lần tùy số kích thước đã tạo. Khi không còn kích thước nào, lệnh trả lời `Command has been completely undone.` và dòng nhắc vẫn giữ nguyên.
+
+## Những gì chưa làm được [#missing]
+
+Kích thước không liên kết: các kích thước không đi theo đối tượng mà chúng đo. Kích thước góc không thể làm kích thước gốc: AutoCAD nhận kích thước góc vừa tạo hoặc được chọn; ở đây, nếu nó là kích thước vừa tạo, lệnh hỏi một kích thước, còn nếu được chọn thì nó bị từ chối như kích thước bán kính. Kích thước tọa độ (ordinate) chưa có.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimbaseline--dba--es-acolineabase--acoline--pt-br-cotalinbase--clb--dimbase--fr-cotlign--cotl--it-dimlbase--dba--de-bembasisl--bmb--basislinie--ru-рзмбазовый--рба--pl-wymbaza--wb--wymba--cs-kótyzákl--kza--kotyza--hu-méretbvonal--mba--mbazis)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của DIMBASELINE trong CAD là gì?
+
+`DBA`, rồi Enter hoặc Space. Gõ tên đầy đủ cũng được, và `_DIMBASELINE` trong AutoCAD ở mọi ngôn ngữ.
+
+### Cách chỉnh khoảng cách giữa các kích thước song song?
+
+Đó là khoảng cách song song của kiểu kích thước: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) mở Trình quản lý kiểu kích thước, nơi giá trị này nằm ở tab “Đường”, như trong AutoCAD. Các kích thước đã vẽ giữ nguyên vị trí; [`DIMSPACE`](/docs/commands/dimspace) giãn cách lại chúng cho đều.
+
+### Cách bắt đầu từ một kích thước khác?
+
+Nhấn Enter tại dòng nhắc đầu tiên, hoặc chọn `Select`, rồi chọn kích thước gần đường gióng sẽ đo từ đó: mọi kích thước mới đều bắt đầu từ đó.
+
+### DIMBASELINE và DIMCONTINUE khác nhau thế nào?
+
+DIMBASELINE đo mọi kích thước từ cùng một đường gióng, mỗi kích thước trên một đường xa hơn. [`DIMCONTINUE`](/docs/commands/dimcontinue) đặt chúng nối tiếp nhau trên một đường, mỗi kích thước bắt đầu từ chỗ kích thước trước kết thúc.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 2D: giá đỡ chữ L](/docs/exercises/l-bracket)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh DIMCONTINUE (kích thước nối tiếp) trong AutoCAD](/docs/commands/dimcontinue)
+- [Ghi kích thước trong AutoCAD: lệnh DIMLINEAR](/docs/commands/dimlinear)
+- [Lệnh DIMSPACE (giãn cách kích thước) trong AutoCAD](/docs/commands/dimspace)
+- [Lệnh DIMSTYLE (kiểu kích thước) trong AutoCAD](/docs/commands/dimstyle)

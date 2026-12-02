@@ -1,0 +1,77 @@
+---
+title: "Lệnh CHPROP (đổi thuộc tính) trong AutoCAD"
+metaTitle: "Lệnh CHPROP: đổi thuộc tính đối tượng trong CAD"
+description: "Lệnh CHPROP trong AutoCAD: chọn đối tượng, rồi đổi màu, lớp, kiểu đường và tỷ lệ của nó, độ dày nét hoặc độ dày tại dòng lệnh. Dùng thử miễn phí."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"CHPROP có lệnh tắt trong CAD không?","answer":"Lệnh không có lệnh tắt: gõ CHPROP, hoặc _CHPROP trong AutoCAD ở bất kỳ ngôn ngữ nào. Enter tại dòng lệnh lặp lại nó."},{"question":"CHPROP và PROPERTIES khác nhau thế nào?","answer":"Chúng đổi cùng các thuộc tính. PROPERTIES hiện chúng trong một bảng, kèm cả hình học của từng đối tượng; CHPROP hỏi chúng tại dòng lệnh, để tay bạn không rời bàn phím."},{"question":"Cách đổi màu đối tượng bằng dòng lệnh trong CAD?","answer":"Gõ CHPROP, chọn các đối tượng, nhấn Enter, chọn Color và gõ màu, như 1 cho màu đỏ. Nhấn Enter lần nữa để kết thúc."},{"question":"Cách chuyển nhiều đối tượng sang lớp khác trong CAD?","answer":"Chạy CHPROP, chọn chúng, chọn LAyer và gõ tên lớp. Lớp phải có sẵn: hãy tạo nó trong LAYER trước."}]
+---
+
+CHPROP đổi thuộc tính của các đối tượng bạn chọn, tại dòng lệnh: các hàng của nhóm Chung trong bảng Thuộc tính, được hỏi dưới dạng dòng nhắc. Chọn các đối tượng, hoặc chọn chúng trước khi chạy lệnh, rồi chọn một thuộc tính để đổi; lệnh hỏi lại một thuộc tính sau mỗi lần đổi, cho đến khi Enter kết thúc. Dòng nhắc của mỗi thuộc tính đề xuất giá trị của nhóm làm mặc định, `varies` khi các đối tượng khác nhau, và Enter tại đó để mỗi đối tượng giữ giá trị riêng. Những gì bạn đặt được áp dụng khi lệnh kết thúc, nên Escape để mọi đối tượng như cũ. Các đối tượng trên lớp bị khóa được đếm và bỏ ra, mỗi đối tượng báo `The object is on a locked layer.`. Cả lần chạy là một bước mà `U` hoàn tác.
+
+- **Lệnh:** `CHPROP`
+- **Nhóm:** [Hiệu chỉnh](/docs/commands#modify)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `CHPROP` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="chprop" caption="CHPROP trên một đoạn thẳng cắt ngang lỗ của một tấm: màu 1 và kiểu đường CENTER, một đường trục, vẫn trên lớp cũ." />
+
+## Các lựa chọn [#options]
+
+### `Color` (`C`) [#color]
+
+Một số màu từ 1 đến 255, một tên như `red`, `BYLAYER`, hoặc `Truecolor` và `Red,Green,Blue` của nó, như [`COLOR`](/docs/commands/color) nhận; những gì COLOR từ chối thì ở đây cũng bị từ chối và hỏi lại.
+
+### `LAyer` (`LA`) [#layer]
+
+Tên một lớp, chữ hoa hay thường đều được. Một tên không thể là tên lớp báo `Invalid layer name.`, một tên không có trong bản vẽ báo không tìm thấy; cả hai đều hỏi lại. CHPROP không tạo lớp.
+
+### `LType` (`LT`) [#ltype]
+
+Tên một kiểu đường, chữ hoa hay thường đều được, hoặc `ByLayer`. Một kiểu đường bản vẽ chưa tải được tải từ acad.lin, file tính theo inch của AutoCAD, như AutoCAD làm kể cả trong bản vẽ hệ mét; một tên mà file đó cũng không có sẽ báo không tìm thấy và quay lại dòng nhắc thuộc tính.
+
+### `ltScale` (`S`) [#ltscale]
+
+Tỷ lệ kiểu đường riêng của các đối tượng, nhân với tỷ lệ của [`LTSCALE`](/docs/commands/ltscale) chỉ cho chúng: một khoảng cách, gõ vào hoặc đo bằng hai điểm; số âm được lấy theo trị tuyệt đối, và 0 báo `Value must be nonzero.` và hỏi lại.
+
+### `LWeight` (`LW`) [#lweight]
+
+Một độ dày nét tính bằng milimét, làm tròn đến độ dày chuẩn gần nhất như [`LWEIGHT`](/docs/commands/lweight) làm tròn, hoặc `ByLayer`; `?` liệt kê các độ dày nét.
+
+### `Thickness` (`T`) [#thickness]
+
+Một khoảng cách, gõ vào hoặc đo bằng hai điểm, kể cả số âm và số không. Độ dày được đặt cho các đoạn thẳng, đường tròn, cung tròn và đa tuyến trong nhóm, theo pháp tuyến riêng của từng đối tượng; với mỗi loại khác, khi kết thúc lệnh báo không thể đổi độ dày của nó.
+
+## Những gì chưa làm được [#missing]
+
+TRansparency, Material và Annotative, mà các đối tượng ở đây không có, nên dòng nhắc không liệt kê chúng. ByBlock tại Color, LType và LWeight, và Default của LWeight. Color Books. Độ dày của văn bản và định nghĩa thuộc tính khối, được để nguyên. CHANGE, mà Properties của nó hỏi cùng dòng nhắc kèm Elev.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#chprop--es-cambprop--pt-br-altprop--fr-chprop--it-caprop--de-eigändr--ru-свойства--pl-zmcechy--cs-změnav--hu-tvált)
+
+## Câu hỏi [#questions]
+
+### CHPROP có lệnh tắt trong CAD không?
+
+Lệnh không có lệnh tắt: gõ `CHPROP`, hoặc `_CHPROP` trong AutoCAD ở bất kỳ ngôn ngữ nào. Enter tại dòng lệnh lặp lại nó.
+
+### CHPROP và PROPERTIES khác nhau thế nào?
+
+Chúng đổi cùng các thuộc tính. [`PROPERTIES`](/docs/commands/properties) hiện chúng trong một bảng, kèm cả hình học của từng đối tượng; CHPROP hỏi chúng tại dòng lệnh, để tay bạn không rời bàn phím.
+
+### Cách đổi màu đối tượng bằng dòng lệnh trong CAD?
+
+Gõ `CHPROP`, chọn các đối tượng, nhấn Enter, chọn `Color` và gõ màu, như `1` cho màu đỏ. Nhấn Enter lần nữa để kết thúc.
+
+### Cách chuyển nhiều đối tượng sang lớp khác trong CAD?
+
+Chạy CHPROP, chọn chúng, chọn `LAyer` và gõ tên lớp. Lớp phải có sẵn: hãy tạo nó trong [`LAYER`](/docs/commands/layer) trước.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PROPERTIES (thuộc tính) trong AutoCAD](/docs/commands/properties)
+- [Lệnh MATCHPROP (sao chép thuộc tính) trong AutoCAD](/docs/commands/matchprop)
+- [Lệnh COLOR (chọn màu) trong AutoCAD](/docs/commands/color)
+- [Lệnh LAYER (quản lý lớp) trong AutoCAD](/docs/commands/layer)

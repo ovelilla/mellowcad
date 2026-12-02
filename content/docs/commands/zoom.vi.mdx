@@ -1,0 +1,87 @@
+---
+title: "Lệnh ZOOM (thu phóng) trong AutoCAD"
+metaTitle: "Lệnh ZOOM (Z) phóng to, thu nhỏ trong CAD"
+description: "Lệnh ZOOM (Z) phóng to, thu nhỏ: Extents, Window, Previous, Scale nX, Object, All, con lăn chuột, thu phóng trong lệnh khác. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của ZOOM trong CAD là gì?","answer":"Z, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _ZOOM trong AutoCAD ở mọi ngôn ngữ. Z rồi E là ZOOM Extents."},{"question":"Cách thu phóng để thấy toàn bộ bản vẽ?","answer":"Extents: gõ Z, Enter, E, Enter. Hoặc nhấp đúp nút con lăn chuột."},{"question":"ZOOM XP trong AutoCAD nghĩa là gì?","answer":"nXP thu phóng một khung nhìn trong layout theo tỷ lệ so với không gian giấy: 1/50XP hiện mô hình ở tỷ lệ 1:50 trên tờ giấy. MellowCAD không có layout, nên XP được hiểu là X."},{"question":"Cách phóng to vào một đối tượng trong CAD?","answer":"Chọn Object rồi chọn đối tượng, hoặc chọn nó trước rồi chạy ZOOM Object: vùng nhìn bao trọn nó."},{"question":"Cách quay lại vùng nhìn trước đó?","answer":"Previous, lặp lại nhiều lần để về các vùng nhìn trước nữa, tối đa 20."}]
+---
+
+Lệnh ZOOM (thu phóng) làm vùng nhìn lớn hơn hoặc nhỏ hơn; không có gì trong bản vẽ di chuyển hay đổi kích thước. Dòng nhắc đầu tiên nhận một góc, để bắt đầu một cửa sổ, một hệ số tỷ lệ, hoặc một lựa chọn. Khi nhập với dấu nháy đơn, `'ZOOM` hoặc `'Z`, lệnh hoạt động bên trong một lệnh khác, và lệnh đó tiếp tục sau đó. Con lăn chuột phóng to và thu nhỏ quanh con trỏ, và nhấp đúp nút con lăn là ZOOM Extents. Mỗi lần ZOOM là một bước hoàn tác, các lần liên tiếp là một bước duy nhất, nên `U` cũng lấy lại vùng nhìn.
+
+- **Lệnh:** `ZOOM`
+- **Lệnh tắt:** `Z`
+- **Nhóm:** [Truy vấn và xem](/docs/commands#inquiry)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `Z` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="zoom" caption="Một tấm có một lỗ nhỏ gần góc: ZOOM Extents, rồi một cửa sổ quanh lỗ, khi đó lỗ lấp đầy vùng nhìn." />
+
+## Các lựa chọn [#options]
+
+### `All` (`A`) [#all]
+
+Bao trọn mọi thứ đã vẽ, như `Extents`.
+
+### `Extents` (`E`) [#extents]
+
+Bao trọn mọi thứ đã vẽ, lớn nhất mà cửa sổ cho phép. Khi chưa vẽ gì, lệnh báo `Regenerating model.`, và khi gõ bên trong một lệnh khác thì lệnh từ chối với `** Requires a regen, cannot be transparent.`, như trong AutoCAD.
+
+### `Previous` (`P`) [#previous]
+
+Trở về vùng nhìn trước đó, tối đa 20 vùng nhìn. Khi không còn: `No previous view saved.`.
+
+### `Scale` (`S`) [#scale]
+
+Một hệ số: `2X` phóng to gấp đôi so với vùng nhìn hiện tại, `0.5X` thu nhỏ một nửa, và `2` không có X là gấp đôi tỷ lệ của vùng nhìn ZOOM All. `nXP`, hệ số của không gian giấy, được hiểu là `nX`: ở đây chỉ có không gian mô hình. Một hệ số gõ ở dòng nhắc đầu tiên cũng làm như vậy mà không cần chọn lựa chọn này.
+
+### `Window` (`W`) [#window]
+
+Hai góc, chọn bằng chuột hoặc kéo, bao trọn hình chữ nhật đó. Một góc chọn ở dòng nhắc đầu tiên cũng làm như vậy.
+
+### `Object` (`O`) [#object]
+
+Bao trọn các đối tượng bạn chọn, hoặc các đối tượng đã chọn trước khi chạy ZOOM.
+
+## Những gì chưa làm được [#missing]
+
+Realtime: Enter ở dòng nhắc đầu tiên kết thúc ZOOM, trong khi AutoCAD bắt đầu thu phóng bằng chuột; ở đây con lăn làm việc đó. Dynamic, Center và các lựa chọn ẩn Left và Vmax.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#zoom--z--es-zoom--z--pt-br-zoom--z--fr-zoom--z--it-zoom--z--de-zoom--zo--ru-показать--по--pl-zoom--z--cs-zoom--zo--hu-zoom--z)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của ZOOM trong CAD là gì?
+
+`Z`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_ZOOM` trong AutoCAD ở mọi ngôn ngữ. `Z` rồi `E` là ZOOM Extents.
+
+### Cách thu phóng để thấy toàn bộ bản vẽ?
+
+`Extents`: gõ `Z`, Enter, `E`, Enter. Hoặc nhấp đúp nút con lăn chuột.
+
+### ZOOM XP trong AutoCAD nghĩa là gì?
+
+`nXP` thu phóng một khung nhìn trong layout theo tỷ lệ so với không gian giấy: `1/50XP` hiện mô hình ở tỷ lệ 1:50 trên tờ giấy. MellowCAD không có layout, nên `XP` được hiểu là `X`.
+
+### Cách phóng to vào một đối tượng trong CAD?
+
+Chọn `Object` rồi chọn đối tượng, hoặc chọn nó trước rồi chạy ZOOM Object: vùng nhìn bao trọn nó.
+
+### Cách quay lại vùng nhìn trước đó?
+
+`Previous`, lặp lại nhiều lần để về các vùng nhìn trước nữa, tối đa 20.
+
+## Luyện tập [#practice]
+
+- [Bài tập AutoCAD 3D: tấm đế lắp](/docs/exercises/mounting-plate)
+- [Bài tập AutoCAD 3D: puly](/docs/exercises/pulley)
+- [Bài tập AutoCAD 3D: gối đỡ trục](/docs/exercises/bearing-block)
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PAN (di chuyển vùng nhìn) trong AutoCAD](/docs/commands/pan)
+- [Lệnh VIEW (góc nhìn) trong AutoCAD](/docs/commands/view)
+- [REGEN](/docs/commands#regen): Tái hiện

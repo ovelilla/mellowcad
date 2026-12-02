@@ -1,0 +1,90 @@
+---
+title: "Lệnh SPLINE (đường cong spline) trong AutoCAD"
+metaTitle: "Lệnh SPLINE (SPL) vẽ đường cong trong CAD"
+description: "Lệnh SPLINE (SPL) vẽ đường cong trơn qua các điểm khớp hoặc theo đỉnh điều khiển: Fit, CV, Knots, Degree, tiếp tuyến, Close. Dùng thử miễn phí trên trình duyệt."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Lệnh tắt của SPLINE trong CAD là gì?","answer":"SPL, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và _SPLINE trong AutoCAD ở mọi ngôn ngữ."},{"question":"Fit và CV khác nhau thế nào?","answer":"Spline điểm khớp đi qua các điểm bạn nhấp, phù hợp với đường cong phải chạm các điểm đó. Spline CV được định hình bởi các đỉnh điều khiển, mà nó chỉ tiến lại gần, phù hợp với một hình dạng đều và trơn. Chọn bằng Method ở dòng nhắc đầu tiên."},{"question":"Cách chuyển spline thành polyline trong CAD?","answer":"Chạy PEDIT và chọn spline: lệnh báo “Object selected is not a polyline” và đề nghị biến nó thành đa tuyến, rồi hỏi độ chính xác từ 0 đến 99, mặc định là 10. Đa tuyến bám theo spline bằng các đoạn thẳng ngắn, nhiều đoạn hơn AutoCAD tạo ra."},{"question":"Cách chuyển polyline thành spline trong CAD?","answer":"Làm khớp đa tuyến bằng lựa chọn Spline của PEDIT, rồi chạy SPLINE và chọn Object: đa tuyến trở thành một spline có cùng đường cong."},{"question":"Có explode được spline trong AutoCAD không?","answer":"Không: EXPLODE từ chối spline, như AutoCAD. Để tách nó thành từng phần, trước hết chuyển nó thành đa tuyến bằng PEDIT, rồi phá vỡ đa tuyến đó thành các đoạn thẳng."}]
+---
+
+Lệnh SPLINE (đường cong spline) vẽ một đường cong trơn theo một trong hai cách: đi qua các điểm bạn cho (Fit, mặc định), hoặc bị kéo về phía các đỉnh điều khiển bạn đặt (CV). Lệnh mở đầu bằng cách báo thiết lập của nó, `Method=Fit   Knots=Chord`, rồi hỏi điểm đầu tiên; nhấn Enter ở đó bị từ chối, như trong AutoCAD. Mỗi điểm sau đó uốn đường cong, hình xem trước bám theo con trỏ, và Enter kết thúc lệnh. Các điểm có thể được chọn bằng chuột, truy bắt hoặc nhập; một chiều dài nhập vào được tính theo hướng con trỏ, và mỗi điểm giữ tọa độ Z của nó, nên một spline có thể nâng lên trong không gian. Esc bỏ đường cong; cả spline là một bước mà `U` hoàn tác. Các nút Spline điểm khớp và Spline CV trên thanh Ribbon chạy SPLINE với phương pháp đã được chọn sẵn.
+
+- **Lệnh:** `SPLINE`
+- **Lệnh tắt:** `SPL`
+- **Nhóm:** [Vẽ](/docs/commands#draw)
+- **Dùng thử:** [Mở trình vẽ](/vi/draw), gõ `SPL` và nhấn Enter.
+
+## Ở dòng lệnh [#session]
+
+Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn.
+
+<Session name="spline" caption="Một spline điểm khớp đi qua năm điểm, và bên dưới là một spline CV trên năm đỉnh đặt giống như vậy: spline thứ nhất đi qua các điểm, spline thứ hai bị kéo về phía chúng." />
+
+## Các lựa chọn [#options]
+
+### `Method` (`M`) [#method]
+
+`Fit` hoặc `CV`. Spline điểm khớp đi qua mọi điểm bạn cho; spline CV chỉ đi qua đỉnh đầu và đỉnh cuối, còn các đỉnh khác kéo nó về phía chúng, nên đường cong trơn hơn và nằm xa chúng hơn. Phương pháp, cũng như nút và bậc, được giữ cho đến hết phiên làm việc.
+
+### `Knots` (`K`) [#knots]
+
+Cách spline điểm khớp phân bố các điểm dọc theo đường cong: `Chord` (mặc định, theo khoảng cách giữa các điểm), `Square` của khoảng cách đó, hoặc `Uniform`, tất cả bằng nhau. Qua cùng các điểm, mỗi cách cho một đường cong hơi khác.
+
+### `Degree` (`D`) [#degree]
+
+Bậc của spline CV, từ 1 (các đoạn thẳng giữa các đỉnh) đến 10; 3, mặc định, là bậc ba. Khi số đỉnh ít hơn số bậc đó cần, đường cong lấy bậc cao nhất có thể.
+
+### `Object` (`O`) [#object]
+
+Biến một đa tuyến đã được làm khớp bằng lựa chọn Spline của PEDIT, 2D hoặc 3D, thành một spline CV có cùng đường cong, và xóa đa tuyến, trong một bước. Mọi đối tượng khác bị từ chối với `Only spline fitted polylines can be converted to splines.`.
+
+### `start Tangency` (`T`) [#start-tangency]
+
+Xuất hiện sau điểm đầu tiên: hướng đường cong rời khỏi điểm đó, chọn bằng chuột hoặc nhập từ điểm đó.
+
+### `end Tangency` (`T`) [#end-tangency]
+
+Hướng đường cong đi tới điểm cuối cùng, rồi spline kết thúc.
+
+### `Undo` (`U`) [#undo]
+
+Hoàn tác điểm cuối cùng, lùi dần đến điểm đầu tiên.
+
+### `Close` (`C`) [#close]
+
+Từ điểm thứ ba: nối điểm cuối trở về điểm đầu thành một vòng trơn, không có góc gãy, và kết thúc lệnh.
+
+## Những gì chưa làm được [#missing]
+
+Dung sai khớp: spline điểm khớp luôn đi qua đúng các điểm của nó, và lựa chọn toLerance không được đưa ra. Trong lúc đang vẽ, spline chưa phải là đối tượng để truy bắt hay theo dõi, như spline của AutoCAD. Object luôn xóa đa tuyến (DELOBJ). Trên một spline đã vẽ xong không có CVSHOW hay CVHIDE, không có menu grip để thêm hoặc bớt điểm; bảng Thuộc tính sửa được các điểm nhưng không sửa được phương pháp, bậc, nút, trọng số hay trạng thái đóng; và Geometric Center, Perpendicular và Tangent không truy bắt được vào nó. HATCH không nhận spline làm biên, và BLEND chưa có.
+
+[Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#spline--spl--es-spline--spl--pt-br-spline--spl--fr-spline--spl--it-spline--spl--de-spline--spl--ru-сплайн--спл--pl-splajn--spl--cs-spline--spl--hu-spline--spl)
+
+## Câu hỏi [#questions]
+
+### Lệnh tắt của SPLINE trong CAD là gì?
+
+`SPL`, rồi Enter hoặc Space. Tên đầy đủ cũng dùng được, và `_SPLINE` trong AutoCAD ở mọi ngôn ngữ.
+
+### Fit và CV khác nhau thế nào?
+
+Spline điểm khớp đi qua các điểm bạn nhấp, phù hợp với đường cong phải chạm các điểm đó. Spline CV được định hình bởi các đỉnh điều khiển, mà nó chỉ tiến lại gần, phù hợp với một hình dạng đều và trơn. Chọn bằng `Method` ở dòng nhắc đầu tiên.
+
+### Cách chuyển spline thành polyline trong CAD?
+
+Chạy [`PEDIT`](/docs/commands/pedit) và chọn spline: lệnh báo `Object selected is not a polyline` và đề nghị biến nó thành đa tuyến, rồi hỏi độ chính xác từ 0 đến 99, mặc định là 10. Đa tuyến bám theo spline bằng các đoạn thẳng ngắn, nhiều đoạn hơn AutoCAD tạo ra.
+
+### Cách chuyển polyline thành spline trong CAD?
+
+Làm khớp đa tuyến bằng lựa chọn Spline của [`PEDIT`](/docs/commands/pedit), rồi chạy SPLINE và chọn `Object`: đa tuyến trở thành một spline có cùng đường cong.
+
+### Có explode được spline trong AutoCAD không?
+
+Không: [`EXPLODE`](/docs/commands/explode) từ chối spline, như AutoCAD. Để tách nó thành từng phần, trước hết chuyển nó thành đa tuyến bằng [`PEDIT`](/docs/commands/pedit), rồi phá vỡ đa tuyến đó thành các đoạn thẳng.
+
+## Lệnh liên quan [#related]
+
+- [Lệnh PLINE (đa tuyến) trong AutoCAD](/docs/commands/pline)
+- [Lệnh PEDIT (hiệu chỉnh đa tuyến) trong AutoCAD](/docs/commands/pedit)
+- [Lệnh SPLINEDIT (sửa spline) trong AutoCAD](/docs/commands/splinedit)
+- [Lệnh ELLIPSE (vẽ elip) trong AutoCAD](/docs/commands/ellipse)

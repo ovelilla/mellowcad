@@ -421,6 +421,13 @@ export { zhTW }
 export declare const zhTW: EditorLocale;
 ```
 
+## ./locales/vi
+
+```ts
+export { vi }
+export declare const vi: EditorLocale;
+```
+
 ## ./styles.css
 
 Scoped to `[data-mellowcad-editor]`: its rules match the editor's root and what is inside it, or an element by one of its classes.
