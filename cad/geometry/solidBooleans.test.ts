@@ -462,6 +462,49 @@ describe("booleans in each closed form", () => {
     expect(brepIsClosed(both)).toBe(true)
     expect(brepVolume(both)).toBeCloseTo(OFF_CENTRE_ROD, 6)
   })
+
+  it("adds up a doughnut less a cap that nearly wraps its tube (the gate's seed 1455761761)", () => {
+    // The plane passes just beyond where it touches the tube's inside, and
+    // the cap's loop runs nearly round the tube. WHY: what is left of the
+    // doughnut came up to 1.3e-4 of the cap off (1.06e-5 of the pair, the
+    // gate's): its loop, run against its edge, crossed the cut its face is
+    // unrolled at between stops sorted twice, columns a turn apart either
+    // side within one rule (`faceSamples`).
+    const n = {
+      x: 0.4102562047677015,
+      y: -0.7663103513787555,
+      z: -0.4944272361221313,
+    }
+    const u = { x: 0, y: n.z, z: -n.y }
+    const ul = Math.hypot(u.y, u.z)
+    const e1 = { x: 0, y: u.y / ul, z: u.z / ul }
+    const e2 = {
+      x: n.y * e1.z - n.z * e1.y,
+      y: n.z * e1.x - n.x * e1.z,
+      z: n.x * e1.y - n.y * e1.x,
+    }
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, X, Y, 905.8, 447.08)
+    const vt = brepVolume(torus)
+    for (const d of [405.864, 407]) {
+      const big = 20000
+      const at = (s: number, t: number, w: number) => ({
+        x: n.x * w + e1.x * s + e2.x * t,
+        y: n.y * w + e1.y * s + e2.y * t,
+        z: n.z * w + e1.z * s + e2.z * t,
+      })
+      const beyond = boxBrep(
+        at(-big / 2, -big / 2, d),
+        at(big, 0, 0),
+        at(0, big, 0),
+        at(0, 0, big / 10)
+      )
+      const cap = brepVolume(brepBoolean("intersect", torus, beyond)!)
+      const rest = brepBoolean("subtract", torus, beyond)!
+      expect(brepIsClosed(rest)).toBe(true)
+      expect(eulerHolds(rest)).toBe(true)
+      expect((brepVolume(rest) - (vt - cap)) / cap).toBeCloseTo(0, 12)
+    }
+  })
 })
 
 describe("booleans of any solids", () => {

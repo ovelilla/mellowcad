@@ -1415,7 +1415,13 @@ function faceSamplesNow(
           periods.v as number,
           measuredPoints(brep, face, s, c)
         ).map((x) => x.t)
-        stops.push(...(c.to > c.from ? ts : ts.reverse()))
+        // WHY sorted the run's way: its samples already run so, and turned
+        // back again the stops of a coedge run against its edge crossed:
+        // a piece then spanned a crossing, its columns a whole turn apart
+        // either side of it, and the rest of a doughnut a plane takes a cap
+        // from came up to 1.3e-4 of the cap off (the 7d-10's gate's seed).
+        ts.sort((x, y) => (c.to > c.from ? x - y : y - x))
+        stops.push(...ts)
       }
       stops.push(c.to)
       const edge = brep.edges[c.edge]
