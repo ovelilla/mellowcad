@@ -1089,6 +1089,38 @@ function planeFaceArea(
         }
         return
       }
+      if (c.kind === "spline") {
+        // Its own curve, and a chord from its vertex to each end of it.
+        // WHY not its ends moved onto the vertices, as `planarFace` draws it:
+        // that moves the end span whole, and an end 3.6e-8 off a vertex
+        // pooled with the other solid's (two extruded splines leaving one
+        // end along one tangent) moved a span 20 long, the cap 2.9e-8 off
+        // its area one way round and not the other (the 7d-10's second
+        // reading). The chords close the loop by the gap times its own
+        // length, not the span's.
+        const toFlat = (p: Vec3) => {
+          const q = sub3(p, about)
+          return { x: dot3(q, flat.axes.x), y: dot3(q, flat.axes.y), z: 0 }
+        }
+        const own = splineMapped(c.curve, toFlat)
+        const { start: lo, end: hi } = bsplineDomain(own)
+        const [from, to] = coedge.reversed ? [hi, lo] : [lo, hi]
+        const { start, end } = brep.edges[coedge.edge]
+        const [v0, v1] = coedge.reversed ? [end, start] : [start, end]
+        area +=
+          curveSweptArea({ kind: "spline", curve: own, from, to }) +
+          curveSweptArea({
+            kind: "line",
+            start: toFlat(brep.vertices[v0]),
+            end: bsplinePoint(own, from),
+          }) +
+          curveSweptArea({
+            kind: "line",
+            start: bsplinePoint(own, to),
+            end: toFlat(brep.vertices[v1]),
+          })
+        return
+      }
       if (c.kind !== "swept") {
         area += curveSweptArea(flat.face.loops[i][j])
         return

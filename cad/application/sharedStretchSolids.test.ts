@@ -10,7 +10,7 @@ import {
   brepIsClosed,
   brepVolume,
 } from "../geometry/solids"
-import { brepBoolean } from "../geometry/solidBooleans"
+import { SolidBooleanError, brepBoolean } from "../geometry/solidBooleans"
 import {
   type BSplineCurve,
   bsplineBreakpoints,
@@ -320,5 +320,112 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
         { numRuns: 4 }
       )
     )
+  })
+
+  it("combines splines sharing their first two points, of other heights, either first, exact (the 7d-10's second reading)", () => {
+    // WHY: A first, the union came 8.4e-8 off: the bottom cap's spline ended
+    // 3.6e-8 off a vertex pooled with the other's where they leave the shared
+    // end along one tangent, and its ends moved onto the vertices moved its
+    // end span, 20 long, with them (`planeFaceArea`).
+    const pa = [
+      0, 17.107536675408483, 8.326306942850351, 16.030655921436846,
+      8.238528612069786, 1.1089707389473915, 0,
+    ]
+    const pb = [
+      0, 17.107536675408483, 19.826578655280173, 13.90976150892675,
+      19.586839311756194, 17.271426337771118, 0,
+    ]
+    const [ha, hb] = [9.123424610355869, 8.764421538915485]
+    const [sa, sb, low] = crossedAreas(pa, pb)
+    const a = prism(pa, ha)
+    const b = prism(pb, hb)
+    const common = Math.min(ha, hb) * low
+    for (const [x, y, vx] of [
+      [a, b, ha * sa],
+      [b, a, hb * sb],
+    ] as const) {
+      expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(common, 9)
+      expect(sound(brepBoolean("union", x, y))).toBeCloseTo(
+        ha * sa + hb * sb - common,
+        9
+      )
+      expect(sound(brepBoolean("subtract", x, y))).toBeCloseTo(vx - common, 9)
+    }
+  })
+
+  it("refuses two prisms whose tops lie 2.2e-7 apart, either first (the 7d-11's second reading)", () => {
+    // WHY: one plane within the tolerance, the tops were sorted as one and
+    // the union came 6.1e-2 off, closed and Euler's (`sameApart`).
+    const a = prism(
+      [
+        0, 4.832547341745375, 16.20556838134656, 5.0180518730477885,
+        6.897479390265528, 15.350684039132382, 18.162943456723728, 0,
+      ],
+      10.996940649812487
+    )
+    const b = prism(
+      [
+        0, 13.023594803185748, 16.06576094079285, 8.479741036704663,
+        13.703380953325158, 6.064642803712937, 17.79112909440005, 0,
+      ],
+      10.99694087297473
+    )
+    for (const [x, y] of [
+      [a, b],
+      [b, a],
+    ]) {
+      expect(() => brepBoolean("union", x, y)).toThrow(SolidBooleanError)
+    }
+  })
+
+  it("refuses splines within ten tolerances of each other that cross or part by more than one, either first", () => {
+    // WHY: taken to lie on each other, their sides were sorted as one
+    // surface and the sheet between them lost: crossing at a grazing angle,
+    // 5.4e-6 apart at most, an empty A − B where it is 5.92e-4 (the 7d-10's
+    // second reading); apart by 1.2e-5 at most, one side only, 2.4e-3 off
+    // (a sweep's find).
+    for (const [pa, pb, h] of [
+      [
+        [
+          0, 10.89187028259039, 14.972743288613856, 19.336697458289564,
+          18.361816046759486, 10.164821170270443, 0,
+        ],
+        [
+          0, 10.89187028259039, 14.972743288613856, 19.336705566404717,
+          18.361816046759486, 10.164813062155288, 0,
+        ],
+        11.557152858003974,
+      ],
+      [
+        [0, 6.860987366642803, 23.78336348454468, 14.970824367366731, 0],
+        [0, 6.8609675677113255, 23.78336348454468, 14.97082345992601, 0],
+        9.788048439659178,
+      ],
+      // Taken to share their whole stretch, 3.8e-8 apart along it on one
+      // side: an empty A − B where it is 1.46e-6 (`lyingApart`; the
+      // 7d-11's second reading).
+      [
+        [
+          0, 9.364955464397497, 16.04709758153001, 14.973858629286383,
+          6.224299986617893, 11.808726635171041, 0,
+        ],
+        [
+          0, 9.364955464401476, 16.04709758153001, 14.97385862928644,
+          6.224299986617893, 11.808726597661547, 0,
+        ],
+        5.250286994284171,
+      ],
+    ] as const) {
+      const a = prism(pa, h)
+      const b = prism(pb, h)
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        for (const op of ["intersect", "subtract"] as const) {
+          expect(() => brepBoolean(op, x, y)).toThrow(SolidBooleanError)
+        }
+      }
+    }
   })
 })

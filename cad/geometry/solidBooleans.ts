@@ -51,6 +51,7 @@ import {
 import {
   SpaceCurve,
   onBoth,
+  lyingApart,
   partlyLying,
   spaceTrace,
   surfacesMeet,
@@ -404,6 +405,9 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     b.faces.forEach((g, gi) => {
       const box = overlapOf(boxes[0][fi], boxes[1][gi], tolerance)
       if (!box || !partlyLying(f.surface, g.surface, box, tolerance)) return
+      if (lyingApart(f.surface, g.surface, box) > lyingTrace(tolerance)) {
+        throw new SolidBooleanError("unsupported")
+      }
       const meeting = surfacesMeet(f.surface, g.surface, box, tolerance)
       if (typeof meeting === "string")
         throw new SolidBooleanError("unsupported")
@@ -597,10 +601,29 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
       const box = overlapOf(boxes[0][fi], boxes[1][gi], tolerance)
       if (!box) return
       if (sameSurface(f.surface, g.surface, tolerance)) {
+        // WHY refused past a trace: one within the tolerance, the faces are
+        // sorted as one surface and what lies between them lost, and more:
+        // two prisms whose tops lay 2.2e-7 apart came 6.1e-2 off (the
+        // 7d-11's second reading). The same plane twice is 1e-15 apart; only
+        // planes, as SWEEP's pieces repeat their tori and cylinders less
+        // closely and were refused.
+        if (
+          f.surface.kind === "plane" &&
+          f.surface !== g.surface &&
+          sameApart(a, f, b, g, box, tolerance)
+        ) {
+          throw new SolidBooleanError("unsupported")
+        }
         same.push([fi, gi])
         return
       }
       const lie = () => {
+        if (
+          crossesLying(a, f, g, box, tolerance) ||
+          crossesLying(b, g, f, box, tolerance)
+        ) {
+          throw new SolidBooleanError("unsupported")
+        }
         same.push([fi, gi])
         for (const [x, y] of [
           [f.surface, g.surface],
@@ -1178,7 +1201,119 @@ function facesCoincideNow(
     }
     if (inside < COINCIDE_INSIDE) return false
   }
+  // WHY refused: lying within ten tolerances of each other but apart by more
+  // than a trace ({@link lyingTrace}), the faces are sorted as one surface
+  // and the sheet between them is lost: two extruded splines 1.2e-5 apart at
+  // most had an empty A − B where it is 2.4e-3 (a sweep's find; the 7d-10's
+  // second reading's crossing ones, {@link crossesLying}). Faces that lie on
+  // each other indeed (an extruded rational circle and a cylinder, ssi/i35)
+  // keep to it.
+  for (const [solid, face, other] of [
+    [a, f, g],
+    [b, g, f],
+  ] as const) {
+    for (const q of facePoints(solid, face, tolerance)) {
+      if (!inBox(q, box, tolerance)) continue
+      if (
+        Math.abs(surfaceLevel(other.surface, q).value) > lyingTrace(tolerance)
+      ) {
+        throw new SolidBooleanError("unsupported")
+      }
+    }
+  }
   return true
+}
+
+/**
+ * How far apart faces that lie on each other may be and be one surface, as
+ * a share of the tolerance. WHY not the tolerance: the sheet between faces
+ * apart by less is lost all the same, the gap times its area: two extruded
+ * splines whose points were nudged 1e-11 to 1e-6, taken to share their whole
+ * stretch, came 6.6e-9 to 1.9e-4 off (a sweep's find). Where they share a
+ * stretch indeed (ssi/i62) or lie on each other (i35) they are 1e-15 apart.
+ * WHY not rounding's, nor a thousandth of the tolerance: SWEEP's pieces on
+ * a turn's inside, extrusions of one offset fitted twice, cross 4.8e-10
+ * apart (s122), and refused, the sweep was not made (s122, s126, s129–s136
+ * still refused at 1e-9). WHY not a share of the distance from the origin:
+ * 1,000 away it let nudges of 1e-7 through. Below it, the sheet is lost.
+ */
+const LYING_TRACE = 1e-2
+
+function lyingTrace(tolerance: number): number {
+  return LYING_TRACE * tolerance
+}
+
+/**
+ * Whether two plane faces, one plane within the tolerance, lie apart by more
+ * than a trace at a vertex of either within their boxes' overlap: planes
+ * part linearly, so their vertices show it. WHY not their faces' points:
+ * every pair of coplanar faces (each prism's base, its straight side) took
+ * a grid of each, and the booleans of extruded splines ran past their time
+ * under the gate.
+ */
+function sameApart(
+  a: Brep,
+  f: BrepFace,
+  b: Brep,
+  g: BrepFace,
+  box: Box3,
+  tolerance: number
+): boolean {
+  for (const [solid, face, other] of [
+    [a, f, g],
+    [b, g, f],
+  ] as const) {
+    for (const loop of face.loops) {
+      for (const c of loop) {
+        const q = solid.vertices[solid.edges[c.edge].start]
+        if (!inBox(q, box, tolerance)) continue
+        if (
+          Math.abs(surfaceLevel(other.surface, q).value) > lyingTrace(tolerance)
+        ) {
+          return true
+        }
+      }
+    }
+  }
+  return false
+}
+
+/**
+ * Whether, where two faces lie within ten tolerances of each other with
+ * their normals nearly parallel, the first passes the second's surface by
+ * more than a trace on both sides: they cross there, at a grazing
+ * angle, rather than lie on each other. WHY: taken as lying on each other,
+ * their faces are sorted as one surface and the slivers between them on
+ * either side are dropped, and their meeting, the normals 3e-7 apart, is
+ * nowhere certain: two extruded splines crossing so, 5.4e-6 apart at most,
+ * had an empty A − B where it is 5.92e-4 (the 7d-10's second reading).
+ * Faces that only part from where they lie on each other keep to one side
+ * (ssi/i62); a crossing at a real angle is a meeting like any other.
+ */
+function crossesLying(
+  a: Brep,
+  f: BrepFace,
+  g: BrepFace,
+  box: Box3,
+  tolerance: number
+): boolean {
+  let below = false
+  let above = false
+  for (const q of facePoints(a, f, tolerance)) {
+    if (!inBox(q, box, tolerance)) continue
+    const level = surfaceLevel(g.surface, q).value
+    if (
+      Math.abs(level) <= lyingTrace(tolerance) ||
+      Math.abs(level) > 10 * tolerance
+    ) {
+      continue
+    }
+    if (normalsApart(f.surface, g.surface, q) > CROSS_SINE) continue
+    if (level < 0) below = true
+    else above = true
+    if (below && above) return true
+  }
+  return false
 }
 
 /** Two solids apart as one of two shells: B's indices after A's. */
@@ -1901,11 +2036,18 @@ function placeOf(
     for (const g of other.faces) {
       if (!onOne(patch.surface, g.surface)) continue
       // Lying on each other only in part: this point may be past it.
-      if (
-        !sameSurface(patch.surface, g.surface, tolerance) &&
-        Math.abs(surfaceLevel(g.surface, q).value) > 10 * tolerance
-      )
-        continue
+      if (!sameSurface(patch.surface, g.surface, tolerance)) {
+        const level = Math.abs(surfaceLevel(g.surface, q).value)
+        if (level > 10 * tolerance) continue
+        // WHY refused: past where they lie on each other yet within ten
+        // tolerances, or along it apart by more than a trace, the faces
+        // bound a sheet that sorting them as one surface drops: two extruded
+        // splines sharing a stretch, then 1e-5 apart, came 1.2e-3 off, and
+        // 1e-7 apart all along 7e-5 (a sweep's find, {@link lyingTrace}).
+        if (level > lyingTrace(tolerance)) {
+          throw new SolidBooleanError("unsupported")
+        }
+      }
       const place: FacePlace = facePlace(other, g, q, tolerance)
       if (place === "outside") continue
       if (place === "boundary") break

@@ -18,7 +18,12 @@ import {
   interpolateCubic,
 } from "./nurbs"
 import { EdgeTrace, splineFirst } from "./brepCurves"
-import { PlanarCurve, curveMeetings, curvePoint } from "./planarCurves"
+import {
+  PlanarCurve,
+  curveClosest,
+  curveMeetings,
+  curvePoint,
+} from "./planarCurves"
 import { curveSurfaceHits, surfaceLevel } from "./surfaces"
 import { sweptCurvePoint, turnedAbout } from "./faceDomains"
 import { marchedMeeting } from "./surfaceMeetings"
@@ -1016,6 +1021,31 @@ export function partlyLying(
   if (found === null || found === "unsupported") return false
   if (found.sa.kind !== "spline" || found.sb.kind !== "spline") return false
   return curveMeetings(found.sa, found.sb).overlaps.length > 0
+}
+
+/** Samples along each stretch two sections share that {@link lyingApart} measures them at. */
+const LYING_SAMPLES = 64
+
+/**
+ * How far apart, at most, the sections of two extrusions that lie on each
+ * other in part ({@link partlyLying}) run along the stretches they share.
+ * WHY: those stretches are found where three points lie within the
+ * tolerance, and two splines whose points were nudged a few hundred-
+ * millionths apart passed as sharing one: the sheet between them was lost
+ * (A − B empty where it is 1.46e-6: the 7d-11's second reading).
+ */
+export function lyingApart(a: BrepSurface, b: BrepSurface, box: Box3): number {
+  const found = parallelSections(a, b, box)
+  if (found === null || found === "unsupported") return 0
+  let most = 0
+  for (const o of curveMeetings(found.sa, found.sb).overlaps) {
+    for (let i = 0; i <= LYING_SAMPLES; i++) {
+      const s = o.s0 + ((o.s1 - o.s0) * i) / LYING_SAMPLES
+      const p = curvePoint(found.sa, s)
+      most = Math.max(most, curveClosest(found.sb, p).distance)
+    }
+  }
+  return most
 }
 
 type Cylinder = Extract<BrepSurface, { kind: "cylinder" }>
