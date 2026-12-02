@@ -1020,8 +1020,64 @@ export function partlyLying(
 
 type Cylinder = Extract<BrepSurface, { kind: "cylinder" }>
 
-/** Points a quartic of two cylinders is fitted through, round each of its loops. */
+/** Points a quartic of two cylinders is fitted through, round each of its loops, before those its bends add. */
 const QUARTIC_POINTS = 64
+
+/**
+ * How far, in radians, a quartic's loop may turn between two of the points
+ * it is fitted through: past it a step is halved. WHY: of radii nearly
+ * alike, each loop bends sharply where it passes the other, within an angle
+ * of the thinner one's as small as the square root of their difference
+ * (2e-3 for radii 6e-6 apart), and fitted through points even in that angle
+ * the spline cut the bend, toward the other loop 0.012 away: what the bars
+ * share came 2.44e-4 short (the 7d-10's second reading).
+ */
+const QUARTIC_TURN = TURN / QUARTIC_POINTS
+
+/** Halvings of a step at most: down to 2⁻⁴⁰ of it. */
+const QUARTIC_HALVINGS = 40
+
+/**
+ * How much longer than one beside it a quartic's chord may be: past it, it
+ * is halved. WHY: of axes within 0.2 of parallel, a step of the turn left
+ * a chord 1.2 long beside the bend's of 2.5e-4, and the cubic through them
+ * overshot 1e-3 off the surfaces: what the bars share 1.2e-7 of it over
+ * (radii 6e-9 apart; the second reading of this fix).
+ */
+const QUARTIC_GRADE = 4
+
+/**
+ * Radii as alike as this, as a share of the thicker, are one: the two
+ * ellipses. WHY not the tolerance: the ellipses lie on the one cylinder and
+ * the other's face is measured to them, so its volume is off by the radii's
+ * difference times its area, some 15 Δr r² (1.2e-5 for bars of 2.5 with
+ * radii 1e-7 apart, within the tolerance).
+ */
+const ALIKE_RADII = 1e-12
+
+/**
+ * Radii apart by at least this, as a share of the thicker, meet in the
+ * quartic's two loops, measured within 1e-11 of r³; between this and
+ * {@link ALIKE_RADII}, refused. WHY: nearer, the loops pass each other within
+ * a neck the surfaces cross by little, and came up to 1.2e-10 of r³ off
+ * (radii 1e-11 apart), where the ellipses are 15 times that.
+ */
+const APART_RADII = 1e-9
+
+/** The sine of the least angle between two cylinders' axes their quartic is fitted for. */
+const SHALLOW_QUARTIC = 0.005
+
+/** How far apart two cylinders' axes may pass, as a share of the thicker radius, and be taken to cross. */
+const CROSSING_AXES = 1e-12
+
+/** The angle between two directions, in radians; infinite for a null one. */
+function angleBetween(a: Vec3, b: Vec3): number {
+  const ua = normalize3(a)
+  const ub = normalize3(b)
+  return ua && ub
+    ? Math.acos(Math.min(1, Math.max(-1, dot3(ua, ub))))
+    : Infinity
+}
 
 /**
  * Two cylinders whose axes cross: of one radius, the two ellipses in the
@@ -1039,12 +1095,22 @@ function cylindersMeet(a: Cylinder, b: Cylinder, tolerance: number): Meeting {
   if (size <= 1e-12) return "unsupported"
   const gap = dot3(sub3(b.origin, a.origin), n) / size
   if (Math.abs(gap) > tolerance) return "unsupported"
+  // WHY refused, not taken to cross: the curves below lie on axes that do,
+  // off the faces by the gap, and the faces measured to them are off by the
+  // gap times their area: bars of one radius whose axes pass 5.7e-7 apart
+  // came 1.5e-5 off (a sweep's find; the 7d-10's second reading's at 1e-10,
+  // 1.06e-8). Past the tolerance they are marched.
+  if (Math.abs(gap) > CROSSING_AXES * Math.max(a.radius, b.radius)) {
+    return "unresolved"
+  }
   // Where the axes cross.
   const w = sub3(b.origin, a.origin)
   const k = dot3(a.axis, b.axis)
   const ta = (dot3(w, a.axis) - k * dot3(w, b.axis)) / (1 - k * k)
   const c = add3(a.origin, scale3(a.axis, ta))
-  if (Math.abs(a.radius - b.radius) <= tolerance) {
+  const apart = Math.abs(a.radius - b.radius) / Math.max(a.radius, b.radius)
+  if (apart > ALIKE_RADII && apart < APART_RADII) return "unresolved"
+  if (apart <= ALIKE_RADII) {
     const out: SpaceCurve[] = []
     for (const normal of [sub3(a.axis, b.axis), add3(a.axis, b.axis)]) {
       const m = normalize3(normal)
@@ -1063,36 +1129,103 @@ function cylindersMeet(a: Cylinder, b: Cylinder, tolerance: number): Meeting {
     }
     return out
   }
+  // WHY refused: axes within 0.005 rad of parallel make loops thousands of
+  // radii long whose spline comes no nearer than 2e-9 to 3.3e-8 of what the
+  // bars share (0.004 and 0.001 rad, a second reading's finding).
+  if (size < SHALLOW_QUARTIC) return "unresolved"
   const [thin, thick] = a.radius < b.radius ? [a, b] : [b, a]
   const y = cross3(thin.axis, thin.xAxis)
   const beta = dot3(thin.axis, thick.axis)
   const r1 = thick.radius
   const r2 = thin.radius
+  // The angle round the thinner one where its loops reach farthest along
+  // it, from which each loop starts. WHY: a quarter turn on, it bends where
+  // it passes the other loop, and from such a bend, as from the thinner
+  // one's X when it lies square to the thicker axis, the loop's start and
+  // its end met in the bend and its faces did not close (radii 3e-9 apart).
+  const start = Math.atan2(dot3(y, thick.axis), dot3(thin.xAxis, thick.axis))
   const loops: SpaceCurve[] = []
   for (const side of [1, -1]) {
+    // The point at the thinner one's angle from `start`, and its derivative there.
     const at = (theta: number) => {
-      const round = add3(
-        scale3(thin.xAxis, r2 * Math.cos(theta)),
-        scale3(y, r2 * Math.sin(theta))
-      )
+      const cos = Math.cos(start + theta)
+      const sin = Math.sin(start + theta)
+      const round = add3(scale3(thin.xAxis, r2 * cos), scale3(y, r2 * sin))
+      const turn = add3(scale3(thin.xAxis, -r2 * sin), scale3(y, r2 * cos))
       const wa = dot3(round, thick.axis)
-      const disc = wa * wa + (1 - beta * beta) * (r1 * r1 - r2 * r2)
-      const h =
-        (wa * beta + side * Math.sqrt(Math.max(0, disc))) / (1 - beta * beta)
-      return add3(c, add3(round, scale3(thin.axis, h)))
+      const dwa = dot3(turn, thick.axis)
+      const root = Math.sqrt(
+        Math.max(0, wa * wa + (1 - beta * beta) * (r1 * r1 - r2 * r2))
+      )
+      const h = (wa * beta + side * root) / (1 - beta * beta)
+      const dh =
+        (dwa * beta + (root > 0 ? (side * wa * dwa) / root : 0)) /
+        (1 - beta * beta)
+      return {
+        p: add3(c, add3(round, scale3(thin.axis, h))),
+        d: add3(turn, scale3(thin.axis, dh)),
+      }
     }
-    const points = Array.from({ length: QUARTIC_POINTS + 1 }, (_, i) =>
-      at((TURN * i) / QUARTIC_POINTS)
-    )
+    const thetas: number[] = []
+    const step = (
+      t0: number,
+      d0: Vec3,
+      t1: number,
+      d1: Vec3,
+      depth: number
+    ) => {
+      if (depth >= QUARTIC_HALVINGS || angleBetween(d0, d1) <= QUARTIC_TURN) {
+        return
+      }
+      const m = (t0 + t1) / 2
+      const mid = at(m)
+      step(t0, d0, m, mid.d, depth + 1)
+      thetas.push(m)
+      step(m, mid.d, t1, d1, depth + 1)
+    }
+    const first = at(0)
+    thetas.push(0)
+    let before = first
+    for (let i = 1; i <= QUARTIC_POINTS; i++) {
+      const next = at((TURN * i) / QUARTIC_POINTS)
+      step(
+        (TURN * (i - 1)) / QUARTIC_POINTS,
+        before.d,
+        (TURN * i) / QUARTIC_POINTS,
+        next.d,
+        0
+      )
+      thetas.push((TURN * i) / QUARTIC_POINTS)
+      before = next
+    }
+    // Graded: a step whose chord is more than QUARTIC_GRADE times one beside
+    // it is halved, until none is.
+    let points = thetas.map((t) => at(t).p)
+    for (let pass = 0; pass < QUARTIC_HALVINGS; pass++) {
+      const chord = points.slice(1).map((p, i) => length3(sub3(p, points[i])))
+      const halved: number[] = []
+      chord.forEach((size, i) => {
+        const beside = Math.min(
+          chord[i - 1] ?? Infinity,
+          chord[i + 1] ?? Infinity
+        )
+        if (size > QUARTIC_GRADE * beside) {
+          halved.push((thetas[i] + thetas[i + 1]) / 2)
+        }
+      })
+      if (halved.length === 0) break
+      thetas.push(...halved)
+      thetas.sort((x, y) => x - y)
+      points = thetas.map((t) => at(t).p)
+    }
     // Parameters by the chords, as ACIS's run along its length; the ends
     // meet with the curve's own tangent, a unit one on that parameter.
     const params = [0]
-    for (let i = 1; i <= QUARTIC_POINTS; i++) {
+    for (let i = 1; i < points.length; i++) {
       params.push(params[i - 1] + length3(sub3(points[i], points[i - 1])))
     }
-    const h = 1e-6
-    const tangent = normalize3(sub3(at(h), at(-h)))!
-    points[QUARTIC_POINTS] = points[0]
+    const tangent = normalize3(first.d)!
+    points[points.length - 1] = points[0]
     loops.push({
       kind: "spline",
       curve: interpolateCubic(points, params, tangent, tangent),

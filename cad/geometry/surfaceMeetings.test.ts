@@ -1811,3 +1811,118 @@ describe("a cone cut beside its apex", () => {
     )
   })
 })
+
+describe("the 7d-10's second readings' figures, exact or refused (7d-11)", () => {
+  /** What two bars square to each other share, the Z one of `rb` and the X one of `ra` at y = `y0`: across Y, a rectangle 2wa by 2wb. */
+  const barsShared = (rb: number, ra: number, y0: number) => {
+    const lo = Math.max(-rb, y0 - ra)
+    const hi = Math.min(rb, y0 + ra)
+    const f = (s: number) =>
+      4 *
+      Math.sqrt(Math.max(0, ra * ra - (s - y0) ** 2)) *
+      Math.sqrt(Math.max(0, rb * rb - s * s))
+    const cuts = [lo, y0, 0, hi].sort((a, b) => a - b)
+    let sum = 0
+    for (let i = 1; i < cuts.length; i++) {
+      sum += adaptive(f, cuts[i - 1], cuts[i], 1e-15)
+    }
+    return sum
+  }
+  const bars = (rb: number, ra: number, y0: number, lz: number, lx: number) =>
+    [
+      roundBrep({ x: 0, y: 0, z: -lz / 2 }, Z, X, rb, rb, lz, 1),
+      roundBrep({ x: -lx / 2, y: y0, z: 0 }, X, Y, ra, ra, lx, 1),
+    ] as const
+
+  it("combines two bars square to each other with radii 6e-6 apart, either first, exact", () => {
+    // WHY: each loop of their quartic bends within 2e-3 of the thinner
+    // one's angle where it passes the other, and fitted through points even
+    // in that angle the spline cut the bend toward the other loop, 0.012
+    // away: what they share came 2.44e-4 short, either first.
+    const [rb, ra] = [2.7812034119851887, 2.7811970792923866]
+    const [zBar, xBar] = bars(rb, ra, 0, 8.799520297810211, 9.900229721562937)
+    const shared = barsShared(rb, ra, 0)
+    for (const [a, b] of [
+      [zBar, xBar],
+      [xBar, zBar],
+    ] as const) {
+      const { u, i, d } = volumes(a, b)
+      expect(i).toBeCloseTo(shared, 9)
+      expect(u).toBeCloseTo(brepVolume(zBar) + brepVolume(xBar) - shared, 9)
+      expect(d).toBeCloseTo(brepVolume(a) - shared, 9)
+    }
+  })
+
+  it("combines two bars whose axes cross 0.16 rad from parallel, radii 1e-8 apart, either first, exact (a second reading's finding)", () => {
+    // WHY: one step of the turn left a chord 1.2 long beside the bend's of
+    // 2.5e-4, and the cubic through them overshot 1e-3 off the surfaces:
+    // what they share came 1.1e-7 of it over (`QUARTIC_GRADE`). Across Z,
+    // their strips' parallelogram, 4 wa wb / sin s.
+    const s = 0.16
+    const d = 1e-8
+    const L = (2.8 * (2 - d)) / Math.sin(s)
+    const a = roundBrep({ x: -L / 2, y: 0, z: 0 }, X, Y, 1, 1, L, 1)
+    const b = roundBrep(
+      { x: (-L / 2) * Math.cos(s), y: (-L / 2) * Math.sin(s), z: 0 },
+      { x: Math.cos(s), y: Math.sin(s), z: 0 },
+      Z,
+      1 - d,
+      1 - d,
+      L,
+      1
+    )
+    const r = 1 - d
+    const f = (t: number) =>
+      (4 *
+        Math.sqrt(Math.max(0, 1 - t * t)) *
+        Math.sqrt(Math.max(0, r * r - t * t))) /
+      Math.sin(s)
+    const shared = adaptive(f, -r, 0, 1e-15) + adaptive(f, 0, r, 1e-15)
+    for (const [x, y] of [
+      [a, b],
+      [b, a],
+    ] as const) {
+      const { u, i, d: diff } = volumes(x, y)
+      expect(i / shared).toBeCloseTo(1, 11)
+      expect(u).toBeCloseTo(brepVolume(a) + brepVolume(b) - shared, 7)
+      expect(diff).toBeCloseTo(brepVolume(x) - shared, 7)
+    }
+  })
+
+  it("refuses two bars whose radii, or whose axes, are apart by less than the tolerance yet more than a trace", () => {
+    // WHY: taken as one radius, or as axes that cross, the faces are
+    // measured to curves off the other surface by that much times their
+    // area: radii 1e-10 apart came 4.5e-9 off, axes 5.7e-7 apart 1.55e-5
+    // (a sweep's find; 1.06e-8 at 1e-10, the 7d-10's second reading).
+    for (const [rb, ra, y0] of [
+      [2.857442236621864, 2.857442236621864 - 1.0333200961554212e-10, 0],
+      [3.9179962013149634, 3.9179962013149634, -5.665750539165151e-7],
+    ]) {
+      const [zBar, xBar] = bars(rb, ra, y0, 12, 12)
+      for (const [a, b] of [
+        [zBar, xBar],
+        [xBar, zBar],
+      ] as const) {
+        expect(() => brepBoolean("intersect", a, b)).toThrow(SolidBooleanError)
+      }
+    }
+    // Axes within 0.005 rad of parallel, radii apart: refused.
+    const flat = (s: number) => [
+      roundBrep({ x: -1000, y: 0, z: 0 }, X, Y, 1, 1, 2000, 1),
+      roundBrep(
+        { x: -1000 * Math.cos(s), y: -1000 * Math.sin(s), z: 0 },
+        { x: Math.cos(s), y: Math.sin(s), z: 0 },
+        Z,
+        1 - 1e-6,
+        1 - 1e-6,
+        2000,
+        1
+      ),
+    ]
+    const [p, q] = flat(0.001)
+    expect(() => brepBoolean("intersect", p, q)).toThrow(SolidBooleanError)
+    // A trace apart, one radius and crossing: still the ellipses, exact.
+    const [zBar, xBar] = bars(2.5, 2.5 - 1e-13, 1e-13, 12, 12)
+    expect(volumes(zBar, xBar).i).toBeCloseTo(barsShared(2.5, 2.5, 0), 9)
+  })
+})
