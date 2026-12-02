@@ -9,7 +9,7 @@ import { RegionFace } from "./planarRegions"
 import {
   Brep,
   BrepFace,
-  brepAnchor,
+  brepMeasurePoint,
   loopHeights,
   planarFace,
   sweptSpan,
@@ -133,7 +133,7 @@ class Flux {
  * those, so no rule here approximates.
  */
 export function brepMoments(brep: Brep): Moments {
-  const origin = brepAnchor(brep)
+  const origin = brepMeasurePoint(brep)
   const flux = new Flux()
   for (const face of brep.faces) faceFlux(brep, face, origin, flux)
   return flux.moments(origin)

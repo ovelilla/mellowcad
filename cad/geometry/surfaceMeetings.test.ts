@@ -1925,4 +1925,43 @@ describe("the 7d-10's second readings' figures, exact or refused (7d-11)", () =>
     const [zBar, xBar] = bars(2.5, 2.5 - 1e-13, 1e-13, 12, 12)
     expect(volumes(zBar, xBar).i).toBeCloseTo(barsShared(2.5, 2.5, 0), 9)
   })
+
+  it("measures a bar whose side passes 1.6e-9 inside a cone's apex about the apex, either first, exact or refused", () => {
+    // WHY: their faces leave a pinhole at the apex, where the meeting crosses
+    // itself, and measured about the bar's first vertex the union came
+    // 3.3e-7 off, the bar first (`brepMeasurePoint`). What they share by
+    // sections across Z.
+    const e = -1.6225634404729418e-9
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const bar = roundBrep({ x: 2 + e, y: 0, z: -1 }, Z, X, 2, 2, 12, 1)
+    const section = (z: number) => lens(0.5 * (10 - z), 2, 2 + e)
+    const cuts = [0, 10 - 2 * (4 + e), 10 - 2 * Math.abs(e), 10 - 1e-6, 10]
+    let shared = 0
+    for (let i = 1; i < cuts.length; i++) {
+      shared += adaptive(section, cuts[i - 1], cuts[i], 1e-15)
+    }
+    let made = 0
+    for (const [a, b] of [
+      [cone, bar],
+      [bar, cone],
+    ] as const) {
+      for (const [op, want] of [
+        ["intersect", shared],
+        ["union", brepVolume(cone) + brepVolume(bar) - shared],
+        ["subtract", brepVolume(a) - shared],
+      ] as const) {
+        let r: Brep
+        try {
+          r = brepBoolean(op, a, b)!
+        } catch (err) {
+          expect(err).toBeInstanceOf(SolidBooleanError)
+          continue
+        }
+        made++
+        expect(brepIsClosed(r)).toBe(true)
+        expect(brepVolume(r)).toBeCloseTo(want, 9)
+      }
+    }
+    expect(made).toBeGreaterThan(1)
+  })
 })

@@ -1451,6 +1451,27 @@ export function brepAnchor(brep: Brep): Vec3 {
 }
 
 /**
+ * The point a B-rep's volume and moments are measured about: the apex of a
+ * cone of it that is one of its vertices, else its anchor. WHY: where another
+ * solid's face passes within 1e-10–1e-7 of the apex, the faces round it
+ * leave a pinhole there, the meeting crossing itself at the apex, and its
+ * flux moves with the point measured about: a bar of 2 whose side passes
+ * 1.1e-8 from a cone's apex, their union measured about the bar's first
+ * vertex, came 2.9e-7 off, and exact about the apex (the 7d-10's second
+ * reading, the bar first). About the pinhole itself it bounds no volume.
+ */
+export function brepMeasurePoint(brep: Brep): Vec3 {
+  for (const face of brep.faces) {
+    if (face.surface.kind !== "cone") continue
+    const apex = face.surface.apex
+    for (const v of brep.vertices) {
+      if (length3(sub3(v, apex)) <= MODEL_TOLERANCE) return v
+    }
+  }
+  return brepAnchor(brep)
+}
+
+/**
  * How far its faces, as measured, leave it open: the most its volume
  * changes as the point it is measured about moves within its box, as a
  * share of the volume (of 1 for less). Nought for a closed boundary measured
@@ -1511,7 +1532,7 @@ export function brepArea(brep: Brep): number {
  * along its outward normal.
  */
 export function brepVolume(brep: Brep): number {
-  const about = brepAnchor(brep)
+  const about = brepMeasurePoint(brep)
   return (
     brep.faces.reduce(
       (sum, face) => sum + faceMeasures(brep, face, about, "flux").flux,
