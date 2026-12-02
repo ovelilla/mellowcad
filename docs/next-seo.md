@@ -318,9 +318,11 @@ y Hong Kong con Google, con las palabras del AutoCAD taiwanés y nunca las del s
 convertidas; hecho el 22/11, `docs/plans/zh-TW-language.md`), el último idioma de AutoCAD. Fuera
 del criterio pero con más demanda que varios de esos:
 persa (el mayor término de AutoCAD en una escritura no latina; antes, comprobar el acceso desde Irán
-y las sanciones), vietnamita e indonesio, sin AutoCAD en su idioma (`languages.md` §B.6): decisión
-del dueño si quiere ampliar el criterio. Cada idioma nuevo, después de L3 y L4, para nacer con
-ellas.
+y las sanciones), vietnamita e indonesio, sin AutoCAD en su idioma (`languages.md` §B.6). El
+dueño amplió el criterio el 2/12/2026 («el idioma que tú consideres mejor»): **vietnamita**
+(`global`, como el árabe: Vietnam, 273 en el índice de la auditoría, «lệnh autocad» 100, el SERP de
+los comandos flojo; el persa sigue esperando lo de Irán), en curso, `docs/plans/vi-language.md`.
+Cada idioma nuevo, después de L3 y L4, para nacer con ellas.
 
 ### L9. Medición
 
@@ -1214,4 +1216,11 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   1.593 bajo sus 250 KiB. Unas 129 URL nuevas entran al final de la cola de §7 cuando el dueño
   publique. **Siguiente**, por orden del dueño: la fase 5 del DXF, y otro idioma solo si el dueño
   amplía el criterio de L8 (persa, vietnamita, indonesio), alternando.
+- L8, vietnamita: el dueño amplió el criterio el 2/12/2026 y dejó el idioma a elección; el
+  vietnamita, tercero de la auditoría y el primero `global` que se puede tomar ya (el persa espera
+  el acceso desde Irán y las sanciones). Investigado y planeado el 2/12 (`docs/plans/vi-language.md`):
+  sin AutoCAD ni ayuda de Autodesk en vietnamita, la interfaz con las palabras de los cursos
+  vietnamitas de AutoCAD, marcadas como las del árabe; una fuente de sus letras sola (las de Inter
+  están en `latin-ext`, que costaría 85 KB a cada página); las búsquedas, «vẽ cad online», «lệnh
+  offset trong cad», «các lệnh cơ bản trong cad», «bài tập autocad 2d», «mở file dxf online».
 - 10 Medición: la primera, un mes después del push de 01–02.
