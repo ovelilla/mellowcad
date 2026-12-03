@@ -165,7 +165,8 @@ purga de Cloudflare, en verde a las 23:49. El push del 3/12 a las 08:46, de `5a5
 con la palabra expresa del dueño y tras la lectura del 3/12 (§3), llevó la ampliación de L8 de
 `docs/next-seo.md`: el vietnamita y el indonesio, `live` en `/vi` y `/id`; el CI, en verde a las
 09:05, la purga de Cloudflare, en verde a las 09:03, y en producción `/vi`, `/id`, sus `/draw` y
-sus páginas de comandos responden 200, con el hreflang de los dos en la portada.
+sus páginas de comandos responden 200, con el hreflang de los dos en la portada; IndexNow, a petición del dueño, con las 2.208 URL del sitemap
+(200, 273 de ellas en vietnamita e indonesio).
 
 ## 5. La caché de Cloudflare delante de Vercel
 
