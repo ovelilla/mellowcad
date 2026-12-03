@@ -89,9 +89,13 @@ us to walk again, whereas a command costs the same before or after it.
    short between two arcs, probed and built (draw.md); 7d-10 in part (2026-12-01): the wrong figures
    found from before the 7d-9 fixed or refused (bars and a ball tangent inside, a bar beside an apex,
    extruded splines leaving a shared end along one tangent, an empty intersection), the big balls
-   tangent at an apex exact (modify.md). Next, 7d-11 (two balls a hair from that tangency 7e-9 off,
-   the balls still refused, the corner where both offsets shrink, faces lying on each other in
-   part, Hidden's cost), 7c-2 (sections of
+   tangent at an apex exact (modify.md); 7d-11 in part (2026-12-02): the wrong figures 7d-10's
+   second readings found fixed or refused (bars whose radii lie a hair apart or whose axes are
+   nearly parallel, the cap a plane takes off a big torus, a bar beside an apex measured about it,
+   extruded splines and planes a hair apart) (modify.md). Next, 7d-12 (a horn torus with a box
+   10–200 % off, s64's tube turned in space, extruded splines meeting nearly tangent at a shared
+   end, the balls a hair from an apex, then the balls still refused, the corner where both offsets
+   shrink, faces lying on each other in part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

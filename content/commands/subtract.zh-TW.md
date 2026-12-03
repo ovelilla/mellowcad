@@ -3,7 +3,7 @@ title: "AutoCAD SUBTRACT（差集）指令"
 metaTitle: "CAD 差集（SUBTRACT）：挖除實體與面域"
 description: "AutoCAD SUBTRACT（差集，SU）的用法：要保留的實體或面域、按 Enter，再選取要從中減去的物件，包括挖孔與減去面積。可以在瀏覽器中免費試用。"
 figure: "以 SUBTRACT 從方塊中減去圓柱，在方塊上留下貫穿的孔：先點選方塊，再點選圓柱。"
-sourceHash: "2b2a2e95c096"
+sourceHash: "fda76b1cb7d0"
 ---
 
 SUBTRACT 從其他實體中減去 3D 實體，或從同一平面的面域中減去面域：從方塊中減去圓柱，會留下貫穿方塊的孔；從正方形中減去圓，會得到有孔的正方形。它詢問兩次。先顯示 <Message id="subtractFrom" />，要求選取要保留的物件，直到按 Enter；再顯示 <Message id="subtractWhat" />，要求選取要減去的物件，直到再次按 Enter。與 AutoCAD 2027 相同，在指令之前選取的選集會被捨棄並重新詢問。

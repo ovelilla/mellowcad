@@ -3,7 +3,7 @@ title: "Perintah UNION di AutoCAD"
 metaTitle: "Perintah UNION (UNI) di AutoCAD: cara pakai"
 description: "Perintah UNION (UNI) menggabungkan solid 3D, atau region pada satu bidang, menjadi satu objek: apa yang dilewati dan kenapa perlu dua. Coba gratis."
 figure: "Dua kotak yang bertumpukan, digabung menjadi satu solid oleh UNION: dilihat dari arah tenggara, garis tersembunyi dihilangkan."
-sourceHash: "58396e93e405"
+sourceHash: "3e82dc0ed574"
 ---
 
 Perintah UNION menggabungkan dua solid 3D atau lebih menjadi satu solid, atau dua region atau lebih yang terletak pada satu bidang menjadi satu region: bagian yang bertumpukan dihitung sekali, dan tepi di dalamnya hilang. Perintah ini meminta objek, sebanyak yang Anda mau, dan Enter menggabungkannya. Seperti di AutoCAD 2027, pilihan yang dibuat sebelumnya dibuang dan diminta lagi, dan apa pun yang bukan solid atau region dilewati. Solid dan region digabung terpisah: semua solid menjadi satu, region per bidang.

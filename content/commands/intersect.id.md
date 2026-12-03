@@ -3,7 +3,7 @@ title: "Perintah INTERSECT di AutoCAD"
 metaTitle: "Perintah INTERSECT di AutoCAD (IN): irisan solid"
 description: "Cara kerja INTERSECT (IN) di AutoCAD: solid 3D, atau region di satu bidang, dipangkas menjadi bagian bersamanya, sisanya dihapus. Coba gratis di browser."
 figure: "Sebuah kotak dan bola yang bertumpang tindih dengannya, di-intersect: bagian bersamanya adalah bola dengan enam sisi datar, dilihat dari tenggara."
-sourceHash: "3ca99cf66e93"
+sourceHash: "4ba7a95aaff7"
 ---
 
 INTERSECT hanya menyisakan bagian yang dimiliki bersama oleh dua solid 3D atau lebih, atau dua region atau lebih di satu bidang, dan menghapus sisanya: kotak dan bola yang bertumpang tindih dengannya menyisakan bola dengan sisi-sisi datar. Perintah ini meminta objek sampai Enter, seperti <Command id="UNION" />, dan melewati apa pun yang bukan solid atau region. Seperti di AutoCAD 2027, set yang dipilih sebelumnya dilepas dan diminta lagi. Solid dan region dihitung terpisah, region-nya per bidang.

@@ -2,7 +2,7 @@
 title: "Commande SOUSTRACTION (SUBTRACT) dans AutoCAD"
 description: "Comment fonctionne SOUSTRACTION (SUBTRACT, alias SU) d'AutoCAD : les solides ou régions à garder, Entrée, puis ceux à soustraire, trous compris. Essayez-le."
 figure: "Un cylindre soustrait d'une boîte par SOUSTRACTION, ce qui la perce de part en part : la boîte sélectionnée d'abord, puis le cylindre."
-sourceHash: "2b2a2e95c096"
+sourceHash: "fda76b1cb7d0"
 ---
 
 SOUSTRACTION (SUBTRACT) soustrait des solides 3D d'autres solides, ou des régions d'autres régions du même plan : un cylindre soustrait d'une boîte y laisse un trou traversant, un cercle soustrait d'un carré un carré troué. Elle demande deux fois. D'abord, elle dit <Message id="subtractFrom" /> et demande les objets à garder, jusqu'à Entrée ; puis <Message id="subtractWhat" />, et demande les objets à soustraire, jusqu'à une nouvelle Entrée. Comme dans AutoCAD 2027, un jeu sélectionné avant la commande est abandonné et redemandé.

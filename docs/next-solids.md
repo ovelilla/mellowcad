@@ -27,8 +27,10 @@ la tangencia rehusada al momento, las bolas tangentes en el ápice hechas donde 
 y la esquina que AutoCAD trunca entre dos arcos, sondeada y construida; la 7d-10, en parte (1/12/2026):
 las cifras erróneas sin aviso anteriores a la 7d-9 (las barras y la bola tangentes por dentro, la
 barra junto al ápice, las extrusiones de splines que salen de un extremo con una tangente, una
-intersección vacía) arregladas o rehusadas, y las bolas grandes tangentes en el ápice exactas; lo
-siguiente es la 7d-11, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+intersección vacía) arregladas o rehusadas, y las bolas grandes tangentes en el ápice exactas; la
+7d-11, en parte (2/12/2026): las cifras erróneas que dejó la 7d-10 (las barras de radios casi iguales
+y las casi paralelas, el toro enorme, la barra junto al ápice, las extrusiones de splines casi a ras)
+arregladas o rehusadas; lo siguiente es la 7d-12, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -936,6 +938,49 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         de barridos, NURBS o revoluciones que coinciden en parte.
      5. La semilla 90905575 de `sweeps.test.ts`; el círculo entre dos arcos rehusado un 13 % por
         VALLEY; un perfil con splines por dentro de una esquina junto a un arco; el coste de Hidden.
+     **Hecha en parte** (2/12/2026; lo demás, la 7d-12). MPDUMP carga (dos sondas seguidas). **Hecho**
+     el punto 1, de raíz o rehusado, cada contraejemplo como test fijo, con barridos de cientos de
+     semillas en los dos órdenes (holguras log-uniformes desde 1e-15, giros, hasta 1.000 del origen)
+     contra integrales propias por secciones partidas, en `bccc07d8`, `0e21e870` y ahora (hechas a
+     1e-9 / rehusadas / erróneas): las barras de ejes que se cortan y radios casi iguales, el cuártico
+     ajustado por puntos parejos en el ángulo que cortaban el codo (2,44e-4): refinado donde gira,
+     graduado entre cuerdas vecinas (su segunda lectura halló el cruce casi paralelo, 1,2e-7) y
+     empezado donde la altura es mayor; radios a 1e-12–1e-9 de sí, ejes a 1e-12 del radio–la
+     tolerancia o a menos de 0,005 rad de paralelos con radios distintos, rehusados (cruzadas
+     294/20/286 → 518/82/0; ejes separados 287/43/70 → 177/223/0; casi paralelas 0/178/222 → 400/0/0
+     a 1,6e-11 relativo); el toro enorme (la semilla 1455761761): lo que queda de un toro al que un
+     plano quita un casquete, con los cruces del corte vueltos dos veces al revés (1,3e-4 del
+     casquete; su segunda lectura: 46 cifras más cerca, ninguna peor); la barra junto al ápice, una
+     apertura en el ápice medida desde otro punto: volumen y momentos ahora desde el ápice
+     (`brepMeasurePoint`; 290/82/28 → 312/88/0); las extrusiones de splines: la de dos puntos comunes,
+     la tapa medida sobre su spline con cuerdas a sus vértices (8,4e-8), y las caras que yacen una en
+     otra a menos de diez tolerancias, o dos planos tomados por uno, separadas más de una centésima
+     de ella, rehusadas (5,9e-4, 2,4e-3, 1,46e-6, 6,1e-2: rasantes 101/103/188 → 106/180/110 antes de
+     las dos últimas negativas; dos puntos comunes 292/105/3 → 295/105/0); las barras de un mismo
+     radio a 1e-10 del toque, rehusadas. La segunda lectura del ápice y la de las dos últimas
+     negativas de las splines no llegaron a informar: se acabó su presupuesto (sin segunda lectura).
+     **Sin arreglar** (anterior): el tubo de s64 girado, cuyo propio volumen sale 4,5e-4 fuera (los
+     puntos del encuentro donde el toro y el cilindro se tocan, mal condicionados una vez girado; un
+     suelo de ruido en `touchReach` lo bajaba a 1e-7 pero rompía las barras y bolas tangentes por
+     dentro, 0 → 28 erróneas: descartado, como en la 7d-10), y construido girado SWEEP lo rehúsa en
+     casi todos los ángulos; las bolas de un pelo junto a la tangencia en el ápice (una de 150,
+     3,8e-9) y la bola con la barra por dentro (3 de 400, 1,1–1,4e-9). **Encontrado**, anterior y
+     sin arreglar: un toro de cuerno o a 6,4e-4 de serlo con una caja, del 10 al 200 % fuera
+     (comprobado con un Monte Carlo propio: 22 %), casquetes finos junto a la tangencia exterior
+     (2,3e-4 del casquete), siete diferencias de toro y caja devueltas abiertas, dos extrusiones de
+     splines que llegan casi tangentes a su extremo común (2,4e-4 en tres de seis operaciones), las
+     separadas menos de una centésima de la tolerancia (la lámina perdida), un círculo racional
+     extruido y un cilindro de radios a 1e-11–1e-8 (3,1e-6) y la elipse de dos cilindros de un radio a
+     0,004 rad de paralelos (1,6e-9). Los puntos 2 a 5, sin tocar: las bolas tangentes en el ápice
+     siguen igual (217/83/0 de 300 en `0e21e870` y ahora).
+   - **7d-12 — lo que queda de la 7d-11**, por este orden:
+     1. Cifras erróneas sin aviso anteriores: el toro de cuerno o casi con una caja (10–200 %), los
+        casquetes finos de un toro, las diferencias devueltas abiertas, el tubo de s64 girado (4,5e-4)
+        y su construcción girada rehusada, las extrusiones de splines casi tangentes en su extremo
+        común (2,4e-4), las separadas menos de una centésima de la tolerancia y el círculo racional
+        con el cilindro a 1e-8, las bolas de un pelo junto al ápice (3,8e-9) y la bola con la barra
+        por dentro (1,4e-9). Y la segunda lectura que faltó: el ápice, `lyingApart` y `sameApart`.
+     2. Los puntos 2 a 5 de la 7d-11.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

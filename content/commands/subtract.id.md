@@ -3,7 +3,7 @@ title: "Perintah SUBTRACT di AutoCAD"
 metaTitle: "Perintah SUBTRACT (SU) di AutoCAD: cara pakai"
 description: "Perintah SUBTRACT (SU) mengurangkan solid atau region: yang dipertahankan, Enter, lalu yang dikurangkan, termasuk lubang dan luas. Coba gratis di browser."
 figure: "Tabung yang dikurangkan dari kotak oleh SUBTRACT, menjadi lubang tembus: kotak diklik lebih dulu, lalu tabung."
-sourceHash: "2b2a2e95c096"
+sourceHash: "fda76b1cb7d0"
 ---
 
 Perintah SUBTRACT mengurangkan solid 3D dari solid lain, atau region dari region pada bidang yang sama: tabung yang dikurangkan dari kotak meninggalkan lubang tembus, lingkaran yang dikurangkan dari persegi menghasilkan persegi berlubang. Perintah ini bertanya dua kali. Pertama ia menampilkan <Message id="subtractFrom" /> dan meminta objek yang dipertahankan, sampai Enter; lalu <Message id="subtractWhat" /> dan meminta objek yang dikurangkan, sampai Enter lagi. Seperti di AutoCAD 2027, pilihan yang dibuat sebelumnya dibuang dan diminta lagi.

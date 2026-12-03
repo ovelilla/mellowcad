@@ -1502,27 +1502,39 @@ part of where their faces overlap and part away but extrusions of splines (two g
 or revolutions that run together and then apart), and two such extrusions touching face to face
 along their shared stretch, each on its own side (their union refused; their intersection and
 differences made); two faces a hair apart, within ten times the tolerance (two such prisms
-whose tops lie 1e-5 apart), a thin sliver between a cut and an edge (about 1 in 1,000
+whose tops lie 1e-5 apart), and faces taken to lie on each other, or two planes taken as one,
+that cross or part there by more than a hundredth of the tolerance (two extruded splines nudged
+1e-8 to 1e-5 apart, two prisms whose tops lie 2.2e-7 apart: what lies between them would be lost);
+two cylinders whose axes cross with radii apart by 1e-12 to 1e-9 of theirs, or whose axes pass
+1e-12 of the radius to the tolerance apart (taken as one radius or as crossing, they came up to
+1.5e-5 off), or whose axes lie within 0.005 rad of parallel with radii apart, each refused; a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
 2 s) and a third of the balls tangent at a cone's apex to one of its rulings other than i52's (of
 300 on other cones, each either way round, 404 of 600 made, what they share within 1e-12 of an
 integral of its own by sections and their unions and differences within 2e-10, the rest refused,
 where AutoCAD combines i52: a result whose meeting runs through a cone's apex on such a face is
-measured once more and refused unless its faces close), and three quarters of those a hair either
-side of that position (of 200, 104 of 400 made, all within 3.2e-10 but two, 7e-9 and 1.5e-9 off
-as before the 7d-10, the rest refused within 3 s), each refused as above; about half of two bars
-at right angles one tangent inside the other's side within the tolerance, and of a ball and a bar
-so (of 300 each, either way round, 331 and 253 of 600 made, within 2.7e-10 but one 1.4e-9 off, the
-rest refused: a result whose meeting is cut where its surfaces touch is measured once more and
-refused unless its faces close; a second reading found two more up to 1.8e-9); off without a word,
-as before the 7d-10 (a second reading's findings): two bars at right angles whose axes meet and
-whose radii lie a hair apart (6e-6: what they share 2.4e-4 short, either way round), a bar whose
-side passes within 1e-7 of a cone's apex, the bar first (up to 3.3e-7), two extruded splines
-sharing their first two points, of unequal heights (a union 8.4e-8 off), and two crossing at a
-shallow angle (a difference empty where it is 5.9e-4), two bars of one radius crossing a hair from
-touching (1e-10–1e-9: up to 1.06e-8), a box across a huge torus (1.06e-5 off the identity, the gate's
-seed 1455761761), and boxes at SWEEP's corner beside an arc with the tube turned in space (up to
-4.3e-6; turned 1,000 away, the tube is not made); a pair whose loops between the grids' lines the search cannot settle —
+measured once more and refused unless its faces close), and more than half of those a hair either
+side of that position (of 150, 134 of 300 made, all within 1e-9 but one pair, 3.8e-9 off either
+way round, as before the 7d-11, the rest refused within 3 s), each refused as above; about a third
+of two bars at right angles one tangent inside the other's side within the tolerance, and of a
+ball and a bar so (of 200 each, gaps from 1e-15 and up to 1,000 from the origin, either way round,
+244 and 225 of 400 made, within 1e-9 but three, 1.1e-9 to 1.4e-9 off, the rest refused: a result
+whose meeting is cut where its surfaces touch is measured once more and refused unless its faces
+close); off without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
+torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
+checked once by a Monte Carlo of our own, 22 %), a thin cap of a torus by its outer tangency (2.3e-4
+of the cap, 3.5e-11 of the torus), seven differences of a torus and a box returned open (a
+second reading's finding, unverified here), two extruded splines that reach their shared end
+nearly along one tangent (6e-5 apart: 2.4e-4 off in three operations of six, the others refused),
+two nudged apart by less than a hundredth of the tolerance (the sheet between them lost: 6.6e-9
+for 1e-11, 4.9e-6 for 1e-8), an extruded rational circle and a cylinder whose radii lie 1e-11 to
+1e-8 apart (up to 3.1e-6: a second reading's finding, unverified here), two cylinders of one radius whose axes lie
+0.004 rad from parallel (1.6e-9 of what they share, bars 560 long: a second reading's finding,
+unverified here),
+and boxes at SWEEP's corner beside an arc with the tube turned in space (15 of 300 operations up
+to 8.3e-4 off: the tube's own volume 4.5e-4 off, the meeting's points where its torus and
+cylinder touch exactly no longer exact once turned; built turned, SWEEP refuses it at most
+angles); a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial

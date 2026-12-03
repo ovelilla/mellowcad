@@ -3,7 +3,7 @@ title: "Lệnh INTERSECT (giao khối) trong AutoCAD"
 metaTitle: "Lệnh INTERSECT (IN) giao khối trong CAD"
 description: "Lệnh INTERSECT (IN) giữ lại phần chung của hai hay nhiều khối rắn 3D, hoặc các miền trên một mặt phẳng, và xóa phần còn lại. Dùng thử miễn phí trên trình duyệt."
 figure: "Một hình hộp và một hình cầu chồng lên nó, được giao khối: phần chung là một quả cầu có sáu mặt phẳng, nhìn từ hướng đông nam."
-sourceHash: "3ca99cf66e93"
+sourceHash: "4ba7a95aaff7"
 ---
 
 Lệnh INTERSECT chỉ giữ lại phần chung của hai hay nhiều khối rắn 3D, hoặc của hai hay nhiều miền trên một mặt phẳng, và xóa phần còn lại: một hình hộp và một hình cầu chồng lên nó để lại một quả cầu có các mặt phẳng. Lệnh hỏi đối tượng cho đến khi nhấn Enter, như <Command id="UNION" />, và bỏ qua những gì không phải khối rắn hay miền. Như trong AutoCAD 2027, tập đối tượng đã chọn trước lệnh bị bỏ và được hỏi lại. Khối rắn và miền được tính riêng, các miền tính theo từng mặt phẳng.

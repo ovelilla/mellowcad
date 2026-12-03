@@ -2429,7 +2429,9 @@ its history kept (a length scaled with it, **unverified**).
 second's shrinks too (s185, 90.8398: both pieces kept, cut by a rule no probe pinned), or with more
 pieces than those two arcs, or a profile not convex, leaning across itself or whose end at the corner
 does not lie in the second piece's hole (each **unverified** in AutoCAD), refused here with `Unable to
-sweep 1 selected objects.`; the tie of a level tangent along a spline, an ellipse or an arc out of
+sweep 1 selected objects.`; a circle along s64's path (two legs and a quarter between) laid in a
+frame turned in space, refused at most angles (turned about (1, 2, 3): made at 0.1, 0.4 and
+0.5 rad, refused at 0.2, 0.3 and from 0.6 to 3; made first and turned afterwards, it is whole); the tie of a level tangent along a spline, an ellipse or an arc out of
 the XY plane (**unverified**: probed on arcs in it); a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
 chords (s113: `Sweep length` 69.4920, its eight) but sweeps a volume, 867.8850, that neither those
 chords mitred nor the spline itself give (873.27): what ACIS runs it along is not known; a helix (no

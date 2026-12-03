@@ -521,6 +521,10 @@ el dueño dio a las sesiones el 6/11).
    simplificado, PLINE y LINE en portugués, CIRCLE en español, MTEXT y DIMLINEAR en italiano, COPY y
    MOVE en inglés, SCALE y HATCH en ruso, SCALE en alemán) hasta la cuota, en la duodécima
    (`/de/docs/commands/hatch`): 1.705 en la cola, rehecha del sitemap.
+   **2/12, 18:26 UTC (sesión de la 7d-11):** la tanda del día, 11 pedidas (HATCH y LAYER en alemán,
+   PLINE y LINE en francés, MTEXT en árabe, SCALE y HATCH en japonés, LAYER en ruso, SCALE en
+   coreano, ROTATE y RECTANG en inglés) hasta la cuota, en la duodécima (`/ja/docs/commands/layer`):
+   1.694 en la cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
