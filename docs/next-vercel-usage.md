@@ -57,6 +57,7 @@ Traffic. La CLI no sirve: en Hobby sus métricas solo cubren 30 minutos.
 | 29/11 13:16 | el proyecto, 849K | — | el proyecto, 6,5 GB | ventana hasta el 29/11 a las 05:00, sin push desde el cuarto del 27/11; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 271K en 30 días |
 | 30/11 08:07 | el proyecto, 842K | — | el proyecto, 6,45 GB | ventana hasta el 30/11 a las 00:00, antes del push del 30/11 a las 06:37; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 276K en 30 días |
 | 1/12 08:20 | el proyecto, 830K | — | el proyecto, 6,36 GB | ventana hasta el 1/12 a las 00:00, tras el push del 30/11 a las 06:37; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 288K en 30 días |
+| 3/12 08:45 | el proyecto, 816K | — | el proyecto, 6,24 GB | ventana del 3/11 al 3/12 a las 00:00, tras el push del 1/12 a las 23:37; Observability: **0 lecturas de ISR**, sin datos; CDN Requests 321K en 30 días |
 
 El 19/11 el panel de uso aún cerraba su ventana el 18/11 a las 16:00, así que el ritmo de después
 se leyó en Observability (últimas 12 h, todas ya con Cloudflare): **28K unidades de lectura de ISR
@@ -160,7 +161,11 @@ minutos en el runner con la fase 7): el límite pasa a 25 en el commit siguiente
 `5a5424a5`, con la palabra del dueño y tras la lectura del 1/12 (§3), llevó el límite de 25 minutos
 del CI, las lecturas del 29/11 al 1/12, el lote de Google del 1/12 y las entregas 7d-3 a 7d-10 de
 `docs/next-solids.md`; el CI, en verde (23:53, dentro de sus 25 minutos), y el despliegue y la
-purga de Cloudflare, en verde a las 23:49.
+purga de Cloudflare, en verde a las 23:49. El push del 3/12 a las 08:46, de `5a5424a5` a `203d1d98`,
+con la palabra expresa del dueño y tras la lectura del 3/12 (§3), llevó la ampliación de L8 de
+`docs/next-seo.md`: el vietnamita y el indonesio, `live` en `/vi` y `/id`; el CI, en verde a las
+09:05, la purga de Cloudflare, en verde a las 09:03, y en producción `/vi`, `/id`, sus `/draw` y
+sus páginas de comandos responden 200, con el hreflang de los dos en la portada.
 
 ## 5. La caché de Cloudflare delante de Vercel
 
