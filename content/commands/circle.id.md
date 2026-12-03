@@ -20,7 +20,7 @@ Dari dua ujung sebuah diameter.
 
 ### Ttr
 
-Menyinggung dua objek, dengan sebuah jari-jari: pilih setiap garis, lingkaran atau busur di dekat tempat lingkaran akan menyinggungnya, lalu berikan jari-jarinya. Dari lingkaran-lingkaran yang memenuhi, perintah ini menggambar yang menyinggung paling dekat dengan titik-titik pilih Anda; jika tidak ada, perintah ini menampilkan <Message id="circleDoesNotExist" />.
+Menyinggung dua objek, dengan sebuah jari-jari: pilih setiap garis, lingkaran atau busur di dekat tempat lingkaran akan menyinggungnya, lalu berikan jari-jarinya. Dari lingkaran-lingkaran yang memenuhi, perintah ini menggambar yang menyinggung paling dekat dengan titik-titik yang Anda klik; jika tidak ada, perintah ini menampilkan <Message id="circleDoesNotExist" />.
 
 ### Diameter
 

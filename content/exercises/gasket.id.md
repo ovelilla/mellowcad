@@ -28,4 +28,4 @@ Jadikan “Garis sumbu” layer aktif. Dua garis dengan <Command id="LINE" /> be
 
 ### Beri dimensi [#dimensions]
 
-Jadikan “Dimensi” layer aktif. <Command id="DIMLINEAR" /> meminta dua titik, lalu letak garis ukurnya: panjang dari `0,10` sampai `120,0` lebih jauh, diletakkan di bawah; tinggi di sebelah kanan; jarak antarlubang, 96 dan 56. Titik yang diketik pada prompt-nya tidak menyentuh objek apa pun, sehingga setiap dimensi ini dibuat tidak asosiatif, dan baris perintah memberitahukannya. <Command id="DIMDIAMETER" /> memilih lingkaran dan meletakkan diameternya: diameter lubang tengah, lalu diameter satu lubang.
+Jadikan “Dimensi” layer aktif. <Command id="DIMLINEAR" /> meminta dua titik, lalu letak garis ukurnya: panjang dari `0,10` sampai `120,0` dari titik itu, diletakkan di bawah; tinggi di sebelah kanan; jarak antarlubang, 96 dan 56. Titik yang diketik pada prompt-nya tidak menyentuh objek apa pun, sehingga setiap dimensi ini dibuat tidak asosiatif, dan baris perintah memberitahukannya. <Command id="DIMDIAMETER" /> memilih lingkaran dan meletakkan diameternya: diameter lubang tengah, lalu diameter satu lubang.

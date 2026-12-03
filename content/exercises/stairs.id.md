@@ -24,7 +24,7 @@ Tepi anak tangga pertama, <Command id="LINE" /> dari `28,0`, `0,100` ke atas, la
 
 ### Gambar panah [#arrow]
 
-<Command id="PLINE" /> dari `14,50`, sepanjang tangga sampai `226,0` lebih jauh; lalu <Keyword command="PLINE" id="Width" />, `10` di awal dan `0` di akhir, dan segmen terakhir `24,0`: anak panah. Enter mengakhirinya.
+<Command id="PLINE" /> dari `14,50`, sepanjang tangga sampai `226,0` dari titik itu; lalu <Keyword command="PLINE" id="Width" />, `10` di awal dan `0` di akhir, dan segmen terakhir `24,0`: anak panah. Enter mengakhirinya.
 
 ### Beri dimensi [#dimensions]
 

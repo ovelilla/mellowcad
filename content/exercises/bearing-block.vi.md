@@ -2,7 +2,7 @@
 title: "Bài tập AutoCAD 3D: gối đỡ trục"
 metaTitle: "Bài tập AutoCAD 3D nâng cao: gối đỡ trục"
 description: "Dựng gối đỡ trục trong AutoCAD 3D: đùn, cộng khối, rồi trừ lỗ trục và hai lỗ bu lông là các hình trụ, lời giải từng bước. Luyện tập khối rắn 3D miễn phí online."
-figure: "Gối đỡ trục trên mặt bằng, 100 × 60, với kích thước của vấu, lỗ trục và các lỗ bu lông."
+figure: "Gối đỡ trục trên hình chiếu bằng, 100 × 60, với kích thước của vấu, lỗ trục và các lỗ bu lông."
 model: "Gối đỡ trục dưới dạng khối rắn, nhìn từ hướng đông nam ở dạng hiển thị Khái niệm."
 sourceHash: "5579d6bd5a86"
 ---
@@ -11,7 +11,7 @@ Dựng gối đỡ trục này, theo milimét: một đế 100 × 60 với các 
 
 ## Steps
 
-### Vẽ mặt bằng [#plan]
+### Vẽ hình chiếu bằng [#plan]
 
 Trên lớp “Nét cơ bản”, lệnh <Command id="RECTANG" /> với <Keyword command="RECTANG" id="Fillet" /> bằng `10`, từ `0,0` đến `100,60`, và một đường tròn tại tâm của nó, `50,30`, với <Keyword command="CIRCLE" id="Diameter" /> bằng `40`.
 

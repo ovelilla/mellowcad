@@ -12,7 +12,7 @@
   "Common": {
     "brand": "MellowCAD",
     "startDrawing": "Bắt đầu vẽ",
-    "skipToContent": "Bỏ qua đến nội dung",
+    "skipToContent": "Chuyển đến nội dung",
     "home": "Trang chủ MellowCAD",
     "labelSeparator": ": "
   },
@@ -40,7 +40,7 @@
     "continue": "{count, plural, other {Vẽ tiếp · # đối tượng}}",
     "mobileNote": "Dùng tốt nhất trên máy tính có bàn phím và chuột.",
     "drawingTitle": "Một mặt bích vẽ trong MellowCAD, rồi dựng thành khối rắn 3D",
-    "drawingDescription": "Hình chiếu đứng của một mặt bích có lỗ tâm và sáu lỗ bu lông trên một đường tròn tâm lỗ vẽ bằng đường tâm, bên cạnh là hình cắt A–A tô mặt cắt bằng ANSI31, có một kích thước đường kính và một kích thước chiều dày. Sau đó góc nhìn chuyển sang SW Isometric: bản vẽ nằm phẳng và mặt bích đứng trước nó thành một khối rắn 3D, đã ẩn nét khuất.",
+    "drawingDescription": "Hình chiếu đứng của một mặt bích có lỗ tâm và sáu lỗ bu lông trên một đường tròn tâm lỗ vẽ bằng đường tâm, bên cạnh là hình cắt A–A tô mặt cắt bằng ANSI31, có một kích thước đường kính và một kích thước chiều dày. Sau đó hướng nhìn chuyển sang trục đo Tây Nam (SW Isometric): bản vẽ nằm phẳng và mặt bích đứng trước nó thành một khối rắn 3D, đã ẩn nét khuất.",
     "caption": "Mọi hình vẽ trên trang này đều được vẽ bằng MellowCAD.",
     "transcriptSummary": "Xem lịch sử lệnh",
     "transcriptLabel": "Các lệnh đã vẽ mặt bích và dựng khối rắn của nó",
@@ -93,7 +93,7 @@
     "title": "Vẽ 2D chính xác: truy bắt điểm, theo dõi điểm và theo dõi góc.",
     "lead": "Truy bắt điểm, theo dõi điểm và góc cực hoạt động đúng như tay bạn đã quen, và tọa độ được nhập theo kiểu AutoCAD, ngay tại con trỏ: @100<30 là tọa độ cực tương đối, #120,80 là tọa độ tuyệt đối.",
     "osnapTitle": "Truy bắt điểm",
-    "osnapBody": "{count, number} chế độ truy bắt điểm với ký hiệu và chú giải công cụ như AutoCAD. Shift+nhấp chuột phải ép một chế độ cho lần chọn điểm kế tiếp — ở đây là Tiếp tuyến.",
+    "osnapBody": "{count, number} chế độ truy bắt điểm với ký hiệu và chú giải công cụ như AutoCAD. Shift+nhấp chuột phải chọn một chế độ tạm trú cho lần chọn điểm kế tiếp — ở đây là Tiếp tuyến.",
     "otrackTitle": "Theo dõi truy bắt điểm",
     "otrackBody": "Dừng con trỏ trên hai điểm để bắt chúng, rồi dò theo đường gióng của chúng đến chỗ hai đường cắt nhau.",
     "polarTitle": "Theo dõi góc và chế độ trực giao",
@@ -121,7 +121,7 @@
   "Solids": {
     "label": "03 · Khối rắn 3D",
     "title": "Vẽ khối rắn 3D trên trình duyệt — mới, và còn chưa đầy đủ.",
-    "lead": "Khối rắn được dựng và chỉnh sửa trực tiếp, không có lịch sử tính năng: khối cơ bản, đùn và tròn xoay, phép toán Boolean, cắt khối và bo tròn cạnh, xem từ ViewCube hoặc khi quay quanh.",
+    "lead": "Khối rắn được dựng và chỉnh sửa trực tiếp, không có lịch sử tính năng: khối cơ bản, đùn và tròn xoay, phép toán Boolean, cắt khối và bo góc cạnh, xem từ ViewCube hoặc khi quay quanh.",
     "extrudeTitle": "Vẽ biên dạng, rồi đùn hoặc tạo khối tròn xoay",
     "booleansTitle": "Cộng, trừ và giao khối rắn",
     "stylesTitle": "Một khối rắn, ba dạng hiển thị",
@@ -164,7 +164,7 @@
     "teachersBody": "Mọi sinh viên dùng cùng lệnh theo cùng thứ tự, ở phòng máy hay ở nhà, và không có gì phải cài đặt.",
     "makersTitle": "Người tự chế tạo",
     "makersBody": "Vẽ một giá đỡ hay một tấm đúng kích thước, hoặc dựng nó thành khối rắn, miễn phí.",
-    "practice": "Sinh viên và giảng viên: <link>bài tập AutoCAD</link>, từ miếng đệm đầu tiên đến khối rắn 3D, mỗi bài có lời giải từng bước và mở được trong trình vẽ cùng bản vẽ của nó.",
+    "practice": "Sinh viên và giảng viên: <link>bài tập AutoCAD</link>, từ tấm đệm đầu tiên đến khối rắn 3D, mỗi bài có lời giải từng bước và mở được trong trình vẽ cùng bản vẽ của nó.",
     "notFor": "Chưa dùng được để trao đổi file DWG, hay in bản vẽ ra giấy hoặc PDF."
   },
   "Status": {
@@ -328,7 +328,7 @@
         "title": "Bài tập AutoCAD",
         "metaTitle": "Bài tập AutoCAD 2D, 3D miễn phí, có lời giải",
         "description": "Bài tập AutoCAD từ cơ bản trở lên, 2D, hình chiếu trục đo và 3D, mỗi bài có lời giải từng bước và mở cùng bản vẽ trong một trình vẽ online miễn phí.",
-        "lead": "Các bản vẽ để luyện AutoCAD, từ miếng đệm đầu tiên đến khối rắn 3D, mỗi bài có kích thước, các lệnh nó luyện và lời giải từng bước. Engine vẽ từng bước và ghi lịch sử dòng lệnh đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Mở một bài trong trình vẽ và bản vẽ của nó nằm ngay cạnh chỗ bạn vẽ bài của mình, trên trình duyệt, không cần cài đặt, không cần tạo tài khoản.",
+        "lead": "Các bản vẽ để luyện AutoCAD, từ tấm đệm đầu tiên đến khối rắn 3D, mỗi bài có kích thước, các lệnh nó luyện và lời giải từng bước. Engine vẽ từng bước và ghi lịch sử dòng lệnh đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Mở một bài trong trình vẽ và bản vẽ của nó nằm ngay cạnh chỗ bạn vẽ bài của mình, trên trình duyệt, không cần cài đặt, không cần tạo tài khoản.",
         "guidesTitle": "Hướng dẫn từng bước",
         "guides": "Từng kỹ năng của các bài tập: nhập tọa độ điểm, mặt bằng một ngôi nhà, một bản vẽ 2D dựng thành khối rắn. Mỗi hướng dẫn cho thấy bản vẽ và lịch sử lệnh của từng bước.",
         "howTitle": "Cách làm bài tập",
@@ -348,7 +348,7 @@
           },
           "pdf": {
             "question": "Có thể in bài tập hoặc lưu thành PDF không?",
-            "answer": "Có. Trang của một bài tập in riêng được, nét đậm trên nền trắng, bản vẽ trước, các bước sau, và hộp thoại in của trình duyệt lưu được thành PDF."
+            "answer": "Có. Trang của một bài tập in riêng được, nét màu tối trên nền trắng, bản vẽ trước, các bước sau, và hộp thoại in của trình duyệt lưu được thành PDF."
           }
         }
       }
@@ -379,7 +379,7 @@
       "command": "Lệnh",
       "sections": {
         "aids": "Công cụ hỗ trợ vẽ",
-        "editing": "Chỉnh sửa và file",
+        "editing": "Chỉnh sửa và tệp",
         "window": "Cửa sổ",
         "commandLine": "Dòng lệnh"
       },
@@ -403,7 +403,7 @@
     },
     "sessions": {
       "firstLine": "Một hình chữ nhật gồm bốn đoạn, gõ từng điểm một; đoạn cuối đóng kín nó.",
-      "circleDiameter": "Một đường tròn từ tâm và đường kính, gõ vào sau khi chọn lựa chọn đó.",
+      "circleDiameter": "Một đường tròn từ tâm và đường kính; đường kính được gõ sau khi chọn lựa chọn Diameter.",
       "endpointSnap": "Gần một góc, truy bắt điểm hiện ký hiệu và gọi tên điểm nó sẽ bắt.",
       "offsetRectangle": "Một hình chữ nhật và bản sao song song của nó, chọn phía bên trong."
     },
@@ -421,7 +421,7 @@
       "editorText": "<editor>Mở cùng bản vẽ của nó</editor>, đã ghi kích thước, bên cạnh chỗ bạn vẽ bài của mình",
       "drawing": "Bản vẽ",
       "steps": "Từng bước",
-      "stepsLead": "Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; # đo từ gốc tọa độ.",
+      "stepsLead": "Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, đúng như cách nhập liệu động đo, và lịch sử ghi nó với @; # đo từ gốc tọa độ.",
       "more": "Bài tập khác",
       "open": "Mở trong trình vẽ",
       "print": "In hoặc lưu thành PDF",

@@ -20,7 +20,7 @@ Lệnh <Command id="CIRCLE" /> (vẽ đường tròn) tại giữa tấm, `60,40
 
 ### Sao chép các lỗ [#holes]
 
-Vẽ một lỗ, một đường tròn tại `12,12` với <Keyword command="CIRCLE" id="Diameter" /> bằng `10`, rồi sao chép nó bằng lệnh <Command id="COPY" /> (sao chép): chọn đường tròn, nhấn Enter, lấy tâm của nó, `12,12`, làm điểm gốc, và gõ vị trí của từng bản sao tính từ đó: `96,0`, rồi `96,56`, rồi `0,56`. Enter kết thúc việc sao chép.
+Vẽ một lỗ, một đường tròn tại `12,12` với <Keyword command="CIRCLE" id="Diameter" /> bằng `10`, rồi sao chép nó bằng lệnh <Command id="COPY" /> (sao chép): chọn đường tròn, nhấn Enter, lấy tâm của nó, `12,12`, làm điểm cơ sở, và gõ vị trí của từng bản sao tính từ đó: `96,0`, rồi `96,56`, rồi `0,56`. Enter kết thúc việc sao chép.
 
 ### Vẽ các đường tâm [#centreLines]
 

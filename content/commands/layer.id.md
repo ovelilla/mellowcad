@@ -34,4 +34,4 @@ Layer yang dimatikan menyembunyikan objek-objeknya: objek itu tidak dapat dipili
 
 ### Cara membuat layer baru di AutoCAD?
 
-Tekan Layer baru di Pengelola properti layer dan ketik namanya: layer itu mengambil warna, jenis garis dan tebal garis layer yang dipilih, yang lalu dapat Anda ubah di barisnya. Jadikan aktif untuk menggambar di layer itu.
+Klik Layer baru di Pengelola properti layer dan ketik namanya: layer itu mengambil warna, jenis garis dan tebal garis layer yang dipilih, yang lalu dapat Anda ubah di barisnya. Jadikan aktif untuk menggambar di layer itu.

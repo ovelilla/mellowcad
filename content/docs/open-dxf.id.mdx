@@ -24,8 +24,8 @@ MellowCAD membuka file DXF di browser Anda dan menggambarnya di editor, tempat A
 ## Yang dapat dibuka [#opens]
 
 - **DXF dari AutoCAD R12 sampai 2018**, format DXF terbaru yang ditulis AutoCAD, dalam bentuk teks (ASCII) atau biner, dibuat oleh AutoCAD atau program lain. Teksnya mempertahankan karakternya: sampai 2004 dalam code page yang disebutkan file, sejak 2007 dalam UTF-8.
-- **Garis, busur, lingkaran, elips dan polyline**, dengan lebarnya serta bentuk curve fit dan spline fit, polyline 3D dan spline, serta titik, digambar dengan [gaya titik](/docs/commands/ptype) gambar tersebut, solid 2D, diisi sesuai FILLMODE, 3D face, mesh poligon, wipeout, serta garis konstruksi dan sinar.
-- **Teks satu baris dan teks multibaris**, leader dengan teksnya, blok dengan atributnya, dimensi linear, miring, sudut, jari-jari dan diameter dengan apa yang ditimpa masing-masing dari gayanya, dan arsiran, masing-masing dengan garis pola yang dimuatnya, sebagaimana AutoCAD menggambarnya: termasuk pola buatan pengguna atau pola dari program lain.
+- **Garis, busur, lingkaran, elips dan polyline**, dengan lebarnya serta bentuk curve fit dan spline fit, polyline 3D dan spline, serta titik, digambar dengan [gaya titik](/docs/commands/ptype) gambar tersebut, solid 2D, diisi sesuai FILLMODE, sisi 3D (3D face), mesh poligon, wipeout, serta garis konstruksi dan sinar.
+- **Teks satu baris dan teks multibaris**, leader dengan teksnya, blok dengan atributnya, dimensi linear, miring, sudut, jari-jari dan diameter beserta pengaturan yang menimpa gayanya masing-masing, dan arsiran, masing-masing dengan garis pola yang dimuatnya, sebagaimana AutoCAD menggambarnya: termasuk pola buatan pengguna atau pola dari program lain.
 - **Layer setiap objek**, warna, menurut indeksnya atau sebagai true color, jenis garis dan skalanya, tebal garis, ketebalan dan elevasi, serta layer yang hidup, mati atau terkunci; layer yang dibekukan terbuka dalam keadaan mati.
 - **Jenis garis gambar tersebut**, digambar dengan garis putus, titik dan celahnya pada skala jenis garis gambar, serta teks dari jenis garis kompleks seperti GAS_LINE.
 - **Gaya teks dan gaya dimensi gambar tersebut**, dan satuannya bila berupa milimeter, sentimeter atau meter.
@@ -45,10 +45,10 @@ Isi layout dihitung terpisah, karena belum ada layout: gambar yang semua objekny
 Beberapa hal terbuka, tetapi tidak persis seperti aslinya:
 
 - Bentuk (shape) pada jenis garis kompleks seperti BATTING atau ZIGZAG tidak digambar, hanya garis putus dan celah di sekitarnya.
-- ByBlock terbuka sebagai ByLayer, dan apa yang ditimpa sebuah dimensi dari gayanya yang tidak punya pengaturan di MellowCAD, seperti warnanya, dihilangkan.
+- ByBlock terbuka sebagai ByLayer, dan pengaturan dimensi yang menimpa gayanya tetapi tidak ada padanannya di MellowCAD, seperti warnanya, dihilangkan.
 - Gambar dalam inci atau kaki mempertahankan angkanya, dibaca sebagai milimeter.
-- Teks digambar dengan ukuran huruf Arial, apa pun font yang disebutkan gayanya, tanpa faktor lebar atau sudut miringnya.
-- Referensi eksternal mempertahankan posisi dan path-nya, digambar seperti AutoCAD menggambar referensi yang gambarnya tidak ditemukan: `Xref` dan path-nya di titik sisip. Halaman ini hanya membaca file yang diberikan, tidak pernah gambar di sebelahnya; jika disimpan lagi sebagai DXF, referensinya tetap ada.
+- Teks digambar dengan metrik font Arial, apa pun font yang disebutkan gayanya, tanpa faktor lebar atau sudut miringnya.
+- Referensi eksternal mempertahankan posisi dan path-nya, digambar seperti AutoCAD menggambar referensi yang gambarnya tidak ditemukan: `Xref` dan path-nya di titik sisip. Halaman web hanya membaca file yang diberikan kepadanya, tidak pernah gambar lain di folder yang sama; jika disimpan lagi sebagai DXF, referensinya tetap ada.
 - Image (gambar raster) mempertahankan posisi, ukuran dan path file-nya, digambar seperti AutoCAD menggambar image yang file-nya tidak ditemukan: bingkainya, seperti yang ditampilkan IMAGEFRAME, dan path-nya melintang di dalamnya. Jika disimpan lagi sebagai DXF, image tetap ada.
 - Tabel mempertahankan baris, kolom, sel dan gayanya, digambar dari semua itu seperti AutoCAD menggambarnya: teks setiap sel sesuai perataannya, blok dalam sel disesuaikan dengan ukuran sel. Jika disimpan lagi sebagai DXF, tabel tetap ada.
 - Multileader mempertahankan leader-nya, teks atau bloknya dan gayanya, digambar dari semua itu seperti AutoCAD menggambarnya: setiap leader dengan anak panah dan landing-nya. Jika disimpan lagi sebagai DXF, multileader tetap ada.
@@ -59,7 +59,7 @@ Di editor, DXF terbuka seperti gambar biasa: <Command id="OPEN" /> (`Ctrl+O`) me
 
 ## Ubah dan simpan [#keep]
 
-Setelah terbuka, DXF adalah gambar seperti gambar lainnya: ukur dengan <Command id="DIST" /> dan <Command id="AREA" />, ubah dengan <Command id="MOVE" />, <Command id="TRIM" /> atau <Command id="OFFSET" />, dan menggambar di atasnya. Gambar disimpan di browser ini selama Anda bekerja, dan `Ctrl+S` menyimpannya sebagai file dalam format MellowCAD sendiri yang berversi. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) dan <Command id="DXFOUT" /> menyimpannya kembali sebagai DXF, AutoCAD 2000 sampai 2018, teks atau biner: [edit file DXF online](/docs/edit-dxf) menjelaskan caranya, dan apa yang tetap ada di file. File DWG belum didukung.
+Setelah terbuka, DXF adalah gambar seperti gambar lainnya: ukur dengan <Command id="DIST" /> dan <Command id="AREA" />, ubah dengan <Command id="MOVE" />, <Command id="TRIM" /> atau <Command id="OFFSET" />, dan gambar di atasnya. Gambar disimpan di browser ini selama Anda bekerja, dan `Ctrl+S` menyimpannya sebagai file dalam format MellowCAD sendiri yang berversi. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) dan <Command id="DXFOUT" /> menyimpannya kembali sebagai DXF, AutoCAD 2000 sampai 2018, teks atau biner: [edit file DXF online](/docs/edit-dxf) menjelaskan caranya, dan apa yang tetap ada di file. File DWG belum didukung.
 
 ## Pertanyaan umum [#questions]
 

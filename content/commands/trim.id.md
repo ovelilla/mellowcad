@@ -16,7 +16,7 @@ Memilih objek mana yang memotong: pilih objek-objek itu, atau tekan Enter untuk 
 
 ### Fence
 
-Meminta titik-titik sebuah garis, sebanyak yang Anda mau sampai Enter: setiap objek yang dilintasinya di-trim di tempat perlintasan, dalam satu langkah. Mode Standard mendaftar opsi ini; mode Quick juga menerimanya, dan klik di tempat kosong di sana langsung memulai fence dua titik.
+Meminta titik-titik sebuah garis, sebanyak yang Anda mau sampai Enter: setiap objek yang dilintasinya di-trim di tempat perlintasan, dalam satu langkah. Mode Standard mencantumkan opsi ini; mode Quick juga menerimanya, dan klik di tempat kosong di sana langsung memulai fence dua titik.
 
 ### Crossing
 
@@ -24,7 +24,7 @@ Meminta dua sudut sebuah jendela: semua yang dilintasi garis tepinya di-trim, da
 
 ### mOde
 
-Beralih antara <Keyword id="Quick" /> dan <Keyword id="Standard" />. Dalam mode Standard, TRIM terlebih dahulu meminta batas potong (Enter mengambil semuanya), membiarkan objek yang tidak dipotong batas mana pun dengan <Message id="doesNotIntersectCuttingEdge" />, mendaftar Fence dan Edge, dan klik di tempat kosong memulai jendela crossing. Mode ini milik TRIM dan EXTEND sekaligus, dan bertahan selama sesi.
+Beralih antara <Keyword id="Quick" /> dan <Keyword id="Standard" />. Dalam mode Standard, TRIM terlebih dahulu meminta batas potong (Enter mengambil semuanya), membiarkan objek yang tidak dipotong batas mana pun dengan <Message id="doesNotIntersectCuttingEdge" />, mencantumkan Fence dan Edge, dan klik di tempat kosong memulai jendela crossing. Mode ini milik TRIM dan EXTEND sekaligus, dan bertahan selama sesi.
 
 ### Edge
 
@@ -36,7 +36,7 @@ Menghapus objek tanpa keluar dari perintah: pilih objek-objek itu, lalu Enter me
 
 ### Undo
 
-Didaftar setelah prompt mendapat jawaban (klik, fence, jendela): membatalkan trim terakhir, dan jika tidak ada lagi yang dapat dibatalkan, ia menyatakannya.
+Dicantumkan setelah prompt mendapat jawaban (klik, fence, jendela): membatalkan trim terakhir, dan jika tidak ada lagi yang dapat dibatalkan, ia menyatakannya.
 
 ## Missing
 

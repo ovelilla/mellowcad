@@ -16,7 +16,7 @@ Di layer “Garis gambar”, <Command id="CIRCLE" /> di `0,0`, <Keyword command=
 
 ### Gambar satu kursi [#chair]
 
-Dudukan, di atas meja: <Command id="RECTANG" /> dengan <Keyword command="RECTANG" id="Fillet" /> `4`, dari `-22,68` sampai `44,40` lebih jauh. Lalu sandaran, dengan fillet dikembalikan ke `0`, dari `-22,108` sampai `44,8` lebih jauh. <Command id="RECTANG" /> mempertahankan jari-jari fillet-nya sampai Anda mengubahnya.
+Dudukan, di atas meja: <Command id="RECTANG" /> dengan <Keyword command="RECTANG" id="Fillet" /> `4`, dari `-22,68` sampai `44,40` dari titik itu. Lalu sandaran, dengan fillet dikembalikan ke `0`, dari `-22,108` sampai `44,8` dari titik itu. <Command id="RECTANG" /> mempertahankan jari-jari fillet-nya sampai Anda mengubahnya.
 
 ### Buat array kursi [#array]
 

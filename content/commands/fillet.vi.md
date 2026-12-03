@@ -50,4 +50,4 @@ Lệnh báo lý do tại dòng lệnh. <Message id="filletRadiusTooLarge" /> ngh
 
 ### Cách bo góc các cạnh của khối rắn 3D?
 
-Chạy <Command id="FILLETEDGE" />: chọn <Keyword command="FILLETEDGE" id="Radius" /> nếu bán kính không phải giá trị lệnh báo, chọn các cạnh của khối rắn, rồi nhấn Enter, và Enter lần nữa để chấp nhận phần bo. Lệnh hoạt động trên khối rắn 3D, phần vẫn chưa đầy đủ ở đây.
+Chạy <Command id="FILLETEDGE" />: chọn <Keyword command="FILLETEDGE" id="Radius" /> nếu bán kính không phải giá trị lệnh báo, chọn các cạnh của khối rắn, rồi nhấn Enter, và Enter lần nữa để chấp nhận phần bo. Lệnh này dùng cho khối rắn 3D, mà ở đây vẫn chưa đầy đủ.

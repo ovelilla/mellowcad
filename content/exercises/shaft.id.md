@@ -28,7 +28,7 @@ Dengan <Command id="LINE" />, tepi yang terlihat melintang poros, masing-masing 
 
 ### Gambar sumbunya [#axis]
 
-Di layer “Garis sumbu”, sumbunya: garis dari `-8,0` sampai `166,0` lebih jauh.
+Di layer “Garis sumbu”, sumbunya: garis dari `-8,0` sampai `166,0` dari titik itu.
 
 ### Beri dimensi [#dimensions]
 

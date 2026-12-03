@@ -16,7 +16,7 @@ Di layer “Garis gambar”, dua lingkaran di `0,0`, masing-masing dengan <Keywo
 
 ### Potong alur pasak [#keyway]
 
-<Command id="RECTANG" /> dari `-8,20` sampai `16,16` lebih jauh: memotong lubang tengah. <Command id="TRIM" /> memotong objek di tempat objek lain melintasinya: pilih busur lubang tengah di antara sisi-sisi persegi panjang, lalu sisi bawah persegi panjang, di dalam lubang tengah. Yang tersisa adalah alur pasak, kedua sisinya dan puncaknya.
+<Command id="RECTANG" /> dari `-8,20` sampai `16,16` dari titik itu: memotong lubang tengah. <Command id="TRIM" /> memotong objek di tempat objek lain melintasinya: pilih busur lubang tengah di antara sisi-sisi persegi panjang, lalu sisi bawah persegi panjang, di dalam lubang tengah. Yang tersisa adalah alur pasak, kedua sisinya dan puncaknya.
 
 ### Buat array lubang [#holes]
 

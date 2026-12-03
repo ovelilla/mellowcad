@@ -6,7 +6,7 @@ figure: "Ba đoạn thẳng được nối thành một đa tuyến, rồi một
 sourceHash: "c4f26ede4174"
 ---
 
-Lệnh JOIN tạo một đối tượng từ nhiều đối tượng. Chọn chúng, bao nhiêu tùy ý, rồi nhấn Enter: các đoạn thẳng và cung tròn nối đầu với đầu trở thành một đa tuyến, được nối vào đa tuyến có trong số đó nếu có; các đoạn thẳng nằm trên cùng một đường thẳng trở thành một đoạn thẳng, dù có khe hở; các cung của cùng một đường tròn trở thành một cung, và khi chúng khép kín, JOIN hỏi có chuyển thành đường tròn hay không, mặc định là <Keyword id="Yes" />, hoặc giữ là cung với <Keyword id="No" />. Các cung elip của cùng một elip trở thành một cung, và một spline hoặc một cung elip nằm giữa các đường cong nối tiếp nhau tạo thành một spline. Sau đó lệnh cho biết nó đã tạo gì, và đã bỏ ra bao nhiêu đối tượng. Một đa tuyến chỉ nối ở hai đầu, và một đa tuyến kín không nối được gì. Việc nối là một bước hoàn tác.
+Lệnh JOIN tạo một đối tượng từ nhiều đối tượng. Chọn chúng, bao nhiêu tùy ý, rồi nhấn Enter: các đoạn thẳng và cung tròn nối đầu với đầu trở thành một đa tuyến, được nối vào đa tuyến có trong số đó nếu có; các đoạn thẳng nằm trên cùng một đường thẳng trở thành một đoạn thẳng, dù có khe hở; các cung của cùng một đường tròn trở thành một cung, và khi chúng khép kín, JOIN hỏi có chuyển thành đường tròn hay không, mặc định là <Keyword id="Yes" />, hoặc giữ là cung với <Keyword id="No" />. Các cung elip của cùng một elip trở thành một cung, và một spline hoặc một cung elip nằm giữa các đường cong nối tiếp nhau tạo thành một spline. Sau đó lệnh cho biết nó đã tạo gì, và đã bỏ qua bao nhiêu đối tượng. Một đa tuyến chỉ nối ở hai đầu, và một đa tuyến kín không nối được gì. Việc nối là một bước hoàn tác.
 
 ## Options
 
@@ -30,7 +30,7 @@ Chạy JOIN, chọn các đoạn thẳng, có thể bằng cửa sổ, rồi nh�
 
 ### Vì sao lệnh JOIN không nối được?
 
-Các đối tượng phải gặp nhau chính xác, đầu với đầu và trên cùng một mặt phẳng: một khe hở hoặc một chỗ cắt nhau khiến chúng bị bỏ ra, và JOIN cho biết đã loại bao nhiêu đối tượng. Chỉ các đoạn thẳng thẳng hàng, các cung của cùng một đường tròn và các cung của cùng một elip mới được nối qua khe hở. Một đa tuyến kín không nối được gì.
+Các đối tượng phải gặp nhau chính xác, đầu với đầu và trên cùng một mặt phẳng: một khe hở hoặc một chỗ cắt nhau khiến chúng bị bỏ qua, và JOIN cho biết đã loại bao nhiêu đối tượng. Chỉ các đoạn thẳng thẳng hàng, các cung của cùng một đường tròn và các cung của cùng một elip mới được nối qua khe hở. Một đa tuyến kín không nối được gì.
 
 ### Cách nối các cung tròn thành đường tròn?
 

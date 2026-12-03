@@ -6,13 +6,13 @@ figure: "Sebuah lingkaran dipindah 50 ke kanan: diklik, titik pusatnya sebagai t
 sourceHash: "753ca38448bf"
 ---
 
-MOVE memindahkan objek yang Anda pilih dari satu tempat ke tempat lain: pilih objeknya, berikan titik dasar, lalu titik kedua, dan objek-objek itu berpindah sejauh jarak dan searah arah dari titik pertama ke titik kedua. Tidak ada hal lain yang berubah. Seperti di AutoCAD, objek yang dipilih sebelum perintah adalah yang dipindahkannya, titik dapat diklik, di-snap atau diketik, dan saat Anda memilih titik kedua, set objek mengikuti kursor, dengan garis dari titik dasar. Pemindahan adalah satu langkah yang dibatalkan oleh Undo.
+MOVE memindahkan objek yang Anda pilih dari satu tempat ke tempat lain: pilih objeknya, berikan titik dasar, lalu titik kedua, dan objek-objek itu berpindah sejauh dan searah garis dari titik pertama ke titik kedua. Tidak ada hal lain yang berubah. Seperti di AutoCAD, objek yang dipilih sebelum perintah adalah yang dipindahkannya, titik dapat diklik, di-snap atau diketik, dan saat Anda memilih titik kedua, set objek mengikuti kursor, dengan garis dari titik dasar. Pemindahan adalah satu langkah yang dibatalkan oleh Undo.
 
 ## Options
 
 ### Displacement
 
-Dipilih pada prompt titik dasar, atau dengan Enter di sana, default-nya: meminta pemindahan sebagai vektor, `10,5` memindahkan 10 sepanjang X dan 5 sepanjang Y, dengan default perpindahan terakhir yang dipakai MOVE di gambar itu. Pada titik kedua, Enter melakukan hal yang sama dengan titik dasar: koordinatnya menjadi perpindahannya.
+Dipilih pada prompt titik dasar, atau dengan Enter di sana, default-nya: meminta perpindahan sebagai vektor, `10,5` memindahkan 10 sepanjang X dan 5 sepanjang Y, dengan default perpindahan terakhir yang dipakai MOVE di gambar itu. Pada titik kedua, Enter melakukan hal yang sama dengan titik dasar: koordinatnya menjadi perpindahannya.
 
 ## Missing
 
@@ -26,7 +26,7 @@ Dua mode seleksi AutoCAD pada prompt objek, Group dan Multiple, serta memilih si
 
 ### Cara memindahkan objek dengan jarak tertentu di AutoCAD?
 
-Berikan titik dasar, lalu ketik perpindahannya sebagai titik kedua: `50,0` memindahkan 50 sepanjang X. Dengan input dinamis menyala, seperti saat awal, titik setelah titik pertama relatif terhadapnya, jadi riwayat menuliskannya `@50,0`. Atau arahkan kursor ke arah tujuan, dengan Ortho atau pelacakan polar, dan ketik jaraknya saja.
+Berikan titik dasar, lalu ketik perpindahannya sebagai titik kedua: `50,0` memindahkan 50 sepanjang X. Dengan input dinamis menyala, seperti pengaturan awalnya, titik setelah titik pertama relatif terhadapnya, jadi riwayat menuliskannya `@50,0`. Atau arahkan kursor ke arah tujuan, dengan Ortho atau pelacakan polar, dan ketik jaraknya saja.
 
 ### Cara memindahkan objek ke atas dalam 3D?
 
@@ -34,4 +34,4 @@ Berikan Z pada perpindahannya: `0,0,5` sebagai titik kedua, atau sebagai <Keywor
 
 ### Apa perbedaan MOVE dan STRETCH?
 
-MOVE memindahkan objek secara utuh. <Command id="STRETCH" /> hanya memindahkan ujung dan verteks di dalam window crossing-nya, dan meregangkan objek pemiliknya.
+MOVE memindahkan objek secara utuh. <Command id="STRETCH" /> hanya memindahkan ujung dan verteks di dalam jendela crossing-nya, dan meregangkan objek pemiliknya.

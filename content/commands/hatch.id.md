@@ -30,7 +30,7 @@ Dicantumkan pada prompt ribbon, dan diterima tanpa dicantumkan pada prompt <Comm
 
 ## Missing
 
-Elips dan spline sebagai batas: area yang ditutupnya tidak ditemukan, dan region dengan tepi seperti itu diabaikan. Toleransi celah (HPGAPTOL): area harus tertutup dengan tepat. Arsiran asosiatif, serta gaya pulau Normal dan Ignore. Gradien, pola yang ditentukan pengguna, dan pola acadiso.pat lainnya tidak dibuat di sini: hanya arsiran dari DXF yang membawanya, gradien dengan warnanya dan pola dengan garisnya. Opsi -HATCH lainnya: menggambar batas, menghapus batas, Advanced, urutan gambar, titik asal, anotatif, warna, layer, dan transparansi; Draw dan Settings pada prompt ribbon. Dari Pembuatan arsir: Remove dan Recreate, jenis Gradient dan User defined, warna, transparansi, titik asal, dan opsi. Kotak dialog HATCHEDIT, dan klik ganda yang membuka Hatch Editor di AutoCAD; dari Editor arsir: batas, warna, transparansi, titik asal, dan opsi. MIRRHATCH 1: arsiran yang dicerminkan selalu mempertahankan sudut polanya. Menu grip arsiran.
+Elips dan spline sebagai batas: area yang ditutupnya tidak ditemukan, dan region dengan tepi seperti itu diabaikan. Toleransi celah (HPGAPTOL): area harus tertutup dengan tepat. Arsiran asosiatif, serta gaya pulau Normal dan Ignore. Gradien, pola buatan pengguna, dan pola acadiso.pat lainnya tidak dibuat di sini: hanya arsiran dari DXF yang membawanya, gradien dengan warnanya dan pola dengan garisnya. Opsi -HATCH lainnya: menggambar batas, menghapus batas, Advanced, urutan gambar, titik asal, anotatif, warna, layer, dan transparansi; Draw dan Settings pada prompt ribbon. Dari Pembuatan arsir: Remove dan Recreate, jenis Gradient dan User defined, warna, transparansi, titik asal, dan opsi. Kotak dialog HATCHEDIT, dan klik ganda yang membuka Hatch Editor di AutoCAD; dari Editor arsir: batas, warna, transparansi, titik asal, dan opsi. MIRRHATCH 1: arsiran yang dicerminkan selalu mempertahankan sudut polanya. Menu grip arsiran.
 
 ## Questions
 
@@ -38,7 +38,7 @@ Elips dan spline sebagai batas: area yang ditutupnya tidak ditemukan, dan region
 
 `H`, lalu Enter atau Space; juga `BH`. Perintah ini membuka tab Pembuatan arsir; `-H` (<Command id="-HATCH" />) menanyakan semuanya di baris perintah. `_HATCH` bekerja di AutoCAD bahasa apa pun.
 
-### Kenapa hatch tidak bisa di AutoCAD?
+### Kenapa hatch tidak bisa dipakai di AutoCAD?
 
 Biasanya karena areanya tidak tertutup: perintah memunculkan <Message id="hatchNoBoundary" />, dan celah sekecil apa pun sudah cukup, karena tidak ada yang menjembatani celah. Tutup garis luarnya dan pilih lagi. Area yang ditutup elips atau spline belum dapat ditemukan, dan objek di layer yang dimatikan tidak terlihat.
 

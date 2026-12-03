@@ -12,9 +12,9 @@ faq:
   - question: "Có mở được file DWG không?"
     answer: "Chưa. Hãy lưu nó thành DXF trong chương trình đã tạo ra nó (trong AutoCAD, dùng SAVEAS với loại file DXF) rồi mở file đó."
   - question: "Có lưu được các thay đổi thành file DXF không?"
-    answer: "Có. SAVEAS (Ctrl+Shift+S) hoặc DXFOUT lưu bản vẽ thành DXF của AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân, mà AutoCAD mở được. Khối rắn 3D và miền bị bỏ ra, và dòng lệnh báo điều đó."
+    answer: "Có. SAVEAS (Ctrl+Shift+S) hoặc DXFOUT lưu bản vẽ thành DXF của AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân, mà AutoCAD mở được. Khối rắn 3D và miền bị bỏ qua, và dòng lệnh báo điều đó."
   - question: "Vì sao một số đối tượng bị thiếu?"
-    answer: "Những gì MellowCAD chưa có đối tượng tương ứng, như multiline, dung sai hình học hay khối rắn 3D, bị bỏ ra, và khi file mở, dòng lệnh cho biết có bao nhiêu đối tượng mỗi loại. Những gì nằm trong layout được đếm riêng: hiện chưa có layout."
+    answer: "Những gì MellowCAD chưa có đối tượng tương ứng, như multiline, dung sai hình học hay khối rắn 3D, bị bỏ qua, và khi file mở, dòng lệnh cho biết có bao nhiêu đối tượng mỗi loại. Những gì nằm trong layout được đếm riêng: hiện chưa có layout."
 ---
 
 <OpenDxf />
@@ -30,9 +30,9 @@ MellowCAD mở file DXF trong trình duyệt của bạn và vẽ chúng trong t
 - **Các kiểu đường của bản vẽ**, vẽ với nét gạch, chấm và khoảng hở theo tỷ lệ kiểu đường của bản vẽ, cùng chữ trong các kiểu đường phức hợp như GAS_LINE.
 - **Kiểu chữ và kiểu kích thước của bản vẽ**, và đơn vị của bản vẽ khi đó là milimét, centimet hoặc mét.
 
-## Những gì bị bỏ ra [#left-out]
+## Những gì bị bỏ qua [#left-out]
 
-Khi file DXF chứa thứ mà MellowCAD chưa có đối tượng tương ứng, nó mở phần còn lại và báo trên dòng lệnh đã bỏ ra bao nhiêu đối tượng mỗi loại. Hiện nay đó là:
+Khi file DXF chứa thứ mà MellowCAD chưa có đối tượng tương ứng, nó mở phần còn lại và báo trên dòng lệnh đã bỏ qua bao nhiêu đối tượng mỗi loại. Hiện nay đó là:
 
 - trace, mặt lưới đa diện (polyface mesh) và đối tượng MESH;
 - multiline (MLINE);
@@ -77,8 +77,8 @@ Chưa. Hãy lưu nó thành DXF trong chương trình đã tạo ra nó (trong A
 
 ### Có lưu được các thay đổi thành file DXF không? [#save-dxf]
 
-Có. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) hoặc <Command id="DXFOUT" /> lưu bản vẽ thành DXF của AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân, mà AutoCAD mở được. Khối rắn 3D và miền bị bỏ ra, và dòng lệnh báo điều đó. [Sửa file DXF online](/docs/edit-dxf) nói thêm chi tiết.
+Có. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) hoặc <Command id="DXFOUT" /> lưu bản vẽ thành DXF của AutoCAD 2000 đến 2018, dạng văn bản hoặc nhị phân, mà AutoCAD mở được. Khối rắn 3D và miền bị bỏ qua, và dòng lệnh báo điều đó. [Sửa file DXF online](/docs/edit-dxf) nói thêm chi tiết.
 
 ### Vì sao một số đối tượng bị thiếu? [#missing]
 
-Những gì MellowCAD chưa có đối tượng tương ứng, như multiline, dung sai hình học hay khối rắn 3D, bị bỏ ra, và khi file mở, dòng lệnh cho biết có bao nhiêu đối tượng mỗi loại. Những gì nằm trong layout được đếm riêng: hiện chưa có layout.
+Những gì MellowCAD chưa có đối tượng tương ứng, như multiline, dung sai hình học hay khối rắn 3D, bị bỏ qua, và khi file mở, dòng lệnh cho biết có bao nhiêu đối tượng mỗi loại. Những gì nằm trong layout được đếm riêng: hiện chưa có layout.

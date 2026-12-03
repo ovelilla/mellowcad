@@ -1,7 +1,7 @@
 # Indonesian (`id`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 03/12/2026.
-> **Review:** none by a native speaker yet.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 03/12/2026.
+> **Review:** a model's second reading (03/12/2026); none by a native speaker yet.
 
 `/id/draw` is English AutoCAD with its interface in Indonesian: palettes, menus, tooltips, the
 status bar and the language menu speak Indonesian; the command line, the dynamic input, what is
@@ -93,7 +93,35 @@ Basic latin with no diacritics: Inter and Geist Mono draw it from the subset eve
 face of its own (`SCRIPT`'s `latin`). `Intl.PluralRules("id")` has only `other`. A latin layout:
 nothing is composed.
 
+## Going live
+
+On 03/12/2026, Vietnamese and Indonesian together, from a production build (`vercel build`,
+offline; every page `○` or `●` but `/mcp`):
+
+- **The landing's first load**, Brotli q11 of every response until the network is idle, in bytes,
+  both live: `/` 252,723, `/es` 254,190, `/pt-br` 254,474, `/ar` 277,730, `/fr` 254,969 (1,031
+  under 250 KiB, the tightest: the next language will need a cut), `/it` 254,243, `/de` 254,526,
+  `/ru` 288,164, `/pl` 268,925, `/cs` 268,952, `/hu` 269,333, `/ja` 254,905, `/ko` 254,685,
+  `/zh-cn` 253,921, `/zh-tw` 254,148; `/vi` 272,709, with its two letters' faces, under the 275 KiB
+  of a page with a script's font; `/id` 253,752. No other landing fetches the Vietnamese faces: «Tiếng
+  Việt» in the language links takes the system's face. No cut was needed.
+- **The rest**: the search indexes `/vi/search-index.json` 6.1 MB and `/id/search-index.json`
+  5.8 MB, no file near Vercel's 20 MB; the editor's and the engine's catalogs reach their own
+  `/<tag>/draw` only.
+- **The browser** (Chrome, 1280×720): every ribbon tab, the Layer Properties Manager, Properties,
+  Drawing Units, the Dimension Style Manager and Text Style: nothing cut. At 360 px Indonesian's
+  header button broke onto two lines, «Mulai menggambar»: it is one verb now, «Menggambar», as every
+  other language's.
+- **A model's second reading**, by an agent that had not seen the plan, of the site's catalog, the
+  ribbon, status bar and dialogs, the engine's names, four "Use" pages, fifteen command notes and
+  three exercises, every change read again before the commit.
+
 ## Review
 
-Nobody who reads Indonesian has reviewed it. A native reviewer should look first at the † terms,
-the labels that keep the English tool names, and the landing's register.
+Nobody who reads Indonesian has reviewed it; a model read it a second time on 03/12/2026 (above).
+It fixed what changed the meaning — «Penekanan nol» (an emphasis) for zero suppression, now
+«Penghilangan nol»; `-50,70` «50 ke belakang» (backwards) for «ke kiri»; STRETCH's objects
+«dipotong» (cut) for «dilintasi» (crossed) — and a score of literal turns («sampai `X` lebih
+jauh», «tanpa daftar»). A native reviewer should look first at: the † terms and the labels that
+keep the English tool names; «Kenapa» in the command notes' questions (how people search,
+informal) against «Mengapa» elsewhere; and PLAN's «Denah», an architect's plan.

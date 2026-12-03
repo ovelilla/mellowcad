@@ -14,19 +14,19 @@ Dựng gối đỡ trục này, theo milimét: một đế 100 × 60 với các 
 
 ## Bản vẽ [#drawing]
 
-<Session name="exercises/bearing-block" caption="Gối đỡ trục trên mặt bằng, 100 × 60, với kích thước của vấu, lỗ trục và các lỗ bu lông." />
+<Session name="exercises/bearing-block" caption="Gối đỡ trục trên hình chiếu bằng, 100 × 60, với kích thước của vấu, lỗ trục và các lỗ bu lông." />
 
 <Session name="exercises/bearing-block/model" caption="Gối đỡ trục dưới dạng khối rắn, nhìn từ hướng đông nam ở dạng hiển thị Khái niệm." />
 
 ## Từng bước [#steps]
 
-Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, đúng như cách nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
 
-### 1. Vẽ mặt bằng [#plan]
+### 1. Vẽ hình chiếu bằng [#plan]
 
 Trên lớp “Nét cơ bản”, lệnh [`RECTANG`](/docs/commands/rectang) với `Fillet` bằng `10`, từ `0,0` đến `100,60`, và một đường tròn tại tâm của nó, `50,30`, với `Diameter` bằng `40`.
 
-<Session name="exercises/bearing-block/plan" caption="1. Vẽ mặt bằng" />
+<Session name="exercises/bearing-block/plan" caption="1. Vẽ hình chiếu bằng" />
 
 ### 2. Đùn đế và vấu [#extrude]
 

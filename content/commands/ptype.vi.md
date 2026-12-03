@@ -14,7 +14,7 @@ Thứ hộp thoại ghi là hai biến, cũng gõ được ở dòng lệnh: PDM
 
 ## Missing
 
-Nút Trợ giúp của hộp thoại. Một điểm có kích thước tương đối theo màn hình giữ kích thước đó trên màn hình khi bạn thu phóng, còn AutoCAD chỉ giữ cho đến lần tái hiện bản vẽ kế tiếp.
+Nút Trợ giúp của hộp thoại. Một điểm có kích thước tương đối theo màn hình giữ kích thước đó trên màn hình khi bạn thu phóng, còn AutoCAD chỉ giữ cho đến lần tái tạo bản vẽ kế tiếp.
 
 ## Questions
 

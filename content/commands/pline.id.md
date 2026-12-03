@@ -24,7 +24,7 @@ Seperti <Keyword id="Width" />, tetapi setiap lebar diukur dari tengah segmen ke
 
 ### Length
 
-Garis sepanjang yang Anda berikan, searah arah polyline: sepanjang segmen terakhir, atau bersinggungan dengan busur terakhir. Panjang negatif berbalik arah.
+Garis sepanjang yang Anda berikan, mengikuti arah polyline: sepanjang segmen terakhir, atau bersinggungan dengan busur terakhir. Panjang negatif berbalik arah.
 
 ### Undo
 

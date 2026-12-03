@@ -30,7 +30,7 @@ Chọn lớp đó trong Trình quản lý thuộc tính lớp và nhấn Delete.
 
 ### Tắt layer và khóa layer khác nhau thế nào?
 
-Lớp bị tắt sẽ ẩn các đối tượng của nó: không chọn hay truy bắt điểm vào chúng được, và chúng bị bỏ khỏi tập chọn. Đối tượng của lớp bị khóa vẫn hiển thị, mờ đi, và có thể truy bắt điểm và chọn, nhưng không lệnh nào sửa được chúng: lệnh nhận chúng sẽ đếm và bỏ chúng ra. Tắt lớp hiện hành thì được hỏi trước, như trong AutoCAD.
+Lớp bị tắt sẽ ẩn các đối tượng của nó: không chọn hay truy bắt điểm vào chúng được, và chúng bị bỏ khỏi tập chọn. Đối tượng của lớp bị khóa vẫn hiển thị, mờ đi, và có thể truy bắt điểm và chọn, nhưng không lệnh nào sửa được chúng: lệnh nhận chúng sẽ đếm và loại chúng ra. Tắt lớp hiện hành thì được hỏi trước, như trong AutoCAD.
 
 ### Cách tạo layer mới trong CAD?
 

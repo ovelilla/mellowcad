@@ -30,7 +30,7 @@ Snap Titik singgung atau Tegak lurus yang diketik pada titik pertama menunggu ti
 
 ### Cara membuat garis dengan sudut dan panjang tertentu di AutoCAD?
 
-Berikan titik pertama, lalu ketik titik berikutnya sebagai panjang dan sudut: `@100<30` menggambar 100 pada 30°. Atau nyalakan pelacakan polar, ikuti garis bantunya pada sudut itu dan ketik panjangnya saja.
+Berikan titik pertama, lalu ketik titik berikutnya sebagai panjang dan sudut: `@100<30` menggambar 100 pada 30°. Atau nyalakan pelacakan polar, ikuti lintasan pelacakannya pada sudut itu dan ketik panjangnya saja.
 
 ### Cara melanjutkan dari garis terakhir yang digambar?
 

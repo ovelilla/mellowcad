@@ -1,8 +1,8 @@
 # Languages
 
 The editor speaks English, Spanish, Arabic, Brazilian Portuguese, French, Italian, German, Russian,
-Polish, Czech, Hungarian, Japanese, Korean, Simplified Chinese and Traditional Chinese, and
-Vietnamese and Indonesian in progress. Its words come in two catalogs, one per package:
+Polish, Czech, Hungarian, Japanese, Korean, Simplified Chinese and Traditional Chinese,
+Vietnamese and Indonesian. Its words come in two catalogs, one per package:
 
 - **`editorLocale`**, the editor's own words: menus, tooltips, the palettes' labels, the dialogs.
   From `@mellowcad/editor/locales/<tag>`.

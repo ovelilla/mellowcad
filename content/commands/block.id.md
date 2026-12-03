@@ -14,7 +14,7 @@ BLOCK di AutoCAD membuka kotak dialog Block Definition, yang tidak dimiliki Mell
 
 ### ?
 
-Menampilkan daftar blok di gambar: perintah ini menanyakan blok mana yang didaftar, `*` untuk semua secara default atau nama dengan karakter wildcard, menulis nama-nama yang cocok dan jumlah setiap jenis, lalu selesai. Blok anonim, seperti milik array, dihitung, tetapi tidak pernah disebutkan namanya.
+Menampilkan daftar blok di gambar: perintah ini menanyakan blok mana yang dicantumkan, `*` untuk semua secara default atau nama dengan karakter wildcard, menulis nama-nama yang cocok dan jumlah setiap jenis, lalu selesai. Blok anonim, seperti milik array, dihitung, tetapi tidak pernah disebutkan namanya.
 
 ## Missing
 
@@ -40,4 +40,4 @@ Definisikan dulu atributnya dengan <Command id="ATTDEF" />, lalu pilih atribut i
 
 ### Cara explode blok di AutoCAD?
 
-<Command id="EXPLODE" /> mengubah referensi kembali menjadi objek-objek yang ditampilkannya, satu tingkat sarang setiap kali, masing-masing pada layer-nya sendiri dan dengan warnanya sendiri. Atribut kembali sebagai definisinya; nilainya dibuang.
+<Command id="EXPLODE" /> mengubah referensi kembali menjadi objek-objek yang ditampilkannya, satu tingkat blok bersarang setiap kali, masing-masing pada layer-nya sendiri dan dengan warnanya sendiri. Atribut kembali sebagai definisinya; nilainya dibuang.

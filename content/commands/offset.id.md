@@ -6,7 +6,7 @@ figure: "Sebuah persegi panjang di-offset 6 ke dalam dan sebuah lingkaran di-off
 sourceHash: "b495af1e1410"
 ---
 
-OFFSET (salin sejajar) menggambar salinan objek yang sejajar dengannya, pada jarak yang Anda ketik atau melalui titik yang Anda klik: garis menghasilkan garis sejajar, lingkaran atau busur menghasilkan yang sepusat, polyline menghasilkan garis luar di dalam atau di luarnya, elips atau spline menghasilkan spline yang mengikutinya. Seperti di AutoCAD, perintah ini menangani satu objek setiap kali: Anda memberikan jarak sekali, lalu mengklik objek dan sisi tempat salinannya, sebanyak yang Anda mau. Enter mengakhirinya.
+OFFSET (salin sejajar) menggambar salinan objek yang sejajar dengannya, pada jarak yang Anda ketik atau melalui titik yang Anda klik: garis menghasilkan garis sejajar, lingkaran atau busur menghasilkan yang sepusat, polyline menghasilkan kontur di dalam atau di luarnya, elips atau spline menghasilkan spline yang mengikutinya. Seperti di AutoCAD, perintah ini menangani satu objek setiap kali: Anda memberikan jarak sekali, lalu mengklik objek dan sisi tempat salinannya, sebanyak yang Anda mau. Enter mengakhirinya.
 
 ## Options
 

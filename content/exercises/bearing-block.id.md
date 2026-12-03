@@ -25,11 +25,11 @@ Di layer “Garis gambar”, <Command id="RECTANG" /> dengan <Keyword command="R
 
 ### Gambar tabung-tabungnya [#holes]
 
-Lubang poros dan satu lubang baut sebagai tabung, dengan <Command id="CYLINDER" />: lubang poros di `50,30`, <Keyword command="CYLINDER" id="Diameter" /> `20` dan tinggi `40`; satu lubang baut di `12,30`, diameter `10` dan tinggi `12`. Lalu <Command id="COPY" /> lubang itu dari `12,30` ke `76,0` lebih jauh.
+Lubang poros dan satu lubang baut sebagai tabung, dengan <Command id="CYLINDER" />: lubang poros di `50,30`, <Keyword command="CYLINDER" id="Diameter" /> `20` dan tinggi `40`; satu lubang baut di `12,30`, diameter `10` dan tinggi `12`. Lalu <Command id="COPY" /> lubang itu dari `12,30` ke `76,0` dari titik itu.
 
 ### Kurangkan [#subtract]
 
-<Command id="SUBTRACT" />: pilih blok dan tekan Enter, lalu ketiga tabung dan Enter. Lubang poros dan lubang baut menembus.
+<Command id="SUBTRACT" />: pilih blok dan tekan Enter, lalu ketiga tabung dan Enter. Lubang poros dan lubang baut kini tembus.
 
 ### Putar pandangan [#view]
 

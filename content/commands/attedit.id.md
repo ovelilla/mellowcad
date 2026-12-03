@@ -1,7 +1,7 @@
 ---
 title: "Perintah ATTEDIT di AutoCAD"
 metaTitle: "Cara edit atribut blok di AutoCAD: ATTEDIT (ATE)"
-description: "Cara ATTEDIT (ATE) di AutoCAD mengubah nilai atribut referensi blok, satu kolom per prompt, dalam satu langkah batalkan. Coba gratis di browser."
+description: "Cara ATTEDIT (ATE) di AutoCAD mengubah nilai atribut referensi blok, satu kolom per prompt, dalam satu langkah undo. Coba gratis di browser."
 figure: "Tiga label pintu, referensi blok dengan atribut NUM: ATTEDIT memilih yang terakhir, yang disisipkan sebagai 2, dan kotaknya mengubahnya menjadi 3."
 sourceHash: "4a8ee28ecc53"
 ---

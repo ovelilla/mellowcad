@@ -31,7 +31,7 @@ Chọn hoặc kéo thả một file DXF vào phía trên và file mở trong tr�
 - **Sửa chữ và các lớp** bằng <Command id="TEXTEDIT" />, <Command id="LAYER" />, <Command id="PROPERTIES" /> và <Command id="MATCHPROP" />.
 - **Đo đạc** bằng <Command id="DIST" /> và <Command id="AREA" />.
 
-[Những gì mở được và những gì bị bỏ ra](/docs/open-dxf#opens) có trên trang về việc mở file DXF. Trong khi bạn làm việc, bản vẽ được giữ trong trình duyệt này.
+[Những gì mở được và những gì bị bỏ qua](/docs/open-dxf#opens) có trên trang về việc mở file DXF. Trong khi bạn làm việc, bản vẽ được giữ trong trình duyệt này.
 
 ## Lưu thành DXF [#save]
 
@@ -50,9 +50,9 @@ Mọi đối tượng mà MellowCAD có, ghi như AutoCAD ghi: đoạn thẳng, 
 ## Những gì không giữ lại được [#lost]
 
 - **Những gì không mở được thì không được lưu.** Những gì MellowCAD chưa có đối tượng tương ứng — multiline, dung sai hình học và [phần còn lại của danh sách đó](/docs/open-dxf#left-out) — được đếm trên dòng lệnh khi file mở, và không có trong file bạn lưu. Hãy giữ lại file gốc.
-- **Khối rắn 3D và miền không được ghi**: dòng lệnh liệt kê có bao nhiêu đối tượng bị bỏ ra.
+- **Khối rắn 3D và miền không được ghi**: dòng lệnh liệt kê có bao nhiêu đối tượng bị bỏ qua.
 - Các tham số của dãy không được ghi: AutoCAD mở dãy như một khối gồm các phần tử của nó. Những gì kích thước ghi đè lên kiểu của nó mà MellowCAD không có thiết lập tương ứng, như màu, cũng không được ghi.
-- **R12 không có đối tượng cho nhiều thứ ra đời sau nó**, nên chúng được chuyển đổi mà không báo, như AutoCAD làm: elip hoặc spline thành đa tuyến 3D; văn bản nhiều dòng, mặt cắt, đường dẫn chú thích, đa đường dẫn chú thích (multileader), bảng, miền hoặc khối rắn 3D thành một khối gồm những gì nó vẽ; XLINE hoặc RAY thành một đoạn thẳng vắt ngang bản vẽ. Hình ảnh và vùng che phủ bị bỏ ra, và tên lớp, khối và kiểu được ghi bằng chữ in hoa, tối đa 26 ký tự. Mặt cắt chuyển màu (gradient) được ghi thành một vùng tô đặc bằng màu của mặt cắt, mất các màu riêng của nó, như AutoCAD ghi.
+- **R12 không có đối tượng cho nhiều thứ ra đời sau nó**, nên chúng được chuyển đổi mà không báo, như AutoCAD làm: elip hoặc spline thành đa tuyến 3D; văn bản nhiều dòng, mặt cắt, đường dẫn chú thích, đa đường dẫn chú thích (multileader), bảng, miền hoặc khối rắn 3D thành một khối gồm những gì nó vẽ; XLINE hoặc RAY thành một đoạn thẳng vắt ngang bản vẽ. Hình ảnh và vùng che phủ bị bỏ qua, và tên lớp, khối và kiểu được ghi bằng chữ in hoa, tối đa 26 ký tự. Mặt cắt chuyển màu (gradient) được ghi thành một vùng tô đặc bằng màu của mặt cắt, mất các màu riêng của nó, như AutoCAD ghi.
 - Không có ảnh xem trước thu nhỏ, và không có DWG.
 
 ## Tạo file DXF từ đầu [#new]

@@ -1237,4 +1237,9 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   Borrador en `/id` el 3/12 (fases 1 a 5), como el vietnamita: nueve agentes y una pasada de
   coherencia (Join «Sambungkan» aparte de Union «Gabungkan», la cota Aligned «Miring» aparte del
   snap Parallel «Sejajar»).
+- L8, vietnamita e indonesio `live` el 3/12/2026, juntos (fase 6: una segunda lectura por un modelo
+  y sus correcciones, el navegador, la medida): ningún recorte; `/fr` queda en 254.969 bytes, 1.031
+  bajo sus 250 KiB, así que el siguiente idioma `live` necesitará uno. Sus URL entran al final de
+  la cola de §7 cuando el dueño publique; sin revisión nativa todavía (`docs/i18n/vi.md`,
+  `docs/i18n/id.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.

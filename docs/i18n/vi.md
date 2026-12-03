@@ -1,7 +1,7 @@
 # Vietnamese (`vi`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 02/12/2026.
-> **Review:** none by a native speaker yet.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 03/12/2026.
+> **Review:** a model's second reading (03/12/2026); none by a native speaker yet.
 
 `/vi/draw` is English AutoCAD with its interface in Vietnamese: palettes, menus, tooltips, the
 status bar and the language menu speak Vietnamese; the command line, the dynamic input, what is
@@ -119,7 +119,35 @@ other's letters. The card takes the same subsets, static, at Inter 600 and Geist
 
 `Intl.PluralRules("vi")` has only `other`: a count changes no word.
 
+## Going live
+
+On 03/12/2026, Vietnamese and Indonesian together, from a production build (`vercel build`,
+offline; every page `○` or `●` but `/mcp`):
+
+- **The landing's first load**, Brotli q11 of every response until the network is idle, in bytes,
+  both live: `/` 252,723, `/es` 254,190, `/pt-br` 254,474, `/ar` 277,730, `/fr` 254,969 (1,031
+  under 250 KiB, the tightest: the next language will need a cut), `/it` 254,243, `/de` 254,526,
+  `/ru` 288,164, `/pl` 268,925, `/cs` 268,952, `/hu` 269,333, `/ja` 254,905, `/ko` 254,685,
+  `/zh-cn` 253,921, `/zh-tw` 254,148; `/vi` 272,709, with its two letters' faces, under the 275 KiB
+  of a page with a script's font; `/id` 253,752. No other landing fetches the Vietnamese faces: «Tiếng
+  Việt» in the language links takes the system's face. No cut was needed.
+- **The rest**: the search indexes `/vi/search-index.json` 6.1 MB and `/id/search-index.json`
+  5.8 MB, no file near Vercel's 20 MB; the editor's and the engine's catalogs reach their own
+  `/<tag>/draw` only.
+- **The browser** (Chrome, 1280×720): every ribbon tab, the Layer Properties Manager, Properties,
+  Drawing Units, the Dimension Style Manager and Text Style: nothing cut. At 360 px Indonesian's
+  header button broke onto two lines, «Mulai menggambar»: it is one verb now, «Menggambar», as every
+  other language's.
+- **A model's second reading**, by an agent that had not seen the plan, of the site's catalog, the
+  ribbon, status bar and dialogs, the engine's names, four "Use" pages, fifteen command notes and
+  three exercises, every change read again before the commit.
+
 ## Review
 
-Nobody who reads Vietnamese has reviewed it. A native reviewer should look first at the † terms,
-the ribbon's labels against the English ones the courses keep, and the landing's register.
+Nobody who reads Vietnamese has reviewed it; a model read it a second time on 03/12/2026 (above).
+It fixed what changed the meaning — «nét đậm» (a thick line) for the print's dark lines; «mặt
+bằng» (an architect's plan) for a part's top view, now «hình chiếu bằng» — and a dozen literal turns
+(«bỏ ra» for left out, «bỏ qua»; REGEN «Tái tạo»). A native reviewer should look first at: the
+† terms; «tệp» in the editor's labels (Windows') against «file» in the site's prose (the searches');
+the ribbon's Sao chép shared by COPY and the clipboard's Copy, as in English; and
+«đa đường dẫn chú thích» for multileader, which no course writes.

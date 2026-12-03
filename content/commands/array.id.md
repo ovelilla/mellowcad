@@ -6,7 +6,7 @@ figure: "Sebuah persegi dan lingkarannya di-array dengan nilai default: Enter un
 sourceHash: "5e0a412c9f13"
 ---
 
-ARRAY menyalin pilihan objek dalam sebuah pola: dalam kolom dan baris, mengelilingi titik pusat, atau sepanjang lintasan. Perintah ini meminta objek, lalu jenis array, dengan Enter memilih array persegi panjang, dan menyerahkan pilihan itu ke <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> atau <Command id="ARRAYPATH" />, yang melanjutkan tanpa meminta objek lagi. Masing-masing langsung menampilkan array dan mengeditnya secara langsung, melalui opsi dan grip-nya, sampai Enter membuatnya: satu objek array, atau salinan lepas jika Anda menyatakan array tidak asosiatif. Seluruh jalannya perintah adalah satu langkah batalkan, dan Enter di baris perintah mengulangi ARRAY.
+ARRAY menyalin pilihan objek dalam sebuah pola: dalam kolom dan baris, mengelilingi titik pusat, atau sepanjang lintasan. Perintah ini meminta objek, lalu jenis array, dengan Enter memilih array persegi panjang, dan menyerahkan pilihan itu ke <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> atau <Command id="ARRAYPATH" />, yang melanjutkan tanpa meminta objek lagi. Masing-masing langsung menampilkan array dan mengeditnya secara langsung, melalui opsi dan grip-nya, sampai Enter membuatnya: satu objek array, atau salinan lepas jika Anda menyatakan array tidak asosiatif. Seluruh jalannya perintah adalah satu langkah undo, dan Enter di baris perintah mengulangi ARRAY.
 
 ## Options
 

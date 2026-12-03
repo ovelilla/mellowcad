@@ -6,7 +6,7 @@ figure: "Một tam giác: điểm đầu được nhập, hai điểm tiếp the
 sourceHash: "5065fc1817a1"
 ---
 
-Lệnh LINE vẽ các đoạn thẳng, mỗi đoạn là một đối tượng riêng: cho điểm đầu, rồi từng điểm tiếp theo, cho đến khi nhấn Enter. Một điểm được nhấp chọn, lấy bằng truy bắt điểm hoặc nhập vào. Như trong AutoCAD khi bật nhập liệu động, một điểm nhập sau điểm đầu được đo từ điểm cuối cùng, nên `80,0` vẽ 80 theo X và lịch sử lệnh ghi là `@80,0`; một số đứng riêng là khoảng cách theo hướng của con trỏ, và `<30` giữ điểm tiếp theo ở góc 30°. Enter hoặc nhấp phải ở điểm đầu sẽ vẽ tiếp từ điểm cuối của đoạn thẳng, đa tuyến hoặc cung tròn cuối cùng, tiếp tuyến với cung và chỉ hỏi chiều dài. Dù vẽ bao nhiêu đoạn, một lần U hoàn tác cả lệnh.
+Lệnh LINE vẽ các đoạn thẳng, mỗi đoạn là một đối tượng riêng: cho điểm đầu, rồi từng điểm tiếp theo, cho đến khi nhấn Enter. Một điểm được nhấp chọn, lấy bằng truy bắt điểm hoặc nhập vào. Như trong AutoCAD khi bật nhập liệu động, một điểm nhập sau điểm đầu được đo từ điểm cuối cùng, nên `80,0` vẽ 80 theo X và lịch sử lệnh ghi là `@80,0`; một số đứng riêng là khoảng cách theo hướng của con trỏ, và `<30` giữ điểm tiếp theo ở góc 30°. Enter hoặc nhấp chuột phải ở điểm đầu sẽ vẽ tiếp từ điểm cuối của đoạn thẳng, đa tuyến hoặc cung tròn cuối cùng, tiếp tuyến với cung và chỉ hỏi chiều dài. Dù vẽ bao nhiêu đoạn, một lần U hoàn tác cả lệnh.
 
 ## Options
 
@@ -30,7 +30,7 @@ Tiếp tuyến hoặc Vuông góc nhập ở điểm đầu sẽ chờ điểm t
 
 ### Cách vẽ đường thẳng theo góc và chiều dài trong CAD?
 
-Cho điểm đầu, rồi nhập điểm tiếp theo dưới dạng chiều dài và góc: `@100<30` vẽ 100 ở góc 30°. Hoặc bật theo dõi góc, đi theo đường dẫn hướng ở góc đó và chỉ nhập chiều dài.
+Cho điểm đầu, rồi nhập điểm tiếp theo dưới dạng chiều dài và góc: `@100<30` vẽ 100 ở góc 30°. Hoặc bật theo dõi góc, đi theo đường gióng ở góc đó và chỉ nhập chiều dài.
 
 ### Cách vẽ tiếp từ đường vừa vẽ?
 

@@ -18,7 +18,7 @@ Vẽ tấm đệm này, theo milimét: một tấm 120 × 80 với các góc bo 
 
 ## Từng bước [#steps]
 
-Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, như nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
+Engine vẽ từng bước và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc theo thứ tự của AutoCAD 2027, với cùng chữ cái lựa chọn. Sau điểm đầu tiên của một lệnh, điểm gõ vào được đo từ điểm trước đó, đúng như cách nhập liệu động đo, và lịch sử ghi nó với @; \# đo từ gốc tọa độ.
 
 ### 1. Vẽ đường bao [#outline]
 
@@ -34,7 +34,7 @@ Lệnh [`CIRCLE`](/docs/commands/circle) (vẽ đường tròn) tại giữa t�
 
 ### 3. Sao chép các lỗ [#holes]
 
-Vẽ một lỗ, một đường tròn tại `12,12` với `Diameter` bằng `10`, rồi sao chép nó bằng lệnh [`COPY`](/docs/commands/copy) (sao chép): chọn đường tròn, nhấn Enter, lấy tâm của nó, `12,12`, làm điểm gốc, và gõ vị trí của từng bản sao tính từ đó: `96,0`, rồi `96,56`, rồi `0,56`. Enter kết thúc việc sao chép.
+Vẽ một lỗ, một đường tròn tại `12,12` với `Diameter` bằng `10`, rồi sao chép nó bằng lệnh [`COPY`](/docs/commands/copy) (sao chép): chọn đường tròn, nhấn Enter, lấy tâm của nó, `12,12`, làm điểm cơ sở, và gõ vị trí của từng bản sao tính từ đó: `96,0`, rồi `96,56`, rồi `0,56`. Enter kết thúc việc sao chép.
 
 <Session name="exercises/gasket/holes" caption="3. Sao chép các lỗ" />
 

@@ -2,7 +2,7 @@
 title: "Lệnh BLOCK (tạo khối) trong AutoCAD"
 metaTitle: "Lệnh BLOCK (B): cách tạo block trong CAD"
 description: "Lệnh BLOCK (B) trong AutoCAD tạo khối theo từng dòng nhắc: tên, điểm cơ sở và các đối tượng; định nghĩa lại khối, thuộc tính. Dùng thử miễn phí."
-figure: "Một chiếc ghế, một hình chữ nhật và một đoạn thẳng, thành khối B1: tên của nó, điểm cơ sở ở giữa cạnh trước, chọn cả hai đối tượng."
+figure: "Một chiếc ghế gồm một hình chữ nhật và một đoạn thẳng, được tạo thành khối B1: tên của nó, điểm cơ sở ở giữa cạnh trước, chọn cả hai đối tượng."
 sourceHash: "ca24f209008c"
 ---
 

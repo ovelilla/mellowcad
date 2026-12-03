@@ -751,7 +751,7 @@
       "breakatpoint": "Các đối tượng hợp lệ gồm đoạn thẳng, đa tuyến hở và cung tròn. Không thể ngắt các đối tượng kín như đường tròn tại một điểm.",
       "join": "Kết hợp một chuỗi đối tượng thẳng hữu hạn và đối tượng cong hở tại các điểm đầu mút chung để tạo một đối tượng 2D hoặc 3D duy nhất. Loại đối tượng tạo ra phụ thuộc vào loại các đối tượng được chọn, loại đối tượng được chọn đầu tiên, và các đối tượng có đồng phẳng hay không.",
       "mtext": "Có thể tạo nhiều đoạn văn thành một đối tượng văn bản nhiều dòng (mtext) duy nhất. Với trình soạn thảo tích hợp, có thể định dạng hình thức văn bản, cột và biên.",
-      "text": "Có thể dùng văn bản một dòng để tạo một hoặc nhiều dòng chữ, mỗi dòng là một đối tượng độc lập có thể di chuyển, định dạng hoặc sửa theo cách khác. Nhấp chuột phải trong ô văn bản để chọn lựa chọn trên menu lối tắt.",
+      "text": "Có thể dùng văn bản một dòng để tạo một hoặc nhiều dòng chữ, mỗi dòng là một đối tượng độc lập có thể di chuyển, định dạng hoặc sửa theo cách khác. Nhấp chuột phải trong ô văn bản để dùng các lựa chọn trên menu lối tắt.",
       "dimlinear": "Tạo kích thước thẳng với đường kích thước nằm ngang, thẳng đứng hoặc xoay. Lệnh này thay thế lệnh DIMHORIZONTAL và DIMVERTICAL.",
       "dimaligned": "Tạo kích thước thẳng song song với đường nối các điểm gốc của đường gióng.",
       "dimangular": "Đo góc giữa các đối tượng được chọn hoặc giữa 3 điểm. Các đối tượng có thể chọn gồm cung tròn, đường tròn, đoạn thẳng và một số loại khác.",
