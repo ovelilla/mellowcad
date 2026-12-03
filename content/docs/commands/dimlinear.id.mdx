@@ -1,0 +1,87 @@
+---
+title: "Dimensi di AutoCAD: perintah DIMLINEAR"
+metaTitle: "Cara membuat dimensi di AutoCAD: DIMLINEAR"
+description: "Cara DIMLINEAR (DLI) memberi dimensi, prompt demi prompt: dua titik asal atau satu objek, lalu garis ukur, horizontal atau vertikal. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIMLINEAR di AutoCAD?","answer":"DLI, atau DIMLIN, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIMLINEAR di AutoCAD bahasa apa pun."},{"question":"Apa saja perintah dimensi di AutoCAD?","answer":"DIMLINEAR untuk jarak horizontal dan vertikal, DIMALIGNED untuk jarak sepanjang sisi miring, DIMRADIUS dan DIMDIAMETER untuk busur dan lingkaran, DIMANGULAR untuk sudut, DIMCONTINUE dan DIMBASELINE untuk rantai dimensi, DIMSPACE untuk meratakan jaraknya, dan DIMSTYLE untuk tampilannya. DIM di AutoCAD, yang membuat jenis apa pun dari satu prompt, dan QDIM, yang memberi dimensi banyak objek sekaligus, belum ada di MellowCAD."},{"question":"Kenapa dimensi tidak ikut berubah saat objeknya diubah?","answer":"Dimensi MellowCAD belum asosiatif, seperti yang disebutkan “Non-associative dimension created.”: dimensi menyimpan titik yang diberikan kepadanya. Regangkan keduanya bersama-sama: tangkap ujung yang Anda pindahkan dan titik asal dimensi di sana dalam satu jendela crossing STRETCH, dan hasil ukurnya dihitung ulang; atau seret grip titik asal ke tempat barunya."},{"question":"Cara mengubah ukuran teks dan anak panah dimensi?","answer":"Di gaya dimensi, seperti di AutoCAD: DIMSTYLE (D) membuka Pengelola gaya dimensi. Tinggi teks, ukuran anak panah, skala keseluruhan, dan jumlah desimal gaya aktif diatur di sana, dan setiap dimensi dengan gaya itu mengikutinya."}]
+---
+
+DIMLINEAR mengukur jarak antara dua titik sepanjang X atau sepanjang Y dan menggambarnya sebagai dimensi: dua garis bantu, garis ukur dengan anak panahnya, dan hasil ukur di atasnya. Anda menentukan titik asal garis bantu pertama dan kedua, lalu letak garis ukur, dan letak itu menentukan arahnya, seperti di AutoCAD: di atas atau di bawah kedua titik, dimensi mengukur secara horizontal; di sampingnya, secara vertikal. Atau tekan Enter pada prompt pertama dan pilih garis, busur, segmen polyline, atau lingkaran: kedua ujungnya, atau diameter lingkaran, menjadi titik asal. Baris perintah lalu menyebutkan hasil ukurnya, dan perintah selesai.
+
+Dimensi digambar dengan gaya dimensi aktif, ISO-25 pada gambar baru: koma sebagai pemisah desimal dan tanpa nol di belakang, seperti cara gambar metrik AutoCAD menuliskannya. `DIMHORIZONTAL`, `DIMVERTICAL`, dan `DIMROTATED`, yang hanya dapat diketik, adalah DIMLINEAR yang dikunci pada satu arah.
+
+- **Perintah:** `DIMLINEAR`
+- **Singkatan:** `DIMLIN`, `DLI`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DLI` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimlinear" caption="Persegi panjang diberi dimensi dua kali: sisi atasnya dengan kedua sudutnya, sisi kanannya dengan Enter lalu memilih sisi itu." />
+
+## Opsi [#options]
+
+### `Text` (`T`) [#text]
+
+Meminta teks yang ditulis sebagai pengganti hasil ukur, yang ditawarkan sebagai default: Enter mempertahankan hasil ukur. Dalam teks yang Anda ketik, `<>` mewakili hasil ukur, sehingga `<> mm` menuliskannya diikuti satuannya.
+
+### `Angle` (`A`) [#angle]
+
+Meminta sudut teks, yang kemudian digambar pada sudut itu, bukan sepanjang garis ukur. 0 mengembalikannya sepanjang garis.
+
+### `Horizontal` (`H`) [#horizontal]
+
+Mengukur sepanjang X di mana pun Anda meletakkan garis ukur, yang tetap horizontal; prompt kemudian hanya menawarkan `Text` dan `Angle`.
+
+### `Vertical` (`V`) [#vertical]
+
+Mengukur sepanjang Y di mana pun Anda meletakkan garis ukur, yang tetap vertikal.
+
+### `Rotated` (`R`) [#rotated]
+
+Meminta sudut garis ukur, `0` secara default, dan mengukur jarak antara kedua titik asal menurut sudut itu. Pada sisi miring, sudut sisi itu sendiri memberi panjangnya, seperti [`DIMALIGNED`](/docs/commands/dimaligned).
+
+## Yang belum bisa dilakukan [#missing]
+
+Mtext: teks dimensi hanya satu baris, diatur dengan `Text` di baris perintah, tidak pernah di editor teks. Dengan sudut yang diatur oleh `Angle`, AutoCAD meletakkan teks di tengah garis ukur; di sini teks tetap di atasnya, seperti tanpa sudut. Dimensi tidak asosiatif: dimensi tidak mengikuti objek yang diukurnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimlinear--dimlin--dli--es-acolineal--acolin--dimlin--pt-br-cotalinear--cli--dimlin--fr-cotlin--li--cothor--cotrotation--cotvertical--it-dimlineare--dli--de-bemlinear--bmlin--ru-рзмлинейный--рли--pl-wymliniowy--wl--wymlin--cs-kótypřím--kpm--kotypm--hu-mérethossz--mho--mhosz)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIMLINEAR di AutoCAD?
+
+`DLI`, atau `DIMLIN`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIMLINEAR` di AutoCAD bahasa apa pun.
+
+### Apa saja perintah dimensi di AutoCAD?
+
+`DIMLINEAR` untuk jarak horizontal dan vertikal, [`DIMALIGNED`](/docs/commands/dimaligned) untuk jarak sepanjang sisi miring, [`DIMRADIUS`](/docs/commands/dimradius) dan [`DIMDIAMETER`](/docs/commands/dimdiameter) untuk busur dan lingkaran, [`DIMANGULAR`](/docs/commands/dimangular) untuk sudut, [`DIMCONTINUE`](/docs/commands/dimcontinue) dan [`DIMBASELINE`](/docs/commands/dimbaseline) untuk rantai dimensi, [`DIMSPACE`](/docs/commands/dimspace) untuk meratakan jaraknya, dan [`DIMSTYLE`](/docs/commands/dimstyle) untuk tampilannya. DIM di AutoCAD, yang membuat jenis apa pun dari satu prompt, dan QDIM, yang memberi dimensi banyak objek sekaligus, belum ada di MellowCAD.
+
+### Kenapa dimensi tidak ikut berubah saat objeknya diubah?
+
+Dimensi MellowCAD belum asosiatif, seperti yang disebutkan `Non-associative dimension created.`: dimensi menyimpan titik yang diberikan kepadanya. Regangkan keduanya bersama-sama: tangkap ujung yang Anda pindahkan dan titik asal dimensi di sana dalam satu jendela crossing [`STRETCH`](/docs/commands/stretch), dan hasil ukurnya dihitung ulang; atau seret grip titik asal ke tempat barunya.
+
+### Cara mengubah ukuran teks dan anak panah dimensi?
+
+Di gaya dimensi, seperti di AutoCAD: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) membuka Pengelola gaya dimensi. Tinggi teks, ukuran anak panah, skala keseluruhan, dan jumlah desimal gaya aktif diatur di sana, dan setiap dimensi dengan gaya itu mengikutinya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket)
+- [Latihan AutoCAD 2D: braket L](/docs/exercises/l-bracket)
+- [Latihan AutoCAD 2D: denah tangga](/docs/exercises/stairs)
+- [Latihan AutoCAD 2D: flensa](/docs/exercises/flange)
+- [Latihan AutoCAD 2D: meja bundar dan kursi](/docs/exercises/round-table)
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft)
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link)
+
+## Perintah terkait [#related]
+
+- [Perintah DIMALIGNED di AutoCAD](/docs/commands/dimaligned)
+- [Perintah DIMCONTINUE di AutoCAD](/docs/commands/dimcontinue)
+- [Perintah DIMBASELINE di AutoCAD](/docs/commands/dimbaseline)
+- [Perintah DIMRADIUS di AutoCAD](/docs/commands/dimradius)
+- [Perintah DIMSTYLE di AutoCAD](/docs/commands/dimstyle)

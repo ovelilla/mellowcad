@@ -1,0 +1,85 @@
+---
+title: "Perintah UNDO di AutoCAD"
+metaTitle: "Perintah UNDO di AutoCAD: Mark, Back, U, Ctrl+Z"
+description: "Perintah UNDO membatalkan perintah: sejumlah langkah, Mark dan Back, BEgin dan End, Control, dan bedanya dengan U dan Ctrl+Z. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah UNDO di AutoCAD?","answer":"Ctrl+Z, atau U lalu Enter: mundur satu langkah. UNDO tidak memiliki singkatan; ketik lengkap untuk sejumlah langkah atau opsinya, atau _UNDO di AutoCAD bahasa apa pun."},{"question":"Apa perbedaan U dan UNDO?","answer":"U membatalkan perintah terakhir dan tidak bertanya apa pun. UNDO menanyakan berapa banyak yang dibatalkan, dan memiliki Mark dan Back untuk kembali ke titik yang Anda tandai, BEgin dan End untuk menjadikan beberapa perintah satu langkah, serta Control untuk membatasi undo atau mematikannya."},{"question":"Cara membatalkan beberapa perintah sekaligus?","answer":"Ketik UNDO dan jumlah perintahnya, misalnya 5. Atau pilih Mark sebelum serangkaian perintah yang mungkin ingin Anda buang, dan Back untuk kembali ke tanda itu."},{"question":"Kenapa perintah UNDO tidak bisa?","answer":"Undo dimatikan dengan Control None: U menyatakannya, dan UNDO menanyakan Control. Jawab All untuk menghidupkannya kembali. Langkah-langkah sebelum itu sudah hilang."},{"question":"Cara mengembalikan yang sudah dibatalkan?","answer":"REDO tepat setelah U atau UNDO mengembalikan semuanya. Ctrl+Y melakukan redo satu langkah demi satu langkah."}]
+---
+
+Perintah UNDO membatalkan perintah. Satu langkah adalah satu perintah utuh: semua yang digambar oleh satu LINE hilang sekaligus, berapa pun segmennya, begitu pula apa pun yang diatur oleh suatu perintah, seperti LTSCALE. UNDO menuliskan pengaturan aktifnya, lalu meminta jumlah operasi yang dibatalkan atau sebuah opsi; Enter membatalkan satu. Ia menuliskan nama perintah yang dibatalkan dalam satu baris, `CIRCLE LINE`, dan `Everything has been undone` jika semuanya habis; sesudah itu, `Nothing to undo`. Perintah yang tidak mengubah apa pun, seperti ID atau LIST, juga satu langkah, begitu pula apa yang dilakukan ZOOM dan PAN pada tampilan.
+
+`U` adalah bentuk singkatnya: mundur satu langkah, tanpa pertanyaan. Ctrl+Z pada prompt Command menjalankan U; di dalam perintah, Ctrl+Z adalah Undo milik perintah itu, seperti yang diketik makro AutoCAD: LINE membatalkan segmen terakhirnya dan berlanjut. [`REDO`](/docs/commands/redo), tepat sesudahnya, mengembalikan apa yang dibatalkan U atau UNDO terakhir.
+
+- **Perintah:** `UNDO`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `UNDO` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="undoBefore" caption="Pelat dengan dua lubang dan satu garis melintang, digambar dengan empat perintah: RECTANG, CIRCLE dua kali dan LINE." />
+
+<Session name="undo" caption="UNDO 2: dua perintah terakhir dibatalkan, garis dan lubang kedua, dan pelat tetap memiliki lubang pertamanya." />
+
+## Opsi [#options]
+
+### `Auto` (`A`) [#auto]
+
+Menanyakan `ON` atau `OFf`, dengan menawarkan pengaturan aktif, yang lalu ditampilkan di baris pengaturan. Di AutoCAD opsi ini menjadikan perintah-perintah yang dijalankan satu item menu sebagai satu langkah; di sini tidak ada menu yang menjalankan lebih dari satu perintah, sehingga opsi ini tidak menggabungkan apa pun.
+
+### `Control` (`C`) [#control]
+
+Menanyakan seberapa banyak undo yang disimpan, `All` secara default. `None` membuang setiap langkah yang disimpan dan mematikan undo: U lalu menampilkan `U command disabled.  Use UNDO command to turn it on`, dan UNDO langsung menanyakan Control. `One` hanya menyimpan langkah terakhir, dan UNDO lalu menanyakan 1 atau Control. All menghidupkan kembali undo penuh. `Combine` menentukan apakah ZOOM dan PAN berturut-turut menjadi satu langkah, dan `Layer` apakah pengeditan berturut-turut di Pengelola properti layer menjadi satu langkah, keduanya Yes secara default. Pengaturan ini milik gambar, dan tidak disimpan bersamanya: gambar baru atau yang dibuka dimulai dengan All, Combine Yes dan Layer Yes.
+
+### `BEgin` (`BE`) [#begin]
+
+Memulai sebuah grup: perintah-perintah yang dijalankan sampai `End` menjadi satu langkah, yang dibatalkan U secara utuh dan diberi nama `GROUP`. Selama grup terbuka, U, sebuah angka dan Back berhenti di awal grup. BEgin saat grup terbuka menutup grup itu terlebih dahulu.
+
+### `End` (`E`) [#end]
+
+Menutup grup yang dibuka BEgin.
+
+### `Mark` (`M`) [#mark]
+
+Meninggalkan tanda di antara langkah-langkah. Back, U dan sebuah angka berhenti di tanda itu, dengan `Mark encountered`.
+
+### `Back` (`B`) [#back]
+
+Membatalkan setiap langkah sampai tanda terakhir, beserta tandanya. Jika tidak ada tanda, ia menanyakan apakah semuanya dibatalkan, Yes secara default.
+
+## Yang belum bisa dilakukan [#missing]
+
+Auto tidak menggabungkan apa pun, karena di sini tidak ada menu yang menjalankan lebih dari satu perintah. Combine dan Layer bertahan selama sesi browser, sedangkan AutoCAD menyimpannya dari satu sesi ke sesi berikutnya. Ctrl+Shift+Z juga melakukan redo, tanpa pesan, padahal AutoCAD tidak memasangkan apa pun padanya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/command-line.md#undo--u--undo--redo--mredo--ctrlz--ctrly)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah UNDO di AutoCAD?
+
+Ctrl+Z, atau `U` lalu Enter: mundur satu langkah. UNDO tidak memiliki singkatan; ketik lengkap untuk sejumlah langkah atau opsinya, atau `_UNDO` di AutoCAD bahasa apa pun.
+
+### Apa perbedaan U dan UNDO?
+
+`U` membatalkan perintah terakhir dan tidak bertanya apa pun. UNDO menanyakan berapa banyak yang dibatalkan, dan memiliki Mark dan Back untuk kembali ke titik yang Anda tandai, BEgin dan End untuk menjadikan beberapa perintah satu langkah, serta Control untuk membatasi undo atau mematikannya.
+
+### Cara membatalkan beberapa perintah sekaligus?
+
+Ketik `UNDO` dan jumlah perintahnya, misalnya `5`. Atau pilih `Mark` sebelum serangkaian perintah yang mungkin ingin Anda buang, dan `Back` untuk kembali ke tanda itu.
+
+### Kenapa perintah UNDO tidak bisa?
+
+Undo dimatikan dengan Control `None`: U menyatakannya, dan UNDO menanyakan Control. Jawab `All` untuk menghidupkannya kembali. Langkah-langkah sebelum itu sudah hilang.
+
+### Cara mengembalikan yang sudah dibatalkan?
+
+[`REDO`](/docs/commands/redo) tepat setelah U atau UNDO mengembalikan semuanya. Ctrl+Y melakukan redo satu langkah demi satu langkah.
+
+## Perintah terkait [#related]
+
+- [U](/docs/commands#u): Batalkan tindakan terakhir
+- [Perintah REDO di AutoCAD](/docs/commands/redo)
+- [MREDO](/docs/commands#mredo): Ulangi beberapa langkah
+- [Perintah ERASE di AutoCAD](/docs/commands/erase)

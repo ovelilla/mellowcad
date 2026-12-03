@@ -1,0 +1,60 @@
+---
+title: "Latihan AutoCAD 3D: pelat dudukan"
+metaTitle: "Soal AutoCAD 3D untuk pemula: pelat dudukan"
+description: "Modelkan pelat dudukan di AutoCAD 3D: region, pengurangan untuk lubang dan satu ekstrusi membentuk solidnya, langkah demi langkah. Latihan 3D gratis online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Modelkan pelat dudukan setebal 10, dalam milimeter: garis luarnya 100 kali 60 dengan sudut berjari-jari 8, dan empat lubang berdiameter 10 yang pusatnya 15 dari tepi. Pelat dimulai datar. Garis luar dan lingkaran-lingkarannya menjadi region, lubang-lubangnya dikurangkan selagi pelat masih datar, dan satu ekstrusi mengubahnya menjadi solid lengkap dengan lubangnya.
+
+- **Latihan:** Pemula · Teknik mesin · Solid 3D
+- **Perintah:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=mounting-plate), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/mounting-plate" caption="Garis luar pelat, 100 kali 60 dengan empat lubang, lengkap dengan dimensinya." />
+
+<Session name="exercises/mounting-plate/model" caption="Pelat sebagai solid, tebal 10, dilihat dari tenggara dengan garis tersembunyi dihilangkan." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar profil [#profile]
+
+Di layer “Garis gambar”, [`RECTANG`](/docs/commands/rectang) dengan `Fillet` `8`, dari `0,0` ke `100,60`. Lalu lingkaran di `15,15` dengan `Diameter` `10`, dan [`COPY`](/docs/commands/copy) lingkaran itu dari pusatnya ke `70,0`, `70,30` dan `0,30`.
+
+<Session name="exercises/mounting-plate/profile" caption="1. Gambar profil" />
+
+### 2. Buat region [#region]
+
+[`REGION`](/docs/commands/region) mengubah objek tertutup menjadi region: pilih garis luar dan keempat lingkaran, lalu Enter. Lima loop, lima region.
+
+<Session name="exercises/mounting-plate/region" caption="2. Buat region" />
+
+### 3. Kurangkan lubang-lubangnya [#subtract]
+
+[`SUBTRACT`](/docs/commands/subtract): pilih region pelat dan tekan Enter, lalu region keempat lingkaran dan Enter. Tersisa satu region, dengan empat lubang di dalamnya.
+
+<Session name="exercises/mounting-plate/subtract" caption="3. Kurangkan lubang-lubangnya" />
+
+### 4. Putar pandangan [#view]
+
+`-VIEW` dan `SEIso` melihatnya dari tenggara dan dari atas; [`VSCURRENT`](/docs/commands/vscurrent) dan `Hidden` menyembunyikan apa yang tertutup sisi lain. ViewCube juga memutar pandangan dengan satu klik.
+
+<Session name="exercises/mounting-plate/view" caption="4. Putar pandangan" />
+
+### 5. Extrude [#extrude]
+
+[`EXTRUDE`](/docs/commands/extrude): pilih region, tekan Enter dan ketik tingginya, `10`. Pelat menjadi solid, lengkap dengan lubangnya. [`ZOOM`](/docs/commands/zoom) `Extents` membingkainya, dan skala 0.8x memberi ruang di sekelilingnya.
+
+<Session name="exercises/mounting-plate/extrude" caption="5. Extrude" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: flensa](/docs/exercises/flange): Menengah · Teknik mesin · 2D
+- [Latihan AutoCAD 2D: meja bundar dan kursi](/docs/exercises/round-table): Menengah · Arsitektur · 2D
+- [Latihan AutoCAD 2D: sebidang tanah](/docs/exercises/plot-of-land): Menengah · Teknik sipil · 2D
+- [Latihan AutoCAD](/docs/exercises)

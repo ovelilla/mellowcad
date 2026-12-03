@@ -1,0 +1,68 @@
+---
+title: "Perintah DIMCONTINUE di AutoCAD"
+metaTitle: "DIMCONTINUE (DCO): dimensi lanjutan di AutoCAD"
+description: "Cara DIMCONTINUE (DCO) merangkai dimensi ujung ke ujung dari yang terakhir, prompt demi prompt: titik asal berikutnya, Select, dan Undo. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIMCONTINUE di AutoCAD?","answer":"DCO, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIMCONTINUE di AutoCAD bahasa apa pun."},{"question":"Apa perbedaan DIMCONTINUE dan DIMBASELINE?","answer":"DIMCONTINUE menyambung dimensi ujung ke ujung pada satu garis, masing-masing dari tempat dimensi sebelumnya berakhir. DIMBASELINE mengukur semuanya dari garis bantu yang sama, masing-masing pada garis yang lebih jauh."},{"question":"Cara melanjutkan dari dimensi yang bukan terakhir?","answer":"Tekan Enter pada prompt pertama, atau pilih Select, lalu pilih dimensi di dekat garis bantu tempat rantai berlanjut: rantainya bertambah dari sana."},{"question":"Kenapa DIMCONTINUE meminta memilih dimensi?","answer":"Tidak ada dimensi yang dapat dilanjutkan: belum ada dimensi linear atau miring yang dibuat sejak gambar dibuka, seperti di AutoCAD setelah membuka gambar, atau dimensi terakhir yang dibuat adalah dimensi sudut. Pilih dimensi yang akan dilanjutkan."}]
+---
+
+DIMCONTINUE membuat rantai dimensi yang bersambung ujung ke ujung: masing-masing dimulai dari garis bantu kedua dimensi sebelumnya dan mengukur ke titik berikutnya yang Anda tentukan, pada garis ukur yang sama. Perintah ini melanjutkan dimensi linear atau miring terakhir yang dibuat sejak gambar dibuka, sehingga biasanya dipakai setelah [`DIMLINEAR`](/docs/commands/dimlinear) atau [`DIMALIGNED`](/docs/commands/dimaligned); jika tidak ada, perintah menanyakan dimensi mana yang dilanjutkan. Baris perintah menyebutkan setiap hasil ukur saat dibuat. Enter pada prompt titik asal memilih `Select`, dan Enter di sana mengakhiri perintah, seperti Esc.
+
+Seperti di AutoCAD, setiap dimensi baru mengukur searah dimensi dasarnya, dan mengambil gaya dimensi serta layer dimensi dasar, dengan warna, jenis garis, dan tebal garis yang aktif.
+
+- **Perintah:** `DIMCONTINUE`
+- **Singkatan:** `DCO`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DCO` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimcontinue" caption="Profil bertingkat diberi dimensi 30, lalu dilanjutkan 40 dan 30 pada garis yang sama: dua titik asal, lalu Enter dua kali." />
+
+## Opsi [#options]
+
+### `Select` (`S`) [#select]
+
+Meminta dimensi yang akan dilanjutkan: pilih dimensi linear atau miring, di dekat garis bantu tempat rantai berlanjut. Titik yang diketik di sana juga memilih. Dimensi jari-jari atau diameter ditolak dengan `Linear, ordinate, or angular associative dimension required.`, dan pertanyaannya diulang.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan dimensi terakhir dalam rantai dan melanjutkan dari dimensi sebelumnya, sebanyak dimensi yang ada. Setelah tidak ada yang tersisa, jawabannya `Command has been completely undone.` dan prompt tetap ada.
+
+## Yang belum bisa dilakukan [#missing]
+
+Dimensi tidak asosiatif: rantai tidak mengikuti objek yang diukurnya. Dimensi sudut tidak dapat dilanjutkan: AutoCAD melanjutkan dimensi sudut yang dibuat terakhir atau yang dipilih; di sini, jika dibuat terakhir, perintah meminta sebuah dimensi, dan jika dipilih, dimensi itu ditolak seperti dimensi jari-jari. Dimensi ordinat belum ada.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimcontinue--dco--es-acocontinua--acocont--pt-br-cotaserie--cse--dimcont--fr-cotcont--cotn--it-dimcontinua--dco--de-bemweiter--bmwt--ru-рзмцепь--рцп--pl-wymszereg--ws--wymsz--cs-kótyřet--kre--kotyre--hu-méretfolytat--mfo--mfoly)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIMCONTINUE di AutoCAD?
+
+`DCO`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIMCONTINUE` di AutoCAD bahasa apa pun.
+
+### Apa perbedaan DIMCONTINUE dan DIMBASELINE?
+
+DIMCONTINUE menyambung dimensi ujung ke ujung pada satu garis, masing-masing dari tempat dimensi sebelumnya berakhir. [`DIMBASELINE`](/docs/commands/dimbaseline) mengukur semuanya dari garis bantu yang sama, masing-masing pada garis yang lebih jauh.
+
+### Cara melanjutkan dari dimensi yang bukan terakhir?
+
+Tekan Enter pada prompt pertama, atau pilih `Select`, lalu pilih dimensi di dekat garis bantu tempat rantai berlanjut: rantainya bertambah dari sana.
+
+### Kenapa DIMCONTINUE meminta memilih dimensi?
+
+Tidak ada dimensi yang dapat dilanjutkan: belum ada dimensi linear atau miring yang dibuat sejak gambar dibuka, seperti di AutoCAD setelah membuka gambar, atau dimensi terakhir yang dibuat adalah dimensi sudut. Pilih dimensi yang akan dilanjutkan.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft)
+
+## Perintah terkait [#related]
+
+- [Perintah DIMBASELINE di AutoCAD](/docs/commands/dimbaseline)
+- [Dimensi di AutoCAD: perintah DIMLINEAR](/docs/commands/dimlinear)
+- [Perintah DIMSPACE di AutoCAD](/docs/commands/dimspace)
+- [Perintah DIMALIGNED di AutoCAD](/docs/commands/dimaligned)

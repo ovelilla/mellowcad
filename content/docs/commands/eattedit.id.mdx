@@ -1,0 +1,53 @@
+---
+title: "Perintah EATTEDIT di AutoCAD"
+metaTitle: "EATTEDIT di AutoCAD: cara mengedit atribut blok"
+description: "Cara perintah EATTEDIT mengedit nilai atribut blok di Editor atribut lanjutan, dan kenapa klik ganda pada blok menjalankannya. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara membuka Enhanced Attribute Editor di AutoCAD?","answer":"Klik ganda referensi blok yang memiliki atribut, atau ketik EATTEDIT dan pilih bloknya. _EATTEDIT bekerja di AutoCAD bahasa apa pun."},{"question":"Cara mengubah nilai atribut di AutoCAD?","answer":"Klik ganda bloknya, ketik nilai baru di kolom atribut, lalu tekan Enter. Setiap referensi menyimpan nilainya sendiri: mengubah satu referensi tidak mengubah yang lain."},{"question":"Kenapa atribut blok tidak bisa diedit dengan klik ganda?","answer":"EATTEDIT terbuka untuk referensi yang bloknya memuat atribut, dan blok yang dibuat tanpa atribut tidak memilikinya: definisikan atribut dengan ATTDEF dan pilih bersama objek lain saat Anda membuat bloknya. Jika nilai atribut tidak tampil, periksa ATTDISP, yang dapat menyembunyikan atribut tak terlihat atau semuanya."},{"question":"Apa perbedaan EATTEDIT dan ATTEDIT?","answer":"Keduanya mengedit nilai yang sama. EATTEDIT memberi label setiap kolom dengan tag-nya, seperti tab Attribute pada Enhanced Attribute Editor; ATTEDIT dengan prompt-nya, seperti kotak dialog Edit Attributes. Di AutoCAD, EATTEDIT juga mengedit opsi teks dan properti setiap atribut."}]
+---
+
+EATTEDIT membuka Editor atribut lanjutan (Enhanced Attribute Editor) AutoCAD untuk satu referensi blok: perintah ini meminta Anda memilih blok, lalu menampilkan satu kolom untuk setiap atributnya, berlabel tag-nya dan berisi nilainya, seperti yang dicantumkan tab Attribute pada editor itu. Ketik ulang nilainya, dengan Tab untuk berpindah antarkolom, dan Enter menerapkannya dalam satu langkah yang dibatalkan oleh `U`; Esc tidak mengubah apa pun.
+
+Klik ganda pada referensi yang memiliki atribut menjalankan EATTEDIT, seperti di AutoCAD: baris perintah menuliskannya dengan titik yang Anda klik ganda sebagai jawabannya, dan kotak dialog langsung terbuka. Pemilihan mengambil objek di bawah kotak pilih: selain referensi blok ditolak, begitu juga blok tanpa atribut, dan pertanyaannya diulang. Hanya referensi yang dipilih yang berubah; definisi blok dan referensi lainnya tetap dengan nilainya.
+
+- **Perintah:** `EATTEDIT`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `EATTEDIT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="eattedit" caption="Dua meja, referensi blok dengan atribut NUM dan PART: EATTEDIT memilih meja kedua dan kolom PART-nya menjadi B-200." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Tab Text Options pada editor (gaya, perataan, tinggi, rotasi, faktor lebar, dan pengaturan teks lainnya dari setiap atribut) dan tab Properties (layer, jenis garis, warna, tebal garis), serta tombol Select Block. ATTIPEDIT, yang mengedit satu atribut di tempat, dan Ctrl+klik ganda-nya. Grip tersendiri milik atribut yang tidak terkunci pada referensi, dan baris atribut di palet Properti. `-ATTEDIT`.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attedit--ate--ddatte--eattedit--es-atredit--atr--ddatte--editatr--pt-br-editaratrib--eat--eatribd--editaratriba--fr-attedit--ate--ddatte--eattedit--it-editatt--ea--ddatte--eattedit--modifattbl--de-attedit--ae--ddatte--eattedit--ru-атред--атр--диалатр--атредакт--pl-atrred--ate--odatr--ratrred--cs-atredit--ate--diatr--eatredit--hu-attedit--ate--battedit)
+
+## Pertanyaan [#questions]
+
+### Cara membuka Enhanced Attribute Editor di AutoCAD?
+
+Klik ganda referensi blok yang memiliki atribut, atau ketik `EATTEDIT` dan pilih bloknya. `_EATTEDIT` bekerja di AutoCAD bahasa apa pun.
+
+### Cara mengubah nilai atribut di AutoCAD?
+
+Klik ganda bloknya, ketik nilai baru di kolom atribut, lalu tekan Enter. Setiap referensi menyimpan nilainya sendiri: mengubah satu referensi tidak mengubah yang lain.
+
+### Kenapa atribut blok tidak bisa diedit dengan klik ganda?
+
+EATTEDIT terbuka untuk referensi yang bloknya memuat atribut, dan blok yang dibuat tanpa atribut tidak memilikinya: definisikan atribut dengan [`ATTDEF`](/docs/commands/attdef) dan pilih bersama objek lain saat Anda membuat bloknya. Jika nilai atribut tidak tampil, periksa [`ATTDISP`](/docs/commands/attdisp), yang dapat menyembunyikan atribut tak terlihat atau semuanya.
+
+### Apa perbedaan EATTEDIT dan ATTEDIT?
+
+Keduanya mengedit nilai yang sama. EATTEDIT memberi label setiap kolom dengan tag-nya, seperti tab Attribute pada Enhanced Attribute Editor; [`ATTEDIT`](/docs/commands/attedit) dengan prompt-nya, seperti kotak dialog Edit Attributes. Di AutoCAD, EATTEDIT juga mengedit opsi teks dan properti setiap atribut.
+
+## Perintah terkait [#related]
+
+- [Perintah ATTEDIT di AutoCAD](/docs/commands/attedit)
+- [Perintah ATTDEF di AutoCAD](/docs/commands/attdef)
+- [Perintah ATTDISP di AutoCAD](/docs/commands/attdisp)
+- [Perintah INSERT di AutoCAD](/docs/commands/insert)

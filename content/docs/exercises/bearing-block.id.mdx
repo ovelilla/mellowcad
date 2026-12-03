@@ -1,0 +1,66 @@
+---
+title: "Latihan AutoCAD 3D: blok bantalan"
+metaTitle: "Soal AutoCAD 3D lanjutan: blok bantalan"
+description: "Modelkan blok bantalan di AutoCAD 3D: extrude, gabungkan, lalu kurangkan lubang poros dan dua lubang baut berupa tabung, langkah demi langkah. Gratis online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Modelkan blok bantalan ini, dalam milimeter: alas 100 kali 60 dengan sudut berjari-jari 10, tebal 12; tonjolan berdiameter 40 setinggi 40 di tengahnya; lubang poros berdiameter 20 menembus tonjolan dan dua lubang baut berdiameter 10 menembus alas, berjarak 76. Alas dan tonjolan di-extrude dari garis luarnya lalu digabungkan menjadi satu solid; lubang poros dan lubang baut adalah tabung yang dikurangkan darinya.
+
+- **Latihan:** Mahir · Teknik mesin · Solid 3D
+- **Perintah:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=bearing-block), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/bearing-block" caption="Blok bantalan tampak atas, 100 kali 60, dengan tonjolan, lubang poros dan lubang bautnya didimensi." />
+
+<Session name="exercises/bearing-block/model" caption="Blok bantalan sebagai solid, dilihat dari tenggara dengan gaya visual Conceptual." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar tampak atas [#plan]
+
+Di layer “Garis gambar”, [`RECTANG`](/docs/commands/rectang) dengan `Fillet` `10`, dari `0,0` ke `100,60`, dan lingkaran di pusatnya, `50,30`, dengan `Diameter` `40`.
+
+<Session name="exercises/bearing-block/plan" caption="1. Gambar tampak atas" />
+
+### 2. Extrude alas dan tonjolan [#extrude]
+
+[`EXTRUDE`](/docs/commands/extrude) garis luar setinggi `12`, lalu lingkaran setinggi `40`: dua solid.
+
+<Session name="exercises/bearing-block/extrude" caption="2. Extrude alas dan tonjolan" />
+
+### 3. Gabungkan keduanya [#union]
+
+[`UNION`](/docs/commands/union): pilih keduanya dan tekan Enter. Keduanya menjadi satu solid.
+
+<Session name="exercises/bearing-block/union" caption="3. Gabungkan keduanya" />
+
+### 4. Gambar tabung-tabungnya [#holes]
+
+Lubang poros dan satu lubang baut sebagai tabung, dengan [`CYLINDER`](/docs/commands/cylinder): lubang poros di `50,30`, `Diameter` `20` dan tinggi `40`; satu lubang baut di `12,30`, diameter `10` dan tinggi `12`. Lalu [`COPY`](/docs/commands/copy) lubang itu dari `12,30` ke `76,0` lebih jauh.
+
+<Session name="exercises/bearing-block/holes" caption="4. Gambar tabung-tabungnya" />
+
+### 5. Kurangkan [#subtract]
+
+[`SUBTRACT`](/docs/commands/subtract): pilih blok dan tekan Enter, lalu ketiga tabung dan Enter. Lubang poros dan lubang baut menembus.
+
+<Session name="exercises/bearing-block/subtract" caption="5. Kurangkan" />
+
+### 6. Putar pandangan [#view]
+
+`-VIEW` dan `SEIso`, [`VSCURRENT`](/docs/commands/vscurrent) dan `Conceptual`, lalu [`ZOOM`](/docs/commands/zoom) `Extents` dan 0.8x untuk membingkainya.
+
+<Session name="exercises/bearing-block/view" caption="6. Putar pandangan" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket): Pemula · Teknik mesin · 2D
+- [Latihan AutoCAD 2D: braket L](/docs/exercises/l-bracket): Pemula · Teknik mesin · 2D
+- [Latihan AutoCAD 2D: denah tangga](/docs/exercises/stairs): Pemula · Arsitektur · 2D
+- [Latihan AutoCAD](/docs/exercises)

@@ -1,0 +1,48 @@
+---
+title: "Latihan AutoCAD 3D: puli"
+metaTitle: "Soal AutoCAD 3D: puli dengan perintah REVOLVE"
+description: "Modelkan puli di AutoCAD 3D: setengah penampangnya sebagai polyline tertutup, di-revolve mengelilingi sumbu Y menjadi solid, langkah demi langkah. Gratis."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Modelkan puli ini dengan memutar setengah penampangnya mengelilingi sumbunya, dalam milimeter: lubang poros berdiameter 20, hub sepanjang 30 dan berdiameter 40, badan (web) setebal 10 dan pelek selebar 24 dari diameter 90 sampai 110, berada di tengah hub. Penampang digambar sebagai jarak dari sumbu, yang membentang sepanjang sumbu Y, sehingga setiap diameter digambar setengahnya.
+
+- **Latihan:** Menengah · Teknik mesin · Solid 3D
+- **Perintah:** [`PLINE`](/docs/commands/pline), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`REVOLVE`](/docs/commands/revolve), [`ZOOM`](/docs/commands/zoom)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=pulley), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/pulley" caption="Setengah penampang puli di samping sumbunya, jarak-jaraknya dari sumbu didimensi." />
+
+<Session name="exercises/pulley/model" caption="Puli sebagai solid, dilihat dari tenggara dengan gaya visual Conceptual." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar setengah penampang [#profile]
+
+Di layer “Garis gambar”, satu [`PLINE`](/docs/commands/pline) tertutup dari `10,0`, setiap titik sesudahnya sebagai langkah dari titik terakhir: `10,0`, `0,10`, `25,0`, `0,-7`, `10,0`, `0,24`, `-10,0`, `0,-7`, `-25,0`, `0,10` dan `-10,0`, lalu `Close`.
+
+<Session name="exercises/pulley/profile" caption="1. Gambar setengah penampang" />
+
+### 2. Putar pandangan [#view]
+
+`-VIEW` dan `SEIso` melihatnya dari tenggara dan dari atas; [`VSCURRENT`](/docs/commands/vscurrent) dan `Conceptual` memberi bayangan pada sisi-sisinya, yang paling baik menampilkan benda hasil bubut.
+
+<Session name="exercises/pulley/view" caption="2. Putar pandangan" />
+
+### 3. Revolve [#revolve]
+
+[`REVOLVE`](/docs/commands/revolve): pilih penampang dan tekan Enter, lalu `Y`: sumbu Y adalah sumbu puli. Enter menerima sudut default, satu putaran penuh. [`ZOOM`](/docs/commands/zoom) `Extents` membingkainya, dan skala 0.8x memberi ruang di sekelilingnya.
+
+<Session name="exercises/pulley/revolve" caption="3. Revolve" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link): Mahir · Teknik mesin · 2D
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block): Mahir · Teknik mesin · Solid 3D
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket): Pemula · Teknik mesin · 2D
+- [Latihan AutoCAD](/docs/exercises)

@@ -1,0 +1,56 @@
+---
+title: "Perintah LTSCALE di AutoCAD: skala jenis garis"
+metaTitle: "Skala jenis garis di AutoCAD: LTSCALE (LTS)"
+description: "Cara kerja LTSCALE (LTS) di AutoCAD: skala jenis garis seluruh gambar, agar garis putus-putus menampilkan goresnya di ukuran berapa pun. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah LTSCALE di AutoCAD?","answer":"LTS, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _LTSCALE di AutoCAD bahasa apa pun."},{"question":"Kenapa garis putus-putus tampil sebagai garis utuh?","answer":"Polanya tidak sesuai dengan gambar pada skala aktif. Garis yang lebih pendek dari satu ulangan polanya digambar utuh; garis panjang pada skala kecil merapatkan goresnya sehingga tampak utuh. Naikkan LTSCALE untuk gambar besar, turunkan untuk gambar kecil, sampai goresnya terlihat."},{"question":"Berapa LTSCALE yang harus dipakai?","answer":"Skala gambar: dalam gambar bersatuan milimeter yang dibaca pada 1:50, 50. Untuk gambar seukuran kertas, 1."},{"question":"Apa perbedaan LTSCALE dan jenis garis itu sendiri?","answer":"Jenis garis, yang diatur dengan LINETYPE atau oleh layer, adalah polanya: gores, titik dan celah. LTSCALE adalah seberapa panjang pola itu digambar, dengan faktor yang sama untuk setiap objek di gambar."}]
+---
+
+LTSCALE mengatur faktor skala jenis garis global: seberapa panjang gores dan celah setiap jenis garis putus-putus di gambar. Perintah ini meminta faktor baru, menawarkan yang aktif, 1.0000 di gambar baru: 2 membuat setiap gores dua kali lebih panjang, 0.5 setengahnya. Faktornya harus lebih dari 0; jika tidak, perintah ini menampilkan `Value must be positive and nonzero.` dan bertanya lagi, dan `1/2` serta `1e3` dibaca sebagai angka. Perubahan menggambar ulang seluruh gambar, `Regenerating model.` seperti yang ditulis AutoCAD 2027, dan disimpan bersama gambar; perubahan itu satu langkah yang dibatalkan oleh `U`. Jika diketik dengan apostrof di dalam sebuah perintah, `'LTSCALE`, gambar digambar ulang ketika perintah itu selesai.
+
+Jenis garis adalah pola yang dibuat untuk gambar seukuran kertas: dalam gambar selebar 4 meter, dalam milimeter, pola CENTER, yang panjangnya sekitar 51 unit, berulang sekitar 80 kali di sepanjangnya, terlalu halus untuk terlihat, dan garis yang lebih pendek dari satu pola digambar utuh. Skala yang dipakai biasanya skala gambar itu sendiri: 20 untuk gambar yang dibaca pada 1:20, 50 pada 1:50.
+
+- **Perintah:** `LTSCALE`
+- **Singkatan:** `LTS`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `LTS` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="ltscaleBefore" caption="Sebuah pelat sepanjang 4 meter, lubangnya digambar dengan HIDDEN dan sumbunya dengan CENTER, pada skala jenis garis default 1: goresnya terlalu halus untuk terlihat." />
+
+<Session name="ltscale" caption="Pelat yang sama setelah LTSCALE 20: gores lubang dan sumbunya digambar 20 kali lebih panjang." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Linetype Manager, yang Global scale factor-nya adalah LTSCALE dan Current object scale-nya CELTSCALE. PSLTSCALE dan MSLTSCALE, karena tidak ada paper space. Bentuk jenis garis kompleks seperti BATTING, yang digambar sebagai celahnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#linetypes--ltscale--lts--linetype--lt--ltype--ddltype---linetype---lt---ltype--es-escalatl--ec--tipolin--tl--tlinea--ddltype---tipolin---tl---tlinea--pt-br-escalatl--etl--tipolinha--tl--ddltype---tipolinha---tl--fr-echltp--ect--typeligne--tl--typel--ddltype---typeligne---tl---typel--it-scalatl--ct--tlinea--tl--tlin--ddltype---tlinea---tl---tlin--de-ltfaktor--lk--linientyp--lt--ltyp--ddltype---linientyp---lt---ltyp--ru-лмасштаб--лм--типлин--тл--диалтиплин---типлин---тл--pl-rlskala--rls--rodzlin--rl--odrodzlin---rodzlin---rl--cs-tčměř--tcm--typč--tc--ddltype--diatypč---typč---tc--hu-vtlépték--vtl--vtípus--vt--dpvtípus---vtípus---vt)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah LTSCALE di AutoCAD?
+
+`LTS`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_LTSCALE` di AutoCAD bahasa apa pun.
+
+### Kenapa garis putus-putus tampil sebagai garis utuh?
+
+Polanya tidak sesuai dengan gambar pada skala aktif. Garis yang lebih pendek dari satu ulangan polanya digambar utuh; garis panjang pada skala kecil merapatkan goresnya sehingga tampak utuh. Naikkan LTSCALE untuk gambar besar, turunkan untuk gambar kecil, sampai goresnya terlihat.
+
+### Berapa LTSCALE yang harus dipakai?
+
+Skala gambar: dalam gambar bersatuan milimeter yang dibaca pada 1:50, `50`. Untuk gambar seukuran kertas, 1.
+
+### Apa perbedaan LTSCALE dan jenis garis itu sendiri?
+
+Jenis garis, yang diatur dengan [`LINETYPE`](/docs/commands/linetype) atau oleh layer, adalah polanya: gores, titik dan celah. LTSCALE adalah seberapa panjang pola itu digambar, dengan faktor yang sama untuk setiap objek di gambar.
+
+## Perintah terkait [#related]
+
+- [Perintah LINETYPE di AutoCAD](/docs/commands/linetype)
+- [Perintah LAYER di AutoCAD](/docs/commands/layer)
+- [Perintah PROPERTIES di AutoCAD](/docs/commands/properties)
+- [Perintah LWEIGHT di AutoCAD](/docs/commands/lweight)

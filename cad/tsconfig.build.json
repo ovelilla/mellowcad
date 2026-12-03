@@ -33,6 +33,7 @@
     "locales/ko.ts",
     "locales/zh-CN.ts",
     "locales/zh-TW.ts",
-    "locales/vi.ts"
+    "locales/vi.ts",
+    "locales/id.ts"
   ]
 }

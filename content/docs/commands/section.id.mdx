@@ -1,0 +1,84 @@
+---
+title: "Perintah SECTION di AutoCAD"
+metaTitle: "Perintah SECTION di AutoCAD (SEC): penampang 3D"
+description: "Perintah SECTION (SEC) membuat region di tempat bidang memotong solid 3D, prompt demi prompt: 3points, Object, Zaxis, View, XY, YZ, ZX. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara membuat penampang solid 3D di AutoCAD?","answer":"Jalankan SECTION, pilih solidnya dan tekan Enter, lalu berikan bidangnya: ZX dan satu titik di tengah memotongnya dari depan ke belakang, XY dan satu titik pada suatu ketinggian memotongnya mendatar. Region terletak di dalam solid: keluarkan dengan MOVE agar terlihat."},{"question":"Apa perbedaan SECTION dan SLICE?","answer":"SLICE memotong solid menjadi dua dan mempertahankan satu bagian atau keduanya. SECTION membiarkan solid utuh dan menggambar region di tempat bidang memotongnya."},{"question":"Apa singkatan perintah SECTION di AutoCAD?","answer":"SEC, lalu Enter atau Space."},{"question":"Kenapa SECTION menyatakan bidang tidak memotong solid?","answer":"Bidangnya tidak mengenai solid: periksa cara Anda memberikannya. XY, YZ dan ZX adalah bidang UCS, sehingga titik pada ketinggian atau sisi yang salah menempatkan bidang di luar solid."}]
+---
+
+Perintah SECTION membuat penampang solid 3D: region di tempat sebuah bidang memotong setiap solid, dan solidnya tetap seperti semula. Perintah ini menanyakan solidnya, sampai Enter: seperti di AutoCAD 2027, set yang dipilih sebelumnya dibuang dan ditanyakan lagi, yang bukan solid dilewati, dan set tanpa solid menampilkan `No Solids, Surfaces or Meshes selected.`. Lalu bidangnya: secara default Anda memberikan tiga titik pada bidang itu, dan opsi-opsinya memberikan bidang dengan cara lain, seperti pada [`SLICE`](/docs/commands/slice).
+
+Setiap solid yang dipotong bidang mendapat region-nya, yang terletak pada bidang itu: balok dengan lubang tembus menghasilkan garis luarnya dengan celah lubang, silinder yang dipotong sepanjang sumbunya menghasilkan persegi panjang. Bidang pada salah satu sisi solid menghasilkan sisi itu. Solid yang tidak terkena bidang menampilkan `Sectioning plane does not intersect the selected solid.`. Region memakai layer dan properti yang aktif, bukan milik solidnya; [`MOVE`](/docs/commands/move) mengeluarkannya agar terlihat, [`AREA`](/docs/commands/area) dan [`MASSPROP`](/docs/commands/massprop) mengukurnya, dan [`EXTRUDE`](/docs/commands/extrude) mengubahnya menjadi solid. Seluruh perintah adalah satu langkah undo. 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+- **Perintah:** `SECTION`
+- **Singkatan:** `SEC`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `SEC` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="section" caption="Balok berlubang tembus, dipotong bidang ZX melalui titik pusat lubang: SECTION membuat profilnya, dipindahkan ke depan, dua persegi panjang dengan celah lubang di antaranya." />
+
+## Opsi [#options]
+
+### `Object` (`O`) [#object]
+
+Mengambil bidang dari objek yang Anda klik: lingkaran, elips, busur, spline 2D atau polyline 2D.
+
+### `Zaxis` (`Z`) [#zaxis]
+
+Menanyakan satu titik pada bidang, lalu satu titik pada sumbu Z-nya, garis yang tegak lurus terhadap bidang itu.
+
+### `View` (`V`) [#view]
+
+Bidang yang sejajar dengan layar, melalui titik yang Anda berikan.
+
+### `XY` [#xy]
+
+Bidang XY UCS, melalui titik yang Anda berikan: titik pada suatu ketinggian membuat penampang mendatar di sana. Enter memilih titik asal UCS.
+
+### `YZ` [#yz]
+
+Bidang YZ UCS, melalui titik yang Anda berikan; Enter memilih titik asal UCS.
+
+### `ZX` [#zx]
+
+Bidang ZX UCS, melalui titik yang Anda berikan; Enter memilih titik asal UCS. Penampang pada sesi adalah bidang ini melalui titik pusat lubang.
+
+### `3points` (`3`) [#3points]
+
+Tiga titik pada bidang, yang dengan begitu dapat miring ke arah mana pun. Ini default prompt pertama, sehingga titik yang diberikan di sana adalah yang pertama dari ketiganya.
+
+## Yang belum bisa dilakukan [#missing]
+
+Permukaan dan mesh, yang tidak dimiliki MellowCAD. Polyline 3D yang datar sebagai objek bidang, yang diterima AutoCAD. Potongan yang belum dapat dihitung [`SLICE`](/docs/commands/slice), yang menyatakan bahwa satu operasi boolean gagal. SECTIONPLANE dan live sectioning, yang ditawarkan ribbon AutoCAD sebagai ganti SECTION: di sini SECTION diketik.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#section--sec--es-seccion--sc--pt-br-corte--secao--fr-coupe--cou--it-sezione--sez--de-querschnitt--qu--ru-сечение--сеч--pl-przekrój--pkr--cs-průřez--pru--hu-kmetszet--km)
+
+## Pertanyaan [#questions]
+
+### Cara membuat penampang solid 3D di AutoCAD?
+
+Jalankan SECTION, pilih solidnya dan tekan Enter, lalu berikan bidangnya: `ZX` dan satu titik di tengah memotongnya dari depan ke belakang, `XY` dan satu titik pada suatu ketinggian memotongnya mendatar. Region terletak di dalam solid: keluarkan dengan [`MOVE`](/docs/commands/move) agar terlihat.
+
+### Apa perbedaan SECTION dan SLICE?
+
+[`SLICE`](/docs/commands/slice) memotong solid menjadi dua dan mempertahankan satu bagian atau keduanya. SECTION membiarkan solid utuh dan menggambar region di tempat bidang memotongnya.
+
+### Apa singkatan perintah SECTION di AutoCAD?
+
+`SEC`, lalu Enter atau Space.
+
+### Kenapa SECTION menyatakan bidang tidak memotong solid?
+
+Bidangnya tidak mengenai solid: periksa cara Anda memberikannya. `XY`, `YZ` dan `ZX` adalah bidang UCS, sehingga titik pada ketinggian atau sisi yang salah menempatkan bidang di luar solid.
+
+## Perintah terkait [#related]
+
+- [Perintah SLICE di AutoCAD](/docs/commands/slice)
+- [Perintah REGION di AutoCAD](/docs/commands/region)
+- [Perintah SUBTRACT di AutoCAD](/docs/commands/subtract)
+- [Perintah MASSPROP di AutoCAD](/docs/commands/massprop)

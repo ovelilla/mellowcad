@@ -1,0 +1,42 @@
+---
+title: Dari 2D ke 3D di AutoCAD
+metaTitle: "Cara membuat 3D di AutoCAD dari gambar 2D"
+description: "Cara mengubah gambar 2D menjadi solid 3D di AutoCAD: extrude, presspull dan revolve profil tertutup, gabung dan kurangkan. Solid 3D gratis, masih parsial."
+type: howTo
+sourceHash: "0bd5e23c7dfd"
+---
+
+Di AutoCAD, sebuah solid biasanya berawal dari gambar 2D: profil tertutup, digambar seperti denah mana pun, lalu di-extrude setinggi tertentu atau diputar mengelilingi sebuah sumbu, dan digabungkan dengan solid lain atau dipotong olehnya. Solid 3D MellowCAD dibuat dengan cara yang sama, dengan perintah yang sama. Fiturnya masih parsial: loft hanya menghubungkan penampang yang sejenis, dan belum ada mesh maupun rendering. Setiap bagian menampilkan sesi yang digambar oleh mesin MellowCAD, dengan riwayat perintahnya sebagaimana Anda mengetiknya.
+
+## Gambar profil tertutup [#profile]
+
+Solid memerlukan profil tertutup: polyline tertutup, persegi panjang, lingkaran atau region. Garis-garis yang bersambung ujung ke ujung tetap merupakan objek terpisah: <Command id="JOIN" /> menjadikannya satu polyline, atau <Command id="REGION" /> menjadikannya sebuah region. Gambar profil pada tampak denah, tempat titik-titiknya paling mudah diketik.
+
+## Extrude profil [#extrude]
+
+<Command id="EXTRUDE" /> (ekstrusi): pilih profil, tekan Enter dan ketik tingginya. Dilihat dari atas, solid tampak persis seperti profilnya: putar pandangan dengan <Command id="VIEW" /> atau ViewCube untuk melihatnya, dan pilih cara menampilkannya dengan <Command id="VSCURRENT" /> (gaya visual).
+
+<Session name="solidExtrude" caption="Profil L sebagai satu polyline tertutup, di-extrude 30, dilihat dari tenggara." />
+
+## Tekan dan tarik sebuah area [#presspull]
+
+<Command id="PRESSPULL" /> tidak memerlukan profil: klik di dalam area tertutup mana pun, bahkan yang dibatasi garis-garis terpisah, lalu ketik tingginya. Jika diklik pada sisi sebuah solid, perintah ini menekan atau menarik sisi tersebut.
+
+<Session name="presspull" caption="Area tertutup yang ditekan dan ditarik dari dalam: menjadi solid." />
+
+## Revolve profil [#revolve]
+
+<Command id="REVOLVE" /> memutar profil mengelilingi sebuah sumbu: pilih profil, tentukan sumbunya dengan dua titik, sebuah objek atau sumbu X, Y atau Z, lalu sudutnya, satu putaran penuh secara default.
+
+<Session name="revolve" caption="Setengah penampang yang di-revolve mengelilingi sumbu Y." />
+
+## Gabungkan dan kurangkan solid [#booleans]
+
+<Command id="UNION" /> menggabungkan beberapa solid menjadi satu, <Command id="SUBTRACT" /> mengurangkan satu atau beberapa solid dari solid lain, dan <Command id="INTERSECT" /> menyisakan bagian yang sama-sama dimiliki. Lubang adalah tabung yang dikurangkan dari solid yang ditembusnya.
+
+<Session name="subtract" caption="Tabung yang dikurangkan dari kotak: lubang yang menembusnya." />
+
+## Selanjutnya [#next]
+
+- [Latihan](/docs/exercises) 3D: [pelat dudukan](/docs/exercises/mounting-plate) yang dibuat dari region dan satu ekstrusi, [puli](/docs/exercises/pulley) yang di-revolve dari penampangnya dan [blok bantalan](/docs/exercises/bearing-block) yang digabungkan lalu dilubangi.
+- <Command id="3DORBIT" /> memutar pandangan dengan mouse, dan <Command id="VSCURRENT" /> memberi bayangan pada sisi-sisinya.

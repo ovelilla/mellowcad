@@ -1,0 +1,78 @@
+---
+title: "Perintah EXTEND di AutoCAD"
+metaTitle: "Cara EXTEND di AutoCAD (EX): fungsi dan opsi"
+description: "Cara kerja perintah EXTEND (EX), prompt demi prompt: mode Quick dan Standard, tepi batas, Fence, Crossing, Edge, dan Shift untuk trim. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah EXTEND di AutoCAD?","answer":"EX, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _EXTEND di AutoCAD bahasa apa pun."},{"question":"Kenapa EXTEND mengatakan tidak ada tepi?","answer":"Karena tidak ada objek yang melintang di lintasan yang akan diikuti ujung itu. Garis memunculkan “No edge in that direction.” jika ujung lainnya akan mencapai tepi, dan garis atau busur memunculkan “Path does not intersect with the bounding edge.” dalam hal lain; polyline atau spline memunculkan “Object does not intersect an edge.”. Pilih lebih dekat ke ujung lainnya, atau dalam mode Standard pilih Edge dan Extend agar batas yang tidak mencapai lintasannya dihitung seolah-olah diteruskan. Lingkaran, polyline tertutup, elips utuh, teks, atau arsiran sama sekali tidak dapat diperpanjang: “Cannot EXTEND this object.”"},{"question":"Cara extend beberapa garis sekaligus?","answer":"Klik di tempat kosong lalu pilih titik kedua: setiap objek yang dilintasi garis fence itu diperpanjang dari ujung yang lebih dekat, dalam satu langkah. Atau pilih Crossing dan buat jendela di atas ujung-ujung yang akan diperpanjang."},{"question":"Cara trim dengan EXTEND?","answer":"Tahan Shift saat memilih: bagian itu di-trim sampai perpotongan terdekat, seperti yang dilakukan TRIM, dan objek yang tidak dilintasi apa pun dihapus. Pilihan berikutnya tanpa Shift kembali memperpanjang."}]
+---
+
+EXTEND (memperpanjang) memperpanjang objek sampai bertemu objek lain: Anda memilihnya di dekat ujung yang harus diperpanjang, dan ujung itu terus memanjang sampai tepi terdekat di lintasannya. Perintah ini memperpanjang garis, busur, busur elips, polyline terbuka (sepanjang segmen ujungnya, lurus atau mengikuti busurnya), polyline 3D, dan spline terbuka. Perintah dimulai dalam mode Quick, seperti di AutoCAD: setiap objek menjadi batas. Menahan Shift saat memilih justru melakukan trim, seperti [`TRIM`](/docs/commands/trim). Setiap pemilihan adalah satu langkah yang dibatalkan oleh Batalkan; Enter mengakhiri perintah.
+
+- **Perintah:** `EXTEND`
+- **Singkatan:** `EX`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `EX` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="extend" caption="Dua garis diperpanjang sampai garis yang melintang di lintasannya: masing-masing dipilih sekali di dekat ujung yang diperpanjang, dalam mode Quick." />
+
+## Opsi [#options]
+
+### `Boundary edges` (`B`) [#boundary]
+
+Menentukan objek mana yang menjadi batas: pilih objeknya, atau tekan Enter untuk memakai semua objek. Sejak itu hanya objek tersebut yang menjadi batas, apa pun modenya, sampai perintah selesai.
+
+### `Fence` (`F`) [#fence]
+
+Meminta titik-titik sebuah garis, sebanyak yang Anda mau sampai Enter: setiap objek yang dilintasinya diperpanjang dari ujung yang lebih dekat dengan tempat garis fence melintasinya, dalam satu langkah. Mode Standard mencantumkannya; mode Quick juga menerimanya.
+
+### `Crossing` (`C`) [#crossing]
+
+Meminta dua sudut sebuah jendela: setiap objek yang dilintasi garis tepinya diperpanjang, dalam satu langkah.
+
+### `mOde` (`O`) [#mode]
+
+Beralih antara `Quick` dan `Standard`. Dalam mode Standard, EXTEND lebih dulu meminta tepi batas (Enter memakai semuanya) dan mencantumkan Fence dan Edge. Mode ini berlaku untuk EXTEND dan TRIM sekaligus, dan bertahan selama sesi.
+
+### `Edge` (`E`) [#edge]
+
+Hanya mode Standard. Dengan `Extend`, objek juga berhenti di tempat batas akan berada jika batas itu diteruskan — garis ke dua arah, busur mengelilingi lingkarannya — sehingga garis dapat diperpanjang sampai garis yang tidak mencapai lintasannya; `No extend` adalah default-nya.
+
+### `Undo` (`U`) [#undo]
+
+Dicantumkan setelah prompt mendapat jawaban — pilihan, garis fence, jendela: membatalkan perpanjangan terakhir, dan jika tidak ada lagi yang dapat dibatalkan, perintah menyebutkannya.
+
+## Yang belum bisa dilakukan [#missing]
+
+Project: opsi proyeksi AutoCAD (None, Ucs, View) tidak tersedia, dan semuanya dihitung dengan proyeksi pada bidang XY UCS, yang merupakan default AutoCAD, Ucs. Garis fence belum dapat diseret dengan kursor, hanya dipilih titik demi titik. Mode dan pilihan Edge bertahan selama sesi, sedangkan AutoCAD menyimpannya dari satu sesi ke sesi berikutnya. Objek yang membentuk sudut terhadap UCS, kecuali spline, tidak menjadi batas dan tidak diperpanjang, dan polyline yang dihaluskan dengan `Fit` pada [`PEDIT`](/docs/commands/pedit) ditolak, sedangkan AutoCAD memperpanjang busur terakhirnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#trim--extend--es-recorta--rr--alarga--al--pt-br-aparar--ap--estender--est--fr-ajuster--aj--prolonger--pr--prolonge--it-taglia--ta--estendi--es--de-stutzen--su--dehnen--de--ru-обрезать--обр--удлинить--у--pl-utnij--ut--wydłuż--wyd--cs-ořež--or--prodluž--pd--hu-metsz--me--elér--el)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah EXTEND di AutoCAD?
+
+`EX`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_EXTEND` di AutoCAD bahasa apa pun.
+
+### Kenapa EXTEND mengatakan tidak ada tepi?
+
+Karena tidak ada objek yang melintang di lintasan yang akan diikuti ujung itu. Garis memunculkan `No edge in that direction.` jika ujung lainnya akan mencapai tepi, dan garis atau busur memunculkan `Path does not intersect with the bounding edge.` dalam hal lain; polyline atau spline memunculkan `Object does not intersect an edge.`. Pilih lebih dekat ke ujung lainnya, atau dalam mode Standard pilih `Edge` dan `Extend` agar batas yang tidak mencapai lintasannya dihitung seolah-olah diteruskan. Lingkaran, polyline tertutup, elips utuh, teks, atau arsiran sama sekali tidak dapat diperpanjang: `Cannot EXTEND this object.`
+
+### Cara extend beberapa garis sekaligus?
+
+Klik di tempat kosong lalu pilih titik kedua: setiap objek yang dilintasi garis fence itu diperpanjang dari ujung yang lebih dekat, dalam satu langkah. Atau pilih `Crossing` dan buat jendela di atas ujung-ujung yang akan diperpanjang.
+
+### Cara trim dengan EXTEND?
+
+Tahan Shift saat memilih: bagian itu di-trim sampai perpotongan terdekat, seperti yang dilakukan [`TRIM`](/docs/commands/trim), dan objek yang tidak dilintasi apa pun dihapus. Pilihan berikutnya tanpa Shift kembali memperpanjang.
+
+## Perintah terkait [#related]
+
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)
+- [Perintah OFFSET di AutoCAD](/docs/commands/offset)
+- [Perintah FILLET di AutoCAD](/docs/commands/fillet)
+- [Perintah JOIN di AutoCAD](/docs/commands/join)

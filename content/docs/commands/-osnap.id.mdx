@@ -1,0 +1,122 @@
+---
+title: "Perintah -OSNAP di AutoCAD"
+metaTitle: "Osnap AutoCAD: perintah -OSNAP (-OS) dan F3"
+description: "Snap objek di AutoCAD: -OSNAP (-OS) mengatur mode yang berjalan, F3 menyalakan dan mematikannya, END, MID atau Shift + klik kanan untuk satu titik. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa itu perintah OSNAP di AutoCAD?","answer":"Di AutoCAD, OSNAP (OS) membuka kotak dialog Drafting Settings pada tab Object Snap, untuk memilih snap yang berjalan. MellowCAD tidak memiliki kotak dialog tersebut: ketik -OSNAP atau -OS dan daftar mode, atau centang mode di menu tombol Snap objek di bilah status."},{"question":"Apa shortcut untuk snap objek?","answer":"F3 menyalakan dan mematikan snap objek, seperti di AutoCAD; tombol Snap objek di bilah status melakukan hal yang sama. Shift + klik kanan di prompt titik membuka menu snap satu titik."},{"question":"Kenapa osnap tidak berfungsi?","answer":"Mungkin F3 telah mematikannya: tombolnya di bilah status menunjukkan hal itu. Atau mode tersebut tidak berjalan: atur dengan -OSNAP atau menu tombol itu. Kursor harus berada dalam jarak sekitar 10 piksel dari titik, dan untuk titik pusat, di atas lingkaran atau busurnya sendiri. Snap hanya bekerja saat sebuah perintah meminta titik."},{"question":"Cara snap ke sebuah titik hanya sekali?","answer":"Di prompt titik, ketik huruf kapital modenya, seperti END atau TAN, atau pilih dari menu Shift + klik kanan. Snap itu hanya berlaku untuk titik tersebut, baik mode itu berjalan maupun tidak."},{"question":"Apakah pengaturan snap objek tersimpan?","answer":"Sampai halaman dimuat ulang; setelah itu kembali ke Titik ujung, Titik pusat, Perpotongan dan Perpanjangan. AutoCAD juga tidak menyimpannya di dalam gambar."}]
+---
+
+Snap objek menempatkan klik tepat pada sebuah titik objek: ujung, titik tengah, titik pusat. Saat snap objek menyala, kursor di dekat titik seperti itu menampilkan penandanya, berwarna hijau, dan namanya dalam keterangan alat; klik lalu jatuh pada titik itu, bukan di tempat kursor berada. Snap yang berjalan (running) adalah mode yang bekerja di setiap prompt titik: awalnya Titik ujung, Titik pusat, Perpotongan dan Perpanjangan, seperti di AutoCAD. F3 menyalakan dan mematikan snap objek, dengan menulis `<Osnap on>` atau `<Osnap off>`, begitu pula tombol Snap objek di bilah status, yang menunya memiliki kotak centang untuk setiap mode. Jika ada beberapa snap di bawah kursor, yang terdekat yang dipakai, dan Tab berganti ke snap lainnya. Ortho, Polar dan mode snap tidak pernah membelokkan titik yang sudah di-snap.
+
+-OSNAP mengatur snap yang berjalan dari baris perintah. Perintah ini menampilkan mode yang sedang berjalan, lalu meminta daftar mode: masing-masing dengan huruf kapitalnya, dipisahkan koma, seperti `END,MID,CEN`, atau `_END,_MID` di AutoCAD bahasa apa pun. Daftar itu menggantikan set yang berjalan dan menyalakan snap objek; `NONe`, `OFF` atau Enter saja mengosongkannya. Mode yang tidak dikenal mendapat `Invalid object snap modes.`, dan pertanyaan yang sama lagi. Jika diketik dengan apostrof, `'-OSNAP`, perintah ini bekerja di dalam perintah lain. Snap yang berjalan bertahan sampai halaman dimuat ulang, lalu kembali ke empat mode AutoCAD: seperti di AutoCAD, gambar tidak menyimpannya.
+
+Untuk satu titik saja, timpa snap tersebut: ketik huruf kapital sebuah mode di prompt titik, `MID` atau `_MID`, atau tahan Shift dan klik kanan untuk memilihnya dari menu. Hanya snap itu yang dicari, apa pun yang berjalan, dan hanya untuk titik itu; jika tidak menemukan apa-apa, titik ditolak dan diminta lagi. Diketik dengan huruf kapitalnya, `NONe` mematikan snap untuk satu titik. Menu yang sama menawarkan `FROM`: sebuah titik dasar, lalu jarak dari titik itu, sehingga `@10,0` berarti 10 di sebelah kanannya.
+
+- **Perintah:** `-OSNAP`
+- **Singkatan:** `-OS`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `-OS` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="-osnap" caption="-OSNAP menjadikan Titik tengah dan Titik pusat sebagai snap yang berjalan; lalu LINE ditarik dari titik tengah sebuah sisi ke titik pusat lingkaran, dan sisi atas menampilkan penanda Titik tengah." />
+
+## Opsi [#options]
+
+### `ENDpoint` (`END`) [#endpoint]
+
+Ujung terdekat dari garis, busur, segmen polyline, busur elips atau spline: sudut-sudut persegi panjang, titik-titik sudut poligon. Penandanya persegi.
+
+### `MIDpoint` (`MID`) [#midpoint]
+
+Titik di tengah panjang garis, busur, segmen polyline, busur elips atau spline. Segitiga.
+
+### `CENter` (`CEN`) [#center]
+
+Titik pusat lingkaran, busur atau busur polyline. Arahkan kursor ke kurvanya sendiri: di titik pusat tidak ada apa pun yang bisa ditangkap. Lingkaran.
+
+### `NODe` (`NOD`) [#node]
+
+Objek titik, yang dibuat oleh `POINT`, [`DIVIDE`](/docs/commands/divide) dan [`MEASURE`](/docs/commands/measure), apa pun bentuk yang diberikan [`PTYPE`](/docs/commands/ptype). Awalnya tidak termasuk snap yang berjalan. Lingkaran dengan tanda silang.
+
+### `QUAdrant` (`QUA`) [#quadrant]
+
+Titik-titik lingkaran atau busur pada 0°, 90°, 180° dan 270°, sepanjang sumbu X dan Y UCS, serta ujung-ujung sumbu elips. Belah ketupat.
+
+### `INTersection` (`INT`) [#intersection]
+
+Tempat dua objek berpotongan, atau tempat lintasan pelacakan polar memotong sebuah objek. Tanda silang.
+
+### `EXTension` (`EXT`) [#extension]
+
+Melewati ujung garis, busur atau segmen lurus polyline: arahkan kursor ke ujungnya, lalu gerakkan menjauh sepanjang garis objek itu. Lintasan putus-putus tampil dari ujung tersebut, dan jarak yang diketik diukur sepanjang lintasan itu. Tanda tambah.
+
+### `INSertion` (`INS`) [#insertion]
+
+Titik tempat teks, definisi atribut atau referensi blok ditempatkan.
+
+### `PERpendicular` (`PER`) [#perpendicular]
+
+Kaki garis tegak lurus dari titik terakhir ke garis, juga di luar ujungnya, ke lingkaran, busur atau segmen polyline. Di titik pertama [`LINE`](/docs/commands/line), snap ini menunggu titik berikutnya: garis keluar dari objek dengan tegak lurus. Sudut siku-siku.
+
+### `TANgent` (`TAN`) [#tangent]
+
+Titik pada lingkaran atau busur tempat garis dari titik terakhir menyinggungnya. Di titik pertama [`LINE`](/docs/commands/line), snap ini menunggu titik berikutnya: garis keluar dari kurva dengan menyinggungnya. Lingkaran dengan garis.
+
+### `NEArest` (`NEA`) [#nearest]
+
+Titik objek yang paling dekat dengan kursor. Jam pasir.
+
+### `APPint` (`APP`) [#apparent]
+
+Perpotongan semu: tempat dua objek berpotongan dalam tampilan, meskipun berada pada ketinggian yang berbeda; di tempat keduanya benar-benar bertemu, itulah perpotongannya.
+
+### `PARallel` (`PAR`) [#parallel]
+
+Tahan kursor di atas sebuah garis sejenak, lalu gerakkan searah garis itu dari titik terakhir: lintasan yang sejajar dengan garis tersebut menahan titik berikutnya.
+
+### `NONe` (`NON`) [#none]
+
+Tanpa snap yang berjalan: snap objek tidak menemukan apa pun sampai sebuah mode diatur lagi.
+
+### `OFF` [#off]
+
+Sama dengan `NONe`: set yang berjalan dikosongkan.
+
+## Yang belum bisa dilakukan [#missing]
+
+Kotak dialog Drafting Settings yang dibuka OSNAP dan OS di AutoCAD: di sini keduanya perintah yang tidak dikenal, dan menu di bilah status yang mengatur mode. Geometric Center, sebagai mode maupun di menu. Node pada titik definisi dimensi dan titik asal teksnya: di sini hanya menemukan objek titik. Mid Between 2 Points, titik lacak sementara dan tombol yang ditahan untuk snap satu titik (Shift + A, Shift + Q…). Perpotongan, Tegak lurus dan Titik singgung pada elips, Tegak lurus dan Titik singgung pada spline, dan Perpanjangan dari ujung busur polyline, atau dengan jarak dan sudutnya di keterangan alat. Tegak lurus atau Titik singgung yang menunggu titik lainnya di awal perintah selain [`LINE`](/docs/commands/line) dan [`CIRCLE`](/docs/commands/circle). Pengaturan aperture dan penanda, APERTURE dan AUTOSNAP.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/drafting-aids.md#-osnap---os--es--refent---ref--pt-br--osnap---os--fr--accrobj---ac--it--osnap---os--de--ofang---of--ru--привязка---при--pl--obiekt---o--cs--uchop---uc--hu--traszter---tr)
+
+## Pertanyaan [#questions]
+
+### Apa itu perintah OSNAP di AutoCAD?
+
+Di AutoCAD, OSNAP (`OS`) membuka kotak dialog Drafting Settings pada tab Object Snap, untuk memilih snap yang berjalan. MellowCAD tidak memiliki kotak dialog tersebut: ketik `-OSNAP` atau `-OS` dan daftar mode, atau centang mode di menu tombol Snap objek di bilah status.
+
+### Apa shortcut untuk snap objek?
+
+F3 menyalakan dan mematikan snap objek, seperti di AutoCAD; tombol Snap objek di bilah status melakukan hal yang sama. Shift + klik kanan di prompt titik membuka menu snap satu titik.
+
+### Kenapa osnap tidak berfungsi?
+
+Mungkin F3 telah mematikannya: tombolnya di bilah status menunjukkan hal itu. Atau mode tersebut tidak berjalan: atur dengan `-OSNAP` atau menu tombol itu. Kursor harus berada dalam jarak sekitar 10 piksel dari titik, dan untuk titik pusat, di atas lingkaran atau busurnya sendiri. Snap hanya bekerja saat sebuah perintah meminta titik.
+
+### Cara snap ke sebuah titik hanya sekali?
+
+Di prompt titik, ketik huruf kapital modenya, seperti `END` atau `TAN`, atau pilih dari menu Shift + klik kanan. Snap itu hanya berlaku untuk titik tersebut, baik mode itu berjalan maupun tidak.
+
+### Apakah pengaturan snap objek tersimpan?
+
+Sampai halaman dimuat ulang; setelah itu kembali ke Titik ujung, Titik pusat, Perpotongan dan Perpanjangan. AutoCAD juga tidak menyimpannya di dalam gambar.
+
+## Perintah terkait [#related]
+
+- [Perintah SNAP di AutoCAD](/docs/commands/snap)
+- [FROM](/docs/commands#from): Pilih titik yang berjarak dari titik dasar
+- [Perintah LINE di AutoCAD](/docs/commands/line)
+- [Perintah ID di AutoCAD](/docs/commands/id)

@@ -1,0 +1,78 @@
+---
+title: "Perintah OFFSET di AutoCAD"
+metaTitle: "Cara OFFSET di AutoCAD (O): fungsi dan opsi"
+description: "Cara kerja OFFSET (O) di AutoCAD, prompt demi prompt: jarak atau Through, Erase dan Layer, satu objek dan satu sisi setiap kali. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah OFFSET di AutoCAD?","answer":"O, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _OFFSET di AutoCAD bahasa apa pun."},{"question":"Kenapa objek tidak bisa di-offset?","answer":"OFFSET meng-offset garis, busur, lingkaran, polyline 2D, elips dan spline. Perintah ini menolak teks, teks multibaris, referensi blok, dimensi dan arsiran dengan “Cannot offset that object.”, begitu pula jika jaraknya akan menyusutkan lingkaran, busur atau polyline hingga habis. Objek di layer terkunci tidak dapat diklik, dan polyline 3D dilewati."},{"question":"Cara offset garis yang sama beberapa kali?","answer":"Klik garisnya, lalu ketik huruf Multiple pada prompt sisi: setiap klik di sisi itu membuat satu salinan lagi, masing-masing satu jarak lebih jauh dari yang sebelumnya. Atau pertahankan default dan klik salinan terbaru setiap kali."},{"question":"Cara menaruh hasil offset di layer aktif?","answer":"Pilih Layer pada prompt pertama, lalu Current. Sejak itu setiap salinan ditempatkan di layer yang aktif, sampai Anda memilih Source lagi."}]
+---
+
+OFFSET (salin sejajar) menggambar salinan objek yang sejajar dengannya, pada jarak yang Anda ketik atau melalui titik yang Anda klik: garis menghasilkan garis sejajar, lingkaran atau busur menghasilkan yang sepusat, polyline menghasilkan garis luar di dalam atau di luarnya, elips atau spline menghasilkan spline yang mengikutinya. Seperti di AutoCAD, perintah ini menangani satu objek setiap kali: Anda memberikan jarak sekali, lalu mengklik objek dan sisi tempat salinannya, sebanyak yang Anda mau. Enter mengakhirinya.
+
+- **Perintah:** `OFFSET`
+- **Singkatan:** `O`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `O` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="offset" caption="Sebuah persegi panjang di-offset 6 ke dalam dan sebuah lingkaran di-offset 6 ke luar, masing-masing diklik, lalu sisinya." />
+
+## Opsi [#options]
+
+### `Through` (`T`) [#through]
+
+Alih-alih jarak, setiap salinan melalui titik yang Anda klik atau ketik. Ini default prompt pertama, jadi Enter di sana memilihnya sampai sebuah jarak diberikan; sejak itu Enter mengulang jarak terakhir, di gambar itu.
+
+### `Erase` (`E`) [#erase]
+
+Menanyakan apakah setiap objek sumber dihapus setelah di-offset, `Yes` atau `No` (default). Dengan `Yes`, salinan menggantikan objeknya. Pilihan ini dipertahankan selama sesi, dan OFFSET berikutnya menyebutkannya di baris pertamanya.
+
+### `Layer` (`L`) [#layer]
+
+Menanyakan ke mana salinan ditempatkan: di layer `Current`, atau di layer objek `Source` (default). Juga dipertahankan selama sesi.
+
+### `Exit` (`E`) [#exit]
+
+Mengakhiri perintah, seperti Enter pada prompt objek.
+
+### `Multiple` (`M`) [#multiple]
+
+Pada prompt sisi: terus meng-offset objek yang sama tanpa mengkliknya lagi, setiap salinan sejauh satu jarak lagi dari yang sebelumnya, sampai Enter atau `Exit`.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan salinan terakhir, dari objek mana pun asalnya, dan meminta objek lagi. Jika tidak ada lagi salinan yang bisa dibatalkan, perintah ini menyatakannya.
+
+## Yang belum bisa dilakukan [#missing]
+
+OFFSETGAPTYPE 1 dan 2: sudut polyline yang di-offset selalu ditutup seperti dengan 0, segmen-segmennya diperpanjang hingga bertemu. Hasil offset spline atau elips berada dalam toleransi AutoCAD, tetapi knot-nya jatuh di tempat MellowCAD menaruhnya, bukan di tempat AutoCAD. Through pada spline menampilkan X dan Y di keterangan alatnya, bukan jaraknya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#offset--o--es-desfase--df--eq--pt-br-deslocamento--fr-decaler--dc--it-offset--of--de-versetz--vs--ru-подобие--под--pl-odsuń--od--cs-ekvid--e--hu-párh--p)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah OFFSET di AutoCAD?
+
+`O`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_OFFSET` di AutoCAD bahasa apa pun.
+
+### Kenapa objek tidak bisa di-offset?
+
+OFFSET meng-offset garis, busur, lingkaran, polyline 2D, elips dan spline. Perintah ini menolak teks, teks multibaris, referensi blok, dimensi dan arsiran dengan `Cannot offset that object.`, begitu pula jika jaraknya akan menyusutkan lingkaran, busur atau polyline hingga habis. Objek di layer terkunci tidak dapat diklik, dan polyline 3D dilewati.
+
+### Cara offset garis yang sama beberapa kali?
+
+Klik garisnya, lalu ketik huruf `Multiple` pada prompt sisi: setiap klik di sisi itu membuat satu salinan lagi, masing-masing satu jarak lebih jauh dari yang sebelumnya. Atau pertahankan default dan klik salinan terbaru setiap kali.
+
+### Cara menaruh hasil offset di layer aktif?
+
+Pilih `Layer` pada prompt pertama, lalu `Current`. Sejak itu setiap salinan ditempatkan di layer yang aktif, sampai Anda memilih `Source` lagi.
+
+## Perintah terkait [#related]
+
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)
+- [Perintah EXTEND di AutoCAD](/docs/commands/extend)
+- [Perintah FILLET di AutoCAD](/docs/commands/fillet)
+- [Perintah COPY di AutoCAD](/docs/commands/copy)

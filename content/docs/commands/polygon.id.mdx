@@ -1,0 +1,66 @@
+---
+title: "Perintah POLYGON di AutoCAD"
+metaTitle: "Cara POLYGON di AutoCAD (POL): segi banyak"
+description: "Perintah POLYGON (POL) menggambar poligon beraturan, prompt demi prompt: jumlah sisi, titik pusat, Inscribed atau Circumscribed, atau Edge. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah POLYGON di AutoCAD?","answer":"POL, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _POLYGON di AutoCAD bahasa apa pun."},{"question":"Cara membuat segi enam di AutoCAD?","answer":"Jalankan POLYGON, ketik 6 untuk jumlah sisi, berikan titik pusat, pilih Inscribed atau Circumscribed, lalu ketik jari-jarinya. Jarak antara dua sisi yang berhadapan pada segi enam circumscribed adalah dua kali jari-jari yang Anda ketik."},{"question":"Apa perbedaan inscribed dan circumscribed?","answer":"Dengan Inscribed, sudut-sudut poligon menyentuh lingkaran, sehingga poligon muat di dalamnya. Dengan Circumscribed, sisi-sisinya menyinggung lingkaran, sehingga lingkaran muat di dalam poligon. Dengan jari-jari yang sama, poligon circumscribed lebih besar."},{"question":"Cara membuat poligon dengan panjang sisi tertentu di AutoCAD?","answer":"Pilih Edge dan berikan kedua ujung satu sisi: 0,0, lalu panjangnya diketik relatif terhadap titik itu, misalnya 40,0. Sisi-sisi lainnya menyusul, berlawanan arah jarum jam."}]
+---
+
+Perintah POLYGON menggambar poligon beraturan, semua sisi dan sudutnya sama, sebagai satu polyline tertutup. Perintah ini menanyakan jumlah sisi, dari 3 sampai 1024, lalu titik pusat dan apakah poligon berada di dalam lingkaran (inscribed) atau di luarnya (circumscribed), lalu jari-jari lingkaran itu. Atau poligon dibangun di atas salah satu sisinya dengan Edge. Jumlah sisi dan pilihan Inscribed atau Circumscribed menjadi default POLYGON berikutnya, dalam gambar itu. Jari-jari yang diketik sebagai angka menggambar sisi bawah mendatar; jari-jari yang diberikan sebagai titik, diklik atau diketik, menentukan ukuran sekaligus putaran poligon. Selama Anda memberikan jari-jari, poligon mengikuti kursor, dengan garis putus-putus berwarna kuning jingga dari titik pusat.
+
+- **Perintah:** `POLYGON`
+- **Singkatan:** `POL`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `POL` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="polygon" caption="Dua lingkaran berjari-jari 30, segi enam di dalam yang satu dan di luar yang lain, dan segi lima dari Edge-nya." />
+
+## Opsi [#options]
+
+### `Edge` (`E`) [#edge]
+
+Sebagai ganti titik pusat: berikan kedua ujung satu sisi, dan poligon dibangun dari sisi itu berlawanan arah jarum jam.
+
+### `Inscribed in circle` (`I`) [#inscribed]
+
+Verteks berada pada lingkaran: jari-jari diukur dari titik pusat ke sebuah verteks. Ini default-nya.
+
+### `Circumscribed about circle` (`C`) [#circumscribed]
+
+Sisi-sisinya menyinggung lingkaran di titik tengahnya: jari-jari diukur dari titik pusat ke tengah sebuah sisi.
+
+## Yang belum bisa dilakukan [#missing]
+
+Snap yang diputar: jari-jari yang diketik sebagai angka selalu menggambar sisi bawah sejajar dengan UCS, sedangkan AutoCAD memutarnya sebesar sudut snap, SNAPANG.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#polygon--pol--es-poligono--pg--pt-br-poligono--pol--fr-polygone--pg--it-poligono--pg--de-polygon--pg--ru-мн-угол--мн--pl-wielobok--wbo--cs-polygon--pol--hu-poligon--pol)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah POLYGON di AutoCAD?
+
+`POL`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_POLYGON` di AutoCAD bahasa apa pun.
+
+### Cara membuat segi enam di AutoCAD?
+
+Jalankan POLYGON, ketik `6` untuk jumlah sisi, berikan titik pusat, pilih `Inscribed` atau `Circumscribed`, lalu ketik jari-jarinya. Jarak antara dua sisi yang berhadapan pada segi enam circumscribed adalah dua kali jari-jari yang Anda ketik.
+
+### Apa perbedaan inscribed dan circumscribed?
+
+Dengan `Inscribed`, sudut-sudut poligon menyentuh lingkaran, sehingga poligon muat di dalamnya. Dengan `Circumscribed`, sisi-sisinya menyinggung lingkaran, sehingga lingkaran muat di dalam poligon. Dengan jari-jari yang sama, poligon circumscribed lebih besar.
+
+### Cara membuat poligon dengan panjang sisi tertentu di AutoCAD?
+
+Pilih `Edge` dan berikan kedua ujung satu sisi: `0,0`, lalu panjangnya diketik relatif terhadap titik itu, misalnya `40,0`. Sisi-sisi lainnya menyusul, berlawanan arah jarum jam.
+
+## Perintah terkait [#related]
+
+- [Perintah RECTANG di AutoCAD](/docs/commands/rectang)
+- [Perintah CIRCLE di AutoCAD](/docs/commands/circle)
+- [Perintah PLINE di AutoCAD](/docs/commands/pline)
+- [Perintah EXPLODE di AutoCAD](/docs/commands/explode)

@@ -1,0 +1,82 @@
+---
+title: "Perintah AREA di AutoCAD"
+metaTitle: "Cara menghitung luas di AutoCAD: perintah AREA"
+description: "Cara kerja AREA (AA) di AutoCAD: luas dan keliling dari titik yang Anda pilih atau dari sebuah objek, dan total berjalan dengan Add dan Subtract. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah AREA di AutoCAD?","answer":"AA, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _AREA di AutoCAD bahasa apa pun."},{"question":"Cara menghitung luas polyline atau arsir?","answer":"Jalankan AREA, tekan Enter untuk memilih Object, lalu pilih polyline tertutup atau arsirnya: luas dan kelilingnya ditulis di baris perintah. Luas arsir tidak menghitung pulau-pulau (island) di dalamnya."},{"question":"Cara mengurangi luas di AutoCAD?","answer":"Pilih Add lalu Object, pilih bentuk luar dan tekan Enter; kemudian pilih Subtract, Object, dan pilih setiap lubang. AREA menulis sisa total setelah setiap lubang; Enter dua kali mengakhirinya."},{"question":"Cara mendapatkan luas dalam meter persegi?","answer":"AREA menulis satuan gambar persegi. Jika Anda menggambar dalam milimeter, bagi dengan 1.000.000: 6.000.000 adalah 6 m². Dalam sentimeter, bagi dengan 10.000."},{"question":"Kenapa AREA mengatakan objek tidak memiliki luas?","answer":"Hanya bentuk dan kurva tertutup yang memilikinya: garis, busur tunggal, teks dan dimensi tidak. Pilih polyline tertutup, lingkaran atau arsir, atau sambungkan dulu garis-garisnya menjadi polyline dengan JOIN; atau buat garis luar bentuk itu melalui sudut-sudutnya."}]
+---
+
+AREA mengukur luas dan keliling bentuk tertutup, baik yang Anda buat garis luarnya melalui sudut-sudutnya maupun objek yang Anda pilih. Berikan sudut pertama, lalu sudut-sudut berikutnya: mulai dari yang kedua, bentuk yang ditutup melalui kursor terisi warna hijau transparan, seperti AutoCAD mengarsirnya. Enter atau `Total` menulis `Area = …, Perimeter = …` di baris perintah dan selesai; Enter sebelum sudut ketiga ditolak. Dengan Add area dan Subtract area, perintah ini menyimpan total berjalan dari beberapa bentuk. Angka ditulis dengan presisi gambar, dan luas terakhir yang diukur bisa dibaca kembali dengan mengetik `'AREA`.
+
+- **Perintah:** `AREA`
+- **Singkatan:** `AA`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `AA` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="area" caption="Pelat 100 kali 60 dengan lubang berjari-jari 18: AREA menambahkan luas pelat, mengurangkan luas lubang, dan menulis sisa totalnya." />
+
+## Opsi [#options]
+
+### `Object` (`O`) [#object]
+
+Default prompt pertama, sehingga Enter memilihnya: pilih lingkaran, elips, polyline atau spline tertutup, arsir atau region, dan AREA menulis luasnya beserta kelilingnya, atau keliling lingkaran. Polyline, spline atau busur elips yang terbuka ditutup dengan garis lurus dari ujung ke ujung, dan AREA menulis panjangnya. Garis atau teks tidak memiliki luas: `Selected object does not have an area`, dan perintah ini bertanya lagi.
+
+### `Add area` (`A`) [#add]
+
+Memulai total berjalan: setiap luas yang diukur setelahnya, melalui sudut-sudut atau dengan `Object`, ditambahkan, dan AREA menulis luas itu dan totalnya. Enter mengakhiri pemilihan objek atau sudut dan bertanya lagi, sampai Enter di prompt pertama mengakhirinya.
+
+### `Subtract area` (`S`) [#subtract]
+
+Sama, tetapi setiap luas dikurangkan dari total: pelatnya, lalu lubang-lubangnya.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan sudut terakhir yang diberikan.
+
+### `Total` (`T`) [#total]
+
+Menulis luas dan keliling dari sudut-sudut yang diberikan, lalu selesai.
+
+## Yang belum bisa dilakukan [#missing]
+
+MEASUREGEOM, alat Measure di ribbon, dengan Radius, Angle, Volume dan Quick: di sini tombol Jarak dan Luas di ribbon menjalankan DIST dan AREA. Opsi Arc dan Length di titik berikutnya pada AREA. Sudut-sudut di luar bidang UCS aktif diukur dalam denah, sedangkan AutoCAD mengukurnya dalam 3D, dan pesan AutoCAD `Object not parallel with UCS.` untuk objek yang miring terhadap UCS tidak ditampilkan.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#dist--es-dist--di--area--aa--pt-br-dist--di--fr-dist--di--it-dist--di--de-abstand--ab--ru-дист--ди--pl-odleg--odl--cs-vzd--vz--hu-távs--tá)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah AREA di AutoCAD?
+
+`AA`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_AREA` di AutoCAD bahasa apa pun.
+
+### Cara menghitung luas polyline atau arsir?
+
+Jalankan AREA, tekan Enter untuk memilih `Object`, lalu pilih polyline tertutup atau arsirnya: luas dan kelilingnya ditulis di baris perintah. Luas arsir tidak menghitung pulau-pulau (island) di dalamnya.
+
+### Cara mengurangi luas di AutoCAD?
+
+Pilih `Add` lalu `Object`, pilih bentuk luar dan tekan Enter; kemudian pilih `Subtract`, `Object`, dan pilih setiap lubang. AREA menulis sisa total setelah setiap lubang; Enter dua kali mengakhirinya.
+
+### Cara mendapatkan luas dalam meter persegi?
+
+AREA menulis satuan gambar persegi. Jika Anda menggambar dalam milimeter, bagi dengan 1.000.000: 6.000.000 adalah 6 m². Dalam sentimeter, bagi dengan 10.000.
+
+### Kenapa AREA mengatakan objek tidak memiliki luas?
+
+Hanya bentuk dan kurva tertutup yang memilikinya: garis, busur tunggal, teks dan dimensi tidak. Pilih polyline tertutup, lingkaran atau arsir, atau sambungkan dulu garis-garisnya menjadi polyline dengan [`JOIN`](/docs/commands/join); atau buat garis luar bentuk itu melalui sudut-sudutnya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: sebidang tanah](/docs/exercises/plot-of-land)
+
+## Perintah terkait [#related]
+
+- [Perintah DIST di AutoCAD](/docs/commands/dist)
+- [Perintah LIST di AutoCAD](/docs/commands/list)
+- [Perintah HATCH di AutoCAD](/docs/commands/hatch)
+- [Perintah UNITS di AutoCAD](/docs/commands/units)

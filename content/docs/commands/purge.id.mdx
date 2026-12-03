@@ -1,0 +1,64 @@
+---
+title: "Perintah PURGE di AutoCAD"
+metaTitle: "Cara PURGE di AutoCAD (PU): blok tak terpakai"
+description: "Perintah PURGE (PU) menghapus blok dan jenis garis yang tidak dipakai, per nama atau sekaligus, dengan atau tanpa verifikasi, juga yang bersarang. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah PURGE di AutoCAD?","answer":"PU, lalu Enter atau Space. -PU adalah -PURGE, bentuk baris perintah, yang juga dijalankan PURGE di sini. _PURGE berfungsi di AutoCAD bahasa apa pun."},{"question":"Cara menghapus blok yang tidak terpakai di AutoCAD?","answer":"Ketik PU, pilih Blocks, tekan Enter untuk semua nama dan jawab No untuk menghapus semuanya tanpa ditanya satu per satu."},{"question":"Kenapa blok tidak bisa di-purge?","answer":"Karena blok itu dipakai: ada referensi dalam gambar yang menempatkannya, atau blok yang dipakai memuatnya, mungkin bersarang beberapa tingkat. Hapus referensinya, atau pecah blok yang memuatnya, dan PURGE dapat menghapusnya."},{"question":"Cara purge layer di AutoCAD?","answer":"Di AutoCAD, dengan jenis Layers dari PURGE. Belum ada di sini, karena PURGE hanya menghapus blok dan jenis garis; hapus layer yang kosong di Pengelola properti layer."}]
+---
+
+Perintah PURGE menghapus apa yang didefinisikan sebuah gambar tetapi tidak dipakai; di sini itu adalah blok dan jenis garis. PURGE di AutoCAD membuka kotak dialog Purge; MellowCAD tidak memilikinya, sehingga PURGE bertanya di baris perintah seperti `-PURGE`, seperti konsol AutoCAD. Perintah ini menampilkan pengaturan Nested items dan Orphaned data, keduanya mati, dan menanyakan jenis objek tak terpakai yang akan di-purge, dengan menawarkan `Blocks` dan `LTypes`; Enter di sana mengakhirinya.
+
+Sebuah blok dianggap dipakai selama ada referensi dalam gambar yang menempatkannya, atau definisi blok yang dipakai memuatnya, sedalam apa pun. Menghapus referensi terakhir sebuah blok membiarkan definisinya di dalam gambar, sehingga [`INSERT`](/docs/commands/insert) dapat menempatkannya lagi: PURGE-lah yang menghapusnya. Blok yang dimuat oleh blok yang dipertahankan tidak pernah dihapus, dan rangkaian blok yang hanya saling memuat terhapus dalam satu kali jalan. Jika tidak ada yang bisa dihapus, perintah ini menampilkan `No unreferenced blocks found.`. Setiap kali jalan adalah satu langkah yang dibatalkan oleh `U`.
+
+- **Perintah:** `PURGE`
+- **Singkatan:** `PU`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `PU` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="purge" caption="Dua blok, TAG yang dipasang pada dinding dan BOX yang satu-satunya referensinya telah dihapus: PURGE, semua nama, tanpa verifikasi, hanya menghapus BOX." />
+
+## Opsi [#options]
+
+### `Blocks` (`B`) [#blocks]
+
+Menanyakan nama yang akan di-purge, `*` untuk semua blok tak terpakai secara default, atau nama dengan wildcard, dipisahkan koma. Lalu menanyakan apakah setiap nama akan diverifikasi: `Yes`, default-nya, bertanya tentang setiap blok sebelum menghapusnya, `No` menghapus semuanya dan menampilkan setiap nama serta jumlahnya.
+
+### `LTypes` (`LT`) [#ltypes]
+
+Menanyakan nama dan apakah setiap nama akan diverifikasi, seperti `Blocks`, lalu menghapus jenis garis yang tidak dipakai. Continuous, jenis garis aktif, dan jenis garis yang dipakai layer atau objek, termasuk di dalam blok, selalu dipertahankan; jika tidak ada yang bisa dihapus, perintah ini menampilkan `No unreferenced linetypes found.`. Load dari [`LINETYPE`](/docs/commands/linetype) memuatnya kembali.
+
+## Yang belum bisa dilakukan [#missing]
+
+Kotak dialog Purge, dan semua jenis lainnya: layer, gaya teks dan gaya dimensi, grup, material, gaya multileader, tabel dan gaya visual, aplikasi terdaftar, geometri dengan panjang nol, objek teks kosong, data yatim (orphaned data), dan All. Pengaturan Nested items dan Orphaned data tidak dapat diubah.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#purge--pu--purge---pu--es-limpia--li--limpia---li--pt-br-eliminar--elm--eliminar---elm--fr-purger--ur--purger---pu--it-elimina--en--elimina---en--de-bereinig--bereinig--ru-очистить--оч--удали--очистить--pl-usuń--us--usuń--cs-čisti--ci--čisti--hu-tisztít--tt--tisztít---tt)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah PURGE di AutoCAD?
+
+`PU`, lalu Enter atau Space. `-PU` adalah `-PURGE`, bentuk baris perintah, yang juga dijalankan PURGE di sini. `_PURGE` berfungsi di AutoCAD bahasa apa pun.
+
+### Cara menghapus blok yang tidak terpakai di AutoCAD?
+
+Ketik `PU`, pilih `Blocks`, tekan Enter untuk semua nama dan jawab `No` untuk menghapus semuanya tanpa ditanya satu per satu.
+
+### Kenapa blok tidak bisa di-purge?
+
+Karena blok itu dipakai: ada referensi dalam gambar yang menempatkannya, atau blok yang dipakai memuatnya, mungkin bersarang beberapa tingkat. Hapus referensinya, atau pecah blok yang memuatnya, dan PURGE dapat menghapusnya.
+
+### Cara purge layer di AutoCAD?
+
+Di AutoCAD, dengan jenis Layers dari PURGE. Belum ada di sini, karena PURGE hanya menghapus blok dan jenis garis; hapus layer yang kosong di Pengelola properti layer.
+
+## Perintah terkait [#related]
+
+- [Perintah BLOCK di AutoCAD](/docs/commands/block)
+- [Perintah INSERT di AutoCAD](/docs/commands/insert)
+- [Perintah ERASE di AutoCAD](/docs/commands/erase)
+- [BLOCKSPALETTE](/docs/commands#blockspalette): Tampilkan palet blok

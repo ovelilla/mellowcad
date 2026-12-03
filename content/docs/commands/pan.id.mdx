@@ -1,0 +1,53 @@
+---
+title: "Perintah PAN di AutoCAD"
+metaTitle: "Perintah PAN di AutoCAD (P): menggeser tampilan"
+description: "Cara kerja PAN (P) di AutoCAD: geser tampilan dengan kursor tangan atau roda mouse, -PAN dengan dua titik, dan PAN di dalam perintah lain. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah PAN di AutoCAD?","answer":"P, lalu Enter atau Space. Atau tanpa perintah sama sekali: tahan roda mouse dan seret. Nama lengkapnya juga bisa, dan _PAN di AutoCAD bahasa apa pun."},{"question":"Cara pan dengan mouse di AutoCAD?","answer":"Tahan tombol roda dan seret: tampilan mengikuti kursor. Putar roda untuk zoom in dan zoom out di sekitar kursor. Pada trackpad, jalankan PAN dan seret dengan tombol kiri."},{"question":"Cara pan saat sedang menggambar?","answer":"Seret dengan tombol roda, atau ketik 'P pada prompt perintah: perintah menunggu selama Anda menggeser, lalu bertanya lagi dari tempatnya terhenti."},{"question":"Cara pan dengan jarak yang tepat?","answer":"Gunakan -PAN: ketik perpindahannya, seperti 100,0, lalu tekan Enter pada titik kedua. Tampilan bergeser 100 unit sepanjang X."}]
+---
+
+PAN menggeser tampilan; tidak ada yang bergerak di gambar. Perintah ini dimulai dengan `Press ESC or ENTER to exit, or right-click to display shortcut menu.` dan tidak menanyakan apa pun lagi: kursor menjadi tangan, dan menyeret dengan tombol kiri menggeser tampilan bersamanya, sesering yang Anda mau, sampai Enter atau Esc mengakhirinya. Tanpa PAN, menyeret dengan tombol roda mouse menggeser tampilan kapan saja, bahkan di tengah perintah. Setiap PAN adalah satu langkah undo, digabung dengan ZOOM dan PAN di sekitarnya, jadi `U` mengembalikan tampilan. Jika diketik dengan apostrof, `'PAN` atau `'P`, perintah ini bekerja di dalam perintah lain, yang berlanjut setelahnya.
+
+`-PAN` menggeser dengan dua titik: titik dasar dan titik kedua, tampilan bergeser sejauh jarak di antara keduanya; atau dengan perpindahan yang diketik pada prompt pertama, seperti `50,0`, dan Enter pada prompt kedua. Perintah ini juga transparan, dan merupakan langkah undo tersendiri.
+
+- **Perintah:** `PAN`
+- **Singkatan:** `P`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `P` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="pan" caption="PAN diseret ke kanan dan ke bawah, lalu Enter: pelat bergeser dalam tampilan, koordinatnya tidak berubah." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Menu pintasan yang ditampilkan AutoCAD saat klik kanan selama menggeser, dengan Exit, Pan, Zoom, 3D Orbit, Zoom Window, Zoom Original dan Zoom Extents.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#pan--p---pan---p--es-encuadre--e---encuadre---e--pt-br-pan--p---pan---p--fr-pan--p---pan---p--it-pan--p---pan---p--de-pan--p---pan---p--ru-пан---пан--pl-nfragm--nf---nfragm---nf--cs-pp--p---pp---p--hu-tol---tol---t)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah PAN di AutoCAD?
+
+`P`, lalu Enter atau Space. Atau tanpa perintah sama sekali: tahan roda mouse dan seret. Nama lengkapnya juga bisa, dan `_PAN` di AutoCAD bahasa apa pun.
+
+### Cara pan dengan mouse di AutoCAD?
+
+Tahan tombol roda dan seret: tampilan mengikuti kursor. Putar roda untuk zoom in dan zoom out di sekitar kursor. Pada trackpad, jalankan PAN dan seret dengan tombol kiri.
+
+### Cara pan saat sedang menggambar?
+
+Seret dengan tombol roda, atau ketik `'P` pada prompt perintah: perintah menunggu selama Anda menggeser, lalu bertanya lagi dari tempatnya terhenti.
+
+### Cara pan dengan jarak yang tepat?
+
+Gunakan `-PAN`: ketik perpindahannya, seperti `100,0`, lalu tekan Enter pada titik kedua. Tampilan bergeser 100 unit sepanjang X.
+
+## Perintah terkait [#related]
+
+- [Perintah ZOOM di AutoCAD](/docs/commands/zoom)
+- [Perintah VIEW di AutoCAD](/docs/commands/view)
+- [Perintah 3DORBIT di AutoCAD](/docs/commands/3dorbit)

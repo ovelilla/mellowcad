@@ -1,0 +1,55 @@
+---
+title: Cara membuat denah rumah di AutoCAD
+metaTitle: "Cara membuat denah rumah di AutoCAD, bertahap"
+description: "Cara membuat denah rumah di AutoCAD: dinding dengan OFFSET, dinding sekat, bukaan dipotong dengan TRIM, pintu dengan ayunannya, jendela dan dimensi."
+type: howTo
+sourceHash: "41b2bdb216d4"
+---
+
+Denah adalah rumah yang dipotong mendatar pada ketinggian sekitar satu setengah meter dan dilihat dari atas: setiap dinding berupa dua garis dengan tebal dinding di antaranya, bukaan pada dinding, pintu yang digambar terbuka dengan ayunannya, jendela dan dimensi. Panduan ini menggambar rumah dua ruang, 8 kali 6 meter, dalam sentimeter: satu unit adalah satu sentimeter, sehingga dinding luar tebalnya 20 dan dinding sekat 10. Setiap langkah menampilkan gambarnya dan riwayat baris perintah sebagaimana Anda mengetiknya. [Buka editor](/id/draw) di samping halaman ini dan ikuti langkahnya.
+
+## Siapkan layer [#layers]
+
+Setiap jenis objek diletakkan di layer tersendiri, dengan warnanya, agar setiap layer dapat dimatikan: “Dinding”, “Pintu”, “Jendela” dan “Dimensi”. Buat layer tersebut di palet layer, perintah <Command id="LAYER" />, dan sebelum setiap langkah jadikan layer yang sesuai aktif di kontrol Layer. Agar dimensi terbaca pada ukuran sebuah rumah, atur skala keseluruhan gaya dimensinya di <Command id="DIMSTYLE" />: di sini 12, sehingga tinggi teksnya 30.
+
+## Gambar dinding luar [#walls]
+
+Di layer “Dinding”, perintah <Command id="RECTANG" /> dari `0,0` ke `800,600`: sisi luar dinding. Perintah <Command id="OFFSET" /> (menyalin sejajar) membuat sisi dalamnya: ketik tebalnya, `20`, pilih persegi panjang dan klik di dalamnya.
+
+<Session name="floorPlanWalls" caption="Dinding luar: persegi panjang dan hasil offset-nya, 20 ke dalam." />
+
+## Gambar dinding sekat [#inner-wall]
+
+Sebuah garis dengan <Command id="LINE" /> dari `500,20`, `0,560` ke atas sampai sisi dalam dinding luar, dan <Command id="OFFSET" /> sejauh `10` ke kanannya: dinding di antara kedua ruang.
+
+<Session name="floorPlanInnerWall" caption="Dinding sekat: sebuah garis dan hasil offset-nya, 10 ke kanan." />
+
+## Potong bukaan [#openings]
+
+Bukaan dipotong di antara dua garis yang melintang dinding, yaitu tepi bukaan. Gambar keduanya dengan <Command id="LINE" />, lalu potong garis-garis dinding di antaranya dengan perintah <Command id="TRIM" />, satu klik untuk setiap garis: pintu masuk, lebar 90, dari `100,0`; pintu dalam, lebar 80, dari `500,200`; jendela, lebar 120, dari `200,580` di dinding atas dan `780,250` di dinding kanan.
+
+<Session name="floorPlanOpenings" caption="Empat bukaan: masing-masing dua tepi, dan garis dinding di-trim di antaranya." />
+
+## Gambar pintu [#doors]
+
+Di layer “Pintu”, setiap pintu terdiri dari daun pintu, digambar terbuka dengan <Command id="LINE" />, dan ayunannya, busur yang dibuat dengan <Command id="ARC" />: pilih opsi pusatnya, lalu berikan engsel sebagai pusat, awal ayunan dan akhirnya. Kedua ujungnya adalah titik yang sudah digambar, sudut tepi bukaan dan ujung daun pintu: ketik `_END`, snap objek Titik ujung untuk satu titik, lalu pilih masing-masing.
+
+<Session name="floorPlanDoors" caption="Setiap pintu: daunnya terbuka 90° dan busur ayunannya." />
+
+## Gambar jendela [#windows]
+
+Di layer “Jendela”, perintah <Command id="RECTANG" /> mengisi setiap bukaan dari tepinya, dan sebuah garis di tengahnya melambangkan kaca.
+
+<Session name="floorPlanWindows" caption="Jendela: persegi panjang di setiap bukaan dan sebuah garis untuk kaca." />
+
+## Beri dimensi pada denah [#dimensions]
+
+Di layer “Dimensi”, beri dimensi ukuran luar dengan <Command id="DIMLINEAR" />, lalu ruang-ruangnya dari dalam: lebar ruang pertama dengan <Command id="DIMLINEAR" />, lalu dinding sekat dan ruang kedua dengan <Command id="DIMCONTINUE" />, diketik dari titik asal dengan `#`.
+
+<Session name="floorPlanDimensions" caption="Denah yang sudah diberi dimensi: 800 kali 600 di luar, ruang-ruangnya di dalam." />
+
+## Selanjutnya [#next]
+
+- Beri nama setiap ruang dengan <Command id="TEXT" />, dan isi dinding dengan arsir menggunakan <Command id="HATCH" />, dengan memilih satu titik di antara kedua garisnya.
+- Berlatih dengan [latihan](/docs/exercises): [denah tangga](/docs/exercises/stairs) dan [meja bundar dengan kursi](/docs/exercises/round-table) juga digambar dalam sentimeter.
+- [Koordinat](/docs/coordinates): semua cara mengetik titik.

@@ -1,0 +1,54 @@
+---
+title: "Perintah 3DORBIT di AutoCAD"
+metaTitle: "Cara 3D orbit di AutoCAD (3DO): memutar tampilan"
+description: "3D orbit di AutoCAD (3DORBIT, 3DO, ORBIT) memutar tampilan saat Anda menyeret: cara keluar, orbit dengan Shift dan roda mouse, kembali ke denah. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah 3D orbit di AutoCAD?","answer":"3DO atau ORBIT, lalu Enter atau Space. Tanpa mengetik apa pun, tahan Shift dan tombol roda mouse lalu seret."},{"question":"Cara orbit dengan mouse?","answer":"Tahan Shift, tekan tombol roda mouse dan seret: ke samping untuk memutar model, ke atas dan ke bawah untuk melihatnya dari posisi lebih tinggi atau lebih rendah. Lepaskan, dan Anda kembali ke perintah yang sedang berjalan."},{"question":"Cara keluar dari 3D orbit?","answer":"Tekan Enter atau Escape. Tampilan tetap di posisi terakhir."},{"question":"Cara kembali ke tampilan denah setelah orbit?","answer":"Jalankan PLAN dan tekan Enter, atau -VIEW dan Top, atau klik bagian atas ViewCube. ZOOM Previous mundur satu seretan setiap kali."}]
+---
+
+3DORBIT memutar tampilan mengelilingi gambar saat Anda menyeret; tidak ada apa pun di dalam gambar yang berpindah atau berubah. Menyeret ke samping memutar kamera terhadap sumbu Z dunia, menyeret ke atas dan ke bawah menaikkan atau menurunkannya, mengelilingi bagian tengah gambar di bawah pusat layar, dalam proyeksi paralel. Perintah ini dimulai dengan memberi tahu cara keluar darinya: selama berjalan Anda hanya bisa melakukan orbit, dan Enter atau Escape mengakhirinya, baik sudah diseret maupun belum.
+
+Menahan Shift dan tombol roda mouse melakukan orbit dari mana saja, bahkan di dalam perintah lain, dan tombol Orbit di bilah navigasi juga menjalankannya. Jika diketik dengan apostrof, `'3DORBIT`, perintah ini bekerja di dalam perintah lain, yang berlanjut setelahnya. Setiap seretan menjadi satu langkah untuk `Previous` dari [`ZOOM`](/docs/commands/zoom), dan seluruh jalannya perintah adalah satu langkah batalkan, sehingga `U` mengembalikan tampilan. Untuk melihat solid sebagai solid, bukan sebagai rangka kawat, gunakan [`VSCURRENT`](/docs/commands/vscurrent); 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+- **Perintah:** `3DORBIT`
+- **Singkatan:** `3DO`, `ORBIT`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `3DO` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="3dorbit" caption="Sebuah kotak yang mula-mula dilihat dari denah: 3DORBIT, seret ke samping dan ke bawah, lalu Enter, dan kotak itu terlihat dari atas sudut depannya." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Menu klik kanan, dengan proyeksi, gaya visual, dan mode navigasi lainnya. Orbit hanya mengelilingi objek yang dipilih. Perspektif. 3DFORBIT, 3DCORBIT dan navigasi 3D AutoCAD lainnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#3dorbit--3do--orbit--es-3dorbita--3do--orbit--pt-br-orbita3d--o3d--fr-orbite3d--3o--it-3dorbita--3do--orbit--de-3dorbit--ru-3dорбита--3о--орбита--3-орбита--pl-3dorbita--3do--or--cs-3dorbit--3do--orbit--hu-3dkeringés--3dk--3do--kering)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah 3D orbit di AutoCAD?
+
+`3DO` atau `ORBIT`, lalu Enter atau Space. Tanpa mengetik apa pun, tahan Shift dan tombol roda mouse lalu seret.
+
+### Cara orbit dengan mouse?
+
+Tahan Shift, tekan tombol roda mouse dan seret: ke samping untuk memutar model, ke atas dan ke bawah untuk melihatnya dari posisi lebih tinggi atau lebih rendah. Lepaskan, dan Anda kembali ke perintah yang sedang berjalan.
+
+### Cara keluar dari 3D orbit?
+
+Tekan Enter atau Escape. Tampilan tetap di posisi terakhir.
+
+### Cara kembali ke tampilan denah setelah orbit?
+
+Jalankan [`PLAN`](/docs/commands/plan) dan tekan Enter, atau `-VIEW` dan `Top`, atau klik bagian atas ViewCube. [`ZOOM`](/docs/commands/zoom) `Previous` mundur satu seretan setiap kali.
+
+## Perintah terkait [#related]
+
+- [Perintah VSCURRENT di AutoCAD](/docs/commands/vscurrent)
+- [Perintah VIEW di AutoCAD](/docs/commands/view)
+- [Perintah PLAN di AutoCAD](/docs/commands/plan)
+- [Perintah ZOOM di AutoCAD](/docs/commands/zoom)

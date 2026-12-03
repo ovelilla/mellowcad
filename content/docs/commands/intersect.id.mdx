@@ -1,0 +1,54 @@
+---
+title: "Perintah INTERSECT di AutoCAD"
+metaTitle: "Perintah INTERSECT di AutoCAD (IN): irisan solid"
+description: "Cara kerja INTERSECT (IN) di AutoCAD: solid 3D, atau region di satu bidang, dipangkas menjadi bagian bersamanya, sisanya dihapus. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah INTERSECT di AutoCAD?","answer":"IN, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _INTERSECT di AutoCAD bahasa apa pun."},{"question":"Apa perbedaan UNION, SUBTRACT dan INTERSECT?","answer":"Ketiganya membuat satu objek dari solid 3D, atau dari region di satu bidang. UNION mempertahankan semua yang ditutupi salah satunya, SUBTRACT mempertahankan set pertama dikurangi set kedua, dan INTERSECT hanya mempertahankan bagian yang dimiliki bersama oleh semuanya. Masing-masing adalah satu langkah undo, dan masing-masing menghapus objek yang dipakainya."},{"question":"Cara intersect garis di AutoCAD?","answer":"Bukan dengan INTERSECT, yang bekerja pada solid dan region dan melewati garis. Untuk menemukan titik potong dua garis, snap ke titik itu dengan snap objek Perpotongan; untuk mempertemukannya, gunakan FILLET dengan jari-jari 0, TRIM atau EXTEND."},{"question":"Kenapa INTERSECT menghapus objek saya?","answer":"Karena objek-objek itu tidak memiliki bagian bersama: tanpa bagian bersama, perintah ini menampilkan “Null solid created - deleted”, atau “Null region created - deleted” untuk region, lalu menghapusnya, seperti AutoCAD. U mengembalikannya. Satu solid dan satu region, atau dua region di bidang yang berbeda, sama sekali tidak di-intersect: perintah ini menampilkan “At least 2 solids, surfaces, or coplanar regions must be selected.” dan tidak mengubah apa pun."}]
+---
+
+INTERSECT hanya menyisakan bagian yang dimiliki bersama oleh dua solid 3D atau lebih, atau dua region atau lebih di satu bidang, dan menghapus sisanya: kotak dan bola yang bertumpang tindih dengannya menyisakan bola dengan sisi-sisi datar. Perintah ini meminta objek sampai Enter, seperti [`UNION`](/docs/commands/union), dan melewati apa pun yang bukan solid atau region. Seperti di AutoCAD 2027, set yang dipilih sebelumnya dilepas dan diminta lagi. Solid dan region dihitung terpisah, region-nya per bidang.
+
+Objek yang dipilih pertama menjadi hasilnya, dengan layer dan warnanya, dan yang lain dihapus; dengan window, crossing atau ALL, hasilnya adalah yang paling baru di antaranya. Hasilnya adalah solid komposit, bukan lagi kotak atau bola, tanpa riwayat. Jika objek-objek itu tidak memiliki bagian bersama, perintah ini menampilkan `Null solid created - deleted` atau `Null region created - deleted` dan menghapus semuanya, seperti AutoCAD. Seluruh perintah adalah satu langkah undo. 3D di MellowCAD masih parsial: solid sudah ada, permukaan dan mesh belum.
+
+- **Perintah:** `INTERSECT`
+- **Singkatan:** `IN`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `IN` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="intersect" caption="Sebuah kotak dan bola yang bertumpang tindih dengannya, di-intersect: bagian bersamanya adalah bola dengan enam sisi datar, dilihat dari tenggara." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Permukaan, yang tidak ada di sini. Pertemuan yang belum bisa dihitung MellowCAD, sementara AutoCAD menggabungkan solid-solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya adalah sisi spline yang di-extrude. Pertemuan itu ditolak dengan pesan bahwa satu operasi boolean gagal, dan solid-solidnya dibiarkan seperti semula; begitu pula serpihan yang sangat tipis antara potongan dan tepi. Tabung yang terletak di sepanjang sisi kotak menyatu menjadi volume yang benar, tetapi dengan satu tepi dan satu sisi lebih sedikit daripada hasil AutoCAD. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY), dan objek mana yang dipertahankan oleh Fence atau Previous belum diverifikasi.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#intersect--in--es-intersec--int--pt-br-intersec--int--fr-intersect--ir--it-intersezione--it--de-schnittmenge--sm--ru-пересечение--пер--pl-iloczyn--il--cs-průnik--pn--hu-közösrész--ko)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah INTERSECT di AutoCAD?
+
+`IN`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_INTERSECT` di AutoCAD bahasa apa pun.
+
+### Apa perbedaan UNION, SUBTRACT dan INTERSECT?
+
+Ketiganya membuat satu objek dari solid 3D, atau dari region di satu bidang. [`UNION`](/docs/commands/union) mempertahankan semua yang ditutupi salah satunya, [`SUBTRACT`](/docs/commands/subtract) mempertahankan set pertama dikurangi set kedua, dan INTERSECT hanya mempertahankan bagian yang dimiliki bersama oleh semuanya. Masing-masing adalah satu langkah undo, dan masing-masing menghapus objek yang dipakainya.
+
+### Cara intersect garis di AutoCAD?
+
+Bukan dengan INTERSECT, yang bekerja pada solid dan region dan melewati garis. Untuk menemukan titik potong dua garis, snap ke titik itu dengan snap objek Perpotongan; untuk mempertemukannya, gunakan [`FILLET`](/docs/commands/fillet) dengan jari-jari 0, [`TRIM`](/docs/commands/trim) atau [`EXTEND`](/docs/commands/extend).
+
+### Kenapa INTERSECT menghapus objek saya?
+
+Karena objek-objek itu tidak memiliki bagian bersama: tanpa bagian bersama, perintah ini menampilkan `Null solid created - deleted`, atau `Null region created - deleted` untuk region, lalu menghapusnya, seperti AutoCAD. `U` mengembalikannya. Satu solid dan satu region, atau dua region di bidang yang berbeda, sama sekali tidak di-intersect: perintah ini menampilkan `At least 2 solids, surfaces, or coplanar regions must be selected.` dan tidak mengubah apa pun.
+
+## Perintah terkait [#related]
+
+- [Perintah UNION di AutoCAD](/docs/commands/union)
+- [Perintah SUBTRACT di AutoCAD](/docs/commands/subtract)
+- [Perintah SLICE di AutoCAD](/docs/commands/slice)
+- [Perintah REGION di AutoCAD](/docs/commands/region)

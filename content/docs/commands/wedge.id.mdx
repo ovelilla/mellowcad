@@ -1,0 +1,72 @@
+---
+title: "Perintah WEDGE di AutoCAD"
+metaTitle: "Cara WEDGE di AutoCAD (WE): fungsi dan opsi"
+description: "Perintah WEDGE (WE) digunakan untuk membuat baji solid 3D: dua sudut dan tinggi, Center, Cube, Length dan 2Point, prompt demi prompt. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah WEDGE di AutoCAD?","answer":"WE. Ketik lalu tekan Enter atau Space, kemudian berikan sudut pertama, sudut lainnya dan tingginya: 0,0, 60,40 dan 25 menggambar baji pada sesi ini."},{"question":"Ke arah mana baji miring?","answer":"Turun dari ujung sudut pertama, searah X dari UCS. Untuk membaliknya, berikan sudut lainnya di X yang lebih kecil, yang memutarnya 180°, atau putar sesudahnya dengan ROTATE."},{"question":"Cara membuat prisma segitiga di AutoCAD?","answer":"Baji adalah prisma segitiga: segitiga siku-siku di setiap ujung, yang ditarik sepanjang lebarnya. Untuk segitiga lain, gambar segitiga tertutup dengan PLINE lalu EXTRUDE."},{"question":"Cara membuat baji dari titik pusatnya?","answer":"Pilih Center dan berikan titik pusat, lalu sebuah sudut, Cube atau Length: baji berpusat pada titik itu, termasuk pada tingginya."}]
+---
+
+Perintah WEDGE menggambar baji solid 3D: sebuah kotak yang bagian atasnya miring dari satu ujung turun ke ujung lainnya. Perintah ini menanyakan hal yang sama dengan [`BOX`](/docs/commands/box): sudut pertama, sudut lainnya, lalu tinggi. Ujung yang tinggi ada di sudut pertama, dan kemiringannya turun searah X dari UCS ke sisi sudut lainnya; sudut di X yang lebih kecil membaliknya. Tinggi naik searah Z dari UCS, tinggi negatif turun. Panjang, lebar dan tinggi adalah default [`BOX`](/docs/commands/box), yang diambil dengan Enter. Baji terletak pada layer aktif, dan Undo membatalkannya dalam satu langkah.
+
+[`LIST`](/docs/commands/list) menampilkan posisi, panjang, lebar, tinggi dan rotasinya, dan palet Properti memungkinkan Anda mengetiknya. Grip-nya sama dengan grip [`BOX`](/docs/commands/box). Baji adalah solid 3D untuk [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) dan 3D MellowCAD lainnya, yang hanya berupa solid dan masih parsial; [`EXPLODE`](/docs/commands/explode) mengubahnya menjadi satu region per sisi.
+
+- **Perintah:** `WEDGE`
+- **Singkatan:** `WE`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `WE` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="wedge" caption="Baji 60 kali 40 kali 25, dari dua sudut dan tinggi, kemiringannya turun dari ujung sudut pertama, dilihat dari arah tenggara dengan gaya visual Hidden." />
+
+## Opsi [#options]
+
+### `Center` (`C`) [#center]
+
+Pada prompt pertama: meminta titik pusat, lalu sebuah sudut, `Cube` atau `Length`. Baji berpusat pada titik itu, termasuk pada tingginya, dengan ujung tingginya berseberangan dengan sudut yang diberikan.
+
+### `Cube` (`C`) [#cube]
+
+Pada sudut lainnya: meminta panjang dan membuat baji yang semua sisinya sepanjang itu. Berbeda dengan milik [`BOX`](/docs/commands/box), baji ini mengikuti X dari UCS, ke arah sebaliknya jika negatif.
+
+### `Length` (`L`) [#length]
+
+Pada sudut lainnya: meminta panjang, searah X dari UCS, lalu lebar, searah Y-nya; nilai negatif mengarah sebaliknya. Sebuah titik hanya memberikan jaraknya, tidak pernah arahnya.
+
+### `2Point` (`2P`) [#2point]
+
+Pada tinggi: meminta dua titik, dan tingginya adalah jarak di antara keduanya.
+
+## Yang belum bisa dilakukan [#missing]
+
+Yang juga belum ada pada [`BOX`](/docs/commands/box): Move, Rotate, Scale dan Mirror dari grip panas, perintah-perintah 3D miliknya sendiri, dimensi bergaris titik-titik selama Anda memberikan sudut, dan gaya visual yang belum dimiliki [`VSCURRENT`](/docs/commands/vscurrent). Dalam tampak denah, snap Titik ujung di bawah ujung yang tinggi menemukan sudut bagian atas, sedangkan AutoCAD menemukan sudut alasnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#wedge--we--es-cuña--cu--pt-br-cunha--cn--fr-biseau--bi--it-cuneo--cn--de-keil--ke--ru-клин--кл--pl-klin--kl--cs-klín--kl--hu-ék--ek)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah WEDGE di AutoCAD?
+
+`WE`. Ketik lalu tekan Enter atau Space, kemudian berikan sudut pertama, sudut lainnya dan tingginya: `0,0`, `60,40` dan `25` menggambar baji pada sesi ini.
+
+### Ke arah mana baji miring?
+
+Turun dari ujung sudut pertama, searah X dari UCS. Untuk membaliknya, berikan sudut lainnya di X yang lebih kecil, yang memutarnya 180°, atau putar sesudahnya dengan [`ROTATE`](/docs/commands/rotate).
+
+### Cara membuat prisma segitiga di AutoCAD?
+
+Baji adalah prisma segitiga: segitiga siku-siku di setiap ujung, yang ditarik sepanjang lebarnya. Untuk segitiga lain, gambar segitiga tertutup dengan [`PLINE`](/docs/commands/pline) lalu [`EXTRUDE`](/docs/commands/extrude).
+
+### Cara membuat baji dari titik pusatnya?
+
+Pilih `Center` dan berikan titik pusat, lalu sebuah sudut, `Cube` atau `Length`: baji berpusat pada titik itu, termasuk pada tingginya.
+
+## Perintah terkait [#related]
+
+- [Perintah BOX di AutoCAD](/docs/commands/box)
+- [Perintah PYRAMID di AutoCAD](/docs/commands/pyramid)
+- [Perintah EXTRUDE di AutoCAD](/docs/commands/extrude)
+- [Perintah UNION di AutoCAD](/docs/commands/union)

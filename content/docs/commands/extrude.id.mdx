@@ -1,0 +1,85 @@
+---
+title: "Perintah EXTRUDE di AutoCAD"
+metaTitle: "Perintah EXTRUDE (EXT) di AutoCAD: 2D ke 3D"
+description: "Cara perintah EXTRUDE (EXT) mengubah profil 2D tertutup menjadi solid 3D, prompt demi prompt: tinggi, Direction, dan sudut Taper. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah EXTRUDE di AutoCAD?","answer":"EXT, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _EXTRUDE di AutoCAD bahasa apa pun."},{"question":"Cara mengubah gambar 2D menjadi 3D dengan EXTRUDE?","answer":"Gambar garis luarnya sebagai satu objek tertutup — polyline tertutup, lingkaran, atau region — jalankan EXTRUDE, pilih objeknya, tekan Enter, dan ketik tingginya. Dari atas, solid terlihat seperti garis luarnya: putar tampilan dengan ViewCube, atau -VIEW dan SEIso, untuk melihatnya dalam 3D."},{"question":"Kenapa EXTRUDE tidak bisa membuat solid?","answer":"Profilnya terbuka, atau memotong dirinya sendiri. Garis, busur, atau polyline terbuka menghasilkan permukaan di AutoCAD, dan MellowCAD belum memilikinya: EXTRUDE memunculkan “Cannot sweep or extrude an object of this type.” dan mengeluarkannya dari seleksi; profil yang memotong dirinya sendiri memunculkan “Cannot sweep or extrude a self-intersecting curve.”, dan juga dikeluarkan. Sambungkan potongan-potongannya dengan JOIN, jadikan region dengan REGION, atau klik di dalamnya dengan PRESSPULL."},{"question":"Cara extrude bentuk yang berlubang?","answer":"Jadikan satu region: REGION pada garis luar dan lubangnya, lalu SUBTRACT region lubang dari region garis luar. Extrude region itu, dan lubangnya menembus solid. Atau jalankan PRESSPULL dan klik di antara garis luar dan lubang."},{"question":"Cara extrude sepanjang lintasan (path)?","answer":"Pilih Path pada prompt tinggi dan pilih lintasannya: profil disapu sepanjang lintasan dari tempatnya berada, miring jika lintasan meninggalkannya secara miring. SWEEP melakukan hal yang sama tetapi memutar profil tegak lurus terhadap lintasan lebih dulu, dan menambahkan skala dan puntiran."}]
+---
+
+EXTRUDE (ekstrusi) mengubah profil 2D tertutup menjadi solid 3D, masing-masing ditarik lurus keluar dari bidangnya sejauh tinggi yang Anda tentukan. Pilih profilnya — lingkaran, elips, polyline atau spline tertutup, region — dan tekan Enter, lalu ketik tingginya atau tunjukkan dengan sebuah titik; tinggi terakhir menjadi default pada penggunaan berikutnya. Setiap profil menjadi solid tersendiri, di layer aktif, dan profilnya dihapus, sesuai default DELOBJ. Seluruh perintah adalah satu langkah yang dibatalkan oleh Batalkan.
+
+Fitur 3D MellowCAD hanya mencakup solid, dan masih parsial: profil terbuka, yang diubah AutoCAD menjadi permukaan, memunculkan `Cannot sweep or extrude an object of this type.` dan dikeluarkan dari seleksi.
+
+- **Perintah:** `EXTRUDE`
+- **Singkatan:** `EXT`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `EXT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="extrude" caption="Polyline tertutup berbentuk L di-extrude 20 menjadi solid, lalu dilihat dari arah tenggara dalam gaya visual Hidden." />
+
+## Opsi [#options]
+
+### `MOde` (`MO`) [#mode]
+
+Meminta `SOlid` atau `SUrface`. `SOlid` adalah default-nya dan satu-satunya yang tersedia: karena belum ada objek permukaan, `SUrface` ditolak.
+
+### `Direction` (`D`) [#direction]
+
+Sebagai ganti tinggi, dua titik menentukan arah dan panjangnya: profil di-extrude sepanjang garis itu, miring jika garisnya miring. Arah yang terletak pada bidang profil memunculkan `Extrude direction is parallel to plane of sweep curve.`, dan perintah selesai.
+
+### `Path` (`P`) [#path]
+
+Meminta lintasan — garis, busur, polyline, polyline 3D, elips, atau spline — dan menyapu setiap profil sepanjang lintasan itu di tempat profil berada: lintasan dibawa ke profil dari ujung yang lebih dekat dengannya, dan profil tidak diputar menghadap lintasan, sehingga lintasan yang meninggalkan profil secara miring menghasilkan solid miring. Lintasan yang terletak pada bidang profil memunculkan `Path curve is coplanar with or tangent to the plane of the profile curve.`, dan perintah selesai; begitu juga jika lintasannya adalah profil itu sendiri, atau objek yang bukan kurva. `Taper` meminta sudut dan lintasan lagi, tetapi taper sepanjang lintasan belum dibuat: hasilnya `Unable to extrude the selected object.`. Untuk memutar profil tegak lurus terhadap lintasan lebih dulu, jalankan `SWEEP`.
+
+### `Taper angle` (`T`) [#taper]
+
+Meminta sudut antara −90 dan 90 derajat, lalu tinggi lagi: sudut positif menyempitkan solid saat naik, sudut negatif melebarkannya. Lingkaran yang menutup sebelum tinggi tercapai berakhir di satu titik, menjadi kerucut; profil yang tidak dapat menerima taper tidak menghasilkan apa pun.
+
+### `Expression` (`E`) [#expression]
+
+Tinggi sebagai ekspresi: `2*3` adalah 6. Sejauh ini hanya aritmetika.
+
+## Yang belum bisa dilakukan [#missing]
+
+Taper sepanjang lintasan, dan polyline yang di-fit dengan spline sebagai lintasan. Mode SUrface dan profil terbuka, yang dijadikan permukaan oleh AutoCAD: belum ada objek permukaan. Sisi solid dan area yang ditemukan dengan klik di dalam objek, yang diterima [`PRESSPULL`](/docs/commands/presspull). Taper pada elips, spline, atau busur yang bertemu segmen berikutnya dengan membentuk sudut. Parameter dan fungsi Expression. [`EXPLODE`](/docs/commands/explode) pada solid hasil ekstrusi dengan sisi lengkung, yang diubah AutoCAD menjadi permukaan dan region. Grip-nya, serta tinggi dan sudut taper-nya yang diedit di palet Properti.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#extrude--ext--es-extrusion--ext--pt-br-extrusao--ex--fr-extrusion--es--it-estrudi--eu--de-extrusion--ex--ru-выдавить--выд--pl-wyciągnij--wyc--cs-vytáhni--vyt--hu-kihúz--kh)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah EXTRUDE di AutoCAD?
+
+`EXT`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_EXTRUDE` di AutoCAD bahasa apa pun.
+
+### Cara mengubah gambar 2D menjadi 3D dengan EXTRUDE?
+
+Gambar garis luarnya sebagai satu objek tertutup — polyline tertutup, lingkaran, atau region — jalankan EXTRUDE, pilih objeknya, tekan Enter, dan ketik tingginya. Dari atas, solid terlihat seperti garis luarnya: putar tampilan dengan ViewCube, atau `-VIEW` dan `SEIso`, untuk melihatnya dalam 3D.
+
+### Kenapa EXTRUDE tidak bisa membuat solid?
+
+Profilnya terbuka, atau memotong dirinya sendiri. Garis, busur, atau polyline terbuka menghasilkan permukaan di AutoCAD, dan MellowCAD belum memilikinya: EXTRUDE memunculkan `Cannot sweep or extrude an object of this type.` dan mengeluarkannya dari seleksi; profil yang memotong dirinya sendiri memunculkan `Cannot sweep or extrude a self-intersecting curve.`, dan juga dikeluarkan. Sambungkan potongan-potongannya dengan [`JOIN`](/docs/commands/join), jadikan region dengan [`REGION`](/docs/commands/region), atau klik di dalamnya dengan [`PRESSPULL`](/docs/commands/presspull).
+
+### Cara extrude bentuk yang berlubang?
+
+Jadikan satu region: [`REGION`](/docs/commands/region) pada garis luar dan lubangnya, lalu [`SUBTRACT`](/docs/commands/subtract) region lubang dari region garis luar. Extrude region itu, dan lubangnya menembus solid. Atau jalankan [`PRESSPULL`](/docs/commands/presspull) dan klik di antara garis luar dan lubang.
+
+### Cara extrude sepanjang lintasan (path)?
+
+Pilih `Path` pada prompt tinggi dan pilih lintasannya: profil disapu sepanjang lintasan dari tempatnya berada, miring jika lintasan meninggalkannya secara miring. `SWEEP` melakukan hal yang sama tetapi memutar profil tegak lurus terhadap lintasan lebih dulu, dan menambahkan skala dan puntiran.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate)
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block)
+
+## Perintah terkait [#related]
+
+- [Perintah PRESSPULL di AutoCAD](/docs/commands/presspull)
+- [Perintah REVOLVE di AutoCAD](/docs/commands/revolve)
+- [Perintah REGION di AutoCAD](/docs/commands/region)
+- [Perintah SUBTRACT di AutoCAD](/docs/commands/subtract)

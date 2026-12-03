@@ -1,0 +1,73 @@
+---
+title: "Perintah SNAP di AutoCAD"
+metaTitle: "Perintah SNAP di AutoCAD (SN, F9): mode snap"
+description: "Perintah SNAP (SN, F9) di AutoCAD: kursor terkunci pada kisi titik dengan spasi yang Anda atur, Aspect untuk X dan Y terpisah, dan snap polar. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa shortcut SNAP di AutoCAD?","answer":"F9 menyalakan dan mematikan mode snap. Perintahnya SN, lalu Enter atau Space, untuk mengatur spasi; nama lengkapnya juga berfungsi, dan _SNAP di AutoCAD bahasa apa pun."},{"question":"Apa perbedaan SNAP dan OSNAP di AutoCAD?","answer":"Mode snap membulatkan kursor ke kisi titik di ruang gambar. Snap objek (F3) menguncinya pada titik-titik objek: titik ujung, titik tengah, titik pusat. Keduanya bekerja bersama, dan snap objek menang jika keduanya menemukan titik."},{"question":"Kenapa kursor AutoCAD melompat-lompat?","answer":"Mode snap menyala: tekan F9, atau tombol snap di bilah status, untuk mematikannya. Atur spasi yang lebih kecil dengan SNAP jika Anda ingin langkahnya lebih halus."},{"question":"Cara mengatur spasi snap X dan Y yang berbeda?","answer":"Jalankan SNAP, pilih Aspect, lalu berikan spasi horizontal, kemudian spasi vertikal."},{"question":"Apakah ada snap isometrik?","answer":"Belum: opsi Style dari SNAP, yang memutar kisi untuk gambar isometrik, belum ditawarkan."}]
+---
+
+Mode snap mengunci kursor pada kisi titik: setiap klik jatuh pada titik kisi yang terdekat, sehingga dengan spasi 10 klik di 13,7 menjadi 10,10. Kisi ini milik UCS aktif, dari titik asalnya searah sumbu-sumbunya. F9 menyalakan dan mematikan mode snap, dengan menulis `<Snap on>` atau `<Snap off>`, begitu pula tombolnya di bilah status. Hanya klik yang dibulatkan: koordinat yang diketik diambil apa adanya, dan snap objek mengalahkan kisi. Grid (F7) menggambar kisinya sendiri, dan menampilkannya baik snap menyala maupun mati.
+
+Perintah SNAP mengatur spasinya: ketik spasinya, atau berikan dua titik dengan jarak sebesar itu, dan mode snap menyala dengan spasi itu pada X dan Y. Enter menyalakannya dengan spasi yang ada. Spasi 0 atau kurang ditolak dengan `Value must be positive and nonzero.`. Jika diketik dengan apostrof, `'SNAP`, perintah ini bekerja di tengah perintah lain. Mode snap dan spasinya disimpan bersama gambar, dan U membatalkan SNAP.
+
+Menu Snap di bilah status dapat memilih Snap polar sebagai gantinya: di sepanjang lintasan pelacakan polar kursor melangkah sebesar POLARDIST atau, selama POLARDIST bernilai 0, sebesar spasi X snap.
+
+- **Perintah:** `SNAP`
+- **Singkatan:** `SN`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `SN` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="snap" caption="SNAP 10 dengan grid menyala, lalu LINE diklik di luar kisi: setiap titik jatuh pada kisi, begitu pula kursornya." />
+
+## Opsi [#options]
+
+### `ON` [#on]
+
+Menyalakan mode snap dengan spasi yang aktif, seperti Enter.
+
+### `OFF` (`OF`) [#off]
+
+Mematikan mode snap; spasinya dipertahankan.
+
+### `Aspect` (`A`) [#aspect]
+
+Menanyakan spasi horizontal, lalu spasi vertikal, dan menyalakan mode snap: kisi yang lebih tinggi atau lebih lebar daripada persegi. Default prompt lalu menjadi Aspect, sehingga Enter menanyakannya lagi.
+
+## Yang belum bisa dilakukan [#missing]
+
+Style, snap isometrik, dan Type, grid atau polar, pada prompt: menu di bilah status yang memilih jenisnya. Legacy, Rotate yang tersembunyi (SNAPANG) dan SNAPBASE. POLARDIST negatif, yang diambil snap polar AutoCAD sebagai besarnya: −10 melangkah 10.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/drafting-aids.md#snap--sn--es-forzcursor--fc--pt-br-snap--sn--snap-mode-f9--fr-resol--rl--snap-mode-f9--it-snap--sn--snap-mode-f9--de-fang--f--snap-mode-f9--ru-шаг--snap-mode-f9--pl-skok--sko--snap-mode-f9--cs-krok--snap-mode-f9--hu-raszter--ra--snap-mode-f9)
+
+## Pertanyaan [#questions]
+
+### Apa shortcut SNAP di AutoCAD?
+
+F9 menyalakan dan mematikan mode snap. Perintahnya `SN`, lalu Enter atau Space, untuk mengatur spasi; nama lengkapnya juga berfungsi, dan `_SNAP` di AutoCAD bahasa apa pun.
+
+### Apa perbedaan SNAP dan OSNAP di AutoCAD?
+
+Mode snap membulatkan kursor ke kisi titik di ruang gambar. Snap objek (F3) menguncinya pada titik-titik objek: titik ujung, titik tengah, titik pusat. Keduanya bekerja bersama, dan snap objek menang jika keduanya menemukan titik.
+
+### Kenapa kursor AutoCAD melompat-lompat?
+
+Mode snap menyala: tekan F9, atau tombol snap di bilah status, untuk mematikannya. Atur spasi yang lebih kecil dengan SNAP jika Anda ingin langkahnya lebih halus.
+
+### Cara mengatur spasi snap X dan Y yang berbeda?
+
+Jalankan SNAP, pilih `Aspect`, lalu berikan spasi horizontal, kemudian spasi vertikal.
+
+### Apakah ada snap isometrik?
+
+Belum: opsi Style dari SNAP, yang memutar kisi untuk gambar isometrik, belum ditawarkan.
+
+## Perintah terkait [#related]
+
+- [Perintah UCS di AutoCAD](/docs/commands/ucs)
+- [Perintah LINE di AutoCAD](/docs/commands/line)
+- [FROM](/docs/commands#from): Pilih titik yang berjarak dari titik dasar

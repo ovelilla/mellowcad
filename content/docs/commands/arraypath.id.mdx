@@ -1,0 +1,73 @@
+---
+title: "Perintah ARRAYPATH di AutoCAD"
+metaTitle: "Array lintasan di AutoCAD: perintah ARRAYPATH"
+description: "Cara kerja ARRAYPATH di AutoCAD, prompt demi prompt: kurva lintasan, Measure atau Divide, jumlah item dan perataannya. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara array objek sepanjang kurva di AutoCAD?","answer":"Ketik ARRAYPATH, pilih objek, tekan Enter dan pilih lintasan di dekat ujung tempat array dimulai; atau ketik AR untuk ARRAY dan pilih PAth setelah objek. Lalu atur jarak atau jumlah item, dan tekan Enter untuk membuatnya."},{"question":"Kenapa array lintasan tidak mengikuti lintasannya?","answer":"Di sini array menyimpan lintasan seperti saat array dibuat: jika lintasan dipindahkan atau diregangkan kemudian, array tetap seperti semula, sedangkan array lintasan asosiatif AutoCAD akan mengikutinya. Menghapus lintasan juga membiarkan array tetap ada. Jika item tidak berputar mengikuti lintasan, pilih Align dan jawab Yes."},{"question":"Cara mengubah arah array lintasan?","answer":"Pilih lintasan di dekat ujung yang lain: lintasan terbuka berjalan dari ujung yang lebih dekat ke titik pilih. Lingkaran selalu berjalan berlawanan arah jarum jam dari sudut 0-nya."},{"question":"Cara menyebarkan item secara merata di seluruh lintasan?","answer":"Pilih Method, lalu Divide, lalu Items dan ketik jumlahnya: item-item disebarkan merata, yang pertama dan terakhir di ujung-ujung lintasan terbuka."}]
+---
+
+ARRAYPATH menyalin pilihan objek sepanjang lintasan, berupa garis, busur, lingkaran atau polyline, sebagai satu objek array. Perintah ini meminta objek, menyebutkan jenis array dan apakah array asosiatif, meminta kurva lintasan dan langsung menampilkan array: item-item berjarak satu setengah kali ukuran pilihan, sebanyak yang muat sepanjang lintasan, masing-masing berputar mengikuti belokan lintasan. Lintasan terbuka berjalan dari ujung yang lebih dekat ke titik pilih Anda, lingkaran berlawanan arah jarum jam dari sudut 0-nya. Lalu satu prompt mengedit array secara langsung sampai Enter membuatnya, melalui opsi-opsinya atau grip pratinjau, seperti di AutoCAD. Objek yang dipilih tetap di tempatnya, sebagai item pertama.
+
+- **Perintah:** `ARRAYPATH`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `ARRAYPATH` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="arraypath" caption="Sebuah persegi kecil di awal busur, di-array sepanjang busur itu: Divide, 7 item, masing-masing berputar mengikuti busur." />
+
+## Opsi [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+`Yes`, default-nya, membuat satu objek array, yang nanti bisa diubah dengan grip-nya dan palet Properti; `No` membuat salinan terpisah di samping objek yang dipilih. Jawabannya disimpan selama sesi, juga oleh ARRAYRECT dan ARRAYPOLAR.
+
+### `Method` (`M`) [#method]
+
+`Measure`, default-nya, menempatkan item-item pada jarak tertentu, sebanyak yang muat; `Divide` menyebarkan sejumlah item secara merata di seluruh lintasan, satu di setiap ujung lintasan terbuka.
+
+### `Items` (`I`) [#items]
+
+Dengan Divide, jumlah item. Dengan Measure, jarak antaritem, lalu berapa banyak, sampai jumlah maksimum yang muat, yang disebutkan; `Fill` mengambil semuanya.
+
+### `Align items` (`A`) [#align-items]
+
+`Yes`, default-nya, memutar setiap item mengikuti belokan lintasan dari awalnya; `No` hanya menggesernya sepanjang lintasan.
+
+### `eXit` (`X`) [#exit]
+
+Membuat array dan mengakhiri perintah, seperti Enter.
+
+## Yang belum bisa dilakukan [#missing]
+
+Array tidak mengikuti lintasannya: jika lintasan diedit kemudian, array tetap pada lintasan saat ia dibuat. Spline, elips dan polyline 3D belum bisa menjadi lintasan, begitu pula lintasan di luar bidang UCS. Base point, Tangent direction, Rows, Levels, Z direction dan Expression tidak ditawarkan, begitu pula grup di prompt lintasan, dan grip array tidak memiliki menu.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arraypath--es-matrizcamino--pt-br-matrizcaminho--fr-trajectoirereseau--it-serietraiett--de-reihepfad--ru-массивтраект--pl-ścieżkaszyk--cs-křivpole--hu-kiosztútvonal)
+
+## Pertanyaan [#questions]
+
+### Cara array objek sepanjang kurva di AutoCAD?
+
+Ketik `ARRAYPATH`, pilih objek, tekan Enter dan pilih lintasan di dekat ujung tempat array dimulai; atau ketik `AR` untuk [`ARRAY`](/docs/commands/array) dan pilih `PAth` setelah objek. Lalu atur jarak atau jumlah item, dan tekan Enter untuk membuatnya.
+
+### Kenapa array lintasan tidak mengikuti lintasannya?
+
+Di sini array menyimpan lintasan seperti saat array dibuat: jika lintasan dipindahkan atau diregangkan kemudian, array tetap seperti semula, sedangkan array lintasan asosiatif AutoCAD akan mengikutinya. Menghapus lintasan juga membiarkan array tetap ada. Jika item tidak berputar mengikuti lintasan, pilih `Align` dan jawab `Yes`.
+
+### Cara mengubah arah array lintasan?
+
+Pilih lintasan di dekat ujung yang lain: lintasan terbuka berjalan dari ujung yang lebih dekat ke titik pilih. Lingkaran selalu berjalan berlawanan arah jarum jam dari sudut 0-nya.
+
+### Cara menyebarkan item secara merata di seluruh lintasan?
+
+Pilih `Method`, lalu `Divide`, lalu `Items` dan ketik jumlahnya: item-item disebarkan merata, yang pertama dan terakhir di ujung-ujung lintasan terbuka.
+
+## Perintah terkait [#related]
+
+- [Perintah ARRAY di AutoCAD](/docs/commands/array)
+- [Perintah ARRAYRECT di AutoCAD](/docs/commands/arrayrect)
+- [Perintah ARRAYPOLAR di AutoCAD](/docs/commands/arraypolar)
+- [Perintah PLINE di AutoCAD](/docs/commands/pline)

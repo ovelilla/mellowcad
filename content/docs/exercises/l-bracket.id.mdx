@@ -1,0 +1,52 @@
+---
+title: "Latihan AutoCAD 2D: braket L"
+metaTitle: "Soal latihan AutoCAD 2D pemula: braket L"
+description: "Gambar braket L di AutoCAD dengan koordinat relatif: garis luarnya, fillet, dua lubang dan dimensi bersusun, langkah demi langkah. Latihan gratis online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Gambar braket ini, dalam milimeter: panjang 100, kaki setinggi 20 dan bagian tegak selebar 30 dan setinggi 80, sudut dalamnya dibulatkan berjari-jari 10, lubang berdiameter 8 di kaki dan satu berdiameter 10 di bagian tegak, masing-masing di tengah kakinya. Garis luarnya satu kali jalan [`LINE`](/docs/commands/line), setiap titik diketik sebagai jarak dari titik terakhir, dan semua dimensinya berawal dari sudut kiri bawah.
+
+- **Latihan:** Pemula · Teknik mesin · 2D
+- **Perintah:** [`LINE`](/docs/commands/line), [`FILLET`](/docs/commands/fillet), [`CIRCLE`](/docs/commands/circle), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMBASELINE`](/docs/commands/dimbaseline), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=l-bracket), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/l-bracket" caption="Braket L, 100 kali 80, diberi dimensi dari sudut kiri bawahnya." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar garis luar [#outline]
+
+Di layer “Garis gambar”, [`LINE`](/docs/commands/line) dari `0,0`, lalu setiap titik sebagai langkah dari titik terakhir: `100,0`, `0,20`, `-70,0`, `0,60` dan `-30,0`. `Close` menggambar sisi terakhir kembali ke titik awal dan mengakhiri perintah.
+
+<Session name="exercises/l-bracket/outline" caption="1. Gambar garis luar" />
+
+### 2. Bulatkan sudut dalam [#fillet]
+
+[`FILLET`](/docs/commands/fillet) (membulatkan sudut): pilih `Radius`, ketik `10`, lalu pilih dua garis yang bertemu di sudut dalam, sisi atas kaki dan sisi bagian tegak.
+
+<Session name="exercises/l-bracket/fillet" caption="2. Bulatkan sudut dalam" />
+
+### 3. Gambar lubang-lubangnya [#holes]
+
+Dua lingkaran dengan [`CIRCLE`](/docs/commands/circle), masing-masing dengan `Diameter`: `8` di `80,10`, pada kaki, dan `10` di `15,65`, pada bagian tegak.
+
+<Session name="exercises/l-bracket/holes" caption="3. Gambar lubang-lubangnya" />
+
+### 4. Beri dimensi [#dimensions]
+
+Di layer “Dimensi”, [`DIMLINEAR`](/docs/commands/dimlinear) dari `0,0` ke lubang di kaki, `80,10`, diletakkan di bawah: 80. [`DIMBASELINE`](/docs/commands/dimbaseline) melanjutkan dari garis bantu pertama yang sama: ketik ujung kanan, `#100,0`, dengan # mengukur dari titik asal, lalu Enter dua kali untuk mengakhirinya. Hal yang sama di sisi kiri, ke lubang atas lalu ke puncak, `#0,80`. [`DIMRADIUS`](/docs/commands/dimradius) pada fillet dan [`DIMDIAMETER`](/docs/commands/dimdiameter) pada setiap lubang menyelesaikannya.
+
+<Session name="exercises/l-bracket/dimensions" caption="4. Beri dimensi" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: denah tangga](/docs/exercises/stairs): Pemula · Arsitektur · 2D
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate): Pemula · Teknik mesin · Solid 3D
+- [Latihan AutoCAD 2D: flensa](/docs/exercises/flange): Menengah · Teknik mesin · 2D
+- [Latihan AutoCAD](/docs/exercises)

@@ -1,0 +1,64 @@
+---
+title: "Perintah LWEIGHT di AutoCAD"
+metaTitle: "Perintah LWEIGHT di AutoCAD (LW): tebal garis"
+description: "Cara kerja LWEIGHT (LW) di AutoCAD: tebal garis untuk objek baru dalam milimeter, 24 nilai standar, ByLayer, dan tebal garis di layar. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah LWEIGHT di AutoCAD?","answer":"LW, lalu Enter atau Space; LINEWEIGHT juga merupakan singkatannya. Nama lengkapnya juga bisa, dan _LWEIGHT di AutoCAD bahasa apa pun."},{"question":"Kenapa tebal garis tidak terlihat di AutoCAD?","answer":"Di AutoCAD, tebal garis tampil di layar hanya jika tombol Tebal garis di bilah status menyala (LWDISPLAY 1); awalnya mati. Di sini awalnya menyala. Tebal garis yang tipis semuanya digambar sebagai garis tertipis layar, jadi perbedaannya terlihat pada yang lebih tebal; dan objek yang tebal garisnya ByLayer mengambil tebal garis layernya."},{"question":"Cara mengubah tebal garis objek yang sudah ada?","answer":"Pilih objeknya dan pilih tebal garis di baris Tebal garis pada palet Properti, atau ubah tebal garis layernya sendiri di Pengelola properti layer jika objeknya ByLayer. LWEIGHT hanya mengatur tebal garis objek yang digambar setelahnya."},{"question":"Apa saja tebal garis yang ada di AutoCAD?","answer":"24 nilai tetap dalam milimeter: 0.00, 0.05, 0.09, 0.13, 0.15, 0.18, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.53, 0.60, 0.70, 0.80, 0.90, 1.00, 1.06, 1.20, 1.40, 1.58, 2.00 dan 2.11. Ketik nilai lain, misalnya 0.45, dan LWEIGHT mengambil yang terdekat, yang lebih tipis jika sama dekatnya."}]
+---
+
+LWEIGHT mengatur tebal garis yang dipakai untuk menggambar objek baru, dalam milimeter. AutoCAD membuka kotak dialog Lineweight Settings; MellowCAD belum memilikinya, jadi LWEIGHT menjalankan versi baris perintah yang juga ada di AutoCAD, `-LWEIGHT`. Perintah ini menyebutkan tebal garis aktif, mula-mula `BYLAYER`, dan meminta yang baru: salah satu dari 24 nilai standar AutoCAD, dari 0.00 sampai 2.11 mm. Nilai lain diubah ke nilai standar terdekat, dengan pemberitahuan, dan nilai negatif ditolak dengan `Invalid lweight number.`. Enter mempertahankan tebal garis aktif. Setiap perubahan adalah satu langkah yang dibatalkan oleh `U`.
+
+Di sini tebal garis tampil di layar sejak awal: AutoCAD baru menampilkannya setelah tombol Tebal garis di bilah status (LWDISPLAY) dinyalakan, tetapi karena MellowCAD tidak memiliki layout atau plotting, layar adalah satu-satunya tempat tebal garis dapat terlihat. Tombol itu mematikan dan menyalakannya. Polyline yang lebar menampilkan lebarnya pada tampak denah, bukan tebal garisnya.
+
+- **Perintah:** `LWEIGHT`
+- **Singkatan:** `LW`, `LINEWEIGHT`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `LW` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="lweight" caption="Garis luar sebuah pelat dengan 0.70 mm, lalu 0.1 diketik untuk lubangnya, dibulatkan ke 0.09 mm: kedua tebal garis seperti yang ditampilkan layar." />
+
+## Opsi [#options]
+
+### `?` [#list]
+
+Menampilkan daftar nilai yang diterima, ByLayer dan 24 tebal garis standar, lalu bertanya lagi.
+
+### `BYLayer` (`BYL`) [#bylayer]
+
+Objek baru mengambil tebal garis layernya, seperti pada awalnya.
+
+## Yang belum bisa dilakukan [#missing]
+
+ByBlock dan Default (LWDEFAULT), tebal garis dalam inci, kotak dialog Lineweight Settings dan entri Lineweight Settings… di daftar tarik-turun.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#lineweights--lwdisplay--lweight--lw--lineweight---lweight--es-grosorlin---grosorlin--pt-br-esplinha--esl---esplinha--fr-epaissligne--epl--epligne---epaissligne--it-spesslin--sli--spesslinea--lineweight---spesslin--de-lstärke--linienstärke--lst---lstärke--ru-веслин--вли---веслин--pl-szerlin--sl---szerlin--cs-tlčáry--tlč---tlčáry--hu-vvast--vonalvastagság--vv---vvast)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah LWEIGHT di AutoCAD?
+
+`LW`, lalu Enter atau Space; `LINEWEIGHT` juga merupakan singkatannya. Nama lengkapnya juga bisa, dan `_LWEIGHT` di AutoCAD bahasa apa pun.
+
+### Kenapa tebal garis tidak terlihat di AutoCAD?
+
+Di AutoCAD, tebal garis tampil di layar hanya jika tombol Tebal garis di bilah status menyala (LWDISPLAY 1); awalnya mati. Di sini awalnya menyala. Tebal garis yang tipis semuanya digambar sebagai garis tertipis layar, jadi perbedaannya terlihat pada yang lebih tebal; dan objek yang tebal garisnya ByLayer mengambil tebal garis layernya.
+
+### Cara mengubah tebal garis objek yang sudah ada?
+
+Pilih objeknya dan pilih tebal garis di baris Tebal garis pada palet Properti, atau ubah tebal garis layernya sendiri di Pengelola properti layer jika objeknya ByLayer. LWEIGHT hanya mengatur tebal garis objek yang digambar setelahnya.
+
+### Apa saja tebal garis yang ada di AutoCAD?
+
+24 nilai tetap dalam milimeter: 0.00, 0.05, 0.09, 0.13, 0.15, 0.18, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.53, 0.60, 0.70, 0.80, 0.90, 1.00, 1.06, 1.20, 1.40, 1.58, 2.00 dan 2.11. Ketik nilai lain, misalnya 0.45, dan LWEIGHT mengambil yang terdekat, yang lebih tipis jika sama dekatnya.
+
+## Perintah terkait [#related]
+
+- [Perintah LINETYPE di AutoCAD](/docs/commands/linetype)
+- [Perintah LAYER di AutoCAD](/docs/commands/layer)
+- [Perintah PROPERTIES di AutoCAD](/docs/commands/properties)
+- [Perintah PLINE di AutoCAD](/docs/commands/pline)

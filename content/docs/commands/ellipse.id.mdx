@@ -1,0 +1,74 @@
+---
+title: "Perintah ELLIPSE di AutoCAD"
+metaTitle: "Cara membuat elips di AutoCAD: ELLIPSE (EL)"
+description: "Cara kerja perintah ELLIPSE (EL), prompt demi prompt: satu sumbu dan setengah sumbu lainnya, dari Center, Rotation, dan busur elips Arc. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ELLIPSE di AutoCAD?","answer":"EL, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _ELLIPSE di AutoCAD bahasa apa pun."},{"question":"Cara membuat setengah elips di AutoCAD?","answer":"Pilih Arc, tentukan sumbu dan jaraknya, lalu sudut awal 0 dan sudut akhir 180. Atau tekan Enter pada Included, yang secara default menyapu 180."},{"question":"Cara membuat elips dari titik pusatnya?","answer":"Pilih Center, tentukan titik pusat, lalu ujung satu sumbu, lalu jarak dari titik pusat ke ujung sumbu lainnya: kedua setengah sumbu elips."},{"question":"Cara membuat lingkaran isometrik di AutoCAD?","answer":"AutoCAD membuatnya dengan Isocircle pada ELLIPSE, setelah gaya snap diatur isometrik. Keduanya belum ada di MellowCAD."}]
+---
+
+ELLIPSE membuat elips dari kedua ujung satu sumbu, lalu jarak dari titik tengahnya ke ujung sumbu lainnya: setengah panjang sumbu lain itu. Sumbu mana pun boleh lebih panjang. Hasilnya elips sejati, seperti di AutoCAD, bukan polyline, sehingga snap Titik pusat, Kuadran, dan Terdekat bekerja padanya, dan grip-nya memindahkan elips dan mengatur setiap setengah sumbunya. Saat Anda menentukan ujung kedua, garis putus-putus berwarna kuning tua membentang dari ujung pertama; saat menentukan jarak, elips mengikuti kursor. Elips dibuat di layer aktif, dengan properti yang aktif saat elips ditetapkan.
+
+- **Perintah:** `ELLIPSE`
+- **Singkatan:** `EL`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `EL` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="ellipse" caption="Elips dari kedua ujung sebuah sumbu, satu elips dari Center, dan setengah busur elips Arc, dari 0 sampai 180 derajat." />
+
+## Opsi [#options]
+
+### `Arc` (`A`) [#arc]
+
+Membuat busur elips: prompt yang sama seperti elips, lalu sudut awal dan sudut akhir, berlawanan arah jarum jam dari ujung sumbu pertama yang Anda tentukan.
+
+### `Center` (`C`) [#center]
+
+Dimulai dari titik pusat: lalu ujung satu sumbu, lalu jarak ke sumbu lainnya.
+
+### `Rotation` (`R`) [#rotation]
+
+Sebagai ganti jarak: sudut putar elips terhadap sumbu pertamanya, seperti lingkaran yang dilihat pada sudut itu. 0 menghasilkan lingkaran; sudut yang selisihnya dengan 90 tidak sampai 0.6 derajat ditolak dengan `*Invalid*`.
+
+### `Parameter` (`P`) [#parameter]
+
+Pada busur, sebagai ganti sudut awal atau akhir: sudut pada lingkaran tempat elips digambar, yaitu parameter AutoCAD. `Angle` kembali ke sudut.
+
+### `Included angle` (`I`) [#included-angle]
+
+Pada busur, sebagai ganti sudut akhir: seberapa jauh busur menyapu dari titik awal. Enter menerima 180, setengah elips.
+
+## Yang belum bisa dilakukan [#missing]
+
+Isocircle, yang ditawarkan AutoCAD hanya dengan gaya snap isometrik, yang belum dibuat di sini. PELLIPSE 1, elips yang digambar sebagai polyline. Mengarsir atau memberi dimensi pada elips, dan snap Perpotongan, Titik singgung, dan Tegak lurus padanya. Grip panah di ujung busur elips, yang di sini digambar persegi, dan mengetik panjang atau sudut saat grip panas. Titik dengan Z pada prompt jarak diukur pada tampak denah, sedangkan AutoCAD mengukurnya dalam ruang.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#ellipse--el--es-elipse--el--pt-br-elipse--el--fr-ellipse--el--it-ellisse--el--de-ellipse--el--ru-эллипс--э--pl-elipsa--e--cs-elipsa--el--hu-ellipsz--ell)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ELLIPSE di AutoCAD?
+
+`EL`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_ELLIPSE` di AutoCAD bahasa apa pun.
+
+### Cara membuat setengah elips di AutoCAD?
+
+Pilih `Arc`, tentukan sumbu dan jaraknya, lalu sudut awal `0` dan sudut akhir `180`. Atau tekan Enter pada `Included`, yang secara default menyapu 180.
+
+### Cara membuat elips dari titik pusatnya?
+
+Pilih `Center`, tentukan titik pusat, lalu ujung satu sumbu, lalu jarak dari titik pusat ke ujung sumbu lainnya: kedua setengah sumbu elips.
+
+### Cara membuat lingkaran isometrik di AutoCAD?
+
+AutoCAD membuatnya dengan Isocircle pada ELLIPSE, setelah gaya snap diatur isometrik. Keduanya belum ada di MellowCAD.
+
+## Perintah terkait [#related]
+
+- [Perintah CIRCLE di AutoCAD](/docs/commands/circle)
+- [Perintah ARC di AutoCAD](/docs/commands/arc)
+- [Perintah OFFSET di AutoCAD](/docs/commands/offset)
+- [Perintah BREAK di AutoCAD](/docs/commands/break)

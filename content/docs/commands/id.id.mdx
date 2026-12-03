@@ -1,0 +1,47 @@
+---
+title: "Perintah ID di AutoCAD"
+metaTitle: "Perintah ID di AutoCAD: koordinat titik"
+description: "Cara kerja ID di AutoCAD: klik atau snap sebuah titik dan baca X, Y dan Z-nya dalam UCS aktif di baris perintah, juga di dalam perintah lain. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Perintah ID di AutoCAD digunakan untuk apa?","answer":"Untuk mengetahui letak sebuah titik: X, Y dan Z, dalam UCS aktif. Perintah ini tidak menggambar dan tidak mengubah apa pun."},{"question":"Cara mengetahui koordinat titik di AutoCAD?","answer":"Ketik ID, lalu klik titiknya dengan snap objek, Titik ujung atau Titik pusat, agar jatuh tepat di titik itu. Koordinatnya ditulis di baris perintah."},{"question":"Cara melihat koordinat Z sebuah titik?","answer":"Snap ke titik itu dengan snap objek: ID menuliskan Z objek di sana. Klik biasa memberikan Z bidang elevasi, yaitu 0 kecuali ELEVATION atau UCS menaikkannya."},{"question":"Kenapa ID menampilkan koordinat yang tidak sesuai?","answer":"ID membaca dalam UCS aktif. Jika UCS dipindah atau diputar, angkanya diukur dari titik asalnya sepanjang sumbu-sumbunya: UCS World untuk membaca koordinat dunia."}]
+---
+
+ID menuliskan koordinat sebuah titik. Pada `Specify point:` klik titiknya, snap ke titik itu atau ketikkan, dan ID menuliskan X, Y dan Z-nya dalam satu baris di baris perintah, lalu selesai. Nilainya dalam UCS aktif, dengan presisi gambar. Dengan snap objek, Z adalah ketinggian objek di titik itu; tanpa snap, Z adalah Z bidang elevasi. Enter mengakhirinya tanpa pesan apa pun, dan objek yang dipilih sebelum ID dilepas saat perintah dimulai. Jika diketik dengan apostrof, `'ID`, perintah ini berjalan di dalam perintah lain, yang berlanjut setelahnya.
+
+- **Perintah:** `ID`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `ID` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="id" caption="ID dengan snap Titik pusat pada lubang sebuah pelat: X, Y dan Z titik pusatnya." />
+
+## Pertanyaan [#questions]
+
+### Perintah ID di AutoCAD digunakan untuk apa?
+
+Untuk mengetahui letak sebuah titik: X, Y dan Z, dalam UCS aktif. Perintah ini tidak menggambar dan tidak mengubah apa pun.
+
+### Cara mengetahui koordinat titik di AutoCAD?
+
+Ketik `ID`, lalu klik titiknya dengan snap objek, Titik ujung atau Titik pusat, agar jatuh tepat di titik itu. Koordinatnya ditulis di baris perintah.
+
+### Cara melihat koordinat Z sebuah titik?
+
+Snap ke titik itu dengan snap objek: ID menuliskan Z objek di sana. Klik biasa memberikan Z bidang elevasi, yaitu 0 kecuali ELEVATION atau UCS menaikkannya.
+
+### Kenapa ID menampilkan koordinat yang tidak sesuai?
+
+ID membaca dalam UCS aktif. Jika UCS dipindah atau diputar, angkanya diukur dari titik asalnya sepanjang sumbu-sumbunya: [`UCS`](/docs/commands/ucs) World untuk membaca koordinat dunia.
+
+## Perintah terkait [#related]
+
+- [Perintah DIST di AutoCAD](/docs/commands/dist)
+- [Perintah LIST di AutoCAD](/docs/commands/list)
+- [Perintah UCS di AutoCAD](/docs/commands/ucs)
+- [Perintah AREA di AutoCAD](/docs/commands/area)
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#id--es-id--pt-br-id--fr-id--it-id--de-id--ru-коорд--pl-id--cs-id--hu-koord)

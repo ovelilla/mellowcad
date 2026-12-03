@@ -1,0 +1,85 @@
+---
+title: "Perintah ARRAYRECT di AutoCAD"
+metaTitle: "Array persegi panjang di AutoCAD: ARRAYRECT"
+description: "Cara kerja ARRAYRECT di AutoCAD, prompt demi prompt: kolom, baris dan level, jaraknya, asosiatif atau tidak. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara memulai array persegi panjang di AutoCAD?","answer":"Ketik ARRAYRECT, yang tidak memiliki singkatan, atau AR untuk ARRAY lalu Enter di pertanyaannya, karena persegi panjang adalah default-nya. Pilih objek dan tekan Enter: array langsung digambar, siap diedit."},{"question":"Cara mengatur jarak antarbaris dan antarkolom?","answer":"Pilih Spacing dan ketik jarak antarkolom, lalu antarbaris; jarak negatif mengarah ke kiri atau ke bawah. Dengan Unit, dua sudut memberikan keduanya sekaligus. Atau seret panah-panah di kolom dan baris kedua."},{"question":"Cara membuat salinan array menjadi objek terpisah?","answer":"Pilih ASsociative dan jawab No sebelum menekan Enter: setiap salinan menjadi objek tersendiri. Array asosiatif bisa dipecah menjadi item-itemnya nanti dengan EXPLODE."},{"question":"Cara membuat array 3D?","answer":"Pilih Levels: baris dan kolom disalin ke atas sepanjang Z UCS, sebanyak level yang Anda sebutkan, dengan jarak yang Anda berikan. Rows juga meminta elevasi, yang menaikkan setiap baris di atas baris sebelumnya."}]
+---
+
+ARRAYRECT menyalin pilihan objek dalam kolom dan baris, dan dalam level jika diinginkan, sebagai satu objek array. Perintah ini meminta objek, menyebutkan jenis array dan apakah array asosiatif, dan langsung menampilkannya: 4 kolom sepanjang X UCS dan 3 baris sepanjang Y-nya, berjarak satu setengah kali ukuran pilihan. Lalu satu prompt mengeditnya secara langsung sampai Enter membuatnya, melalui opsi-opsinya atau grip pratinjau, seperti di AutoCAD: klik salah satu panahnya, lalu klik tujuan panah itu atau ketik angka, untuk menentukan jumlah atau jarak. Escape di sana juga membuat array. Objek yang dipilih menjadi item pertamanya.
+
+- **Perintah:** `ARRAYRECT`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `ARRAYRECT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="arrayrect" caption="Sebuah persegi dan lingkarannya dalam 5 kolom dan 3 baris, berjarak 16 dan 14: jumlahnya diberikan, lalu jaraknya." />
+
+## Opsi [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+`Yes`, default-nya, membuat satu objek array: grip-nya dan palet Properti mengubahnya nanti, dan [`EXPLODE`](/docs/commands/explode) memecahnya menjadi item-item. `No` membuat salinan terpisah di samping objek yang dipilih. Jawabannya disimpan selama sesi, juga oleh ARRAYPOLAR dan ARRAYPATH.
+
+### `COUnt` (`COU`) [#count]
+
+Jumlah kolom, lalu jumlah baris, masing-masing dari 1 sampai 32767.
+
+### `Spacing` (`S`) [#spacing]
+
+Jarak antarkolom, lalu antarbaris, negatif ke kiri atau ke bawah. Atau `Unit`: dua sudut persegi panjang yang sisi-sisinya adalah kedua jarak tersebut.
+
+### `COLumns` (`COL`) [#columns]
+
+Jumlah kolom dan jarak antarkolom.
+
+### `Rows` (`R`) [#rows]
+
+Jumlah baris, jarak antarbaris, dan elevasi yang dinaikkan setiap baris terhadap baris sebelumnya.
+
+### `Levels` (`L`) [#levels]
+
+Salinan yang ditumpuk sepanjang Z UCS: jumlah level, lalu jarak antarlevel, atau dengan `Total` jarak dari level pertama ke level terakhir.
+
+### `eXit` (`X`) [#exit]
+
+Membuat array dan mengakhiri perintah, seperti Enter.
+
+## Yang belum bisa dilakukan [#missing]
+
+Base point; Total pada jarak antarkolom dan antarbaris (Levels memilikinya); Expression, yang mengikat sebuah nilai ke parameter gambar. ARRAYEDIT dan ARRAYCLOSE, yang mengedit sumber array atau mengganti item-itemnya. Karena itu tab Array yang terbuka saat array dipilih tidak memiliki Base Point, Options atau Tutup array. Menu grip array (Column Count, Total Column Spacing, Axis Angle…) dan Ctrl untuk berganti di antaranya, sehingga jarak total atau sudut sumbu tidak bisa diatur dari grip; grip juga tidak menulis barisnya di baris perintah. X dasar dan Y dasar di palet tidak bisa diketik ulang.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arrayrect--es-matrizrectang--pt-br-matrizretang--fr-reseaurect--it-serierettang--de-reiherechteck--ru-массивпрямоуг--pl-szykprost--cs-obdpole--hu-kiosztnégysz)
+
+## Pertanyaan [#questions]
+
+### Cara memulai array persegi panjang di AutoCAD?
+
+Ketik `ARRAYRECT`, yang tidak memiliki singkatan, atau `AR` untuk [`ARRAY`](/docs/commands/array) lalu Enter di pertanyaannya, karena persegi panjang adalah default-nya. Pilih objek dan tekan Enter: array langsung digambar, siap diedit.
+
+### Cara mengatur jarak antarbaris dan antarkolom?
+
+Pilih `Spacing` dan ketik jarak antarkolom, lalu antarbaris; jarak negatif mengarah ke kiri atau ke bawah. Dengan `Unit`, dua sudut memberikan keduanya sekaligus. Atau seret panah-panah di kolom dan baris kedua.
+
+### Cara membuat salinan array menjadi objek terpisah?
+
+Pilih `ASsociative` dan jawab `No` sebelum menekan Enter: setiap salinan menjadi objek tersendiri. Array asosiatif bisa dipecah menjadi item-itemnya nanti dengan [`EXPLODE`](/docs/commands/explode).
+
+### Cara membuat array 3D?
+
+Pilih `Levels`: baris dan kolom disalin ke atas sepanjang Z UCS, sebanyak level yang Anda sebutkan, dengan jarak yang Anda berikan. `Rows` juga meminta elevasi, yang menaikkan setiap baris di atas baris sebelumnya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: denah tangga](/docs/exercises/stairs)
+
+## Perintah terkait [#related]
+
+- [Perintah ARRAY di AutoCAD](/docs/commands/array)
+- [Perintah ARRAYPOLAR di AutoCAD](/docs/commands/arraypolar)
+- [Perintah ARRAYPATH di AutoCAD](/docs/commands/arraypath)
+- [Perintah COPY di AutoCAD](/docs/commands/copy)

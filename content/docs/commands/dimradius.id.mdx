@@ -1,0 +1,67 @@
+---
+title: "Perintah DIMRADIUS di AutoCAD"
+metaTitle: "Dimensi jari-jari di AutoCAD: DIMRADIUS (DRA)"
+description: "Cara perintah DIMRADIUS (DRA) memberi dimensi lingkaran, busur, atau fillet: pilih kurvanya, lalu letakkan teks R di dalam atau di luar. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIMRADIUS di AutoCAD?","answer":"DRA, atau DIMRAD, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIMRADIUS di AutoCAD bahasa apa pun."},{"question":"Cara memberi dimensi fillet atau sudut bulat?","answer":"Pilih lengkungannya: fillet adalah busur, atau segmen busur polyline, seperti sudut yang dibulatkan RECTANG dengan opsi Fillet, dan DIMRADIUS menerima keduanya."},{"question":"Kenapa objek tidak bisa dipilih untuk diberi dimensi?","answer":"DIMRADIUS menerima lingkaran, busur, atau segmen busur polyline, termasuk di layer yang dikunci. Objek lain, termasuk elips, memunculkan “Object selected is not a circle or arc.” dan pertanyaannya diulang; kurva di dalam referensi blok belum dapat dipilih."},{"question":"Cara menambahkan TYP pada dimensi jari-jari?","answer":"Pilih Text sebelum meletakkannya dan ketik “<> TYP”: <> adalah hasil ukur beserta R-nya, sehingga dimensinya terbaca “R10 TYP”. Setelah diletakkan, Teks pengganti di palet Properti mengubahnya."}]
+---
+
+DIMRADIUS memberi dimensi jari-jari lingkaran, busur, atau segmen busur polyline. Pilih kurvanya, dan baris perintah langsung menyebutkan hasil ukurnya; lalu letakkan dimensinya, dan perintah selesai. Seperti di AutoCAD, teksnya adalah jari-jari yang didahului R, pada garis searah jari-jari yang berakhir dengan satu anak panah pada kurva, di dalam atau di luar kurva sesuai letak yang Anda pilih. Di luar, garis berlanjut melintasi kurva sampai ke titik pusat, seperti yang digambar ISO-25.
+
+- **Perintah:** `DIMRADIUS`
+- **Singkatan:** `DIMRAD`, `DRA`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DRA` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimradius" caption="Sudut bulat sebuah pelat diberi dimensi di luar dan lubangnya di dalam: setiap kurva dipilih, lalu teksnya diletakkan." />
+
+## Opsi [#options]
+
+### `Text` (`T`) [#text]
+
+Meminta teks yang ditulis sebagai pengganti hasil ukur, yang ditawarkan sebagai default: Enter mempertahankan hasil ukur. Dalam teks yang Anda ketik, `<>` mewakili hasil ukur beserta R-nya, sehingga `<> TYP` menuliskan `R10 TYP` untuk jari-jari 10.
+
+### `Angle` (`A`) [#angle]
+
+Meminta sudut teks, yang kemudian digambar pada sudut itu, dengan bagian tengahnya pada garis, dan garis berhenti di teks. 0 mengembalikannya sepanjang garis.
+
+## Yang belum bisa dilakukan [#missing]
+
+Mtext: teks dimensi hanya satu baris, diatur dengan `Text` di baris perintah, tidak pernah di editor teks. Pada busur, anak panah tetap di antara ujung-ujungnya, sedangkan AutoCAD menggambar garis bantu busur ke dimensi yang diletakkan di luar ujung-ujung itu. Kurva di dalam referensi blok tidak dapat dipilih. Garis sumbu dari gaya dimensi (ukuran tanda pusat negatif) tidak digambar, dan pengaturan gaya untuk teks di luar kurva tidak tersedia: teks selalu searah garis, tanpa landing, seperti yang digambar ISO-25. Dimensi tidak asosiatif: dimensi tidak mengikuti kurva yang diukurnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimradius--dimrad--dra--es-acoradio--acorad--pt-br-cotaraios--cra--dimrad--fr-cotrayon--coty--it-dimraggio--dra--de-bemradius--bmrad--ru-рзмрадиус--рра--pl-wympromień--wr--wymr--cs-kótyrádius--kra--kotyra--hu-méretsugár--msu--msug)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIMRADIUS di AutoCAD?
+
+`DRA`, atau `DIMRAD`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIMRADIUS` di AutoCAD bahasa apa pun.
+
+### Cara memberi dimensi fillet atau sudut bulat?
+
+Pilih lengkungannya: fillet adalah busur, atau segmen busur polyline, seperti sudut yang dibulatkan [`RECTANG`](/docs/commands/rectang) dengan opsi `Fillet`, dan DIMRADIUS menerima keduanya.
+
+### Kenapa objek tidak bisa dipilih untuk diberi dimensi?
+
+DIMRADIUS menerima lingkaran, busur, atau segmen busur polyline, termasuk di layer yang dikunci. Objek lain, termasuk elips, memunculkan `Object selected is not a circle or arc.` dan pertanyaannya diulang; kurva di dalam referensi blok belum dapat dipilih.
+
+### Cara menambahkan TYP pada dimensi jari-jari?
+
+Pilih `Text` sebelum meletakkannya dan ketik `<> TYP`: `<>` adalah hasil ukur beserta R-nya, sehingga dimensinya terbaca `R10 TYP`. Setelah diletakkan, Teks pengganti di palet Properti mengubahnya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: braket L](/docs/exercises/l-bracket)
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link)
+
+## Perintah terkait [#related]
+
+- [Perintah DIMDIAMETER di AutoCAD](/docs/commands/dimdiameter)
+- [Perintah DIMANGULAR di AutoCAD](/docs/commands/dimangular)
+- [Dimensi di AutoCAD: perintah DIMLINEAR](/docs/commands/dimlinear)
+- [Perintah DIMSTYLE di AutoCAD](/docs/commands/dimstyle)

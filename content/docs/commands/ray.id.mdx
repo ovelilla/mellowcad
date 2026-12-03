@@ -1,0 +1,53 @@
+---
+title: "Perintah RAY di AutoCAD"
+metaTitle: "Perintah RAY di AutoCAD: garis tak terhingga"
+description: "Perintah RAY di AutoCAD menggambar garis konstruksi dari satu titik yang memanjang tanpa batas ke satu arah, dan cara memotongnya jadi garis. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Perintah RAY digunakan untuk apa di AutoCAD?","answer":"Untuk garis konstruksi yang punya titik awal: berawal di satu titik dan memanjang terus ke satu arah. Gunakan sebagai acuan untuk menggambar, lalu potong menjadi garis atau hapus."},{"question":"Apa singkatan perintah RAY di AutoCAD?","answer":"Tidak ada: AutoCAD tidak memberi RAY singkatan, jadi ketik RAY lengkap. Perintah ini ada di panel Gambar yang diperluas pada ribbon, dan di sini di alat Gambar, di samping Garis konstruksi."},{"question":"Cara membuat sinar berhenti di sebuah garis?","answer":"Potong dengan trim: jalankan TRIM dan klik bagian yang melewati garis itu. Yang tersisa dari titik awal sampai garis itu adalah objek garis."},{"question":"Apa perbedaan ray dan line di AutoCAD?","answer":"Garis (line) punya dua ujung; sinar (ray) punya satu, titik awalnya, dan memanjang tanpa akhir. Dalam file DXF sinar disimpan sebagai RAY, dan dibuka sebagai RAY."}]
+---
+
+Perintah RAY menggambar sinar (ray): garis konstruksi yang berawal di satu titik dan memanjang tanpa batas ke satu arah. Klik titik awal, lalu titik yang dilewati: sinar berawal di titik pertama dan melewati titik kedua. Setiap titik berikutnya membuat sinar lain dari titik awal yang sama, sampai Enter mengakhiri perintah. Titik yang dilewati yang sama dengan titik awal ditolak dengan `*Invalid*`. Setiap sinar berada di layer aktif dengan warna, jenis garis dan tebal garis yang aktif.
+
+Sinar melintasi tampilan sejauh apa pun Anda melakukan pan atau zoom, dan batas gambar (extents) tidak menyertakannya, seperti di AutoCAD. Snap Titik ujung menemukan titik awalnya, Terdekat, Tegak lurus dan Perpotongan bekerja di sepanjangnya. [`TRIM`](/docs/commands/trim) dan [`BREAK`](/docs/commands/break) mengubah bagian yang memuat titik awal menjadi garis, dan [`EXTEND`](/docs/commands/extend) memperpanjang titik awal mundur ke tepi di belakangnya. [`XLINE`](/docs/commands/xline) menggambar garis yang memanjang ke dua arah.
+
+- **Perintah:** `RAY`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `RAY` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="ray" caption="Sinar dari satu titik awal melalui tiga titik, masing-masing terus memanjang melewati tepi tampilan." />
+
+## Yang belum bisa dilakukan [#missing]
+
+LENGTHEN dan JOIN pada sinar belum dicocokkan dengan AutoCAD, begitu pula menu grip-nya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#ray--es-rayo--pt-br-raio--fr-demidroite--it-raggio--de-strahl--ru-луч--pl-półprosta--cs-polopřímka--hu-sugár)
+
+## Pertanyaan [#questions]
+
+### Perintah RAY digunakan untuk apa di AutoCAD?
+
+Untuk garis konstruksi yang punya titik awal: berawal di satu titik dan memanjang terus ke satu arah. Gunakan sebagai acuan untuk menggambar, lalu potong menjadi garis atau hapus.
+
+### Apa singkatan perintah RAY di AutoCAD?
+
+Tidak ada: AutoCAD tidak memberi RAY singkatan, jadi ketik `RAY` lengkap. Perintah ini ada di panel Gambar yang diperluas pada ribbon, dan di sini di alat Gambar, di samping Garis konstruksi.
+
+### Cara membuat sinar berhenti di sebuah garis?
+
+Potong dengan trim: jalankan [`TRIM`](/docs/commands/trim) dan klik bagian yang melewati garis itu. Yang tersisa dari titik awal sampai garis itu adalah objek garis.
+
+### Apa perbedaan ray dan line di AutoCAD?
+
+Garis (line) punya dua ujung; sinar (ray) punya satu, titik awalnya, dan memanjang tanpa akhir. Dalam file DXF sinar disimpan sebagai RAY, dan dibuka sebagai RAY.
+
+## Perintah terkait [#related]
+
+- [Perintah XLINE di AutoCAD](/docs/commands/xline)
+- [Perintah LINE di AutoCAD](/docs/commands/line)
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)
+- [Perintah EXTEND di AutoCAD](/docs/commands/extend)

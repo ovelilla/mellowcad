@@ -1,0 +1,52 @@
+---
+title: "Latihan AutoCAD isometrik: balok bertingkat"
+metaTitle: "Latihan gambar isometrik AutoCAD: balok"
+description: "Gambar balok bertingkat isometrik di AutoCAD dengan LINE dan koordinat polar sepanjang sumbu 30°, 90° dan 150°, lalu beri dimensi. Gratis, langkah demi langkah."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Gambar balok bertingkat ini secara isometrik, dalam milimeter: panjang 60, dalam 40 dan tinggi 40, dengan anak tangga sedalam 20 dan setinggi 20 di sepanjang sisi depannya. Setiap tepi mengikuti salah satu sumbu isometrik: 30° dan 210° untuk panjang, 150° dan 330° untuk kedalaman, 90° dan 270° untuk tinggi. MellowCAD belum memiliki fitur gambar isometrik AutoCAD, yaitu snap isometrik dan isocircle, sehingga tepi-tepinya adalah garis yang diketik dengan koordinat polar, panjang dan sudut.
+
+- **Latihan:** Menengah · Teknik mesin · Isometrik
+- **Perintah:** [`LINE`](/docs/commands/line), [`DIMALIGNED`](/docs/commands/dimaligned)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=isometric-block), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/isometric-block" caption="Balok bertingkat dalam tampilan isometrik, panjang 60, dalam 40 dan tinggi 40, ukurannya didimensi sepanjang tepinya." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar sisi depan anak tangga [#front]
+
+Di layer “Garis gambar”, [`LINE`](/docs/commands/line) dari `0,0`, sudut depan bawah: `60<30`, `20<90`, `60<210`, lalu `Close`.
+
+<Session name="exercises/isometric-block/front" caption="1. Gambar sisi depan anak tangga" />
+
+### 2. Gambar sisi samping [#side]
+
+Dari `0,0` lagi, sisi kiri: `40<150`, `40<90`, `20<330`, `20<270` dan `20<330`. Enter mengakhiri garis di tepi depan anak tangga.
+
+<Session name="exercises/isometric-block/side" caption="2. Gambar sisi samping" />
+
+### 3. Gambar sisi atas [#top]
+
+Sisanya berawal dari sudut yang sudah digambar: ketik `_END`, snap objek Titik ujung untuk satu titik, lalu pilih sudutnya. Dari sudut kanan atas sisi depan: `20<150`, `20<90`, `20<150` dan `60<210`. Lalu dua garis `60<210`, dari kaki tanjakan dan dari puncaknya.
+
+<Session name="exercises/isometric-block/top" caption="3. Gambar sisi atas" />
+
+### 4. Beri dimensi [#dimensions]
+
+Di layer “Dimensi”, [`DIMALIGNED`](/docs/commands/dimaligned) sepanjang tepi-tepinya, masing-masing diletakkan di samping tepinya sendiri: 60 dan 40 di bawah, 40 di sisi kiri ke atas, 20 di sisi kanan ke atas.
+
+<Session name="exercises/isometric-block/dimensions" caption="4. Beri dimensi" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 3D: puli](/docs/exercises/pulley): Menengah · Teknik mesin · Solid 3D
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link): Mahir · Teknik mesin · 2D
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block): Mahir · Teknik mesin · Solid 3D
+- [Latihan AutoCAD](/docs/exercises)

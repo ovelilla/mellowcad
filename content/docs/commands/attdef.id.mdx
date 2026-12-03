@@ -1,0 +1,85 @@
+---
+title: "Perintah ATTDEF di AutoCAD"
+metaTitle: "Atribut blok di AutoCAD: perintah ATTDEF (ATT)"
+description: "Cara ATTDEF (ATT) di AutoCAD mendefinisikan atribut blok: mode, tag, prompt dan nilai default-nya, lalu letak teksnya. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ATTDEF di AutoCAD?","answer":"ATT, lalu Enter atau Space; juga DDATTDEF. -ATT adalah -ATTDEF, bentuk baris perintahnya, yang di sini juga dijalankan ATTDEF. _ATTDEF bisa dipakai di AutoCAD bahasa apa pun."},{"question":"Cara membuat blok dengan atribut di AutoCAD?","answer":"Gambar simbolnya, lalu jalankan ATTDEF untuk setiap atribut dan tempatkan teksnya di tempat nilai akan tampil. Jalankan BLOCK, pilih titik dasar dan pilih simbol serta atribut-atributnya, dalam urutan yang harus ditanyakan INSERT. Setiap INSERT blok itu lalu menanyakan nilai untuk setiap atribut, dengan menawarkan default-nya."},{"question":"Apa perbedaan tag, prompt dan nilai default?","answer":"Tag menamai atribut, sebagai pengenal: itulah yang ditampilkan definisinya, dan label kolom di EATTEDIT. Prompt adalah pertanyaan yang diajukan INSERT untuk nilainya. Default adalah nilai yang ditawarkan, yang diterima dengan Enter."},{"question":"Cara mengedit definisi atribut?","answer":"Klik dua kali sebelum atribut dimasukkan ke blok: TEXTEDIT membuka tag, prompt dan nilai default-nya. Setelah berada di blok, nilai setiap referensi diedit dengan ATTEDIT atau EATTEDIT."}]
+---
+
+ATTDEF mendefinisikan atribut: sebuah tag, prompt dan nilai default, yang ditempatkan di gambar sebagai satu baris teks. Pilih atribut itu bersama objek lain saat Anda membuat blok dengan [`BLOCK`](/docs/commands/block), dan setiap referensi blok tersebut menyimpan nilainya sendiri untuk atribut itu: nomor pintu, kode komponen, nama ruangan. Sampai saat itu definisinya menampilkan tag-nya.
+
+ATTDEF di AutoCAD membuka kotak dialog Attribute Definition, yang tidak dimiliki MellowCAD: di sini ATTDEF bertanya di baris perintah seperti yang ditanyakan `-ATTDEF`, seperti konsol AutoCAD. Perintah ini menyebutkan mode yang aktif dan meminta mode yang akan diubah, sampai Enter melanjutkan. Lalu tag-nya: tanpa spasi, karena spasi mengakhirinya, dan huruf kecil diubah menjadi huruf kapital; Enter saja menampilkan `Tag cannot be null`. Lalu prompt yang akan dipakai [`INSERT`](/docs/commands/insert) untuk menanyakan nilainya, dengan Enter mengambil tag, dan nilai default-nya. Terakhir, letak teksnya, dengan pertanyaan-pertanyaan [`TEXT`](/docs/commands/text): titik awal, tinggi dan rotasi. Tinggi dan perataan teks adalah milik TEXT, dipakai bersama ke dua arah. Enter di titik awal menempatkan definisi satu baris di bawah definisi terakhir, dengan tinggi, rotasi, gaya dan perataannya, sehingga atribut-atribut sebuah blok bertumpuk satu di bawah yang lain.
+
+- **Perintah:** `ATTDEF`
+- **Singkatan:** `ATT`, `DDATTDEF`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `ATT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="attdef" caption="Label pintu: atribut NUM di tengah lingkaran, prompt-nya adalah tag itu sendiri dan nilai default-nya 1, siap dimasukkan ke blok." />
+
+## Opsi [#options]
+
+### `Invisible` (`I`) [#invisible]
+
+Nilainya tidak tampil pada referensi, sampai [`ATTDISP`](/docs/commands/attdisp) menampilkannya. Setiap mode adalah sakelar: memilihnya membalik nilainya antara `Y` dan `N`, menulis ulang mode-mode itu dan bertanya sekali lagi. Mode tetap terpasang untuk ATTDEF berikutnya.
+
+### `Constant` (`C`) [#constant]
+
+Setiap referensi menyimpan nilai yang sama, yang diminta ATTDEF sebagai ganti prompt dan default; INSERT tidak pernah menanyakannya.
+
+### `Verify` (`V`) [#verify]
+
+INSERT menanyakan nilainya untuk kedua kalinya, untuk memeriksanya, setelah menanyakan setiap nilai satu kali.
+
+### `Preset` (`P`) [#preset]
+
+INSERT tidak menanyakan nilainya: setiap referensi mengambil nilai default.
+
+### `Lock position` (`L`) [#lock-position]
+
+Menyala sejak awal: atribut tetap di tempat yang ditentukan blok.
+
+### `Justify` (`J`) [#justify]
+
+Menanyakan dari titik mana teks digantungkan pada titiknya, seperti TEXT: `Left`, `Center`, `Right`, `Middle`, atau salah satu dari sembilan titik berdasarkan atas, tengah dan bawah, kiri, tengah dan kanan. Prompt titik awal kemudian meminta titik yang disebutkan: tengah-tengah menempatkan nilai di pusat sebuah label.
+
+### `Style` (`S`) [#style]
+
+Menanyakan gaya teks yang dipakai, yang menjadi gaya aktif; `?` menampilkan daftar gaya di gambar.
+
+## Yang belum bisa dilakukan [#missing]
+
+Kotak dialog Attribute Definition: ATTDEF bertanya di baris perintah. Mode Annotative dan Multiple lines, yang dicantumkan AutoCAD 2027 setelah Lock position, dan baris-baris atribut multibaris. Field, perataan Align dan Fit, dan `?` pada Style yang menanyakan gaya mana yang akan didaftar.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attdef--att--ddattdef---attdef---att--es-atrdef--at---atrdef---at--pt-br-defatrib--da--defatr--defatribd---defatrib---da---defatr--fr-attdef--at--ddattdef---attdef---at--it-defatt--de--ddattdef---defatt---de--de-attdef--ad--ddattdef---attdef---att--ru-атопр--ат--диалатоп---атопр---ат--pl-atrdef--atr--odatrdef---atrdef--cs-atrdef--at--ddattdef--diatrdef---atrdef---at--hu-attdef--att--dpattdef---attdef---att)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ATTDEF di AutoCAD?
+
+`ATT`, lalu Enter atau Space; juga `DDATTDEF`. `-ATT` adalah `-ATTDEF`, bentuk baris perintahnya, yang di sini juga dijalankan ATTDEF. `_ATTDEF` bisa dipakai di AutoCAD bahasa apa pun.
+
+### Cara membuat blok dengan atribut di AutoCAD?
+
+Gambar simbolnya, lalu jalankan ATTDEF untuk setiap atribut dan tempatkan teksnya di tempat nilai akan tampil. Jalankan [`BLOCK`](/docs/commands/block), pilih titik dasar dan pilih simbol serta atribut-atributnya, dalam urutan yang harus ditanyakan INSERT. Setiap [`INSERT`](/docs/commands/insert) blok itu lalu menanyakan nilai untuk setiap atribut, dengan menawarkan default-nya.
+
+### Apa perbedaan tag, prompt dan nilai default?
+
+Tag menamai atribut, sebagai pengenal: itulah yang ditampilkan definisinya, dan label kolom di [`EATTEDIT`](/docs/commands/eattedit). Prompt adalah pertanyaan yang diajukan INSERT untuk nilainya. Default adalah nilai yang ditawarkan, yang diterima dengan Enter.
+
+### Cara mengedit definisi atribut?
+
+Klik dua kali sebelum atribut dimasukkan ke blok: [`TEXTEDIT`](/docs/commands/textedit) membuka tag, prompt dan nilai default-nya. Setelah berada di blok, nilai setiap referensi diedit dengan [`ATTEDIT`](/docs/commands/attedit) atau [`EATTEDIT`](/docs/commands/eattedit).
+
+## Perintah terkait [#related]
+
+- [Perintah BLOCK di AutoCAD](/docs/commands/block)
+- [Perintah INSERT di AutoCAD](/docs/commands/insert)
+- [Perintah ATTEDIT di AutoCAD](/docs/commands/attedit)
+- [Perintah ATTDISP di AutoCAD](/docs/commands/attdisp)
+- [Perintah EATTEDIT di AutoCAD](/docs/commands/eattedit)

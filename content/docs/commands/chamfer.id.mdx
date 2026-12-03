@@ -1,0 +1,78 @@
+---
+title: "Perintah CHAMFER di AutoCAD"
+metaTitle: "Cara chamfer di AutoCAD (CHA): jarak dan opsi"
+description: "Cara kerja CHAMFER (CHA) di AutoCAD, prompt demi prompt: dua jarak, dua garis atau sudut-sudut polyline, Multiple, Shift. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah CHAMFER di AutoCAD?","answer":"CHA, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _CHAMFER di AutoCAD bahasa apa pun."},{"question":"Cara membuat chamfer 45 derajat di AutoCAD?","answer":"Pilih Distance, ketik jaraknya dan tekan Enter di jarak kedua: pada sudut siku-siku, dua jarak yang sama membuat potongan miring 45 derajat."},{"question":"Apa perbedaan CHAMFER dan FILLET?","answer":"CHAMFER menghubungkan dua garis dengan potongan miring yang lurus; FILLET dengan busur yang menyinggung keduanya. Keduanya memotong atau memperpanjang garis sampai bentuk itu, dan keduanya membuat sudut tajam pada 0 atau dengan Shift ditahan saat memilih garis kedua."},{"question":"Kenapa CHAMFER tidak bisa dipakai?","answer":"Perintah ini menyebutkan alasannya: “Chamfer distance is too large” jika jarak melewati ujung garisnya, “Lines are parallel” untuk garis-garis sejajar, dan “Chamfer requires 2 lines (not arc segments).” untuk busur atau lingkaran. Dengan kedua jarak 0, perintah ini membuat sudut, bukan potongan miring."},{"question":"Cara chamfer semua sudut persegi panjang?","answer":"Persegi panjang adalah polyline: pilih Polyline dan pilih persegi panjang itu, dan setiap sudutnya di-chamfer dengan jarak yang aktif."}]
+---
+
+CHAMFER (memangkas sudut) memotong sudut di antara dua garis dengan potongan miring yang lurus. Pilih garis pertama, lalu garis kedua: masing-masing dipotong atau diperpanjang sampai potongan miring, yang pertama sejauh jarak pertama dan yang kedua sejauh jarak kedua, dan potongan miring menghubungkan keduanya. Perintah ini bekerja pada dua garis, pada dua segmen lurus sebuah polyline, atau pada garis dan polyline, yang disambungkannya menjadi satu polyline. Seperti di AutoCAD, baris pertamanya menyebutkan jarak yang aktif, yang disimpan di dalam gambar; keduanya 0, default-nya, membuat sudut tajam, dengan garis-garis yang bertemu. Saat Anda memilih garis kedua, sudut yang akan dibuatnya ditampilkan di atas garis-garis itu.
+
+- **Perintah:** `CHAMFER`
+- **Singkatan:** `CHA`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `CHA` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="chamfer" caption="Empat garis, lalu Distance 10 untuk keduanya dan Multiple: dua sudut dipangkas, dua dibiarkan tajam." />
+
+## Opsi [#options]
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan chamfer terakhir dalam jalannya perintah ini, beserta perubahan jaraknya.
+
+### `Polyline` (`P`) [#polyline]
+
+Meminta polyline 2D dan memangkas setiap sudutnya, lalu menyebutkan berapa garis yang di-chamfer dan alasan jika ada yang tidak.
+
+### `Distance` (`D`) [#distance]
+
+Meminta jarak chamfer pertama dan kedua. Jarak kedua menawarkan jarak pertama, sehingga Enter di sana membuat potongan miring yang sama, 45 derajat pada sudut siku-siku.
+
+### `Multiple` (`M`) [#multiple]
+
+Terus meminta garis pertama setelah setiap chamfer, sampai Enter atau Escape.
+
+## Yang belum bisa dilakukan [#missing]
+
+Angle, yang menentukan potongan miring dengan satu jarak dan satu sudut, Method dan Trim: CHAMFER selalu bekerja dengan dua jarak dan selalu memotong garis-garisnya. Potongan miring mengambil skala jenis garis milik garis kedua di AutoCAD, tetapi tidak di sini.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#chamfer--cha--es-chaflan--ch--pt-br-chanfro--cha--fr-chanfrein--cf--it-cima--cm--de-fase--fa--ru-фаска--фас--pl-fazuj--fa--cs-zkos--zk--hu-letör--lt)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah CHAMFER di AutoCAD?
+
+`CHA`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_CHAMFER` di AutoCAD bahasa apa pun.
+
+### Cara membuat chamfer 45 derajat di AutoCAD?
+
+Pilih `Distance`, ketik jaraknya dan tekan Enter di jarak kedua: pada sudut siku-siku, dua jarak yang sama membuat potongan miring 45 derajat.
+
+### Apa perbedaan CHAMFER dan FILLET?
+
+CHAMFER menghubungkan dua garis dengan potongan miring yang lurus; [`FILLET`](/docs/commands/fillet) dengan busur yang menyinggung keduanya. Keduanya memotong atau memperpanjang garis sampai bentuk itu, dan keduanya membuat sudut tajam pada 0 atau dengan Shift ditahan saat memilih garis kedua.
+
+### Kenapa CHAMFER tidak bisa dipakai?
+
+Perintah ini menyebutkan alasannya: `Chamfer distance is too large` jika jarak melewati ujung garisnya, `Lines are parallel` untuk garis-garis sejajar, dan `Chamfer requires 2 lines (not arc segments).` untuk busur atau lingkaran. Dengan kedua jarak 0, perintah ini membuat sudut, bukan potongan miring.
+
+### Cara chamfer semua sudut persegi panjang?
+
+Persegi panjang adalah polyline: pilih `Polyline` dan pilih persegi panjang itu, dan setiap sudutnya di-chamfer dengan jarak yang aktif.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft)
+
+## Perintah terkait [#related]
+
+- [Perintah FILLET di AutoCAD](/docs/commands/fillet)
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)
+- [Perintah EXTEND di AutoCAD](/docs/commands/extend)
+- [Perintah CHAMFEREDGE di AutoCAD](/docs/commands/chamferedge)

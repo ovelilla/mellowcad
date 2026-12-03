@@ -1,0 +1,52 @@
+---
+title: "Perintah ERASE di AutoCAD"
+metaTitle: "Perintah ERASE (E) di AutoCAD: cara menghapus"
+description: "Cara kerja perintah ERASE (E): pilih objek, Enter, dan objek terhapus; tombol Delete, ALL, dan cara mengembalikannya. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ERASE di AutoCAD?","answer":"E, lalu Enter atau Space; DELETE juga merupakan singkatannya. Atau pilih objek pada Command: dan tekan tombol Delete. Nama lengkapnya juga bisa, dan _ERASE di AutoCAD bahasa apa pun."},{"question":"Cara menghapus semua objek dalam gambar AutoCAD?","answer":"Jalankan ERASE dan ketik ALL pada “Select objects:”, lalu Enter. Objek di layer yang dikunci tidak ikut, dan seleksi menyebutkan berapa jumlahnya."},{"question":"Cara mengembalikan objek yang terhapus?","answer":"Ketik U atau tekan Ctrl+Z segera: penghapusan adalah satu langkah undo. OOPS, yang mengembalikan kumpulan terakhir yang dihapus bahkan setelah perintah lain, belum dibuat."},{"question":"Apa perbedaan ERASE dan TRIM?","answer":"ERASE menghapus objek secara utuh. TRIM hanya menghapus bagian objek yang melewati tepi yang ditemuinya, dan mempertahankan sisanya."}]
+---
+
+ERASE menghapus objek yang Anda pilih dari gambar. Pilih objeknya pada `Select objects:`, dengan mengekliknya atau dengan mode seleksi AutoCAD mana pun, termasuk window atau crossing, lalu tekan Enter atau Space: objeknya hilang, dan perintah tidak mengatakan apa-apa lagi. Esc mengakhirinya tanpa menghapus apa pun. Seperti di AutoCAD, objek yang dipilih sebelum perintah langsung dihapus, dan tombol Delete saat ada objek terpilih menjalankan ERASE pada objek itu. Selama memilih, objek di bawah kursor dan objek yang sudah dipilih digambar pudar, seperti cara AutoCAD menampilkan pratinjau yang akan dihapus. Seluruh penghapusan adalah satu langkah yang dibatalkan oleh Batalkan.
+
+- **Perintah:** `ERASE`
+- **Singkatan:** `E`, `DELETE`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `E` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="erase" caption="Persegi panjang dan kedua diagonalnya: satu diagonal dipilih, lalu Enter, dan diagonal itu terhapus." />
+
+## Yang belum bisa dilakukan [#missing]
+
+OOPS, yang di AutoCAD mengembalikan kumpulan objek terakhir yang dihapus ERASE, bahkan setelah perintah lain. Di sini `U` atau Ctrl+Z membatalkan penghapusan, beserta apa pun yang dilakukan setelahnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#erase--e--delete--es-borra--b--delete--pt-br-apagar--apg--delete--fr-effacer--ef--delete--it-cancella--ca--delete--de-löschen--lö--delete--ru-стереть--с--delete--pl-wymaż--wy--delete--cs-vymaž--v--delete--hu-radír--r--delete)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ERASE di AutoCAD?
+
+`E`, lalu Enter atau Space; `DELETE` juga merupakan singkatannya. Atau pilih objek pada `Command:` dan tekan tombol Delete. Nama lengkapnya juga bisa, dan `_ERASE` di AutoCAD bahasa apa pun.
+
+### Cara menghapus semua objek dalam gambar AutoCAD?
+
+Jalankan ERASE dan ketik `ALL` pada `Select objects:`, lalu Enter. Objek di layer yang dikunci tidak ikut, dan seleksi menyebutkan berapa jumlahnya.
+
+### Cara mengembalikan objek yang terhapus?
+
+Ketik `U` atau tekan Ctrl+Z segera: penghapusan adalah satu langkah undo. OOPS, yang mengembalikan kumpulan terakhir yang dihapus bahkan setelah perintah lain, belum dibuat.
+
+### Apa perbedaan ERASE dan TRIM?
+
+ERASE menghapus objek secara utuh. [`TRIM`](/docs/commands/trim) hanya menghapus bagian objek yang melewati tepi yang ditemuinya, dan mempertahankan sisanya.
+
+## Perintah terkait [#related]
+
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)
+- [Perintah BREAK di AutoCAD](/docs/commands/break)
+- [Perintah EXPLODE di AutoCAD](/docs/commands/explode)
+- [Perintah UNDO di AutoCAD](/docs/commands/undo)

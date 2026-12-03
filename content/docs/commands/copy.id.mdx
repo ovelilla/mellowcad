@@ -1,0 +1,72 @@
+---
+title: "Perintah COPY di AutoCAD"
+metaTitle: "Perintah COPY di AutoCAD (CO): menyalin objek"
+description: "Cara kerja COPY (CO, CP) di AutoCAD: titik dasar, lalu salinan sebanyak yang Anda tempatkan, dengan Undo dan Exit, atau satu dengan perpindahan. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah COPY di AutoCAD?","answer":"CO atau CP, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _COPY di AutoCAD bahasa apa pun."},{"question":"Cara membuat beberapa salinan sekaligus?","answer":"Terus tempatkan: setiap titik yang Anda berikan menjadi satu salinan lagi dari titik dasar yang sama, sampai Enter. Untuk salinan dalam baris, kolom atau mengelilingi titik pusat, ARRAY membuatnya sekaligus."},{"question":"Cara copy objek dengan jarak tertentu?","answer":"Berikan titik dasar, lalu ketik titik kedua sebagai jaraknya: 30,0 menyalinnya 30 sepanjang X, karena input dinamis membaca titik setelah yang pertama relatif terhadapnya. Atau arahkan kursor ke arah tujuan, dengan Ortho atau pelacakan polar, dan ketik jaraknya saja."},{"question":"Kenapa tidak ada opsi Array di COPY?","answer":"MellowCAD belum menawarkannya. Untuk deretan salinan berjarak sama, ARRAYRECT dengan satu baris menghasilkan hal yang sama, dan menyimpannya sebagai satu array yang bisa diedit."}]
+---
+
+COPY menempatkan salinan objek yang Anda pilih: pilih objeknya, berikan titik dasar, lalu titik kedua untuk setiap salinan. Seperti di AutoCAD, yang mode salinnya secara default Multiple, perintah ini terus meminta satu salinan lagi sampai Anda menekan Enter atau memilih Exit, setiap salinan diukur dari titik dasar yang sama. Salinan mempertahankan layer, warna dan setiap properti lain objeknya. Objek yang dipilih sebelum perintah adalah yang disalinnya, dan saat Anda menempatkan salinan, kumpulan objek itu mengikuti kursor.
+
+- **Perintah:** `COPY`
+- **Singkatan:** `CO`, `CP`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `CO` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="copy" caption="Sebuah lingkaran disalin tiga kali sepanjang X dari satu titik dasar, lalu Enter." />
+
+## Opsi [#options]
+
+### `Displacement` (`D`) [#displacement]
+
+Dipilih di prompt titik dasar, atau dengan Enter di sana: meminta satu perpindahan sebagai vektor, `30,0` menempatkan satu salinan 30 sepanjang X, lalu selesai. Default-nya adalah perpindahan terakhir yang dipakai COPY di gambar itu.
+
+### `Exit` (`E`) [#exit]
+
+Mengakhiri perintah, seperti Enter setelah sebuah salinan ditempatkan.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan salinan terakhir yang ditempatkan. Membatalkan salinan pertama menampilkan `Command has been completely undone.` dan meminta titik kedua lagi.
+
+## Yang belum bisa dilakukan [#missing]
+
+Single dari COPYMODE (salin sekali lalu selesai) tidak ditawarkan: COPY selalu Multiple, sehingga prompt titik dasar hanya mencantumkan `Displacement`. Array di titik kedua, deretan salinan berjarak sama di AutoCAD, juga tidak ditawarkan.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#copy--co--es-copia--cp--dup--pt-br-copiar--co--cp--fr-copier--cp--it-copia--cp--de-kopieren--ko--cp--ru-копировать--кп--pl-kopiuj--k--cs-kopie--ko--hu-másol--m--má)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah COPY di AutoCAD?
+
+`CO` atau `CP`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_COPY` di AutoCAD bahasa apa pun.
+
+### Cara membuat beberapa salinan sekaligus?
+
+Terus tempatkan: setiap titik yang Anda berikan menjadi satu salinan lagi dari titik dasar yang sama, sampai Enter. Untuk salinan dalam baris, kolom atau mengelilingi titik pusat, [`ARRAY`](/docs/commands/array) membuatnya sekaligus.
+
+### Cara copy objek dengan jarak tertentu?
+
+Berikan titik dasar, lalu ketik titik kedua sebagai jaraknya: `30,0` menyalinnya 30 sepanjang X, karena input dinamis membaca titik setelah yang pertama relatif terhadapnya. Atau arahkan kursor ke arah tujuan, dengan Ortho atau pelacakan polar, dan ketik jaraknya saja.
+
+### Kenapa tidak ada opsi Array di COPY?
+
+MellowCAD belum menawarkannya. Untuk deretan salinan berjarak sama, [`ARRAYRECT`](/docs/commands/arrayrect) dengan satu baris menghasilkan hal yang sama, dan menyimpannya sebagai satu array yang bisa diedit.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket)
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate)
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block)
+
+## Perintah terkait [#related]
+
+- [Perintah MOVE di AutoCAD](/docs/commands/move)
+- [Perintah ARRAY di AutoCAD](/docs/commands/array)
+- [Perintah OFFSET di AutoCAD](/docs/commands/offset)
+- [Perintah MIRROR di AutoCAD](/docs/commands/mirror)

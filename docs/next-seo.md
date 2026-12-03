@@ -1234,4 +1234,7 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   básico, sin fuente propia; las búsquedas, «perintah dasar autocad», «cara trim di autocad»,
   «latihan autocad 2d», «denah rumah autocad», «membuka file dxf online». Pasa a `live` con el
   vietnamita.
+  Borrador en `/id` el 3/12 (fases 1 a 5), como el vietnamita: nueve agentes y una pasada de
+  coherencia (Join «Sambungkan» aparte de Union «Gabungkan», la cota Aligned «Miring» aparte del
+  snap Parallel «Sejajar»).
 - 10 Medición: la primera, un mes después del push de 01–02.

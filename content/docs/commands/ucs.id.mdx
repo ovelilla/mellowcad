@@ -1,0 +1,95 @@
+---
+title: "Perintah UCS di AutoCAD"
+metaTitle: "Perintah UCS di AutoCAD: cara pakai dan World"
+description: "Perintah UCS memindah dan memutar sistem koordinat pengguna: titik asal dan 3 titik, Object, View, X, Y, Z, ZAxis, Named, World. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara mengembalikan UCS ke World di AutoCAD?","answer":"Jalankan UCS dan tekan Enter: World adalah default-nya. Untuk kembali melihat gambar tegak lurus dari atas, jalankan PLAN dan pilih World."},{"question":"Cara memutar UCS di AutoCAD?","answer":"Jalankan UCS, pilih Z dan ketik sudutnya: 30 memutar X dan Y sebesar 30 derajat berlawanan arah jarum jam. X dan Y memiringkan bidang XY ke atas, 90 derajat secara default."},{"question":"Apa perbedaan UCS dan WCS?","answer":"Sistem koordinat dunia (WCS) tidak pernah bergerak; sistem koordinat pengguna (UCS) adalah yang Anda pindah dan putar. Di awal keduanya sama, dan UCS menyebutkan bahwa yang aktif adalah *WORLD*. Koordinat yang Anda ketik dibaca dalam UCS, dan apa yang Anda gambar terletak pada bidang XY-nya."},{"question":"Cara menggambar di sisi solid 3D?","answer":"Pindahkan UCS ke sisi itu. UCS, Face, lalu klik sisinya dan tekan Enter: UCS terletak di atasnya, dengan Z keluar dari solid. Di bagian atas kotak, titik asal saja juga cukup: UCS, lalu sebuah sudut bagian atas, lalu Enter, seperti dalam sesi ini. Lalu menggambarlah: apa yang Anda gambar terletak pada sisi itu."}]
+---
+
+Perintah UCS mengatur sistem koordinat pengguna (UCS): sebuah titik asal serta sumbu X dan Y di mana saja di ruang, sehingga bidang XY-nya dapat miring. Koordinat yang Anda ketik dibaca di dalamnya, dan apa yang Anda gambar terletak pada bidang XY-nya: dengan titik asal dipindah ke bagian atas kotak, lingkaran berpusat di `30,20` terletak di bagian atas itu. Pertama ia menyebutkan nama UCS aktif, `*WORLD*`, `*NO NAME*` atau nama tempat UCS itu disimpan, lalu meminta titik asal baru atau sebuah opsi; Enter di sana kembali ke World. Sebuah titik adalah titik asal, dengan Z-nya, dan titik tanpa Z terletak pada elevasi aktif. Lalu sebuah titik pada sumbu X positif dan sebuah titik pada bidang XY, dibaca dalam UCS aktif: Enter pada salah satunya mempertahankan sumbu seperti semula. Satu titik memindahkan UCS; tiga titik memutarnya ke arah mana pun.
+
+Perintah-perintah lalu bekerja pada bidang XY dari UCS: [`LINE`](/docs/commands/line) dan [`CIRCLE`](/docs/commands/circle) menggambar di atasnya, dan [`BOX`](/docs/commands/box) serta [`EXTRUDE`](/docs/commands/extrude) naik darinya searah Z-nya. Setiap objek mempertahankan bidangnya sendiri saat UCS berubah, dan [`PLAN`](/docs/commands/plan) melihat tegak lurus ke bawah pada UCS aktif. UCS disimpan di gambar, dan setiap kali dijalankan adalah satu langkah undo. 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+- **Perintah:** `UCS`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `UCS` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="ucs" caption="Sebuah kotak dilihat dari arah tenggara: UCS memindahkan titik asal ke bagian atasnya, dan lingkaran yang digambar di 30,20 sesudahnya terletak di sisi atas, bukan di dasar." />
+
+## Opsi [#options]
+
+### `Face` (`F`) [#face]
+
+Menyelaraskan UCS dengan sisi sebuah solid: sisi di bawah kursor menyala dan ikon UCS menunjukkan ke mana UCS akan pergi, dan klik mengambilnya, dengan titik asal di titik yang diklik dan Z mengarah keluar dari solid. X mengikuti tepi sisi itu yang paling dekat dengan tempat kursor masuk ke sisi, atau mendatar jika tepi itu tegak. Lalu `Next` pindah ke sisi berikutnya di belakangnya menurut garis pandang Anda (pada tepi, ke sisi lainnya), `Xflip` dan `Yflip` memutar UCS setengah putaran pada sumbu X atau Y-nya, dan Enter menerimanya. Titik yang tidak berada di atas sisi solid menampilkan `No 3D solid, surface or mesh detected.`, dan UCS berakhir.
+
+### `NAmed` (`NA`) [#named]
+
+UCS yang disimpan, menurut nama. `Save` menyimpan UCS aktif, dengan menanyakan `Yes` atau `No` sebelum mengganti nama yang sudah disimpan; `Restore` menjadikan UCS yang disimpan sebagai aktif, namanya diketik dengan huruf besar atau kecil; `Delete` menerima nama-nama, dengan koma dan karakter wildcard; `?` menampilkan daftarnya, masing-masing dengan titik asal dan sumbunya. Nama boleh berisi spasi, tetapi tidak `<>/\":;|,=*?` atau backquote: `Invalid UCS name.`.
+
+### `OBject` (`OB`) [#object]
+
+Menyelaraskan UCS dengan objek yang Anda klik: garis, lingkaran, busur, elips, polyline, spline, teks, teks multibaris, definisi atribut atau referensi blok. Origin dan sumbu X diletakkan di tempat AutoCAD meletakkannya untuk setiap jenis, dan Z adalah normal objek itu sendiri, sehingga UCS terletak pada bidang objek. Objek pada layer yang terkunci dapat diklik. Arsir menampilkan `This object does not define a coordinate system`, dan UCS berakhir dengan UCS seperti semula.
+
+### `Previous` (`P`) [#previous]
+
+Kembali ke UCS sebelumnya, sampai sepuluh langkah ke belakang dalam satu sesi, termasuk UCS bernama dan UCS ortografis. Jika tidak ada lagi: `No previous coordinate system saved.`.
+
+### `View` (`V`) [#view]
+
+Memutar bidang XY tegak lurus terhadap garis pandang Anda, dengan X searah horizontal layar, dan mempertahankan titik asal: teks yang digambar sesudahnya terbaca datar di layar pada tampilan 3D.
+
+### `World` (`W`) [#world]
+
+Kembali ke sistem koordinat dunia (WCS), yang tidak pernah bergerak. Ini adalah default prompt pertama, sehingga Enter di sana memilihnya, dan ia juga mengembalikan elevasi ke 0.
+
+### `X` [#x]
+
+Memutar UCS pada sumbu X-nya: 90 derajat secara default, sudut yang diketik, atau titik yang menentukannya. Sudut positif memutarnya menurut aturan tangan kanan, sehingga 90 menegakkan bidang XY pada sumbu X yang lama.
+
+### `Y` [#y]
+
+Memutar UCS pada sumbu Y-nya, seperti `X` pada sumbu X.
+
+### `Z` [#z]
+
+Memutar UCS pada sumbu Z-nya, seperti `X` pada sumbu X: 30 memutar X dan Y sebesar 30 derajat berlawanan arah jarum jam, dilihat dari atas.
+
+### `ZAxis` (`ZA`) [#zaxis]
+
+Origin baru, Enter mempertahankan yang aktif, lalu sebuah titik pada sumbu Z positif: bidang XY berdiri tegak lurus terhadapnya, dengan X tetap mendatar terhadap bidang XY dunia. Dua titik yang berimpit menampilkan `Points are coincident`. `Object`-nya menerima garis, busur, polyline terbuka atau spline: titik asal di ujung yang paling dekat dengan klik, Z searah objek menjauhinya.
+
+## Yang belum bisa dilakukan [#missing]
+
+`Face` pada permukaan dan mesh, yang tidak dimiliki MellowCAD, serta mode window dan fence-nya pada solid. Apply dan SEction, didaftar pada prompt pertama dan ditolak di sini, karena hanya ada satu viewport dan tidak ada objek section. Kotak dialog UCS (UCSMAN), grip ikon dan menu klik kanannya, serta ikon yang menampilkan UCS baru selama Anda meletakkannya. Crosshair yang ikut berputar dengan UCS: crosshair tetap tegak di layar sampai [`PLAN`](/docs/commands/plan) menyejajarkan tampilan dengannya. UCSFOLLOW dan UCSVP. `OBject` pada dimensi, dan Group saat mengklik. Kedalaman yang dipertahankan UCS ortografis. Jeda, Press ENTER to continue, pada daftar yang panjang.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucs--es-scp--pt-br-ucs--ucsdd--fr-scu--dducs--it-ucs--dducs--de-bks--dducs--ru-пск--диалпск--pl-luw--cs-uss--hu-fkr--dpfkr)
+
+## Pertanyaan [#questions]
+
+### Cara mengembalikan UCS ke World di AutoCAD?
+
+Jalankan UCS dan tekan Enter: `World` adalah default-nya. Untuk kembali melihat gambar tegak lurus dari atas, jalankan [`PLAN`](/docs/commands/plan) dan pilih `World`.
+
+### Cara memutar UCS di AutoCAD?
+
+Jalankan UCS, pilih `Z` dan ketik sudutnya: `30` memutar X dan Y sebesar 30 derajat berlawanan arah jarum jam. `X` dan `Y` memiringkan bidang XY ke atas, 90 derajat secara default.
+
+### Apa perbedaan UCS dan WCS?
+
+Sistem koordinat dunia (WCS) tidak pernah bergerak; sistem koordinat pengguna (UCS) adalah yang Anda pindah dan putar. Di awal keduanya sama, dan UCS menyebutkan bahwa yang aktif adalah `*WORLD*`. Koordinat yang Anda ketik dibaca dalam UCS, dan apa yang Anda gambar terletak pada bidang XY-nya.
+
+### Cara menggambar di sisi solid 3D?
+
+Pindahkan UCS ke sisi itu. UCS, `Face`, lalu klik sisinya dan tekan Enter: UCS terletak di atasnya, dengan Z keluar dari solid. Di bagian atas kotak, titik asal saja juga cukup: UCS, lalu sebuah sudut bagian atas, lalu Enter, seperti dalam sesi ini. Lalu menggambarlah: apa yang Anda gambar terletak pada sisi itu.
+
+## Perintah terkait [#related]
+
+- [Perintah PLAN di AutoCAD](/docs/commands/plan)
+- [Perintah 3DORBIT di AutoCAD](/docs/commands/3dorbit)
+- [Perintah BOX di AutoCAD](/docs/commands/box)
+- [Perintah EXTRUDE di AutoCAD](/docs/commands/extrude)

@@ -1,0 +1,102 @@
+---
+title: "Perintah PEDIT di AutoCAD"
+metaTitle: "Perintah PEDIT di AutoCAD (PE): edit polyline"
+description: "Cara kerja PEDIT (PE) di AutoCAD, prompt demi prompt: ubah garis menjadi polyline, Join, Width, Fit dan Spline, Edit vertex, Multiple. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah PEDIT di AutoCAD?","answer":"PE, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _PEDIT di AutoCAD bahasa apa pun. Klik ganda pada polyline juga menjalankannya."},{"question":"Cara menyambung garis menjadi polyline dengan PEDIT?","answer":"Jalankan PEDIT, klik salah satu garis dan tekan Enter untuk mengubahnya menjadi polyline, lalu pilih Join dan pilih garis-garis lainnya: yang bertemu ujung ke ujung menjadi satu polyline. JOIN melakukan hal yang sama dalam satu langkah."},{"question":"Kenapa PEDIT tidak bisa dipakai pada objek saya?","answer":"PEDIT mengedit polyline, dan menawarkan untuk mengubah garis, busur dan spline; objek lain, seperti teks, lingkaran atau blok, ditolak dan diminta lagi. Objek di layer terkunci menampilkan “The object is on a locked layer.”. Join hanya menambahkan objek yang ujungnya bertemu tepat dengan ujung polyline: untuk celah, gunakan Multiple dan jarak fuzz."},{"question":"Cara mengubah lebar polyline di AutoCAD?","answer":"Pilih Width dan ketik lebarnya: setiap segmen mengambilnya. Untuk satu segmen, gunakan Edit, pindahkan X ke verteks tempat segmen itu dimulai dan pilih Width."},{"question":"Cara membuat polyline melengkung?","answer":"Fit melewatkan busur melalui setiap verteks; Spline membuat kurva yang lebih halus yang dibingkai oleh verteksnya. Decurve meluruskannya kembali."}]
+---
+
+PEDIT mengedit polyline. Klik satu polyline pada `Select polyline or [Multiple]:`, atau pilih sebelum perintah; klik ganda pada polyline juga menjalankan PEDIT padanya. Jika yang diklik adalah garis, busur atau spline, perintah ini menampilkan `Object selected is not a polyline` dan bertanya apakah objek itu diubah menjadi polyline, Yes secara default: polyline baru menggantikan tempatnya dan mengambil propertinya. Lalu perintah ini menanyakan opsi berulang kali, masing-masing langsung diterapkan, sampai Enter mengakhirinya. Polyline 3D mendapat daftar yang lebih pendek, tanpa lebar, tanpa curve fit dan tanpa linetype generation, dan opsi spline-nya adalah `Spline`. Esc mempertahankan apa yang sudah dilakukan; seluruh pengeditan adalah satu langkah yang dibatalkan oleh `U`.
+
+- **Perintah:** `PEDIT`
+- **Singkatan:** `PE`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `PE` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="pedit" caption="Tiga garis yang bertemu ujung ke ujung: PEDIT mengubah yang pertama menjadi polyline, menyambungkan dua lainnya ke situ dan memberinya lebar 2." />
+
+## Opsi [#options]
+
+### `Multiple` (`M`) [#multiple]
+
+Mengedit beberapa polyline sekaligus: pilih polyline-nya, tentukan apakah garis, busur dan spline di antaranya diubah, lalu setiap opsi diterapkan ke semuanya. Join-nya menanyakan jarak fuzz dan `Jointype`: `Extend` memotong atau memperpanjang segmen ujung hingga bertemu, `Add` menjembatani celah dengan segmen baru, `Both` memperpanjang jika bisa dan menambah jika tidak bisa.
+
+### `Close` (`C`) [#close]
+
+Menutup polyline dengan segmen dari verteks terakhir ke verteks pertamanya, berupa busur jika segmen terakhir adalah busur. Pada polyline tertutup opsinya adalah `Open`, yang menghapus segmen itu.
+
+### `Join` (`J`) [#join]
+
+Menambahkan garis, busur dan polyline terbuka yang bertemu dengan ujung-ujung polyline, ujung ke ujung, dan menyebutkan berapa segmen yang ditambahkan. Polyline tertutup tidak dapat disambung: `Can't join to a closed polyline`.
+
+### `Width` (`W`) [#width]
+
+Satu lebar untuk setiap segmen, diketik atau diukur dengan dua titik; 0 menghilangkan lebarnya.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+Menaruh tanda X di verteks pertama dan menanyakan apa yang dilakukan di sana: `Next` dan `Previous` memindahkan X, `Move` memindahkan verteks, `Insert` menambahkan verteks setelahnya, `Break` dan `Straighten` mengingat verteks itu, Anda memindahkan X ke verteks lain, dan `Go` memutus polyline di antara keduanya atau membuat satu segmen lurus dari bagian di antaranya, `Width` mengatur lebar awal dan akhir segmen berikutnya, `Tangent` memberi verteks arah untuk Fit nanti, dan `eXit` kembali.
+
+### `Fit` (`F`) [#fit]
+
+Menggambar kurva halus dari busur-busur melalui setiap verteks, bersinggungan di tempat busur-busur bertemu, seperti curve fit AutoCAD menyusunnya. Verteksnya tetap, dan mengeditnya membentuk ulang kurva.
+
+### `Spline` (`S`) [#spline]
+
+Mencocokkan B-spline ke polyline, dibingkai oleh verteksnya alih-alih melewatinya: kuadratik atau kubik, dengan SPLINETYPE, dan sehalus SPLINESEGS. Untuk polyline 3D opsinya adalah `Spline`. Object pada SPLINE mengubah polyline seperti itu menjadi spline sejati.
+
+### `Decurve` (`D`) [#decurve]
+
+Menghilangkan kurva Fit atau Spline: kembali menjadi segmen lurus di antara verteks.
+
+### `Ltype gen` (`L`) [#ltype-gen]
+
+`ON` meletakkan jenis garis dalam satu pola di sepanjang seluruh polyline, jadi polyline putus-putus dengan segmen pendek tetap menampilkan gores; `OFf`, default-nya, memulai pola lagi di setiap verteks.
+
+### `Reverse` (`R`) [#reverse]
+
+Membalik arah polyline: verteksnya berurutan terbalik, busur dan lebarnya ikut.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan opsi terakhir dalam proses ini, dan terus bertanya.
+
+## Yang belum bisa dilakukan [#missing]
+
+PEDITACCEPT: mengklik garis, busur atau spline selalu bertanya dulu sebelum mengubahnya. PLINECONVERTMODE: spline menjadi polyline dari segmen lurus, jauh lebih banyak daripada yang dibuat AutoCAD, tidak pernah busur. Polyline yang di-fit tampil di palet Properti sebagai polyline biasa, tanpa judul 2D Polyline dan baris Fit/Smooth seperti di AutoCAD. Multiple dengan hanya polyline 3D dalam set menanyakan prompt 3D, sedangkan AutoCAD menanyakan prompt 2D. `Multiple` tidak mengedit polygon mesh.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#pedit--pe--es-editpol--pe--pt-br-editarp--edp--fr-pedit--pe--it-editpl--ep--de-pedit--pe--ru-полред--прд--pl-edplin--edp--cs-kedit--ke--hu-vledit--ve)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah PEDIT di AutoCAD?
+
+`PE`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_PEDIT` di AutoCAD bahasa apa pun. Klik ganda pada polyline juga menjalankannya.
+
+### Cara menyambung garis menjadi polyline dengan PEDIT?
+
+Jalankan PEDIT, klik salah satu garis dan tekan Enter untuk mengubahnya menjadi polyline, lalu pilih `Join` dan pilih garis-garis lainnya: yang bertemu ujung ke ujung menjadi satu polyline. [`JOIN`](/docs/commands/join) melakukan hal yang sama dalam satu langkah.
+
+### Kenapa PEDIT tidak bisa dipakai pada objek saya?
+
+PEDIT mengedit polyline, dan menawarkan untuk mengubah garis, busur dan spline; objek lain, seperti teks, lingkaran atau blok, ditolak dan diminta lagi. Objek di layer terkunci menampilkan `The object is on a locked layer.`. Join hanya menambahkan objek yang ujungnya bertemu tepat dengan ujung polyline: untuk celah, gunakan `Multiple` dan jarak fuzz.
+
+### Cara mengubah lebar polyline di AutoCAD?
+
+Pilih `Width` dan ketik lebarnya: setiap segmen mengambilnya. Untuk satu segmen, gunakan `Edit`, pindahkan X ke verteks tempat segmen itu dimulai dan pilih `Width`.
+
+### Cara membuat polyline melengkung?
+
+`Fit` melewatkan busur melalui setiap verteks; `Spline` membuat kurva yang lebih halus yang dibingkai oleh verteksnya. `Decurve` meluruskannya kembali.
+
+## Perintah terkait [#related]
+
+- [Perintah PLINE di AutoCAD](/docs/commands/pline)
+- [Perintah JOIN di AutoCAD](/docs/commands/join)
+- [Perintah EXPLODE di AutoCAD](/docs/commands/explode)
+- [Perintah SPLINE di AutoCAD](/docs/commands/spline)

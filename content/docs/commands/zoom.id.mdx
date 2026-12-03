@@ -1,0 +1,87 @@
+---
+title: "Perintah ZOOM di AutoCAD"
+metaTitle: "Perintah ZOOM (Z) di AutoCAD: Extents dan Window"
+description: "Perintah ZOOM (Z) memperbesar dan memperkecil tampilan: Extents, Window, Previous, Scale nX, Object, All, roda mouse, zoom di dalam perintah. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ZOOM di AutoCAD?","answer":"Z, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _ZOOM di AutoCAD bahasa apa pun. Z lalu E adalah ZOOM Extents."},{"question":"Cara zoom agar seluruh gambar terlihat di AutoCAD?","answer":"Extents: ketik Z, Enter, E, Enter. Atau klik ganda tombol roda mouse."},{"question":"Apa arti ZOOM XP di AutoCAD?","answer":"nXP melakukan zoom pada viewport layout ke skala relatif terhadap ruang kertas: 1/50XP menampilkan model dengan skala 1:50 pada lembar. MellowCAD tidak memiliki layout, sehingga XP dibaca sebagai X."},{"question":"Cara zoom ke satu objek di AutoCAD?","answer":"Pilih Object dan pilih objeknya, atau pilih objeknya terlebih dahulu lalu jalankan ZOOM Object: tampilan membingkainya."},{"question":"Cara kembali ke tampilan sebelumnya?","answer":"Previous, berulang kali untuk tampilan-tampilan sebelumnya, sampai 20."}]
+---
+
+Perintah ZOOM memperbesar atau memperkecil tampilan; tidak ada yang bergerak atau berubah ukuran di gambar. Prompt pertamanya menerima sebuah sudut, yang memulai jendela, faktor skala, atau sebuah opsi. Jika diketik dengan apostrof, `'ZOOM` atau `'Z`, perintah ini berfungsi di dalam perintah lain, yang berlanjut sesudahnya. Roda mouse memperbesar dan memperkecil di sekitar kursor, dan klik ganda tombol roda adalah ZOOM Extents. Setiap ZOOM adalah satu langkah undo, ZOOM berturut-turut satu langkah saja, sehingga `U` juga mengembalikan tampilan.
+
+- **Perintah:** `ZOOM`
+- **Singkatan:** `Z`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `Z` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="zoom" caption="Pelat dengan lubang kecil di dekat sudutnya: ZOOM Extents, lalu jendela di sekitar lubang, yang kemudian memenuhi tampilan." />
+
+## Opsi [#options]
+
+### `All` (`A`) [#all]
+
+Membingkai semua yang digambar, seperti `Extents`.
+
+### `Extents` (`E`) [#extents]
+
+Membingkai semua yang digambar, sebesar yang dimungkinkan jendela. Jika belum ada yang digambar, ia menampilkan `Regenerating model.`, dan jika diketik di dalam perintah lain ia menolak dengan `** Requires a regen, cannot be transparent.`, seperti di AutoCAD.
+
+### `Previous` (`P`) [#previous]
+
+Kembali ke tampilan sebelumnya, sampai 20 tampilan ke belakang. Jika tidak ada lagi: `No previous view saved.`.
+
+### `Scale` (`S`) [#scale]
+
+Sebuah faktor: `2X` memperbesar dua kali dari tampilan saat ini, `0.5X` setengahnya, dan `2` tanpa X dua kali skala tampilan ZOOM All. `nXP`, faktor ruang kertas (paper space), dibaca sebagai `nX`: di sini hanya ada ruang model. Faktor yang diketik pada prompt pertama melakukan hal yang sama tanpa memilih opsi ini.
+
+### `Window` (`W`) [#window]
+
+Dua sudut, diklik atau ditarik, membingkai persegi panjang itu. Sudut yang diklik pada prompt pertama melakukan hal yang sama.
+
+### `Object` (`O`) [#object]
+
+Membingkai objek yang Anda pilih, atau yang dipilih sebelum ZOOM.
+
+## Yang belum bisa dilakukan [#missing]
+
+Realtime: Enter pada prompt pertama mengakhiri ZOOM, sedangkan AutoCAD mulai melakukan zoom dengan mouse; di sini roda mouse yang melakukannya. Dynamic, Center serta Left dan Vmax yang tersembunyi.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#zoom--z--es-zoom--z--pt-br-zoom--z--fr-zoom--z--it-zoom--z--de-zoom--zo--ru-показать--по--pl-zoom--z--cs-zoom--zo--hu-zoom--z)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ZOOM di AutoCAD?
+
+`Z`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_ZOOM` di AutoCAD bahasa apa pun. `Z` lalu `E` adalah ZOOM Extents.
+
+### Cara zoom agar seluruh gambar terlihat di AutoCAD?
+
+`Extents`: ketik `Z`, Enter, `E`, Enter. Atau klik ganda tombol roda mouse.
+
+### Apa arti ZOOM XP di AutoCAD?
+
+`nXP` melakukan zoom pada viewport layout ke skala relatif terhadap ruang kertas: `1/50XP` menampilkan model dengan skala 1:50 pada lembar. MellowCAD tidak memiliki layout, sehingga `XP` dibaca sebagai `X`.
+
+### Cara zoom ke satu objek di AutoCAD?
+
+Pilih `Object` dan pilih objeknya, atau pilih objeknya terlebih dahulu lalu jalankan ZOOM Object: tampilan membingkainya.
+
+### Cara kembali ke tampilan sebelumnya?
+
+`Previous`, berulang kali untuk tampilan-tampilan sebelumnya, sampai 20.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate)
+- [Latihan AutoCAD 3D: puli](/docs/exercises/pulley)
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block)
+
+## Perintah terkait [#related]
+
+- [Perintah PAN di AutoCAD](/docs/commands/pan)
+- [Perintah VIEW di AutoCAD](/docs/commands/view)
+- [REGEN](/docs/commands#regen): Regen

@@ -1,0 +1,54 @@
+---
+title: "Perintah REDO di AutoCAD"
+metaTitle: "Perintah REDO di AutoCAD: Ctrl+Y dan MREDO"
+description: "Perintah REDO mengembalikan yang dibatalkan U atau UNDO terakhir, tepat sesudahnya; MREDO dan Ctrl+Y mengulangi langkah demi langkah. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa shortcut REDO di AutoCAD?","answer":"Ctrl+Y, yang mengulangi satu langkah (MREDO 1). REDO sendiri tidak punya singkatan: ketik REDO, atau _REDO di AutoCAD bahasa apa pun."},{"question":"Kenapa REDO tidak bisa digunakan?","answer":"REDO hanya membalik U atau UNDO tepat sebelumnya. Setelah perintah lain apa pun tidak ada lagi yang bisa diulangi, meskipun perintah itu tidak mengubah apa-apa: lakukan undo, lalu langsung redo."},{"question":"Apa perbedaan REDO dan MREDO?","answer":"REDO mengembalikan seluruh undo terakhir, dan hanya tepat sesudahnya. MREDO mengulangi sejumlah langkah yang dibatalkan, satu per satu, atau semuanya, dan tetap bekerja setelah REDO."},{"question":"Cara mengulang perintah terakhir di AutoCAD?","answer":"Tekan Enter atau Space pada prompt Command: perintah terakhir dimulai lagi. REDO tidak mengulang perintah; REDO membalik undo."}]
+---
+
+Perintah REDO membalik `U` atau [`UNDO`](/docs/commands/undo) terakhir: yang dibatalkannya digambar lagi, seluruhnya, sehingga setelah UNDO lima perintah, REDO mengembalikan kelimanya. Perintah ini menulis nama-nama perintah itu, lalu `Everything has been redone` setelah tidak ada lagi yang bisa diulangi. Perintah ini tidak menanyakan apa pun dan tidak punya opsi.
+
+Perintah ini hanya bekerja tepat setelah undo. Di tempat lain perintah ini menampilkan `REDO must immediately follow the U or UNDO command.`, dan setelah perintah lain dijalankan, bahkan yang tidak mengubah apa pun seperti LIST atau ZOOM, `Nothing to redo`. Jika undo dimatikan dengan Control None dari UNDO, REDO menyatakan bahwa perintah itu dinonaktifkan.
+
+`MREDO` mengulangi langkah demi langkah: perintah ini menanyakan jumlah tindakan, atau `All` atau `Last`, dan mengulangi sejumlah itu dari langkah-langkah yang dibatalkan, apa pun U, UNDO dan REDO yang dijalankan sejak itu; Last adalah seluruh undo terakhir, satu kali (`The last UNDO operation has been already redone.`). Ctrl+Y dan Ulangi pada menu pintasan menjalankan MREDO dengan 1, dan membatalkan perintah yang sedang berjalan.
+
+- **Perintah:** `REDO`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `REDO` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="redo" caption="Sebuah lubang digambar pada pelat, dibatalkan dengan U dan dikembalikan dengan REDO." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Ctrl+Shift+Z juga mengulangi, tanpa pesan, meskipun AutoCAD tidak memberi tombol itu fungsi apa pun.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/command-line.md#undo--u--undo--redo--mredo--ctrlz--ctrly)
+
+## Pertanyaan [#questions]
+
+### Apa shortcut REDO di AutoCAD?
+
+Ctrl+Y, yang mengulangi satu langkah (MREDO 1). REDO sendiri tidak punya singkatan: ketik `REDO`, atau `_REDO` di AutoCAD bahasa apa pun.
+
+### Kenapa REDO tidak bisa digunakan?
+
+REDO hanya membalik U atau UNDO tepat sebelumnya. Setelah perintah lain apa pun tidak ada lagi yang bisa diulangi, meskipun perintah itu tidak mengubah apa-apa: lakukan undo, lalu langsung redo.
+
+### Apa perbedaan REDO dan MREDO?
+
+REDO mengembalikan seluruh undo terakhir, dan hanya tepat sesudahnya. `MREDO` mengulangi sejumlah langkah yang dibatalkan, satu per satu, atau semuanya, dan tetap bekerja setelah REDO.
+
+### Cara mengulang perintah terakhir di AutoCAD?
+
+Tekan Enter atau Space pada prompt Command: perintah terakhir dimulai lagi. REDO tidak mengulang perintah; REDO membalik undo.
+
+## Perintah terkait [#related]
+
+- [Perintah UNDO di AutoCAD](/docs/commands/undo)
+- [U](/docs/commands#u): Batalkan tindakan terakhir
+- [MREDO](/docs/commands#mredo): Ulangi beberapa langkah

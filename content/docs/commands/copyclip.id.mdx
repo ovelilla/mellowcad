@@ -1,0 +1,54 @@
+---
+title: "Perintah COPYCLIP di AutoCAD"
+metaTitle: "Cara copy paste di AutoCAD: COPYCLIP (Ctrl+C)"
+description: "Cara kerja perintah COPYCLIP (Ctrl+C) bersama CUTCLIP, COPYBASE, dan PASTECLIP: salin objek ke clipboard dan tempel di satu titik. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa perbedaan COPY dan COPYCLIP di AutoCAD?","answer":"COPY meletakkan salinan di gambar yang sama, dari titik dasar ke titik kedua. COPYCLIP menaruh objek di clipboard, untuk ditempel dengan PASTECLIP ke gambar ini atau gambar lain."},{"question":"Cara copy dengan titik dasar di AutoCAD?","answer":"Tekan Ctrl+Shift+C, atau ketik COPYBASE, tentukan titik dasar, lalu pilih objek. Ctrl+V kemudian meletakkannya menurut titik itu."},{"question":"Cara copy objek dari satu gambar ke gambar lain?","answer":"Pilih objeknya dan tekan Ctrl+C, buka gambar lain dan tekan Ctrl+V, lalu tentukan titik sisip. Layer, gaya, dan bloknya ikut terbawa."},{"question":"Kenapa paste tidak bisa di AutoCAD?","answer":"Browser mungkin bertanya apakah halaman boleh membaca clipboard: izinkan. Jika ditolak, PASTECLIP menempelkan apa yang terakhir disalin di halaman yang sama. Jika belum ada yang disalin, tidak ada yang ditempel."}]
+---
+
+COPYCLIP menyalin objek yang Anda pilih ke clipboard, bersama layer, gaya, dan blok yang dipakainya; gambar tidak berubah, dan objek yang dipilih sebelum perintah tetap terpilih. Ctrl+C menjalankannya dan membatalkan perintah yang sedang berjalan. `PASTECLIP`, Ctrl+V, lalu meminta titik sisip: objek mengikuti kursor dan diletakkan dengan sudut kiri bawah batas luarnya di titik itu, dalam UCS aktif, semuanya dalam satu langkah yang dibatalkan oleh `U`. Tempelkan ke gambar yang sama atau ke gambar lain: clipboard-nya milik sistem, sehingga gambar di tab lain dapat membacanya, jika browser mengizinkan halaman membaca clipboard. Jika layer, gaya, atau blok yang ditempel bernama sama dengan yang sudah ada di gambar, yang dipakai adalah milik gambar itu sendiri.
+
+`CUTCLIP`, Ctrl+X, menyalin objek lalu menghapusnya, seperti ERASE. `COPYBASE`, Ctrl+Shift+C, meminta titik dasar lebih dulu, lalu PASTECLIP meletakkan objek menurut titik itu, bukan menurut sudutnya, sehingga objek mendarat tepat di tempat yang Anda maksud. Ctrl+A memilih semua objek dalam gambar.
+
+- **Perintah:** `COPYCLIP`
+- **Panel:** [File dan clipboard](/docs/commands#files)
+- **Coba:** [Buka editor](/id/draw), ketik `COPYCLIP` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="copyclip" caption="COPYCLIP pada lubang sebuah pelat, lalu PASTECLIP di 65,20: salinannya diletakkan dengan sudut kiri bawahnya di titik itu, menjadi lubang kedua." />
+
+## Yang belum bisa dilakukan [#missing]
+
+PASTEBLOCK dan CUTBASE, sehingga Ctrl+Shift+V dan Ctrl+Shift+X dibiarkan untuk browser, begitu juga Ctrl+Shift+A. PASTEORIG, PASTESPEC, menyeret objek antarjendela, dan teks dari program lain yang ditempel sebagai teks multibaris. Opsi INSERT tersembunyi milik PASTECLIP di titik sisipnya, sehingga hasil tempel tidak dapat diskalakan, diputar, atau dipecah saat diletakkan.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/clipboard-and-files.md#copyclip--cutclip--copybase--pasteclip--ctrla--es-copiapp--cortapp--copiarbase--pegapp--pt-br-copiacorte--recortat--copiabase--colarat--fr-copierpress--couperpress--copierbase--collerpress--it-copiaclip--tagliaclip--copiapuntob--incollaclip--de-copyclip--ausschneiden--kopiebasisp--clipeinfüg--ru-кбуфер--вбуфер--бткопировать--встбуфер--pl-kopiuj_s--wytnij--kopiujbaza--wklej--cs-skopie--vyjmis--skopieref--svlož--hu-vgmásol--vgvág--alapmásol--vgbeill)
+
+## Pertanyaan [#questions]
+
+### Apa perbedaan COPY dan COPYCLIP di AutoCAD?
+
+[`COPY`](/docs/commands/copy) meletakkan salinan di gambar yang sama, dari titik dasar ke titik kedua. COPYCLIP menaruh objek di clipboard, untuk ditempel dengan PASTECLIP ke gambar ini atau gambar lain.
+
+### Cara copy dengan titik dasar di AutoCAD?
+
+Tekan Ctrl+Shift+C, atau ketik `COPYBASE`, tentukan titik dasar, lalu pilih objek. Ctrl+V kemudian meletakkannya menurut titik itu.
+
+### Cara copy objek dari satu gambar ke gambar lain?
+
+Pilih objeknya dan tekan Ctrl+C, buka gambar lain dan tekan Ctrl+V, lalu tentukan titik sisip. Layer, gaya, dan bloknya ikut terbawa.
+
+### Kenapa paste tidak bisa di AutoCAD?
+
+Browser mungkin bertanya apakah halaman boleh membaca clipboard: izinkan. Jika ditolak, PASTECLIP menempelkan apa yang terakhir disalin di halaman yang sama. Jika belum ada yang disalin, tidak ada yang ditempel.
+
+## Perintah terkait [#related]
+
+- [Perintah COPY di AutoCAD](/docs/commands/copy)
+- [PASTECLIP](/docs/commands#pasteclip): Tempel isi clipboard ke gambar
+- [COPYBASE](/docs/commands#copybase): Salin dengan titik dasar
+- [CUTCLIP](/docs/commands#cutclip): Potong
+- [Perintah INSERT di AutoCAD](/docs/commands/insert)

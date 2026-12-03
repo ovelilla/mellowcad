@@ -1,0 +1,86 @@
+---
+title: Edit file DXF online
+metaTitle: "Edit file DXF online gratis dan simpan ke DXF"
+description: "Edit file DXF gratis di browser dengan perintah AutoCAD, lalu simpan lagi sebagai DXF, AutoCAD R12 sampai 2018. Tanpa instalasi, tanpa mengunggah apa pun."
+type: howTo
+sourceHash: "0d867e1a9660"
+faq:
+  - question: "Bagaimana cara mengedit file DXF online?"
+    answer: "Pilih file atau letakkan di bagian atas halaman ini: file terbuka di editor MellowCAD, di browser Anda. Ubah dengan perintah AutoCAD, lalu SAVEAS (Ctrl+Shift+S) atau DXFOUT menyimpannya lagi sebagai file DXF."
+  - question: "Apakah gratis? Apakah perlu akun?"
+    answer: "Gratis, tanpa akun dan tanpa instalasi. File dibaca di komputer Anda dan tidak pernah diunggah."
+  - question: "Versi DXF apa saja yang bisa disimpan?"
+    answer: "AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 dan R12, dalam bentuk teks (ASCII) atau biner. Tidak ada DWG."
+  - question: "Apakah AutoCAD bisa membuka DXF yang saya simpan?"
+    answer: "Bisa. Setiap jenis objek yang ditulis MellowCAD, di setiap versi dan dalam bentuk teks maupun biner, telah dibuka di AutoCAD 2027 tanpa satu pun kesalahan yang ditemukan oleh AUDIT-nya."
+  - question: "Apakah ada yang hilang saat menyimpan?"
+    answer: "Yang tidak terbuka tidak ada di file yang Anda simpan: multiline, toleransi dan objek lain yang dihitung baris perintah saat file dibuka. Solid 3D dan region juga tidak ditulis, dan baris perintah mencantumkannya. Tetap simpan file asli Anda."
+  - question: "Apakah bisa membuat file DXF baru dari awal?"
+    answer: "Bisa. Buka editor, buat gambar, lalu simpan dengan SAVEAS, dengan memilih jenis file DXF."
+---
+
+<OpenDxf />
+
+MellowCAD mengedit file DXF di browser Anda, dengan perintah, prompt dan opsi AutoCAD, diketik seperti di AutoCAD berbahasa Inggris, lalu menyimpannya lagi sebagai DXF untuk AutoCAD dan program apa pun yang membacanya. File dibaca di komputer Anda: tidak ada yang diunggah, tidak ada yang perlu diinstal dan tidak perlu membuat akun.
+
+## Mengedit [#edit]
+
+Pilih atau letakkan file DXF di atas dan file itu terbuka di editor, atau buka di sana dengan <Command id="OPEN" /> (`Ctrl+O`) atau <Command id="DXFIN" />. Setelah itu, file tersebut adalah gambar seperti gambar lainnya:
+
+- **Ubah** dengan <Command id="MOVE" />, <Command id="COPY" />, <Command id="ROTATE" />, <Command id="SCALE" />, <Command id="STRETCH" />, <Command id="TRIM" />, <Command id="EXTEND" />, <Command id="OFFSET" /> atau <Command id="ERASE" />, dan menggambar di atasnya.
+- **Perbaiki teks dan layernya** dengan <Command id="TEXTEDIT" />, <Command id="LAYER" />, <Command id="PROPERTIES" /> dan <Command id="MATCHPROP" />.
+- **Ukur** dengan <Command id="DIST" /> dan <Command id="AREA" />.
+
+[Apa yang dapat dibuka dan apa yang tidak disertakan](/docs/open-dxf#opens) ada di halaman tentang membuka DXF. Selama Anda bekerja, gambar disimpan di browser ini.
+
+## Simpan sebagai DXF [#save]
+
+<Command id="SAVEAS" /> (`Ctrl+Shift+S`), <Command id="SAVE" /> dan <Command id="DXFOUT" /> membuka kotak dialog Simpan gambar sebagai (Save Drawing As), seperti di AutoCAD: nama file, dan jenis file di antara AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 dan R12/LT2 DXF (<Command id="DXFOUT" /> terbuka pada AutoCAD 2018 DXF). Alat ▸ Opsi… membuka tab Opsi DXF pada kotak dialog Opsi simpan sebagai:
+
+- **Format**: ASCII, teks yang dibaca sebagian besar program, atau BINER.
+- **Pilih objek**: setelah kotak dialog ditutup, perintah meminta Anda memilih objek, dan file hanya memuat objek tersebut.
+- **Jumlah angka desimal (0 sampai 16)**: di bawah 16, baris perintah memberi peringatan, seperti AutoCAD, dan koordinat, sudut serta ukuran teks dibulatkan sampai sejumlah angka desimal itu.
+
+File diunduh, seperti semua yang disimpan di sini ([cara menyimpan tidak persis seperti AutoCAD](/docs/differences#saving)). Sebaliknya, `Ctrl+S` menyimpan gambar dalam format MellowCAD sendiri yang berversi: untuk menyimpan DXF, gunakan <Command id="SAVEAS" />.
+
+## Isi file DXF [#holds]
+
+Setiap objek yang dimiliki MellowCAD, ditulis seperti AutoCAD menulisnya: garis, busur, lingkaran, elips, polyline dengan lebar dan curve fit-nya, polyline 3D, spline, teks satu baris dan teks multibaris, blok dengan atributnya, dimensi dengan apa yang ditimpa masing-masing dari gayanya, arsiran dengan polanya, titik, solid 2D, mesh poligon, dan array sebagai blok berisi item-itemnya. Bersama itu, setiap warna seperti aslinya, menurut indeksnya atau sebagai true color, layer (hidup, mati, terkunci) dengan warna, jenis garis dan tebal garisnya, jenis garis gambar, termasuk yang kompleks, dan skala jenis garis setiap objek, gaya teks dan gaya dimensi, blok, serta satuan dan pengaturan gambar. Teks mempertahankan karakternya: sampai 2004 dalam code page Windows yang dipakai AutoCAD, dengan kode escape untuk karakter lainnya, dan sejak 2007 dalam UTF-8.
+
+## Yang tidak kembali [#lost]
+
+- **Yang tidak terbuka tidak disimpan.** Objek yang belum dimiliki MellowCAD — multiline, toleransi dan [sisa daftar tersebut](/docs/open-dxf#left-out) — dihitung di baris perintah saat file dibuka, dan tidak ada di file yang Anda simpan. Tetap simpan file aslinya.
+- **Solid 3D dan region tidak ditulis**: baris perintah mencantumkan berapa banyak yang tidak disertakan.
+- Parameter array tidak ditulis: AutoCAD membuka array sebagai blok berisi item-itemnya. Begitu pula apa yang ditimpa sebuah dimensi dari gayanya yang tidak punya pengaturan di MellowCAD, seperti warnanya.
+- **R12 tidak punya objek untuk banyak hal yang muncul setelahnya**, sehingga hal itu dikonversi tanpa pemberitahuan, seperti yang dilakukan AutoCAD: elips atau spline menjadi polyline 3D; teks multibaris, arsiran, leader, multileader, tabel, region atau solid 3D menjadi blok berisi apa yang digambarnya; XLINE atau RAY menjadi garis yang melintasi gambar. Image dan wipeout tidak disertakan, dan nama layer, blok dan gaya ditulis dengan huruf kapital, paling banyak 26 karakter. Gradien ditulis sebagai isian bidangnya dengan warna arsiran, tanpa warna-warnanya sendiri, seperti AutoCAD menulisnya.
+- Tidak ada pratinjau thumbnail, dan tidak ada DWG.
+
+## Membuat DXF dari awal [#new]
+
+Untuk membuat DXF tanpa file awal, [buka editor](/id/draw), buat gambarnya, lalu simpan dengan <Command id="SAVEAS" /> sebagai jenis file DXF. [Memulai](/docs/getting-started) adalah tempat untuk mulai.
+
+## Pertanyaan umum [#questions]
+
+### Bagaimana cara mengedit file DXF online? [#how]
+
+Pilih file atau letakkan di bagian atas halaman ini: file terbuka di editor MellowCAD, di browser Anda. Ubah dengan perintah AutoCAD, lalu <Command id="SAVEAS" /> (`Ctrl+Shift+S`) atau <Command id="DXFOUT" /> menyimpannya lagi sebagai file DXF.
+
+### Apakah gratis? Apakah perlu akun? [#free]
+
+Gratis, tanpa akun dan tanpa instalasi. File dibaca di komputer Anda dan tidak pernah diunggah.
+
+### Versi DXF apa saja yang bisa disimpan? [#versions]
+
+AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 dan R12, dalam bentuk teks (ASCII) atau biner. Tidak ada DWG.
+
+### Apakah AutoCAD bisa membuka DXF yang saya simpan? [#autocad]
+
+Bisa. Setiap jenis objek yang ditulis MellowCAD, di setiap versi dan dalam bentuk teks maupun biner, telah dibuka di AutoCAD 2027 tanpa satu pun kesalahan yang ditemukan oleh AUDIT-nya.
+
+### Apakah ada yang hilang saat menyimpan? [#lost-on-save]
+
+Yang tidak terbuka tidak ada di file yang Anda simpan: multiline, toleransi dan objek lain yang dihitung baris perintah saat file dibuka. Solid 3D dan region juga tidak ditulis, dan baris perintah mencantumkannya. Tetap simpan file asli Anda.
+
+### Apakah bisa membuat file DXF baru dari awal? [#from-scratch]
+
+Bisa. [Buka editor](/id/draw), buat gambar, lalu simpan dengan <Command id="SAVEAS" />, dengan memilih jenis file DXF.

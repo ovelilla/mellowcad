@@ -1,0 +1,67 @@
+---
+title: "Perintah DIMALIGNED di AutoCAD"
+metaTitle: "DIMALIGNED (DAL): dimensi miring di AutoCAD"
+description: "Cara DIMALIGNED (DAL) memberi dimensi sisi miring, prompt demi prompt: dua titik asal atau satu objek, lalu garis ukur yang sejajar. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIMALIGNED di AutoCAD?","answer":"DAL, atau DIMALI, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIMALIGNED di AutoCAD bahasa apa pun."},{"question":"Apa perbedaan DIMLINEAR dan DIMALIGNED?","answer":"Pada sisi miring, DIMLINEAR memberi lebar atau tingginya, karena garis ukurnya horizontal atau vertikal; DIMALIGNED memberi panjangnya, dengan garis ukur sejajar sisi itu. Pada sisi sepanjang X atau Y keduanya memberi angka yang sama."},{"question":"Cara memberi dimensi garis miring di AutoCAD?","answer":"Dengan DIMALIGNED: tekan Enter pada prompt pertama, pilih garisnya, dan letakkan dimensi di sisi yang Anda inginkan. Atau pilih kedua ujungnya, dengan snap objek Titik ujung agar titik asalnya tepat."},{"question":"Cara menulis teks sendiri pada dimensi?","answer":"Pilih Text sebelum meletakkannya dan ketik teksnya: <> mewakili hasil ukur, sehingga “<> mm” menuliskannya diikuti satuannya, dan Enter tanpa mengetik apa pun mempertahankan hasil ukur saja. Setelah diletakkan, Teks pengganti di palet Properti mengubahnya."}]
+---
+
+DIMALIGNED mengukur jarak sebenarnya antara dua titik: garis ukurnya sejajar dengan garis yang melalui kedua titik itu, pada sudut berapa pun, sedangkan [`DIMLINEAR`](/docs/commands/dimlinear) hanya mengukur sepanjang X atau Y. Prompt-nya sama dengan [`DIMLINEAR`](/docs/commands/dimlinear): titik asal garis bantu pertama dan kedua, atau Enter lalu pilih sebuah garis, busur, atau segmen polyline untuk kedua ujungnya, lalu letak garis ukur, di sisi mana pun. Lingkaran yang dipilih memberi diameternya melalui titik yang Anda pilih. Baris perintah menyebutkan hasil ukurnya, dan perintah selesai.
+
+- **Perintah:** `DIMALIGNED`
+- **Singkatan:** `DIMALI`, `DAL`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DAL` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimaligned" caption="Sisi miring sebuah segitiga diberi dimensi sepanjang panjangnya: kedua ujungnya, lalu letak garis ukurnya." />
+
+## Opsi [#options]
+
+### `Text` (`T`) [#text]
+
+Meminta teks yang ditulis sebagai pengganti hasil ukur, yang ditawarkan sebagai default: Enter mempertahankan hasil ukur. Dalam teks yang Anda ketik, `<>` mewakili hasil ukur.
+
+### `Angle` (`A`) [#angle]
+
+Meminta sudut teks, yang kemudian digambar pada sudut itu, bukan sepanjang garis ukur. 0 mengembalikannya sepanjang garis.
+
+## Yang belum bisa dilakukan [#missing]
+
+Mtext: teks dimensi hanya satu baris, diatur dengan `Text` di baris perintah, tidak pernah di editor teks. Dengan sudut yang diatur oleh `Angle`, AutoCAD meletakkan teks di tengah garis ukur; di sini teks tetap di atasnya, seperti tanpa sudut. Dimensi tidak asosiatif: dimensi tidak mengikuti objek yang diukurnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimaligned--dal--es-acoalineada--acoali--pt-br-cotaalin--coa--dimali--fr-cotali--cota--it-dimallineata--dal--de-bemausg--bma--ru-рзмпарал--рпа--pl-wymnormalny--wn--wymno--cs-kótysrovnej--kso--kotyso--hu-méretilleszt--mil--mill)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIMALIGNED di AutoCAD?
+
+`DAL`, atau `DIMALI`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIMALIGNED` di AutoCAD bahasa apa pun.
+
+### Apa perbedaan DIMLINEAR dan DIMALIGNED?
+
+Pada sisi miring, [`DIMLINEAR`](/docs/commands/dimlinear) memberi lebar atau tingginya, karena garis ukurnya horizontal atau vertikal; DIMALIGNED memberi panjangnya, dengan garis ukur sejajar sisi itu. Pada sisi sepanjang X atau Y keduanya memberi angka yang sama.
+
+### Cara memberi dimensi garis miring di AutoCAD?
+
+Dengan DIMALIGNED: tekan Enter pada prompt pertama, pilih garisnya, dan letakkan dimensi di sisi yang Anda inginkan. Atau pilih kedua ujungnya, dengan snap objek Titik ujung agar titik asalnya tepat.
+
+### Cara menulis teks sendiri pada dimensi?
+
+Pilih `Text` sebelum meletakkannya dan ketik teksnya: `<>` mewakili hasil ukur, sehingga `<> mm` menuliskannya diikuti satuannya, dan Enter tanpa mengetik apa pun mempertahankan hasil ukur saja. Setelah diletakkan, Teks pengganti di palet Properti mengubahnya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: sebidang tanah](/docs/exercises/plot-of-land)
+- [Latihan AutoCAD isometrik: balok bertingkat](/docs/exercises/isometric-block)
+
+## Perintah terkait [#related]
+
+- [Dimensi di AutoCAD: perintah DIMLINEAR](/docs/commands/dimlinear)
+- [Perintah DIMANGULAR di AutoCAD](/docs/commands/dimangular)
+- [Perintah DIMCONTINUE di AutoCAD](/docs/commands/dimcontinue)
+- [Perintah DIMSTYLE di AutoCAD](/docs/commands/dimstyle)

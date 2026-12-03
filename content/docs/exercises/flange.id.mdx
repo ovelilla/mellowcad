@@ -1,0 +1,58 @@
+---
+title: "Latihan AutoCAD 2D: flensa"
+metaTitle: "Latihan gambar AutoCAD: flensa dan alur pasak"
+description: "Gambar flensa di AutoCAD: lubang tengah dengan alur pasak yang di-trim, delapan lubang dengan array polar, garis sumbu dan diameter, bertahap. Gratis online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Gambar flensa ini, dalam milimeter: diameter 140, lubang tengah berdiameter 60 dengan alur pasak selebar 16 yang puncaknya 36 dari pusat, delapan lubang berdiameter 14 pada lingkaran pitch berdiameter 110, dan garis sumbunya. Alur pasak adalah persegi panjang yang di-trim ke dalam lubang tengah; lubang-lubangnya adalah satu lingkaran dan sebuah array polar.
+
+- **Latihan:** Menengah · Teknik mesin · 2D
+- **Perintah:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`TRIM`](/docs/commands/trim), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`LINE`](/docs/commands/line), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=flange), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/flange" caption="Flensa berdiameter 140, dengan alur pasak, delapan lubang dan diameternya." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar lingkaran-lingkarannya [#circles]
+
+Di layer “Garis gambar”, dua lingkaran di `0,0`, masing-masing dengan `Diameter`: `140` dan `60`.
+
+<Session name="exercises/flange/circles" caption="1. Gambar lingkaran-lingkarannya" />
+
+### 2. Potong alur pasak [#keyway]
+
+[`RECTANG`](/docs/commands/rectang) dari `-8,20` sampai `16,16` lebih jauh: memotong lubang tengah. [`TRIM`](/docs/commands/trim) memotong objek di tempat objek lain melintasinya: pilih busur lubang tengah di antara sisi-sisi persegi panjang, lalu sisi bawah persegi panjang, di dalam lubang tengah. Yang tersisa adalah alur pasak, kedua sisinya dan puncaknya.
+
+<Session name="exercises/flange/keyway" caption="2. Potong alur pasak" />
+
+### 3. Buat array lubang [#holes]
+
+Satu lubang pada lingkaran pitch: lingkaran di `55<22.5`, 55 dari titik asal pada 22.5°, dengan `Diameter` `14`. [`ARRAYPOLAR`](/docs/commands/arraypolar): pilih lingkaran itu, tekan Enter dan berikan pusatnya, `0,0`; `ASsociative` dan `No` menghasilkan delapan lingkaran terpisah, yang dapat dipilih oleh dimensi, dan `Items`, `8`, menyebarkannya mengelilingi lingkaran penuh. Lalu, di layer “Garis sumbu”, lingkaran pitch di `0,0`, diameternya `110`.
+
+<Session name="exercises/flange/holes" caption="3. Buat array lubang" />
+
+### 4. Gambar garis sumbu [#centreLines]
+
+Masih di layer “Garis sumbu”, dua garis dengan [`LINE`](/docs/commands/line) melalui pusat, panjangnya 156: dari `-78,0`, `156,0` mendatar; dari `0,-78`, `0,156` ke atas.
+
+<Session name="exercises/flange/centreLines" caption="4. Gambar garis sumbu" />
+
+### 5. Beri dimensi [#dimensions]
+
+Di layer “Dimensi”, [`DIMDIAMETER`](/docs/commands/dimdiameter) pada lubang tengah, satu lubang, lingkaran pitch dan garis luar, masing-masing dipilih di tempat yang belum dilintasi dimensi, lalu [`DIMLINEAR`](/docs/commands/dimlinear) melintasi puncak alur pasak: 16.
+
+<Session name="exercises/flange/dimensions" caption="5. Beri dimensi" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: meja bundar dan kursi](/docs/exercises/round-table): Menengah · Arsitektur · 2D
+- [Latihan AutoCAD 2D: sebidang tanah](/docs/exercises/plot-of-land): Menengah · Teknik sipil · 2D
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft): Menengah · Teknik mesin · 2D
+- [Latihan AutoCAD](/docs/exercises)

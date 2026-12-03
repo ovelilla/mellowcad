@@ -1,0 +1,56 @@
+---
+title: "Perintah PTYPE di AutoCAD"
+metaTitle: "Perintah PTYPE (DDPTYPE) di AutoCAD: gaya titik"
+description: "Perintah PTYPE (DDPTYPE) di AutoCAD: kotak dialog Gaya titik, dua puluh bentuknya, ukuran titik, PDMODE, PDSIZE, dan kenapa titik tidak terlihat. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa itu DDPTYPE di AutoCAD?","answer":"Singkatan dari PTYPE: keduanya membuka kotak dialog Gaya titik, di AutoCAD bahasa apa pun."},{"question":"Kenapa titik tidak terlihat di AutoCAD?","answer":"Gaya titik default adalah sebuah titik selebar satu piksel, yang tertutup oleh garis yang melewatinya, dan PDMODE 1 tidak menggambar apa pun. Buka PTYPE dan pilih tanda silang atau bentuk berlingkaran, atau ketik PDMODE dan 3. Dengan ukuran relatif terhadap layar, titik tetap terlihat pada zoom berapa pun."},{"question":"Cara mengubah ukuran titik di AutoCAD?","answer":"Di PTYPE, ketik Ukuran titik: persentase layar dengan Atur ukuran relatif terhadap layar, sehingga titik mempertahankan ukurannya saat Anda melakukan zoom, atau satuan gambar dengan Atur ukuran dalam satuan absolut, sehingga titik membesar dan mengecil bersama gambar. Atau ketik PDSIZE: nilai negatif adalah persentasenya."},{"question":"Apakah satu titik bisa diberi gaya sendiri?","answer":"Tidak: di AutoCAD maupun di sini, gaya titik adalah milik gambar, dan setiap objek titik mengikutinya. Untuk menandai tempat secara berbeda, sisipkan blok di tempat itu; DIVIDE dan MEASURE dapat menempatkan blok sebagai ganti titik."}]
+---
+
+Perintah PTYPE membuka kotak dialog Gaya titik, yang mengatur cara setiap objek titik dalam gambar digambar: titik yang digambar `POINT`, dan titik yang ditinggalkan [`DIVIDE`](/docs/commands/divide) dan [`MEASURE`](/docs/commands/measure). `DDPTYPE` adalah singkatannya, seperti di AutoCAD. Gaya ini milik gambar, bukan milik satu titik: ubah gaya itu dan semua titik berubah sekaligus, dan gaya itu disimpan bersama gambar. Tombolnya ada di samping Koordinat titik di antara alat Utilitas; jika diketik dengan apostrof, `'PTYPE`, kotak dialog terbuka di tengah perintah yang sedang berjalan.
+
+Kotak dialog menampilkan dua puluh bentuk dalam empat baris berisi lima, bentuk yang aktif terpilih: sebuah titik, tidak ada apa-apa, tanda tambah, tanda silang dan garis pendek, lalu masing-masing di dalam lingkaran, di dalam persegi, dan di dalam keduanya. Di bawahnya, Ukuran titik, dan cara membacanya: Atur ukuran relatif terhadap layar, persentase tinggi tampilan, atau Atur ukuran dalam satuan absolut, dalam satuan gambar. Default-nya 5 % relatif terhadap layar. OK menulis pilihan itu sebagai satu langkah yang dibatalkan oleh `U`; Batal atau Esc tidak mengubah apa pun. Ukuran yang bukan angka, atau di bawah 0, ditolak (Input tidak valid.) dan kotak dialog tetap terbuka.
+
+Yang ditulis kotak dialog adalah dua variabel, yang juga dapat diketik di baris perintah: PDMODE, bentuknya (0 sampai 4, ditambah 32 untuk lingkaran, 64 untuk persegi, 96 untuk keduanya: 35 adalah tanda silang dalam lingkaran), dan PDSIZE, ukurannya (angka positif dalam satuan gambar, angka negatif persentase layar, 0 berarti 5 %).
+
+- **Perintah:** `PTYPE`
+- **Singkatan:** `DDPTYPE`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `PTYPE` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="ptype" caption="PTYPE membuka kotak dialog Gaya titik; OK-nya menulis PDMODE dan PDSIZE, di sini diketik 35 dan 8, lalu tiga titik digambar di dalam sebuah pelat." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Tombol Bantuan pada kotak dialog. Titik yang ukurannya relatif terhadap layar mempertahankan ukuran itu di layar saat Anda melakukan zoom, sedangkan AutoCAD mempertahankannya hanya sampai gambar diregenerasi berikutnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#ptype--ddptype-pdmode-pdsize--es-tipopunto--ddptype--pt-br-tipop--tip--ddptype--tipopd--fr-typept--ddptype--it-tipop--ddptype--de-ptyp--ru-типточки--диалтточ--pl-ptype--cs-btyp--hu-ptípus--dpptípus)
+
+## Pertanyaan [#questions]
+
+### Apa itu DDPTYPE di AutoCAD?
+
+Singkatan dari PTYPE: keduanya membuka kotak dialog Gaya titik, di AutoCAD bahasa apa pun.
+
+### Kenapa titik tidak terlihat di AutoCAD?
+
+Gaya titik default adalah sebuah titik selebar satu piksel, yang tertutup oleh garis yang melewatinya, dan PDMODE 1 tidak menggambar apa pun. Buka PTYPE dan pilih tanda silang atau bentuk berlingkaran, atau ketik PDMODE dan `3`. Dengan ukuran relatif terhadap layar, titik tetap terlihat pada zoom berapa pun.
+
+### Cara mengubah ukuran titik di AutoCAD?
+
+Di PTYPE, ketik Ukuran titik: persentase layar dengan Atur ukuran relatif terhadap layar, sehingga titik mempertahankan ukurannya saat Anda melakukan zoom, atau satuan gambar dengan Atur ukuran dalam satuan absolut, sehingga titik membesar dan mengecil bersama gambar. Atau ketik PDSIZE: nilai negatif adalah persentasenya.
+
+### Apakah satu titik bisa diberi gaya sendiri?
+
+Tidak: di AutoCAD maupun di sini, gaya titik adalah milik gambar, dan setiap objek titik mengikutinya. Untuk menandai tempat secara berbeda, sisipkan blok di tempat itu; [`DIVIDE`](/docs/commands/divide) dan [`MEASURE`](/docs/commands/measure) dapat menempatkan blok sebagai ganti titik.
+
+## Perintah terkait [#related]
+
+- [POINT](/docs/commands#point): Beberapa titik
+- [Perintah DIVIDE di AutoCAD](/docs/commands/divide)
+- [Perintah MEASURE di AutoCAD](/docs/commands/measure)
+- [Perintah -OSNAP di AutoCAD](/docs/commands/-osnap)

@@ -1,0 +1,54 @@
+---
+title: "Perintah ATTEDIT di AutoCAD"
+metaTitle: "Cara edit atribut blok di AutoCAD: ATTEDIT (ATE)"
+description: "Cara ATTEDIT (ATE) di AutoCAD mengubah nilai atribut referensi blok, satu kolom per prompt, dalam satu langkah batalkan. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ATTEDIT di AutoCAD?","answer":"ATE, lalu Enter atau Space; juga DDATTE. _ATTEDIT bisa dipakai di AutoCAD bahasa apa pun."},{"question":"Cara edit atribut blok di AutoCAD?","answer":"Ketik ATE dan pilih referensinya, atau klik ganda referensi itu, yang menjalankan EATTEDIT. Ubah nilai di kotak dan tekan Enter. Untuk mengubah atributnya sendiri, tag, prompt atau posisinya, edit definisinya dan definisikan ulang blok dengan BLOCK."},{"question":"Kenapa ATTEDIT mengatakan blok tidak memiliki atribut yang bisa diedit?","answer":"Karena blok dari referensi yang Anda pilih tidak memiliki atribut: ATTEDIT mengedit nilai referensi dari blok yang memilikinya. Definisi yang belum dimasukkan ke blok diedit dengan TEXTEDIT, dengan klik ganda padanya."},{"question":"Apa perbedaan ATTEDIT dan EATTEDIT?","answer":"Keduanya mengedit nilai satu referensi. Kotak ATTEDIT memberi label setiap kolom dengan prompt atribut, seperti kotak dialog Edit Attributes di AutoCAD; kotak EATTEDIT, Enhanced Attribute Editor, dengan tag-nya. Di AutoCAD, EATTEDIT juga memiliki tab untuk opsi teks dan properti setiap atribut."}]
+---
+
+ATTEDIT mengubah nilai atribut satu referensi blok. Perintah ini meminta Anda memilih referensi, lalu membuka kotak dengan satu kolom untuk setiap atributnya, diberi label dengan prompt atribut dan diisi nilainya, seperti kotak dialog Edit Attributes di AutoCAD. Ketik ulang nilainya, dengan Tab berpindah dari satu kolom ke kolom berikutnya, dan Enter, yaitu OK di AutoCAD, menerapkannya dalam satu langkah yang dibatalkan `U`; Escape, yaitu Cancel-nya, tidak mengubah apa pun.
+
+Pemilihan mengambil objek di bawah kotak pilih. Apa pun selain referensi blok ditolak, begitu pula referensi yang bloknya tidak memiliki atribut, dan pertanyaan diulang; klik di tempat kosong bertanya lagi tanpa pesan. Definisi blok tidak berubah, begitu pula referensinya yang lain: masing-masing menyimpan nilainya sendiri. [`EATTEDIT`](/docs/commands/eattedit) mengedit nilai yang sama dalam kotak yang diberi label tag, dan klik ganda pada referensi yang memiliki atribut menjalankannya.
+
+- **Perintah:** `ATTEDIT`
+- **Singkatan:** `ATE`, `DDATTE`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `ATE` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="attedit" caption="Tiga label pintu, referensi blok dengan atribut NUM: ATTEDIT memilih yang terakhir, yang disisipkan sebagai 2, dan kotaknya mengubahnya menjadi 3." />
+
+## Yang belum bisa dilakukan [#missing]
+
+`-ATTEDIT`, bentuk baris perintah yang mengedit atribut satu per satu atau secara global, dan singkatannya `-ATE` dan `ATTE`. Tombol Previous dan Next di Edit Attributes, untuk blok dengan atribut lebih banyak daripada yang muat di satu halaman, dan baris Block name-nya. ATTIPEDIT, yang mengedit satu atribut di tempatnya, dan Ctrl+klik ganda-nya. Grip tersendiri untuk atribut yang tidak dikunci pada referensi, dan baris-baris atribut di palet Properti.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attedit--ate--ddatte--eattedit--es-atredit--atr--ddatte--editatr--pt-br-editaratrib--eat--eatribd--editaratriba--fr-attedit--ate--ddatte--eattedit--it-editatt--ea--ddatte--eattedit--modifattbl--de-attedit--ae--ddatte--eattedit--ru-атред--атр--диалатр--атредакт--pl-atrred--ate--odatr--ratrred--cs-atredit--ate--diatr--eatredit--hu-attedit--ate--battedit)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ATTEDIT di AutoCAD?
+
+`ATE`, lalu Enter atau Space; juga `DDATTE`. `_ATTEDIT` bisa dipakai di AutoCAD bahasa apa pun.
+
+### Cara edit atribut blok di AutoCAD?
+
+Ketik `ATE` dan pilih referensinya, atau klik ganda referensi itu, yang menjalankan [`EATTEDIT`](/docs/commands/eattedit). Ubah nilai di kotak dan tekan Enter. Untuk mengubah atributnya sendiri, tag, prompt atau posisinya, edit definisinya dan definisikan ulang blok dengan [`BLOCK`](/docs/commands/block).
+
+### Kenapa ATTEDIT mengatakan blok tidak memiliki atribut yang bisa diedit?
+
+Karena blok dari referensi yang Anda pilih tidak memiliki atribut: ATTEDIT mengedit nilai referensi dari blok yang memilikinya. Definisi yang belum dimasukkan ke blok diedit dengan [`TEXTEDIT`](/docs/commands/textedit), dengan klik ganda padanya.
+
+### Apa perbedaan ATTEDIT dan EATTEDIT?
+
+Keduanya mengedit nilai satu referensi. Kotak ATTEDIT memberi label setiap kolom dengan prompt atribut, seperti kotak dialog Edit Attributes di AutoCAD; kotak [`EATTEDIT`](/docs/commands/eattedit), Enhanced Attribute Editor, dengan tag-nya. Di AutoCAD, EATTEDIT juga memiliki tab untuk opsi teks dan properti setiap atribut.
+
+## Perintah terkait [#related]
+
+- [Perintah EATTEDIT di AutoCAD](/docs/commands/eattedit)
+- [Perintah ATTDEF di AutoCAD](/docs/commands/attdef)
+- [Perintah INSERT di AutoCAD](/docs/commands/insert)
+- [Perintah ATTDISP di AutoCAD](/docs/commands/attdisp)

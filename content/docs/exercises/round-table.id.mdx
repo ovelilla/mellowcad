@@ -1,0 +1,52 @@
+---
+title: "Latihan AutoCAD 2D: meja bundar dan kursi"
+metaTitle: "Latihan AutoCAD 2D: meja bundar, enam kursi"
+description: "Gambar meja bundar dengan enam kursi di AutoCAD: satu kursi, lalu array polar mengelilingi pusat meja, dan dimensinya, langkah demi langkah. Gratis online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Gambar meja bundar berdiameter 120 dengan enam kursi, dalam sentimeter: setiap kursi terdiri dari dudukan 44 kali 40 dengan sudut dibulatkan berjari-jari 4 dan sandaran sedalam 8, sisi depannya 8 dari tepi meja. Gambar satu kursi di atas meja dan biarkan array polar menempatkan keenamnya. Skala dimensi gambar ini sudah diatur untuk sentimeter.
+
+- **Latihan:** Menengah · Arsitektur · 2D
+- **Perintah:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=round-table), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/round-table" caption="Meja bundar berdiameter 120 dengan enam kursi, tampak atas, didimensi dalam sentimeter." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar meja [#table]
+
+Di layer “Garis gambar”, [`CIRCLE`](/docs/commands/circle) di `0,0`, `Diameter` `120`.
+
+<Session name="exercises/round-table/table" caption="1. Gambar meja" />
+
+### 2. Gambar satu kursi [#chair]
+
+Dudukan, di atas meja: [`RECTANG`](/docs/commands/rectang) dengan `Fillet` `4`, dari `-22,68` sampai `44,40` lebih jauh. Lalu sandaran, dengan fillet dikembalikan ke `0`, dari `-22,108` sampai `44,8` lebih jauh. [`RECTANG`](/docs/commands/rectang) mempertahankan jari-jari fillet-nya sampai Anda mengubahnya.
+
+<Session name="exercises/round-table/chair" caption="2. Gambar satu kursi" />
+
+### 3. Buat array kursi [#array]
+
+[`ARRAYPOLAR`](/docs/commands/arraypolar): pilih dudukan dan sandaran, tekan Enter, berikan pusat meja, `0,0`, lalu `Items`, `6`. Setiap kursi berputar saat ditempatkan, sehingga keenamnya menghadap meja.
+
+<Session name="exercises/round-table/array" caption="3. Buat array kursi" />
+
+### 4. Beri dimensi [#dimensions]
+
+Di layer “Dimensi”, [`DIMDIAMETER`](/docs/commands/dimdiameter) pada meja, diletakkan di dalam, dan [`DIMLINEAR`](/docs/commands/dimlinear) untuk lebar kursi atas, 44, dan kedalamannya beserta sandaran, 48.
+
+<Session name="exercises/round-table/dimensions" caption="4. Beri dimensi" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: sebidang tanah](/docs/exercises/plot-of-land): Menengah · Teknik sipil · 2D
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft): Menengah · Teknik mesin · 2D
+- [Latihan AutoCAD isometrik: balok bertingkat](/docs/exercises/isometric-block): Menengah · Teknik mesin · Isometrik
+- [Latihan AutoCAD](/docs/exercises)

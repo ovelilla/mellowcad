@@ -1,0 +1,68 @@
+---
+title: "Perintah PLAN di AutoCAD"
+metaTitle: "Perintah PLAN di AutoCAD: tampilan denah UCS"
+description: "Perintah PLAN di AutoCAD melihat tegak lurus ke UCS aktif, UCS tersimpan atau World: Current ucs, Ucs, World, dan cara kembali ke denah. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara kembali ke tampilan denah di AutoCAD?","answer":"Ketik PLAN lalu tekan Enter dua kali: Enter kedua memilih Current. Jika UCS terputar dan Anda ingin denah World, pilih World."},{"question":"Perintah apa untuk melihat denah UCS di AutoCAD?","answer":"PLAN dengan Current: perintah ini melihat ke bawah, ke UCS aktif, dengan sumbu X-nya ke kanan. Putar UCS terlebih dahulu dengan UCS, lalu jalankan PLAN dan tekan Enter dua kali, dan Anda menggambar pada denah yang terputar seolah-olah lurus."},{"question":"Kenapa gambar terputar di tampilan denah?","answer":"Tampilan itu adalah denah sebuah UCS yang terputar. Jalankan PLAN dan pilih World untuk melihat gambar dengan sumbu X World ke kanan lagi; UCS lalu Enter juga mengembalikan UCS ke World."},{"question":"Apakah perintah PLAN mengubah UCS?","answer":"Tidak. Perintah ini hanya memutar tampilan; UCS tetap seperti semula. Yang ikut memutar UCS adalah tampilan ortografis dari VIEW."}]
+---
+
+Perintah PLAN melihat tegak lurus ke bidang XY sebuah UCS, dengan sumbu X-nya mengarah ke kanan: tampilan denah, seperti saat Anda menggambar. Perintah ini menanyakan UCS mana — UCS aktif, UCS yang tersimpan, atau UCS World — dan Enter memilih UCS aktif. Lalu seluruh gambar dimuat ke layar dan perintah menampilkan `Regenerating model.`.
+
+Tidak ada objek dalam gambar yang berpindah, dan UCS tetap seperti semula: PLAN hanya memutar tampilan. Perintah ini adalah satu langkah undo, sehingga `U` mengembalikan tampilan, dan [`ZOOM`](/docs/commands/zoom) `Previous` kembali ke tampilan sebelumnya. Inilah cara kembali ke denah setelah [`3DORBIT`](/docs/commands/3dorbit) atau tampilan isometrik dari [`VIEW`](/docs/commands/view). 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+- **Perintah:** `PLAN`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `PLAN` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="plan" caption="Blok berundak dilihat dari barat daya dengan UCS diputar 30 derajat terhadap Z: PLAN dan Enter melihat tegak lurus ke UCS itu, sumbu X-nya ke kanan, sehingga blok tampak terputar." />
+
+## Opsi [#options]
+
+### `Current ucs` (`C`) [#current-ucs]
+
+Denah UCS aktif, default-nya. Setelah [`UCS`](/docs/commands/ucs) memutar UCS 30 derajat terhadap Z, gambar tampak terputar 30 derajat searah jarum jam, sehingga sumbu X UCS mengarah ke kanan; setelah UCS pada sisi yang miring, tampilan menghadap tegak lurus ke sisi itu.
+
+### `Ucs` (`U`) [#ucs]
+
+Denah sebuah UCS yang disimpan dengan opsi `NAmed` dari [`UCS`](/docs/commands/ucs), yang Anda ketik namanya. Untuk nama yang tidak tersimpan, perintah ini menyatakan tidak dapat menemukan UCS itu dan bertanya lagi; `?` menampilkan daftar UCS yang tersimpan, seperti pada UCS, lalu juga bertanya lagi. UCS aktif tidak berubah.
+
+### `World` (`W`) [#world]
+
+Denah sistem koordinat World: gambar seperti pada awalnya, X ke kanan dan Y ke atas, apa pun UCS aktifnya, yang tetap seperti semula.
+
+## Yang belum bisa dilakukan [#missing]
+
+Jika belum ada yang digambar, PLAN mempertahankan zoom seperti sebelumnya, sedangkan AutoCAD memuat batas gambar (limits) ke layar.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#plan--es-planta--pt-br-planta--fr-repere--it-piana--de-drsicht--ru-план--pl-plan--cs-půdorys--hu-nnézet)
+
+## Pertanyaan [#questions]
+
+### Cara kembali ke tampilan denah di AutoCAD?
+
+Ketik `PLAN` lalu tekan Enter dua kali: Enter kedua memilih `Current`. Jika UCS terputar dan Anda ingin denah World, pilih `World`.
+
+### Perintah apa untuk melihat denah UCS di AutoCAD?
+
+PLAN dengan `Current`: perintah ini melihat ke bawah, ke UCS aktif, dengan sumbu X-nya ke kanan. Putar UCS terlebih dahulu dengan [`UCS`](/docs/commands/ucs), lalu jalankan PLAN dan tekan Enter dua kali, dan Anda menggambar pada denah yang terputar seolah-olah lurus.
+
+### Kenapa gambar terputar di tampilan denah?
+
+Tampilan itu adalah denah sebuah UCS yang terputar. Jalankan PLAN dan pilih `World` untuk melihat gambar dengan sumbu X World ke kanan lagi; [`UCS`](/docs/commands/ucs) lalu Enter juga mengembalikan UCS ke World.
+
+### Apakah perintah PLAN mengubah UCS?
+
+Tidak. Perintah ini hanya memutar tampilan; UCS tetap seperti semula. Yang ikut memutar UCS adalah tampilan ortografis dari [`VIEW`](/docs/commands/view).
+
+## Perintah terkait [#related]
+
+- [Perintah UCS di AutoCAD](/docs/commands/ucs)
+- [Perintah VIEW di AutoCAD](/docs/commands/view)
+- [Perintah 3DORBIT di AutoCAD](/docs/commands/3dorbit)
+- [Perintah ZOOM di AutoCAD](/docs/commands/zoom)
+- [Perintah UCSICON di AutoCAD](/docs/commands/ucsicon)

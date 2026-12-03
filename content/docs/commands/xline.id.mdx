@@ -1,0 +1,80 @@
+---
+title: "Perintah XLINE di AutoCAD"
+metaTitle: "Perintah XLINE (XL) di AutoCAD: garis konstruksi"
+description: "Perintah XLINE (XL) membuat garis konstruksi tak terhingga: melalui dua titik, horizontal, vertikal, bersudut, bagi sudut atau offset. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah XLINE di AutoCAD?","answer":"XL, lalu Enter atau Space. Di ribbon AutoCAD namanya Construction Line, pada panel Draw yang diperluas; di sini Garis konstruksi ada di alat Gambar, di samping Sinar."},{"question":"Cara membuat garis konstruksi horizontal atau vertikal?","answer":"Jalankan XLINE, ketik H untuk Hor atau V untuk Ver, lalu klik titik-titik yang dilewatinya. Horizontal dan vertikal mengikuti UCS aktif."},{"question":"Cara memotong garis konstruksi dengan TRIM?","answer":"Dengan TRIM seperti garis biasa: dipotong di satu sisi, xline menjadi sinar; dipotong di kedua sisi, menjadi garis. Hal yang sama terjadi dengan BREAK."},{"question":"Kenapa ZOOM Extents tidak menyertakan garis konstruksi?","answer":"Xline tidak memiliki batas: garis itu memanjang tak terhingga ke dua arah. AutoCAD tidak menyertakan xline dan ray dalam batas gambar, begitu pula MellowCAD."},{"question":"Apa perbedaan XLINE dan RAY?","answer":"Xline memanjang tak terhingga ke dua arah; RAY dimulai dari satu titik dan hanya memanjang ke satu arah."}]
+---
+
+Perintah XLINE menggambar garis konstruksi: garis dengan panjang tak terhingga, yang melintasi seluruh tampilan sejauh apa pun Anda melakukan pan atau zoom, untuk merancang tata letak gambar sebelum garis yang sebenarnya dibuat. Klik sebuah titik, lalu titik lintasan: xline melewati keduanya, dan setiap titik berikutnya membuat xline lain melalui titik pertama, sampai Enter mengakhiri perintah. Titik lintasan yang sama dengan titik pertama ditolak dengan `*Invalid*`. Setiap xline terletak pada layer aktif dengan warna, jenis garis dan tebal garis yang aktif.
+
+Xline tidak memiliki ujung: zoom ke batas gambar (extents) tidak menyertakannya, seperti di AutoCAD. Snap Titik tengah menemukan titik yang dilewatinya saat digambar, Terdekat, Tegak lurus dan Perpotongan berfungsi di sepanjangnya, dan [`TRIM`](/docs/commands/trim) atau [`BREAK`](/docs/commands/break) mengubahnya menjadi sinar (ray), atau dua, yang merupakan cara garis konstruksi menjadi garis gambar. [`RAY`](/docs/commands/ray) menggambar separuh xline yang dimulai dari satu titik.
+
+- **Perintah:** `XLINE`
+- **Singkatan:** `XL`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `XL` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="xline" caption="Garis konstruksi melalui satu titik, satu garis horizontal, dan garis bagi sudut di antara dua garis, masing-masing melintasi seluruh tampilan." />
+
+## Opsi [#options]
+
+### `Hor` (`H`) [#hor]
+
+Xline horizontal, searah sumbu X dari UCS, masing-masing melalui titik yang Anda berikan, sampai Enter.
+
+### `Ver` (`V`) [#ver]
+
+Xline vertikal, searah sumbu Y dari UCS, masing-masing melalui titik yang Anda berikan.
+
+### `Ang` (`A`) [#ang]
+
+Xline bersudut: ketik sudutnya, atau berikan dua titik, lalu titik-titik lintasannya. Enter pada sudut mengambil 0. `Reference` mengukur sudut dari garis yang Anda pilih, berupa garis, xline atau sinar, berlawanan arah jarum jam: objek lain ditolak dengan `No usable object selected`.
+
+### `Bisect` (`B`) [#bisect]
+
+Xline yang membagi dua sebuah sudut: berikan titik sudutnya, sebuah titik pada sisi pertamanya, lalu sebuah titik pada sisi keduanya, dan garis bagi melewati titik sudut itu. Setiap titik berikutnya pada sisi kedua membuat garis bagi lain dari sisi pertama yang sama.
+
+### `Offset` (`O`) [#offset]
+
+Xline yang sejajar dengan objek garis, berupa garis, xline atau sinar: berikan jaraknya, pilih objeknya dan klik sisinya, berulang kali sampai Enter. `Through` membuat setiap xline melewati titik yang Anda berikan sebagai gantinya. Jaraknya adalah jarak yang diingat [`OFFSET`](/docs/commands/offset), dan yang ditawarkannya berikutnya.
+
+## Yang belum bisa dilakukan [#missing]
+
+LENGTHEN dan JOIN pada garis konstruksi belum diperiksa terhadap AutoCAD, begitu pula menu grip-nya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#xline--xl--es-lineax--xl--pt-br-linhainf--linf--fr-droite--do--it-xlinea--xl--de-klinie--kl--ru-прямая--пр--pl-prosta--prt--cs-přímka--pk--hu-szvonal--sv)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah XLINE di AutoCAD?
+
+`XL`, lalu Enter atau Space. Di ribbon AutoCAD namanya Construction Line, pada panel Draw yang diperluas; di sini Garis konstruksi ada di alat Gambar, di samping Sinar.
+
+### Cara membuat garis konstruksi horizontal atau vertikal?
+
+Jalankan XLINE, ketik `H` untuk Hor atau `V` untuk Ver, lalu klik titik-titik yang dilewatinya. Horizontal dan vertikal mengikuti UCS aktif.
+
+### Cara memotong garis konstruksi dengan TRIM?
+
+Dengan [`TRIM`](/docs/commands/trim) seperti garis biasa: dipotong di satu sisi, xline menjadi sinar; dipotong di kedua sisi, menjadi garis. Hal yang sama terjadi dengan [`BREAK`](/docs/commands/break).
+
+### Kenapa ZOOM Extents tidak menyertakan garis konstruksi?
+
+Xline tidak memiliki batas: garis itu memanjang tak terhingga ke dua arah. AutoCAD tidak menyertakan xline dan ray dalam batas gambar, begitu pula MellowCAD.
+
+### Apa perbedaan XLINE dan RAY?
+
+Xline memanjang tak terhingga ke dua arah; [`RAY`](/docs/commands/ray) dimulai dari satu titik dan hanya memanjang ke satu arah.
+
+## Perintah terkait [#related]
+
+- [Perintah RAY di AutoCAD](/docs/commands/ray)
+- [Perintah LINE di AutoCAD](/docs/commands/line)
+- [Perintah OFFSET di AutoCAD](/docs/commands/offset)
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)

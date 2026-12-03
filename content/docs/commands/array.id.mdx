@@ -1,0 +1,67 @@
+---
+title: "Perintah ARRAY di AutoCAD"
+metaTitle: "Cara array di AutoCAD (AR): persegi, polar, path"
+description: "Cara kerja ARRAY (AR) di AutoCAD, prompt demi prompt: array persegi panjang, polar dan lintasan, diedit langsung sebelum dibuat. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ARRAY di AutoCAD?","answer":"AR, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _ARRAY di AutoCAD bahasa apa pun. ARRAYRECT, ARRAYPOLAR dan ARRAYPATH tidak memiliki singkatan, dan jika diketik lengkap, pertanyaan tentang jenis array dilewati."},{"question":"Cara membuat array melingkar di AutoCAD?","answer":"Pilih POlar, atau jalankan ARRAYPOLAR, lalu pilih titik pusatnya: pilihan objek disalin mengelilinginya, awalnya 6 item. Ubah jumlahnya dengan Items, dan atur sudut yang diisinya dengan Fill."},{"question":"Cara explode array di AutoCAD?","answer":"Pilih array itu dan jalankan EXPLODE: array berubah menjadi objek-objek item-nya, setiap objek pada layer-nya sendiri. Untuk mendapatkan salinan lepas sejak awal, jawab No pada ASsociative sebelum menekan Enter."},{"question":"Cara mengubah array setelah dibuat?","answer":"Pilih array itu. Grip-nya mengubahnya: persegi di titik dasar memindahkannya, panah-panah mengatur jumlah dan jarak, dan angka yang diketik saat panah jumlah menjadi grip panas adalah jumlahnya. Palet Properti mencantumkan kolom, baris dan jaraknya, atau item dan sudutnya, untuk diketik ulang. ARRAYEDIT belum tersedia."}]
+---
+
+ARRAY menyalin pilihan objek dalam sebuah pola: dalam kolom dan baris, mengelilingi titik pusat, atau sepanjang lintasan. Perintah ini meminta objek, lalu jenis array, dengan Enter memilih array persegi panjang, dan menyerahkan pilihan itu ke [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) atau [`ARRAYPATH`](/docs/commands/arraypath), yang melanjutkan tanpa meminta objek lagi. Masing-masing langsung menampilkan array dan mengeditnya secara langsung, melalui opsi dan grip-nya, sampai Enter membuatnya: satu objek array, atau salinan lepas jika Anda menyatakan array tidak asosiatif. Seluruh jalannya perintah adalah satu langkah batalkan, dan Enter di baris perintah mengulangi ARRAY.
+
+- **Perintah:** `ARRAY`
+- **Singkatan:** `AR`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `AR` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="array" caption="Sebuah persegi dan lingkarannya di-array dengan nilai default: Enter untuk array persegi panjang, 4 kolom dan 3 baris." />
+
+## Opsi [#options]
+
+### `Rectangular` (`R`) [#rectangular]
+
+Kolom dan baris, serta level yang ditumpuk sepanjang Z jika diinginkan: [`ARRAYRECT`](/docs/commands/arrayrect). Dimulai dengan 4 kolom dan 3 baris, berjarak satu setengah kali ukuran pilihan.
+
+### `PAth` (`PA`) [#path]
+
+Sepanjang garis, busur, lingkaran atau polyline: [`ARRAYPATH`](/docs/commands/arraypath). Meminta kurva lintasan, lalu menempatkan item-item di sepanjangnya, masing-masing berputar mengikuti belokan lintasan.
+
+### `POlar` (`PO`) [#polar]
+
+Mengelilingi titik pusat: [`ARRAYPOLAR`](/docs/commands/arraypolar). Meminta titik pusat dan dimulai dengan 6 item dalam satu putaran penuh.
+
+## Yang belum bisa dilakukan [#missing]
+
+Jenis yang ditawarkan selalu Rectangular: ARRAYTYPE, variabel yang menentukan default AutoCAD, tidak dibaca.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#array--ar--es-matriz--ma--pt-br-matriz--ma--fr-reseau--re--it-serie--sr--de-reihe--rh--ru-массив--мс--pl-szyk--sz--cs-pole--po--hu-kioszt--ki)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ARRAY di AutoCAD?
+
+`AR`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_ARRAY` di AutoCAD bahasa apa pun. [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) dan [`ARRAYPATH`](/docs/commands/arraypath) tidak memiliki singkatan, dan jika diketik lengkap, pertanyaan tentang jenis array dilewati.
+
+### Cara membuat array melingkar di AutoCAD?
+
+Pilih `POlar`, atau jalankan [`ARRAYPOLAR`](/docs/commands/arraypolar), lalu pilih titik pusatnya: pilihan objek disalin mengelilinginya, awalnya 6 item. Ubah jumlahnya dengan `Items`, dan atur sudut yang diisinya dengan `Fill`.
+
+### Cara explode array di AutoCAD?
+
+Pilih array itu dan jalankan [`EXPLODE`](/docs/commands/explode): array berubah menjadi objek-objek item-nya, setiap objek pada layer-nya sendiri. Untuk mendapatkan salinan lepas sejak awal, jawab `No` pada `ASsociative` sebelum menekan Enter.
+
+### Cara mengubah array setelah dibuat?
+
+Pilih array itu. Grip-nya mengubahnya: persegi di titik dasar memindahkannya, panah-panah mengatur jumlah dan jarak, dan angka yang diketik saat panah jumlah menjadi grip panas adalah jumlahnya. Palet Properti mencantumkan kolom, baris dan jaraknya, atau item dan sudutnya, untuk diketik ulang. ARRAYEDIT belum tersedia.
+
+## Perintah terkait [#related]
+
+- [Perintah ARRAYRECT di AutoCAD](/docs/commands/arrayrect)
+- [Perintah ARRAYPOLAR di AutoCAD](/docs/commands/arraypolar)
+- [Perintah ARRAYPATH di AutoCAD](/docs/commands/arraypath)
+- [Perintah COPY di AutoCAD](/docs/commands/copy)
+- [Perintah EXPLODE di AutoCAD](/docs/commands/explode)

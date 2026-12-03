@@ -1,0 +1,68 @@
+---
+title: "Perintah DIMBASELINE di AutoCAD"
+metaTitle: "DIMBASELINE (DBA): dimensi bersusun di AutoCAD"
+description: "Cara DIMBASELINE (DBA) menyusun dimensi dari satu garis dasar, prompt demi prompt: titik asal berikutnya, jarak, Select, dan Undo. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIMBASELINE di AutoCAD?","answer":"DBA, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIMBASELINE di AutoCAD bahasa apa pun."},{"question":"Cara mengubah jarak dimensi bersusun (baseline)?","answer":"Itu adalah jarak bersusun gaya dimensi: DIMSTYLE (D) membuka Pengelola gaya dimensi, dan pengaturannya ada di tab Garis, seperti di AutoCAD. Dimensi yang sudah dibuat tetap di tempatnya; DIMSPACE mengatur ulang jaraknya secara merata."},{"question":"Cara memulai dari dimensi lain?","answer":"Tekan Enter pada prompt pertama, atau pilih Select, lalu pilih dimensi di dekat garis bantu yang menjadi awal pengukuran: setiap dimensi baru dimulai dari sana."},{"question":"Apa perbedaan DIMBASELINE dan DIMCONTINUE?","answer":"DIMBASELINE mengukur setiap dimensi dari garis bantu yang sama, masing-masing pada garis yang lebih jauh. DIMCONTINUE menyambungnya ujung ke ujung pada satu garis, masing-masing dari tempat dimensi sebelumnya berakhir."}]
+---
+
+DIMBASELINE membuat dimensi yang semuanya diukur dari satu garis bantu, yaitu garis dasar: masing-masing dari garis bantu pertama dimensi terakhir ke titik berikutnya yang Anda tentukan, dengan garis ukur satu langkah lebih jauh. Perintah ini dimulai dari dimensi linear atau miring terakhir yang dibuat sejak gambar dibuka, sehingga biasanya dipakai setelah [`DIMLINEAR`](/docs/commands/dimlinear) atau [`DIMALIGNED`](/docs/commands/dimaligned); jika tidak ada, perintah menanyakan dimensi mana yang menjadi awal. Baris perintah menyebutkan setiap hasil ukur saat dibuat. Enter pada prompt titik asal memilih `Select`, dan Enter di sana mengakhiri perintah, seperti Esc.
+
+Langkahnya adalah jarak bersusun gaya dimensi aktif, 3.75 pada ISO-25, dikalikan skala keseluruhan dimensi dasar. Seperti di AutoCAD, setiap dimensi baru mengukur searah dimensi dasarnya, dan mengambil gaya dimensi serta layer dimensi dasar, dengan warna, jenis garis, dan tebal garis yang aktif.
+
+- **Perintah:** `DIMBASELINE`
+- **Singkatan:** `DBA`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DBA` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimbaseline" caption="Profil bertingkat diberi dimensi 30 dari tepi kirinya, lalu 70 dan 100 dari tepi yang sama, masing-masing satu garis lebih jauh." />
+
+## Opsi [#options]
+
+### `Select` (`S`) [#select]
+
+Meminta dimensi dasar: pilih dimensi linear atau miring, di dekat garis bantu yang menjadi awal pengukuran. Titik yang diketik di sana juga memilih. Dimensi jari-jari atau diameter ditolak dengan `Linear, ordinate, or angular associative dimension required.`, dan pertanyaannya diulang.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan dimensi terakhir yang dibuat dan melanjutkan dari dimensi sebelumnya, sebanyak dimensi yang ada. Setelah tidak ada yang tersisa, jawabannya `Command has been completely undone.` dan prompt tetap ada.
+
+## Yang belum bisa dilakukan [#missing]
+
+Dimensi tidak asosiatif: dimensi tidak mengikuti objek yang diukurnya. Dimensi sudut tidak dapat menjadi dasar: AutoCAD menerima dimensi sudut yang dibuat terakhir atau yang dipilih; di sini, jika dibuat terakhir, perintah meminta sebuah dimensi, dan jika dipilih, dimensi itu ditolak seperti dimensi jari-jari. Dimensi ordinat belum ada.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimbaseline--dba--es-acolineabase--acoline--pt-br-cotalinbase--clb--dimbase--fr-cotlign--cotl--it-dimlbase--dba--de-bembasisl--bmb--basislinie--ru-рзмбазовый--рба--pl-wymbaza--wb--wymba--cs-kótyzákl--kza--kotyza--hu-méretbvonal--mba--mbazis)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIMBASELINE di AutoCAD?
+
+`DBA`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIMBASELINE` di AutoCAD bahasa apa pun.
+
+### Cara mengubah jarak dimensi bersusun (baseline)?
+
+Itu adalah jarak bersusun gaya dimensi: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) membuka Pengelola gaya dimensi, dan pengaturannya ada di tab Garis, seperti di AutoCAD. Dimensi yang sudah dibuat tetap di tempatnya; [`DIMSPACE`](/docs/commands/dimspace) mengatur ulang jaraknya secara merata.
+
+### Cara memulai dari dimensi lain?
+
+Tekan Enter pada prompt pertama, atau pilih `Select`, lalu pilih dimensi di dekat garis bantu yang menjadi awal pengukuran: setiap dimensi baru dimulai dari sana.
+
+### Apa perbedaan DIMBASELINE dan DIMCONTINUE?
+
+DIMBASELINE mengukur setiap dimensi dari garis bantu yang sama, masing-masing pada garis yang lebih jauh. [`DIMCONTINUE`](/docs/commands/dimcontinue) menyambungnya ujung ke ujung pada satu garis, masing-masing dari tempat dimensi sebelumnya berakhir.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: braket L](/docs/exercises/l-bracket)
+
+## Perintah terkait [#related]
+
+- [Perintah DIMCONTINUE di AutoCAD](/docs/commands/dimcontinue)
+- [Dimensi di AutoCAD: perintah DIMLINEAR](/docs/commands/dimlinear)
+- [Perintah DIMSPACE di AutoCAD](/docs/commands/dimspace)
+- [Perintah DIMSTYLE di AutoCAD](/docs/commands/dimstyle)

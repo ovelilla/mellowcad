@@ -1,0 +1,84 @@
+---
+title: "Perintah PYRAMID di AutoCAD"
+metaTitle: "Cara PYRAMID di AutoCAD (PYR): limas 3D"
+description: "Perintah PYRAMID (PYR) menggambar limas solid 3D, prompt demi prompt: sisi, alas, tinggi, Edge, Inscribed, dan Top radius untuk limas terpancung. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah PYRAMID di AutoCAD?","answer":"PYR. Ketik lalu tekan Enter atau Space, lalu berikan titik pusat alas, jari-jari dan tinggi."},{"question":"Cara membuat limas segi enam di AutoCAD?","answer":"Pilih Sides sebelum titik pusat alas dan ketik 6, lalu berikan titik pusat, jari-jari dan tinggi: 0,0, 25 dan 40 menggambar limas pada sesi. PYRAMID berikutnya tetap memakai enam sisi."},{"question":"Cara membuat limas dengan panjang sisi alas tertentu di AutoCAD?","answer":"Pilih Edge dan berikan kedua ujung satu sisi: sisi dari 0,0 ke 50,0 menghasilkan alas persegi berukuran 50, dengan 4 sisi default."},{"question":"Cara membuat limas terpancung di AutoCAD?","answer":"Pada tinggi, pilih Top, ketik jari-jari puncak, lalu tingginya. Limas berakhir pada poligon yang lebih kecil, dengan jumlah sisi sama dengan alasnya."}]
+---
+
+Perintah PYRAMID menggambar limas solid 3D: baris pertamanya menyebutkan jumlah sisi alas dan cara jari-jarinya dibaca, lalu perintah ini menanyakan titik pusat alas, jari-jari dan tinggi. Alasnya poligon beraturan, seperti yang digambar [`POLYGON`](/docs/commands/polygon), dengan 4 sisi pada awalnya: jari-jari yang diketik memutarnya ke arah kursor, jari-jari berupa titik ke arah titik itu. Tinggi naik searah sumbu Z UCS, tinggi negatif turun, dan titik memberikan tinggi dari jaraknya terhadap alas. Jumlah sisi dan cara membaca jari-jari dipertahankan untuk PYRAMID berikutnya; jari-jari dan tinggi adalah default bersama untuk semua bentuk dasar (primitive). Limas berada di layer aktif, dan Undo membatalkannya dalam satu langkah.
+
+[`LIST`](/docs/commands/list) menampilkan posisinya, kedua jari-jari alas dan puncaknya, tinggi, rotasi dan jumlah sisinya, dan palet Properti memungkinkan Anda mengetik jari-jari, jumlah sisi dan tinggi. Grip-nya memindahkannya, mengatur tingginya, dan mengubah ukuran alas dari sebuah sudut atau dari tengah sebuah sisi. Limas ini adalah solid 3D untuk [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) dan perintah 3D MellowCAD lainnya, yang hanya berupa solid dan masih parsial; [`EXPLODE`](/docs/commands/explode) mengubahnya menjadi satu region per sisi.
+
+- **Perintah:** `PYRAMID`
+- **Singkatan:** `PYR`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `PYR` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="pyramid" caption="Limas bersisi enam, alasnya 25 ke tengah setiap sisi dan tingginya 40, dilihat dari tenggara dengan gaya visual Hidden." />
+
+## Opsi [#options]
+
+### `Edge` (`E`) [#edge]
+
+Pada titik pusat alas: menanyakan kedua ujung satu sisi alas, yang digambar di sebelah kiri sisi itu.
+
+### `Sides` (`S`) [#sides]
+
+Pada titik pusat alas: menanyakan jumlah sisi, 3 sampai 32, lalu titik pusat lagi.
+
+### `Inscribed` (`I`) [#inscribed]
+
+Pada jari-jari: membaca jari-jari sampai ke sudut alas, poligon di dalam lingkaran itu, lalu menanyakannya lagi.
+
+### `Circumscribed` (`C`) [#circumscribed]
+
+Pada jari-jari, setelah `Inscribed` dipilih: membaca jari-jari sampai ke tengah sebuah sisi, poligon di luar lingkaran itu, seperti pada awalnya, lalu menanyakannya lagi.
+
+### `2Point` (`2P`) [#2point]
+
+Pada tinggi: menanyakan dua titik, dan tingginya adalah jarak di antara keduanya.
+
+### `Axis endpoint` (`A`) [#axis]
+
+Pada tinggi: menanyakan titik puncak. Limas membentang dari titik pusat alas ke titik itu ke arah mana pun, alasnya tegak lurus terhadap sumbunya.
+
+### `Top radius` (`T`) [#top]
+
+Pada tinggi: menanyakan jari-jari puncak, dibaca seperti jari-jari alas, lalu tinggi lagi. Limas berakhir pada poligon yang lebih kecil, bukan pada satu titik: limas terpancung; puncak yang sama besar dengan alas menghasilkan prisma.
+
+## Yang belum bisa dilakukan [#missing]
+
+Yang kurang pada [`BOX`](/docs/commands/box): Move, Rotate, Scale dan Mirror dari grip panas, perintah 3D khususnya, dan gaya visual yang belum ada di [`VSCURRENT`](/docs/commands/vscurrent). Jenisnya, inscribed atau circumscribed, diketik di palet Properti. Dimensi bergaris titik-titik yang digambar AutoCAD saat Anda memberikan jari-jari dan sisi.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#pyramid--pyr--es-piramide--pir--pt-br-piramide--pir--fr-pyramide--pyr--it-piramide--pir--de-pyramide--pyr--ru-пирамида--пи--pl-ostrosłup--ost--cs-jehlan--je--hu-gúla--gú)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah PYRAMID di AutoCAD?
+
+`PYR`. Ketik lalu tekan Enter atau Space, lalu berikan titik pusat alas, jari-jari dan tinggi.
+
+### Cara membuat limas segi enam di AutoCAD?
+
+Pilih `Sides` sebelum titik pusat alas dan ketik `6`, lalu berikan titik pusat, jari-jari dan tinggi: `0,0`, `25` dan `40` menggambar limas pada sesi. PYRAMID berikutnya tetap memakai enam sisi.
+
+### Cara membuat limas dengan panjang sisi alas tertentu di AutoCAD?
+
+Pilih `Edge` dan berikan kedua ujung satu sisi: sisi dari `0,0` ke `50,0` menghasilkan alas persegi berukuran 50, dengan 4 sisi default.
+
+### Cara membuat limas terpancung di AutoCAD?
+
+Pada tinggi, pilih `Top`, ketik jari-jari puncak, lalu tingginya. Limas berakhir pada poligon yang lebih kecil, dengan jumlah sisi sama dengan alasnya.
+
+## Perintah terkait [#related]
+
+- [Perintah CONE di AutoCAD](/docs/commands/cone)
+- [Perintah POLYGON di AutoCAD](/docs/commands/polygon)
+- [Perintah BOX di AutoCAD](/docs/commands/box)
+- [Perintah WEDGE di AutoCAD](/docs/commands/wedge)

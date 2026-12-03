@@ -1,0 +1,46 @@
+---
+title: "Latihan AutoCAD 2D: sebidang tanah"
+metaTitle: "Latihan AutoCAD sipil: luas dan sisi tanah"
+description: "Gambar sebidang tanah di AutoCAD dari panjang dan sudut sisinya dengan koordinat polar, lalu ukur luasnya dan beri dimensi. Gratis, langkah demi langkah."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Gambar sebidang tanah ini, dalam meter, dari panjang dan arah sisi-sisinya: 40 pada 0°, 30 pada 80°, 35 pada 155° dan 25 pada 230°, lalu kembali ke titik awal. Ukur luas dan kelilingnya, lalu beri dimensi setiap sisi dan sudut pada titik sudut keduanya. Koordinat polar, panjang dan sudut, menggambar setiap sisi dari ujung sisi sebelumnya. Skala dimensi gambar ini sudah diatur untuk meter.
+
+- **Latihan:** Menengah · Teknik sipil · 2D
+- **Perintah:** [`PLINE`](/docs/commands/pline), [`AREA`](/docs/commands/area), [`DIMALIGNED`](/docs/commands/dimaligned), [`DIMANGULAR`](/docs/commands/dimangular)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=plot-of-land), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/plot-of-land" caption="Sebidang tanah bersisi lima, dalam meter, setiap sisi dan satu sudutnya diberi dimensi." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar batasnya [#boundary]
+
+Di layer “Garis gambar”, [`PLINE`](/docs/commands/pline) dari `0,0`, lalu setiap sisi sebagai panjang dan sudutnya: `40<0`, `30<80`, `35<155` dan `25<230`, masing-masing diukur dari titik terakhir. `Close` menggambar sisi kelima dan menutup batasnya: satu objek, yang dapat diukur oleh [`AREA`](/docs/commands/area).
+
+<Session name="exercises/plot-of-land/boundary" caption="1. Gambar batasnya" />
+
+### 2. Ukur luasnya [#area]
+
+[`AREA`](/docs/commands/area), lalu `Object`, dan pilih batasnya: baris perintah memberikan luasnya, dalam meter persegi, dan kelilingnya.
+
+<Session name="exercises/plot-of-land/area" caption="2. Ukur luasnya" />
+
+### 3. Beri dimensi [#dimensions]
+
+Di layer “Dimensi”, [`DIMALIGNED`](/docs/commands/dimaligned) lalu Enter pada prompt pertamanya: perintah itu kemudian meminta sebuah objek, dan klik pada sebuah sisi memberi dimensi sisi itu, sejajar dengannya. Letakkan masing-masing di luar bidang tanah. [`DIMANGULAR`](/docs/commands/dimangular) pada dua sisi yang bertemu di `40,0` memberikan sudut di antara keduanya, 100°.
+
+<Session name="exercises/plot-of-land/dimensions" caption="3. Beri dimensi" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft): Menengah · Teknik mesin · 2D
+- [Latihan AutoCAD isometrik: balok bertingkat](/docs/exercises/isometric-block): Menengah · Teknik mesin · Isometrik
+- [Latihan AutoCAD 3D: puli](/docs/exercises/pulley): Menengah · Teknik mesin · Solid 3D
+- [Latihan AutoCAD](/docs/exercises)

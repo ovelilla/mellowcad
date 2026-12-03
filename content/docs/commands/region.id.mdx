@@ -1,0 +1,59 @@
+---
+title: "Perintah REGION di AutoCAD"
+metaTitle: "Perintah REGION di AutoCAD (REG): fungsi, loop"
+description: "Perintah REGION (REG) mengubah bentuk tertutup menjadi region: loop yang ditemukannya, kenapa region tidak terbentuk, dan kegunaannya. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara menggunakan perintah REGION di AutoCAD?","answer":"Jalankan REGION (atau REG), pilih bentuk tertutup atau garis-garis yang menutup bentuk ujung ke ujung, lalu tekan Enter. Jendela pada sesi di sekeliling empat garis dan sebuah lingkaran membuat dua region, dan baris perintah menghitung dua loop yang diambil dan dua region yang dibuat."},{"question":"Kenapa REGION tidak bisa membuat region?","answer":"Bentuknya tidak tertutup ujung ke ujung. Garis yang bersilangan, atau yang berhenti sebelum bertemu, tidak menutup apa pun: REGION merangkai objek terbuka hanya melalui ujungnya, dan celah setipis rambut pun cukup untuk membuang rangkaian itu. Loop yang memotong dirinya sendiri, seperti dasi kupu-kupu, ditolak dan dihitung sebagai perpotongan diri (self intersections). Sambungkan ujung-ujungnya dengan FILLET berjari-jari 0, atau TRIM bagian yang berlebih, lalu coba lagi."},{"question":"Cara membuat region berlubang di AutoCAD?","answer":"Buat region dari garis luarnya dan satu dari lubangnya, lalu jalankan SUBTRACT: klik garis luarnya, Enter, lubangnya, Enter. Hasilnya satu region, dan EXTRUDE mengubahnya menjadi solid dengan lubang yang tembus."},{"question":"Cara mengetahui luas region di AutoCAD?","answer":"Pilih region itu dan baca Luas di palet Properti, atau jalankan AREA, pilih Object dan klik region itu. MASSPROP menambahkan keliling, titik berat dan momen inersianya."}]
+---
+
+Perintah REGION mengubah bentuk tertutup menjadi region: bidang datar tanpa ketebalan, masing-masing dibatasi oleh loop-nya. Pilih objeknya dan tekan Enter; setiap loop yang dibentuknya menjadi region. Objek tertutup adalah satu loop tersendiri: lingkaran, elips, polyline atau spline tertutup. Objek terbuka — garis, busur, busur elips, polyline dan spline terbuka — dirangkai ujung ke ujung, tidak pernah di titik perpotongannya, dan rangkaian yang tidak tertutup dibuang. Baris perintah lalu menghitung loop yang ditemukan, loop yang ditolak beserta alasannya, dan region yang dibuat; Enter tanpa memilih apa pun menampilkan `None found.`.
+
+Objek yang menjadi region dihapus, yang lainnya dipertahankan, dan region memakai layer dan properti yang aktif, bukan milik objeknya. Loop di dalam loop lain menjadi region tersendiri, bukan lubang di dalamnya: [`SUBTRACT`](/docs/commands/subtract) mengurangkan yang satu dari yang lain. Region digambar sebagai tepi-tepinya dan di-snap pada tepi itu; palet Properti menampilkan luas dan kelilingnya, yang juga diukur oleh [`AREA`](/docs/commands/area), [`LIST`](/docs/commands/list) dan [`MASSPROP`](/docs/commands/massprop). [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) dan [`INTERSECT`](/docs/commands/intersect) menggabungkan region dalam satu bidang, [`EXTRUDE`](/docs/commands/extrude), [`REVOLVE`](/docs/commands/revolve) dan [`PRESSPULL`](/docs/commands/presspull) mengubahnya menjadi solid 3D, dan [`EXPLODE`](/docs/commands/explode) mengembalikan garis, busur dan lingkarannya. Seluruh perintah adalah satu langkah undo.
+
+- **Perintah:** `REGION`
+- **Singkatan:** `REG`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `REG` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="region" caption="Empat garis yang tertutup ujung ke ujung dan sebuah lingkaran di dalamnya: REGION, dengan jendela di sekeliling keduanya, membuat dua region dan menghapus objeknya." />
+
+## Yang belum bisa dilakukan [#missing]
+
+`DELOBJ` dari AutoCAD: objek yang menjadi region selalu dihapus di sini. BOUNDARY, yang dapat membuat region dari area di sekitar sebuah titik, dan region dari batas sebuah arsiran. Mengedit region melalui grip-nya: grip tampil, tetapi menyeretnya tidak mengubah apa pun. Tepi-tepinya sebagai tepi pemotong atau tepi batas untuk [`TRIM`](/docs/commands/trim) dan [`EXTEND`](/docs/commands/extend) dalam mode Quick, dan [`HATCH`](/docs/commands/hatch) pada region yang tepinya berupa elips atau spline. Region yang digabung dengan permukaan, yang tidak dimiliki MellowCAD, dan baris Material di palet Properti.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#region--reg--es-region--reg--pt-br-regiao--reg--fr-region--reg--it-regione--reg--de-region--rio--ru-область--обл--pl-region--reg--cs-oblast--obl--hu-lemez--lem)
+
+## Pertanyaan [#questions]
+
+### Cara menggunakan perintah REGION di AutoCAD?
+
+Jalankan REGION (atau `REG`), pilih bentuk tertutup atau garis-garis yang menutup bentuk ujung ke ujung, lalu tekan Enter. Jendela pada sesi di sekeliling empat garis dan sebuah lingkaran membuat dua region, dan baris perintah menghitung dua loop yang diambil dan dua region yang dibuat.
+
+### Kenapa REGION tidak bisa membuat region?
+
+Bentuknya tidak tertutup ujung ke ujung. Garis yang bersilangan, atau yang berhenti sebelum bertemu, tidak menutup apa pun: REGION merangkai objek terbuka hanya melalui ujungnya, dan celah setipis rambut pun cukup untuk membuang rangkaian itu. Loop yang memotong dirinya sendiri, seperti dasi kupu-kupu, ditolak dan dihitung sebagai perpotongan diri (self intersections). Sambungkan ujung-ujungnya dengan [`FILLET`](/docs/commands/fillet) berjari-jari 0, atau [`TRIM`](/docs/commands/trim) bagian yang berlebih, lalu coba lagi.
+
+### Cara membuat region berlubang di AutoCAD?
+
+Buat region dari garis luarnya dan satu dari lubangnya, lalu jalankan [`SUBTRACT`](/docs/commands/subtract): klik garis luarnya, Enter, lubangnya, Enter. Hasilnya satu region, dan [`EXTRUDE`](/docs/commands/extrude) mengubahnya menjadi solid dengan lubang yang tembus.
+
+### Cara mengetahui luas region di AutoCAD?
+
+Pilih region itu dan baca Luas di palet Properti, atau jalankan [`AREA`](/docs/commands/area), pilih `Object` dan klik region itu. [`MASSPROP`](/docs/commands/massprop) menambahkan keliling, titik berat dan momen inersianya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate)
+
+## Perintah terkait [#related]
+
+- [Perintah SUBTRACT di AutoCAD](/docs/commands/subtract)
+- [Perintah UNION di AutoCAD](/docs/commands/union)
+- [Perintah EXTRUDE di AutoCAD](/docs/commands/extrude)
+- [Perintah AREA di AutoCAD](/docs/commands/area)
+- [Perintah MASSPROP di AutoCAD](/docs/commands/massprop)

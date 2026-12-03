@@ -1,0 +1,82 @@
+---
+title: "Perintah DIST di AutoCAD"
+metaTitle: "Cara mengukur jarak di AutoCAD: DIST (DI)"
+description: "Cara kerja perintah DIST (DI): jarak antara dua titik beserta sudut dan selisih X, Y, dan Z-nya, atau panjang rangkaian titik. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIST di AutoCAD?","answer":"DI, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIST di AutoCAD bahasa apa pun."},{"question":"Cara mengukur jarak di AutoCAD?","answer":"Ketik DI, lalu pilih kedua titik, dengan snap objek agar tepat di titik ujung atau titik pusat objek. Jaraknya dituliskan di baris perintah beserta sudut dan selisihnya."},{"question":"Cara mengukur total panjang beberapa segmen?","answer":"Pada titik kedua, pilih titik Multiple dan terus pilih titik: jarak sejauh ini ditampilkan di setiap titik, dan Enter menuliskan totalnya."},{"question":"Cara mengukur jarak 3D di AutoCAD?","answer":"Berikan titik beserta Z-nya, atau snap ke objek pada ketinggiannya: DIST mengukur jarak sebenarnya dalam ruang dan menuliskan sudut dari bidang XY serta selisih Z."},{"question":"Kenapa DIST tidak bisa menampilkan desimal yang cukup?","answer":"Panjang dituliskan sesuai presisi gambar, dua angka desimal pada gambar baru di sini. Atur lebih banyak di UNITS, hingga delapan."}]
+---
+
+DIST mengukur jarak antara dua titik. Pilih, snap, atau ketik titik pertama dan kedua, dan perintah ini menuliskan di baris perintah jaraknya, sudut pada bidang XY dan sudut dari bidang itu, serta selisih X, Y, dan Z, lalu selesai. Setiap titik diukur di tempatnya, termasuk Z-nya, sehingga jaraknya adalah jarak sebenarnya dalam ruang. Enter pada titik pertama memulai dari titik terakhir yang diberikan, dan pada titik kedua mengukur kembali ke titik pertama. Angkanya mengikuti presisi gambar, dan sudutnya mengikuti AUPREC.
+
+- **Perintah:** `DIST`
+- **Singkatan:** `DI`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `DI` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dist" caption="DIST sepanjang diagonal pelat 100 kali 60: jaraknya, sudut pada bidang XY, dan selisihnya." />
+
+## Opsi [#options]
+
+### `Multiple points` (`M`) [#multiple]
+
+Titik `Multiple`, pada prompt kedua: rangkaian titik, bukan satu bentang, dengan jarak sejauh ini dituliskan sebelum setiap titik berikutnya dan ditampilkan di atas kursor, sampai Enter atau `Total`.
+
+### `Arc` (`A`) [#arc]
+
+Mengukur sepanjang busur, dengan opsi busur PLINE: `Angle`, `CEnter`, `Close`, `Direction`, `Line`, `Radius`, `Second pt`, `Undo`. Panjang setiap busur ditambahkan ke rangkaian.
+
+### `Close` (`C`) [#close]
+
+Kembali ke titik pertama, menambahkan bentang terakhir itu, menuliskan totalnya, lalu selesai.
+
+### `Length` (`L`) [#length]
+
+Menambahkan bentang sepanjang yang Anda ketik searah bentang terakhir.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan titik terakhir rangkaian.
+
+### `Total` (`T`) [#total]
+
+Menuliskan total rangkaian lalu selesai; Enter melakukan hal yang sama.
+
+## Yang belum bisa dilakukan [#missing]
+
+MEASUREGEOM, alat Measure di ribbon, yang mengajukan prompt DIST dalam sebuah perulangan dengan Radius, Angle, Area, Volume, dan Quick: di sini tombol Jarak di ribbon menjalankan DIST. Pada `CEnter` di opsi Arc, sudut yang dicakup dibaca dalam derajat, sedangkan AutoCAD 2027 membaca angka di sana sebagai jarak searah kursor.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#dist--es-dist--di--area--aa--pt-br-dist--di--fr-dist--di--it-dist--di--de-abstand--ab--ru-дист--ди--pl-odleg--odl--cs-vzd--vz--hu-távs--tá)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIST di AutoCAD?
+
+`DI`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIST` di AutoCAD bahasa apa pun.
+
+### Cara mengukur jarak di AutoCAD?
+
+Ketik `DI`, lalu pilih kedua titik, dengan snap objek agar tepat di titik ujung atau titik pusat objek. Jaraknya dituliskan di baris perintah beserta sudut dan selisihnya.
+
+### Cara mengukur total panjang beberapa segmen?
+
+Pada titik kedua, pilih titik `Multiple` dan terus pilih titik: jarak sejauh ini ditampilkan di setiap titik, dan Enter menuliskan totalnya.
+
+### Cara mengukur jarak 3D di AutoCAD?
+
+Berikan titik beserta Z-nya, atau snap ke objek pada ketinggiannya: DIST mengukur jarak sebenarnya dalam ruang dan menuliskan sudut dari bidang XY serta selisih Z.
+
+### Kenapa DIST tidak bisa menampilkan desimal yang cukup?
+
+Panjang dituliskan sesuai presisi gambar, dua angka desimal pada gambar baru di sini. Atur lebih banyak di [`UNITS`](/docs/commands/units), hingga delapan.
+
+## Perintah terkait [#related]
+
+- [Perintah AREA di AutoCAD](/docs/commands/area)
+- [Perintah ID di AutoCAD](/docs/commands/id)
+- [Perintah LIST di AutoCAD](/docs/commands/list)
+- [Perintah UNITS di AutoCAD](/docs/commands/units)

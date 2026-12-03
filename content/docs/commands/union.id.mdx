@@ -1,0 +1,59 @@
+---
+title: "Perintah UNION di AutoCAD"
+metaTitle: "Perintah UNION (UNI) di AutoCAD: cara pakai"
+description: "Perintah UNION (UNI) menggabungkan solid 3D, atau region pada satu bidang, menjadi satu objek: apa yang dilewati dan kenapa perlu dua. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah UNION di AutoCAD?","answer":"UNI, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _UNION di AutoCAD bahasa apa pun."},{"question":"Kenapa UNION tidak bisa?","answer":"Perintah ini memerlukan dua solid, atau dua region pada bidang yang sama: jika kurang, ia menampilkan “At least 2 solids, surfaces, or coplanar regions must be selected.” dan tidak mengubah apa pun. Garis, busur dan polyline bukan region, meskipun tertutup: jadikan region terlebih dahulu dengan REGION. Objek yang dipilih sebelum UNION dibuang, seperti di AutoCAD 2027: pilihlah pada prompt-nya. Jika muncul pesan bahwa satu operasi boolean gagal, solid-solid itu bertemu dengan cara yang belum dapat dihitung MellowCAD, dan dibiarkan seperti semula."},{"question":"Cara membatalkan UNION?","answer":"U, atau Ctrl+Z, tepat sesudahnya: seluruh perintah dibatalkan dalam satu langkah, objek kembali seperti semula. Setelah itu tidak ada yang bisa dipisahkan, karena solid gabungan tidak menyimpan catatan bagian-bagiannya. Operasi kebalikannya adalah SUBTRACT, yang mengurangkan solid alih-alih menambahkannya."},{"question":"Cara menggabungkan region dengan UNION?","answer":"Jadikan setiap bentuk tertutup sebagai region dengan REGION, lalu gabungkan dengan UNION: region pada setiap bidang menjadi satu region, sisi-sisi yang berimpit menyatu. Bentuk yang tertutup mengelilingi celah meninggalkan lubang, dan region yang terpisah menjadi satu region dari bagian-bagian terpisah. Region yang sendirian pada bidangnya dibiarkan seperti semula."}]
+---
+
+Perintah UNION menggabungkan dua solid 3D atau lebih menjadi satu solid, atau dua region atau lebih yang terletak pada satu bidang menjadi satu region: bagian yang bertumpukan dihitung sekali, dan tepi di dalamnya hilang. Perintah ini meminta objek, sebanyak yang Anda mau, dan Enter menggabungkannya. Seperti di AutoCAD 2027, pilihan yang dibuat sebelumnya dibuang dan diminta lagi, dan apa pun yang bukan solid atau region dilewati. Solid dan region digabung terpisah: semua solid menjadi satu, region per bidang.
+
+Objek yang diklik pertama menjadi hasilnya, dengan layer dan warnanya, dan yang lain dihapus; dengan window, crossing atau ALL, objek terbarulah yang menjadi hasil. Hasilnya adalah solid komposit: bukan lagi kotak atau tabung, tanpa riwayat ([`LIST`](/docs/commands/list) menampilkan History = None), dan saat dipilih menampilkan satu grip, yang memindahkannya secara utuh. Solid yang tidak bersentuhan menjadi satu objek dari dua bagian. Seluruh perintah adalah satu langkah undo. 3D di MellowCAD masih parsial: solid sudah ada, permukaan dan mesh belum.
+
+- **Perintah:** `UNION`
+- **Singkatan:** `UNI`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `UNI` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="union" caption="Dua kotak yang bertumpukan, digabung menjadi satu solid oleh UNION: dilihat dari arah tenggara, garis tersembunyi dihilangkan." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Permukaan, yang belum ada di sini. Pertemuan yang belum dapat dihitung MellowCAD, sedangkan AutoCAD menggabungkan solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya sisi dari spline yang di-extrude, dan dua sisi seperti itu yang bersentuhan muka ke muka di sepanjang bagian yang sama. Pertemuan seperti itu ditolak, dan solidnya dibiarkan seperti semula; begitu pula irisan sangat tipis di antara potongan dan tepi. Tabung yang terletak di sepanjang sisi kotak tergabung menjadi volume yang benar, tetapi dengan satu tepi dan satu sisi lebih sedikit daripada di AutoCAD. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY).
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#union--uni--es-union--uni--pt-br-uniao--u--fr-union--uni--it-unione--uni--de-vereinig--vee--ru-объединение--pl-suma--sum--cs-sjednocení--sje--hu-egyesít--eg--egy)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah UNION di AutoCAD?
+
+`UNI`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_UNION` di AutoCAD bahasa apa pun.
+
+### Kenapa UNION tidak bisa?
+
+Perintah ini memerlukan dua solid, atau dua region pada bidang yang sama: jika kurang, ia menampilkan `At least 2 solids, surfaces, or coplanar regions must be selected.` dan tidak mengubah apa pun. Garis, busur dan polyline bukan region, meskipun tertutup: jadikan region terlebih dahulu dengan [`REGION`](/docs/commands/region). Objek yang dipilih sebelum UNION dibuang, seperti di AutoCAD 2027: pilihlah pada prompt-nya. Jika muncul pesan bahwa satu operasi boolean gagal, solid-solid itu bertemu dengan cara yang belum dapat dihitung MellowCAD, dan dibiarkan seperti semula.
+
+### Cara membatalkan UNION?
+
+`U`, atau Ctrl+Z, tepat sesudahnya: seluruh perintah dibatalkan dalam satu langkah, objek kembali seperti semula. Setelah itu tidak ada yang bisa dipisahkan, karena solid gabungan tidak menyimpan catatan bagian-bagiannya. Operasi kebalikannya adalah [`SUBTRACT`](/docs/commands/subtract), yang mengurangkan solid alih-alih menambahkannya.
+
+### Cara menggabungkan region dengan UNION?
+
+Jadikan setiap bentuk tertutup sebagai region dengan [`REGION`](/docs/commands/region), lalu gabungkan dengan UNION: region pada setiap bidang menjadi satu region, sisi-sisi yang berimpit menyatu. Bentuk yang tertutup mengelilingi celah meninggalkan lubang, dan region yang terpisah menjadi satu region dari bagian-bagian terpisah. Region yang sendirian pada bidangnya dibiarkan seperti semula.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block)
+
+## Perintah terkait [#related]
+
+- [Perintah SUBTRACT di AutoCAD](/docs/commands/subtract)
+- [Perintah INTERSECT di AutoCAD](/docs/commands/intersect)
+- [Perintah REGION di AutoCAD](/docs/commands/region)
+- [Perintah BOX di AutoCAD](/docs/commands/box)
+- [Perintah EXTRUDE di AutoCAD](/docs/commands/extrude)

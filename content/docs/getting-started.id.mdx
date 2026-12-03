@@ -1,0 +1,61 @@
+---
+title: Memulai
+metaTitle: "Memulai: gambar CAD online pertama Anda"
+description: "Gambar pertama Anda di MellowCAD: baris perintah, prompt dan opsi, alat bantu menggambar, membatalkan perintah dan menyimpan gambar."
+type: gettingStarted
+sourceHash: "527b2d24b274"
+---
+
+MellowCAD bekerja seperti AutoCAD: ketik sebuah perintah, jawab prompt-nya, dan gambar terbentuk mengikutinya. Jika Anda sudah memakai AutoCAD, [daftar perintah](/docs/commands) dan [perbedaannya](/docs/differences) sudah cukup; halaman ini untuk sepuluh menit pertama.
+
+## Buka editor [#open]
+
+[Buka editor](/id/draw) di browser komputer desktop. Tidak ada yang perlu diinstal dan tidak perlu membuat akun. Gambar disimpan di browser ini selama Anda bekerja, dan masih ada di sana saat Anda membukanya lagi.
+
+## Ketik perintah [#command]
+
+Ketik di atas gambar, di mana pun kursor berada: huruf-hurufnya masuk ke baris perintah di bagian bawah, yang menyarankan perintah yang diawali huruf tersebut. Enter atau Space menjalankan perintah. <Command id="LINE" /> menggambar garis, begitu pula singkatannya yang lebih pendek; setiap singkatan ada di [halaman perintah](/docs/commands).
+
+## Jawab prompt [#prompts]
+
+Sebuah perintah menanyakan satu hal setiap kali, di baris perintah dan di samping kursor. Titik diberikan dengan klik di atas gambar, atau dua koordinat yang diketik sebagai `x,y`. Setelah titik pertama, koordinat yang diketik diukur dari titik terakhir, seperti input dinamis AutoCAD mengukurnya, dan riwayat perintah menuliskannya dengan `@`; `#x,y` justru diukur dari titik asal. Jarak yang diketik sendirian bergerak sejauh itu ke arah kursor.
+
+<Session name="firstLine" />
+
+## Pilih opsi [#options]
+
+Opsi yang ditawarkan sebuah prompt ada di dalam kurung siku, masing-masing dengan huruf kapitalnya: ketik huruf itu lalu tekan Enter. Nilai di dalam kurung sudut adalah nilai default, dan Enter menerimanya.
+
+<Session name="circleDiameter" />
+
+## Mengakhiri, mengulang, membatalkan [#end]
+
+Enter atau Space mengakhiri perintah yang terus bertanya, seperti <Command id="LINE" />, dan saat tidak ada perintah yang berjalan, keduanya mengulang perintah terakhir. Klik kanan membuka menu dengan pilihan yang sama. Esc membatalkan. Setiap tombol ada di [halaman shortcut](/docs/shortcuts).
+
+## Menggambar dengan presisi [#precision]
+
+Snap objek membawa kursor tepat ke titik-titik dari apa yang sudah digambar: ujung, tengah, pusat. `F3` mengaktifkan dan menonaktifkannya, `F8` mode Ortho dan `F10` pelacakan polar, sama seperti tombolnya di bilah status.
+
+<Session name="endpointSnap" />
+
+## Mengubah yang sudah digambar [#modify]
+
+Perintah modifikasi menanyakan objek yang akan diubah, atau lebih dulu sebuah nilai, seperti perintah <Command id="OFFSET" /> (menyalin sejajar): jaraknya, objeknya, lalu sisi tempat salinan diletakkan.
+
+<Session name="offsetRectangle" />
+
+## Membatalkan dan mengulangi [#undo]
+
+<Command id="U" /> atau `Ctrl+Z` membatalkan perintah terakhir secara utuh, dan `Ctrl+Y` mengulanginya. Di dalam perintah yang menyediakannya, opsi pembatalannya sendiri mundur satu langkah, misalnya satu segmen <Command id="LINE" />.
+
+## Menyimpan [#save]
+
+Gambar disimpan di browser ini selama Anda bekerja. <Command id="QSAVE" /> atau `Ctrl+S` mengunduhnya sebagai file dalam format MellowCAD sendiri yang berversi, dan <Command id="OPEN" /> atau `Ctrl+O` membuka file tersebut, atau [file DXF](/docs/open-dxf), yang dapat [disimpan kembali sebagai DXF](/docs/edit-dxf) dengan <Command id="SAVEAS" />; [cara menyimpan tidak persis seperti AutoCAD](/docs/differences#saving).
+
+## Selanjutnya [#next]
+
+- [Latihan](/docs/exercises): gambar untuk berlatih, masing-masing diselesaikan langkah demi langkah dan terbuka di editor bersama gambarnya.
+- [Koordinat](/docs/coordinates): semua cara mengetik titik, dan garis dengan sudut tertentu.
+- [Perintah](/docs/commands): setiap perintah, singkatannya dan hal pertama yang ditanyakannya.
+- [Shortcut keyboard](/docs/shortcuts): tombol-tombol yang ditanggapi editor.
+- [Perbedaan dengan AutoCAD](/docs/differences): di mana cara kerjanya berbeda, dan alasannya.

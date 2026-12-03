@@ -1,0 +1,66 @@
+---
+title: "Perintah ROTATE di AutoCAD"
+metaTitle: "Cara ROTATE di AutoCAD (RO): fungsi dan opsi"
+description: "Perintah ROTATE (RO) di AutoCAD, prompt demi prompt: titik dasar dan sudut, Copy agar aslinya tetap, Reference untuk memutar ke sudut tertentu. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah ROTATE di AutoCAD?","answer":"RO, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _ROTATE di AutoCAD bahasa apa pun."},{"question":"Cara memutar objek agar sejajar dengan objek lain di AutoCAD?","answer":"Pilih Reference, klik dua titik di sepanjang tepi objek, lalu pilih Points dan klik dua titik di sepanjang garis yang harus diikutinya."},{"question":"Cara rotate objek tanpa menghilangkan aslinya di AutoCAD?","answer":"Pilih Copy sebelum memberikan sudut: salinannya berputar dan aslinya tetap."},{"question":"Kenapa ROTATE memutar ke arah yang salah?","answer":"Sudut positif berputar berlawanan arah jarum jam, seperti yang disebutkan ANGDIR pada baris pertama. Ketik sudut negatif, -30, untuk memutar searah jarum jam."}]
+---
+
+Perintah ROTATE memutar objek yang Anda pilih terhadap sebuah titik dasar: pilih objeknya, berikan titik dasar, lalu sudutnya — diketik, atau diklik sebagai titik yang arahnya dari titik dasar menjadi sudut itu. Baris pertamanya menyebutkan arah mana yang positif, berlawanan arah jarum jam secara default (ANGDIR), dan di mana letak 0 (ANGBASE). Enter pada sudut mengulangi putaran terakhir, 0 pada gambar baru. Objek berputar terhadap sumbu yang sejajar dengan Z UCS melalui titik dasar, sehingga dalam 3D ketinggiannya tetap. Putaran itu adalah satu langkah yang dibatalkan oleh Undo.
+
+- **Perintah:** `ROTATE`
+- **Singkatan:** `RO`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `RO` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="rotate" caption="Persegi panjang diputar 30° terhadap sudutnya dengan Copy, aslinya dipertahankan." />
+
+## Opsi [#options]
+
+### `Copy` (`C`) [#copy]
+
+Memutar salinannya dan membiarkan objek di tempatnya, dengan menampilkan `Rotating a copy of the selected objects.`. Prompt lalu menanyakan sudut lagi.
+
+### `Reference` (`R`) [#reference]
+
+Memutar dari sudut yang ada ke sudut yang Anda inginkan: menanyakan sudut acuan (diketik, atau dua titik yang mengukurnya), lalu sudut baru, dan memutar sebesar selisihnya. Untuk mendatarkan tepi yang miring, klik kedua ujungnya sebagai acuan dan ketik 0.
+
+### `Points` (`P`) [#points]
+
+Pada sudut baru dari Reference: sudut baru adalah sudut garis di antara dua titik yang Anda klik, sehingga objek sejajar dengan tepi yang sudah digambar.
+
+## Yang belum bisa dilakukan [#missing]
+
+Selama Anda memberikan sudut, objek yang diputar mengikuti kursor dengan warna masing-masing objek, tetapi tidak dengan jenis garis atau tebal garisnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#rotate--ro--es-gira--gi--pt-br-rotac--ro--fr-rotation--ri--it-ruota--ru--de-drehen--dh--ru-повернуть--пов--pl-obróć--ob--cs-otoč--ot--hu-forgat--for)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah ROTATE di AutoCAD?
+
+`RO`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_ROTATE` di AutoCAD bahasa apa pun.
+
+### Cara memutar objek agar sejajar dengan objek lain di AutoCAD?
+
+Pilih `Reference`, klik dua titik di sepanjang tepi objek, lalu pilih `Points` dan klik dua titik di sepanjang garis yang harus diikutinya.
+
+### Cara rotate objek tanpa menghilangkan aslinya di AutoCAD?
+
+Pilih `Copy` sebelum memberikan sudut: salinannya berputar dan aslinya tetap.
+
+### Kenapa ROTATE memutar ke arah yang salah?
+
+Sudut positif berputar berlawanan arah jarum jam, seperti yang disebutkan ANGDIR pada baris pertama. Ketik sudut negatif, `-30`, untuk memutar searah jarum jam.
+
+## Perintah terkait [#related]
+
+- [Perintah MOVE di AutoCAD](/docs/commands/move)
+- [Perintah COPY di AutoCAD](/docs/commands/copy)
+- [Perintah MIRROR di AutoCAD](/docs/commands/mirror)
+- [Perintah SCALE di AutoCAD](/docs/commands/scale)

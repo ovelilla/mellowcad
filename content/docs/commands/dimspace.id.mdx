@@ -1,0 +1,61 @@
+---
+title: "Perintah DIMSPACE di AutoCAD"
+metaTitle: "DIMSPACE di AutoCAD: merapikan jarak dimensi"
+description: "Cara perintah DIMSPACE meratakan jarak antardimensi atau menyejajarkannya dengan 0, dan jarak Auto dari tinggi teks. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara meluruskan dimensi di AutoCAD?","answer":"Jalankan DIMSPACE, pilih dimensi yang menjadi acuan dimensi lain, pilih dimensi lainnya, tekan Enter, dan ketik 0: setiap garis ukur pindah ke garis ukur dasar."},{"question":"Cara membuat jarak antardimensi sama rata?","answer":"Jalankan DIMSPACE, pilih dimensi yang paling dekat dengan objek sebagai dimensi dasar, pilih sisanya, dan tekan Enter dua kali: Auto memberi jarak dua kali tinggi teks. Atau ketik jarak yang Anda inginkan, misalnya 8."},{"question":"Berapa jarak default antardimensi di AutoCAD?","answer":"Auto pada DIMSPACE adalah dua kali tinggi teks gaya dimensi. DIMBASELINE memakai jarak bersusun gaya itu, 3.75 pada ISO-25, untuk setiap dimensi yang ditambahkannya."},{"question":"Kenapa DIMSPACE tidak memindahkan dimensi?","answer":"DIMSPACE hanya mengatur dimensi yang paralel dengan dimensi dasar: dimensi dengan sudut lain dihitung tetapi dibiarkan di tempatnya. Dimensi sudut belum diatur jaraknya."}]
+---
+
+DIMSPACE mengatur jarak antara dimensi linear dan miring yang saling sejajar. Pilih dimensi dasar, yang tetap di tempatnya, lalu dimensi yang akan diatur jaraknya; Enter mengakhiri pemilihan dan meminta jaraknya. Garis ukur setiap dimensi kemudian dipindahkan, menjauh dari dimensi dasar sesuai urutan letaknya, sejauh jarak itu dari dimensi sebelumnya. Jarak 0 meluruskan semuanya pada garis ukur dasar: rantai yang berselang-seling seperti saat digambar menjadi satu baris. Satu-satunya perubahannya adalah letak garis ukur, dalam satu langkah yang dibatalkan oleh `U`.
+
+Dimensi dasar dipilih, atau diketik sebagai titik, atau diambil dengan `Last`; objek yang bukan dimensi memunculkan `Selected object is not a dimension.` dan pertanyaannya diulang. Kumpulan objek yang dipilih sebelum perintah menjadi kumpulan yang diatur jaraknya. Dimensi yang membentuk sudut terhadap dimensi dasar dihitung tetapi dibiarkan di tempatnya, dan jarak negatif ditolak dengan `Invalid spacing value, spacing value cannot be negative.`.
+
+- **Perintah:** `DIMSPACE`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DIMSPACE` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimspaceBefore" caption="Sisi atas sebuah pelat diberi rantai tiga dimensi, masing-masing diletakkan pada ketinggiannya sendiri, seperti saat digambar." />
+
+<Session name="dimspace" caption="DIMSPACE dari dimensi pertama, dua dimensi lainnya dipilih dan jaraknya 0: rantai itu lurus dalam satu garis." />
+
+## Opsi [#options]
+
+### `Auto` (`A`) [#auto]
+
+Default-nya, Enter: jarak sebesar dua kali tinggi teks gaya dimensi milik dimensi dasar, dikalikan skala keseluruhannya, sehingga susunan dimensi pas dengan teksnya sendiri.
+
+## Yang belum bisa dilakukan [#missing]
+
+Dimensi sudut, yang belum diatur jaraknya oleh DIMSPACE. AutoCAD hanya memindahkan dimensi yang perlu dipindahkan; di sini setiap dimensi yang dipilih diatur ulang jaraknya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimspace--es-acoespac--pt-br-espacocota--fr-espacecotes--it-spazioquote--de-bemplatz--ru-рзмсмещ--pl-przestrzwym--cs-kótmezera--hu-méretköz)
+
+## Pertanyaan [#questions]
+
+### Cara meluruskan dimensi di AutoCAD?
+
+Jalankan DIMSPACE, pilih dimensi yang menjadi acuan dimensi lain, pilih dimensi lainnya, tekan Enter, dan ketik `0`: setiap garis ukur pindah ke garis ukur dasar.
+
+### Cara membuat jarak antardimensi sama rata?
+
+Jalankan DIMSPACE, pilih dimensi yang paling dekat dengan objek sebagai dimensi dasar, pilih sisanya, dan tekan Enter dua kali: `Auto` memberi jarak dua kali tinggi teks. Atau ketik jarak yang Anda inginkan, misalnya `8`.
+
+### Berapa jarak default antardimensi di AutoCAD?
+
+`Auto` pada DIMSPACE adalah dua kali tinggi teks gaya dimensi. [`DIMBASELINE`](/docs/commands/dimbaseline) memakai jarak bersusun gaya itu, 3.75 pada ISO-25, untuk setiap dimensi yang ditambahkannya.
+
+### Kenapa DIMSPACE tidak memindahkan dimensi?
+
+DIMSPACE hanya mengatur dimensi yang paralel dengan dimensi dasar: dimensi dengan sudut lain dihitung tetapi dibiarkan di tempatnya. Dimensi sudut belum diatur jaraknya.
+
+## Perintah terkait [#related]
+
+- [Dimensi di AutoCAD: perintah DIMLINEAR](/docs/commands/dimlinear)
+- [Perintah DIMCONTINUE di AutoCAD](/docs/commands/dimcontinue)
+- [Perintah DIMBASELINE di AutoCAD](/docs/commands/dimbaseline)
+- [Perintah DIMSTYLE di AutoCAD](/docs/commands/dimstyle)

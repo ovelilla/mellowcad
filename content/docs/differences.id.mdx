@@ -1,0 +1,69 @@
+---
+title: Perbedaan dengan AutoCAD
+metaTitle: "Perbedaan dengan AutoCAD, dan alasannya"
+description: "Di mana MellowCAD bekerja berbeda dari AutoCAD, dan alasannya: apa yang ditahan browser untuk dirinya sendiri, dan apa yang tidak ada di sini."
+type: concept
+sourceHash: "e29afbe20735"
+---
+
+MellowCAD mengikuti AutoCAD 2027: perintah dan singkatan yang sama, urutan prompt yang sama, huruf opsi dan nilai default yang sama. MellowCAD hanya berbeda di tempat browser memaksanya atau di tempat fitur di sekitarnya tidak ada di sini. Setiap perbedaan di bawah ini menyebutkan apa yang dilakukan AutoCAD, apa yang dilakukan MellowCAD sebagai gantinya, dan alasannya. Apa yang masih kurang dari sebuah perintah ditautkan dari entrinya di [halaman perintah](/docs/commands).
+
+## Satu gambar dalam satu waktu [#one-drawing]
+
+AutoCAD membuka gambar baru di tab tersendiri dan tetap membuka gambar lama. MellowCAD memuat satu gambar: <Command id="NEW" /> dan <Command id="OPEN" /> menggantikannya, dan setelah <Command id="NEW" />, satu kali <Command id="U" /> mengembalikan gambar sebelumnya.
+
+## Menyimpan berarti mengunduh file [#saving]
+
+MellowCAD menyimpan gambar di browser ini selama Anda bekerja, hanya di perangkat ini. <Command id="QSAVE" /> langsung mengunduh file dalam format MellowCAD sendiri yang berversi, seperti pada gambar yang sudah punya nama: di sini tidak ada yang menyimpan nama gambar. <Command id="SAVEAS" /> dan <Command id="SAVE" /> membuka kotak dialog Simpan gambar sebagai (Save Drawing As), dengan nama file dan jenis file-nya, termasuk DXF, tetapi tanpa folder: browser meletakkan file di tempat ia meletakkan setiap unduhan.
+
+## Tombol yang ditahan browser [#browser-keys]
+
+Halaman web tidak pernah menerima `Ctrl+W`, yang menutup tab, maupun `Ctrl+N`, yang membuka jendela. Siklus seleksi, `Ctrl+W` di AutoCAD, di sini adalah `F4`; AutoCAD memakai `F4` untuk snap objek 3D, yang belum dimiliki MellowCAD. Gambar baru dibuat dengan mengetik <Command id="NEW" />.
+
+## Input dinamis selalu aktif [#dynamic-input]
+
+Input dinamis tidak dapat dimatikan, sehingga tombolnya, `F12`, dibiarkan untuk browser.
+
+## Hanya ruang model [#model-space]
+
+Tidak ada layout dan tidak ada plotting: layar adalah satu-satunya tempat gambar dilihat. Karena itu tebal garis ditampilkan sejak awal (`LWDISPLAY` aktif, sedangkan AutoCAD memulainya dalam keadaan mati), dan `MODEL` di bilah status adalah label, bukan sakelar ke layout.
+
+## Versi baris perintah dari beberapa kotak dialog [#dialogs]
+
+Jika AutoCAD membuka kotak dialog yang tidak ada di sini, perintah tersebut mengajukan pertanyaannya di baris perintah, seperti versi berawalan tanda hubungnya: <Command id="COLOR" /> menjalankan <Command id="-COLOR" />, <Command id="LWEIGHT" /> menjalankan <Command id="-LWEIGHT" />, dan <Command id="LINETYPE" /> menjalankan <Command id="-LINETYPE" />.
+
+## Enam jenis garis di setiap gambar [#linetypes]
+
+Gambar AutoCAD yang baru hanya memuat satu jenis garis, garis menerus, dan jenis lainnya dimuat dari sebuah file saat Anda memilihnya di Linetype Manager atau di Other… pada sebuah daftar tarik-turun. Keduanya tidak ada di sini, sehingga setiap gambar memuat enam — Continuous, DASHED, HIDDEN, CENTER, PHANTOM dan DASHDOT — untuk ditawarkan oleh daftar tarik-turun; opsi Load pada <Command id="LINETYPE" /> memuat jenis lainnya dari acadiso.lin.
+
+## Koordinat di bilah status [#coordinates]
+
+Sejak 2015 AutoCAD menyembunyikan koordinat kursor dari bilah statusnya. MellowCAD menampilkannya, karena tidak punya penunjuk posisi kursor lainnya; menu Kustomisasi pada bilah status dapat menyembunyikannya.
+
+## Bahasa Arab memakai perintah AutoCAD berbahasa Inggris [#arabic]
+
+Tidak ada AutoCAD berbahasa Arab, dan siapa pun yang menggambar dalam bahasa Arab bekerja di AutoCAD berbahasa Inggris. Karena itu dalam bahasa Arab antarmukanya berbahasa Arab dan baris perintahnya berbahasa AutoCAD Inggris: nama, singkatan, prompt dan huruf opsi yang sama. Shortcut `Ctrl` berfungsi apa pun tata letak keyboard-nya, seperti pada program desktop: `Ctrl+Z` tetap membatalkan meskipun tata letak Arab mengetik sebuah huruf.
+
+## Prompt bahasa Jepang adalah prompt AutoCAD berbahasa Inggris [#japanese]
+
+AutoCAD berbahasa Jepang mempertahankan nama perintah, singkatan dan huruf opsi bahasa Inggris, dan menuliskan prompt-nya dalam bahasa Jepang: `[元に戻す(U)]` di tempat AutoCAD berbahasa Inggris mencantumkan `[Undo]`. Dalam bahasa Jepang, antarmuka MellowCAD berbahasa Jepang, dan baris perintahnya berbahasa AutoCAD Inggris: yang Anda ketik sama dengan yang Anda ketik di AutoCAD berbahasa Jepang, dan prompt-nya terbaca seperti di AutoCAD berbahasa Inggris, sampai prompt AutoCAD berbahasa Jepang disalin.
+
+## Prompt bahasa Korea adalah prompt AutoCAD berbahasa Inggris [#korean]
+
+AutoCAD berbahasa Korea juga mempertahankan nama perintah, singkatan dan huruf opsi bahasa Inggris, dan menuliskan prompt-nya dalam bahasa Korea: `[명령 취소(U)]` di tempat AutoCAD berbahasa Inggris mencantumkan `[Undo]`. Dalam bahasa Korea, antarmuka MellowCAD berbahasa Korea, dan baris perintahnya berbahasa AutoCAD Inggris: yang Anda ketik sama dengan yang Anda ketik di AutoCAD berbahasa Korea, dan prompt-nya terbaca seperti di AutoCAD berbahasa Inggris, sampai prompt AutoCAD berbahasa Korea disalin.
+
+## Prompt bahasa Tionghoa Sederhana adalah prompt AutoCAD berbahasa Inggris [#chinese]
+
+AutoCAD berbahasa Tionghoa juga mempertahankan nama perintah, singkatan dan huruf opsi bahasa Inggris, dan menuliskan prompt-nya dalam bahasa Tionghoa: `[放弃(U)]` di tempat AutoCAD berbahasa Inggris mencantumkan `[Undo]`. Dalam bahasa Tionghoa Sederhana, antarmuka MellowCAD berbahasa Tionghoa, dan baris perintahnya berbahasa AutoCAD Inggris: yang Anda ketik sama dengan yang Anda ketik di AutoCAD berbahasa Tionghoa, dan prompt-nya terbaca seperti di AutoCAD berbahasa Inggris, sampai prompt AutoCAD berbahasa Tionghoa disalin.
+
+## Prompt bahasa Tionghoa Tradisional adalah prompt AutoCAD berbahasa Inggris [#traditional-chinese]
+
+AutoCAD Taiwan juga mempertahankan nama perintah, singkatan dan huruf opsi bahasa Inggris, dan menuliskan prompt-nya dalam bahasa Tionghoa Tradisional: `[退回(U)]` di tempat AutoCAD berbahasa Inggris mencantumkan `[Undo]`. Dalam bahasa Tionghoa Tradisional, antarmuka MellowCAD berbahasa Tionghoa, dan baris perintahnya berbahasa AutoCAD Inggris: yang Anda ketik sama dengan yang Anda ketik di AutoCAD Taiwan, dan prompt-nya terbaca seperti di AutoCAD berbahasa Inggris, sampai prompt AutoCAD Taiwan disalin.
+
+## Bahasa Vietnam memakai perintah AutoCAD berbahasa Inggris [#vietnamese]
+
+Tidak ada pula AutoCAD berbahasa Vietnam, dan siapa pun yang menggambar dalam bahasa Vietnam bekerja di AutoCAD berbahasa Inggris. Karena itu dalam bahasa Vietnam antarmukanya berbahasa Vietnam dan baris perintahnya berbahasa AutoCAD Inggris: nama, singkatan, prompt dan huruf opsi yang sama. Perintah diketik dengan metode pengetikan Vietnam (Telex atau VNI) dimatikan, seperti di AutoCAD: jika aktif, huruf seperti `S` atau `F` setelah huruf vokal berubah menjadi tanda nada.
+
+## Bahasa Indonesia memakai perintah AutoCAD berbahasa Inggris [#indonesian]
+
+Tidak ada pula AutoCAD berbahasa Indonesia, dan siapa pun yang menggambar dalam bahasa Indonesia bekerja di AutoCAD berbahasa Inggris. Karena itu dalam bahasa Indonesia antarmukanya berbahasa Indonesia dan baris perintahnya berbahasa AutoCAD Inggris: nama, singkatan, prompt dan huruf opsi yang sama. Di tempat kursus AutoCAD di Indonesia mempertahankan nama bahasa Inggris sebuah alat (Offset, Trim, Fillet, Array), antarmukanya pun demikian.

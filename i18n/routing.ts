@@ -32,6 +32,7 @@ export const routing = defineRouting({
     "zh-CN",
     "zh-TW",
     "vi",
+    "id",
   ],
   defaultLocale: "en",
   localePrefix: { mode: "as-needed", prefixes: PREFIXES },
@@ -96,6 +97,7 @@ export const DIRECTION: Readonly<Record<AppLocale, "ltr" | "rtl">> = {
   "zh-CN": "ltr",
   "zh-TW": "ltr",
   vi: "ltr",
+  id: "ltr",
 }
 
 /**
@@ -120,6 +122,7 @@ export const LOCALE_STATUS: Readonly<Record<AppLocale, "live" | "draft">> = {
   "zh-CN": "live",
   "zh-TW": "live",
   vi: "draft",
+  id: "draft",
 }
 
 export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
@@ -131,7 +134,8 @@ export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
  * AutoCAD's, copied whole into the engine's catalog — a user of that AutoCAD
  * types its names, so a language that has one never goes live without it.
  * `global`: the global commands, for English, for a language Autodesk does
- * not ship (Arabic and Vietnamese: docs/i18n/ar.md, docs/i18n/vi.md), and
+ * not ship (Arabic, Vietnamese and Indonesian: docs/i18n/ar.md,
+ * docs/i18n/vi.md, docs/i18n/id.md), and
  * for one whose AutoCAD keeps the
  * global names, aliases and keyword letters and words only its prompts
  * (Japanese, Korean and Chinese, until their prompts are copied:
@@ -158,6 +162,7 @@ export const COMMAND_LANGUAGE: Readonly<
   "zh-CN": "global",
   "zh-TW": "global",
   vi: "global",
+  id: "global",
 }
 
 /**
@@ -205,6 +210,7 @@ export const SCRIPT: Readonly<
   "zh-CN": "simplified-chinese",
   "zh-TW": "traditional-chinese",
   vi: "vietnamese",
+  id: "latin",
 }
 
 /**
@@ -252,6 +258,7 @@ export const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
   "zh-CN": "简体中文",
   "zh-TW": "繁體中文",
   vi: "Tiếng Việt",
+  id: "Bahasa Indonesia",
 }
 
 /** Open Graph wants language and territory. */
@@ -272,4 +279,5 @@ export const OG_LOCALE: Readonly<Record<AppLocale, string>> = {
   "zh-CN": "zh_CN",
   "zh-TW": "zh_TW",
   vi: "vi_VN",
+  id: "id_ID",
 }

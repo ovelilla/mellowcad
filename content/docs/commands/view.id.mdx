@@ -1,0 +1,83 @@
+---
+title: "Perintah VIEW di AutoCAD"
+metaTitle: "Perintah VIEW di AutoCAD: tampak isometrik"
+description: "Perintah VIEW (V, -VIEW) beralih ke enam tampak ortografis dan empat tampak isometrik, dan UCS yang diatur tampak ortografis. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara membuat tampilan isometrik di AutoCAD?","answer":"Ketik -VIEW, lalu SWIso untuk isometrik barat daya; SEIso, NEIso dan NWIso memberikan tiga sudut lainnya. Atau pilih Isometrik barat daya (SW Isometric) di kontrol tampilan di kiri atas, atau klik sudut atas ViewCube. VSCURRENT dengan Hidden menyembunyikan tepi di belakang."},{"question":"Apa perintah untuk tampak atas di AutoCAD?","answer":"-VIEW, lalu Top, yang juga mengatur UCS ke sumbu dunia. PLAN sebaliknya melihat ke bawah pada UCS aktif, dan membiarkannya seperti semula."},{"question":"Kenapa UCS berubah setelah tampak depan?","answer":"Tampak ortografis memutar UCS menghadap Anda, agar apa yang Anda gambar terletak pada layar. UCS dan Enter kembali ke World; U mengembalikan tampilan beserta UCS-nya sekaligus."},{"question":"Apakah tampak isometrik sama dengan gambar isometrik?","answer":"Tidak. Tampak isometrik melihat model 3D dari satu sudut. Gambar isometrik adalah 2D, digambar pada bidang-bidang isometrik dengan gaya isometrik SNAP, yang belum dimiliki MellowCAD."},{"question":"Di mana View Manager?","answer":"VIEW menjalankan -VIEW di baris perintah: tidak ada View Manager, dan tampak bernama (Save, Restore) belum ada di sini."}]
+---
+
+Perintah VIEW memutar tampilan ke salah satu dari sepuluh tampak bawaan AutoCAD: enam tampak ortografis, yang melihat lurus ke satu sisi model, dan empat tampak isometrik, yang melihat ke bawah dari satu sudut. Tidak ada yang bergerak di gambar. VIEW menjalankan `-VIEW`, bentuk baris perintahnya: prompt pertamanya mendaftar `Orthographic`, yang lalu menanyakan sisinya, dan ia juga langsung menerima nama tampak, seperti menu AutoCAD menjawabnya: `-VIEW`, lalu `SWIso`. Setiap tampak membingkai seluruh gambar dan menampilkan `Regenerating model.`.
+
+Kontrol tampilan di kiri atas gambar mendaftar sepuluh tampak yang sama dan menjalankan `-VIEW`, dan sisi serta sudut ViewCube juga beralih ke tampak itu, dengan membiarkan UCS seperti semula. Setiap VIEW adalah satu langkah undo, sehingga `U` mengembalikan tampilan, beserta UCS yang diaturnya. Jika diketik dengan apostrof di dalam perintah lain, ia menolak dengan `** Requires a regen, cannot be transparent.`. 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+- **Perintah:** `VIEW`
+- **Singkatan:** `V`
+- **Panel:** [Informasi dan tampilan](/docs/commands#inquiry)
+- **Coba:** [Buka editor](/id/draw), ketik `V` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="view" caption="Balok berundak yang digambar dalam denah: -VIEW dan SW Isometric, dan balok itu terlihat dari arah barat daya dan atas, dengan gaya visual Hidden." />
+
+## Opsi [#options]
+
+### `Orthographic` (`O`) [#orthographic]
+
+Menanyakan sisi yang akan dilihat, `Top` secara default, sehingga Enter di sana memberikan tampak denah: `Top`, `Bottom`, `Front`, `BAck`, `Left` atau `RIght`. Setiap tampak berdiri tegak: Top menampilkan X ke kanan dan Y ke atas, Front X ke kanan dan Z ke atas, dan Bottom, dilihat dari bawah, X ke kiri. Jika diketik pada prompt pertama, setiap sisi berfungsi tanpa opsi itu.
+
+Setiap tampak juga memutar UCS menghadap Anda, dari sumbu dunia apa pun UCS sebelumnya, dengan titik asal di `0,0,0`, seperti opsi ortografis [`UCS`](/docs/commands/ucs): setelah Front, bidang XY-nya adalah bagian depan, sehingga apa yang Anda gambar terletak datar di layar, dan UCS diberi nama `*FRONT*`. Setelah Top, UCS memiliki sumbu dunia, dengan nama `*TOP*`.
+
+### `SWIso` (`SWI`) [#swiso]
+
+Isometrik barat daya: melihat ke bawah dari sudut depan kiri, sehingga terlihat bagian depan, sisi kiri dan bagian atas. UCS tetap seperti semula. Ini adalah tampak pada sesi ini.
+
+### `SEIso` (`SEI`) [#seiso]
+
+Isometrik tenggara: melihat ke bawah dari sudut depan kanan, sehingga terlihat bagian depan, sisi kanan dan bagian atas. UCS tetap seperti semula.
+
+### `NEIso` (`NEI`) [#neiso]
+
+Isometrik timur laut: melihat ke bawah dari sudut belakang kanan, sehingga terlihat bagian belakang, sisi kanan dan bagian atas. UCS tetap seperti semula.
+
+### `NWIso` (`NWI`) [#nwiso]
+
+Isometrik barat laut: melihat ke bawah dari sudut belakang kiri, sehingga terlihat bagian belakang, sisi kiri dan bagian atas. UCS tetap seperti semula.
+
+## Yang belum bisa dilakukan [#missing]
+
+Tampak bernama: `Orthographic` adalah satu-satunya opsi yang didaftar prompt pertama, sedangkan AutoCAD juga mendaftar `?`, Delete, Restore, Save, sEttings dan Window, dan nama yang diketik di sana ditolak. View Manager, yang dibuka VIEW di AutoCAD. Jika belum ada yang digambar, tampak mempertahankan zoom, sedangkan AutoCAD membingkai batas gambar (limits). UCSORTHO dan UCSBASE sebagai variabel: tampak ortografis selalu menyelaraskan UCS, dari sumbu dunia. UCS yang diselaraskan dalam daftar `Previous` dari [`UCS`](/docs/commands/ucs).
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
+
+## Pertanyaan [#questions]
+
+### Cara membuat tampilan isometrik di AutoCAD?
+
+Ketik `-VIEW`, lalu `SWIso` untuk isometrik barat daya; `SEIso`, `NEIso` dan `NWIso` memberikan tiga sudut lainnya. Atau pilih Isometrik barat daya (SW Isometric) di kontrol tampilan di kiri atas, atau klik sudut atas ViewCube. [`VSCURRENT`](/docs/commands/vscurrent) dengan `Hidden` menyembunyikan tepi di belakang.
+
+### Apa perintah untuk tampak atas di AutoCAD?
+
+`-VIEW`, lalu `Top`, yang juga mengatur UCS ke sumbu dunia. [`PLAN`](/docs/commands/plan) sebaliknya melihat ke bawah pada UCS aktif, dan membiarkannya seperti semula.
+
+### Kenapa UCS berubah setelah tampak depan?
+
+Tampak ortografis memutar UCS menghadap Anda, agar apa yang Anda gambar terletak pada layar. [`UCS`](/docs/commands/ucs) dan Enter kembali ke World; `U` mengembalikan tampilan beserta UCS-nya sekaligus.
+
+### Apakah tampak isometrik sama dengan gambar isometrik?
+
+Tidak. Tampak isometrik melihat model 3D dari satu sudut. Gambar isometrik adalah 2D, digambar pada bidang-bidang isometrik dengan gaya isometrik SNAP, yang belum dimiliki MellowCAD.
+
+### Di mana View Manager?
+
+VIEW menjalankan `-VIEW` di baris perintah: tidak ada View Manager, dan tampak bernama (Save, Restore) belum ada di sini.
+
+## Perintah terkait [#related]
+
+- [Perintah PLAN di AutoCAD](/docs/commands/plan)
+- [Perintah 3DORBIT di AutoCAD](/docs/commands/3dorbit)
+- [Perintah UCS di AutoCAD](/docs/commands/ucs)
+- [Perintah VSCURRENT di AutoCAD](/docs/commands/vscurrent)
+- [Perintah ZOOM di AutoCAD](/docs/commands/zoom)

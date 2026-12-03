@@ -1,0 +1,72 @@
+---
+title: "Perintah LINETYPE di AutoCAD"
+metaTitle: "Perintah LINETYPE di AutoCAD (LT): jenis garis"
+description: "Cara kerja LINETYPE (LT): memuat jenis garis dari acadiso.lin, yang aktif untuk objek baru, ByLayer, dan kenapa garis putus-putus tampil utuh. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah LINETYPE di AutoCAD?","answer":"LT, lalu Enter atau Space; LTYPE dan DDLTYPE juga. Nama lengkapnya juga bisa, dan _LINETYPE di AutoCAD bahasa apa pun."},{"question":"Kenapa garis putus-putus tampil sebagai garis utuh?","answer":"Garis yang lebih pendek dari satu ulangan polanya digambar utuh, seperti di AutoCAD: pola CENTER panjangnya sekitar 51 unit pada skala default. Naikkan atau turunkan LTSCALE agar pola sesuai dengan gambar. Periksa juga bahwa jenis garis objek, atau jenis garis layernya jika ByLayer, bukan Continuous."},{"question":"Cara mengubah jenis garis objek yang sudah ada?","answer":"Pilih objeknya dan pilih jenis garis di baris Jenis garis pada palet Properti, atau salin dari objek lain dengan MATCHPROP. LINETYPE hanya mengatur jenis garis objek yang digambar setelahnya."},{"question":"Cara mengubah skala jenis garis di AutoCAD?","answer":"Ketik LTSCALE dan faktor barunya: 2 membuat setiap gores dua kali lebih panjang, di seluruh gambar."},{"question":"Cara memuat jenis garis di AutoCAD?","answer":"AutoCAD memuatnya di Linetype Manager. Di sini, ketik -LINETYPE, pilih Load, ketik nama jenis garisnya, seperti HIDDEN2 atau ACAD_ISO02W100, lalu tekan Enter untuk mencari di acadiso.lin. Set memuat jenis garis yang ada di acadiso.lin sekaligus menjadikannya aktif."}]
+---
+
+LINETYPE mengatur jenis garis yang dipakai untuk menggambar objek baru. AutoCAD membuka Linetype Manager; MellowCAD belum memilikinya, jadi LINETYPE menjalankan versi baris perintah yang juga ada di AutoCAD, `-LINETYPE`. Perintah ini menyebutkan jenis garis aktif, mula-mula `ByLayer`, dan menanyakan opsi lagi setelah setiap jawaban, sampai Enter mengakhirinya. ByLayer berarti setiap objek mengambil jenis garis layernya; jenis garis yang disebut namanya menjadi milik objek itu sendiri. Seluruh proses adalah satu langkah yang dibatalkan oleh `U`, dan jika diketik dengan apostrof di dalam sebuah perintah, jenis garisnya berlaku untuk apa yang digambar perintah itu berikutnya.
+
+Gambar menyimpan jenis garisnya sendiri, ikut tersimpan bersamanya dan di DXF-nya. Gambar baru memiliki enam: Continuous dan, dari file metrik AutoCAD acadiso.lin, DASHED, HIDDEN, CENTER, PHANTOM dan DASHDOT; yang lain dimuat dari acadiso.lin, dan DXF membawa jenis garisnya sendiri, termasuk jenis garis ISO dan kompleks, yang teksnya, seperti `GAS` pada GAS_LINE, digambar di sepanjang garis. Pola diletakkan pada setiap garis seperti AutoCAD meletakkannya, berpusat di sepanjang garis dengan gores yang sama panjang di kedua ujung, diskalakan oleh [`LTSCALE`](/docs/commands/ltscale) dan oleh skala jenis garis objek itu sendiri, yang diatur oleh [`CHPROP`](/docs/commands/chprop) dan palet Properti, dan yang diberikan CELTSCALE kepada objek baru.
+
+- **Perintah:** `LINETYPE`
+- **Singkatan:** `LT`, `LTYPE`, `DDLTYPE`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `LT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="linetype" caption="Sebuah pelat yang lubangnya digambar dengan HIDDEN sebagai jenis garis aktif dan kedua sumbunya dengan CENTER, lalu LINETYPE dikembalikan ke ByLayer." />
+
+## Opsi [#options]
+
+### `?` [#list]
+
+Menampilkan daftar jenis garis dalam dua kolom, nama dan deskripsi. Pada prompt opsi, perintah ini menanyakan file mana yang ditampilkan, acadiso.lin secara default atau acad.lin, file AutoCAD dalam inci, lalu menampilkan jenis garisnya sesuai urutan file; pada prompt Set, jenis garis yang dimuat di gambar yang namanya cocok dengan yang Anda ketik, semuanya dengan `*`, diurutkan menurut nama.
+
+### `Load` (`L`) [#load]
+
+Menanyakan jenis garis mana yang dimuat, satu nama atau beberapa yang dipisahkan koma, juga dengan wildcard (`DASH*`), lalu file mana yang dicari, mula-mula acadiso.lin lalu file yang terakhir Anda cari. Setiap jenis garis yang ditemukan dimuat dan disebutkan, sesuai urutan file; jenis garis yang sudah dimuat ditanyakan dulu, dan `Yes`, default-nya, memuatnya lagi. Nama yang tidak ada di file, atau file selain acadiso.lin dan acad.lin, disebutkan.
+
+### `Set` (`S`) [#set]
+
+Menanyakan nama jenis garis, menawarkan yang aktif; ketik nama jenis garis yang sudah dimuat, atau `BYLayer`. Jenis garis yang ada di acadiso.lin dimuat lebih dulu, seperti di AutoCAD; yang lain tidak ditemukan, sebagaimana AutoCAD menyatakannya, dan prompt opsi muncul lagi. Enter mempertahankan yang aktif.
+
+## Yang belum bisa dilakukan [#missing]
+
+Linetype Manager, serta membuat jenis garis atau memuatnya dari file Anda sendiri. Bentuk jenis garis kompleks seperti BATTING atau ZIGZAG, yang digambar sebagai celah yang menggantikannya. ByBlock. PSLTSCALE dan MSLTSCALE, karena tidak ada paper space. acadiso.lin dari AutoCAD setiap bahasa, yang namanya dimuat oleh AutoCAD bahasa Spanyol atau Jerman (TRAZOS, STRICHLINIE): Load membaca versi bahasa Inggris di setiap bahasa, meskipun gambar yang dibuat dengannya terbuka dengan jenis garisnya sendiri. PLINEGEN: polyline baru memulai polanya lagi di setiap verteks, kecuali Ltype gen pada PEDIT menyalakannya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#linetypes--ltscale--lts--linetype--lt--ltype--ddltype---linetype---lt---ltype--es-escalatl--ec--tipolin--tl--tlinea--ddltype---tipolin---tl---tlinea--pt-br-escalatl--etl--tipolinha--tl--ddltype---tipolinha---tl--fr-echltp--ect--typeligne--tl--typel--ddltype---typeligne---tl---typel--it-scalatl--ct--tlinea--tl--tlin--ddltype---tlinea---tl---tlin--de-ltfaktor--lk--linientyp--lt--ltyp--ddltype---linientyp---lt---ltyp--ru-лмасштаб--лм--типлин--тл--диалтиплин---типлин---тл--pl-rlskala--rls--rodzlin--rl--odrodzlin---rodzlin---rl--cs-tčměř--tcm--typč--tc--ddltype--diatypč---typč---tc--hu-vtlépték--vtl--vtípus--vt--dpvtípus---vtípus---vt)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah LINETYPE di AutoCAD?
+
+`LT`, lalu Enter atau Space; `LTYPE` dan `DDLTYPE` juga. Nama lengkapnya juga bisa, dan `_LINETYPE` di AutoCAD bahasa apa pun.
+
+### Kenapa garis putus-putus tampil sebagai garis utuh?
+
+Garis yang lebih pendek dari satu ulangan polanya digambar utuh, seperti di AutoCAD: pola CENTER panjangnya sekitar 51 unit pada skala default. Naikkan atau turunkan [`LTSCALE`](/docs/commands/ltscale) agar pola sesuai dengan gambar. Periksa juga bahwa jenis garis objek, atau jenis garis layernya jika ByLayer, bukan Continuous.
+
+### Cara mengubah jenis garis objek yang sudah ada?
+
+Pilih objeknya dan pilih jenis garis di baris Jenis garis pada palet Properti, atau salin dari objek lain dengan [`MATCHPROP`](/docs/commands/matchprop). LINETYPE hanya mengatur jenis garis objek yang digambar setelahnya.
+
+### Cara mengubah skala jenis garis di AutoCAD?
+
+Ketik [`LTSCALE`](/docs/commands/ltscale) dan faktor barunya: 2 membuat setiap gores dua kali lebih panjang, di seluruh gambar.
+
+### Cara memuat jenis garis di AutoCAD?
+
+AutoCAD memuatnya di Linetype Manager. Di sini, ketik `-LINETYPE`, pilih `Load`, ketik nama jenis garisnya, seperti `HIDDEN2` atau `ACAD_ISO02W100`, lalu tekan Enter untuk mencari di acadiso.lin. `Set` memuat jenis garis yang ada di acadiso.lin sekaligus menjadikannya aktif.
+
+## Perintah terkait [#related]
+
+- [Perintah LTSCALE di AutoCAD: skala jenis garis](/docs/commands/ltscale)
+- [Perintah LAYER di AutoCAD](/docs/commands/layer)
+- [Perintah LWEIGHT di AutoCAD](/docs/commands/lweight)
+- [Perintah PROPERTIES di AutoCAD](/docs/commands/properties)

@@ -1,0 +1,95 @@
+---
+title: "Perintah RECTANG di AutoCAD"
+metaTitle: "Cara RECTANG di AutoCAD (REC): persegi panjang"
+description: "Perintah RECTANG (REC) menggambar persegi panjang: dua sudut, Dimensions, Area, Rotation, sudut bulat dengan Fillet atau terpotong dengan Chamfer. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah RECTANG di AutoCAD?","answer":"REC, lalu Enter atau Space; RECTANGLE juga berfungsi. Nama lengkapnya juga berfungsi, dan _RECTANG di AutoCAD bahasa apa pun."},{"question":"Cara membuat persegi panjang dengan ukuran tertentu di AutoCAD?","answer":"Berikan sudut pertama, lalu ketik sudut lainnya relatif terhadap sudut itu: 100,50 dengan input dinamis menyala, seperti pada awalnya, atau @100,50 tanpa input dinamis, menghasilkan panjang 100 dan lebar 50. Atau pilih Dimensions dan ketik kedua sisinya."},{"question":"Cara membuat persegi panjang dengan sudut tumpul di AutoCAD?","answer":"Pilih Fillet pada prompt pertama dan ketik jari-jarinya, lalu berikan kedua sudutnya."},{"question":"Kenapa sudut persegi panjang jadi bulat atau terpotong?","answer":"RECTANG mempertahankan Fillet dan Chamfer selama sesi, sehingga persegi panjang yang digambar sesudahnya ikut memakainya: baris pertamanya menyebutkan hal itu. Pilih Fillet dan ketik 0 untuk menggambar sudut biasa lagi."},{"question":"Apakah persegi panjang di AutoCAD adalah polyline?","answer":"Ya: satu polyline tertutup. EXPLODE memecahnya menjadi empat garis, dan OFFSET meng-offset-nya secara utuh."}]
+---
+
+Perintah RECTANG menggambar persegi panjang dari dua sudut yang berseberangan, diklik atau diketik: `0,0` lalu `100,50`, relatif terhadap yang pertama dengan input dinamis, menghasilkan persegi panjang 100 kali 50. Hasilnya satu polyline tertutup dengan empat verteks, dibuat di layer aktif. Opsi prompt pertama mengatur cara persegi panjang berikutnya digambar, dan masing-masing mempertahankan nilainya selama sisa sesi: RECTANG berikutnya menyebutkan yang berlaku di baris pertamanya. Opsi lebarnya memberi setiap sisi lebar polyline. Selama Anda menempatkan sudut lainnya, persegi panjang mengikuti kursor; dengan input dinamis menyala, Anda dapat mengetik panjangnya, Tab, lalu lebarnya.
+
+- **Perintah:** `RECTANG`
+- **Singkatan:** `REC`, `RECTANGLE`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `REC` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="rectang" caption="Dua persegi panjang dari dua sudut, yang kedua diketik relatif terhadap yang pertama: satu dengan Fillet 8, berikutnya dengan Chamfer 8." />
+
+## Opsi [#options]
+
+### `Chamfer` (`C`) [#chamfer]
+
+Menanyakan jarak chamfer pertama dan kedua, lalu memotong setiap sudut sebesar itu: delapan verteks. Jarak 0 mematikannya. Opsi ini menggantikan Fillet.
+
+### `Elevation` (`E`) [#elevation]
+
+Menanyakan ketinggian tempat persegi panjang digambar, Z-nya.
+
+### `Fillet` (`F`) [#fillet]
+
+Menanyakan jari-jari dan membulatkan setiap sudut sebesar itu. Jari-jari 0 mematikannya. Opsi ini menggantikan Chamfer.
+
+### `Thickness` (`T`) [#thickness]
+
+Menanyakan ketebalan: persegi panjang berdiri setinggi itu, seperti dinding, dalam tampilan 3D.
+
+### `Area` (`A`) [#area]
+
+Pada sudut lainnya: menanyakan luas, lalu apakah akan memberikan `Length` atau `Width`, lalu sisi itu. Sisi lainnya dihitung, termasuk sudut-sudutnya, dan persegi panjang langsung dibuat.
+
+### `Dimensions` (`D`) [#dimensions]
+
+Pada sudut lainnya: menanyakan panjang dan lebar, lalu satu titik yang menentukan ke arah mana dari sudut pertama persegi panjang itu berada.
+
+### `Rotation` (`R`) [#rotation]
+
+Pada sudut lainnya: menanyakan sudut putar persegi panjang, diketik atau sebagai titik dari sudut pertama, atau dua titik dengan `Pick`. Sudut itu dipertahankan selama sesi.
+
+## Yang belum bisa dilakukan [#missing]
+
+Panjang atau lebar 0 pada `Area`, yang di sini tidak menggambar apa pun dan di AutoCAD menggambar polyline yang rusak. Setelah jawaban yang ditolak pada prompt Rotation, MellowCAD menanyakan prompt itu lagi secara lengkap, sedangkan AutoCAD tidak menulis apa-apa lagi.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#rectang--rec--rectangle--es-rectang--rec--rectangle--pt-br-retangulo--ret--fr-rectangle--rec--rectang--it-rettangolo--rt--rettang--de-rechteck--re--ru-прямоугольник--прямоуг--пря--pl-prostok--pro--prostokąt--cs-obd--obdélník--hu-tégl--te--téglalap)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah RECTANG di AutoCAD?
+
+`REC`, lalu Enter atau Space; `RECTANGLE` juga berfungsi. Nama lengkapnya juga berfungsi, dan `_RECTANG` di AutoCAD bahasa apa pun.
+
+### Cara membuat persegi panjang dengan ukuran tertentu di AutoCAD?
+
+Berikan sudut pertama, lalu ketik sudut lainnya relatif terhadap sudut itu: `100,50` dengan input dinamis menyala, seperti pada awalnya, atau `@100,50` tanpa input dinamis, menghasilkan panjang 100 dan lebar 50. Atau pilih `Dimensions` dan ketik kedua sisinya.
+
+### Cara membuat persegi panjang dengan sudut tumpul di AutoCAD?
+
+Pilih `Fillet` pada prompt pertama dan ketik jari-jarinya, lalu berikan kedua sudutnya.
+
+### Kenapa sudut persegi panjang jadi bulat atau terpotong?
+
+RECTANG mempertahankan Fillet dan Chamfer selama sesi, sehingga persegi panjang yang digambar sesudahnya ikut memakainya: baris pertamanya menyebutkan hal itu. Pilih `Fillet` dan ketik `0` untuk menggambar sudut biasa lagi.
+
+### Apakah persegi panjang di AutoCAD adalah polyline?
+
+Ya: satu polyline tertutup. [`EXPLODE`](/docs/commands/explode) memecahnya menjadi empat garis, dan [`OFFSET`](/docs/commands/offset) meng-offset-nya secara utuh.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket)
+- [Latihan AutoCAD 2D: denah tangga](/docs/exercises/stairs)
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate)
+- [Latihan AutoCAD 2D: flensa](/docs/exercises/flange)
+- [Latihan AutoCAD 2D: meja bundar dan kursi](/docs/exercises/round-table)
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block)
+
+## Perintah terkait [#related]
+
+- [Perintah POLYGON di AutoCAD](/docs/commands/polygon)
+- [Perintah PLINE di AutoCAD](/docs/commands/pline)
+- [Perintah EXPLODE di AutoCAD](/docs/commands/explode)
+- [Perintah FILLET di AutoCAD](/docs/commands/fillet)

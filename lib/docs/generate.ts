@@ -335,6 +335,7 @@ const LABEL_END: Record<AppLocale, string> = {
   // So does Traditional Chinese (docs/i18n/zh-TW.md).
   "zh-TW": "\uff1a",
   vi: ":",
+  id: ":",
 }
 
 /** A list item's bold label, ended as its language ends one. */
@@ -373,6 +374,8 @@ const QUOTES: Record<AppLocale, readonly [string, string]> = {
   "zh-TW": ["\u300c", "\u300d"],
   // Vietnamese quotes in curly double quotes, as English (docs/i18n/vi.md).
   vi: ["\u201c", "\u201d"],
+  // Indonesian quotes in curly double quotes, as English (docs/i18n/id.md).
+  id: ["\u201c", "\u201d"],
 }
 
 /**

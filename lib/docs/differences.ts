@@ -179,6 +179,16 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "indonesian",
+    sources: [
+      { file: "docs/i18n/id.md", quote: "there is no Indonesian AutoCAD" },
+      {
+        file: "docs/i18n/id.md",
+        quote: "where the courses keep a tool's English name, the label keeps it",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

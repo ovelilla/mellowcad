@@ -428,6 +428,13 @@ export { vi }
 export declare const vi: EditorLocale;
 ```
 
+## ./locales/id
+
+```ts
+export { id }
+export declare const id: EditorLocale;
+```
+
 ## ./styles.css
 
 Scoped to `[data-mellowcad-editor]`: its rules match the editor's root and what is inside it, or an element by one of its classes.

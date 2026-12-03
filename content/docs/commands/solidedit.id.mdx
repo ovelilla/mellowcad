@@ -1,0 +1,95 @@
+---
+title: "Perintah SOLIDEDIT di AutoCAD"
+metaTitle: "Perintah SOLIDEDIT di AutoCAD: edit sisi solid"
+description: "Perintah SOLIDEDIT di AutoCAD mengedit sisi solid 3D, prompt demi prompt: Extrude, Move, Rotate, Offset, Taper, Delete dan Copy. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara mengedit solid 3D di AutoCAD?","answer":"Jalankan SOLIDEDIT, pilih Face lalu apa yang akan dilakukan: Extrude atau Move sebuah sisi untuk membuat solid lebih tinggi, Delete untuk menutup lubang, Taper untuk memiringkan sisi samping. Klik sisi-sisinya, tekan Enter dan jawab prompt opsi itu. Untuk menekan atau menarik dengan cepat, PRESSPULL juga menyeret sebuah sisi."},{"question":"Cara extrude sisi solid 3D di AutoCAD?","answer":"SOLIDEDIT, Face, Extrude, klik sisinya dan tekan Enter, lalu tinggi dan sudut taper: 15 dan 15 pada sesi menaikkan limas terpancung di atas sisi atas kotak."},{"question":"Cara menghilangkan lubang pada solid di AutoCAD?","answer":"SOLIDEDIT, Face, Delete, klik dinding lubang dan tekan Enter: lubang tertutup. Cara yang sama menghilangkan fillet atau chamfer."},{"question":"Apa perbedaan SOLIDEDIT dan PRESSPULL?","answer":"PRESSPULL memindahkan satu sisi dengan seretan atau jarak, tegak lurus terhadap sisi itu sendiri. SOLIDEDIT melakukan itu dan lebih: memiringkan, memutar, meng-offset, menghapus dan menyalin sisi, beberapa sekaligus."}]
+---
+
+Perintah SOLIDEDIT mengedit solid 3D melalui sisi-sisinya. Perintah ini menyebutkan apakah setiap perubahan diperiksa, lalu menanyakan apa yang akan diedit: `Face`, lalu opsi sisi, lalu sisi-sisinya, lalu yang dibutuhkan opsi itu. Setiap perubahan langsung dibuat, dan opsi sisi ditanyakan lagi, sehingga satu kali jalan dapat membuat beberapa perubahan; `eXit` atau Enter keluar dari opsi sisi, lalu dari perintah. Sisi-sisi di sebelah sebuah sisi ikut menyesuaikan: pindahkan sisi atas kotak ke atas dan sisi sampingnya memanjang untuk menyambungnya.
+
+Solid mempertahankan layer dan propertinya tetapi kehilangan riwayat pembuatannya: kotak bukan lagi kotak. Seluruh proses adalah satu langkah undo, dan `Undo` di dalamnya membatalkan perubahan satu per satu. Enter pada prompt `Command:` menjalankannya lagi dari pertanyaan pertama. Tombol sisi pada panel Edit solid menjalankan setiap opsi sisi secara langsung. 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+- **Perintah:** `SOLIDEDIT`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `SOLIDEDIT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="solidedit" caption="Sisi atas sebuah kotak di-extrude 15 ke atas dengan sudut taper 15 derajat oleh SOLIDEDIT: limas terpancung di atas kotak, dilihat dari tenggara." />
+
+## Opsi [#options]
+
+### `Face` (`F`) [#face]
+
+Opsi sisi. Masing-masing menanyakan sisi, sampai Enter: klik atau titik yang diketik mengambil sisi terdekat di bawahnya, atau kedua sisi dari tepi di sana, dan sisi yang sudah diambil memberikan sisi di belakangnya. Setelah satu sisi diambil, `ALL` mengambil semua sisi solidnya; `Remove` mengeluarkan sisi dari set sebagai gantinya, dan `Undo` membatalkan klik terakhir. Klik pada tempat kosong menampilkan `No solids detected.`. Hanya sisi dari satu solid.
+
+### `Extrude` (`E`) [#extrude]
+
+Menanyakan tinggi dan sudut taper: setiap sisi tumbuh menjadi prisma, ditambahkan ke solid atau, dengan tinggi negatif, diambil darinya, dan menyempit ke atas dengan sudut positif. Enter pada tinggi memakai tinggi terakhir yang dipakai bentuk dasar atau [`EXTRUDE`](/docs/commands/extrude).
+
+### `Move` (`M`) [#move]
+
+Menanyakan titik dasar dan titik kedua: sisi datar berpindah sejauh jarak itu searah normalnya, dengan sisi-sisi di sebelahnya ikut terbawa. Enter pada titik kedua memakai titik dasar sebagai perpindahan.
+
+### `Rotate` (`R`) [#rotate]
+
+Menanyakan sumbu, dengan dua titik atau searah `Xaxis`, `Yaxis` atau `Zaxis` UCS, atau tegak lurus terhadap layar dengan `View`, lalu sudut: sisi berputar terhadap sumbu itu menurut aturan tangan kanan.
+
+### `Offset` (`O`) [#offset]
+
+Menanyakan jarak: sisi bergerak keluar searah normalnya, atau ke dalam dengan jarak negatif, dengan sisi-sisi di sebelahnya ikut terbawa, termasuk sisi lengkung terhadap sumbunya. Offset ke dalam sejauh setengah sisi terbesar kotak yang melingkupi solid ditolak, dan perintah menyebutkan seberapa jauh offset diperbolehkan.
+
+### `Taper` (`T`) [#taper]
+
+Menanyakan titik dasar, satu titik di sepanjang sumbu taper dan sudut: sisi miring terhadap garis pertemuannya dengan bidang melalui titik dasar, dengan sudut positif memiringkannya ke dalam searah sumbu.
+
+### `Delete` (`D`) [#delete]
+
+Menghilangkan dinding lubang, sehingga lubang tertutup, atau jalur fillet atau chamfer, sehingga tepi yang digantikannya kembali.
+
+### `Copy` (`C`) [#copy]
+
+Membuat region dari setiap sisi datar, di tempatnya atau dipindahkan dengan dua titik, di layer aktif dan dengan properti yang aktif.
+
+### `Undo` (`U`) [#undo]
+
+Pada opsi sisi, membatalkan perubahan terakhir dalam proses ini; jika sudah tidak ada lagi, `Command has been completely undone.`.
+
+### `eXit` (`X`) [#exit]
+
+Keluar dari opsi sisi ke pertanyaan pertama, dan eXit pada pertanyaan itu keluar dari perintah; Enter melakukan hal yang sama.
+
+## Yang belum bisa dilakukan [#missing]
+
+`Edge` dan `Body`, serta `coLor` dan `mAterial` sisi, yang ditawarkan lalu ditolak, begitu pula `Path` dari Extrude, sumbu Rotate dari objek dan sudut `Reference`-nya. Crossing, Fence dan CPolygon untuk memilih sisi. Memindahkan, memutar, memiringkan atau menyalin sisi lengkung, meng-offset sisi lengkung di antara sisi-sisi sebelah yang lain, menghapus sisi yang bukan dinding lubang atau jalur, dan perubahan yang mengubah bentuk solid sedemikian rupa sehingga satu sisi menghabiskan sisi lain. Perubahan di samping sisi yang di-extrude dengan taper. Offset yang terlalu jauh keluar untuk dibuat, yang diabaikan AutoCAD tanpa pesan dan dibuat oleh MellowCAD. Pratinjau saat Anda memberikan jarak atau sudut.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#solidedit--es-editsolido--pt-br-editarsolido--fr-editsolide--it-modifsolidi--de-volkörperbearb--ru-редтел--pl-edbryła--cs-objedit--hu-sztestszerkeszt)
+
+## Pertanyaan [#questions]
+
+### Cara mengedit solid 3D di AutoCAD?
+
+Jalankan SOLIDEDIT, pilih `Face` lalu apa yang akan dilakukan: `Extrude` atau `Move` sebuah sisi untuk membuat solid lebih tinggi, `Delete` untuk menutup lubang, `Taper` untuk memiringkan sisi samping. Klik sisi-sisinya, tekan Enter dan jawab prompt opsi itu. Untuk menekan atau menarik dengan cepat, [`PRESSPULL`](/docs/commands/presspull) juga menyeret sebuah sisi.
+
+### Cara extrude sisi solid 3D di AutoCAD?
+
+SOLIDEDIT, `Face`, `Extrude`, klik sisinya dan tekan Enter, lalu tinggi dan sudut taper: `15` dan `15` pada sesi menaikkan limas terpancung di atas sisi atas kotak.
+
+### Cara menghilangkan lubang pada solid di AutoCAD?
+
+SOLIDEDIT, `Face`, `Delete`, klik dinding lubang dan tekan Enter: lubang tertutup. Cara yang sama menghilangkan fillet atau chamfer.
+
+### Apa perbedaan SOLIDEDIT dan PRESSPULL?
+
+[`PRESSPULL`](/docs/commands/presspull) memindahkan satu sisi dengan seretan atau jarak, tegak lurus terhadap sisi itu sendiri. SOLIDEDIT melakukan itu dan lebih: memiringkan, memutar, meng-offset, menghapus dan menyalin sisi, beberapa sekaligus.
+
+## Perintah terkait [#related]
+
+- [Perintah PRESSPULL di AutoCAD](/docs/commands/presspull)
+- [Perintah FILLETEDGE di AutoCAD](/docs/commands/filletedge)
+- [Perintah EXTRUDE di AutoCAD](/docs/commands/extrude)
+- [Perintah SUBTRACT di AutoCAD](/docs/commands/subtract)

@@ -99,6 +99,10 @@
       "types": "./dist/locales/vi.d.ts",
       "default": "./dist/locales/vi.js"
     },
+    "./locales/id": {
+      "types": "./dist/locales/id.d.ts",
+      "default": "./dist/locales/id.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },

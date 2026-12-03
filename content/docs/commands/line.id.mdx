@@ -1,0 +1,72 @@
+---
+title: "Perintah LINE di AutoCAD"
+metaTitle: "Perintah LINE di AutoCAD (L): cara menggunakan"
+description: "Cara kerja LINE (L) di AutoCAD, prompt demi prompt: titik diklik atau diketik, Undo dan Close, dan Enter untuk melanjutkan garis terakhir. Coba gratis."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah LINE di AutoCAD?","answer":"L, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _LINE di AutoCAD bahasa apa pun."},{"question":"Cara membuat garis dengan sudut dan panjang tertentu di AutoCAD?","answer":"Berikan titik pertama, lalu ketik titik berikutnya sebagai panjang dan sudut: @100<30 menggambar 100 pada 30°. Atau nyalakan pelacakan polar, ikuti garis bantunya pada sudut itu dan ketik panjangnya saja."},{"question":"Cara melanjutkan dari garis terakhir yang digambar?","answer":"Jalankan LINE dan tekan Enter pada titik pertama: garis dimulai dari ujung garis, polyline atau busur terakhir. Dari busur, garis berlanjut bersinggungan dengannya dan LINE hanya meminta panjangnya. Jika tidak ada yang bisa dilanjutkan, perintah ini menampilkan “No line or arc to continue.”."},{"question":"Kenapa garis saya terpisah-pisah?","answer":"Setiap segmen yang digambar LINE adalah garis tersendiri, seperti di AutoCAD. Untuk satu objek, gambar dengan PLINE, atau sambungkan garis-garisnya sesudahnya dengan JOIN."}]
+---
+
+LINE menggambar segmen lurus, masing-masing sebagai objek tersendiri: berikan titik pertama, lalu setiap titik berikutnya, sampai Enter. Titik dapat diklik, diambil dengan snap objek atau diketik. Seperti di AutoCAD dengan input dinamis menyala, titik yang diketik setelah titik pertama diukur dari titik terakhir, jadi `80,0` menggambar 80 sepanjang X dan riwayat menuliskannya `@80,0`; angka saja adalah jarak searah kursor, dan `<30` mengunci titik berikutnya pada 30°. Enter atau klik kanan pada titik pertama melanjutkan dari ujung garis, polyline atau busur terakhir, bersinggungan dengan busur dan hanya meminta panjangnya. Berapa pun segmen yang digambarnya, satu U membatalkan seluruh perintah.
+
+- **Perintah:** `LINE`
+- **Singkatan:** `L`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `L` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="line" caption="Sebuah segitiga: titik pertamanya diketik, dua titik berikutnya dari titik terakhir, lalu Close." />
+
+## Opsi [#options]
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan segmen terakhir dan bertanya lagi dari titik sebelumnya. Jika tidak ada segmen tersisa, perintah ini menampilkan `All segments already undone.` dan meminta titik pertama lagi.
+
+### `Close` (`C`) [#close]
+
+Ditawarkan mulai segmen kedua: menggambar segmen terakhir kembali ke titik pertama dan mengakhiri perintah, menutup bentuknya.
+
+## Yang belum bisa dilakukan [#missing]
+
+Snap Titik singgung atau Tegak lurus yang diketik pada titik pertama menunggu titik berikutnya (snap tertunda), seperti di AutoCAD, tetapi hanya pada garis, lingkaran dan busur, tidak pada segmen polyline, elips atau spline, dan dua snap Tegak lurus yang tertunda tidak diselesaikan.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#line--l--es-linea--l--pt-br-linha--l--fr-ligne--l--it-linea--l--de-linie--l--ru-отрезок--от--pl-linia--l--cs-úsečka--u--hu-vonal--vo)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah LINE di AutoCAD?
+
+`L`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_LINE` di AutoCAD bahasa apa pun.
+
+### Cara membuat garis dengan sudut dan panjang tertentu di AutoCAD?
+
+Berikan titik pertama, lalu ketik titik berikutnya sebagai panjang dan sudut: `@100<30` menggambar 100 pada 30°. Atau nyalakan pelacakan polar, ikuti garis bantunya pada sudut itu dan ketik panjangnya saja.
+
+### Cara melanjutkan dari garis terakhir yang digambar?
+
+Jalankan LINE dan tekan Enter pada titik pertama: garis dimulai dari ujung garis, polyline atau busur terakhir. Dari busur, garis berlanjut bersinggungan dengannya dan LINE hanya meminta panjangnya. Jika tidak ada yang bisa dilanjutkan, perintah ini menampilkan `No line or arc to continue.`.
+
+### Kenapa garis saya terpisah-pisah?
+
+Setiap segmen yang digambar LINE adalah garis tersendiri, seperti di AutoCAD. Untuk satu objek, gambar dengan [`PLINE`](/docs/commands/pline), atau sambungkan garis-garisnya sesudahnya dengan [`JOIN`](/docs/commands/join).
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket)
+- [Latihan AutoCAD 2D: braket L](/docs/exercises/l-bracket)
+- [Latihan AutoCAD 2D: denah tangga](/docs/exercises/stairs)
+- [Latihan AutoCAD 2D: flensa](/docs/exercises/flange)
+- [Latihan AutoCAD 2D: poros bertingkat](/docs/exercises/shaft)
+- [Latihan AutoCAD isometrik: balok bertingkat](/docs/exercises/isometric-block)
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link)
+
+## Perintah terkait [#related]
+
+- [Perintah PLINE di AutoCAD](/docs/commands/pline)
+- [Perintah OFFSET di AutoCAD](/docs/commands/offset)
+- [Perintah TRIM di AutoCAD](/docs/commands/trim)
+- [Perintah JOIN di AutoCAD](/docs/commands/join)

@@ -1,0 +1,64 @@
+---
+title: "Perintah TEXT di AutoCAD"
+metaTitle: "Perintah TEXT (DT) di AutoCAD: teks satu baris"
+description: "Perintah TEXT (DT) digunakan untuk menulis teks satu baris: titik awal, tinggi dan rotasi, Justify dan Style, satu objek per baris. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah TEXT di AutoCAD?","answer":"DT, lalu Enter atau Space; DTEXT dan TEXT juga berfungsi, dan _TEXT di AutoCAD bahasa apa pun. T bukan milik TEXT: singkatan itu menjalankan MTEXT, teks multibaris."},{"question":"Cara mengatur posisi (rata) teks di AutoCAD?","answer":"Pilih Justify pada prompt pertama, atau ketik huruf justifikasinya di sana, lalu berikan titik yang disebutnya: middle centre meletakkan bagian tengah setiap baris pada titiknya, seperti label di tengah kotak. Untuk menulis teks miring mengikuti garis, ketik sudut itu pada prompt rotasi."},{"question":"Apa perbedaan TEXT dan MTEXT?","answer":"TEXT membuat satu objek per baris, masing-masing dipindah, diedit dan dijustifikasi sendiri, dan tidak pernah terlipat. MTEXT membuat satu objek berisi paragraf yang terlipat sesuai lebar kotak, dijustifikasi sebagai satu kesatuan. Keduanya memakai tinggi teks dan gaya teks yang sama."},{"question":"Cara mengedit teks di AutoCAD?","answer":"Klik ganda teksnya: TEXTEDIT membukanya untuk diketik ulang, lalu meminta teks berikutnya yang akan diedit sampai Anda menekan Esc. Tinggi dan rotasinya adalah baris di palet Properti, dan grip-nya memindahkannya."}]
+---
+
+Perintah TEXT menulis teks satu baris. Anda memberikan titik awal, tinggi dan sudut rotasi, lalu mengetik satu baris dan menekan Enter: baris itu menjadi objek tersendiri, dan baris berikutnya dimulai di bawahnya. Baris kosong mengakhiri perintah. Klik di tempat lain sebelum itu memulai baris-baris berikutnya di titik tersebut, dan Esc mempertahankan baris yang sudah dimasukkan dan membuang baris yang sedang diketik. Untuk paragraf yang terlipat sesuai lebar, sebagai satu objek, gunakan [`MTEXT`](/docs/commands/mtext).
+
+Baris pertama menyebutkan gaya, tinggi dan justifikasi yang aktif. Tingginya adalah tinggi yang dipakai bersama dengan [`MTEXT`](/docs/commands/mtext) dan [`ATTDEF`](/docs/commands/attdef), disimpan di gambar, dan TEXT berikutnya menawarkannya sebagai default; gaya yang memiliki tinggi sendiri melewati prompt tinggi. Enter pada titik awal melanjutkan di bawah baris terakhir yang ditulis TEXT, tanpa menanyakan tinggi atau sudut lagi. U membatalkan seluruh rangkaian itu.
+
+- **Perintah:** `TEXT`
+- **Singkatan:** `DT`, `DTEXT`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DT` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="text" caption="Dua baris teks satu baris di tengah sebuah kotak, dengan justifikasi middle centre: setiap baris adalah objek tersendiri." />
+
+## Opsi [#options]
+
+### `Justify` (`J`) [#justify]
+
+Menanyakan dari mana teks menggantung pada titiknya: `Left` (default), `Center`, `Right`, `Middle`, atau salah satu dari sembilan titik, atas, tengah dan bawah menurut kiri, tengah dan kanan, seperti yang didaftar prompt. Prompt titik awal lalu meminta titik yang disebut justifikasi itu: untuk middle centre, titik tengahnya. Seperti di AutoCAD, kesembilan titik itu juga diterima tanpa didaftar pada prompt pertama, sehingga mengetik huruf middle centre di sana langsung meminta titik tengah. Justifikasi disimpan di gambar untuk TEXT berikutnya.
+
+### `Style` (`S`) [#style]
+
+Meminta nama gaya teks yang akan dijadikan aktif, Enter mempertahankan gaya yang ada. `?` menampilkan daftar gaya di gambar; nama yang tidak ada di gambar ditolak dan diminta lagi. Gaya dibuat di kotak dialog Gaya teks (Text Style) yang dibuka oleh [`STYLE`](/docs/commands/style).
+
+## Yang belum bisa dilakukan [#missing]
+
+Justifikasi Align dan Fit. `?` pada Style menampilkan semua gaya sekaligus, tanpa menanyakan yang mana atau berhenti per halaman. Teks diketik di kotak input dinamis, bukan dengan kursor teks di gambar, dan isinya tidak dapat diketik ulang di palet Properti, yang juga tidak memiliki baris Annotative, Width factor, Obliquing, Upside down dan Backward. Klik di dalam kotak sebuah teks memilihnya meskipun tidak tepat pada hurufnya, sedangkan AutoCAD tidak memilih apa pun.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#text--dtext--dt---text--es-texto--t--textodin---texto--pt-br-texto--ete--etexto---texto--fr-texte--t--textdyn---texte--it-testo--t--td--testodin---testo--de-text--dt--dtext---text--ru-текст--дт--дтекст---текст--pl-tekst--dt--dtekst---tekst--cs-text--dt--dtext---text--hu-szöveg---szöveg)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah TEXT di AutoCAD?
+
+`DT`, lalu Enter atau Space; `DTEXT` dan `TEXT` juga berfungsi, dan `_TEXT` di AutoCAD bahasa apa pun. `T` bukan milik TEXT: singkatan itu menjalankan [`MTEXT`](/docs/commands/mtext), teks multibaris.
+
+### Cara mengatur posisi (rata) teks di AutoCAD?
+
+Pilih `Justify` pada prompt pertama, atau ketik huruf justifikasinya di sana, lalu berikan titik yang disebutnya: middle centre meletakkan bagian tengah setiap baris pada titiknya, seperti label di tengah kotak. Untuk menulis teks miring mengikuti garis, ketik sudut itu pada prompt rotasi.
+
+### Apa perbedaan TEXT dan MTEXT?
+
+TEXT membuat satu objek per baris, masing-masing dipindah, diedit dan dijustifikasi sendiri, dan tidak pernah terlipat. [`MTEXT`](/docs/commands/mtext) membuat satu objek berisi paragraf yang terlipat sesuai lebar kotak, dijustifikasi sebagai satu kesatuan. Keduanya memakai tinggi teks dan gaya teks yang sama.
+
+### Cara mengedit teks di AutoCAD?
+
+Klik ganda teksnya: [`TEXTEDIT`](/docs/commands/textedit) membukanya untuk diketik ulang, lalu meminta teks berikutnya yang akan diedit sampai Anda menekan Esc. Tinggi dan rotasinya adalah baris di palet Properti, dan grip-nya memindahkannya.
+
+## Perintah terkait [#related]
+
+- [Perintah MTEXT di AutoCAD](/docs/commands/mtext)
+- [Perintah TEXTEDIT di AutoCAD](/docs/commands/textedit)
+- [Perintah STYLE di AutoCAD: gaya teks](/docs/commands/style)
+- [Perintah MATCHPROP di AutoCAD](/docs/commands/matchprop)

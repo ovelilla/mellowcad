@@ -1,0 +1,59 @@
+---
+title: "Perintah ATTDISP di AutoCAD"
+metaTitle: "ATTDISP di AutoCAD: menampilkan atribut blok"
+description: "Cara ATTDISP di AutoCAD menampilkan atribut blok: Normal, ON untuk menampilkan juga yang tak terlihat, OFF untuk menyembunyikan semuanya. Coba gratis online."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cara menampilkan atribut yang tidak terlihat di AutoCAD?","answer":"Ketik ATTDISP dan pilih ON: setiap atribut tampil, termasuk yang tak terlihat. Normal menyembunyikannya lagi."},{"question":"Kenapa atribut blok tidak muncul?","answer":"ATTDISP mungkin OFf, yang menyembunyikan setiap atribut, atau Normal dengan atribut yang didefinisikan tak terlihat. Pilih ON untuk melihat semuanya. Referensi yang bloknya tidak memiliki atribut tidak menampilkan apa pun, apa pun pengaturannya."},{"question":"Cara menyembunyikan nilai atribut di AutoCAD?","answer":"Definisikan atribut sebagai tak terlihat: mode Invisible pada ATTDEF, sebelum Anda membuat blok. ATTDISP OFf menyembunyikan setiap atribut sekaligus, di seluruh gambar."}]
+---
+
+ATTDISP menentukan atribut mana yang ditampilkan referensi blok di dalam gambar. Perintah ini menanyakan pengaturannya, dengan menawarkan yang aktif, Normal pada gambar baru; kata lain apa pun menyatakan bahwa kata kunci tidak valid dan bertanya lagi, dan Enter mempertahankannya. Perubahan menggambar ulang seluruh gambar, `Regenerating model.` seperti yang ditulis AutoCAD 2027, dan disimpan bersama gambar sebagai ATTMODE, satu langkah yang dibatalkan `U`. Jika diketik dengan apostrof di dalam perintah, perintah ini juga berjalan di sana.
+
+Perintah ini hanya mengubah apa yang tampil: atribut tak terlihat tetap menyimpan nilainya, dan atribut yang disembunyikan masih bisa diedit dengan [`ATTEDIT`](/docs/commands/attedit) atau [`EATTEDIT`](/docs/commands/eattedit).
+
+- **Perintah:** `ATTDISP`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `ATTDISP` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="attdisp" caption="Dua meja yang nomor komponennya berupa atribut tak terlihat: ATTDISP ON menampilkannya di bawah setiap meja, di samping nomor yang terlihat." />
+
+## Opsi [#options]
+
+### `Normal` (`N`) [#normal]
+
+Menampilkan setiap atribut seperti saat didefinisikan: yang terlihat, bukan yang didefinisikan dengan `Invisible` pada [`ATTDEF`](/docs/commands/attdef).
+
+### `ON` [#on]
+
+Menampilkan setiap atribut, termasuk yang tak terlihat.
+
+### `OFF` (`OF`) [#off]
+
+Menyembunyikan setiap atribut, termasuk yang terlihat.
+
+## Pertanyaan [#questions]
+
+### Cara menampilkan atribut yang tidak terlihat di AutoCAD?
+
+Ketik `ATTDISP` dan pilih `ON`: setiap atribut tampil, termasuk yang tak terlihat. `Normal` menyembunyikannya lagi.
+
+### Kenapa atribut blok tidak muncul?
+
+`ATTDISP` mungkin `OFf`, yang menyembunyikan setiap atribut, atau `Normal` dengan atribut yang didefinisikan tak terlihat. Pilih `ON` untuk melihat semuanya. Referensi yang bloknya tidak memiliki atribut tidak menampilkan apa pun, apa pun pengaturannya.
+
+### Cara menyembunyikan nilai atribut di AutoCAD?
+
+Definisikan atribut sebagai tak terlihat: mode `Invisible` pada [`ATTDEF`](/docs/commands/attdef), sebelum Anda membuat blok. ATTDISP `OFf` menyembunyikan setiap atribut sekaligus, di seluruh gambar.
+
+## Perintah terkait [#related]
+
+- [Perintah ATTDEF di AutoCAD](/docs/commands/attdef)
+- [Perintah ATTEDIT di AutoCAD](/docs/commands/attedit)
+- [Perintah EATTEDIT di AutoCAD](/docs/commands/eattedit)
+- [Perintah BLOCK di AutoCAD](/docs/commands/block)
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attdisp--es-atrvis--pt-br-visatrib--fr-attecran--it-visatt--de-attzeig--ru-атэкр--pl-atrwid--cs-atrdisp--hu-attláth)

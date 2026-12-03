@@ -1,0 +1,43 @@
+---
+title: "Perintah CHAMFEREDGE di AutoCAD"
+metaTitle: "Chamfer tepi solid 3D di AutoCAD: CHAMFEREDGE"
+description: "Cara CHAMFEREDGE di AutoCAD memangkas tepi solid 3D, prompt demi prompt: tepi-tepi satu sisi, Loop, Distance1 dan Distance2. Coba gratis di browser."
+figure: "Sebuah kotak dilihat dari tenggara: CHAMFEREDGE dengan kedua jarak 6 memangkas dua tepi atas di sudut depannya, yang bertemu dalam satu garis."
+sourceHash: "43b1908ad4b3"
+---
+
+CHAMFEREDGE memangkas tepi-tepi solid 3D dengan potongan miring. Perintah ini menyebutkan dua jarak yang aktif, lalu meminta sebuah tepi dan, setelah yang pertama, tepi-tepi lain pada sisi yang sama, sampai Enter: klik mengambil tepi di bawah kursor, titik yang diketik mengambil tepi yang melaluinya. Tepi yang tidak berbagi sisi dengan tepi-tepi pertama menampilkan <Message id="edgesOneFace" />, tepi dari solid lain <Message id="chamferMultipleBodies" />. Saat tepi-tepi diambil, solid digambar seperti hasil akhirnya. Enter lalu meminta Anda menekan Enter lagi untuk menerima, atau mengubah jarak untuk chamfer ini; Enter itu yang membuatnya.
+
+Jarak pertama berjalan sepanjang sisi yang dimiliki bersama oleh tepi-tepi itu; untuk tepi tunggal, sepanjang sisi yang diambil AutoCAD: sisi depan, untuk tepi depan atas sebuah kotak, dan sisi atas, untuk bibir tabung. Tepi lurus di antara dua sisi datar menjadi jalur datar, tepi bundar lubang atau bibir menjadi jalur kerucut, dan chamfer yang bertemu di satu sudut digabung dalam satu garis. Jarak-jarak itu ditawarkan lagi lain kali. Solid mempertahankan layer dan propertinya tetapi kehilangan asal pembuatannya: kotak bukan lagi kotak. Seluruh perintah adalah satu langkah batalkan. 3D di MellowCAD hanya berupa solid, dan masih parsial.
+
+## Options
+
+### Loop
+
+Mengambil setiap tepi yang mengelilingi sebuah sisi: pilih satu tepi, lalu <Keyword id="Accept" /> loop yang ditampilkan, atau <Keyword id="Next" /> untuk loop sisi lain yang juga memiliki tepi itu. <Keyword id="Edge" /> kembali ke tepi tunggal.
+
+### Distance
+
+Meminta jarak pertama, lalu jarak kedua, masing-masing diketik atau sebagai jarak antara dua titik; 0 atau kurang menampilkan <Message id="distanceTooSmall" />. <Keyword id="Expression" /> mengambil jarak sebagai rumus. Di prompt penerimaan, opsi ini meminta jarak permukaan dasar dan jarak permukaan lainnya, hanya untuk chamfer ini.
+
+## Missing
+
+Sudut tempat tiga tepi yang di-chamfer bertemu. Tepi lurus di samping sisi lengkung, tepi bundar yang tidak sesumbu dengan tabungnya, dan tepi mana pun dari bola, torus, ekstrusi atau solid hasil revolve: di sini semuanya gagal dengan galat pemodelan. Dua grip panah yang ditampilkan AutoCAD di prompt penerimaan, satu untuk setiap jarak. <Command id="CHAMFER" /> yang memilih tepi solid, yang juga diizinkan AutoCAD. Chamfer yang digambar sebagai mesh saat Anda memilih, dan permukaan.
+
+## Questions
+
+### Cara chamfer tepi solid 3D di AutoCAD?
+
+Jalankan CHAMFEREDGE, pilih <Keyword id="Distance" /> dan berikan kedua jarak, pilih tepi-tepi satu sisi, lalu tekan Enter dua kali: sekali untuk mengakhiri pemilihan, sekali untuk menerima. `6` dan `6` pada sesi ini memangkas dua tepi atas sebuah kotak.
+
+### Kenapa CHAMFEREDGE mengatakan tepi harus berada pada satu sisi?
+
+Tepi-tepi dalam satu chamfer berbagi satu sisi: jarak pertama berjalan sepanjang sisi itu. Chamfer tepi-tepi sisi lain dalam jalannya perintah yang kedua.
+
+### Kenapa CHAMFER tidak bisa dipakai pada solid 3D?
+
+<Command id="CHAMFER" /> di AutoCAD juga memangkas tepi solid, tetapi di MellowCAD belum: gunakan CHAMFEREDGE, dan <Command id="FILLETEDGE" /> untuk membulatkan tepi.
+
+### Cara chamfer tepi lubang?
+
+Pilih tepi bundarnya di tempat bertemu dengan sisi datar: chamfer-nya berupa jalur kerucut yang mengelilingi lubang.

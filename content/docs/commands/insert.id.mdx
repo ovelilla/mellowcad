@@ -1,0 +1,68 @@
+---
+title: "Perintah INSERT di AutoCAD"
+metaTitle: "Cara insert blok di AutoCAD: perintah INSERT (I)"
+description: "Cara kerja INSERT (I) di AutoCAD untuk menyisipkan blok: palet Blok, atau -INSERT di baris perintah dengan skala, rotasi dan atribut. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah INSERT di AutoCAD?","answer":"I, lalu Enter atau Space: membuka palet Blok, seperti di AutoCAD 2027. -I adalah -INSERT, yang bertanya di baris perintah. _INSERT bisa dipakai di AutoCAD bahasa apa pun."},{"question":"Cara insert blok lewat baris perintah?","answer":"Ketik -I dan nama bloknya, lalu klik titik sisip dan jawab skala dan rotasinya; Enter mempertahankan setiap nilai default. ? pada nama menampilkan daftar blok yang ada."},{"question":"Cara insert blok dengan skala berbeda di AutoCAD?","answer":"Ketik faktor skala X setelah titik sisip, dan tekan Enter pada faktor Y agar keduanya sama; atau pilih Scale sebelum titik dan ketik satu faktor untuk keduanya. Faktor negatif mencerminkan blok. Dari palet Blok, ketik di X dan Y pada Opsi, atau centang Skala agar ditanyakan setelah titik."},{"question":"Cara insert blok dari gambar lain?","answer":"Tidak dari file-nya: INSERT hanya menempatkan blok yang didefinisikan di dalam gambar. Sebagai gantinya, salin referensinya (Ctrl+C), buka gambar tujuan dan tempelkan (Ctrl+V): bloknya ikut terbawa, kecuali gambar itu sudah memiliki blok dengan nama yang sama, yang definisinya dipertahankan."}]
+---
+
+INSERT menempatkan blok yang didefinisikan di dalam gambar sebagai referensi: satu salinan lagi, dengan titik, skala dan rotasinya sendiri, digambar dari satu definisi yang dibuat oleh [`BLOCK`](/docs/commands/block). Seperti INSERT di AutoCAD 2027, perintah ini membuka palet Blok, yang menampilkan blok-blok di gambar; klik salah satunya dan baris perintah meminta titik sisipnya, dengan blok mengikuti kursor; skala dan rotasinya ada di Opsi palet, yang juga dapat membuat keduanya ditanyakan. Palet tetap terbuka, jadi menyisipkan blok demi blok cukup dengan satu klik untuk masing-masing.
+
+`-INSERT` menanyakan semuanya di baris perintah: nama blok (Enter mengambil yang ditawarkan: blok terakhir yang disisipkan, atau jika tidak ada, yang terakhir didefinisikan), titik sisip, lalu faktor skala X, faktor skala Y (Enter mengambil nilai X) dan sudut rotasi. Faktor negatif mencerminkan blok, dan faktor yang tidak sama meregangkannya: lingkaran di dalamnya digambar sebagai elips. Blok dengan atribut kemudian menanyakan setiap nilai dengan prompt-nya, menawarkan nilai default-nya. Objek blok yang berada di layer 0 mengikuti layer referensi, yang lain tetap di layernya sendiri. Setiap penyisipan adalah satu langkah yang dibatalkan oleh Undo.
+
+- **Perintah:** `INSERT`
+- **Singkatan:** `I`
+- **Panel:** [Organisasi](/docs/commands#organize)
+- **Coba:** [Buka editor](/id/draw), ketik `I` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="insert" caption="Sebuah kursi dijadikan blok, lalu disisipkan dua kali di meja: diputar 180 setelah titiknya, lalu 90 dengan Rotate sebelum titiknya." />
+
+## Opsi [#options]
+
+### `?` [#list]
+
+Pada nama blok: menampilkan daftar blok di dalam gambar, seperti [`BLOCK`](/docs/commands/block), lalu selesai.
+
+### `Scale` (`S`) [#scale]
+
+Pada titik sisip: menanyakan satu faktor untuk kedua sumbu, lalu menanyakan titiknya lagi, dengan blok mengikuti kursor pada ukuran itu. Setelah titik, faktor X dan Y tidak ditanyakan.
+
+### `Rotate` (`R`) [#rotate]
+
+Pada titik sisip: menanyakan sudutnya, diketik atau di antara dua titik, lalu menanyakan titiknya lagi, dengan blok mengikuti kursor dalam keadaan terputar. Setelah titik, rotasi tidak ditanyakan.
+
+## Yang belum bisa dilakukan [#missing]
+
+Menyisipkan file gambar lain: hanya blok yang didefinisikan di dalam gambar yang dapat disisipkan, dan nama yang tidak ada di gambar ditolak. Pada titik sisip, Basepoint, X, Y, Z, Explode dan Repeat; pada skala X, Corner dan XYZ, serta titik yang diklik sebagai sudut seberang. Dengan faktor X dan Y yang tidak sama, teks atau atribut digambar dengan ukuran X alih-alih diregangkan, dan busur polyline tetap busur; X negatif tidak menulis teks secara terbalik. ATTDIA 1, kotak dialog Edit Attributes saat penyisipan, dan ATTREQ 0. Annotative, Block Unit dan Unit factor di palet Properti. ByBlock: objek di dalam blok tidak dapat mengambil warna, jenis garis atau tebal garis milik referensinya, seperti objek yang digambar ByBlock di AutoCAD.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#insert--i--insert---i--es-insert--in--insert---in--pt-br-inserir--i--inserirurl--inserird--inserir---i--fr-inserer--i--inserurl--inserer---i--it-inser--in--inserurl--inser---in--de-einfüge--ein--urleinfügen--einfüge---e--ru-вставить--в--урлвставь--диалвст--вставить---в--pl-wstaw--w--wstawurl--odwstaw--wstaw---w--cs-vlož--vl--vložurl--vlož---vl--hu-beill--be--urlbeill--beill---be)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah INSERT di AutoCAD?
+
+`I`, lalu Enter atau Space: membuka palet Blok, seperti di AutoCAD 2027. `-I` adalah `-INSERT`, yang bertanya di baris perintah. `_INSERT` bisa dipakai di AutoCAD bahasa apa pun.
+
+### Cara insert blok lewat baris perintah?
+
+Ketik `-I` dan nama bloknya, lalu klik titik sisip dan jawab skala dan rotasinya; Enter mempertahankan setiap nilai default. `?` pada nama menampilkan daftar blok yang ada.
+
+### Cara insert blok dengan skala berbeda di AutoCAD?
+
+Ketik faktor skala X setelah titik sisip, dan tekan Enter pada faktor Y agar keduanya sama; atau pilih `Scale` sebelum titik dan ketik satu faktor untuk keduanya. Faktor negatif mencerminkan blok. Dari palet Blok, ketik di X dan Y pada Opsi, atau centang Skala agar ditanyakan setelah titik.
+
+### Cara insert blok dari gambar lain?
+
+Tidak dari file-nya: INSERT hanya menempatkan blok yang didefinisikan di dalam gambar. Sebagai gantinya, salin referensinya (Ctrl+C), buka gambar tujuan dan tempelkan (Ctrl+V): bloknya ikut terbawa, kecuali gambar itu sudah memiliki blok dengan nama yang sama, yang definisinya dipertahankan.
+
+## Perintah terkait [#related]
+
+- [Perintah BLOCK di AutoCAD](/docs/commands/block)
+- [BLOCKSPALETTE](/docs/commands#blockspalette): Tampilkan palet blok
+- [Perintah ATTEDIT di AutoCAD](/docs/commands/attedit)
+- [Perintah EXPLODE di AutoCAD](/docs/commands/explode)

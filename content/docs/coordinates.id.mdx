@@ -1,0 +1,44 @@
+---
+title: Koordinat AutoCAD
+metaTitle: "Koordinat AutoCAD: absolut, relatif, polar"
+description: "Cara mengetik titik di AutoCAD: koordinat absolut, relatif dan polar, garis dengan panjang dan sudut tertentu, dan pelacakan polar. Latihan gratis online."
+type: howTo
+sourceHash: "357757f5ae4d"
+---
+
+Setiap titik yang diminta sebuah perintah dapat dipilih di atas gambar atau diketik. Saat diketik, titik adalah dua angka, X dan Y, dipisahkan koma, dan dari mana keduanya diukur bergantung pada cara Anda menuliskannya: dari titik asal, dari titik terakhir, atau sebagai panjang dan sudut dari titik itu. MellowCAD membacanya seperti AutoCAD dengan input dinamis aktif, pengaturan default-nya. Setiap bagian menggambar satu bentuk dan menampilkan riwayat perintahnya.
+
+## Koordinat absolut [#absolute]
+
+Diukur dari titik asal, `0,0`. Titik pertama yang diminta sebuah perintah dibaca dengan cara ini: `20,10` berarti 20 sepanjang X dan 10 sepanjang Y. Setelah itu, input dinamis membaca titik yang diketik dari titik terakhir, sehingga titik yang diukur dari titik asal diawali `#`: `#120,10`.
+
+<Session name="coordinatesAbsolute" caption="Sebuah segitiga, setiap sudutnya diukur dari titik asal." />
+
+## Koordinat relatif [#relative]
+
+Diukur dari titik terakhir: seberapa jauh bergerak sepanjang X, lalu sepanjang Y. Setelah titik pertama sebuah perintah, itulah arti titik yang diketik, dan riwayat perintah menuliskannya dengan `@` di depannya, seperti baris perintah membacanya: `100,0` berarti 100 ke kanan dari titik terakhir, `-50,70` berarti 50 ke belakang dan 70 ke atas. Jika Anda sendiri mengetik `@`, titik itu relatif di mana pun Anda mengetiknya.
+
+<Session name="coordinatesRelative" caption="Segitiga yang sama, setiap sudutnya diukur dari sudut sebelumnya." />
+
+## Koordinat polar [#polar]
+
+Panjang dan sudut, diukur dari titik terakhir: `100<0` bergerak 100 sepanjang X, `60<120` bergerak 60 pada sudut 120°. Sudut diukur dari sumbu X, berlawanan arah jarum jam: 90° ke atas, 180° ke kiri dan 270°, atau -90°, ke bawah. Riwayat perintah juga menuliskannya dengan `@`.
+
+<Session name="coordinatesPolar" caption="Tiga sisi, masing-masing panjang dan sudut dari ujung sisi sebelumnya." />
+
+## Garis dengan sudut tertentu [#angle]
+
+Untuk menggambar garis dengan panjang dan sudut tertentu, ketik ujungnya sebagai koordinat polar, `100<30`. Atau kunci sudutnya lebih dulu: ketik `<30` lalu Enter, dan titik berikutnya tetap berada pada arah itu, di sisi kursor; lalu ketik panjangnya, `100`.
+
+<Session name="coordinatesAngle" caption="Garis yang dikunci pada 30°, lalu diberi panjang 100." />
+
+## Pelacakan polar [#tracking]
+
+Dengan pelacakan polar aktif, `F10` atau tombolnya di bilah status, kursor menampilkan lintasan pelacakan di setiap kelipatan sudutnya, yang diatur dari menu tombol tersebut, dan panjang yang diketik mengikuti lintasan itu. Keterangan alat menunjukkan seberapa jauh dan pada sudut berapa kursor berada.
+
+<Session name="coordinatesTracking" caption="Pelacakan polar pada 30°: lintasan pelacakannya, serta jarak dan sudut di kursor." />
+
+## Selanjutnya [#next]
+
+- [Latihan](/docs/exercises) yang diketik dari awal sampai akhir: [braket L](/docs/exercises/l-bracket) dengan koordinat relatif, [sebidang tanah](/docs/exercises/plot-of-land) dengan koordinat polar dan [balok isometrik](/docs/exercises/isometric-block) mengikuti sudut-sudut isometrik.
+- Halaman perintah <Command id="LINE" />, dan [Memulai](/docs/getting-started) untuk langkah pertama di baris perintah.

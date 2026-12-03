@@ -1,0 +1,70 @@
+---
+title: "Perintah DIMDIAMETER di AutoCAD"
+metaTitle: "Dimensi diameter di AutoCAD: DIMDIAMETER (DDI)"
+description: "Cara DIMDIAMETER (DDI) memberi dimensi lingkaran atau busur, prompt demi prompt: pilih objeknya, lalu letakkan di dalam atau di luar. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah DIMDIAMETER di AutoCAD?","answer":"DDI, atau DIMDIA, lalu Enter atau Space. Nama lengkapnya juga bisa, dan _DIMDIAMETER di AutoCAD bahasa apa pun."},{"question":"Cara memberi dimensi lubang kecil?","answer":"Letakkan teks di luar lingkaran: garis ukur lalu melintasi lubang dengan anak panah di setiap sisi, dan teksnya berada di luar lubang. Di dalam, teks memerlukan ruang di dalam lingkaran."},{"question":"Apakah DIMDIAMETER bisa untuk busur?","answer":"Bisa: busur atau segmen busur polyline, seperti lingkaran, dan hasilnya adalah diameter lingkaran busur itu. Objek lain memunculkan “Object selected is not a circle or arc.” dan pertanyaannya diulang."},{"question":"Cara menambahkan THRU atau catatan pada dimensi diameter?","answer":"Pilih Text sebelum meletakkannya dan ketik “<> THRU”: <> adalah hasil ukur beserta tandanya. Setelah diletakkan, Teks pengganti di palet Properti mengubahnya."}]
+---
+
+DIMDIAMETER memberi dimensi diameter lingkaran, busur, atau segmen busur polyline, dengan prompt yang sama seperti [`DIMRADIUS`](/docs/commands/dimradius): pilih kurvanya, dan baris perintah langsung menyebutkan hasil ukurnya; lalu letakkan dimensinya, dan perintah selesai. Teksnya adalah diameter yang didahului tanda diameter. Jika diletakkan di dalam lingkaran, satu garis membentang dari teks ke anak panah di tepi lingkaran; jika di luar, garis melintasi lingkaran dari tepi ke tepi, dengan anak panah di ujung jauh yang menunjuk ke dalam dari garis pendek, seperti yang digambar ISO-25.
+
+- **Perintah:** `DIMDIAMETER`
+- **Singkatan:** `DIMDIA`, `DDI`
+- **Panel:** [Anotasi](/docs/commands#annotate)
+- **Coba:** [Buka editor](/id/draw), ketik `DDI` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="dimdiameter" caption="Lingkaran besar diberi dimensi di dalam dan lingkaran kecil di luar: setiap lingkaran dipilih, lalu teksnya diletakkan." />
+
+## Opsi [#options]
+
+### `Text` (`T`) [#text]
+
+Meminta teks yang ditulis sebagai pengganti hasil ukur, yang ditawarkan sebagai default: Enter mempertahankan hasil ukur. Dalam teks yang Anda ketik, `<>` mewakili hasil ukur beserta tandanya, sehingga `<> THRU` menuliskan diameter diikuti THRU.
+
+### `Angle` (`A`) [#angle]
+
+Meminta sudut teks, yang kemudian digambar pada sudut itu, dengan bagian tengahnya pada garis, dan garis berhenti di teks. 0 mengembalikannya sepanjang garis.
+
+## Yang belum bisa dilakukan [#missing]
+
+Mtext: teks dimensi hanya satu baris, diatur dengan `Text` di baris perintah, tidak pernah di editor teks. Tandanya digambar Ø, sedangkan AutoCAD menulis ∅: font gambar tidak memiliki ∅. Pada busur, anak panah tetap di antara ujung-ujungnya, sedangkan AutoCAD menggambar garis bantu busur. Seperti pada [`DIMRADIUS`](/docs/commands/dimradius), kurva di dalam referensi blok tidak dapat dipilih, garis sumbu dari gaya dimensi tidak digambar, dan pengaturan gaya untuk teks di luar kurva tidak tersedia. Dimensi tidak asosiatif: dimensi tidak mengikuti kurva yang diukurnya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimdiameter--dimdia--ddi--es-acodiametro--acodia--pt-br-cotadiametro--cdi--dimdia--fr-cotdia--cm--it-dimdiametro--ddi--de-bemdurchm--bmd--ru-рзмдиаметр--рди--pl-wymśrednica--wd--wymd--cs-kótyprům--kpr--kotypr--hu-méretátmérő--mat--matm)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah DIMDIAMETER di AutoCAD?
+
+`DDI`, atau `DIMDIA`, lalu Enter atau Space. Nama lengkapnya juga bisa, dan `_DIMDIAMETER` di AutoCAD bahasa apa pun.
+
+### Cara memberi dimensi lubang kecil?
+
+Letakkan teks di luar lingkaran: garis ukur lalu melintasi lubang dengan anak panah di setiap sisi, dan teksnya berada di luar lubang. Di dalam, teks memerlukan ruang di dalam lingkaran.
+
+### Apakah DIMDIAMETER bisa untuk busur?
+
+Bisa: busur atau segmen busur polyline, seperti lingkaran, dan hasilnya adalah diameter lingkaran busur itu. Objek lain memunculkan `Object selected is not a circle or arc.` dan pertanyaannya diulang.
+
+### Cara menambahkan THRU atau catatan pada dimensi diameter?
+
+Pilih `Text` sebelum meletakkannya dan ketik `<> THRU`: `<>` adalah hasil ukur beserta tandanya. Setelah diletakkan, Teks pengganti di palet Properti mengubahnya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 2D: paking](/docs/exercises/gasket)
+- [Latihan AutoCAD 2D: braket L](/docs/exercises/l-bracket)
+- [Latihan AutoCAD 2D: flensa](/docs/exercises/flange)
+- [Latihan AutoCAD 2D: meja bundar dan kursi](/docs/exercises/round-table)
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link)
+
+## Perintah terkait [#related]
+
+- [Perintah DIMRADIUS di AutoCAD](/docs/commands/dimradius)
+- [Dimensi di AutoCAD: perintah DIMLINEAR](/docs/commands/dimlinear)
+- [Perintah DIMANGULAR di AutoCAD](/docs/commands/dimangular)
+- [Perintah DIMSTYLE di AutoCAD](/docs/commands/dimstyle)

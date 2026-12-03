@@ -1,0 +1,90 @@
+---
+title: "Perintah SPLINEDIT di AutoCAD"
+metaTitle: "Perintah SPLINEDIT (SPE) di AutoCAD: edit spline"
+description: "Perintah SPLINEDIT (SPE) digunakan untuk mengedit spline: Close, Join, Fit data, Edit vertex, ubah ke Polyline dan Reverse. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah SPLINEDIT di AutoCAD?","answer":"SPE, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _SPLINEDIT di AutoCAD bahasa apa pun. Klik ganda pada spline juga menjalankannya."},{"question":"Cara mengubah spline menjadi polyline di AutoCAD?","answer":"Jalankan SPLINEDIT, klik spline-nya dan pilih Polyline; presisi 10 menghasilkan polyline yang halus. PEDIT pada spline juga menawarkan untuk mengubahnya."},{"question":"Cara menambah atau memindahkan titik pada spline?","answer":"Pilih Fit untuk mengedit titik-titik yang dilewatinya, lalu Add atau Move. Pilih Edit untuk mengedit verteks kontrol yang membingkainya."},{"question":"Cara menutup spline di AutoCAD?","answer":"Pilih Close: spline tertutup dengan halus, tanpa sudut di tempat ia bertemu dirinya sendiri. Open membukanya lagi."},{"question":"Cara menyambung dua spline?","answer":"Pilih Join dan pilih spline yang ujungnya bertemu dengan ujung spline ini, atau gunakan JOIN."}]
+---
+
+Perintah SPLINEDIT mengedit spline. Klik satu spline pada `Select spline:`, atau pilih sebelum perintah; klik ganda pada spline juga menjalankan SPLINEDIT padanya. Objek lain menampilkan `Object selected is not a spline.` dan meminta lagi; polyline yang di-fit oleh opsi Spline dari PEDIT diubah menjadi spline dengan kurva yang sama, tanpa pesan. Lalu perintah ini meminta opsi berulang kali, masing-masing diterapkan seketika, sampai `EXit` atau Enter. Spline menampilkan grip titik fit-nya, dan selama Anda mengedit verteksnya, verteks kontrol dan bingkainya. Seluruh pengeditan adalah satu langkah yang dibatalkan oleh `U`. `'ZOOM` yang diketik berfungsi di setiap prompt-nya.
+
+- **Perintah:** `SPLINEDIT`
+- **Singkatan:** `SPE`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `SPE` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="splinedit" caption="Spline melalui lima titik fit, ditutup oleh SPLINEDIT: satu lingkaran halus yang melewati semuanya." />
+
+## Opsi [#options]
+
+### `Close` (`C`) [#close]
+
+Menutup spline dengan halus: spline fit melalui titik fit-nya, spline CV pada verteksnya. Pada spline tertutup opsinya menjadi `Open`, dan Join tidak ditawarkan.
+
+### `Join` (`J`) [#join]
+
+Menyambungkan kurva terbuka yang bertemu dengan ujung-ujungnya, menurut aturan JOIN untuk spline, dan menyebutkan berapa yang disambungkan.
+
+### `Fit data` (`F`) [#fit-data]
+
+Mengedit titik-titik yang dilewati spline. Spline CV, yang tidak memilikinya, terlebih dahulu diberi titik fit pada kurvanya. Opsinya: `Add` memilih satu titik fit dan menambahkan titik baru sesudahnya, berulang kali (pada titik pertama spline terbuka, `After` atau `Before`); `Delete` menghapus titik fit, sampai tersisa dua, tiga pada spline tertutup (`Cannot delete beyond this.`); `Move` menelusuri titik fit dengan `Next` dan `Previous`, atau `Select`, dan memindahkan titik yang aktif ke titik yang Anda berikan; `Purge` membuang data fit, sehingga tersisa spline CV; `Tangents` menetapkan arah awal dan akhir, atau `System`; `Close` dan `EXit` seperti pada prompt pertama. Klik yang bukan pada titik fit menampilkan `Not a fit point.`.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+Mengedit verteks kontrol; spline fit kehilangan data fit-nya pada pengeditan pertama. `Add` meletakkan verteks pada titik yang Anda klik di spline; `Delete` menghapus satu verteks, sampai tersisa dua, tiga pada spline tertutup; `Elevate` menaikkan orde, sampai 26, tidak pernah menurunkannya; `Move` memindahkan verteks, menelusurinya seperti Move pada Fit data; `Weight` menetapkan bobot verteks, setelah `Spline is not rational. Will make it so.`, sehingga kurva tertarik lebih dekat atau lebih jauh darinya. Klik yang bukan pada verteks menampilkan `Not a control vertex.`.
+
+### `convert to Polyline` (`P`) [#convert-to-polyline]
+
+Meminta presisi dari 0 sampai 99, default 10, dan mengganti spline dengan polyline dari segmen-segmen lurus, makin banyak makin tinggi presisinya; polyline 3D jika spline tidak terletak datar, sejajar bidang XY. Opsi ini mengakhiri perintah. Presisi dipertahankan selama sesi, dan konversi PEDIT juga memakainya.
+
+### `Reverse` (`RE`) [#reverse]
+
+Membalik spline, titik pertamanya menjadi yang terakhir: `Spline has been reversed.`.
+
+### `Undo` (`U`) [#undo]
+
+Membatalkan opsi terakhir, seluruh Fit data atau Edit vertex sekaligus. Jika tidak ada lagi: `Command has been completely undone.`.
+
+### `eXit` (`EX`) [#exit]
+
+Mengakhiri perintah, seperti Enter.
+
+## Yang belum bisa dilakukan [#missing]
+
+Kink, yang membuat sudut tajam pada titik fit atau verteks; toLerance, yang menyesuaikan ulang spline dalam suatu toleransi; Tangents pada spline tertutup. convert to Polyline membuat verteks jauh lebih banyak dari spline fit daripada AutoCAD, tidak pernah busur, dan selalu mengganti spline. Group pada `Select spline:`. Tanda `+` yang digambar AutoCAD pada titik aktif saat Anda menelusuri titik-titiknya.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#splinedit--spe--es-editspline--spe--pt-br-editarspline--espl--fr-editspline--esi--it-editspline--esi--de-splineedit--sie--ru-редсплайн--рсп--pl-edsplajn--spe--cs-splinedit--spe--hu-splinedit--spe)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah SPLINEDIT di AutoCAD?
+
+`SPE`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_SPLINEDIT` di AutoCAD bahasa apa pun. Klik ganda pada spline juga menjalankannya.
+
+### Cara mengubah spline menjadi polyline di AutoCAD?
+
+Jalankan SPLINEDIT, klik spline-nya dan pilih `Polyline`; presisi 10 menghasilkan polyline yang halus. [`PEDIT`](/docs/commands/pedit) pada spline juga menawarkan untuk mengubahnya.
+
+### Cara menambah atau memindahkan titik pada spline?
+
+Pilih `Fit` untuk mengedit titik-titik yang dilewatinya, lalu `Add` atau `Move`. Pilih `Edit` untuk mengedit verteks kontrol yang membingkainya.
+
+### Cara menutup spline di AutoCAD?
+
+Pilih `Close`: spline tertutup dengan halus, tanpa sudut di tempat ia bertemu dirinya sendiri. `Open` membukanya lagi.
+
+### Cara menyambung dua spline?
+
+Pilih `Join` dan pilih spline yang ujungnya bertemu dengan ujung spline ini, atau gunakan [`JOIN`](/docs/commands/join).
+
+## Perintah terkait [#related]
+
+- [Perintah SPLINE di AutoCAD](/docs/commands/spline)
+- [Perintah PEDIT di AutoCAD](/docs/commands/pedit)
+- [Perintah JOIN di AutoCAD](/docs/commands/join)
+- [Perintah LIST di AutoCAD](/docs/commands/list)

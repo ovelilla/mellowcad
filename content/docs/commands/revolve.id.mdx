@@ -1,0 +1,92 @@
+---
+title: "Perintah REVOLVE di AutoCAD"
+metaTitle: "Cara REVOLVE di AutoCAD (REV): sumbu dan opsi"
+description: "Perintah REVOLVE (REV) memutar profil 2D mengelilingi sumbu menjadi solid 3D, prompt demi prompt: sumbu, Object, X, Y, Z. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah REVOLVE di AutoCAD?","answer":"REV, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _REVOLVE di AutoCAD bahasa apa pun."},{"question":"Cara revolve profil mengelilingi sumbu di AutoCAD?","answer":"Gambar setengah penampangnya sebagai satu objek tertutup di samping garis sumbu, polyline tertutup atau region. Jalankan REVOLVE, pilih profilnya dan tekan Enter; tekan Enter lagi untuk Object dan klik garis sumbunya, atau berikan kedua ujungnya; lalu Enter untuk satu putaran penuh."},{"question":"Kenapa REVOLVE tidak bisa digunakan?","answer":"Paling sering sumbunya memotong profil: REVOLVE menampilkan “The object should be on one side of the axis.” dan berakhir. Pindahkan sumbu ke tepi profil atau lebih jauh; tepi yang terletak pada sumbu diperbolehkan. Sumbu yang tegak lurus terhadap bidang profil mendapat “Axis of revolution is perpendicular to plane of revolve curve.”, dan profil terbuka ditolak, karena MellowCAD belum punya permukaan."},{"question":"Cara revolve hanya sebagian putaran?","answer":"Ketik sudutnya, 90 atau 270, pada prompt sudut. STart memulai putaran lebih jauh, dan Reverse memutarnya ke arah sebaliknya."}]
+---
+
+Perintah REVOLVE memutar profil 2D tertutup mengelilingi sumbu menjadi solid 3D: persegi panjang dengan satu sisi pada sumbu menghasilkan silinder, lingkaran di sampingnya menghasilkan cincin. Pilih profilnya — lingkaran, elips, polyline atau spline tertutup, region — dan tekan Enter; berikan sumbunya dengan dua titik atau dengan salah satu opsinya, lalu sudutnya, dengan Enter untuk satu putaran penuh. Setiap profil menjadi solid di layer aktif dan dihapus, sesuai default DELOBJ. Seluruh perintah adalah satu langkah yang dibatalkan oleh Undo.
+
+Sumbu terletak pada bidang profil, dengan seluruh profil berada di satu sisinya, atau perintah berakhir dengan `The object should be on one side of the axis.` sebelum sudut ditanyakan. Sudut berputar menurut aturan tangan kanan terhadap sumbu, dari titik pertamanya ke titik keduanya; sudut negatif berputar ke arah sebaliknya. 3D di MellowCAD hanya berupa solid, dan masih parsial: profil terbuka, yang diubah AutoCAD menjadi permukaan, ditolak.
+
+- **Perintah:** `REVOLVE`
+- **Singkatan:** `REV`
+- **Panel:** [Gambar](/docs/commands#draw)
+- **Coba:** [Buka editor](/id/draw), ketik `REV` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="revolve" caption="Profil bertepi diputar satu putaran penuh mengelilingi sumbu Y: sebuah gulungan, dilihat dari tenggara dengan gaya visual Hidden." />
+
+## Opsi [#options]
+
+### `MOde` (`MO`) [#mode]
+
+Menanyakan `SOlid` atau `SUrface`, seperti [`EXTRUDE`](/docs/commands/extrude): karena belum ada objek permukaan, hanya `SOlid`, default-nya, yang diterima.
+
+### `Object` (`O`) [#object]
+
+Default prompt sumbu, sehingga Enter memilihnya: klik garis, polyline, busur atau spline, dan sumbu membentang lurus di antara kedua ujungnya, dari ujung yang lebih dekat dengan klik Anda. Objek tertutup tidak punya ujung: `Cannot get axis direction from a closed curve or edge.`, dan perintah berakhir.
+
+### `X` [#x]
+
+Sumbu X UCS, melalui titik asalnya.
+
+### `Y` [#y]
+
+Sumbu Y UCS, melalui titik asalnya: profil yang digambar di sebelah kanannya, seperti pada sesi, berubah menjadi benda yang membujur searah Y.
+
+### `Z` [#z]
+
+Sumbu Z UCS, melalui titik asalnya. Profil pada bidang XY UCS tegak lurus terhadapnya, sehingga REVOLVE menjawab `Axis of revolution is perpendicular to plane of revolve curve.` dan berakhir: Z untuk profil yang berdiri tegak.
+
+### `STart angle` (`ST`) [#start]
+
+Pada prompt sudut: sudut awal, default-nya selalu 0. Profil diputar ke sana terlebih dahulu, lalu sudut ditanyakan lagi.
+
+### `Reverse` (`R`) [#reverse]
+
+Membalik arah sumbu, sehingga sudut berputar ke arah sebaliknya, lalu menanyakan sudut lagi.
+
+### `EXpression` (`EX`) [#expression]
+
+Sudut sebagai ekspresi aritmetika, seperti pada [`EXTRUDE`](/docs/commands/extrude).
+
+## Yang belum bisa dilakukan [#missing]
+
+Sumbu di luar bidang profil, yang membuat AutoCAD memutar profil menjadi permukaan: di sini REVOLVE menampilkan `Unable to revolve the selected object.` dan berakhir. Busur elips atau tepi solid sebagai sumbu Object. Mode SUrface dan profil terbuka, karena belum ada objek permukaan. Pratinjau yang berputar mengikuti kursor: saat Anda memberikan sudut, yang ditampilkan adalah satu putaran penuh. [`EXPLODE`](/docs/commands/explode) pada solid hasil revolve, yang diubah AutoCAD menjadi permukaan dan region. Grip-nya, dan sudutnya yang diedit di palet Properti.
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#revolve--rev--es-revolucion--rv--pt-br-revolucao--rev--fr-revolution--rev--it-rivoluzione--riv--de-rotation--rot--ru-вращать--вщ--pl-przekręć--przk--cs-orotuj--ort--hu-megforgat--mfr)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah REVOLVE di AutoCAD?
+
+`REV`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_REVOLVE` di AutoCAD bahasa apa pun.
+
+### Cara revolve profil mengelilingi sumbu di AutoCAD?
+
+Gambar setengah penampangnya sebagai satu objek tertutup di samping garis sumbu, polyline tertutup atau region. Jalankan REVOLVE, pilih profilnya dan tekan Enter; tekan Enter lagi untuk `Object` dan klik garis sumbunya, atau berikan kedua ujungnya; lalu Enter untuk satu putaran penuh.
+
+### Kenapa REVOLVE tidak bisa digunakan?
+
+Paling sering sumbunya memotong profil: REVOLVE menampilkan `The object should be on one side of the axis.` dan berakhir. Pindahkan sumbu ke tepi profil atau lebih jauh; tepi yang terletak pada sumbu diperbolehkan. Sumbu yang tegak lurus terhadap bidang profil mendapat `Axis of revolution is perpendicular to plane of revolve curve.`, dan profil terbuka ditolak, karena MellowCAD belum punya permukaan.
+
+### Cara revolve hanya sebagian putaran?
+
+Ketik sudutnya, 90 atau 270, pada prompt sudut. `STart` memulai putaran lebih jauh, dan `Reverse` memutarnya ke arah sebaliknya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 3D: puli](/docs/exercises/pulley)
+
+## Perintah terkait [#related]
+
+- [Perintah EXTRUDE di AutoCAD](/docs/commands/extrude)
+- [Perintah PRESSPULL di AutoCAD](/docs/commands/presspull)
+- [Perintah REGION di AutoCAD](/docs/commands/region)
+- [Perintah UNION di AutoCAD](/docs/commands/union)

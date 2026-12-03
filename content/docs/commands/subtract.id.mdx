@@ -1,0 +1,64 @@
+---
+title: "Perintah SUBTRACT di AutoCAD"
+metaTitle: "Perintah SUBTRACT (SU) di AutoCAD: cara pakai"
+description: "Perintah SUBTRACT (SU) mengurangkan solid atau region: yang dipertahankan, Enter, lalu yang dikurangkan, termasuk lubang dan luas. Coba gratis di browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Apa singkatan perintah SUBTRACT di AutoCAD?","answer":"SU, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan _SUBTRACT di AutoCAD bahasa apa pun."},{"question":"Cara mengurangkan satu solid dari solid lain di AutoCAD?","answer":"Gambar solid yang akan dikurangkan di tempat ia bertumpukan dengan solid lain: tabung yang menembus kotak, untuk membuat lubang. Jalankan SUBTRACT, klik kotak dan tekan Enter, lalu klik tabung dan tekan Enter: kotak tinggal dengan lubang dan tabung hilang. Urutannya penting, karena yang Anda klik pertama adalah yang tersisa."},{"question":"Kenapa SUBTRACT tidak bisa?","answer":"Sering karena urutannya: yang dipertahankan masuk pilihan pertama, yang dikurangkan masuk pilihan kedua. Jika pilihan pertama tidak berisi solid atau region, atau pilihan kedua tidak berisi satu pun yang belum ada di pilihan pertama, perintah menampilkan “No solids, surfaces, or regions selected.” dan berakhir; jika tidak ada objek pilihan kedua yang dapat dikurangkan dari pilihan pertama, misalnya solid dari region atau region pada bidang lain, perintah menampilkan “At least two solids, surfaces, or coplanar regions must be selected.” dan tidak mengubah apa pun. Garis dan polyline harus dijadikan region terlebih dahulu. Jika muncul pesan bahwa satu operasi boolean gagal, solid-solid itu bertemu dengan cara yang belum dapat dihitung MellowCAD, dan dibiarkan seperti semula."},{"question":"Cara mengurangkan luas di AutoCAD?","answer":"Untuk memotong satu bentuk 2D dari bentuk lain, jadikan keduanya region dengan REGION lalu SUBTRACT bentuk dalam dari bentuk luar: persegi yang dikurangi lingkaran menjadi satu region berlubang. Untuk mengukur luas tanpa mengubah gambar, AREA mengurangkan ruang dari total berjalannya dengan Subtract."},{"question":"Apakah bisa SUBTRACT tanpa menghapus objeknya?","answer":"SUBTRACT menghapus apa yang dikurangkan, seperti di AutoCAD. Untuk mempertahankannya, salin dulu di tempat yang sama: COPY, objeknya dan Enter, titik dasar 0,0, lalu Enter lagi untuk menyalinnya sejauh 0,0, tepat di atas dirinya sendiri. SUBTRACT lalu memakai salah satu dari keduanya."}]
+---
+
+Perintah SUBTRACT mengurangkan solid 3D dari solid lain, atau region dari region pada bidang yang sama: tabung yang dikurangkan dari kotak meninggalkan lubang tembus, lingkaran yang dikurangkan dari persegi menghasilkan persegi berlubang. Perintah ini bertanya dua kali. Pertama ia menampilkan `Select solids, surfaces, and regions to subtract from ..` dan meminta objek yang dipertahankan, sampai Enter; lalu `Select solids, surfaces, and regions to subtract ..` dan meminta objek yang dikurangkan, sampai Enter lagi. Seperti di AutoCAD 2027, pilihan yang dibuat sebelumnya dibuang dan diminta lagi.
+
+Solid dari pilihan pertama menjadi satu solid, dan setiap solid dari pilihan kedua dikurangkan darinya lalu dihapus, baik bertumpukan maupun tidak. Region diproses per bidang: region pilihan pertama pada satu bidang digabungkan, region pilihan kedua pada bidang itu dikurangkan darinya lalu dihapus, dan region pada bidang yang tidak memiliki region dari pilihan pertama dibiarkan seperti semula. Hasil berupa solid adalah solid komposit, bukan lagi kotak atau tabung, tanpa riwayat. Jika tidak ada yang tersisa, perintah menampilkan `Null solid created - deleted` atau `Null region created - deleted` dan menghapusnya. Seluruh perintah adalah satu langkah undo. 3D di MellowCAD masih parsial: solid sudah ada, permukaan dan mesh belum.
+
+- **Perintah:** `SUBTRACT`
+- **Singkatan:** `SU`
+- **Panel:** [Modifikasi](/docs/commands#modify)
+- **Coba:** [Buka editor](/id/draw), ketik `SU` lalu tekan Enter.
+
+## Di baris perintah [#session]
+
+Engine menggambarnya dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama.
+
+<Session name="subtract" caption="Tabung yang dikurangkan dari kotak oleh SUBTRACT, menjadi lubang tembus: kotak diklik lebih dulu, lalu tabung." />
+
+## Yang belum bisa dilakukan [#missing]
+
+Permukaan, yang belum ada di sini. Pertemuan yang belum dapat dihitung MellowCAD, sedangkan AutoCAD menggabungkan solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya sisi dari spline yang di-extrude. Pertemuan seperti itu ditolak, dan solidnya dibiarkan seperti semula; begitu pula irisan sangat tipis di antara potongan dan tepi. Previous setelah SUBTRACT menyatakan tidak ada set pilihan sebelumnya, sedangkan AutoCAD tidak menemukan satu pun objek yang dihapus. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY).
+
+[Apa yang dilakukannya dan yang belum, secara rinci (dalam bahasa Inggris)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#subtract--su--es-diferencia--dif--pt-br-subtrair--su--fr-soustraction--su--it-sottrai--sot--de-differenz--di--ru-вычитание--выч--pl-różnica--roz--cs-rozdíl--rz--hu-kivon--kv)
+
+## Pertanyaan [#questions]
+
+### Apa singkatan perintah SUBTRACT di AutoCAD?
+
+`SU`, lalu Enter atau Space. Nama lengkapnya juga berfungsi, dan `_SUBTRACT` di AutoCAD bahasa apa pun.
+
+### Cara mengurangkan satu solid dari solid lain di AutoCAD?
+
+Gambar solid yang akan dikurangkan di tempat ia bertumpukan dengan solid lain: tabung yang menembus kotak, untuk membuat lubang. Jalankan SUBTRACT, klik kotak dan tekan Enter, lalu klik tabung dan tekan Enter: kotak tinggal dengan lubang dan tabung hilang. Urutannya penting, karena yang Anda klik pertama adalah yang tersisa.
+
+### Kenapa SUBTRACT tidak bisa?
+
+Sering karena urutannya: yang dipertahankan masuk pilihan pertama, yang dikurangkan masuk pilihan kedua. Jika pilihan pertama tidak berisi solid atau region, atau pilihan kedua tidak berisi satu pun yang belum ada di pilihan pertama, perintah menampilkan `No solids, surfaces, or regions selected.` dan berakhir; jika tidak ada objek pilihan kedua yang dapat dikurangkan dari pilihan pertama, misalnya solid dari region atau region pada bidang lain, perintah menampilkan `At least two solids, surfaces, or coplanar regions must be selected.` dan tidak mengubah apa pun. Garis dan polyline harus dijadikan region terlebih dahulu. Jika muncul pesan bahwa satu operasi boolean gagal, solid-solid itu bertemu dengan cara yang belum dapat dihitung MellowCAD, dan dibiarkan seperti semula.
+
+### Cara mengurangkan luas di AutoCAD?
+
+Untuk memotong satu bentuk 2D dari bentuk lain, jadikan keduanya region dengan [`REGION`](/docs/commands/region) lalu SUBTRACT bentuk dalam dari bentuk luar: persegi yang dikurangi lingkaran menjadi satu region berlubang. Untuk mengukur luas tanpa mengubah gambar, [`AREA`](/docs/commands/area) mengurangkan ruang dari total berjalannya dengan `Subtract`.
+
+### Apakah bisa SUBTRACT tanpa menghapus objeknya?
+
+SUBTRACT menghapus apa yang dikurangkan, seperti di AutoCAD. Untuk mempertahankannya, salin dulu di tempat yang sama: [`COPY`](/docs/commands/copy), objeknya dan Enter, titik dasar 0,0, lalu Enter lagi untuk menyalinnya sejauh 0,0, tepat di atas dirinya sendiri. SUBTRACT lalu memakai salah satu dari keduanya.
+
+## Latihan [#practice]
+
+- [Latihan AutoCAD 3D: pelat dudukan](/docs/exercises/mounting-plate)
+- [Latihan AutoCAD 3D: blok bantalan](/docs/exercises/bearing-block)
+
+## Perintah terkait [#related]
+
+- [Perintah UNION di AutoCAD](/docs/commands/union)
+- [Perintah INTERSECT di AutoCAD](/docs/commands/intersect)
+- [Perintah REGION di AutoCAD](/docs/commands/region)
+- [Perintah CYLINDER di AutoCAD](/docs/commands/cylinder)
+- [Perintah SLICE di AutoCAD](/docs/commands/slice)

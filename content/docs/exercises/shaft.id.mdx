@@ -1,0 +1,64 @@
+---
+title: "Latihan AutoCAD 2D: poros bertingkat"
+metaTitle: "Latihan AutoCAD teknik mesin: poros bertingkat"
+description: "Gambar poros bertingkat di AutoCAD: setengah garis luarnya sebagai polyline, di-chamfer, dicerminkan terhadap sumbu, dan dimensi berantai. Gratis, bertahap."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Gambar poros bertingkat ini dalam tampak samping, dalam milimeter: panjang 150, dengan diameter 30, 40 dan 30 sepanjang 40, 60 dan 50, dan kedua ujungnya di-chamfer 2 kali 2. Gambar setengah bagian di atas sumbu sebagai satu polyline, chamfer, lalu cerminkan; kemudian tepi yang terlihat melintang poros, sumbunya dan panjang-panjangnya. Diameternya adalah yang disebutkan di sini.
+
+- **Latihan:** Menengah · Teknik mesin · 2D
+- **Perintah:** [`PLINE`](/docs/commands/pline), [`CHAMFER`](/docs/commands/chamfer), [`MIRROR`](/docs/commands/mirror), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMCONTINUE`](/docs/commands/dimcontinue)
+- **Di editor:** [Buka bersama gambarnya](/id/draw?drawing=shaft), berdimensi, di samping tempat Anda menggambar milik Anda
+
+## Gambar [#drawing]
+
+<Session name="exercises/shaft" caption="Poros bertingkat dalam tampak samping, panjang 150, panjang-panjangnya didimensi berantai." />
+
+## Langkah demi langkah [#steps]
+
+Engine menggambar setiap langkah dan menulis riwayatnya seperti yang akan Anda ketik: prompt dalam urutan AutoCAD 2027, dengan huruf opsi yang sama. Setelah titik pertama sebuah perintah, titik yang diketik diukur dari titik terakhir, seperti input dinamis mengukurnya, dan riwayat menuliskannya dengan @; \# mengukur dari titik asal.
+
+### 1. Gambar setengah bagian atas [#half]
+
+Di layer “Garis gambar”, satu [`PLINE`](/docs/commands/pline) dari `0,0`: naik `0,15`, maju `40,0`, naik `0,5`, maju `60,0`, turun `0,-5`, maju `50,0` dan turun `0,-15`, kembali ke sumbu. Enter mengakhirinya.
+
+<Session name="exercises/shaft/half" caption="1. Gambar setengah bagian atas" />
+
+### 2. Chamfer ujung-ujungnya [#chamfers]
+
+[`CHAMFER`](/docs/commands/chamfer) (memangkas sudut), lalu `Distance`: `2`, dan Enter menerima `2` untuk jarak kedua juga. `Multiple` memangkas sudut satu demi satu tanpa memulai lagi: pilih dua segmen di sudut setiap ujung.
+
+<Session name="exercises/shaft/chamfers" caption="2. Chamfer ujung-ujungnya" />
+
+### 3. Cerminkan [#mirror]
+
+[`MIRROR`](/docs/commands/mirror): pilih polyline, tekan Enter, lalu garis cermin dari `0,0` ke `150,0`, yaitu sumbunya, dan Enter untuk mempertahankan aslinya.
+
+<Session name="exercises/shaft/mirror" caption="3. Cerminkan" />
+
+### 4. Gambar tepi-tepinya [#edges]
+
+Dengan [`LINE`](/docs/commands/line), tepi yang terlihat melintang poros, masing-masing `0,30` ke atas dari bawah: dari `2,-15` dan `148,-15` di chamfer, dan dari `40,-15` dan `100,-15` di bahu poros.
+
+<Session name="exercises/shaft/edges" caption="4. Gambar tepi-tepinya" />
+
+### 5. Gambar sumbunya [#axis]
+
+Di layer “Garis sumbu”, sumbunya: garis dari `-8,0` sampai `166,0` lebih jauh.
+
+<Session name="exercises/shaft/axis" caption="5. Gambar sumbunya" />
+
+### 6. Beri dimensi [#dimensions]
+
+Di layer “Dimensi”, [`DIMLINEAR`](/docs/commands/dimlinear) untuk panjang pertama, 40, diletakkan di bawah. [`DIMCONTINUE`](/docs/commands/dimcontinue) melanjutkan dari garis bantu keduanya: `#100,-20`, lalu `#150,-15`, diketik dari titik asal dengan #, dan Enter dua kali untuk mengakhirinya. [`DIMLINEAR`](/docs/commands/dimlinear) terakhir memberikan panjang keseluruhan, 150, lebih ke bawah.
+
+<Session name="exercises/shaft/dimensions" caption="6. Beri dimensi" />
+
+## Latihan lainnya [#more]
+
+- [Latihan AutoCAD isometrik: balok bertingkat](/docs/exercises/isometric-block): Menengah · Teknik mesin · Isometrik
+- [Latihan AutoCAD 3D: puli](/docs/exercises/pulley): Menengah · Teknik mesin · Solid 3D
+- [Latihan AutoCAD 2D: batang penghubung dengan garis singgung](/docs/exercises/link): Mahir · Teknik mesin · 2D
+- [Latihan AutoCAD](/docs/exercises)
