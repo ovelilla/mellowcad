@@ -1226,4 +1226,12 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   Borrador en `/vi` el 2/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
   los 12 ejercicios, por nueve agentes con un brief y una pasada de coherencia; falta la fase 6
   (medir, la segunda lectura, `live`).
+- L8, indonesio: el dueño pidió otro idioma en la misma sesión (2/12/2026); el indonesio, quinto de
+  la auditoría y el siguiente que se puede tomar ya (el persa sigue esperando lo de Irán, el turco
+  necesita letras de `latin-ext`). Investigado y planeado el 3/12 (`docs/plans/id-language.md`):
+  sin AutoCAD en indonesio, la interfaz con las palabras de los módulos y cursos indonesios, que
+  dejan en inglés más órdenes que los vietnamitas (Offset, Trim, Fillet, Array); alfabeto latino
+  básico, sin fuente propia; las búsquedas, «perintah dasar autocad», «cara trim di autocad»,
+  «latihan autocad 2d», «denah rumah autocad», «membuka file dxf online». Pasa a `live` con el
+  vietnamita.
 - 10 Medición: la primera, un mes después del push de 01–02.
