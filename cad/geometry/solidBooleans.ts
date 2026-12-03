@@ -1969,25 +1969,31 @@ function* insidePoints(
   })
   const order = uses.map((_, i) => i).sort((p, q) => lengths[q] - lengths[p])
   const size = Math.max(...lengths, tolerance)
-  for (const i of order.slice(0, 6)) {
-    const u = uses[i]
-    const trace = edgeTrace(work, work.edges[u.piece])
-    for (const share of [0.5, 0.3, 0.7]) {
-      const t = trace.t0 + (trace.t1 - trace.t0) * share
-      const m = trace.point(t)
-      const along = scale3(trace.derivative(t), u.reversed ? -1 : 1)
-      const n = normalAt(patch.surface, patch.domain, m)
-      const left = normalize3(cross3(n, along))
-      if (!left) continue
-      for (let step = size * 0.05; step > tolerance * 20; step /= 3) {
-        const q = ontoSurface(patch.surface, add3(m, scale3(left, step)))
-        if (facePlace(work, face, q, tolerance * 5) === "inside") {
-          yield q
-          break
+  // Steps off the pieces' middles longer than `floor` and no longer than
+  // `ceiling`.
+  function* offPieces(floor: number, ceiling: number): Generator<Vec3> {
+    for (const i of order.slice(0, 6)) {
+      const u = uses[i]
+      const trace = edgeTrace(work, work.edges[u.piece])
+      for (const share of [0.5, 0.3, 0.7]) {
+        const t = trace.t0 + (trace.t1 - trace.t0) * share
+        const m = trace.point(t)
+        const along = scale3(trace.derivative(t), u.reversed ? -1 : 1)
+        const n = normalAt(patch.surface, patch.domain, m)
+        const left = normalize3(cross3(n, along))
+        if (!left) continue
+        for (let step = size * 0.05; step > floor; step /= 3) {
+          if (step > ceiling) continue
+          const q = ontoSurface(patch.surface, add3(m, scale3(left, step)))
+          if (facePlace(work, face, q, tolerance * 5) === "inside") {
+            yield q
+            break
+          }
         }
       }
     }
   }
+  yield* offPieces(tolerance * 20, Infinity)
   // No loop to start from (a whole sphere's face), or none that gave one:
   // a point of the surface over its domain that lies inside.
   const region = patch.surface.kind === "plane" ? null : faceRegion(work, face)
@@ -2010,6 +2016,12 @@ function* insidePoints(
       if (facePlace(work, face, q, tolerance * 5) === "inside") yield q
     }
   }
+  // WHY, and last, so a patch that had a point keeps it: a sliver fifty
+  // tolerances wide (two extruded splines that cross again 0.13 from a
+  // shared end, 7.3e-5 apart between) fell between the steps 6e-5 and
+  // 2e-5, and its patch had no point at all (a property's seed 454001736).
+  // Down to the clearance `facePlace` asks.
+  yield* offPieces(tolerance * 5, tolerance * 20)
 }
 
 function ontoSurface(s: BrepSurface, p: Vec3): Vec3 {

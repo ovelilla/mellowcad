@@ -98,6 +98,11 @@ function crossedAreas(
     for (let i = 0; i < steps; i++) {
       let lo = breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * i) / steps
       let hi = breaks[k - 1] + ((breaks[k] - breaks[k - 1]) * (i + 1)) / steps
+      // WHY: at the shared ends the gap is nought, and a crossing within
+      // a step of one went unseen (0.12 from it, the lower spline taken
+      // as one there, 2e-5 off): read just inside.
+      if (gap(lo) === 0) lo += 1e-9 * (hi - lo)
+      if (gap(hi) === 0) hi -= 1e-9 * (hi - lo)
       if (!(gap(lo) * gap(hi) < 0)) continue
       for (let j = 0; j < 100; j++) {
         const m = (lo + hi) / 2
@@ -240,6 +245,91 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
         { numRuns: 4 }
       )
     )
+  })
+
+  it("combines extruded splines that cross again less than a sample from a shared end, exact (the property's seeds -441317574 and 454001736, and a sweep)", () => {
+    // WHY: the edge's end lies on the other's side face, and the sample
+    // before it was already past the crossing (1.5 from the end, a sample
+    // 1.56 on): the ruling there kept one end and was dropped, and each
+    // boolean failed with a piece used once. Crossing 0.13 from it, the
+    // caps' sliver between, 7.3e-5 wide, then had no point to be sorted by;
+    // 0.54 from it, as tall, a point of the sliver 9e-4 off the other's cap
+    // was read inside it by a ray along the spline (the intersection failed).
+    for (const [ya, yb, ha, hb] of [
+      [
+        [
+          9.097524642944336, 19.913277626037598, 16.07392692565918,
+          15.265464782714844, 4.076803207397461,
+        ],
+        [
+          9.109522819519043, 12.949992179870605, 19.745434761047363,
+          8.571732521057129, 5.454926490783691,
+        ],
+        6.584155082702637,
+        3.584155082702637,
+      ],
+      [
+        [
+          9.091119766235352, 19.90500831604004, 16.07392692565918,
+          15.265464782714844, 4.076803207397461,
+        ],
+        [
+          9.109522819519043, 12.949992179870605, 19.745434761047363,
+          8.571732521057129, 5.454926490783691,
+        ],
+        6.584155082702637,
+        3.584155082702637,
+      ],
+      [
+        [2, 2, 2, 13.83930492401123, 10.713242530822754],
+        [
+          2, 17.37194538116455, 7.905362129211426, 3.6881895065307617,
+          11.047656059265137,
+        ],
+        6.820876121520996,
+        3.820876121520996,
+      ],
+      [
+        [
+          8.880043983459473, 19.9130802154541, 16.07392692565918,
+          15.265464782714844, 4.076803207397461,
+        ],
+        [
+          9.109522819519043, 12.949992179870605, 19.745434761047363,
+          8.571732521057129, 5.454926490783691,
+        ],
+        6.584155082702637,
+        3.584155082702637,
+      ],
+      [
+        [
+          8.50037956237793, 22.515653610229492, 9.852225303649902,
+          7.364983558654785, 2.6043615341186523,
+        ],
+        [
+          7.601327896118164, 13.310134887695312, 5.4824323654174805,
+          21.654526710510254, 2.44608211517334,
+        ],
+        8.790754318237305,
+        8.790754318237305,
+      ],
+    ] as const) {
+      const pa = [0, ...ya, 0]
+      const pb = [0, ...yb, 0]
+      const [sa, sb, low] = crossedAreas(pa, pb)
+      const a = prism(pa, ha)
+      const b = prism(pb, hb)
+      const common = Math.min(ha, hb) * low
+      expect(sound(brepBoolean("intersect", a, b))).toBeCloseTo(common, 7)
+      expect(sound(brepBoolean("union", a, b))).toBeCloseTo(
+        ha * sa + hb * sb - common,
+        7
+      )
+      expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(
+        hb * sb - common,
+        7
+      )
+    }
   })
 
   it("combines extruded splines that leave a shared end along one tangent, either first, exact (the 7d-9's second reading)", () => {

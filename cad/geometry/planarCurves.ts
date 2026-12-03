@@ -1014,6 +1014,9 @@ export function rayCrossings(
           return { to: Math.min(samples, i + SAMPLE_RUN), sign }
         }
       )
+      roots.push(
+        ...beside(c, origin, across, splineSamples(c, samples), samples)
+      )
       break
     }
   }
@@ -1029,12 +1032,109 @@ export function rayCrossings(
   return out
 }
 
+/** Halvings of a sample step {@link beside} looks within. */
+const BESIDE_DEPTH = 40
+
+/**
+ * The crossings of the ray's line, the two within one sample step that its
+ * sign does not show, where the spline passes the ray's origin. WHY: only
+ * there do they count, one ahead and one behind: a point 9e-4 off an
+ * extruded spline's cap, the line nearly along it, crossed it 0.34 apart in
+ * one step and was counted inside (a boolean's sliver kept twice, a
+ * property's sweep). Steps whose chord passes the origin farther than its
+ * length are passed, and runs whose box lies farther than the longest step.
+ */
+function beside(
+  c: PlanarCurve,
+  origin: Vec2,
+  across: (p: Vec2) => number,
+  { points, boxes, step }: Samples,
+  samples: number
+): number[] {
+  const found: number[] = []
+  const near = (a: Vec2, b: Vec2): boolean => {
+    const d = V.sub(b, a)
+    const size = V.length(d)
+    const k = size === 0 ? 0 : V.dot(V.sub(origin, a), d) / (size * size)
+    const foot = V.add(a, V.scale(d, Math.min(1, Math.max(0, k))))
+    return V.distance(origin, foot) <= size
+  }
+  const look = (
+    s0: number,
+    a: Vec2,
+    f0: number,
+    s1: number,
+    b: Vec2,
+    f1: number,
+    depth: number
+  ): void => {
+    if (depth === 0 || !near(a, b)) return
+    const sm = (s0 + s1) / 2
+    const m = curvePoint(c, sm)
+    const fm = across(m)
+    for (const [l, pl, fl, r, pr, fr] of [
+      [s0, a, f0, sm, m, fm],
+      [sm, m, fm, s1, b, f1],
+    ] as const) {
+      if (fl * fr < 0) {
+        let lo = l
+        let hi = r
+        let flo = fl
+        for (let k = 0; k < 60; k++) {
+          const mid = (lo + hi) / 2
+          const fmid = across(curvePoint(c, mid))
+          if (flo * fmid <= 0) hi = mid
+          else {
+            lo = mid
+            flo = fmid
+          }
+        }
+        found.push((lo + hi) / 2)
+      } else if (fl * fr > 0) look(l, pl, fl, r, pr, fr, depth - 1)
+    }
+  }
+  for (let i = 0; i < samples; i++) {
+    if (i % SAMPLE_RUN === 0) {
+      const box = boxes[i / SAMPLE_RUN]
+      const dx = Math.max(box.min.x - origin.x, 0, origin.x - box.max.x)
+      const dy = Math.max(box.min.y - origin.y, 0, origin.y - box.max.y)
+      if (Math.hypot(dx, dy) > step) {
+        i += SAMPLE_RUN - 1
+        continue
+      }
+    }
+    const a = points[i]
+    const b = points[i + 1]
+    // The step's box farther from the origin than its chord is long: no
+    // need to read the line's side at its ends.
+    const dx = Math.max(
+      Math.min(a.x, b.x) - origin.x,
+      0,
+      origin.x - Math.max(a.x, b.x)
+    )
+    const dy = Math.max(
+      Math.min(a.y, b.y) - origin.y,
+      0,
+      origin.y - Math.max(a.y, b.y)
+    )
+    if (Math.hypot(dx, dy) > Math.hypot(b.x - a.x, b.y - a.y)) continue
+    const fa = across(a)
+    const fb = across(b)
+    if (fa * fb > 0) {
+      look(i / samples, a, fa, (i + 1) / samples, b, fb, BESIDE_DEPTH)
+    }
+  }
+  return found
+}
+
 /** Samples a box of a spline's {@link splineSamples} spans, the last shared with the next. */
 const SAMPLE_RUN = 64
 
 interface Samples {
   readonly points: Vec2[]
   readonly boxes: { readonly min: Vec2; readonly max: Vec2 }[]
+  /** The longest chord between neighbouring samples. */
+  readonly step: number
 }
 
 const sampled = new WeakMap<PlanarCurve, Samples>()
@@ -1063,7 +1163,11 @@ function splineSamples(c: PlanarCurve, samples: number): Samples {
         },
       })
     }
-    found = { points, boxes }
+    let step = 0
+    for (let i = 0; i < samples; i++) {
+      step = Math.max(step, V.distance(points[i], points[i + 1]))
+    }
+    found = { points, boxes, step }
     sampled.set(c, found)
   }
   return found

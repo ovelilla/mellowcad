@@ -515,6 +515,19 @@ describe("a solid's mass properties against closed forms, placed anywhere", () =
     )
   })
 
+  // The property's seed 1644308971: a frustum 3.6e-15 from a cylinder, its
+  // apex 1.4e13 off, whose B-rep volume (brepVolume) came 1.8e-2 off with
+  // its heights run from the apex; brepMoments, measured from the face,
+  // was right.
+  it("a cone all but a cylinder, its apex farther still, holds its frustum's B-rep volume", () => {
+    const s = 0.11999999999999957 / 0.12
+    for (const h of [0.01, 0.05]) {
+      const brep = roundBrep(at(0, 0, 0), X, Y, 0.06, 0.12, h, s)
+      const exact = (Math.PI * 0.06 * 0.12 * h * (1 + s + s * s)) / 3
+      expect(Math.abs(brepVolume(brep) - exact)).toBeLessThan(1e-12 * exact)
+    }
+  })
+
   it("any primitive keeps its volume and principal moments through a rigid motion, its centroid carried", () => {
     fc.assert(
       fc.property(solidEntity, placement, (solid, f) => {

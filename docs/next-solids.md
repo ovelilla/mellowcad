@@ -981,6 +981,15 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         con el cilindro a 1e-8, las bolas de un pelo junto al ápice (3,8e-9) y la bola con la barra
         por dentro (1,4e-9). Y la segunda lectura que faltó: el ápice, `lyingApart` y `sameApart`.
      2. Los puntos 2 a 5 de la 7d-11.
+
+     **Adelantado** (3/12/2026), por las tres semillas que tumbaban la puerta de cualquier sesión:
+     dos extrusiones de splines que se cruzan otra vez a menos de una muestra de su extremo común
+     fallaban (la recta del cruce perdida, la lámina entre ellas sin punto con que clasificarla, o
+     un punto de ella leído dentro de la tapa del otro por un rayo casi a lo largo de la spline), y
+     `brepVolume` de un cono a 3,6e-15 de un cilindro salía 1,8e-2 fuera (sus alturas medidas desde
+     el ápice, a 1,4e13). En un barrido de 400 casos de la propiedad de los cruces, de 4 fallos a 1,
+     que el arreglo del rayo resuelve (en la prueba fija); en otros 400 con todo, 1: una lámina de 2,7e-5 de ancho a 0,06 del extremo, casi tangentes, que sigue
+     en el punto 1 con las demás casi tangentes.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

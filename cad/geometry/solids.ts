@@ -1177,18 +1177,30 @@ function faceMeasures(
       }
     }
     case "cone": {
-      const heights = loopHeights(brep, face, s.apex, s.axis)
-      const t0 = Math.min(...heights)
-      const t1 = Math.max(...heights)
-      const rx = s.slope
-      const ry = s.slope * s.ratio
-      const span = t1 * t1 - t0 * t0
-      const across = rx * ry
+      // Measured from the face's own height, as `brepMoments` is: a cone all
+      // but a cylinder has its apex far off (1.4e13 for a face 0.05 tall,
+      // massProperties.test's seed 1644308971), and t1² − t0² from there
+      // lost the face's height, its volume 1.8e-2 off. With R the radius
+      // along X at the base, H the face's height and S its heights' sum from
+      // there, t1² − t0² = H(2·base + S), and the flux, −πk²r(t1² − t0²)
+      // (apex − about)·axis, is πrH(2R + kS)(R − k·e), e the base's height
+      // over `about`.
+      const base = Math.min(...loopHeights(brep, face, s.apex, s.axis))
+      const origin = add3(s.apex, scale3(s.axis, base))
+      const heights = loopHeights(brep, face, origin, s.axis)
+      const h0 = Math.min(...heights)
+      const h1 = Math.max(...heights)
+      const k = s.slope
+      const r = s.ratio
+      const radius = k * base
+      const height = h1 - h0
+      const wide = 2 * radius + k * (h0 + h1)
+      const e = dot3(sub3(origin, about), s.axis)
       return {
         area:
-          (span / 2) *
-          ellipsePerimeter(Math.hypot(ry, across), Math.hypot(rx, across)),
-        flux: -Math.PI * across * span * dot3(sub3(s.apex, about), s.axis),
+          ((height * wide) / 2) *
+          ellipsePerimeter(Math.hypot(r, k * r), Math.hypot(1, k * r)),
+        flux: Math.PI * r * height * wide * (radius - k * e),
       }
     }
     case "sphere":

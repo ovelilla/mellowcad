@@ -271,6 +271,9 @@ const ROOT_SAMPLES = 64
 /** Bisections that close in on a crossing. */
 const ROOT_STEPS = 100
 
+/** Where between a sample on the surface and the next a crossing hidden by it is sought, as fractions of the way. */
+const HIDDEN_PROBES = [1e-6, 1e-4, 1e-2, 0.1, 0.25, 0.5, 0.75]
+
 /**
  * Where a curve meets a surface: the parameters at which the level changes
  * sign, or touches zero (a tangency, the level's least within `tolerance`),
@@ -299,35 +302,51 @@ export function curveSurfaceHits(
       out.push(t)
     }
   }
+  const flat = (f: number) => Math.abs(f) <= tolerance * 1e-3
+  // The crossing between `lo`, where the level is `flo`, and `hi`, where it
+  // has the other sign.
+  const bisected = (lo: number, flo: number, hi: number): void => {
+    for (let step = 0; step < ROOT_STEPS && hi !== lo; step++) {
+      const m = (lo + hi) / 2
+      const fm = level(m)
+      if (fm === 0) {
+        lo = hi = m
+        break
+      }
+      if (fm * flo > 0) {
+        lo = m
+        flo = fm
+      } else hi = m
+    }
+    // A swept surface's level jumps where the nearest point of its
+    // profile does, far from it: a sign change there is no crossing.
+    const t = (lo + hi) / 2
+    if (Math.abs(level(t)) <= tolerance * 100) push(t)
+  }
+  // WHY: a sample on the surface (an edge's end on it) tells nothing of a
+  // crossing between it and the next: two extruded splines from one end
+  // that cross again 1.5 from it, less than a sample on, lost the ruling
+  // there and their booleans failed (a property's seed). Probed from the
+  // zero out, nearest first.
+  const hidden = (zero: number, other: number, fOther: number): void => {
+    for (const k of HIDDEN_PROBES) {
+      const t = zero + (other - zero) * k
+      const f = level(t)
+      if (!flat(f) && f * fOther < 0) {
+        bisected(other, fOther, t)
+        return
+      }
+    }
+  }
   for (let i = 0; i <= samples; i++) {
-    if (Math.abs(fs[i]) <= tolerance * 1e-3) {
+    if (flat(fs[i])) {
       push(ts[i])
+      if (i < samples && !flat(fs[i + 1])) hidden(ts[i], ts[i + 1], fs[i + 1])
       continue
     }
-    if (
-      i < samples &&
-      fs[i] * fs[i + 1] < 0 &&
-      Math.abs(fs[i + 1]) > tolerance * 1e-3
-    ) {
-      let lo = ts[i]
-      let hi = ts[i + 1]
-      let flo = fs[i]
-      for (let step = 0; step < ROOT_STEPS && hi !== lo; step++) {
-        const m = (lo + hi) / 2
-        const fm = level(m)
-        if (fm === 0) {
-          lo = hi = m
-          break
-        }
-        if (fm * flo > 0) {
-          lo = m
-          flo = fm
-        } else hi = m
-      }
-      // A swept surface's level jumps where the nearest point of its
-      // profile does, far from it: a sign change there is no crossing.
-      const t = (lo + hi) / 2
-      if (Math.abs(level(t)) <= tolerance * 100) push(t)
+    if (i < samples && flat(fs[i + 1])) hidden(ts[i + 1], ts[i], fs[i])
+    if (i < samples && fs[i] * fs[i + 1] < 0 && !flat(fs[i + 1])) {
+      bisected(ts[i], fs[i], ts[i + 1])
       continue
     }
     // A touch: the level's least magnitude between its neighbours, near zero.

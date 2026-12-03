@@ -76,9 +76,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * meeting's spline, and a meeting checked again once its nodes are in
  * (2026-12-01), to 560 KB for two cylinders' quartic fitted through its
  * bends, graded, and refused where their radii or axes lie a hair from
- * alike (2026-12-02).
+ * alike (2026-12-02), to 561 KB for a crossing hidden by a sample on the
+ * surface, a sliver's point and two crossings of a ray's line within one
+ * step of a spline (2026-12-03).
  */
-const ENGINE_MAX_GZIP_BYTES = 560 * KB
+const ENGINE_MAX_GZIP_BYTES = 561 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:
