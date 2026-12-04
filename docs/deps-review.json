@@ -5,7 +5,7 @@
     {
       "name": "typescript",
       "version": "7.0.2",
-      "reason": "typescript-eslint (under eslint-config-next) accepts <6.1.0, still so in 8.74.0 (studied 2026-11-27), as in 8.73.0, the release that ships TypeScript 7.1's native-parser support as projectService.EXPERIMENTAL_backend: wait for a stable release whose peer range admits 7 (7.1 is in beta); and 7.0 publishes no JS API, which test/apiReport.ts uses; 6.0.3 is installed meanwhile"
+      "reason": "the `typescript` package stays on 6: typescript-eslint (under eslint-config-next) accepts <6.1.0, still so in 8.74.0 and its canary (studied 2026-12-04), and its tsgo backend itself wants classic 6.0 beside `@typescript/native`; Next's build, test/apiReport.ts (ts.transpileDeclaration and the checker) and @arethetypeswrong use the classic JS API, which 7 replaces with typescript/sync. TypeScript 7.1 is in meanwhile as `@typescript/native` (npm:typescript@7.1.1-rc, the owner's call on 2026-12-04, quarantine skipped by their word), the compiler of `npm run typecheck`: 1.7 s against 6.0.3's 17.3 s. Move it to 7.1's stable when it ships; move `typescript` itself when typescript-eslint admits 7"
     },
     {
       "name": "@babel/core",

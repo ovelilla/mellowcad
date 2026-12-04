@@ -68,7 +68,10 @@ An advisory does not wait for the weekly review. For each one the report flags:
    (`git grep` the symbol) for changed signatures and `@deprecated`.
 3. **Groups that move together**, and the report's `peers:` line: `next` with
    `eslint-config-next`; `react`, `react-dom` and `@types/react*`; `vitest` with `@vitest/*`;
-   `typescript` within the peer range of the `typescript-eslint` that `eslint-config-next` brings;
+   `typescript` within the peer range of the `typescript-eslint` that `eslint-config-next` brings
+   (it is also the JS API of Next, `test/apiReport.ts` and tsdown), while `@typescript/native`,
+   `typescript` 7 under typescript-eslint's alias, is the native `tsc` that `npm run typecheck`
+   runs by path (both packages declare a `tsc` bin);
    `@types/node` with the Node major we run (`engines.node`, which sets Vercel's runtime, the
    workflows' `node-version` and the local one), never ahead of it. `eslint` follows `eslint-config-next`'s peer range (`>=9.0.0`), not
    that of the plugins it brings: `import`, `jsx-a11y` and `react` still declare ESLint 9, so
