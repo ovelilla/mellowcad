@@ -1,5 +1,5 @@
 {
-  "lastReview": "2026-11-27",
+  "lastReview": "2026-12-04",
   "intervalDays": 7,
   "deferred": [
     {
@@ -9,8 +9,8 @@
     },
     {
       "name": "@babel/core",
-      "version": "8.1.3",
-      "reason": "under Babel 8 the React Compiler silently skips components with defaults in destructured parameters (react#37406, still open on 2026-11-27; neither 8.1.1, 8.1.2 nor 8.1.3 touches it), and the editor build runs it through @rolldown/plugin-babel"
+      "version": "8.1.4",
+      "reason": "under Babel 8 the React Compiler silently skips components with defaults in destructured parameters (react#37406, still open on 2026-12-04; no release from 8.1.1 to 8.1.4 touches it), and the editor build runs it through @rolldown/plugin-babel"
     }
   ],
   "acceptedAdvisories": [],
