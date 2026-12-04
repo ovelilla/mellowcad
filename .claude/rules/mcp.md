@@ -9,7 +9,7 @@ paths:
 
 # The MCP server (`/mcp`)
 
-> Verified against **mcp-handler 2.4.0**, **@modelcontextprotocol/server 2.4.0**.
+> Verified against **mcp-handler 2.5.0**, **@modelcontextprotocol/server 2.4.0**.
 
 Why it exists, what it measured and what comes next: `docs/next-mcp.md`. **A Vercel function
 outside Next** (the site is exported): `api/mcp.js` re-exports `lib/mcp/handler.ts`, bundled by
