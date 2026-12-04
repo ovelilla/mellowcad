@@ -2,7 +2,7 @@ import fc from "fast-check"
 import { describe, expect, it, vi } from "vitest"
 
 import { eulerHolds } from "../../test/breps"
-import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
+import { withTimeLimit } from "../../test/timeLimit"
 
 import { Vec3 } from "./Vec3"
 import { Axes3, arbitraryAxis } from "./ocs"
@@ -21,9 +21,15 @@ import {
 } from "./pathSweeps"
 
 // WHY: its properties sweep and unite solids in every run, under the limit
-// of their own (SOLIDS_TIME_LIMIT); under the gate's coverage one took past
-// the default 30 s, which cut it before that limit could report its seed.
+// of their own; under the gate's coverage one took past the default 30 s,
+// which cut it before that limit could report its seed.
 vi.setConfig({ testTimeout: 90_000 })
+
+// WHY past SOLIDS_TIME_LIMIT, still under the 90 s above so the seed is
+// reported: these properties' runs cost what their seeds draw, several times
+// over under the gate's coverage with the whole suite at once. Two of them,
+// 21 s and 3 s alone, were cut at 45 s by the gate of 2026-12-04 and CI's.
+const SWEEPS_TIME_LIMIT = 80_000
 
 const Z: Vec3 = { x: 0, y: 0, z: 1 }
 const level = arbitraryAxis(Z)!
@@ -596,16 +602,19 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       Math.PI / 2
     )
 
-  it("sweeps a circle on a turn's inside beside an arc, each point along its offset trimmed where it crosses (s122, s126)", () => {
-    // MASSPROP 810.9587 and 758.6315, 5e-3 and 2e-3 off the rule's integral:
-    // ACIS's fitted surface there. WHY: refused before, the two trimmed
-    // pieces lying on each other on the parabola's cylinder along a loop
-    // each marched apart, a vertex of its own on each (`brepBoolean`'s
-    // pieces of one curve, `traceMeetings` round a closed one).
-    for (const [path, L, acis] of [
-      [ELL, trimmedAway, 810.9587],
-      [LEFT, trimmedAlong, 758.6315],
-    ] as const) {
+  // WHY one test per case: the two ran in one, past half their 90 s under
+  // CI's coverage on 2026-12-04 (58 s).
+  it.each([
+    [ELL, trimmedAway, 810.9587],
+    [LEFT, trimmedAlong, 758.6315],
+  ] as const)(
+    "sweeps a circle on a turn's inside beside an arc, each point along its offset trimmed where it crosses (s122, s126: case %#)",
+    (path, L, acis) => {
+      // MASSPROP 810.9587 and 758.6315, 5e-3 and 2e-3 off the rule's integral:
+      // ACIS's fitted surface there. WHY: refused before, the two trimmed
+      // pieces lying on each other on the parabola's cylinder along a loop
+      // each marched apart, a vertex of its own on each (`brepBoolean`'s
+      // pieces of one curve, `traceMeetings` round a closed one).
       const brep = swept(circle(2), p(-3, 0), path)!
       expect(brepIsClosed(brep)).toBe(true)
       expect(eulerHolds(brep)).toBe(true)
@@ -613,14 +622,17 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
       expect(Math.abs(exact - acis)).toBeLessThan(5e-3)
     }
-  })
+  )
 
-  it("sweeps a thinner circle, and one nearer the path, on a turn's inside beside an arc (s129, s130)", () => {
-    // MASSPROP 202.6674 and 824.8959.
-    for (const [rho, c, acis] of [
-      [1, 3, 202.6674],
-      [2, 2.5, 824.8959],
-    ]) {
+  // WHY one test per case: the two ran in one, past half their 90 s under
+  // CI's coverage on 2026-12-04 (79 s).
+  it.each([
+    [1, 3, 202.6674],
+    [2, 2.5, 824.8959],
+  ] as const)(
+    "sweeps a thinner circle, and one nearer the path, on a turn's inside beside an arc (s129, s130: case %#)",
+    (rho, c, acis) => {
+      // MASSPROP 202.6674 and 824.8959.
       const brep = swept(circle(rho), p(-c, 0), ELL)!
       expect(brepIsClosed(brep)).toBe(true)
       expect(eulerHolds(brep)).toBe(true)
@@ -628,22 +640,25 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
       expect(Math.abs(exact - acis)).toBeLessThan(5e-3)
     }
-  })
+  )
 
-  it("sweeps the circles a sweep of them refused, their trimmed pieces sorted and united (a sweep's finds)", () => {
-    // WHY, each refused: `traceMeetings` cut a piece of one loop 0.012 long
-    // four times along the other, each step either way past its ends (the
-    // first two); a torus and the cut through their common loop, whose
-    // boxes overlap only round it, were taken to lie on each other
-    // (`facesCoincide` counted the loop's points as inside), and a strip of
-    // the torus 2e-4 wide beside the loop's extreme was counted inside the
-    // face at every height (`regionContains`' cut, past its loops' chords).
-    for (const [away, c, rho, h] of [
-      [true, 1.5000996589660645, 0.15001225486703335, 1.2582435607910156],
-      [false, 4.6993937492370605, 2.6999908447265626, -1.4931564331054688],
-      [true, 2.6374549865722656, 0.2637575719680172, -1.3433246612548828],
-      [true, 1.500047206878662, 1.3500344750744262, 0.03439521789550781],
-    ] as const) {
+  // WHY one test per case: the four ran in one, 25 s alone and past its 90 s
+  // under the gate's coverage (105 s on 2026-12-04, 137 s in CI).
+  it.each([
+    [true, 1.5000996589660645, 0.15001225486703335, 1.2582435607910156],
+    [false, 4.6993937492370605, 2.6999908447265626, -1.4931564331054688],
+    [true, 2.6374549865722656, 0.2637575719680172, -1.3433246612548828],
+    [true, 1.500047206878662, 1.3500344750744262, 0.03439521789550781],
+  ] as const)(
+    "sweeps the circles a sweep of them refused, their trimmed pieces sorted and united (a sweep's finds: away %s, c %s)",
+    (away, c, rho, h) => {
+      // WHY, each refused: `traceMeetings` cut a piece of one loop 0.012 long
+      // four times along the other, each step either way past its ends (the
+      // first two); a torus and the cut through their common loop, whose
+      // boxes overlap only round it, were taken to lie on each other
+      // (`facesCoincide` counted the loop's points as inside), and a strip of
+      // the torus 2e-4 wide beside the loop's extreme was counted inside the
+      // face at every height (`regionContains`' cut, past its loops' chords).
       const ring: PlanarProfile = {
         axes: level,
         elevation: 0,
@@ -669,7 +684,7 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       const exact = roundIn(away ? trimmedAway : trimmedAlong, c, rho)
       expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-8)
     }
-  })
+  )
 
   it("sweeps a profile on the inside of a corner between two arcs, each point along its offsets trimmed where they cross (s131, s132, s135, s136)", () => {
     // MASSPROP 421.5763 and 554.8044, the rectangles' area between their
@@ -829,7 +844,7 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
   })
 
   it("holds a circle on a turn's inside beside an arc closed, Euler's and exact", () => {
-    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+    withTimeLimit(SWEEPS_TIME_LIMIT, () =>
       fc.assert(
         fc.property(
           fc.boolean(),
@@ -973,7 +988,7 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     // some 35 (the 7d-8's); over 6, one in some 60,000.
     let made = 0
     let refused = 0
-    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+    withTimeLimit(SWEEPS_TIME_LIMIT, () =>
       fc.assert(
         fc.property(
           fc.boolean(),
@@ -1060,7 +1075,7 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
   })
 
   it("holds a rectangle on a turn's inside beside an arc closed, Euler's and exact", () => {
-    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+    withTimeLimit(SWEEPS_TIME_LIMIT, () =>
       fc.assert(
         fc.property(
           fc.boolean(),
@@ -1160,7 +1175,7 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
   })
 
   it("holds a curved profile's corners beside an arc, on the path or off it, closed, Euler's and exact", () => {
-    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+    withTimeLimit(SWEEPS_TIME_LIMIT, () =>
       fc.assert(
         fc.property(within(0.3, 4), within(0, 1), (r, k) => {
           // On the path, or laid off it on the corners' outside.
@@ -1206,7 +1221,7 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     // figure; most boxes are combined.
     let made = 0
     let refused = 0
-    withTimeLimit(SOLIDS_TIME_LIMIT, () =>
+    withTimeLimit(SWEEPS_TIME_LIMIT, () =>
       fc.assert(
         fc.property(
           within(34, 46),

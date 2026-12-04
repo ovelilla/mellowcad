@@ -267,7 +267,9 @@ describe("railSweepBrep, against the console", () => {
     expect(exact).toBeCloseTo(63.805331, 6)
     expect(brepVolume(front!)).toBeCloseTo(exact, 6)
     expect(brepVolume(back!)).toBeCloseTo(100.4 - exact, 6)
-  })
+    // WHY its own time: two sweeps cut, 28 s of the default 30 under CI's
+    // coverage and past it in a gate on 2026-12-04.
+  }, 90_000)
 
   it("is cut by a box whose edge runs along its rail, its faces thinner than a cell (7d-3)", () => {
     const rail: RailCurve = {
