@@ -27,8 +27,8 @@ paths:
 # The packages
 
 > Verified against **tsdown 0.23.7**, **publint 0.3.25**, **@arethetypeswrong/cli 0.18.5**,
-> **@rolldown/plugin-babel 0.3.1**, **babel-plugin-react-compiler 1.0.0**, **tailwindcss 4.3.5**,
-> **@changesets/cli 3.0.3**.
+> **@rolldown/plugin-babel 0.3.2**, **babel-plugin-react-compiler 1.0.0**, **tailwindcss 4.3.5**,
+> **@changesets/cli 3.1.0**.
 
 `cad/` is the npm workspace `@mellowcad/engine`, `packages/react` is `@mellowcad/react` and
 `packages/editor` is `@mellowcad/editor`, in place: `cad/` never moved to packages/ (it would
