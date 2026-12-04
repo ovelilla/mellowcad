@@ -525,6 +525,11 @@ el dueño dio a las sesiones el 6/11).
    PLINE y LINE en francés, MTEXT en árabe, SCALE y HATCH en japonés, LAYER en ruso, SCALE en
    coreano, ROTATE y RECTANG en inglés) hasta la cuota, en la duodécima (`/ja/docs/commands/layer`):
    1.694 en la cola, rehecha del sitemap.
+   **4/12, 21:47 UTC (sesión del estado de las sesiones):** la tanda del día, 11 pedidas (LAYER en
+   japonés y coreano, HATCH en coreano, COPY, MOVE y ROTATE en español, CIRCLE en portugués, ARRAY
+   en inglés, TEXT en polaco y chino simplificado, PLINE en italiano) hasta la cuota, en la
+   duodécima (`/ru/docs/commands/mtext`): 1.941 en la cola, rehecha del sitemap, que con el
+   vietnamita y el indonesio tiene ya 2.208 URL.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
