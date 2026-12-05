@@ -168,7 +168,14 @@ con la palabra expresa del dueño y tras la lectura del 3/12 (§3), llevó la am
 `docs/next-seo.md`: el vietnamita y el indonesio, `live` en `/vi` y `/id`; el CI, en verde a las
 09:05, la purga de Cloudflare, en verde a las 09:03, y en producción `/vi`, `/id`, sus `/draw` y
 sus páginas de comandos responden 200, con el hreflang de los dos en la portada; IndexNow, a petición del dueño, con las 2.208 URL del sitemap
-(200, 273 de ellas en vietnamita e indonesio).
+(200, 273 de ellas en vietnamita e indonesio). El push del 4/12 a las 23:00, de `203d1d98` a
+`fe6bf116`, con la palabra del dueño y tras la lectura del 4/12 (§3), llevó la entrega 7d-11 de
+`docs/next-solids.md` en parte, la lectura y el lote de Google del 4/12; el despliegue y la purga
+de Cloudflare, en verde a las 23:17, y producción sirve `fe6bf116`. El CI falló por tiempo, no por
+un resultado: tres pruebas de `cad/geometry/pathSweeps.test.ts` pasadas de sus 90 s (137 s la que
+barría cuatro casos en una) y una de `cad/geometry/railSweeps.test.ts` al borde de sus 30 s, con
+la suite que creció con la 7d-11; repartidas por caso y con su tiempo en `9c198d0e`, pendiente de
+push con la revisión de dependencias del 4/12.
 
 ## 5. La caché de Cloudflare delante de Vercel
 
