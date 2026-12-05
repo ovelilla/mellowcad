@@ -1502,9 +1502,13 @@ part of where their faces overlap and part away but extrusions of splines (two g
 or revolutions that run together and then apart), and two such extrusions touching face to face
 along their shared stretch, each on its own side (their union refused; their intersection and
 differences made); two faces a hair apart, within ten times the tolerance (two such prisms
-whose tops lie 1e-5 apart), and faces taken to lie on each other, or two planes taken as one,
-that cross or part there by more than a hundredth of the tolerance (two extruded splines nudged
-1e-8 to 1e-5 apart, two prisms whose tops lie 2.2e-7 apart: what lies between them would be lost);
+whose tops lie 1e-5 apart), and faces taken to lie on each other, or two planes taken as one
+where either is bounded by a spline or a swept edge, that cross or part there by more than a
+hundredth of the tolerance, such planes by more than a ten-thousandth where a spline or swept edge
+of either runs inside the other (two
+extruded splines nudged 1e-8 to 1e-5 apart, two prisms whose tops lie 2.2e-7 apart, or 1e-9 to
+1e-6 with one mirrored over the other: what lies between them would be lost, and more; boxes and cylinders stacked or side by
+side within the tolerance are combined, the sheet between them lost, as ACIS merges them);
 two cylinders whose axes cross with radii apart by 1e-12 to 1e-9 of theirs, or whose axes pass
 1e-12 of the radius to the tolerance apart (taken as one radius or as crossing, they came up to
 1.5e-5 off), or whose axes lie within 0.005 rad of parallel with radii apart, each refused; a thin sliver between a cut and an edge (about 1 in 1,000
@@ -1522,8 +1526,9 @@ ball and a bar so (of 200 each, gaps from 1e-15 and up to 1,000 from the origin,
 whose meeting is cut where its surfaces touch is measured once more and refused unless its faces
 close); off without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
-checked once by a Monte Carlo of our own, 22 %), a thin cap of a torus by its outer tangency (2.3e-4
-of the cap, 3.5e-11 of the torus), seven differences of a torus and a box returned open (a
+checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
+some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
+from the origin, at its pinch, either here or before the 7d-11), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), two extruded splines that reach their shared end
 nearly along one tangent (6e-5 apart: 2.4e-4 off in three operations of six, the others refused),
 two nudged apart by less than a hundredth of the tolerance (the sheet between them lost: 6.6e-9

@@ -1145,13 +1145,9 @@ function measuredPoints(
  * finding, the 7d-9); from the loop's own height, exact (6e-11).
  */
 function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
-  if (
-    region.surface.kind === "cone" ||
-    region.periods.v !== null ||
-    region.cut
-  ) {
-    return null
-  }
+  if (region.surface.kind === "cone") return null
+  if (region.cut) return cutLoopReference(region, region.cut.v, loop)
+  if (region.periods.v !== null) return null
   if (loop.winding.u !== 0 && region.periods.u === null) return null
   let lo = Infinity
   let hi = -Infinity
@@ -1160,6 +1156,39 @@ function loopReference(region: FaceRegion, loop: MappedLoop): number | null {
     for (const x of run.samples) {
       lo = Math.min(lo, x.v)
       hi = Math.max(hi, x.v)
+    }
+  }
+  return Number.isFinite(lo) ? (lo + hi) / 2 : null
+}
+
+/**
+ * {@link loopReference} on a face round a surface closed both ways: halfway
+ * up the loop's own span of `v` as the cut unrolls it, for a loop that turns
+ * round neither parameter. Moved from the cut, its sum changes by
+ * `−∮ C(u) du`, `C` a column from the cut to that height, nought round a
+ * loop that does not turn round `u` even where it crosses the cut, whose
+ * runs keep their whole columns from it. WHY: the cut lies in the widest gap between
+ * the loops, so for a small loop it is across the tube, and from there each
+ * column runs half round it: a doughnut of 10 and 3 a box takes a cap 1e-5
+ * thick from by its outside came −1.6e-6 where the cap is 2e-9, and 4.9 %
+ * off at 1e-4 on one of 5 and 3 (the 7d-12).
+ */
+function cutLoopReference(
+  region: FaceRegion,
+  cut: number,
+  loop: MappedLoop
+): number | null {
+  if (loop.winding.u !== 0 || loop.winding.v !== 0) return null
+  const P = region.periods.v as number
+  const reduce = (v: number) => cut + ((((v - cut) % P) + P) % P)
+  let lo = Infinity
+  let hi = -Infinity
+  for (const run of loop.runs) {
+    if (run.kind === "pole") return null
+    for (const x of run.samples) {
+      const v = reduce(x.v)
+      lo = Math.min(lo, v)
+      hi = Math.max(hi, v)
     }
   }
   return Number.isFinite(lo) ? (lo + hi) / 2 : null

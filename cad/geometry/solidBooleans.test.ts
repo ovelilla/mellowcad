@@ -505,6 +505,88 @@ describe("booleans in each closed form", () => {
       expect((brepVolume(rest) - (vt - cap)) / cap).toBeCloseTo(0, 12)
     }
   })
+
+  it("combines boxes and cylinders a hair apart, stacked or side by side, losing only the sheet between them", () => {
+    // WHY: one plane within the tolerance, their faces are sorted as one, as
+    // ACIS merges them, and what lies between is lost, the gap times its
+    // area. The 7d-11 refused every such pair of planes (`sameApart`); only
+    // a face bounded by a spline or a swept edge still is (the 7d-12's
+    // second reading of the 7d-11).
+    const A = box(0, 0, 0, 10, 10, 10)
+    const C = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 10, 1)
+    for (const g of [2e-8, 2.2e-7, 5e-7, -2e-7]) {
+      const stacked = box(3, 3, 10 + g, 4, 4, 5)
+      const u = brepBoolean("union", A, stacked)!
+      expect(brepIsClosed(u)).toBe(true)
+      expect(Math.abs(brepVolume(u) - 1080)).toBeLessThan(2 * 16 * Math.abs(g))
+      const beside = box(5, 2, 0, 10, 6, 10 + g)
+      const i = brepBoolean("intersect", A, beside)!
+      expect(Math.abs(brepVolume(i) - 300)).toBeLessThan(2 * 30 * Math.abs(g))
+      const ring = roundBrep({ x: 0.5, y: 0, z: 10 + g }, Z, X, 2, 2, 5, 1)
+      const on = brepBoolean("union", C, ring)!
+      expect(brepIsClosed(on)).toBe(true)
+      expect(Math.abs(brepVolume(on) - Math.PI * (90 + 20))).toBeLessThan(
+        2 * 4 * Math.PI * Math.abs(g)
+      )
+    }
+  })
+
+  it("measures a thin cap a box takes from a doughnut by its outside, against its own integral", () => {
+    // WHY: the face round the doughnut is unrolled at a cut across the tube
+    // from the cap, and its columns from there ran half round it: the cap
+    // 1e-5 thick came −1.6e-6 where it is 2e-9, and 4.9 % off at 1e-4 on
+    // one of 5 and 3 (the 7d-12). Each stretch of the cap, at a height z,
+    // is two disks' sliver beyond x = a: ρ²(x − sin x)/2, x twice the angle
+    // to the rim, by its series where it would cancel.
+    const sliver = (rho: number, a: number) => {
+      if (rho <= a) return 0
+      const x = 4 * Math.asin(Math.sqrt((rho - a) / (2 * rho)))
+      const x2 = x * x
+      const d =
+        x < 0.1
+          ? x * x2 * (1 / 6 - x2 * (1 / 120 - x2 * (1 / 5040 - x2 / 362880)))
+          : x - Math.sin(x)
+      return (rho * rho * d) / 2
+    }
+    // Through z = r sin θ over the θ the cap spans, piled at its ends.
+    const cap = (R: number, r: number, a: number) => {
+      const top = Math.acos((a - R) / r)
+      const g = [
+        -0.906179845938664, -0.5384693101056831, 0, 0.5384693101056831,
+        0.906179845938664,
+      ]
+      const w = [
+        0.23692688538486683, 0.47862867049936647, 0.5688888888888889,
+        0.47862867049936647, 0.23692688538486683,
+      ]
+      const m = 2000
+      let sum = 0
+      for (let i = 0; i < m; i++) {
+        for (let k = 0; k < 5; k++) {
+          const s = -1 + (2 * (i + 0.5 + g[k] / 2)) / m
+          const th = top * Math.sin((Math.PI / 2) * s)
+          const dth = top * (Math.PI / 2) * Math.cos((Math.PI / 2) * s)
+          const c = r * Math.cos(th)
+          sum += w[k] * (sliver(R + c, a) - sliver(R - c, a)) * c * dth
+        }
+      }
+      return sum / m
+    }
+    for (const [R, r, eps] of [
+      [10, 3, 1e-5],
+      [10, 3, 1e-4],
+      [5, 3, 1e-4],
+      [3.5, 3, 1e-5],
+    ]) {
+      const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+      const a = R + r - eps
+      const beyond = box(a, -50, -50, 50, 100, 100)
+      const piece = brepBoolean("intersect", torus, beyond)!
+      expect(brepIsClosed(piece)).toBe(true)
+      expect(eulerHolds(piece)).toBe(true)
+      expect(brepVolume(piece) / cap(R, r, a) - 1).toBeCloseTo(0, 8)
+    }
+  })
 })
 
 describe("booleans of any solids", () => {

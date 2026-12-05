@@ -606,10 +606,16 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         // two prisms whose tops lay 2.2e-7 apart came 6.1e-2 off (the
         // 7d-11's second reading). The same plane twice is 1e-15 apart; only
         // planes, as SWEEP's pieces repeat their tori and cylinders less
-        // closely and were refused.
+        // closely and were refused. WHY only a face bounded by a spline or
+        // a swept edge: those prisms' caps; boxes and cylinders stacked or
+        // side by side 2e-8 to 5e-7 apart lose only the sheet between them
+        // (1e-7 to 6e-6 of some 300), as ACIS merges faces within its
+        // tolerance, and refused they could not be combined at all (the
+        // 7d-12's second reading of the 7d-11).
         if (
           f.surface.kind === "plane" &&
           f.surface !== g.surface &&
+          (boundedByGeneral(a, f) || boundedByGeneral(b, g)) &&
           sameApart(a, f, b, g, box, tolerance)
         ) {
           throw new SolidBooleanError("unsupported")
@@ -1244,12 +1250,24 @@ function lyingTrace(tolerance: number): number {
 }
 
 /**
+ * Whether a face runs along a spline or a swept edge anywhere: an extruded
+ * spline's cap, a sweep's.
+ */
+function boundedByGeneral(solid: Brep, face: BrepFace): boolean {
+  return face.loops.some((loop) =>
+    loop.some((c) => {
+      const kind = solid.edges[c.edge].curve.kind
+      return kind === "spline" || kind === "swept"
+    })
+  )
+}
+
+/**
  * Whether two plane faces, one plane within the tolerance, lie apart by more
- * than a trace at a vertex of either within their boxes' overlap: planes
- * part linearly, so their vertices show it. WHY not their faces' points:
- * every pair of coplanar faces (each prism's base, its straight side) took
- * a grid of each, and the booleans of extruded splines ran past their time
- * under the gate.
+ * than {@link PLANE_TRACE} where a spline or swept edge of either runs inside
+ * the other. WHY not their faces' points: every pair of coplanar faces (each
+ * prism's base, its straight side) took a grid of each, and the booleans of
+ * extruded splines ran past their time under the gate.
  */
 function sameApart(
   a: Brep,
@@ -1259,24 +1277,61 @@ function sameApart(
   box: Box3,
   tolerance: number
 ): boolean {
-  for (const [solid, face, other] of [
-    [a, f, g],
-    [b, g, f],
+  for (const [solid, face, otherSolid, other] of [
+    [a, f, b, g],
+    [b, g, a, f],
   ] as const) {
+    if (face.surface.kind !== "plane") continue
+    const n = face.surface.normal
     for (const loop of face.loops) {
       for (const c of loop) {
-        const q = solid.vertices[solid.edges[c.edge].start]
-        if (!inBox(q, box, tolerance)) continue
-        if (
-          Math.abs(surfaceLevel(other.surface, q).value) > lyingTrace(tolerance)
-        ) {
-          return true
+        const edge = solid.edges[c.edge]
+        // WHY only a spline's or a swept edge's points, and only inside the
+        // other face: where faces bounded so cross, one's edge runs into
+        // the other; a straight edge beside a box, or caps that do not
+        // overlap at all, combine losing only the sheet (its second
+        // reading: a box 2e-10 to 1e-8 by a prism's cap, prisms 0.01
+        // apart, refused).
+        if (edge.curve.kind !== "spline" && edge.curve.kind !== "swept") {
+          continue
+        }
+        const t = edgeTrace(solid, edge)
+        for (let i = 0; i <= SAME_APART_SAMPLES; i++) {
+          const p = t.point(t.t0 + ((t.t1 - t.t0) * i) / SAME_APART_SAMPLES)
+          if (!inBox(p, box, tolerance)) continue
+          // On its own plane first: a marched edge only comes within its
+          // fit of it, which is no parting of the planes.
+          const q = sub3(p, scale3(n, surfaceLevel(face.surface, p).value))
+          if (facePlace(otherSolid, other, q, tolerance) !== "inside") continue
+          if (
+            Math.abs(surfaceLevel(other.surface, q).value) >
+            PLANE_TRACE * tolerance
+          ) {
+            return true
+          }
         }
       }
     }
   }
   return false
 }
+
+/**
+ * Points along each edge {@link sameApart} reads. WHY not the vertices
+ * alone: those of two prisms' caps, one mirrored over the other, lay outside
+ * where the caps overlap, and the union came 0.102 off (the 7d-12's second
+ * reading of the 7d-11).
+ */
+const SAME_APART_SAMPLES = 32
+
+/**
+ * How far apart two planes may be and be one, as a share of the tolerance,
+ * where either is bounded by a spline or a swept edge. WHY below
+ * {@link LYING_TRACE}: those prisms' caps 1e-9 to 1e-6 apart, sorted as one
+ * plane, lost 0.102 of the union, not the sheet; at 1e-10 only the sheet
+ * (1.5e-8). The same plane twice is 1e-15 apart.
+ */
+const PLANE_TRACE = 1e-4
 
 /**
  * Whether, where two faces lie within ten tolerances of each other with

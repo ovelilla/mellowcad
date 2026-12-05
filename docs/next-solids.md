@@ -30,7 +30,9 @@ barra junto al ápice, las extrusiones de splines que salen de un extremo con un
 intersección vacía) arregladas o rehusadas, y las bolas grandes tangentes en el ápice exactas; la
 7d-11, en parte (2/12/2026): las cifras erróneas que dejó la 7d-10 (las barras de radios casi iguales
 y las casi paralelas, el toro enorme, la barra junto al ápice, las extrusiones de splines casi a ras)
-arregladas o rehusadas; lo siguiente es la 7d-12, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+arregladas o rehusadas; la 7d-12, en parte (5/12/2026): los casquetes finos de un toro exactos, las
+cajas y los cilindros a un pelo combinados otra vez (una regresión de la 7d-11) y los prismas espejados
+rehusados; lo siguiente es lo que queda de la 7d-12 (la 7d-13), la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -990,6 +992,35 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      el ápice, a 1,4e13). En un barrido de 400 casos de la propiedad de los cruces, de 4 fallos a 1,
      que el arreglo del rayo resuelve (en la prueba fija); en otros 400 con todo, 1: una lámina de 2,7e-5 de ancho a 0,06 del extremo, casi tangentes, que sigue
      en el punto 1 con las demás casi tangentes.
+
+     **Hecha en parte** (5/12/2026; lo demás, la 7d-13). **Hecho**: los casquetes finos de un toro,
+     que una caja quita por fuera: la cara alrededor del toro se desenrolla en un corte puesto en el
+     mayor hueco entre sus lazos, al otro lado del tubo para un lazo pequeño, y sus columnas
+     recorrían medio tubo hasta él; un casquete de 1e-5 de un toro de 10 y 3 salía −1,6e-6 donde es
+     1,96e-9, y uno de 1e-4 de 5 y 3, un 4,9 % fuera. Ahora un lazo que no gira en `u` las integra
+     desde la mitad de su propia altura (`cutLoopReference`), como ya hacían los barridos y las NURBS:
+     de 1e-1 a 1e-5 de grueso, de pie y girados a 1.000 del origen, a menos de 1e-8 de su integral
+     propia (su segunda lectura, unas 1.000 booleanas y las 644 pruebas de toros: igual o mejor en
+     todo, ninguna peor). **No reproducido**: el toro de cuerno o a 6,4e-4 de serlo con una caja (unas
+     3.500 operaciones, aquí y en `91a56cf9`: todas exactas o rehusadas, ninguna abierta). **La
+     segunda lectura que faltó** (el ápice, `lyingApart` y `sameApart`): una regresión de la 7d-11,
+     cajas y cilindros apilados o de lado a 2e-8–5e-7 rehusados todos (`sameApart` rehusaba cualquier
+     par de planos así; antes se combinaban perdiendo solo la lámina), arreglada: solo se rehúsan
+     planos limitados por una arista spline o de barrido; y dos prismas, uno reflejado sobre el otro,
+     con las tapas a 1e-9–1e-6, la unión 0,102 fuera, ahora rehusados (`sameApart` lee puntos de sus
+     aristas, no solo los vértices, a una diezmilésima de la tolerancia).
+   - **7d-13 — lo que queda de la 7d-12**, por este orden:
+     1. De la segunda lectura del ápice (sin arreglar, cifras pequeñas): dos ápices de cono en un
+        sólido, medido desde el primero (1e-7 relativo, la unión de dos uniones barra–cono); la punta de
+        una pirámide con una barra que pasa a 2e-8 (3,2e-7 absoluto: el mismo agujero que el cono, que
+        `brepMeasurePoint` no cubre); los momentos de MASSPROP de la tapa de spline, medidos aún sobre
+        sus lazos sin ajustar (`planeFaceMoments`, 1,4e-11); el muestreo de `lyingApart`, que se salta
+        un bulto entre muestras (tapado por otra negativa, que tarda 35–70 s).
+     2. El punto 1 de la 7d-12 sin tocar: el tubo de s64 girado y su construcción girada rehusada,
+        las extrusiones de splines casi tangentes en su extremo común (2,4e-4), las separadas menos de
+        una centésima de la tolerancia, el círculo racional con el cilindro a 1e-8, las bolas de un
+        pelo junto al ápice (3,8e-9) y la bola con la barra por dentro (1,4e-9).
+     3. Los puntos 2 a 5 de la 7d-11.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

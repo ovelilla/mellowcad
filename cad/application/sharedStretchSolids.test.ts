@@ -40,11 +40,18 @@ function answer(cad: CadHarness, ...texts: string[]): CadHarness {
   return cad
 }
 
-/** CV points at x = 0, 50/(n − 1), …, 50, the spline JOINed to the line back along y = 0 and extruded. */
-function prism(ys: readonly number[], height: number): Brep {
+/**
+ * CV points at x = 0, 50/(n − 1), …, 50, the spline JOINed to the line back
+ * along y = 0 and extruded; `mirrored`, over y = 12.5: down from y = 25.
+ */
+function prism(ys: readonly number[], height: number, mirrored = false): Brep {
   const cad = createHarness({})
-  const points = ys.map((y, i) => `${(50 * i) / (ys.length - 1)},${y}`)
-  answer(cad, "SPLINE", "_M", "_CV", ...points, "", "LINE", "50,0", "0,0", "")
+  const points = ys.map(
+    (y, i) => `${(50 * i) / (ys.length - 1)},${mirrored ? 25 - y : y}`
+  )
+  const base = mirrored ? 25 : 0
+  answer(cad, "SPLINE", "_M", "_CV", ...points, "")
+  answer(cad, "LINE", `50,${base}`, `0,${base}`, "")
   answer(cad, "ZOOM", "_E", "JOIN", "_ALL", "", "EXTRUDE", "_ALL", "")
   answer(cad, `${height}`)
   const solid = cad
@@ -466,6 +473,69 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     ]) {
       expect(() => brepBoolean("union", x, y)).toThrow(SolidBooleanError)
     }
+  })
+
+  it("refuses two prisms, one mirrored over the other, whose caps lie 1e-9 to 1e-6 apart, either first", () => {
+    // WHY: their caps' vertices lie outside where the caps overlap, which
+    // only their edges cross, and sorted as one plane the union came 0.102
+    // off at any gap from 1e-9 to 1e-6, not the sheet (`sameApart`, the
+    // 7d-12's second reading of the 7d-11). Level, they combine.
+    const pa = [
+      0, 4.832547341745375, 16.20556838134656, 5.0180518730477885,
+      6.897479390265528, 15.350684039132382, 18.162943456723728, 0,
+    ]
+    const pb = [
+      0, 13.023594803185748, 16.06576094079285, 8.479741036704663,
+      13.703380953325158, 6.064642803712937, 17.79112909440005, 0,
+    ]
+    const h = 10.996940649812487
+    const a = prism(pa, h)
+    for (const dh of [1e-9, 2.2316e-7]) {
+      const b = prism(pb, h + dh, true)
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        expect(() => brepBoolean("union", x, y)).toThrow(SolidBooleanError)
+      }
+    }
+    const level = prism(pb, h, true)
+    const u = brepBoolean("union", a, level)!
+    const i = brepBoolean("intersect", a, level)!
+    expect(
+      brepVolume(u) + brepVolume(i) - brepVolume(a) - brepVolume(level)
+    ).toBeCloseTo(0, 8)
+    // Its second reading: caps that do not overlap, and a box by a prism's
+    // straight side, combine as before, losing only the sheet.
+    const apart = prism(
+      [
+        0, 10.766571673211, 15.951211947731238, 11.79372846589407,
+        13.897965870983562, 9.348493224447555, 0,
+      ],
+      12.689628604654981 + 2.2e-7,
+      true
+    )
+    const near = prism(
+      [
+        0, 2.825479587365996, 2.512780181297412, 12.925435495885795,
+        9.6147298738917, 14.61632800396651, 0,
+      ],
+      12.689628604654981
+    )
+    expect(brepVolume(brepBoolean("union", near, apart)!)).toBeCloseTo(
+      brepVolume(near) + brepVolume(apart),
+      9
+    )
+    const beside = boxBrep(
+      { x: 10, y: -5, z: 0 },
+      { x: 20, y: 0, z: 0 },
+      { x: 0, y: 5, z: 0 },
+      { x: 0, y: 0, z: h + 1e-9 }
+    )
+    expect(brepVolume(brepBoolean("union", a, beside)!)).toBeCloseTo(
+      brepVolume(a) + brepVolume(beside),
+      6
+    )
   })
 
   it("refuses splines within ten tolerances of each other that cross or part by more than one, either first", () => {
