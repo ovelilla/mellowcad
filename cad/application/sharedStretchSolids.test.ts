@@ -6,11 +6,15 @@ import { eulerHolds } from "../../test/breps"
 import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
 import {
   type Brep,
+  type BrepSurface,
   boxBrep,
   brepIsClosed,
   brepVolume,
 } from "../geometry/solids"
 import { SolidBooleanError, brepBoolean } from "../geometry/solidBooleans"
+import { brepMoments } from "../geometry/massProperties"
+import { lyingApart } from "../geometry/intersections"
+import { MODEL_TOLERANCE } from "../geometry/planarCurves"
 import {
   type BSplineCurve,
   bsplineBreakpoints,
@@ -140,7 +144,12 @@ function sound(brep: Brep | null): number {
   if (!brep) return 0
   expect(brepIsClosed(brep)).toBe(true)
   expect(eulerHolds(brep)).toBe(true)
-  return brepVolume(brep)
+  const volume = brepVolume(brep)
+  // MASSPROP's volume is its moments' (domain/massProperties.ts): measured
+  // the same way, or a cap's spline read apart came 1.4e-11 off (8.4e-8).
+  const moments = brepMoments(brep).measure
+  expect(Math.abs(moments - volume)).toBeLessThan(1e-12 * Math.max(1, volume))
+  return volume
 }
 
 /** ssi/i62's two profiles: the same first four points, the fifth 10 or 20 high. */
@@ -586,6 +595,70 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
           expect(() => brepBoolean(op, x, y)).toThrow(SolidBooleanError)
         }
       }
+    }
+  })
+
+  it("reads how far sections part at every piece of their splines, a point nudged between two samples too (the 7d-12's second reading)", () => {
+    // WHY: read at 64 samples along the stretch, of 77 pieces, a control
+    // point nudged 2e-8 read 8.2e-9 apart, under the trace, where they part
+    // by 1.2e-8 (`lyingApart`).
+    const n = 80
+    const pa = Array.from({ length: n }, (_, i) => 10 + 3 * Math.sin(i / 8))
+    const pb = [...pa]
+    pb[n - 3] += 5
+    pb[5] += 2e-8
+    const wall = (ys: readonly number[]): BrepSurface => ({
+      kind: "extrusion",
+      profile: { kind: "spline", curve: splineOf(ys) },
+      direction: { x: 0, y: 0, z: 1 },
+    })
+    const box = { min: { x: -1, y: -1, z: 0 }, max: { x: 51, y: 30, z: 10 } }
+    const apart = lyingApart(wall(pa), wall(pb), box)
+    expect(apart).toBeGreaterThan(1e-2 * MODEL_TOLERANCE)
+    expect(apart).toBeLessThan(2e-8)
+  })
+
+  it("combines closed splines drawn from another control point, either first, exact (the 7d-13's second reading)", () => {
+    // WHY: read from the seam of the other, where Newton stopped, two such
+    // rings lying on each other were 34.6 apart and refused, where they are
+    // exact (`closestNear`).
+    const ring = (shift: number, pull = 1) => {
+      const cad = createHarness({})
+      const points = Array.from({ length: 12 }, (_, i) => {
+        const j = (i + shift) % 12
+        const r = j === 7 ? 20 * pull : 20
+        const t = (2 * Math.PI * j) / 12
+        return `${r * Math.cos(t)},${r * Math.sin(t)}`
+      })
+      answer(cad, "SPLINE", "_M", "_CV", ...points, "_C")
+      answer(cad, "EXTRUDE", "_L", "", "10")
+      return cad
+        .entities()
+        .find((e): e is Solid3dEntity => e.type === "solid3d")!.brep
+    }
+    const a = ring(0)
+    const whole = brepVolume(a)
+    for (const shift of [1, 3]) {
+      const b = ring(shift)
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        expect(sound(brepBoolean("union", x, y))).toBeCloseTo(whole, 9)
+        expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(whole, 9)
+        expect(sound(brepBoolean("subtract", x, y))).toBeCloseTo(0, 9)
+      }
+    }
+    const b = ring(2, 0.8)
+    const vb = brepVolume(b)
+    for (const [x, y, vx] of [
+      [a, b, whole],
+      [b, a, vb],
+    ] as const) {
+      const u = sound(brepBoolean("union", x, y))
+      const i = sound(brepBoolean("intersect", x, y))
+      expect(u + i).toBeCloseTo(whole + vb, 9)
+      expect(sound(brepBoolean("subtract", x, y))).toBeCloseTo(vx - i, 9)
     }
   })
 })

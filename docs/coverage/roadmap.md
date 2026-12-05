@@ -92,8 +92,12 @@ us to walk again, whereas a command costs the same before or after it.
    tangent at an apex exact (modify.md); 7d-11 in part (2026-12-02): the wrong figures 7d-10's
    second readings found fixed or refused (bars whose radii lie a hair apart or whose axes are
    nearly parallel, the cap a plane takes off a big torus, a bar beside an apex measured about it,
-   extruded splines and planes a hair apart) (modify.md). Next, 7d-12 (a horn torus with a box
-   10–200 % off, s64's tube turned in space, extruded splines meeting nearly tangent at a shared
+   extruded splines and planes a hair apart) (modify.md); 7d-12 in part (2026-12-05): a doughnut's
+   thin cap exact, boxes and cylinders a hair apart combined again, mirrored spline prisms refused, a
+   horn torus with a box not found again (modify.md); 7d-13 in part (2026-12-05): a solid's separate
+   pieces each measured about its own apex, MASSPROP's moments of a spline cap read as its volume,
+   how far extruded splines part read at every piece (modify.md). Next, the rest of 7d-13 (a
+   pyramid's tip, s64's tube turned in space, extruded splines meeting nearly tangent at a shared
    end, the balls a hair from an apex, then the balls still refused, the corner where both offsets
    shrink, faces lying on each other in part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings

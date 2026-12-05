@@ -9,9 +9,10 @@ import { RegionFace } from "./planarRegions"
 import {
   Brep,
   BrepFace,
-  brepMeasurePoint,
+  brepMeasureParts,
   loopHeights,
   planarFace,
+  planeSplineEdge,
   sweptSpan,
   tubeHalfAngle,
 } from "./solids"
@@ -133,10 +134,12 @@ class Flux {
  * those, so no rule here approximates.
  */
 export function brepMoments(brep: Brep): Moments {
-  const origin = brepMeasurePoint(brep)
-  const flux = new Flux()
-  for (const face of brep.faces) faceFlux(brep, face, origin, flux)
-  return flux.moments(origin)
+  const parts = brepMeasureParts(brep).map(({ faces, about }) => {
+    const flux = new Flux()
+    for (const face of faces) faceFlux(brep, face, about, flux)
+    return flux.moments(about)
+  })
+  return parts.length === 1 ? parts[0] : (momentsSum(parts) as Moments)
 }
 
 function faceFlux(brep: Brep, face: BrepFace, about: Vec3, flux: Flux): void {
@@ -341,6 +344,12 @@ function planeFaceMoments(
         for (const { p, d, w } of met) {
           const at = sub3(p, about)
           add({ x: dot3(at, ex), y: dot3(at, ey) }, dot3(d, ey), w)
+        }
+        return
+      }
+      if (c.kind === "spline") {
+        for (const piece of planeSplineEdge(brep, coedge, flat, about)) {
+          curveMoments(piece, add, sum, origin)
         }
         return
       }

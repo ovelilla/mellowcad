@@ -1064,9 +1064,51 @@ export function loopHeights(
 }
 
 /**
+ * A plane face's spline edge as its region reads it, in the face's axes from
+ * `about`: its own curve, and a chord from its vertex to each end of it.
+ * WHY not its ends moved onto the vertices, as `planarFace` draws it: that
+ * moves the end span whole, and an end 3.6e-8 off a vertex pooled with the
+ * other solid's (two extruded splines leaving one end along one tangent)
+ * moved a span 20 long, the cap 2.9e-8 off its area one way round and not
+ * the other (the 7d-10's second reading). The chords close the loop by the
+ * gap times its own length, not the span's. MASSPROP's moments read it so
+ * too (`planeFaceMoments`).
+ */
+export function planeSplineEdge(
+  brep: Brep,
+  coedge: Coedge,
+  flat: PlanarFace,
+  about: Vec3
+): readonly PlanarCurve[] {
+  const { start, end, curve } = brep.edges[coedge.edge]
+  if (curve.kind !== "spline") return []
+  const toFlat = (p: Vec3) => {
+    const q = sub3(p, about)
+    return { x: dot3(q, flat.axes.x), y: dot3(q, flat.axes.y), z: 0 }
+  }
+  const own = splineMapped(curve.curve, toFlat)
+  const { start: lo, end: hi } = bsplineDomain(own)
+  const [from, to] = coedge.reversed ? [hi, lo] : [lo, hi]
+  const [v0, v1] = coedge.reversed ? [end, start] : [start, end]
+  return [
+    { kind: "spline", curve: own, from, to },
+    {
+      kind: "line",
+      start: toFlat(brep.vertices[v0]),
+      end: bsplinePoint(own, from),
+    },
+    {
+      kind: "line",
+      start: bsplinePoint(own, to),
+      end: toFlat(brep.vertices[v1]),
+    },
+  ]
+}
+
+/**
  * A plane face's area by Green, its swept edges along their exact
- * trajectories (`trajectoryRule`), the rest as `planarFace` draws them:
- * that draws a swept edge as a spline near it, and the walls beside the face
+ * trajectories (`trajectoryRule`), its splines as `planeSplineEdge` reads
+ * them, the rest as `planarFace` draws them: that draws a swept edge as a spline near it, and the walls beside the face
  * are measured on the trajectory itself.
  */
 function planeFaceArea(
@@ -1090,35 +1132,9 @@ function planeFaceArea(
         return
       }
       if (c.kind === "spline") {
-        // Its own curve, and a chord from its vertex to each end of it.
-        // WHY not its ends moved onto the vertices, as `planarFace` draws it:
-        // that moves the end span whole, and an end 3.6e-8 off a vertex
-        // pooled with the other solid's (two extruded splines leaving one
-        // end along one tangent) moved a span 20 long, the cap 2.9e-8 off
-        // its area one way round and not the other (the 7d-10's second
-        // reading). The chords close the loop by the gap times its own
-        // length, not the span's.
-        const toFlat = (p: Vec3) => {
-          const q = sub3(p, about)
-          return { x: dot3(q, flat.axes.x), y: dot3(q, flat.axes.y), z: 0 }
+        for (const piece of planeSplineEdge(brep, coedge, flat, about)) {
+          area += curveSweptArea(piece)
         }
-        const own = splineMapped(c.curve, toFlat)
-        const { start: lo, end: hi } = bsplineDomain(own)
-        const [from, to] = coedge.reversed ? [hi, lo] : [lo, hi]
-        const { start, end } = brep.edges[coedge.edge]
-        const [v0, v1] = coedge.reversed ? [end, start] : [start, end]
-        area +=
-          curveSweptArea({ kind: "spline", curve: own, from, to }) +
-          curveSweptArea({
-            kind: "line",
-            start: toFlat(brep.vertices[v0]),
-            end: bsplinePoint(own, from),
-          }) +
-          curveSweptArea({
-            kind: "line",
-            start: bsplinePoint(own, to),
-            end: toFlat(brep.vertices[v1]),
-          })
         return
       }
       if (c.kind !== "swept") {
@@ -1516,6 +1532,57 @@ export function brepMeasurePoint(brep: Brep): Vec3 {
 }
 
 /**
+ * Its faces in the pieces that share no edge, each closed on its own, with
+ * the point each is measured about ({@link brepMeasurePoint} of its own
+ * vertices). WHY: two pieces each with a pinhole at a cone's apex were
+ * measured about the first's, and the other's flux moved with the distance
+ * between them: two unions of a bar and a cone 1,000 apart came 6.9e-5 off,
+ * 8.3e-5 the other first (the 7d-12's second reading). Two pinholes in one
+ * piece are still measured about the first.
+ */
+export function brepMeasureParts(
+  brep: Brep
+): readonly { readonly faces: readonly BrepFace[]; readonly about: Vec3 }[] {
+  const root = brep.faces.map((_, i) => i)
+  const find = (i: number): number => {
+    while (root[i] !== i) i = root[i] = root[root[i]]
+    return i
+  }
+  const user: number[] = new Array<number>(brep.edges.length).fill(-1)
+  brep.faces.forEach((face, i) => {
+    for (const loop of face.loops) {
+      for (const { edge } of loop) {
+        if (user[edge] < 0) user[edge] = i
+        else root[find(i)] = find(user[edge])
+      }
+    }
+  })
+  const parts = new Map<number, BrepFace[]>()
+  brep.faces.forEach((face, i) => {
+    const r = find(i)
+    const part = parts.get(r)
+    if (part) part.push(face)
+    else parts.set(r, [face])
+  })
+  if (parts.size <= 1) {
+    return [{ faces: brep.faces, about: brepMeasurePoint(brep) }]
+  }
+  return [...parts.values()].map((faces) => {
+    const own = new Set<number>()
+    for (const face of faces) {
+      for (const loop of face.loops) {
+        for (const { edge } of loop) {
+          own.add(brep.edges[edge].start)
+          own.add(brep.edges[edge].end)
+        }
+      }
+    }
+    const vertices = [...own].sort((a, b) => a - b).map((v) => brep.vertices[v])
+    return { faces, about: brepMeasurePoint({ vertices, edges: [], faces }) }
+  })
+}
+
+/**
  * How far its faces, as measured, leave it open: the most its volume
  * changes as the point it is measured about moves within its box, as a
  * share of the volume (of 1 for less). Nought for a closed boundary measured
@@ -1576,13 +1643,12 @@ export function brepArea(brep: Brep): number {
  * along its outward normal.
  */
 export function brepVolume(brep: Brep): number {
-  const about = brepMeasurePoint(brep)
-  return (
-    brep.faces.reduce(
-      (sum, face) => sum + faceMeasures(brep, face, about, "flux").flux,
-      0
-    ) / 3
-  )
+  let sum = 0
+  for (const { faces, about } of brepMeasureParts(brep)) {
+    for (const face of faces)
+      sum += faceMeasures(brep, face, about, "flux").flux
+  }
+  return sum / 3
 }
 
 /**

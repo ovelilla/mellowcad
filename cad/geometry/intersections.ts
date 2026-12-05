@@ -8,7 +8,7 @@ import {
   scale3,
   sub3,
 } from "./Vec3"
-import { Vec2 } from "./Vec2"
+import { V, Vec2 } from "./Vec2"
 import { arbitraryAxis } from "./ocs"
 import {
   BSplineCurve,
@@ -21,6 +21,7 @@ import { EdgeTrace, splineFirst } from "./brepCurves"
 import {
   PlanarCurve,
   curveClosest,
+  curveDerivative,
   curveMeetings,
   curvePoint,
 } from "./planarCurves"
@@ -1023,8 +1024,19 @@ export function partlyLying(
   return curveMeetings(found.sa, found.sb).overlaps.length > 0
 }
 
-/** Samples along each stretch two sections share that {@link lyingApart} measures them at. */
+/** Samples along each stretch two sections share that {@link lyingApart} measures them at, at least. */
 const LYING_SAMPLES = 64
+
+/**
+ * Samples along each piece of a spline section between two knots, at least.
+ * WHY: 64 along a stretch of 147 pieces left most pieces unread, and a
+ * control point nudged 3e-8 between two samples read 4.8e-9 apart, under
+ * the trace, where they part by 2e-8 (the 7d-12's second reading).
+ */
+const LYING_PIECE_SAMPLES = 4
+
+/** Golden-section steps that close in on the farthest sample: 0.618³⁰ of the span round it. */
+const LYING_REFINE_STEPS = 30
 
 /**
  * How far apart, at most, the sections of two extrusions that lie on each
@@ -1032,20 +1044,93 @@ const LYING_SAMPLES = 64
  * WHY: those stretches are found where three points lie within the
  * tolerance, and two splines whose points were nudged a few hundred-
  * millionths apart passed as sharing one: the sheet between them was lost
- * (A − B empty where it is 1.46e-6: the 7d-11's second reading).
+ * (A − B empty where it is 1.46e-6: the 7d-11's second reading). Read at
+ * every piece of the spline, each station's nearest point on the whole
+ * other section, and closed in on round the farthest.
  */
 export function lyingApart(a: BrepSurface, b: BrepSurface, box: Box3): number {
   const found = parallelSections(a, b, box)
   if (found === null || found === "unsupported") return 0
+  const { sa, sb } = found
   let most = 0
-  for (const o of curveMeetings(found.sa, found.sb).overlaps) {
-    for (let i = 0; i <= LYING_SAMPLES; i++) {
-      const s = o.s0 + ((o.s1 - o.s0) * i) / LYING_SAMPLES
-      const p = curvePoint(found.sa, s)
-      most = Math.max(most, curveClosest(found.sb, p).distance)
+  for (const o of curveMeetings(sa, sb).overlaps) {
+    const at = lyingStations(sa, o.s0, o.s1)
+    const read = at.map((s) => curveClosest(sb, curvePoint(sa, s)))
+    let k = 0
+    for (let i = 1; i < read.length; i++) {
+      if (read[i].distance > read[k].distance) k = i
     }
+    let lo = at[Math.max(0, k - 1)]
+    let hi = at[Math.min(at.length - 1, k + 1)]
+    let near = read[k].s
+    const apart = (s: number) => {
+      const p = curvePoint(sa, s)
+      const found = closestNear(sb, p, near)
+      near = found.s
+      return found.distance
+    }
+    let top = read[k].distance
+    const g = (Math.sqrt(5) - 1) / 2
+    for (let i = 0; i < LYING_REFINE_STEPS && hi - lo > 0; i++) {
+      const m1 = hi - g * (hi - lo)
+      const m2 = lo + g * (hi - lo)
+      const f1 = apart(m1)
+      const f2 = apart(m2)
+      top = Math.max(top, f1, f2)
+      if (f1 > f2) hi = m2
+      else lo = m1
+    }
+    most = Math.max(most, top)
   }
   return most
+}
+
+/** Where {@link lyingApart} reads a section between `s0` and `s1`: evenly, and through each piece of a spline. */
+function lyingStations(c: PlanarCurve, s0: number, s1: number): number[] {
+  const cuts = [s0, s1]
+  if (c.kind === "spline") {
+    for (const k of new Set(c.curve.knots)) {
+      const s = (k - c.from) / (c.to - c.from)
+      if (s > s0 && s < s1) cuts.push(s)
+    }
+  }
+  cuts.sort((x, y) => x - y)
+  const even = Math.ceil(LYING_SAMPLES / (cuts.length - 1))
+  const n = Math.max(LYING_PIECE_SAMPLES, even)
+  const at = [s0]
+  for (let i = 0; i + 1 < cuts.length; i++) {
+    for (let j = 1; j <= n; j++) {
+      at.push(cuts[i] + ((cuts[i + 1] - cuts[i]) * j) / n)
+    }
+  }
+  return at
+}
+
+/**
+ * The point of `c` nearest `p`, by Newton from `s` near it: round the
+ * farthest station, from its own nearest point. Where Newton reaches an end
+ * of `c` or does not settle, the whole curve's ({@link curveClosest}). WHY:
+ * a closed spline's seam is an end Newton cannot pass, and read from the
+ * seam two closed extrusions lying on each other were 34.6 apart, refused
+ * where they are exact (the 7d-13's second reading).
+ */
+function closestNear(
+  c: PlanarCurve,
+  p: Vec2,
+  s: number
+): { readonly s: number; readonly distance: number } {
+  for (let i = 0; i < 8; i++) {
+    const d = curveDerivative(c, s)
+    const sq = V.lengthSq(d)
+    if (!(sq > 0)) break
+    const next = s + V.dot(V.sub(p, curvePoint(c, s)), d) / sq
+    if (!(next > 0 && next < 1)) break
+    if (Math.abs(next - s) <= 1e-15) {
+      return { s: next, distance: V.distance(curvePoint(c, next), p) }
+    }
+    s = next
+  }
+  return curveClosest(c, p)
 }
 
 type Cylinder = Extract<BrepSurface, { kind: "cylinder" }>

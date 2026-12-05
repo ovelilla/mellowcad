@@ -1528,7 +1528,9 @@ close); off without a word, as before the 7d-11 (sweeps' and second readings' fi
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
-from the origin, at its pinch, either here or before the 7d-11), seven differences of a torus and a box returned open (a
+from the origin, at its pinch, either here or before the 7d-11), a bar whose side passes 2e-8
+beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
+is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), two extruded splines that reach their shared end
 nearly along one tangent (6e-5 apart: 2.4e-4 off in three operations of six, the others refused),
 two nudged apart by less than a hundredth of the tolerance (the sheet between them lost: 6.6e-9

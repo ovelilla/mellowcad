@@ -41,12 +41,15 @@ function greenMeasures(brep: Brep): { volume: number; area: number } {
       area += length3(n) * w
     }
   }
-  // The planes' share, as brepVolume measures them.
-  const flat: Brep = { ...brep, faces: planes }
-  return {
-    volume: flux / 3 + brepVolume(flat),
-    area: area + brepArea(flat),
+  // The planes' share, as brepVolume measures them, a face at a time: as a
+  // piece of its own each is measured about the solid's anchor, as the rest
+  // (two caps together are two pieces, `brepMeasureParts`).
+  for (const face of planes) {
+    const flat: Brep = { ...brep, faces: [face] }
+    flux += 3 * brepVolume(flat)
+    area += brepArea(flat)
   }
+  return { volume: flux / 3, area }
 }
 
 describe("Green in a face's parameters", () => {

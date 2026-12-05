@@ -32,7 +32,9 @@ intersección vacía) arregladas o rehusadas, y las bolas grandes tangentes en e
 y las casi paralelas, el toro enorme, la barra junto al ápice, las extrusiones de splines casi a ras)
 arregladas o rehusadas; la 7d-12, en parte (5/12/2026): los casquetes finos de un toro exactos, las
 cajas y los cilindros a un pelo combinados otra vez (una regresión de la 7d-11) y los prismas espejados
-rehusados; lo siguiente es lo que queda de la 7d-12 (la 7d-13), la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+rehusados; la 7d-13, en parte (5/12/2026): las piezas separadas medidas cada una desde su ápice,
+los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo;
+lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -1021,6 +1023,21 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
         una centésima de la tolerancia, el círculo racional con el cilindro a 1e-8, las bolas de un
         pelo junto al ápice (3,8e-9) y la bola con la barra por dentro (1,4e-9).
      3. Los puntos 2 a 5 de la 7d-11.
+
+     **Hecha en parte** (5/12/2026). **Hecho** del punto 1: un sólido de piezas que no comparten
+     arista se mide pieza a pieza, cada una desde su propio punto (`brepMeasureParts`): dos uniones de
+     barra y cono, cada una con su agujero en el ápice, a 1.000 una de otra, salían 6,9e-5 fuera (8,3e-5
+     la otra primero), y MASSPROP igual; ahora exactas. Los momentos de MASSPROP leen la arista spline
+     de una tapa como su volumen (`planeSplineEdge`: su curva y dos cuerdas a sus vértices), 8,4e-8 →
+     exacto. `lyingApart` lee cada tramo de la spline y afina alrededor del más lejano: un punto de
+     control movido 2e-8 entre dos muestras se leía 8,2e-9, bajo la traza, donde se separan 1,2e-8.
+     Su segunda lectura: las piezas, a 1e5 del origen, con huecos e islas, y los momentos, sumables a
+     9e-14, iguales o mejores que antes; la primera versión de `lyingApart`, que seguía la otra curva por
+     Newton, no pasaba la costura de una spline cerrada y rehusaba dos anillos dibujados desde otro
+     punto (24 de 24, exactos antes): ahora cada muestra se lee sobre toda la curva, y Newton solo afina.
+     **Sin arreglar**: la punta de la pirámide (3,2e-7; no hay un punto genérico donde está el agujero,
+     y medir desde los vértices cercanos es una heurística), anotada en la cobertura; dos agujeros en
+     una misma pieza siguen medidos desde el primero. Los puntos 2 y 3, sin tocar.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

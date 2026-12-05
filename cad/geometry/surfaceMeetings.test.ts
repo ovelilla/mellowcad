@@ -9,11 +9,13 @@ import {
   Brep,
   boxBrep,
   brepIsClosed,
+  brepMapped,
   brepVolume,
   roundBrep,
   sphereBrep,
   torusBrep,
 } from "./solids"
+import { brepMoments } from "./massProperties"
 import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import { brepSection, brepSliced } from "./solidEdits"
 import { facesArea } from "./planarRegions"
@@ -1963,5 +1965,35 @@ describe("the 7d-10's second readings' figures, exact or refused (7d-11)", () =>
       }
     }
     expect(made).toBeGreaterThan(1)
+  })
+
+  it("measures two such unions apart each about its own apex, either first (the 7d-12's second reading)", () => {
+    // WHY: measured about the first one's apex, the other's pinhole moved
+    // the volume with the distance between them: 6.9e-5 off 1,000 apart,
+    // 8.3e-5 the other first, and MASSPROP's alike (`brepMeasureParts`).
+    const e = -1.6225634404729418e-9
+    const cone = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 0)
+    const bar = roundBrep({ x: 2 + e, y: 0, z: -1 }, Z, X, 2, 2, 12, 1)
+    const one = brepBoolean("union", bar, cone)!
+    const each = brepVolume(one)
+    for (const t of [
+      { x: 1000, y: 0, z: 0 },
+      { x: 50, y: 50, z: 0 },
+    ]) {
+      const other = brepMapped(
+        one,
+        (p) => ({ x: p.x + t.x, y: p.y + t.y, z: p.z + t.z }),
+        (d) => d,
+        false
+      )
+      for (const [a, b] of [
+        [one, other],
+        [other, one],
+      ] as const) {
+        const both = brepBoolean("union", a, b)!
+        expect(brepVolume(both)).toBeCloseTo(2 * each, 9)
+        expect(brepMoments(both).measure).toBeCloseTo(2 * each, 9)
+      }
+    }
   })
 })
