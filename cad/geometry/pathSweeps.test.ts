@@ -895,6 +895,67 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     )
   })
 
+  // WHY one test per case: each sweeps and unites four pieces, 3–5 s alone.
+  it.each([
+    [true, 2.533447742462158, 0.6859466552734375, 2.852823257446289, 0],
+    [true, 1.5094256401062012, 0.48041992187500004, -1.2480354309082031, 0],
+    [false, 2.78039647906553, 0.47437042668461804, -0.9105505370534956, 0],
+    [true, 5.965324878692627, 0.8153465270996094, 2.2140655517578125, 1e5],
+  ] as const)(
+    "sweeps a circle on a turn's inside exact where its straight tube and its torus touch along their edge (the property's finds: away %s, c %s, share %s, h %s, %s from the origin)",
+    (away, c, share, h, far) => {
+      // WHY: the tube and the torus, tangent where the profile is highest
+      // and lowest, meet there along their edge's own run, not at its end:
+      // a Gauss point beside that touch took the meeting's tangent, the
+      // normals' cross product, 1e-5 off, and the union of the two pieces
+      // was refused (the first, 1.2e-6 open), the torus' two halves
+      // united 6e-7 off without a word (the second), the third 3.65e-8 off.
+      // The fourth's touch lies inside the end span of its edge, which the
+      // first version of the search missed (a second reading's finding): 1e5
+      // along X, 2.2e-7 off, 1.7e-11 of its volume now (the tolerance 1e-4).
+      const at = (q: Vec3): Vec3 => p(q.x + far, q.y, q.z)
+      const base = away ? ELL : LEFT
+      const path: SweepPath = {
+        ...base,
+        pieces: base.pieces.map((piece) =>
+          piece.kind === "line"
+            ? line(at(piece.start), at(piece.end))
+            : piece.kind === "arc"
+              ? { ...piece, center: at(piece.center), start: at(piece.start) }
+              : piece
+        ),
+      }
+      const rho = share * Math.min(c, 3)
+      const ring: PlanarProfile = {
+        axes: level,
+        elevation: 0,
+        faces: [
+          {
+            loops: [
+              [
+                {
+                  kind: "arc",
+                  center: { x: c, y: h },
+                  radius: rho,
+                  startAngle: 0,
+                  sweep: 2 * Math.PI,
+                },
+              ],
+            ],
+          },
+        ],
+      }
+      const brep = swept(ring, p(0, 0), path)!
+      expect(brep).not.toBeNull()
+      expect(brepIsClosed(brep)).toBe(true)
+      expect(eulerHolds(brep)).toBe(true)
+      const exact = roundIn(away ? trimmedAway : trimmedAlong, c, rho)
+      expect(Math.abs(brepVolume(brep) - exact)).toBeLessThan(
+        far ? 1e-10 * exact : 5e-10
+      )
+    }
+  )
+
   it("sweeps a profile between two arcs reaching near a shrinking offset's centre, and refuses a corner too sharp for its tools (a second reading's findings)", () => {
     // A quarter of 20 turning left into a corner of 30° to the left, a
     // quarter of 5 turning right out of it; the rectangle 15 to 19 in, past

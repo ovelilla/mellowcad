@@ -1775,6 +1775,141 @@ const TOUCH_END = 1e-4
  */
 const TOUCH_NECK = 1000
 
+/** The sine two surfaces' normals part by at `p` (`near`, its parameters on `s`); Infinity where either has none. */
+function normalsSine(
+  s: Curved,
+  other: BrepSurface,
+  p: Vec3,
+  near?: UV
+): number {
+  const na = normalize3(surfaceLevel(s, p, near).gradient)
+  const nb = normalize3(surfaceLevel(other, p).gradient)
+  return na && nb ? length3(cross3(na, nb)) : Infinity
+}
+
+/** How far apart, as that sine, the breaks either side of an interior touch must part before it is sought between them. */
+const TOUCH_SEEK = 1e-3
+
+/**
+ * How near parallel, as that sine, the normals must come at a break, the
+ * least of its neighbours', for a touch to be sought round it: the sweeps'
+ * tubes and tori touching between breaks read 2.3e-3 to 6.6e-2 there. WHY no
+ * more asked of the dip (a neighbour twice as far apart, the first version):
+ * a touch inside an end's span or a long one, the sine 0.024 and 0.039 at
+ * that span's breaks, was missed, 2.3e-7 off at 1e5 from the origin (its
+ * second reading's finding).
+ */
+const TOUCH_DIP = 0.15
+
+/**
+ * Golden-section steps after which a search whose sine has not fallen to
+ * half the break's is given up. WHY: an edge where the surfaces meet at
+ * one angle all along (a cap's rim) dips by rounding at random breaks; a
+ * touch narrows to 0.618²⁵ of the bracket by then, and one lying nearer
+ * its break is that break.
+ */
+const TOUCH_PROBE = 25
+
+/**
+ * How far either side of an interior touch, as that sine, both faces take
+ * the spline, bent onto the meeting where it ends ({@link touchReach}).
+ * WHY the spline: there the meeting's tangent is no good, while the spline
+ * lies within its fit of the meeting, and the two faces, nearly tangent,
+ * bound the same curve whichever point of the spline they take. WHY not by
+ * the gap, as at an end: the touch is exact, its gap nought, and the
+ * meeting's points near it were each face's own (3.9e-8 off, 1e-10 open).
+ * WHY not wider: at 1e-2 the spline's fit showed (8e-11), and 1e-4 measured
+ * as 1e-3.
+ */
+const TOUCH_SPLINE = 1e-3
+
+/** Golden-section steps that pin an interior touch along the spline. */
+const TOUCH_STEPS = 80
+
+/**
+ * Where, strictly between the run's ends, the surfaces of an edge's faces
+ * touch, their normals parallel ({@link TOUCH_END}): the run is parted
+ * there, and each part measured on the spline from it while the sine stays
+ * within {@link TOUCH_SPLINE}. WHY: near the touch the meeting's tangent,
+ * the normals' cross product, is ill-conditioned: a Gauss point 6e-5 from
+ * where a sweep's straight tube and its torus touch, their edge running
+ * through it (their union's, the cut between them gone), took a tangent
+ * 1e-5 off and the face 5e-7 off its flux (a ring on a turn's inside, s122's
+ * family: the union refused, or the torus' halves united 6e-7 off). The
+ * boolean cuts a meeting it marches at such a node; an edge each solid
+ * brought is not. A stretch where they keep touching, the sine within
+ * {@link TOUCH_SEEK} to an end of the run, is no node and left alone.
+ */
+function interiorTouches(
+  trace: EdgeTrace,
+  spans: readonly number[],
+  s: Curved,
+  other: BrepSurface,
+  uvAt: (t: number) => UV
+): number[] {
+  const n = spans.length
+  if (n < 2) return []
+  const sine = (t: number) => normalsSine(s, other, trace.point(t), uvAt(t))
+  const values = spans.map(sine)
+  const out: number[] = []
+  const first = trace.point(spans[0])
+  const last = trace.point(spans[n - 1])
+  for (let k = 0; k < n; k++) {
+    if (k > 0 && !(values[k] < values[k - 1])) continue
+    if (k < n - 1 && !(values[k] <= values[k + 1])) continue
+    if (values[k] > TOUCH_DIP) continue
+    let lo = k
+    let hi = k
+    while (lo > 0 && values[lo] <= TOUCH_SEEK) lo--
+    while (hi < n - 1 && values[hi] <= TOUCH_SEEK) hi++
+    if (lo === hi) {
+      lo = Math.max(0, k - 1)
+      hi = Math.min(n - 1, k + 1)
+    }
+    if (values[lo] <= TOUCH_SEEK || values[hi] <= TOUCH_SEEK) continue
+    let a = spans[lo]
+    let b = spans[hi]
+    const g = (Math.sqrt(5) - 1) / 2
+    let x1 = b - g * (b - a)
+    let x2 = a + g * (b - a)
+    let f1 = sine(x1)
+    let f2 = sine(x2)
+    for (let step = 0; step < TOUCH_STEPS; step++) {
+      // A dip that does not fall: two surfaces meeting at one angle all
+      // along, its breaks apart by rounding alone, sought no further.
+      if (step === TOUCH_PROBE && Math.min(f1, f2) > values[k] / 2) break
+      if (f1 <= f2) {
+        b = x2
+        x2 = x1
+        f2 = f1
+        x1 = b - g * (b - a)
+        f1 = sine(x1)
+      } else {
+        a = x1
+        x1 = x2
+        f1 = f2
+        x2 = a + g * (b - a)
+        f2 = sine(x2)
+      }
+    }
+    // The break itself, where the touch lies nearer it than the search went.
+    const best = Math.min(f1, f2)
+    const t = values[k] <= best ? spans[k] : f1 <= f2 ? x1 : x2
+    if (Math.min(best, values[k]) > TOUCH_END) continue
+    const p = trace.point(t)
+    if (
+      length3(sub3(p, first)) <= MODEL_TOLERANCE ||
+      length3(sub3(p, last)) <= MODEL_TOLERANCE ||
+      out.some((x) => length3(sub3(trace.point(x), p)) <= MODEL_TOLERANCE)
+    ) {
+      continue
+    }
+    out.push(t)
+  }
+  const rising = spans[n - 1] > spans[0]
+  return out.sort((x, y) => (rising ? x - y : y - x))
+}
+
 /**
  * The spline's breaks split where the meeting is measured: on the spline
  * from an end where the surfaces touch through the neck their meeting may
@@ -1796,7 +1931,8 @@ function touchReach(
   trace: EdgeTrace,
   spans: readonly number[],
   s: Curved,
-  other: BrepSurface
+  other: BrepSurface,
+  nodes: ReadonlySet<number> = new Set()
 ): { before: number[]; inner: number[]; after: number[] } {
   const apart = (p: Vec3) => {
     const na = normalize3(surfaceLevel(s, p).gradient)
@@ -1820,20 +1956,26 @@ function touchReach(
   // From `breaks[0]`, a touch, the breaks within its neck and the one where it ends.
   const through = (breaks: readonly number[]): number[] => {
     const end = trace.point(breaks[0])
-    if (apart(end) > TOUCH_END) return []
-    const reach = Math.min(
-      TOUCH_NECK * MODEL_TOLERANCE,
-      TOUCH_GAP_REACH * gapOf(end)
-    )
-    if (!(reach > 0)) return []
+    let near: (t: number) => boolean
+    if (nodes.has(breaks[0])) {
+      near = (t) => apart(trace.point(t)) <= TOUCH_SPLINE
+    } else {
+      if (apart(end) > TOUCH_END) return []
+      const reach = Math.min(
+        TOUCH_NECK * MODEL_TOLERANCE,
+        TOUCH_GAP_REACH * gapOf(end)
+      )
+      if (!(reach > 0)) return []
+      near = (t) => within(t, end, reach)
+    }
     let k = 1
-    while (k < breaks.length && within(breaks[k], end, reach)) k++
+    while (k < breaks.length && near(breaks[k])) k++
     if (k === breaks.length) return [...breaks]
     let a = breaks[k - 1]
     let b = breaks[k]
     for (let step = 0; step < 50; step++) {
       const m = (a + b) / 2
-      if (within(m, end, reach)) a = m
+      if (near(m)) a = m
       else b = m
     }
     return [...breaks.slice(0, k), a]
@@ -1920,11 +2062,73 @@ function meetingNodes(
   aside: (a: number, b: number) => Rule,
   poleTurn: number | null = null
 ): MeetingNode[] {
+  const touches = interiorTouches(trace, spans, s, other, uvAt)
+  if (touches.length === 0) {
+    return meetingNodesOn(
+      brep,
+      edge,
+      trace,
+      s,
+      other,
+      spans,
+      uvAt,
+      piece,
+      start,
+      aside,
+      poleTurn
+    )
+  }
+  const rising = spans[spans.length - 1] > spans[0]
+  const cuts = [spans[0], ...touches, spans[spans.length - 1]]
+  const nodes = new Set(touches)
+  const out: MeetingNode[] = []
+  for (let k = 1; k < cuts.length; k++) {
+    const [a, b] = [cuts[k - 1], cuts[k]]
+    const part = [
+      a,
+      ...spans.filter((x) => (rising ? x > a && x < b : x < a && x > b)),
+      b,
+    ]
+    out.push(
+      ...meetingNodesOn(
+        brep,
+        edge,
+        trace,
+        s,
+        other,
+        part,
+        uvAt,
+        piece,
+        k === 1 ? start : uvAt(a),
+        aside,
+        poleTurn,
+        nodes
+      )
+    )
+  }
+  return out
+}
+
+/** {@link meetingNodes} over spans whose meeting has no node between their ends. */
+function meetingNodesOn(
+  brep: Brep,
+  edge: BrepEdge,
+  trace: EdgeTrace,
+  s: Curved,
+  other: BrepSurface,
+  spans: readonly number[],
+  uvAt: (t: number) => UV,
+  piece: (at: UV) => string,
+  start: UV | undefined,
+  aside: (a: number, b: number) => Rule,
+  poleTurn: number | null = null,
+  nodes: ReadonlySet<number> = new Set()
+): MeetingNode[] {
   const out: MeetingNode[] = []
   // Each point's parameters start the next one's search.
   const hint: { a?: UV; b?: UV } = { a: start }
   const cusp = cuspOf(brep, edge)
-  const { before, inner, after } = touchReach(trace, spans, s, other)
+  const { before, inner, after } = touchReach(trace, spans, s, other, nodes)
   // Where the spline gives way to the meeting off its breaks, it is bent
   // onto the meeting's point there across the spans on either side: the
   // loop comes closed, both faces taking the same curve.

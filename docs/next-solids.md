@@ -1167,6 +1167,33 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      diferencia que es la lámina sola devuelta vacía), dos círculos racionales de costuras
      distintas a un pelo (hasta 1,1e-7) y un cilindro sobre otro un pelo más ancho, tomados por una
      superficie como ACIS (la política de la 7d-12: se pierde la lámina).
+
+     **Después, el 6/12/2026**, el anillo en el interior del giro. No era la tira de la cara de
+     recorte: el tubo recto y el toro del arco se tocan, normales paralelas, en lo más alto y lo más
+     bajo del perfil, y la arista que comparten tras la unión (la de cada pieza con su recorte, que
+     la unión quita) pasa por esos toques sin vértice en ellos. Medida sobre el encuentro tubo–toro,
+     un punto de Gauss a 6e-5 del toque tomaba su tangente, el producto de las normales, 1e-5 fuera:
+     esa sola columna dejaba la cara del toro 5e-7 fuera de su flujo (medida contra el cilindro
+     parabólico del recorte, la misma unión cerraba a 1,75e-15). Ahora `meetingNodes` busca los
+     toques en el interior de la arista (`interiorTouches`: en torno a cada corte de la spline donde
+     el seno de las normales baja a un mínimo de 0,15 o menos, por sección áurea), la parte allí y
+     mide las dos caras sobre la spline mientras ese seno no pasa de 1e-3 (`TOUCH_SPLINE`), doblada
+     hacia el encuentro donde acaba; por el hueco, como en un extremo, no vale: el toque es exacto,
+     su hueco nulo, y cada cara tomaba allí su propio punto de Newton (3,9e-8, abierta 1e-10). Los
+     dos casos fijos, rehusado y 6e-7 sin aviso, exactos (5,6e-11 y 4,2e-11). En 100 anillos al
+     azar: fuera de 5e-10 13 → 8, el peor 3,65e-8 → 2,5e-9; 7 de los 8, iguales antes y después, no
+     son toques (buscados en todo mínimo, las mismas cifras: causa sin establecer), y el octavo pasa
+     de 3,8e-10 a 5,1e-10. A ×0,01 y ×1.000, a 1e4 y 1e5 del origen, girado y reflejado (24 cada
+     uno): rehusados 2 → 0, mejor o igual en todo (a 1e5 el peor 2,4e-7 → 5,3e-8). La familia de la
+     bola tangente en el ápice, que también tiene toques interiores: 120 casos, mismas clases y
+     cifras. Su segunda lectura: las dos caras hallan los mismos toques (367 en 128 barridos), y en
+     las familias donde la booleana ya corta el encuentro en el toque (toro y barra a lo largo del
+     tubo o de un radio, bolas en el ápice, barras tangentes por dentro, toro y caja tangentes; unas
+     300 operaciones) todo idéntico al bit; halló que la primera versión, que pedía a un vecino del
+     corte el doble de seno, perdía toques dentro de un tramo extremo o largo (2,3e-7 a 1e5 del
+     origen; ahora 1,5e-9), y que el seno sin pista de proyección costaba un 5 % en las NURBS. Un
+     2–6 % más de tiempo en las pruebas de SWEEP, de los encuentros y de LOFT. **Sin arreglar**: un
+     anillo reflejado 5,6e-8 fuera, igual antes y después.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
