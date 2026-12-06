@@ -34,8 +34,9 @@ arregladas o rehusadas; la 7d-12, en parte (5/12/2026): los casquetes finos de u
 cajas y los cilindros a un pelo combinados otra vez (una regresión de la 7d-11) y los prismas espejados
 rehusados; la 7d-13, en parte (5/12/2026): las piezas separadas medidas cada una desde su ápice,
 los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo,
-el tubo de s64 girado medido bien y construido girado exacto y las extrusiones de splines casi
-tangentes en su extremo común exactas, la lámina entre ellas rehusada (6/12/2026);
+el tubo de s64 girado medido bien y construido girado exacto, las extrusiones de splines casi
+tangentes en su extremo común y las separadas menos de una centésima de la tolerancia exactas, la
+lámina entre ellas rehusada (6/12/2026);
 lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -1110,6 +1111,30 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      cuña de más de 5,7° entre conos: 6,3e-8–1,9e-6, anterior), la lámina más ancha que diez
      tolerancias medida a 2,4e-6 de sí misma (a ×30 y más; nada frente a los operandos), y dos
      cruces dentro de la primera cuerda (teórico, sin caso).
+
+     **Después, el mismo día**, del punto 2: las separadas menos de una centésima de la tolerancia.
+     Reproducido en 40 pares, un punto de control de uno movido 1e-11–1e-8: tres operaciones de seis
+     fuera en todos (76 de 240, 1,8e-9 a 6,7e-7). Sus caras laterales, a menos de una traza, se
+     ordenaban como una superficie («same») y `keeps` guardaba la del primer sólido fuera la de
+     fuera o la de dentro. Ahora una pieza que yace así sobre una cara de otra superficie, toda de
+     un lado de ella por encima del redondeo (`SIDE_FLOOR`, una millonésima de la tolerancia), es
+     de fuera o de dentro (`sideOf`); con puntos a los dos lados (caras que se cruzan: las piezas de
+     SWEEP) sigue siendo una. Y su arista, la curva del otro: `otherVariant` mide la separación en
+     varios puntos (en el medio estas curvas coinciden) y desde ese mismo umbral. Las dos
+     despreciables, la de la entrega anterior incluida, bajan a 1e-18 del tamaño al cuadrado, y la
+     longitud de una pieza se lee a lo largo de ella: su segunda lectura halló que con 1e-12 la
+     diferencia que es la lámina salía a dos tercios de ella (13 de 40 semillas) y que una pieza
+     cerrada, de cuerda nula, nunca se rehusaba (dos anillos, uno 1e-8 más ancho en un punto,
+     3,2e-7). Desplazados: fuera 76 → 0, rehusadas 0 → 40 (la diferencia que es la lámina); cruces
+     de la entrega anterior, fuera 26 → 0 frente a la base, con 5 de 100 pares ahora rehusados
+     enteros (láminas más finas que la tolerancia que salían ~1e-9 fuera). A 1e5 del origen (la
+     tolerancia 1e-4), de 30 a 21 fuera, a 1e-11 relativo, anterior. Su segunda lectura: los signos
+     bien girados y reflejados, de ×0,01 a ×1.000, a 1e4 y 1e5; SWEEP en el interior de un giro y
+     una caja contra sí misma inclinada 1e-13–1e-9, iguales; 4–17 % más de tiempo en las booleanas.
+     **Sin arreglar** (anterior, igual antes y después): splines que se cruzan dentro de la traza
+     (dos puntos movidos a lados opuestos: 42 de 240 fuera, 2e-8–6,1e-7, la lámina perdida), caras
+     que yacen así espalda con espalda (una losa sobre una spline movida: 22, hasta 8e-8) y el
+     círculo racional con el cilindro (2 de 6 aún fuera, un tercio de la lámina, hasta 5,2e-7).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

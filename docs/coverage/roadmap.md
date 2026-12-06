@@ -98,7 +98,8 @@ us to walk again, whereas a command costs the same before or after it.
    pieces each measured about its own apex, MASSPROP's moments of a spline cap read as its volume,
    how far extruded splines part read at every piece; s64's tube turned in space measured as it lies
    (modify.md), and built turned in space, exact at every turn (draw.md); extruded splines meeting
-   nearly tangent at a shared end exact, the sheet between them refused (2026-12-06, modify.md).
+   nearly tangent at a shared end and those nudged apart under a hundredth of the tolerance exact,
+   the sheet between them refused (2026-12-06, modify.md).
    Next, the rest of 7d-13 (a pyramid's tip, the balls a hair from an apex, then the balls still refused, the corner where both offsets
    shrink, faces lying on each other in part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings

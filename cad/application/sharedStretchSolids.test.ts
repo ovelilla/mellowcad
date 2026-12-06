@@ -740,6 +740,75 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     }
   })
 
+  it("combines splines a control point of one nudged under a hundredth of the tolerance, either first, exact, the sheet between them refused", () => {
+    // WHY: their sides lying within a trace of each other, sorted as one
+    // surface, the first solid's was kept whether it was the outer or the
+    // inner, and the union, the intersection and a difference came off by
+    // the sheet between, 9.4e-8 and 6.7e-7 here, closed and Euler's
+    // (`sideOf`); that side kept, its edges the other's curve, a third of
+    // it (`otherVariant`). The difference that is the sheet alone, refused.
+    for (const [pa, pb, h] of [
+      [
+        [
+          0, 3.8473103838041425, 13.508547288132831, 10.21995162172243,
+          3.5662039837334305, 7.332636219449341, 0,
+        ],
+        [
+          0, 3.8473103917627487, 13.508547288132831, 10.21995162172243,
+          3.5662039837334305, 7.332636219449341, 0,
+        ],
+        11.332560699200258,
+      ],
+      [
+        [
+          0, 8.464325291104615, 24.04924584645778, 21.506722428137437,
+          8.558438564417884, 22.831983437063172, 0,
+        ],
+        [
+          0, 8.464325291104615, 24.04924584645778, 21.506722428137437,
+          8.558438564417884, 22.831983435776962, 0,
+        ],
+        9.896626728586853,
+      ],
+      // Nudged 2e-10, the sheet 1.6e-8: kept as the curves' touching, the
+      // difference came out at two thirds of it (a second reading's find).
+      [
+        [
+          0, 9.636463600676507, 24.168511950643733, 8.75994356465526,
+          4.017723629483953, 14.078576243948191, 0,
+        ],
+        [
+          0, 9.636463600478507, 24.168511950643733, 8.75994356465526,
+          4.017723629483953, 14.078576243948191, 0,
+        ],
+        11.142,
+      ],
+    ] as const) {
+      const va = h * areaUnder(splineOf(pa))
+      const vb = h * areaUnder(splineOf(pb))
+      const a = prism(pa, h)
+      const b = prism(pb, h)
+      const [outer, inner] = va > vb ? [a, b] : [b, a]
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        expect(sound(brepBoolean("union", x, y))).toBeCloseTo(
+          Math.max(va, vb),
+          9
+        )
+        expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(
+          Math.min(va, vb),
+          9
+        )
+      }
+      expect(brepBoolean("subtract", inner, outer)).toBeNull()
+      expect(() => brepBoolean("subtract", outer, inner)).toThrow(
+        SolidBooleanError
+      )
+    }
+  })
+
   it("combines closed splines drawn from another control point, either first, exact (the 7d-13's second reading)", () => {
     // WHY: read from the seam of the other, where Newton stopped, two such
     // rings lying on each other were 34.6 apart and refused, where they are
@@ -771,6 +840,21 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
         expect(sound(brepBoolean("subtract", x, y))).toBeCloseTo(0, 9)
       }
     }
+    // One pulled out 1e-9 at a point: their union and intersection exact,
+    // the difference that is the sheet between refused. WHY: its edges a
+    // closed piece, whose chord is nought, read as no sheet at all, 3.2e-8
+    // off (a second reading's find).
+    const pulled = ring(0, 1 + 5e-11)
+    const vp = brepVolume(pulled)
+    for (const [x, y] of [
+      [a, pulled],
+      [pulled, a],
+    ]) {
+      expect(sound(brepBoolean("union", x, y))).toBeCloseTo(vp, 9)
+      expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(whole, 9)
+    }
+    expect(brepBoolean("subtract", a, pulled)).toBeNull()
+    expect(() => brepBoolean("subtract", pulled, a)).toThrow(SolidBooleanError)
     const b = ring(2, 0.8)
     const vb = brepVolume(b)
     for (const [x, y, vx] of [

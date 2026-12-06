@@ -814,7 +814,7 @@ const END_FLAT = 1e-3
 const LENS_SAMPLES = 16
 
 /** The share of the curves' size squared under which a sheet {@link endCrossings} finds is left out: the volume's rounding. */
-const LENS_NEGLIGIBLE = 1e-12
+const LENS_NEGLIGIBLE = 1e-18
 
 /**
  * Crossings within the first chord from an end where the curves touch.
@@ -874,11 +874,10 @@ function endCrossings(
           const at = side((lo.s + hi.s) / 2)
           // WHY: a sheet between the end and the crossing no wider than the
           // tolerance has no point clear of the other face to be sorted by,
-          // and the booleans refuse it; one whose area is under the volume's
-          // rounding is left out, the curves taken to touch all along it (0.005
-          // long and 1.5e-7 wide: every boolean refused where they came 2e-9
-          // off, 1e-12 of it). Wider, or larger, it is cut: 0.015 long and
-          // 8.7e-7 wide, left out, the sheet was lost, 1.07e-7 off.
+          // and the booleans refuse it; left out, it was lost (0.015 long and
+          // 8.7e-7 wide, 1.07e-7 off; 0.005 long and 1.5e-7 wide, 2e-9). Only
+          // one whose area is under the volume's rounding is left out, the
+          // curves taken to touch all along it.
           let widest = 0
           let area = 0
           let before = curvePoint(x, u)

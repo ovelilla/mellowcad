@@ -1514,8 +1514,10 @@ two cylinders whose axes cross with radii apart by 1e-12 to 1e-9 of theirs, or w
 1.5e-5 off), or whose axes lie within 0.005 rad of parallel with radii apart, each refused; the
 sheet between two extruded splines that reach their shared end nearly along one tangent and cross
 again by it (a difference that holds it, and every operation where it is thinner than the
-tolerance, the rest exact; one whose area is under 1e-12 of their size squared is taken as their
-touching there, and lost); a thin sliver between a cut and an edge (about 1 in 1,000
+tolerance, the rest exact), and the difference that is the sheet alone between two extruded
+splines nudged apart by less than a hundredth of the tolerance, open or closed (their unions,
+intersections and the other difference exact); a sheet whose area is under the volume's rounding,
+1e-18 of their size squared, is taken as their touching; a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
 2 s) and a third of the balls tangent at a cone's apex to one of its rulings other than i52's (of
 300 on other cones, each either way round, 404 of 600 made, what they share within 1e-12 of an
@@ -1535,9 +1537,13 @@ some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of i
 from the origin, at its pinch, either here or before the 7d-11), a bar whose side passes 2e-8
 beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
-second reading's finding, unverified here), two extruded splines nudged apart by less than a hundredth of the tolerance (the sheet between them lost: 6.6e-9
-for 1e-11, 4.9e-6 for 1e-8), an extruded rational circle and a cylinder whose radii lie 1e-11 to
-1e-8 apart (up to 3.1e-6: a second reading's finding, unverified here), a cylinder or a cone on
+second reading's finding, unverified here), two extruded splines nudged apart by less than a
+hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
+difference that is the sheet alone, and in some unions, 1e-11 of them), two crossing each other
+within that hundredth (2e-8 to 6.1e-7, the sheet lost), a face lying back to back on another
+within it (a slab on a nudged spline, up to 8e-8), an extruded rational circle and a cylinder
+whose radii lie 1e-11 to 1e-8 apart (two operations of six, up to 5.2e-7, a third of the sheet:
+second readings' findings), a cylinder or a cone on
 another whose rim lies a hair wider, within ten tolerances (6.3e-8 to 1.9e-6, the sheet between
 their sides lost; a second reading's finding), two cylinders of one radius whose axes lie
 0.004 rad from parallel (1.6e-9 of what they share, bars 560 long: a second reading's finding,

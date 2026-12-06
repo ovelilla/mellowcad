@@ -291,11 +291,18 @@ interface Variant {
   /** Null where it cannot be run the made piece's way (a swept edge). */
   readonly curve: BrepCurve | null
   readonly natives: readonly BrepSurface[]
+  /** How far it lies from the piece's first curve, at most. */
+  readonly apart: number
 }
+
+/** Where along an edge's curve {@link otherVariant} reads how far it lies from a piece. */
+const VARIANT_FRACTIONS = [0.1, 0.25, 0.5, 0.75, 0.9]
 
 /**
  * An edge's curve found on a piece already made, run the piece's way, and
- * how far its mid lies from the piece.
+ * how far it lies from the piece. WHY not at its mid alone: two splines one
+ * of whose control points was nudged part away from it, and read there
+ * they were one.
  */
 function otherVariant(
   points: readonly Vec3[],
@@ -311,7 +318,12 @@ function otherVariant(
   const own = curveTrace(points[start], points[end], { start, end, curve })
   const at = traceNearest(own, mid)
   const against = dot3(there.derivative(near.t), own.derivative(at.t)) < 0
-  return { curve: against ? reversedCurve(curve) : curve, apart: near.distance }
+  let apart = near.distance
+  for (const f of VARIANT_FRACTIONS) {
+    const p = own.point(own.t0 + (own.t1 - own.t0) * f)
+    apart = Math.max(apart, traceNearest(there, p).distance)
+  }
+  return { curve: against ? reversedCurve(curve) : curve, apart }
 }
 
 /** The curve run the other way, null where its kind cannot say so. */
@@ -366,6 +378,11 @@ function nativeCurves(
     }
   }
   if (users.size === 0) return work
+  const box = boxOfPoints([
+    ...Object.values(solidBox(solids[0])),
+    ...Object.values(solidBox(solids[1])),
+  ])!
+  const size = length3(sub3(box.max, box.min))
   const edges = [...work.edges]
   for (const [piece, faces] of users) {
     const options = variants.get(piece)!
@@ -390,6 +407,20 @@ function nativeCurves(
       work.vertices[edge.end],
       edge
     )
+    // A sheet whose area is under the volume's rounding is no sheet: two
+    // splines leaving a shared end 2e-7 rad apart, the wedge between them
+    // kept by a difference, 5.5e-21 of their size squared, exact as it was.
+    // WHY along the trace: a closed piece's ends are one point, and two
+    // rings one pulled out 1e-8 came 3.2e-7 off by its chord (a second
+    // reading's finding).
+    const apart = Math.max(...options.map((v) => v.apart))
+    let length = 0
+    for (let i = 1; i <= SHEET_SAMPLES; i++) {
+      const at = (k: number) =>
+        trace.point(trace.t0 + ((trace.t1 - trace.t0) * k) / SHEET_SAMPLES)
+      length += length3(sub3(at(i), at(i - 1)))
+    }
+    if (apart * length <= SHEET_NEGLIGIBLE * size * size) continue
     const mid = trace.point((trace.t0 + trace.t1) / 2)
     const normals = faces.map(({ patch, flip }) =>
       scale3(faceNormal(solids[patch.solid], patch.face, mid), flip ? -1 : 1)
@@ -412,6 +443,12 @@ function nativeCurves(
  * 6e-5 rad from it.
  */
 const FOLDED_COSINE = Math.cos(0.1)
+
+/** The share of the solids' size squared under which a sheet {@link nativeCurves} finds folded is left as it is: the volume's rounding. */
+const SHEET_NEGLIGIBLE = 1e-18
+
+/** Chords a piece's length is read along by {@link nativeCurves}. */
+const SHEET_SAMPLES = 16
 
 /**
  * Whether a piece already made runs against one asked for from `start` along
@@ -519,8 +556,8 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
             curve,
             mid
           )
-          if (variant && variant.apart > lyingTrace(tolerance)) {
-            own.push({ curve: variant.curve, natives })
+          if (variant && variant.apart > SIDE_FLOOR * tolerance) {
+            own.push({ curve: variant.curve, natives, apart: variant.apart })
           }
         }
         return { piece: i, reversed: runsAgainst(pieces[i], start, curve) }
@@ -528,7 +565,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     }
     const index = pieces.length
     pieces.push({ start, end, curve, mid })
-    if (natives) variants.set(index, [{ curve, natives }])
+    if (natives) variants.set(index, [{ curve, natives, apart: 0 }])
     const list = pieceIndex.get(key)
     if (list) list.push(index)
     else pieceIndex.set(key, [index])
@@ -2282,6 +2319,9 @@ function placeOf(
       if (place === "boundary") break
       const n = normalAt(patch.surface, patch.domain, q)
       on = dot3(n, faceNormal(other, g, q)) > 0 ? "same" : "opposite"
+      if (on === "same" && !sameSurface(patch.surface, g.surface, tolerance)) {
+        on = sideOf(work, patch, other, g, tolerance) ?? on
+      }
       break
     }
     if (on) return on
@@ -2293,6 +2333,50 @@ function placeOf(
 
 /** Points of a patch tried for one clear of the other solid's boundary. */
 const INSIDE_TRIES = 12
+
+/** Points of a patch {@link sideOf} reads the other face's surface at. */
+const SIDE_POINTS = 8
+
+/**
+ * A share of the tolerance under which a patch's offset from a face it lies
+ * on, taken as one surface with it, is rounding's: {@link sideOf}.
+ */
+const SIDE_FLOOR = 1e-6
+
+/**
+ * Where a patch lies against a face of the other solid that it lies on and
+ * faces the same way, their surfaces apart by less than a trace: outside or
+ * inside, where its points all lie off it on one side by more than rounding,
+ * else null (one surface). WHY: sorted as one, the first solid's face was
+ * kept whichever was outer, and the sheet between was lost: two extruded
+ * splines, a control point of one nudged 1e-10 to 1e-8, three operations of
+ * six 1.8e-9 to 6.7e-7 off. Faces crossing each other there (SWEEP's pieces
+ * on a turn's inside, one offset fitted twice) stay one surface.
+ */
+function sideOf(
+  work: Brep,
+  patch: Patch,
+  other: Brep,
+  g: BrepFace,
+  tolerance: number
+): "outside" | "inside" | null {
+  const floor = SIDE_FLOOR * tolerance
+  let side: "outside" | "inside" | null = null
+  let read = 0
+  for (const q of insidePoints(work, patch, tolerance)) {
+    if (++read > SIDE_POINTS) break
+    const level = surfaceLevel(g.surface, q)
+    const size = length3(level.gradient)
+    if (!(size > 0)) return null
+    const outward = dot3(level.gradient, faceNormal(other, g, q)) > 0 ? 1 : -1
+    const off = (outward * level.value) / size
+    if (Math.abs(off) <= floor) continue
+    const here = off > 0 ? "outside" : "inside"
+    if (side !== null && side !== here) return null
+    side = here
+  }
+  return side
+}
 
 /**
  * The kept patches sewn into one B-rep on the pieces they share, each used
