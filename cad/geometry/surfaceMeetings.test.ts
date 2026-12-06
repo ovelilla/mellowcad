@@ -2360,6 +2360,62 @@ describe("a cylinder a hair off an extruded rational circle (ssi/i35, the 7d-13'
     }
   })
 
+  it("intersects and subtracts two such circles drawn from other points, exact and closed, either first, or refuses them", () => {
+    // B, 5 + δ wide and 5 to 15 high, on A, 5 wide and 0 to 10. WHY: each
+    // cap was cut by the other's side along that side's own circle, from
+    // its own first point, never taken for the cap's edge: the cap kept its
+    // circle, the side its own, and the solid came open, 4.7e-8 to 8e-7 of
+    // its volume (measured right only about a point at the cap), and the
+    // union made, 9.4e-8 off.
+    const prism = (turn: number, r: number, z: number) =>
+      extrusionBrep(
+        {
+          axes: { x: X, y: Y, z: Z },
+          elevation: z,
+          faces: [
+            {
+              loops: [
+                [
+                  {
+                    kind: "spline",
+                    curve: {
+                      ...circleFrom(turn),
+                      controlPoints: circleFrom(turn).controlPoints.map(
+                        (p) => ({ x: (p.x * r) / 5, y: (p.y * r) / 5, z: 0 })
+                      ),
+                    },
+                    from: 0,
+                    to: 1,
+                  },
+                ],
+              ],
+            },
+          ],
+        },
+        { x: 0, y: 0, z: 10 }
+      )!
+    for (const [ta, tb, delta] of [
+      [2.675361153267824, 6.250656915532937, -9.018893730981423e-10],
+      [6.084497781858072, 1.7662253995887838, 7.637875317146278e-9],
+    ] as const) {
+      const r = 5 + delta
+      const a = prism(ta, 5, 0)
+      const b = prism(tb, r, 5)
+      const shared = 5 * Math.PI * Math.min(25, r * r)
+      exact(brepBoolean("intersect", a, b), shared)
+      exact(brepBoolean("intersect", b, a), shared)
+      // The difference holding the sheet between their sides, refused.
+      const [wider, narrower, alone] =
+        delta > 0 ? [b, a, 250 * Math.PI] : [a, b, 10 * Math.PI * r * r]
+      expect(() => brepBoolean("subtract", wider, narrower)).toThrow(
+        SolidBooleanError
+      )
+      exact(brepBoolean("subtract", narrower, wider), alone - shared)
+      expect(() => brepBoolean("union", a, b)).toThrow(SolidBooleanError)
+      expect(() => brepBoolean("union", b, a)).toThrow(SolidBooleanError)
+    }
+  })
+
   it("refuses their union, either first, and a cone's on a cylinder its base a hair wider", () => {
     // WHY: the step between their sides, thinner than the tolerance, is no
     // face, and joined on either circle the union came out a third or two

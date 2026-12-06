@@ -1513,8 +1513,8 @@ two cylinders whose axes cross with radii apart by 1e-12 to 1e-9 of theirs, or w
 1e-12 of the radius to the tolerance apart (taken as one radius or as crossing, they came up to
 1.5e-5 off), or whose axes lie within 0.005 rad of parallel with radii apart, each refused; the union of two
 solids whose sides continue one into the other along an edge with their curves there 1e-12 to ten
-times the tolerance apart (an extruded rational circle on a cylinder a hair wider or narrower, a
-cone on a cylinder so: a step between them narrower than the tolerance, which no face here holds;
+times the tolerance apart (an extruded rational circle on a cylinder a hair wider or narrower, or
+on another drawn from any point, a cone on a cylinder so: a step between them narrower than the tolerance, which no face here holds;
 their intersection and differences made); the
 sheet between two extruded splines that reach their shared end nearly along one tangent and cross
 again by it (a difference that holds it, and every operation where it is thinner than the
@@ -1556,8 +1556,7 @@ difference that is the sheet alone, and in some unions, 1e-11 of them; crossing,
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a
 millionth of the tolerance is taken as their touching (a slab on a spline nudged 3.7e-11, 1e4
 away: its intersection empty where they share 2.5e-9; up to 1.9e-8 at 1e5: a second reading's
-finding), two extruded rational circles of different starts whose radii lie a
-hair apart (up to 1.1e-7: a spline is matched to a piece only from its own first point), a cylinder
+finding), a cylinder
 on another whose rim lies a hair wider, within ten times the tolerance (taken as one surface: 1e-9
 at 1e-11 apart, 6.3e-8 to 1.9e-6 from 3e-7, the sheet between their sides lost; second readings'
 findings), two cylinders of one radius whose axes lie

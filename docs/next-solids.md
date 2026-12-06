@@ -1220,6 +1220,26 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      tolerancia (una losa espalda con espalda a 1e4, la intersección vacía donde comparten 2,5e-9;
      hasta 1,9e-8 a 1e5), y que a ×1.000 se rehúsan algunas láminas de redondeo antes vacías: **sin
      arreglar**, en la cobertura.
+     **Después, el mismo día**, del punto 3: dos círculos racionales extruidos de costuras distintas
+     a un pelo. Cada tapa la corta el lado del otro a lo largo de su propio círculo, que es la
+     arista de la tapa; ese encuentro, una spline cerrada, solo se tomaba por variante de la pieza
+     si empezaba en su vértice (`meetingVariant`), y con otra costura no: la tapa se quedaba con su
+     círculo y el lado con el suyo, a un pelo, y el sólido salía abierto (de 6e-10 a 1,4e-6 de su
+     volumen; medido bien solo desde un punto a la altura de la tapa) y la unión, hecha, hasta
+     9,1e-7 fuera. Ahora una spline cerrada que pasa por el vértice de la pieza se reabre allí
+     (`closedFrom`) y es su variante, como ya lo era un círculo o una elipse. En 40 pares, de radios
+     1e-11 a 1e-7 distintos y costuras al azar (240 operaciones): 66 abiertas → 33 exactas y
+     cerradas y 33 rehusadas (las uniones, por el escalón, y la diferencia que contiene la lámina,
+     como con la misma costura), ninguna abierta. Su segunda lectura, 2.100 booleanas (el círculo
+     racional, una elipse racional, splines cerradas periódicas y sujetas reabiertas en otro punto,
+     el cilindro; ×0,01, ×1.000, a 1e4 y 1e5, girado y reflejado; vértices a 1e-16–1e-7 de un nudo;
+     splines cerradas que coinciden solo en parte): abiertas 322 → 70, ninguna peor; las 70 que
+     quedan, a ×1.000, 1e4 y 1e5, idénticas al bit antes y después (hasta 3,2e-8, ~1e-10 del
+     volumen). Halló la misma variante añadida dos veces (el encuentro llega cortado en el vértice,
+     una vez por tramo), ahora una. **Sin arreglar** del punto 3: el sólido con dos poros de toque
+     (i28; repartir la apertura entre los dos nodos, de los que solo se conoce la suma) y la barra
+     dentro de una bola a ×1.000 (no reproducida: construida de lado a lado de la bola, se rehúsan
+     las seis, con estos cambios y sin ellos; falta cómo era la barra).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

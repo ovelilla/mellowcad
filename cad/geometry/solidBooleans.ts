@@ -14,6 +14,7 @@ import {
   BSplineCurve,
   bsplineBreakpoints,
   bsplineDomain,
+  bsplineJoined,
   bsplineReversed,
   bsplineSegment,
 } from "./nurbs"
@@ -256,6 +257,17 @@ function splineStretch(c: BSplineCurve, a: number, b: number): BSplineCurve {
   const [x, y] = [snap(a), snap(b)]
   // A stretch narrower than that, both ends on one knot, is cut as it is.
   return x === y ? bsplineSegment(c, a, b) : bsplineSegment(c, x, y)
+}
+
+/** A closed spline run from `t` round to `t` again: the same curve, its first point moved. */
+function closedFrom(c: BSplineCurve, t: number): BSplineCurve {
+  const { start, end } = bsplineDomain(c)
+  const u =
+    bsplineBreakpoints(c).find(
+      (k) => Math.abs(t - k) <= 1e-12 * Math.max(1, Math.abs(k))
+    ) ?? t
+  if (u <= start || u >= end) return c
+  return bsplineJoined([splineStretch(c, u, end), splineStretch(c, start, u)])
 }
 
 /** A meeting curve's stretch as an edge's curve. */
@@ -646,14 +658,32 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     const near = (p: Vec3, v: number) =>
       length3(sub3(p, pool.points[v])) <= tolerance
     let ends: [number, number] | null = null
+    let along = meetingCurve(curve, p0, p1)
     if (made.start === made.end) {
-      // A whole circle or ellipse runs from any point of it; a spline only
-      // from its own first.
+      // A whole circle or ellipse runs from any point of it; a closed spline
+      // from its own first, or opened again where the piece's vertex lies
+      // on it. WHY: two extruded rational circles a hair apart, drawn from
+      // other points, cut each other's caps with their own curve, which was
+      // never the piece's: the cap kept the other's circle, the side its
+      // own, and the solid came open (up to 8e-7 of it, a union 9.4e-8 off).
       const round = curve.kind === "circle" || curve.kind === "ellipse"
-      const at = round
-        ? traceNearest(trace, pool.points[made.start]).distance <= tolerance
-        : near(trace.point(p0), made.start) && near(trace.point(p1), made.end)
-      if (at && (round || isClosedCurve(curve))) ends = [made.start, made.end]
+      if (round) {
+        if (traceNearest(trace, pool.points[made.start]).distance <= tolerance)
+          ends = [made.start, made.end]
+      } else if (curve.kind === "spline" && isClosedCurve(curve)) {
+        if (
+          near(trace.point(p0), made.start) &&
+          near(trace.point(p1), made.end)
+        )
+          ends = [made.start, made.end]
+        else {
+          const hit = traceNearest(trace, pool.points[made.start])
+          if (hit.distance <= tolerance) {
+            along = { kind: "spline", curve: closedFrom(curve.curve, hit.t) }
+            ends = [made.start, made.end]
+          }
+        }
+      }
     } else if (
       near(trace.point(p0), made.start) &&
       near(trace.point(p1), made.end)
@@ -671,10 +701,18 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
       made,
       ends[0],
       ends[1],
-      meetingCurve(curve, p0, p1),
+      along,
       mid
     )
-    if (variant && variant.apart > SIDE_FLOOR * tolerance) {
+    // The meeting cut at the piece's vertex reaches here once for each
+    // stretch of it, the same curve opened there each time: one variant.
+    const known = own.some(
+      (v) =>
+        v.apart === variant?.apart &&
+        v.natives.length === natives.length &&
+        v.natives.every((s, i) => s === natives[i])
+    )
+    if (variant && variant.apart > SIDE_FLOOR * tolerance && !known) {
       own.push({ curve: variant.curve, natives, apart: variant.apart })
     }
   }
