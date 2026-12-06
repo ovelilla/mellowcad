@@ -2430,7 +2430,7 @@ function placeOf(
       if (place === "boundary") break
       const n = normalAt(patch.surface, patch.domain, q)
       on = dot3(n, faceNormal(other, g, q)) > 0 ? "same" : "opposite"
-      if (on === "same" && !sameSurface(patch.surface, g.surface, tolerance)) {
+      if (!sameSurface(patch.surface, g.surface, tolerance)) {
         on = sideOf(work, patch, other, g, tolerance) ?? on
       }
       break
@@ -2455,14 +2455,18 @@ const SIDE_POINTS = 8
 const SIDE_FLOOR = 1e-6
 
 /**
- * Where a patch lies against a face of the other solid that it lies on and
- * faces the same way, their surfaces apart by less than a trace: outside or
- * inside, where its points all lie off it on one side by more than rounding,
- * else null (one surface). WHY: sorted as one, the first solid's face was
- * kept whichever was outer, and the sheet between was lost: two extruded
- * splines, a control point of one nudged 1e-10 to 1e-8, three operations of
- * six 1.8e-9 to 6.7e-7 off. Faces crossing each other there (SWEEP's pieces
- * on a turn's inside, one offset fitted twice) stay one surface.
+ * Where a patch lies against a face of the other solid that it lies on,
+ * their surfaces apart by less than a trace: outside or inside, where its
+ * points all lie off it on one side by more than rounding, else null (one
+ * surface). WHY: sorted as one, the first solid's face was kept whichever
+ * was outer, and the sheet between was lost: two extruded splines, a
+ * control point of one nudged 1e-10 to 1e-8, three operations of six
+ * 1.8e-9 to 6.7e-7 off. Facing each other the same: a slab on a spline a
+ * hair off, its union filled the slit between them (up to 5.5e-8) and its
+ * intersection came back empty where they overlap. Faces crossing each
+ * other there stay one surface: SWEEP's pieces on a turn's inside, one
+ * offset fitted twice; two extruded splines that cross are parted at the
+ * ruling where they do (`parallelMeets`) first.
  */
 function sideOf(
   work: Brep,

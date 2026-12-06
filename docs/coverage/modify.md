@@ -1520,7 +1520,10 @@ sheet between two extruded splines that reach their shared end nearly along one 
 again by it (a difference that holds it, and every operation where it is thinner than the
 tolerance, the rest exact), and the difference that is the sheet alone between two extruded
 splines nudged apart by less than a hundredth of the tolerance, open or closed (their unions,
-intersections and the other difference exact); a sheet whose area is under the volume's rounding,
+intersections and the other difference exact), or crossing each other within it (both
+differences: their unions and intersections exact), and a face lying back to back on another
+within it, the sheet where they overlap or the slit where they part (a slab on a nudged spline:
+its union and intersection; the differences exact); a sheet whose area is under the volume's rounding,
 1e-18 of their size squared, is taken as their touching; a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
 2 s) and a third of the balls tangent at a cone's apex to one of its rulings other than i52's (of
@@ -1549,9 +1552,11 @@ one (a cylinder across a torus touching its top twice, i28's, 3.7e-8 off; two ba
 one ball, up to 6.1e-10), a bar 3,200 wide a hair inside a ball of 9,700, the bar less the ball
 closed at twice its volume (a second reading's finding, as before), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
-difference that is the sheet alone, and in some unions, 1e-11 of them), two crossing each other
-within that hundredth (2e-8 to 6.1e-7, the sheet lost), a face lying back to back on another
-within it (a slab on a nudged spline, up to 8e-8), two extruded rational circles of different starts whose radii lie a
+difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
+and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a
+millionth of the tolerance is taken as their touching (a slab on a spline nudged 3.7e-11, 1e4
+away: its intersection empty where they share 2.5e-9; up to 1.9e-8 at 1e5: a second reading's
+finding), two extruded rational circles of different starts whose radii lie a
 hair apart (up to 1.1e-7: a spline is matched to a piece only from its own first point), a cylinder
 on another whose rim lies a hair wider, within ten times the tolerance (taken as one surface: 1e-9
 at 1e-11 apart, 6.3e-8 to 1.9e-6 from 3e-7, the sheet between their sides lost; second readings'

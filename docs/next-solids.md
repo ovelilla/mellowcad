@@ -1194,6 +1194,32 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      origen; ahora 1,5e-9), y que el seno sin pista de proyección costaba un 5 % en las NURBS. Un
      2–6 % más de tiempo en las pruebas de SWEEP, de los encuentros y de LOFT. **Sin arreglar**: un
      anillo reflejado 5,6e-8 fuera, igual antes y después.
+     **Después, el mismo día**, del punto 2: las splines que se cruzan dentro de la traza. Sus
+     lados, a menos de una traza, son caras que yacen una sobre otra en parte (`partlyLying`), y su
+     encuentro solo daba rulings donde los tramos compartidos acaban: las caras enteras, con puntos
+     a los dos lados, quedaban como una superficie y se perdía la lámina de un lado u otro. Ahora
+     `parallelMeets` añade, dentro de cada tramo compartido, el ruling donde la separación con signo
+     cambia de lado por encima del redondeo (`overlapCrossings`, el mismo suelo que `SIDE_FLOOR`);
+     las caras se parten allí y `sideOf` ordena cada trozo. Y las caras espalda con espalda, que
+     `placeOf` tomaba por una superficie sin mirar de qué lado quedaba cada una («opposite»), pasan
+     también por `sideOf`: la ranura entre ellas y la lámina donde se solapan se rehúsan como las
+     demás láminas. En 40 pares (dos puntos movidos 1e-11–1e-8 a lados opuestos, 240 operaciones):
+     116 de fuera a exactas, 54 vacías a rehusadas (la diferencia que es una lámina), 8 exactas por
+     debajo de 5e-10 a rehusadas, ninguna fuera (peor 6e-7 → 2e-11). La losa sobre una spline
+     movida, cruzada o de un lado (20 pares cada una): 110 de fuera o erróneas a exactas o rehusadas
+     (la unión y la intersección; las diferencias, exactas). A ×0,01, 1e4, girado y reflejado (10
+     pares, 60 operaciones cada uno), todo exacto o rehusado; a ×1.000 lo fuera es 7e-15 relativo, y
+     a 1e5 del origen, con la tolerancia allí, quedan fuera las mismas que antes en el redondeo
+     (~1e-13 relativo, dos rehusadas antes ahora a 1,3e-9 y 1,9e-9). La movida de un lado (la
+     entrega anterior), idéntica; SWEEP en el interior de un giro, idéntico; un 8 % más de tiempo en
+     la suite de estas booleanas. Su segunda lectura (siete familias, también tres cruces o más, dos
+     cruces juntos y un cruce dentro de un tramo compartido; girados, reflejados, ×1.000): nada de
+     exacto o rehusado a fuera, ninguna fuera en el origen; de paso, un círculo racional extruido en
+     un agujero cilíndrico un pelo distinto, de 1,55e-6 fuera a exacto o rehusado. Halló que a 1e4 y
+     1e5 del origen siguen fuera, igual que antes, las láminas bajo el suelo, que crece con la
+     tolerancia (una losa espalda con espalda a 1e4, la intersección vacía donde comparten 2,5e-9;
+     hasta 1,9e-8 a 1e5), y que a ×1.000 se rehúsan algunas láminas de redondeo antes vacías: **sin
+     arreglar**, en la cobertura.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

@@ -964,6 +964,9 @@ function parallelMeets(
   for (const s of [
     ...meetings.map((m) => m.s),
     ...overlaps.flatMap((o) => [o.s0, o.s1]),
+    ...overlaps.flatMap((o) =>
+      overlapCrossings(sa, sb, o.s0, o.s1, CROSS_FLOOR * tolerance)
+    ),
   ]) {
     const q = curvePoint(sa, s)
     const at = add3(origin, add3(scale3(axes.x, q.x), scale3(axes.y, q.y)))
@@ -977,6 +980,70 @@ function parallelMeets(
   }
   return out
 }
+
+/**
+ * A share of the tolerance under which two sections sharing a stretch lie
+ * apart by rounding alone, crossing nowhere: the booleans' `SIDE_FLOOR`.
+ */
+const CROSS_FLOOR = 1e-6
+
+/**
+ * Where, along a stretch two sections share (`s0` to `s1` of `sa`), the
+ * second passes from one side of the first to the other, apart by more
+ * than `floor` either side: the ruling there parts the faces, each part
+ * lying on one side of the other (the booleans' `sideOf`). WHY: two
+ * extruded splines, two control points of one nudged 1e-11 to 1e-8 either
+ * way, cross within a trace of each other; sorted as one surface whole,
+ * the sheet on one side or the other was lost in every operation (8e-10
+ * to 8.2e-7) and the differences, the sheets, came back empty.
+ */
+function overlapCrossings(
+  sa: PlanarCurve,
+  sb: PlanarCurve,
+  s0: number,
+  s1: number,
+  floor: number
+): number[] {
+  if (sa.kind !== "spline" || sb.kind !== "spline") return []
+  const at = lyingStations(sa, s0, s1)
+  let near = curveClosest(sb, curvePoint(sa, at[0])).s
+  // Which side of `sa` the nearest point of `sb` lies, by its offset across
+  // `sa`'s tangent; nought within the floor.
+  const side = (s: number): number => {
+    const p = curvePoint(sa, s)
+    const found = closestNear(sb, p, near)
+    near = found.s
+    const q = curvePoint(sb, found.s)
+    const d = curveDerivative(sa, s)
+    const size = Math.hypot(d.x, d.y)
+    if (!(size > 0)) return 0
+    return (d.x * (q.y - p.y) - d.y * (q.x - p.x)) / size
+  }
+  const out: number[] = []
+  let last: { s: number; v: number } | null = null
+  for (const s of at) {
+    const v = side(s)
+    if (Math.abs(v) <= floor) continue
+    if (last && Math.sign(v) !== Math.sign(last.v)) {
+      let lo = last.s
+      let hi = s
+      const way = Math.sign(last.v)
+      near = curveClosest(sb, curvePoint(sa, lo)).s
+      for (let step = 0; step < CROSSING_STEPS && hi - lo > 0; step++) {
+        const m = (lo + hi) / 2
+        if (Math.sign(side(m)) === way) lo = m
+        else hi = m
+      }
+      out.push((lo + hi) / 2)
+      near = curveClosest(sb, curvePoint(sa, s)).s
+    }
+    last = { s, v }
+  }
+  return out
+}
+
+/** Bisections that pin where two sections sharing a stretch cross. */
+const CROSSING_STEPS = 60
 
 /** Two surfaces drawn along one way, and their sections across it; null where they are not so. */
 function parallelSections(

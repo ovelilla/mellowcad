@@ -64,6 +64,20 @@ function prism(ys: readonly number[], height: number, mirrored = false): Brep {
   return solid!.brep
 }
 
+/** The slab from the CV spline through `ys` (at x = 0, 50/(n − 1), …, 50) up to y = 30, extruded. */
+function slab(ys: readonly number[], height: number): Brep {
+  const cad = createHarness({})
+  const points = ys.map((y, i) => `${(50 * i) / (ys.length - 1)},${y}`)
+  answer(cad, "SPLINE", "_M", "_CV", ...points, "")
+  answer(cad, "PLINE", "50,0", "50,30", "0,30", "0,0", "")
+  answer(cad, "ZOOM", "_E", "JOIN", "_ALL", "", "EXTRUDE", "_ALL", "")
+  answer(cad, `${height}`)
+  const solid = cad
+    .entities()
+    .find((e): e is Solid3dEntity => e.type === "solid3d")
+  return solid!.brep
+}
+
 /** The CV spline of degree 3 through `ys`, clamped, its knots one apart, as SPLINE makes it. */
 function splineOf(ys: readonly number[]): BSplineCurve {
   const n = ys.length
@@ -806,6 +820,87 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
       expect(() => brepBoolean("subtract", outer, inner)).toThrow(
         SolidBooleanError
       )
+    }
+  })
+
+  // Two control points of B nudged 2e-9 to 1e-9 either way from A's: the
+  // splines cross between them, a sheet on either side.
+  const CROSSING = [
+    [
+      [
+        0, 12.47123592486605, 13.242131300736219, 5.195472418097779,
+        11.286129597108811, 7.693049617111683, 0,
+      ],
+      [
+        0, 12.471235922864695, 13.242131300736219, 5.1954724182504854,
+        11.286129597108811, 7.693049617111683, 0,
+      ],
+      6.081451944541186,
+    ],
+    [
+      [
+        0, 8.574818491237238, 6.390092303743586, 2.982783329905942,
+        11.829784983070567, 15.578797346679494, 0,
+      ],
+      [
+        0, 8.57481849080248, 6.39009230468632, 2.982783329905942,
+        11.829784983070567, 15.578797346679494, 0,
+      ],
+      10.590789509471506,
+    ],
+  ] as const
+
+  it("combines splines that cross within a trace of each other, either first, exact, the sheets between them refused", () => {
+    // WHY: their sides, within a trace, were sorted as one surface whole,
+    // and whichever was kept lost the sheet on one side of the crossing:
+    // the unions 6.2e-9 to 8.8e-8 off, the intersections the other way, the
+    // differences, each a sheet alone, empty. The ruling where they cross
+    // now parts the faces (`parallelMeets`), each part on one side.
+    for (const [pa, pb, h] of CROSSING) {
+      const [sa, sb, low] = crossedAreas(pa, pb)
+      const a = prism(pa, h)
+      const b = prism(pb, h)
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        expect(sound(brepBoolean("union", x, y))).toBeCloseTo(
+          h * (sa + sb - low),
+          9
+        )
+        expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(h * low, 9)
+        expect(() => brepBoolean("subtract", x, y)).toThrow(SolidBooleanError)
+      }
+    }
+  })
+
+  it("subtracts a slab lying back to back on a spline a hair off, either way, exact, and refuses the sheet between them", () => {
+    // WHY: the slab's side and the prism's top, facing apart within a trace,
+    // were taken to lie on each other whole: their union filled the slit
+    // between them (6.2e-9 and 5.5e-8), their intersection came back empty
+    // where they overlap and the differences kept the overlap. The slit
+    // and the overlap thinner than the tolerance are refused (`sideOf`).
+    for (const [pa, pb, h] of CROSSING) {
+      const [sa, sb, low] = crossedAreas(pa, pb)
+      const a = prism(pa, h)
+      const b = slab(pb, h)
+      // What they share lies where A's spline rises above B's.
+      const common = h * (sa - low)
+      expect(sound(brepBoolean("subtract", a, b))).toBeCloseTo(
+        h * sa - common,
+        9
+      )
+      expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(
+        h * (1500 - sb) - common,
+        9
+      )
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        expect(() => brepBoolean("union", x, y)).toThrow(SolidBooleanError)
+        expect(() => brepBoolean("intersect", x, y)).toThrow(SolidBooleanError)
+      }
     }
   })
 
