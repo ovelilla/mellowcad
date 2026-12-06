@@ -34,7 +34,7 @@ arregladas o rehusadas; la 7d-12, en parte (5/12/2026): los casquetes finos de u
 cajas y los cilindros a un pelo combinados otra vez (una regresión de la 7d-11) y los prismas espejados
 rehusados; la 7d-13, en parte (5/12/2026): las piezas separadas medidas cada una desde su ápice,
 los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo,
-y el tubo de s64 girado medido bien;
+y el tubo de s64 girado medido bien y construido girado exacto (6/12/2026);
 lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -1060,6 +1060,26 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      esas ramas (fuera de las dos caras, normales paralelas), se hacen todos, pero hasta 2,7e-6 fuera:
      el vértice donde la pierna corta ese círculo cae 1,3e-7 fuera, mal condicionado entre dos
      superficies tangentes. Pide poner ese vértice sobre el círculo exacto; sin hacer.
+
+     **Después, el 6/12/2026**, el tubo construido girado: hecho, los 20 giros al azar dentro de
+     2,6e-13 (antes 9 hechos, hasta 3,2e-9 fuera) y en la mitad del tiempo, y girado sobre (1, 2, 3)
+     cada 0,1 rad hasta 3, todos (antes 2 de 30). Tres piezas. El toro y el cilindro del relleno, que
+     se tocan a lo largo del círculo del perfil, ya no se marchan: su encuentro tiene forma cerrada,
+     ese círculo más el lazo `y² = 4R(R − x)` sobre el cilindro, que lo cruza arriba y abajo
+     (`meridianTouch`); sin ella, 5 de 20 rehusados. El vértice de 1,3e-7 no venía de ese encuentro
+     sino del paso 1 de la booleana: la circunferencia del extremo de la pierna toca el toro en el
+     punto alto y el bajo del tubo, y `curveSurfaceHits` buscaba ese toque donde el nivel es menor,
+     una raíz doble que el redondeo deja plana en √ε (2,8e-7 fuera); ahora, donde la pendiente
+     `∇nivel · curva′` cruza cero, que es simple (sin esto, 3,2e-9 fuera). Y la pierna, cuyo eje
+     pasa por el centro del toro, se encuentra con él en forma cerrada también, dos lazos
+     `x² = R² ± 2Ry` que se cruzan en esos puntos (`radialTouch`): no cambia el volumen, pero la
+     marcha costaba el doble y dejaba las caras de al lado 1e-9 fuera de su área (3,5e-12 ahora).
+     Los lazos, por 256 puntos: por 64, las áreas 1,5e-9 fuera. Con la pierna oblicua al toro (una
+     esquina de 60° o de 120°, su encuentro aún marchado), 10 giros de cada una dentro de 2,6e-13 del
+     tubo sin girar: el toque arriba y abajo lo sitúa la pendiente. La segunda lectura: por un número
+     fijo de puntos el lazo quedaba fuera en proporción al tamaño (2,1e-5 con un toro de 2000 y tubo
+     de 200); ahora se dobla hasta quedar en la cuarta parte de la tolerancia, como la marcha
+     (`touchLoop`), o se marcha.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

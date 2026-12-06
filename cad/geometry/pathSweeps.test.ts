@@ -1188,6 +1188,61 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     expect(Math.abs(brepVolume(brep) / onPath(2) - 1)).toBeLessThan(1e-9)
   })
 
+  it("sweeps s64's tube built turned in space at the turns it refused, exact (the 7d-13's)", () => {
+    // WHY: the arc's torus and each corner's cylinder, which touch along
+    // the profile's circle, were marched into branches crossing it back and
+    // forth (refused, 11 turns of 20); and the leg's end circle, which
+    // touches the torus at the tube's top and bottom, was cut where its
+    // level was least, 2.8e-7 off: 3.2e-9 off once made.
+    for (const m of [
+      [
+        [0.2910449525423887, -0.7741651500476845, 0.5621042216984721],
+        [-0.7489676419262155, 0.1811943377653229, 0.6373508322025402],
+        [-0.595264904850843, -0.6064956161535154, -0.527088949456811],
+      ],
+      [
+        [-0.2860809397196695, 0.8783038098124306, -0.3830667221230273],
+        [-0.5281193269661467, 0.18904681173270854, 0.8278594563442045],
+        [0.7995296569946202, 0.4391397506975059, 0.40976652735844266],
+      ],
+      [
+        [-0.5322517771715716, 0.4281781919931008, 0.7303228612053868],
+        [-0.5040680925676546, 0.5328014486199046, -0.6797337525853321],
+        [-0.6801642476291369, -0.7299219494233958, -0.06775355339050271],
+      ],
+    ]) {
+      const turn = (v: Vec3): Vec3 => turned(m, v)
+      const path: SweepPath = {
+        pieces: ELL.pieces.map((piece) =>
+          piece.kind === "line"
+            ? line(turn(piece.start), turn(piece.end))
+            : piece.kind === "arc"
+              ? {
+                  ...piece,
+                  center: turn(piece.center),
+                  axis: turn(piece.axis),
+                  start: turn(piece.start),
+                }
+              : piece
+        ),
+        closed: false,
+      }
+      const profile = { ...circle(2), axes: arbitraryAxis(turn(Z))! }
+      const { turn: t, shift } = sweepPlacement(
+        profile.axes,
+        p(0, 0),
+        path,
+        true
+      )
+      const brep = pathSweepBrep(profileMoved(profile, t, shift), path)!
+      expect(brep).not.toBeNull()
+      expect(brepIsClosed(brep)).toBe(true)
+      expect(eulerHolds(brep)).toBe(true)
+      // Within 1e-11: the worst of 20 random turns, 2.6e-13.
+      expect(Math.abs(brepVolume(brep) / onPath(2) - 1)).toBeLessThan(1e-11)
+    }
+  })
+
   it("sweeps a circle by such an arc where its march meets the touching point twice (the gate's seed 158228354)", () => {
     // The leg's cylinder and the arc's torus touch at the circle's top and
     // bottom: a node 1.2e-6 off where both marches passed, and put there

@@ -75,7 +75,7 @@ const MAX_MARCH_POINTS = 20000
 const MAX_FIT_POINTS = 40000
 
 /** How far the curve may lie off the meeting, as a share of the tolerance. */
-const FIT = 0.25
+export const FIT = 0.25
 
 /** The same where one surface is a plane: a region SECTION leaves is measured along the spline. */
 const FIT_PLANE = 0.01

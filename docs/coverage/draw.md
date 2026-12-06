@@ -2363,7 +2363,8 @@ off, 989.0178216, 208π + 34π²; with the arc turning the corner's way, s123's 
 400 + 100π, and s124's 1032.0548507, 184π + 46π²; at a corner other than square **unverified**,
 no probe turning so), a circle along an arc meeting a corner leaving the arc's torus and
 the corner's cylinder tangent along the profile's circle, an edge of both (s64, 897.7274121 by an
-integral of its own, ACIS 897.7274; ACIS's topology of s64 and s78 **unverified**: MPDUMP did not
+integral of its own, ACIS 897.7274; the same in a frame turned in space: turned about (1, 2, 3)
+every 0.1 rad to 3, and 20 random turns within 2.6e-13 of it; ACIS's topology of s64 and s78 **unverified**: MPDUMP did not
 load on 30/11/2026, Windows' Application Control blocking the plugin), a profile wholly on the turn's
 inside running each point along the path's offset by its distance, the offset segment and arc
 trimmed where they cross (s120's rectangle laid from -3,0, 481.9313, and s125's with the arc turning
@@ -2429,9 +2430,7 @@ its history kept (a length scaled with it, **unverified**).
 second's shrinks too (s185, 90.8398: both pieces kept, cut by a rule no probe pinned), or with more
 pieces than those two arcs, or a profile not convex, leaning across itself or whose end at the corner
 does not lie in the second piece's hole (each **unverified** in AutoCAD), refused here with `Unable to
-sweep 1 selected objects.`; a circle along s64's path (two legs and a quarter between) laid in a
-frame turned in space, refused at most angles (turned about (1, 2, 3): made at 0.1, 0.4 and
-0.5 rad, refused at 0.2, 0.3 and from 0.6 to 3; made first and turned afterwards, it is whole); the tie of a level tangent along a spline, an ellipse or an arc out of
+sweep 1 selected objects.`; the tie of a level tangent along a spline, an ellipse or an arc out of
 the XY plane (**unverified**: probed on arcs in it); a spline-fit polyline as the path, 2D or 3D, along which AutoCAD measures its frame's
 chords (s113: `Sweep length` 69.4920, its eight) but sweeps a volume, 867.8850, that neither those
 chords mitred nor the spline itself give (873.27): what ACIS runs it along is not known; a helix (no

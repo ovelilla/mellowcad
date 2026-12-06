@@ -4,9 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { eulerHolds } from "../../test/breps"
 import { SOLIDS_TIME_LIMIT, withTimeLimit } from "../../test/timeLimit"
 
-import { Vec3, normalize3 } from "./Vec3"
+import { Vec3, length3, normalize3, sub3 } from "./Vec3"
 import {
   Brep,
+  BrepSurface,
   boxBrep,
   brepIsClosed,
   brepMapped,
@@ -20,6 +21,8 @@ import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import { brepSection, brepSliced } from "./solidEdits"
 import { facesArea } from "./planarRegions"
 import { marchedMeeting } from "./surfaceMeetings"
+import { SpaceCurve, spaceTrace, surfacesMeet } from "./intersections"
+import { traceMeetings, traceNearest } from "./brepCurves"
 import { surfaceLevel } from "./surfaces"
 import { Curved, surfaceFrame } from "./faceDomains"
 import { bsplineDomain, bsplinePoint } from "./nurbs"
@@ -1993,6 +1996,139 @@ describe("the 7d-10's second readings' figures, exact or refused (7d-11)", () =>
         const both = brepBoolean("union", a, b)!
         expect(brepVolume(both)).toBeCloseTo(2 * each, 9)
         expect(brepMoments(both).measure).toBeCloseTo(2 * each, 9)
+      }
+    }
+  })
+})
+
+describe("a torus and a cylinder of its tube's radius that touch it (the 7d-13's)", () => {
+  // Turned in space, as SWEEP turned makes them: a spine of 20, a tube of 2.
+  const m = [
+    [0.2910449525423887, -0.7741651500476845, 0.5621042216984721],
+    [-0.7489676419262155, 0.1811943377653229, 0.6373508322025402],
+    [-0.595264904850843, -0.6064956161535154, -0.527088949456811],
+  ]
+  const turn = (v: Vec3): Vec3 => ({
+    x: m[0][0] * v.x + m[0][1] * v.y + m[0][2] * v.z,
+    y: m[1][0] * v.x + m[1][1] * v.y + m[1][2] * v.z,
+    z: m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z,
+  })
+  const torus: BrepSurface = {
+    kind: "torus",
+    center: turn({ x: 60, y: 0, z: 0 }),
+    axis: turn(Z),
+    xAxis: turn(X),
+    majorRadius: 20,
+    minorRadius: 2,
+  }
+  const cylinder = (origin: Vec3, axis: Vec3): BrepSurface => ({
+    kind: "cylinder",
+    origin: turn(origin),
+    axis: turn(axis),
+    xAxis: turn(Z),
+    radius: 2,
+    ratio: 1,
+  })
+  const box = {
+    min: { x: -200, y: -200, z: -200 },
+    max: { x: 200, y: 200, z: 200 },
+  }
+  const top = turn({ x: 40, y: 0, z: 2 })
+  const bottom = turn({ x: 40, y: 0, z: -2 })
+
+  /** The most a curve's points lie off either surface, of 400 along it. */
+  function off(c: SpaceCurve, s: BrepSurface): number {
+    const trace = spaceTrace(c, box)
+    let most = 0
+    for (let i = 0; i <= 400; i++) {
+      const q = trace.point(trace.t0 + ((trace.t1 - trace.t0) * i) / 400)
+      for (const on of [torus, s]) {
+        most = Math.max(most, Math.abs(surfaceLevel(on, q).value))
+      }
+    }
+    return most
+  }
+
+  it("meets the one along the spine's tangent in the tube's circle and a loop through its top and bottom", () => {
+    const along = cylinder({ x: 40, y: -7, z: 0 }, Y)
+    const meeting = surfacesMeet(torus, along, box, MODEL_TOLERANCE)
+    if (typeof meeting === "string") throw new Error(meeting)
+    expect(meeting.map((c) => c.kind)).toEqual(["circle", "spline"])
+    const [circle, loop] = meeting
+    expect(off(circle, along)).toBeLessThan(1e-12)
+    // Within a marched meeting's own fit, a quarter of the tolerance (2.1e-7
+    // where it bends round the cylinder's side, beyond the faces in SWEEP).
+    expect(off(loop, along)).toBeLessThan(MODEL_TOLERANCE / 4)
+    const trace = spaceTrace(loop, box)
+    for (const q of [top, bottom]) {
+      expect(traceNearest(trace, q).distance).toBeLessThan(1e-12)
+    }
+    expect(surfacesMeet(along, torus, box, MODEL_TOLERANCE)).toEqual(meeting)
+  })
+
+  it("fits that loop within a quarter of the tolerance however large the torus", () => {
+    // Through a set number of points a spine of 2000 and a tube of 200 left
+    // it 2.1e-5 off (a second reading's finding): the fit is checked.
+    const big: BrepSurface = {
+      ...torus,
+      center: turn({ x: 3000, y: 0, z: 0 }),
+      majorRadius: 2000,
+      minorRadius: 200,
+    }
+    const along: BrepSurface = {
+      kind: "cylinder",
+      origin: turn({ x: 1000, y: -700, z: 0 }),
+      axis: turn(Y),
+      xAxis: turn(Z),
+      radius: 200,
+      ratio: 1,
+    }
+    const wide = {
+      min: { x: -9000, y: -9000, z: -9000 },
+      max: { x: 9000, y: 9000, z: 9000 },
+    }
+    const meeting = surfacesMeet(big, along, wide, MODEL_TOLERANCE)
+    if (typeof meeting === "string") throw new Error(meeting)
+    expect(meeting.map((c) => c.kind)).toEqual(["circle", "spline"])
+    const trace = spaceTrace(meeting[1], wide)
+    let most = 0
+    for (let i = 0; i <= 4000; i++) {
+      const q = trace.point(trace.t0 + ((trace.t1 - trace.t0) * i) / 4000)
+      for (const on of [big, along]) {
+        most = Math.max(most, Math.abs(surfaceLevel(on, q).value))
+      }
+    }
+    expect(most).toBeLessThan(MODEL_TOLERANCE / 4)
+  })
+
+  it("meets the one along a radius in two loops by each end that cross at the tube's top and bottom", () => {
+    const radial = cylinder({ x: 30, y: 0, z: 0 }, X)
+    const meeting = surfacesMeet(torus, radial, box, MODEL_TOLERANCE)
+    if (typeof meeting === "string") throw new Error(meeting)
+    expect(meeting.map((c) => c.kind)).toEqual([
+      "spline",
+      "spline",
+      "spline",
+      "spline",
+    ])
+    for (const loop of meeting) expect(off(loop, radial)).toBeLessThan(1e-8)
+    // A pair by each end of the radius: through the tube's top and bottom
+    // there, where they cross.
+    const traces = meeting.map((c) => spaceTrace(c, box))
+    for (const x of [40, 80]) {
+      const ends = [turn({ x, y: 0, z: 2 }), turn({ x, y: 0, z: -2 })]
+      const pair = traces.filter((trace) =>
+        ends.every((q) => traceNearest(trace, q).distance < 1e-12)
+      )
+      expect(pair).toHaveLength(2)
+      const crossings = traceMeetings(pair[0], pair[1], MODEL_TOLERANCE).map(
+        (t) => pair[0].point(t)
+      )
+      expect(crossings).toHaveLength(2)
+      for (const q of crossings) {
+        expect(
+          Math.min(...ends.map((end) => length3(sub3(q, end))))
+        ).toBeLessThan(1e-12)
       }
     }
   })

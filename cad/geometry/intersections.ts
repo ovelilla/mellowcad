@@ -27,7 +27,7 @@ import {
 } from "./planarCurves"
 import { curveSurfaceHits, surfaceLevel } from "./surfaces"
 import { sweptCurvePoint, turnedAbout } from "./faceDomains"
-import { marchedMeeting } from "./surfaceMeetings"
+import { FIT, marchedMeeting } from "./surfaceMeetings"
 import type { Box3, BrepSurface, SweptCurve } from "./solids"
 
 /**
@@ -201,6 +201,18 @@ function closedFormMeets(
 ): Meeting {
   if (a.kind === "plane") return planeMeets(a, b, box, tolerance)
   if (b.kind === "plane") return planeMeets(b, a, box, tolerance)
+  const [torus, cylinder] =
+    a.kind === "torus" && b.kind === "cylinder"
+      ? [a, b]
+      : b.kind === "torus" && a.kind === "cylinder"
+        ? [b, a]
+        : [null, null]
+  if (torus && cylinder) {
+    const touch =
+      meridianTouch(torus, cylinder, tolerance) ??
+      radialTouch(torus, cylinder, tolerance)
+    if (touch) return touch
+  }
   const axial = coaxialMeets(a, b, box, tolerance)
   if (axial !== null) return axial
   const ruled = parallelMeets(a, b, box, tolerance)
@@ -1138,17 +1150,6 @@ type Cylinder = Extract<BrepSurface, { kind: "cylinder" }>
 /** Points a quartic of two cylinders is fitted through, round each of its loops, before those its bends add. */
 const QUARTIC_POINTS = 64
 
-/**
- * How far, in radians, a quartic's loop may turn between two of the points
- * it is fitted through: past it a step is halved. WHY: of radii nearly
- * alike, each loop bends sharply where it passes the other, within an angle
- * of the thinner one's as small as the square root of their difference
- * (2e-3 for radii 6e-6 apart), and fitted through points even in that angle
- * the spline cut the bend, toward the other loop 0.012 away: what the bars
- * share came 2.44e-4 short (the 7d-10's second reading).
- */
-const QUARTIC_TURN = TURN / QUARTIC_POINTS
-
 /** Halvings of a step at most: down to 2⁻⁴⁰ of it. */
 const QUARTIC_HALVINGS = 40
 
@@ -1281,73 +1282,275 @@ function cylindersMeet(a: Cylinder, b: Cylinder, tolerance: number): Meeting {
         d: add3(turn, scale3(thin.axis, dh)),
       }
     }
-    const thetas: number[] = []
-    const step = (
-      t0: number,
-      d0: Vec3,
-      t1: number,
-      d1: Vec3,
-      depth: number
-    ) => {
-      if (depth >= QUARTIC_HALVINGS || angleBetween(d0, d1) <= QUARTIC_TURN) {
-        return
-      }
-      const m = (t0 + t1) / 2
-      const mid = at(m)
-      step(t0, d0, m, mid.d, depth + 1)
-      thetas.push(m)
-      step(m, mid.d, t1, d1, depth + 1)
-    }
-    const first = at(0)
-    thetas.push(0)
-    let before = first
-    for (let i = 1; i <= QUARTIC_POINTS; i++) {
-      const next = at((TURN * i) / QUARTIC_POINTS)
-      step(
-        (TURN * (i - 1)) / QUARTIC_POINTS,
-        before.d,
-        (TURN * i) / QUARTIC_POINTS,
-        next.d,
-        0
-      )
-      thetas.push((TURN * i) / QUARTIC_POINTS)
-      before = next
-    }
-    // Graded: a step whose chord is more than QUARTIC_GRADE times one beside
-    // it is halved, until none is.
-    let points = thetas.map((t) => at(t).p)
-    for (let pass = 0; pass < QUARTIC_HALVINGS; pass++) {
-      const chord = points.slice(1).map((p, i) => length3(sub3(p, points[i])))
-      const halved: number[] = []
-      chord.forEach((size, i) => {
-        const beside = Math.min(
-          chord[i - 1] ?? Infinity,
-          chord[i + 1] ?? Infinity
-        )
-        if (size > QUARTIC_GRADE * beside) {
-          halved.push((thetas[i] + thetas[i + 1]) / 2)
-        }
-      })
-      if (halved.length === 0) break
-      thetas.push(...halved)
-      thetas.sort((x, y) => x - y)
-      points = thetas.map((t) => at(t).p)
-    }
-    // Parameters by the chords, as ACIS's run along its length; the ends
-    // meet with the curve's own tangent, a unit one on that parameter.
-    const params = [0]
-    for (let i = 1; i < points.length; i++) {
-      params.push(params[i - 1] + length3(sub3(points[i], points[i - 1])))
-    }
-    const tangent = normalize3(first.d)!
-    points[points.length - 1] = points[0]
-    loops.push({
-      kind: "spline",
-      curve: interpolateCubic(points, params, tangent, tangent),
-      closed: true,
-    })
+    loops.push(fittedLoop(at))
   }
   return loops
+}
+
+type Torus = Extract<BrepSurface, { kind: "torus" }>
+
+/**
+ * Points a torus' loop with a cylinder that touches it is fitted through
+ * (a multiple of 4, so the touches at a quarter and half the turn are
+ * among them). WHY not {@link QUARTIC_POINTS}: through 64, the loops of a
+ * circle of 2 swept along a segment square to an arc of 20 left the faces
+ * either side 1.5e-9 short of their area, 6e-12 through these.
+ */
+const TOUCH_POINTS = 256
+
+/** The most points such a loop is fitted through before it is marched instead. */
+const MAX_TOUCH_POINTS = 4096
+
+/**
+ * A torus and a cylinder of its tube's radius whose axis is the tangent to
+ * its spine at a point: they touch all round the tube's circle there, and
+ * past it, where `x` runs from the torus' axis to that point and `y` along
+ * the tangent, they also meet where `y² = 4R(R − x)` cuts the cylinder, a
+ * loop round its side toward the axis that crosses the circle at its top
+ * and bottom, `R` the spine's radius (a circle swept by an arc with a
+ * corner: the arc's torus and the corner's cylinder, sweep/s64). Null for
+ * any other pair, marched. WHY: marched, the touch the two surfaces keep
+ * along that circle, rounded once the sweep is turned in space, crossed it
+ * back and forth in branches 1e-4 long: SWEEP refused it at 11 turns of 20.
+ */
+function meridianTouch(
+  t: Torus,
+  c: Cylinder,
+  tolerance: number
+): Meeting | null {
+  if (c.ratio !== 1) return null
+  const R = t.majorRadius
+  const r = t.minorRadius
+  if (!(R > r)) return null
+  if (Math.abs(c.radius - r) > ALIKE_RADII * r) return null
+  const scale = Math.max(
+    R,
+    Math.abs(t.center.x),
+    Math.abs(t.center.y),
+    Math.abs(t.center.z)
+  )
+  if (Math.abs(dot3(c.axis, t.axis)) > CROSSING_AXES) return null
+  const foot = add3(
+    c.origin,
+    scale3(c.axis, dot3(sub3(t.center, c.origin), c.axis))
+  )
+  const out = sub3(foot, t.center)
+  if (Math.abs(dot3(out, t.axis)) > CROSSING_AXES * scale) return null
+  if (Math.abs(length3(out) - R) > CROSSING_AXES * scale) return null
+  const e = normalize3(sub3(out, scale3(t.axis, dot3(out, t.axis))))
+  if (!e) return null
+  const along = cross3(t.axis, e)
+  const spine = add3(t.center, scale3(e, R))
+  const circle: SpaceCurve = {
+    kind: "circle",
+    center: spine,
+    normal: along,
+    radius: r,
+    xAxis: scale3(t.axis, -1),
+  }
+  // Round the loop by τ: the cylinder's angle π + α from `e`, α = π/2 cos τ,
+  // and y = ±2√(Rr cos α) by the sign of sin τ, smooth through the bottom
+  // (τ = 0) and the top (τ = π), where it crosses the circle.
+  const rise = Math.sqrt(R * r)
+  const at = (tau: number) => {
+    const sin = Math.sin(tau)
+    const cos = Math.cos(tau)
+    const alpha = (Math.PI / 2) * cos
+    // cos α as sin(π/2 (1 − |cos τ|)), 1 − |cos τ| from the half angle:
+    // exact where it vanishes, at the circle.
+    const half = Math.min(Math.sin(tau / 2) ** 2, Math.cos(tau / 2) ** 2)
+    const ca = tau === 0 || tau === Math.PI ? 0 : Math.sin(Math.PI * half)
+    const sa = Math.sin(alpha)
+    const root = Math.sqrt(ca)
+    const y = (sin < 0 ? -2 : 2) * rise * root
+    // |sin τ| / √cos α, which tends to 2/√π at the circle.
+    const q = root > 0 ? Math.abs(sin) / root : 2 / Math.sqrt(Math.PI)
+    const dAlpha = -(Math.PI / 2) * sin
+    const p = add3(
+      spine,
+      add3(scale3(e, -r * ca), add3(scale3(along, y), scale3(t.axis, -r * sa)))
+    )
+    const d = add3(
+      scale3(e, r * sa * dAlpha),
+      add3(
+        scale3(along, rise * sa * (Math.PI / 2) * q),
+        scale3(t.axis, -r * ca * dAlpha)
+      )
+    )
+    return { p, d }
+  }
+  const loop = touchLoop(at, t, c, tolerance)
+  return loop && [circle, loop]
+}
+
+/**
+ * A torus and a cylinder of its tube's radius whose axis runs through the
+ * torus' centre square to its axis, through the spine at two points: where
+ * `x` runs along that axis and `y` square to it in the spine's plane, they
+ * meet where `x² = R² ± 2Ry` cuts the cylinder, a pair of loops by each of
+ * those points that cross at the tube's top and bottom there, where the
+ * surfaces touch, `R` the spine's radius (a circle swept along a segment
+ * square to an arc: the segment's cylinder and the arc's torus, sweep/s64).
+ * Null for any other pair, and where the loops of either side would meet
+ * (`R ≤ 2r`). WHY: marched, the loops stop short of the touch, which the
+ * surfaces cannot tell, and are fitted a quarter of the tolerance off: the
+ * sweep took twice as long, and the faces either side came 1e-9 off their
+ * area (2.6e-7 of 252; 3.5e-12 now).
+ */
+function radialTouch(t: Torus, c: Cylinder, tolerance: number): Meeting | null {
+  if (c.ratio !== 1) return null
+  const R = t.majorRadius
+  const r = t.minorRadius
+  if (!(R > 2 * r)) return null
+  if (Math.abs(c.radius - r) > ALIKE_RADII * r) return null
+  const scale = Math.max(
+    R,
+    Math.abs(t.center.x),
+    Math.abs(t.center.y),
+    Math.abs(t.center.z)
+  )
+  if (Math.abs(dot3(c.axis, t.axis)) > CROSSING_AXES) return null
+  const off = sub3(t.center, c.origin)
+  const miss = sub3(off, scale3(c.axis, dot3(off, c.axis)))
+  if (length3(miss) > CROSSING_AXES * scale) return null
+  const e = normalize3(sub3(c.axis, scale3(t.axis, dot3(c.axis, t.axis))))
+  if (!e) return null
+  const across = cross3(t.axis, e)
+  const loops: SpaceCurve[] = []
+  for (const side of [1, -1]) {
+    for (const branch of [1, -1]) {
+      const at = (phi: number) => {
+        const cos = Math.cos(phi)
+        const sin = Math.sin(phi)
+        const root = Math.sqrt(R * R + 2 * branch * R * r * cos)
+        const x = side * root
+        const dx = (-side * branch * R * r * sin) / root
+        const p = add3(
+          t.center,
+          add3(
+            scale3(e, x),
+            add3(scale3(across, r * cos), scale3(t.axis, r * sin))
+          )
+        )
+        const d = add3(
+          scale3(e, dx),
+          add3(scale3(across, -r * sin), scale3(t.axis, r * cos))
+        )
+        return { p, d }
+      }
+      const loop = touchLoop(at, t, c, tolerance)
+      if (!loop) return null
+      loops.push(loop)
+    }
+  }
+  return loops
+}
+
+/**
+ * A loop of a torus and a cylinder fitted through ever more points until no
+ * span of it lies further off either surface than the march's {@link FIT}
+ * of the tolerance; null past {@link MAX_TOUCH_POINTS}. WHY: a fit through a
+ * set number of points is off by a share of the solid's size: through 256,
+ * 2.1e-7 off for an arc of 20 but 2.1e-5 for one of 2000, past the
+ * tolerance where the march it stands in for would have held a quarter of it.
+ */
+function touchLoop(
+  at: (t: number) => { p: Vec3; d: Vec3 },
+  t: Torus,
+  c: Cylinder,
+  tolerance: number
+): SpaceCurve | null {
+  for (let count = TOUCH_POINTS; count <= MAX_TOUCH_POINTS; count *= 2) {
+    const loop = fittedLoop(at, count)
+    const { knots } = loop.curve
+    let off = 0
+    for (let i = 3; i < knots.length - 4 && off <= FIT * tolerance; i++) {
+      for (const share of [0.25, 0.5, 0.75]) {
+        const p = bsplinePoint(
+          loop.curve,
+          knots[i] + share * (knots[i + 1] - knots[i])
+        )
+        off = Math.max(
+          off,
+          Math.abs(surfaceLevel(t, p).value),
+          Math.abs(surfaceLevel(c, p).value)
+        )
+      }
+    }
+    if (off <= FIT * tolerance) return loop
+  }
+  return null
+}
+
+/**
+ * A closed curve fitted through its points on `[0, 2π]`, `at` giving each
+ * point and its derivative, `at(2π)` the same as `at(0)`: a periodic cubic
+ * through `count` of them evenly spread, a step halved where the curve turns
+ * past `2π / count` and where its chord outgrows one beside it. WHY the
+ * turn: of radii nearly alike, a quartic of two cylinders bends sharply
+ * where each loop passes the other, within an angle of the thinner one's as
+ * small as the square root of their difference (2e-3 for radii 6e-6 apart),
+ * and fitted through points even in that angle the spline cut the bend,
+ * toward the other loop 0.012 away: what the bars share came 2.44e-4 short
+ * (the 7d-10's second reading).
+ */
+function fittedLoop(
+  at: (t: number) => { p: Vec3; d: Vec3 },
+  count = QUARTIC_POINTS
+): Extract<SpaceCurve, { kind: "spline" }> {
+  const thetas: number[] = []
+  const step = (t0: number, d0: Vec3, t1: number, d1: Vec3, depth: number) => {
+    if (depth >= QUARTIC_HALVINGS || angleBetween(d0, d1) <= TURN / count) {
+      return
+    }
+    const m = (t0 + t1) / 2
+    const mid = at(m)
+    step(t0, d0, m, mid.d, depth + 1)
+    thetas.push(m)
+    step(m, mid.d, t1, d1, depth + 1)
+  }
+  const first = at(0)
+  thetas.push(0)
+  let before = first
+  for (let i = 1; i <= count; i++) {
+    const next = at((TURN * i) / count)
+    step((TURN * (i - 1)) / count, before.d, (TURN * i) / count, next.d, 0)
+    thetas.push((TURN * i) / count)
+    before = next
+  }
+  // Graded: a step whose chord is more than QUARTIC_GRADE times one beside
+  // it is halved, until none is.
+  let points = thetas.map((t) => at(t).p)
+  for (let pass = 0; pass < QUARTIC_HALVINGS; pass++) {
+    const chord = points.slice(1).map((p, i) => length3(sub3(p, points[i])))
+    const halved: number[] = []
+    chord.forEach((size, i) => {
+      const beside = Math.min(
+        chord[i - 1] ?? Infinity,
+        chord[i + 1] ?? Infinity
+      )
+      if (size > QUARTIC_GRADE * beside) {
+        halved.push((thetas[i] + thetas[i + 1]) / 2)
+      }
+    })
+    if (halved.length === 0) break
+    thetas.push(...halved)
+    thetas.sort((x, y) => x - y)
+    points = thetas.map((t) => at(t).p)
+  }
+  // Parameters by the chords, as ACIS's run along its length; the ends
+  // meet with the curve's own tangent, a unit one on that parameter.
+  const params = [0]
+  for (let i = 1; i < points.length; i++) {
+    params.push(params[i - 1] + length3(sub3(points[i], points[i - 1])))
+  }
+  const tangent = normalize3(first.d)!
+  points[points.length - 1] = points[0]
+  return {
+    kind: "spline",
+    curve: interpolateCubic(points, params, tangent, tangent),
+    closed: true,
+  }
 }
 
 /** Whether a point lies on both surfaces, within `tolerance`. */

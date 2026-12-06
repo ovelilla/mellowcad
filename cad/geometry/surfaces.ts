@@ -282,7 +282,7 @@ const HIDDEN_PROBES = [1e-6, 1e-4, 1e-2, 0.1, 0.25, 0.5, 0.75]
  * the samples tell apart.
  */
 export function curveSurfaceHits(
-  trace: Pick<EdgeTrace, "point">,
+  trace: Pick<EdgeTrace, "point" | "derivative">,
   from: number,
   to: number,
   s: BrepSurface,
@@ -290,6 +290,8 @@ export function curveSurfaceHits(
   samples = ROOT_SAMPLES
 ): number[] | "inside" {
   const level = (t: number) => surfaceLevel(s, trace.point(t)).value
+  const slope = (t: number) =>
+    dot3(surfaceLevel(s, trace.point(t)).gradient, trace.derivative(t))
   const ts = Array.from(
     { length: samples + 1 },
     (_, i) => from + ((to - from) * i) / samples
@@ -357,11 +359,33 @@ export function curveSurfaceHits(
       if (b <= a && b <= c && fs[i - 1] * fs[i] > 0 && fs[i] * fs[i + 1] > 0) {
         let lo = ts[i - 1]
         let hi = ts[i + 1]
-        for (let step = 0; step < ROOT_STEPS; step++) {
-          const m1 = hi - (hi - lo) / GOLDEN
-          const m2 = lo + (hi - lo) / GOLDEN
-          if (Math.abs(level(m1)) < Math.abs(level(m2))) hi = m2
-          else lo = m1
+        // WHY where the slope vanishes, not where the level is least: at a
+        // touch the level is a square, within its rounding over √ε of the
+        // curve, where the slope crosses zero once and squarely (a sweep's
+        // leg ending on its arc's torus, where they touch at the tube's
+        // bottom: the vertex there 2.8e-7 off, the tube 3.2e-9 off once
+        // turned in space; 2.6e-13 now).
+        let slo = slope(lo)
+        if (slo * slope(hi) < 0) {
+          for (let step = 0; step < ROOT_STEPS && hi !== lo; step++) {
+            const m = (lo + hi) / 2
+            const sm = slope(m)
+            if (sm === 0) {
+              lo = hi = m
+              break
+            }
+            if (sm * slo > 0) {
+              lo = m
+              slo = sm
+            } else hi = m
+          }
+        } else {
+          for (let step = 0; step < ROOT_STEPS; step++) {
+            const m1 = hi - (hi - lo) / GOLDEN
+            const m2 = lo + (hi - lo) / GOLDEN
+            if (Math.abs(level(m1)) < Math.abs(level(m2))) hi = m2
+            else lo = m1
+          }
         }
         const t = (lo + hi) / 2
         if (Math.abs(level(t)) <= tolerance) push(t)
