@@ -11,6 +11,7 @@ import {
   boxBrep,
   brepIsClosed,
   brepMapped,
+  brepOpening,
   brepVolume,
   roundBrep,
   sphereBrep,
@@ -2183,6 +2184,76 @@ describe("a cylinder a hair off an extruded rational circle (ssi/i35, the 7d-13'
     for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) {
       const q = bsplinePoint(bezier, t)
       expect(traceNearest(open, q).distance).toBeLessThan(1e-12)
+    }
+  })
+
+  // The circle extruded 10 high from `turn`, and a cylinder from 5 to 15 of
+  // 5 + δ, its seam at `seam`: what they share and each less the other.
+  const pair = (delta: number, turn: number, seam: number) => {
+    const prism = extrusionBrep(
+      {
+        axes: { x: X, y: Y, z: Z },
+        elevation: 0,
+        faces: [
+          {
+            loops: [
+              [{ kind: "spline", curve: circleFrom(turn), from: 0, to: 1 }],
+            ],
+          },
+        ],
+      },
+      { x: 0, y: 0, z: 10 }
+    )!
+    const r = 5 + delta
+    const xAxis = { x: Math.cos(seam), y: Math.sin(seam), z: 0 }
+    const rod = roundBrep({ x: 0, y: 0, z: 5 }, Z, xAxis, r, r, 10, 1)
+    const shared = 5 * Math.PI * Math.min(25, r * r)
+    return {
+      prism,
+      rod,
+      shared,
+      prismLess: 250 * Math.PI - shared,
+      rodLess: 10 * Math.PI * r * r - shared,
+    }
+  }
+  const cases = [
+    [2e-10, 0, 0],
+    [-2e-10, 0, 0],
+    [1.9e-9, 0.3, 1.1],
+    [-1.8663963745180587e-9, 0.9630297303280645, 2.03155248169818],
+    [-1e-11, 0, 0],
+  ] as const
+  /** Its volume, exact (5e-10) and closed: measured about any point alike. */
+  const exact = (r: Brep | null, want: number) => {
+    expect(r).not.toBeNull()
+    expect(brepIsClosed(r!)).toBe(true)
+    expect(eulerHolds(r!)).toBe(true)
+    expect(brepVolume(r!)).toBeCloseTo(want, 9)
+    expect(brepOpening(r!) * want).toBeLessThan(5e-10)
+  }
+
+  it("intersects and subtracts them exactly, either first, the sheet between them refused", () => {
+    // WHY: the cap a meeting runs along the edge of was cut by that edge,
+    // and the result's other face took it, the rational circle's 1e-11 to
+    // 1e-8 off the plane's cut of the cylinder: a third of the sheet off,
+    // or measured right only about a point at the cap's height (open by
+    // its ring all the same, `brepOpening`).
+    for (const [delta, turn, seam] of cases) {
+      const { prism, rod, shared, prismLess, rodLess } = pair(delta, turn, seam)
+      exact(brepBoolean("intersect", rod, prism), shared)
+      exact(brepBoolean("intersect", prism, rod), shared)
+      // The difference that is the sheet alone, thinner than the tolerance.
+      if (delta > 0) {
+        exact(brepBoolean("subtract", prism, rod), prismLess)
+        expect(() => brepBoolean("subtract", rod, prism)).toThrow(
+          SolidBooleanError
+        )
+      } else {
+        exact(brepBoolean("subtract", rod, prism), rodLess)
+        expect(() => brepBoolean("subtract", prism, rod)).toThrow(
+          SolidBooleanError
+        )
+      }
     }
   })
 })

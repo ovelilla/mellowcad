@@ -82,9 +82,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * spline gives way to it bounded by its distance from the edge's end
  * (2026-12-06), to 563 KB for an edge piece on the curve of the faces that
  * use it and a crossing sought within the first chord from a shared end
- * (2026-12-06).
+ * (2026-12-06), to 564 KB for a meeting's own curve kept where it runs
+ * along a face's edge (2026-12-06).
  */
-const ENGINE_MAX_GZIP_BYTES = 563 * KB
+const ENGINE_MAX_GZIP_BYTES = 564 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

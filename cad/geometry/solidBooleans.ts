@@ -571,6 +571,59 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     else pieceIndex.set(key, [index])
     return { piece: index, reversed: false }
   }
+  // A meeting that runs along a face's edge is cut by that edge's piece; its
+  // own curve, exact on both surfaces, is a variant of the piece where its
+  // stretch runs between the piece's ends. WHY: a cylinder on an extruded
+  // rational circle 1e-11 to 1e-8 narrower, their intersection's top cap
+  // bounded by the circle's edge and not the plane's cut of the cylinder,
+  // came out a third of the sheet between them off.
+  const meetingVariant = (
+    piece: number,
+    curve: SpaceCurve,
+    trace: EdgeTrace,
+    p0: number,
+    p1: number,
+    mid: Vec3,
+    natives: readonly BrepSurface[]
+  ): void => {
+    const own = variants.get(piece)
+    const made = pieces[piece]
+    if (!own || made.curve.kind === "point") return
+    const near = (p: Vec3, v: number) =>
+      length3(sub3(p, pool.points[v])) <= tolerance
+    let ends: [number, number] | null = null
+    if (made.start === made.end) {
+      // A whole circle or ellipse runs from any point of it; a spline only
+      // from its own first.
+      const round = curve.kind === "circle" || curve.kind === "ellipse"
+      const at = round
+        ? traceNearest(trace, pool.points[made.start]).distance <= tolerance
+        : near(trace.point(p0), made.start) && near(trace.point(p1), made.end)
+      if (at && (round || isClosedCurve(curve))) ends = [made.start, made.end]
+    } else if (
+      near(trace.point(p0), made.start) &&
+      near(trace.point(p1), made.end)
+    ) {
+      ends = [made.start, made.end]
+    } else if (
+      near(trace.point(p0), made.end) &&
+      near(trace.point(p1), made.start)
+    ) {
+      ends = [made.end, made.start]
+    }
+    if (!ends) return
+    const variant = otherVariant(
+      pool.points,
+      made,
+      ends[0],
+      ends[1],
+      meetingCurve(curve, p0, p1),
+      mid
+    )
+    if (variant && variant.apart > SIDE_FLOOR * tolerance) {
+      own.push({ curve: variant.curve, natives, apart: variant.apart })
+    }
+  }
   const addPiece = (
     start: number,
     end: number,
@@ -998,6 +1051,10 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
             if (along !== null) {
               if (inF === "inside") cuts[0][fi].add(along)
               if (inG === "inside") cuts[1][gi].add(along)
+              meetingVariant(along, curve, trace, p0, p1, mid, [
+                f.surface,
+                g.surface,
+              ])
               continue
             }
             const whole = closed && stretches.length === 1 && !spline

@@ -1542,8 +1542,9 @@ hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 
 difference that is the sheet alone, and in some unions, 1e-11 of them), two crossing each other
 within that hundredth (2e-8 to 6.1e-7, the sheet lost), a face lying back to back on another
 within it (a slab on a nudged spline, up to 8e-8), an extruded rational circle and a cylinder
-whose radii lie 1e-11 to 1e-8 apart (two operations of six, up to 5.2e-7, a third of the sheet:
-second readings' findings), a cylinder or a cone on
+whose radii lie 1e-11 to 1e-8 apart, their union (up to 5.2e-7, a third or two thirds of the sheet:
+second readings' findings; their intersection and differences exact, the difference that is the
+sheet alone refused), a cylinder or a cone on
 another whose rim lies a hair wider, within ten tolerances (6.3e-8 to 1.9e-6, the sheet between
 their sides lost; a second reading's finding), two cylinders of one radius whose axes lie
 0.004 rad from parallel (1.6e-9 of what they share, bars 560 long: a second reading's finding,
