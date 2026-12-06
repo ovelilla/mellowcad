@@ -33,7 +33,8 @@ y las casi paralelas, el toro enorme, la barra junto al ápice, las extrusiones 
 arregladas o rehusadas; la 7d-12, en parte (5/12/2026): los casquetes finos de un toro exactos, las
 cajas y los cilindros a un pelo combinados otra vez (una regresión de la 7d-11) y los prismas espejados
 rehusados; la 7d-13, en parte (5/12/2026): las piezas separadas medidas cada una desde su ápice,
-los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo;
+los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo,
+y el tubo de s64 girado medido bien;
 lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -1038,6 +1039,27 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      **Sin arreglar**: la punta de la pirámide (3,2e-7; no hay un punto genérico donde está el agujero,
      y medir desde los vértices cercanos es una heurística), anotada en la cobertura; dos agujeros en
      una misma pieza siguen medidos desde el primero. Los puntos 2 y 3, sin tocar.
+
+     **Después, el mismo día**, del punto 2: el tubo de s64 girado en el espacio. Su volumen salía
+     5,6e-4 fuera (2 giros de 10) y no por el ajuste del encuentro: junto al extremo de la arista
+     marchada donde el toro toca el cilindro de la pierna, el punto del encuentro que Newton buscaba
+     en una unión 1,3e-11 tras el extremo caía 5,6e-5 lejos para una cara y 6,7e-5 para la otra, que
+     ya no cerraban. Compartido por las dos caras, sigue fuera de las dos superficies (6,2e-7 del
+     tubo). Ahora el punto de Newton en esa unión se toma solo si dista de la spline menos que ella del
+     vértice del extremo más cercano (las dos curvas salen de él), y si no, el de la spline: girado,
+     dentro de 3e-9 del exacto (40 giros; 7e-9 a 1.000 del origen), y las cajas en su esquina dentro
+     de 1,8e-9 (300 operaciones; antes 15 hasta 8,3e-4). Ni por una distancia fija (la primera
+     versión: el ajuste crece con SCALE, y rechazaba puntos buenos del tubo escalado y de barras a 1e5
+     del origen) ni solo donde Newton converge (la segunda: junto a un cuello no converge y su punto
+     es bueno; rompía una barra 1,5e-9 tras la tangencia y los sólidos con cuello escalados): las dos,
+     halladas por su segunda lectura. Y `touchReach` dejaba fuera de una cara el resto de una arista de un solo
+     tramo cuando el cuello acababa dentro de él (una unión 4,8e-6 abierta, rehusada). **Sin
+     arreglar**: construido girado, SWEEP lo sigue rehusando en la mayoría de los ángulos (de 20 giros
+     al azar, 9 hechos): la marcha a lo largo del círculo donde el toro y el cilindro del relleno se
+     tocan, ya no exacto, encuentra dos ramas pegadas y pasa del tope de pares de nudos; descartadas
+     esas ramas (fuera de las dos caras, normales paralelas), se hacen todos, pero hasta 2,7e-6 fuera:
+     el vértice donde la pierna corta ese círculo cae 1,3e-7 fuera, mal condicionado entre dos
+     superficies tangentes. Pide poner ese vértice sobre el círculo exacto; sin hacer.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

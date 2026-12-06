@@ -1839,7 +1839,11 @@ function touchReach(
     return [...breaks.slice(0, k), a]
   }
   const before = through(spans)
-  if (before.length === spans.length) {
+  // WHY by the last break, not the count: a neck ending inside the last
+  // span is as many breaks as the spline has, and the rest of that span was
+  // left out of the face's measure (an edge of one span, s64's tube swept
+  // along a path turned in space: a union 4.8e-6 open, refused).
+  if (before[before.length - 1] === spans[spans.length - 1]) {
     return { before, inner: [], after: [] }
   }
   const after = through([...spans].reverse()).reverse()
@@ -1931,7 +1935,7 @@ function meetingNodes(
     [inner[inner.length - 1], inner.length - 1],
   ] as const) {
     if (t === undefined || spans.includes(t)) continue
-    const m = meetingPoint(brep, edge, trace, s, other, t, hint)
+    const m = joinPoint(brep, edge, trace, s, other, t, hint)
     joins.set(t, m)
     const by = sub3(m, trace.point(t))
     const near = k === 0 ? before[before.length - 2] : after[1]
@@ -2313,6 +2317,36 @@ function meetingPoint(
   const found = relaxedOnBoth(a, b, p, along, dot3(along, p), hint)
   if (found) Object.assign(hint, found.near)
   return found?.point ?? p
+}
+
+/**
+ * {@link meetingPoint} where the spline gives way to the meeting, kept only
+ * where it lies nearer the spline's point than that point lies to the edge's
+ * nearer end: the spline and the meeting both run from that vertex, and part
+ * by less along so short a stretch. WHY: where the surfaces touch, their normals parallel,
+ * Newton wanders: 1.3e-11 along from an end of s64's tube turned in space it
+ * landed 5.6e-5 off, 6.7e-5 for the other face, which then bounded no one
+ * curve, and the tube came 5.6e-4 off. Taken once for both faces it is still
+ * off both surfaces (6.2e-7 of the tube). Not by a distance of its own:
+ * the spline's fit grows with SCALE, and Newton by a neck often does not
+ * settle where its point is good (both second readings' findings).
+ */
+function joinPoint(
+  brep: Brep,
+  edge: BrepEdge,
+  trace: EdgeTrace,
+  a: Curved,
+  b: BrepSurface,
+  t: number,
+  hint: { a?: UV; b?: UV }
+): Vec3 {
+  const p = trace.point(t)
+  const m = meetingPoint(brep, edge, trace, a, b, t, hint)
+  const from = Math.min(
+    length3(sub3(p, brep.vertices[edge.start])),
+    length3(sub3(p, brep.vertices[edge.end]))
+  )
+  return length3(sub3(m, p)) <= from ? m : p
 }
 
 /** A curved face's area and its flux `∫ (x − about) · n dA`, by its samples: only the one asked for, each a pass of its own. */

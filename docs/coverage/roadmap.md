@@ -96,9 +96,9 @@ us to walk again, whereas a command costs the same before or after it.
    thin cap exact, boxes and cylinders a hair apart combined again, mirrored spline prisms refused, a
    horn torus with a box not found again (modify.md); 7d-13 in part (2026-12-05): a solid's separate
    pieces each measured about its own apex, MASSPROP's moments of a spline cap read as its volume,
-   how far extruded splines part read at every piece (modify.md). Next, the rest of 7d-13 (a
-   pyramid's tip, s64's tube turned in space, extruded splines meeting nearly tangent at a shared
-   end, the balls a hair from an apex, then the balls still refused, the corner where both offsets
+   how far extruded splines part read at every piece; s64's tube turned in space measured as it lies
+   (modify.md). Next, the rest of 7d-13 (a pyramid's tip, s64's tube built turned, extruded
+   splines meeting nearly tangent at a shared end, the balls a hair from an apex, then the balls still refused, the corner where both offsets
    shrink, faces lying on each other in part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.

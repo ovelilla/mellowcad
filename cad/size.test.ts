@@ -78,9 +78,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * bends, graded, and refused where their radii or axes lie a hair from
  * alike (2026-12-02), to 561 KB for a crossing hidden by a sample on the
  * surface, a sliver's point and two crossings of a ray's line within one
- * step of a spline (2026-12-03).
+ * step of a spline (2026-12-03), to 562 KB for a meeting's point where its
+ * spline gives way to it bounded by its distance from the edge's end
+ * (2026-12-06).
  */
-const ENGINE_MAX_GZIP_BYTES = 561 * KB
+const ENGINE_MAX_GZIP_BYTES = 562 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

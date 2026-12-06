@@ -8,7 +8,7 @@ import { Vec3 } from "./Vec3"
 import { Axes3, arbitraryAxis } from "./ocs"
 import { PlanarCurve } from "./planarCurves"
 import { PlanarProfile } from "./sweeps"
-import { boxBrep, brepIsClosed, brepVolume } from "./solids"
+import { boxBrep, brepIsClosed, brepMapped, brepVolume } from "./solids"
 import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import {
   PathPiece,
@@ -89,6 +89,15 @@ function polyline(points: Vec3[], closed = false): SweepPath {
 }
 
 const p = (x: number, y: number, z = 0): Vec3 => ({ x, y, z })
+
+/** `v` through the rotation whose rows are `m`. */
+function turned(m: readonly (readonly number[])[], v: Vec3): Vec3 {
+  return p(
+    m[0][0] * v.x + m[0][1] * v.y + m[0][2] * v.z,
+    m[1][0] * v.x + m[1][1] * v.y + m[1][2] * v.z,
+    m[2][0] * v.x + m[2][1] * v.y + m[2][2] * v.z
+  )
+}
 
 function swept(
   profile: PlanarProfile,
@@ -1127,6 +1136,56 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
     // cut (2.6e-7 off where their splines did).
     expect(onPath(2)).toBeCloseTo(897.7274121, 7)
     expect(brepVolume(brep)).toBeCloseTo(onPath(2), 8)
+  })
+
+  it("measures s64's tube turned in space as it lies (the 7d-13's)", () => {
+    // WHY: by an end of the marched edge where the torus touches the leg's
+    // cylinder, the meeting's point Newton found for each face was 5.6e-5
+    // and 6.7e-5 off, the two faces bounding no one curve: 5.6e-4 off.
+    const m = [
+      [0.881314346581023, -0.46050808322353, -0.1059118869450205],
+      [-0.4012657379404322, -0.6109915922336322, -0.6824038992964004],
+      [0.24954123920824162, 0.6439111580844067, -0.7232617717181062],
+    ]
+    const turn = (v: Vec3): Vec3 => turned(m, v)
+    const tube = swept(circle(2), p(0, 0), ELL)!
+    const brep = brepMapped(tube, turn, turn, false)
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(Math.abs(brepVolume(brep) / onPath(2) - 1)).toBeLessThan(1e-10)
+  })
+
+  it("sweeps s64's tube along its path turned in space, the meeting's edge of one span (the 7d-13's)", () => {
+    // WHY: a touch's neck ending inside an edge's one span was taken for the
+    // whole edge, and the rest of it left out of one face: the union of the
+    // leg and the arc 4.8e-6 open, refused.
+    const m = [
+      [0.4181943151268318, -0.3677730568201553, 0.8305760010214349],
+      [-0.6172700073895314, 0.5557547769747906, 0.5568791303748314],
+      [-0.6664017202655825, -0.745573340823597, 0.005398210834389738],
+    ]
+    const turn = (v: Vec3): Vec3 => turned(m, v)
+    const path: SweepPath = {
+      pieces: ELL.pieces.map((piece) =>
+        piece.kind === "line"
+          ? line(turn(piece.start), turn(piece.end))
+          : piece.kind === "arc"
+            ? {
+                ...piece,
+                center: turn(piece.center),
+                axis: turn(piece.axis),
+                start: turn(piece.start),
+              }
+            : piece
+      ),
+      closed: false,
+    }
+    const profile = { ...circle(2), axes: arbitraryAxis(turn(Z))! }
+    const { turn: t, shift } = sweepPlacement(profile.axes, p(0, 0), path, true)
+    const brep = pathSweepBrep(profileMoved(profile, t, shift), path)!
+    expect(brep).not.toBeNull()
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(eulerHolds(brep)).toBe(true)
+    expect(Math.abs(brepVolume(brep) / onPath(2) - 1)).toBeLessThan(1e-9)
   })
 
   it("sweeps a circle by such an arc where its march meets the touching point twice (the gate's seed 158228354)", () => {

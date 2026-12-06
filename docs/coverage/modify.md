@@ -1537,11 +1537,7 @@ two nudged apart by less than a hundredth of the tolerance (the sheet between th
 for 1e-11, 4.9e-6 for 1e-8), an extruded rational circle and a cylinder whose radii lie 1e-11 to
 1e-8 apart (up to 3.1e-6: a second reading's finding, unverified here), two cylinders of one radius whose axes lie
 0.004 rad from parallel (1.6e-9 of what they share, bars 560 long: a second reading's finding,
-unverified here),
-and boxes at SWEEP's corner beside an arc with the tube turned in space (15 of 300 operations up
-to 8.3e-4 off: the tube's own volume 4.5e-4 off, the meeting's points where its torus and
-cylinder touch exactly no longer exact once turned; built turned, SWEEP refuses it at most
-angles); a pair whose loops between the grids' lines the search cannot settle —
+unverified here); a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells
 (surfaces running within a cell's reach of each other along a stretch) —, refused too, and two surfaces
 running a hair apart without meeting searched for a second where it was a tenth (two coaxial

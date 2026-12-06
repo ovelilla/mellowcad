@@ -530,6 +530,10 @@ el dueño dio a las sesiones el 6/11).
    en inglés, TEXT en polaco y chino simplificado, PLINE en italiano) hasta la cuota, en la
    duodécima (`/ru/docs/commands/mtext`): 1.941 en la cola, rehecha del sitemap, que con el
    vietnamita y el indonesio tiene ya 2.208 URL.
+   **5/12, 22:23 UTC (sesión de la 7d-13):** la tanda del día, 11 pedidas (MTEXT en ruso y alemán,
+   ARC e INSERT en inglés y siete ejercicios en inglés: bearing-block, flange, gasket,
+   isometric-block, l-bracket, link y mounting-plate) hasta la cuota, en la duodécima
+   (`/docs/exercises/plot-of-land`): 1.941 en la cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
