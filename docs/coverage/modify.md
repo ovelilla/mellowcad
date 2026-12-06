@@ -1511,7 +1511,11 @@ extruded splines nudged 1e-8 to 1e-5 apart, two prisms whose tops lie 2.2e-7 apa
 side within the tolerance are combined, the sheet between them lost, as ACIS merges them);
 two cylinders whose axes cross with radii apart by 1e-12 to 1e-9 of theirs, or whose axes pass
 1e-12 of the radius to the tolerance apart (taken as one radius or as crossing, they came up to
-1.5e-5 off), or whose axes lie within 0.005 rad of parallel with radii apart, each refused; the
+1.5e-5 off), or whose axes lie within 0.005 rad of parallel with radii apart, each refused; the union of two
+solids whose sides continue one into the other along an edge with their curves there 1e-12 to ten
+times the tolerance apart (an extruded rational circle on a cylinder a hair wider or narrower, a
+cone on a cylinder so: a step between them narrower than the tolerance, which no face here holds;
+their intersection and differences made); the
 sheet between two extruded splines that reach their shared end nearly along one tangent and cross
 again by it (a difference that holds it, and every operation where it is thinner than the
 tolerance, the rest exact), and the difference that is the sheet alone between two extruded
@@ -1541,12 +1545,11 @@ second reading's finding, unverified here), two extruded splines nudged apart by
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them), two crossing each other
 within that hundredth (2e-8 to 6.1e-7, the sheet lost), a face lying back to back on another
-within it (a slab on a nudged spline, up to 8e-8), an extruded rational circle and a cylinder
-whose radii lie 1e-11 to 1e-8 apart, their union (up to 5.2e-7, a third or two thirds of the sheet:
-second readings' findings; their intersection and differences exact, the difference that is the
-sheet alone refused), a cylinder or a cone on
-another whose rim lies a hair wider, within ten tolerances (6.3e-8 to 1.9e-6, the sheet between
-their sides lost; a second reading's finding), two cylinders of one radius whose axes lie
+within it (a slab on a nudged spline, up to 8e-8), two extruded rational circles of different starts whose radii lie a
+hair apart (up to 1.1e-7: a spline is matched to a piece only from its own first point), a cylinder
+on another whose rim lies a hair wider, within ten times the tolerance (taken as one surface: 1e-9
+at 1e-11 apart, 6.3e-8 to 1.9e-6 from 3e-7, the sheet between their sides lost; second readings'
+findings), two cylinders of one radius whose axes lie
 0.004 rad from parallel (1.6e-9 of what they share, bars 560 long: a second reading's finding,
 unverified here); a pair whose loops between the grids' lines the search cannot settle —
 Newton finding no point of parallel normals in a cell at its finest, or more than 20,000 cells

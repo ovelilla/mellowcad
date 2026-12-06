@@ -2256,4 +2256,27 @@ describe("a cylinder a hair off an extruded rational circle (ssi/i35, the 7d-13'
       }
     }
   })
+
+  it("refuses their union, either first, and a cone's on a cylinder its base a hair wider", () => {
+    // WHY: the step between their sides, thinner than the tolerance, is no
+    // face, and joined on either circle the union came out a third or two
+    // thirds of the sheet off, open by the step's ring; a cone on a
+    // cylinder 1e-11 to 1e-6 narrower or wider, 6.4e-10 to 6.1e-5.
+    for (const [delta, turn, seam] of cases) {
+      const { prism, rod } = pair(delta, turn, seam)
+      expect(() => brepBoolean("union", rod, prism)).toThrow(SolidBooleanError)
+      expect(() => brepBoolean("union", prism, rod)).toThrow(SolidBooleanError)
+    }
+    const base = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 5, 5, 10, 1)
+    for (const delta of [
+      1.2e-11, -2.8e-11, 7.3e-10, -1.6e-9, 4.1e-8, -1.9e-7,
+    ]) {
+      const r = 5 + delta
+      const cone = roundBrep({ x: 0, y: 0, z: 10 }, Z, X, r, r, 6, 0)
+      expect(() => brepBoolean("union", base, cone)).toThrow(SolidBooleanError)
+      expect(() => brepBoolean("union", cone, base)).toThrow(SolidBooleanError)
+      exact(brepBoolean("subtract", base, cone), 250 * Math.PI)
+      exact(brepBoolean("subtract", cone, base), 2 * Math.PI * r * r)
+    }
+  })
 })

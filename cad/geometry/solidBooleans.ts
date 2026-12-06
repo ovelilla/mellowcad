@@ -432,6 +432,29 @@ function nativeCurves(
         }
       }
     }
+    // Two curves on one surface no face using the piece lies on bound a
+    // step between those faces along it, which no face here holds. WHY
+    // refused: a cylinder on an extruded rational circle 1e-11 to 1e-8
+    // wider, their union's faces joined on one of the circles, came out a
+    // third or two thirds of the sheet off and open by its ring. Only past
+    // how far either curve lies off its own surfaces: SWEEP's pieces on a
+    // corner's inside between two arcs, two tori cut by one plane, meet on
+    // fits of one curve 4.4e-9 apart, each 3.5e-9 to 4.7e-9 off its tori.
+    const used = (s: BrepSurface) =>
+      faces.some(({ patch }) => sameSurface(patch.surface, s, tolerance))
+    const off = options.map((v) => variantOff(work, edge, v))
+    for (let i = 0; i < options.length; i++) {
+      for (let j = i + 1; j < options.length; j++) {
+        const gap =
+          i === 0
+            ? options[j].apart
+            : Math.abs(options[j].apart - options[i].apart)
+        if (gap <= STEP_MARGIN * (off[i] + off[j])) continue
+        if (options[i].natives.some((s) => !used(s) && native(options[j], s))) {
+          throw new SolidBooleanError("unsupported")
+        }
+      }
+    }
   }
   return { ...work, edges }
 }
@@ -449,6 +472,37 @@ const SHEET_NEGLIGIBLE = 1e-18
 
 /** Chords a piece's length is read along by {@link nativeCurves}. */
 const SHEET_SAMPLES = 16
+
+/**
+ * How many times farther than either lies off its own surfaces two curves
+ * of a piece must part for {@link nativeCurves} to take them as two: a
+ * fit's offset off its surfaces is of the order of its offset off the
+ * curve it fits.
+ */
+const STEP_MARGIN = 10
+
+/**
+ * How far a piece's variant lies off its surfaces, at most, where
+ * {@link otherVariant} reads it; infinite where it has no curve of its own.
+ */
+function variantOff(work: Brep, edge: BrepEdge, v: Variant): number {
+  if (!v.curve) return Infinity
+  const trace = curveTrace(work.vertices[edge.start], work.vertices[edge.end], {
+    start: edge.start,
+    end: edge.end,
+    curve: v.curve,
+  })
+  let most = 0
+  for (const f of VARIANT_FRACTIONS) {
+    const q = trace.point(trace.t0 + (trace.t1 - trace.t0) * f)
+    for (const s of v.natives) {
+      const level = surfaceLevel(s, q)
+      const size = length3(level.gradient)
+      most = Math.max(most, size > 0 ? Math.abs(level.value) / size : Infinity)
+    }
+  }
+  return most
+}
 
 /**
  * Whether a piece already made runs against one asked for from `start` along
