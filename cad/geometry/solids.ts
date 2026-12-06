@@ -29,6 +29,8 @@ import {
   trajectoryRule,
 } from "./railSweeps"
 import { RegionFace } from "./planarRegions"
+import { surfaceLevel } from "./surfaces"
+import { curveTrace } from "./brepCurves"
 import {
   NurbsSurface,
   isNurbsSurface,
@@ -1521,14 +1523,74 @@ export function brepAnchor(brep: Brep): Vec3 {
  * reading, the bar first). About the pinhole itself it bounds no volume.
  */
 export function brepMeasurePoint(brep: Brep): Vec3 {
-  for (const face of brep.faces) {
+  return measurePoint(brep, brep.faces, brep.vertices)
+}
+
+/** {@link brepMeasurePoint} of some of its faces, closed on their own, and their vertices. */
+function measurePoint(
+  brep: Brep,
+  faces: readonly BrepFace[],
+  vertices: readonly Vec3[]
+): Vec3 {
+  for (const face of faces) {
     if (face.surface.kind !== "cone") continue
     const apex = face.surface.apex
-    for (const v of brep.vertices) {
+    for (const v of vertices) {
       if (length3(sub3(v, apex)) <= MODEL_TOLERANCE) return v
     }
   }
-  return brepAnchor(brep)
+  return touchVertex(brep, faces) ?? brepAnchor({ vertices, edges: [], faces })
+}
+
+/** How near to parallel, as the sine of their angle, two faces' normals are at a vertex where they touch. */
+const TOUCH_SINE = 1e-4
+
+/**
+ * A vertex where faces on two surfaces touch, their normals parallel there
+ * and not along the edge they share from it: a node a boolean cut their
+ * meeting at. WHY: within the tolerance round it the surfaces keep apart
+ * or cross by less than it, the faces each end on the meeting as their own
+ * surface reads it, and the pinhole left there is measured as at a cone's
+ * apex: a bar a hair past tangent inside a ball, the bar first, their union
+ * and difference came 7.5e-10 and 8.3e-10 off about a vertex of the bar's
+ * cap, 1e-13 about the node. A smooth edge, faces tangent all along it (a
+ * slot's side into its round end), is no touch: taken first, it left the
+ * same union 1.3e-9 off (a second reading's finding).
+ */
+function touchVertex(brep: Brep, faces: readonly BrepFace[]): Vec3 | null {
+  const users = new Map<number, BrepSurface[]>()
+  for (const face of faces) {
+    for (const loop of face.loops) {
+      for (const { edge } of loop) {
+        const list = users.get(edge)
+        if (list) list.push(face.surface)
+        else users.set(edge, [face.surface])
+      }
+    }
+  }
+  const parallel = (a: BrepSurface, b: BrepSurface, p: Vec3) => {
+    const na = normalize3(surfaceLevel(a, p).gradient)
+    const nb = normalize3(surfaceLevel(b, p).gradient)
+    return na !== null && nb !== null && length3(cross3(na, nb)) <= TOUCH_SINE
+  }
+  for (const [index, surfaces] of users) {
+    if (surfaces.length !== 2 || surfaces[0] === surfaces[1]) continue
+    const [a, b] = surfaces
+    const edge = brep.edges[index]
+    if (edge.curve.kind === "point") continue
+    const ends = [edge.start, edge.end].filter((v) =>
+      parallel(a, b, brep.vertices[v])
+    )
+    if (ends.length === 0) continue
+    const trace = curveTrace(
+      brep.vertices[edge.start],
+      brep.vertices[edge.end],
+      edge
+    )
+    if (parallel(a, b, trace.point((trace.t0 + trace.t1) / 2))) continue
+    return brep.vertices[ends[0]]
+  }
+  return null
 }
 
 /**
@@ -1578,7 +1640,7 @@ export function brepMeasureParts(
       }
     }
     const vertices = [...own].sort((a, b) => a - b).map((v) => brep.vertices[v])
-    return { faces, about: brepMeasurePoint({ vertices, edges: [], faces }) }
+    return { faces, about: measurePoint(brep, faces, vertices) }
   })
 }
 

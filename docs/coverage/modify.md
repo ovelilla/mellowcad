@@ -1528,11 +1528,14 @@ random pairs, `solidPair`), some meetings passing a millionth beside a cone's ap
 integral of its own by sections and their unions and differences within 2e-10, the rest refused,
 where AutoCAD combines i52: a result whose meeting runs through a cone's apex on such a face is
 measured once more and refused unless its faces close), and more than half of those a hair either
-side of that position (of 150, 134 of 300 made, all within 1e-9 but one pair, 3.8e-9 off either
-way round, as before the 7d-11, the rest refused within 3 s), each refused as above; about a third
+side of that position (of 150, 134 of 300 made, all within 1e-9; a pair once read 3.8e-9 off was
+not found again in 200 against sections by the ball's latitudes, where sections by height, stalled
+at the poles, read one 3.7e-9; the rest refused within 3 s), each refused as above; about a third
 of two bars at right angles one tangent inside the other's side within the tolerance, and of a
 ball and a bar so (of 200 each, gaps from 1e-15 and up to 1,000 from the origin, either way round,
-244 and 225 of 400 made, within 1e-9 but three, 1.1e-9 to 1.4e-9 off, the rest refused: a result
+244 and 225 of 400 made, within 1e-9, the rest refused; a solid open by a pinhole where its faces
+touch is measured about that vertex, as at a cone's apex, and five of 1,200 that came 5e-10 to
+8.2e-10 off about another are exact: a result
 whose meeting is cut where its surfaces touch is measured once more and refused unless its faces
 close); off without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
@@ -1541,7 +1544,10 @@ some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of i
 from the origin, at its pinch, either here or before the 7d-11), a bar whose side passes 2e-8
 beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
-second reading's finding, unverified here), two extruded splines nudged apart by less than a
+second reading's finding, unverified here), a solid open by pinholes at two touches, measured about
+one (a cylinder across a torus touching its top twice, i28's, 3.7e-8 off; two bars tangent inside
+one ball, up to 6.1e-10), a bar 3,200 wide a hair inside a ball of 9,700, the bar less the ball
+closed at twice its volume (a second reading's finding, as before), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them), two crossing each other
 within that hundredth (2e-8 to 6.1e-7, the sheet lost), a face lying back to back on another

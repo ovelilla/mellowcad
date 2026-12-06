@@ -888,6 +888,109 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     expect(made).toBeGreaterThan(0)
   })
 
+  it("measures a bar a hair inside a ball about the node where they touch, either first, exact (the 7d-13's)", () => {
+    // WHY: within the tolerance round the touch each face ends on the
+    // meeting as its own surface reads it, and the result is open there by
+    // a pinhole; the bar first, measured about a vertex of its cap 4.2 away,
+    // the union came 7.5e-10 off and the difference 8.3e-10 (5 of 1,200 in
+    // a sweep, to 2e-7 at 1e5 from the origin). What they share by the
+    // ball's latitudes, cut where the discs touch or one holds the other.
+    const rb = 2.182105108629912
+    const q = 1.3604156580275397
+    const psi = 2.992221755669477
+    const d = rb - q - 2.98765444816654e-11
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, rb)
+    const bar = roundBrep(
+      { x: d * Math.cos(psi), y: d * Math.sin(psi), z: -rb - 1 },
+      Z,
+      X,
+      q,
+      q,
+      2 * rb + 2,
+      1
+    )
+    const slice = (t: number) => lens(rb * Math.cos(t), q, d) * rb * Math.cos(t)
+    const cuts = [-Math.PI / 2, 0, Math.PI / 2]
+    for (const k of [d - q, d + q, q - d]) {
+      if (Math.abs(k) < rb) cuts.push(Math.acos(k / rb), -Math.acos(k / rb))
+    }
+    cuts.sort((a, b) => a - b)
+    let shared = 0
+    for (let i = 1; i < cuts.length; i++) {
+      shared += adaptive(slice, cuts[i - 1], cuts[i], 1e-15)
+    }
+    for (const [a, b] of [
+      [ball, bar],
+      [bar, ball],
+    ] as const) {
+      const measured = (op: "union" | "intersect" | "subtract") => {
+        const r = brepBoolean(op, a, b)!
+        expect(brepIsClosed(r)).toBe(true)
+        return brepVolume(r)
+      }
+      expect(measured("intersect")).toBeCloseTo(shared, 9)
+      expect(measured("union")).toBeCloseTo(
+        brepVolume(ball) + brepVolume(bar) - shared,
+        9
+      )
+      expect(measured("subtract")).toBeCloseTo(brepVolume(a) - shared, 9)
+    }
+    // A slot across the ball's side, its straight sides tangent to its
+    // round ends: those smooth edges are no touch, and either first the
+    // union is measured about the node.
+    const joined = brepBoolean("union", bar, ball)!
+    const [c, h, r] = [rb, 0.5, 0.3]
+    const slot = extrusionBrep(
+      {
+        axes: { x: X, y: Y, z: Z },
+        elevation: -0.4,
+        faces: [
+          {
+            loops: [
+              [
+                {
+                  kind: "line",
+                  start: { x: c - h, y: -r },
+                  end: { x: c + h, y: -r },
+                },
+                {
+                  kind: "arc",
+                  center: { x: c + h, y: 0 },
+                  radius: r,
+                  startAngle: -Math.PI / 2,
+                  sweep: Math.PI,
+                },
+                {
+                  kind: "line",
+                  start: { x: c + h, y: r },
+                  end: { x: c - h, y: r },
+                },
+                {
+                  kind: "arc",
+                  center: { x: c - h, y: 0 },
+                  radius: r,
+                  startAngle: Math.PI / 2,
+                  sweep: Math.PI,
+                },
+              ],
+            ],
+          },
+        ],
+      },
+      { x: 0, y: 0, z: 0.8 }
+    )!
+    const both =
+      brepVolume(joined) +
+      brepVolume(slot) -
+      brepVolume(brepBoolean("intersect", slot, ball)!)
+    for (const [a, b] of [
+      [joined, slot],
+      [slot, joined],
+    ] as const) {
+      expect(brepVolume(brepBoolean("union", a, b)!)).toBeCloseTo(both, 9)
+    }
+  })
+
   it("combines a bar of 2 whose side passes 3e-5 from a cone's apex, either first, exact (the 7d-9's second reading)", () => {
     // WHY: the cone first, the intersection came 9e-9 off: one rule over
     // eight spans 27 times longer than the one before them, 0.013 beside the

@@ -36,7 +36,9 @@ rehusados; la 7d-13, en parte (5/12/2026): las piezas separadas medidas cada una
 los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo,
 el tubo de s64 girado medido bien y construido girado exacto, las extrusiones de splines casi
 tangentes en su extremo común y las separadas menos de una centésima de la tolerancia exactas, la
-lámina entre ellas rehusada (6/12/2026);
+lámina entre ellas rehusada, el círculo racional extruido con un cilindro a un pelo (intersecciones
+y diferencias exactas, la unión que pide un escalón más estrecho que la tolerancia rehusada) y la
+barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026);
 lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -1135,6 +1137,36 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      (dos puntos movidos a lados opuestos: 42 de 240 fuera, 2e-8–6,1e-7, la lámina perdida), caras
      que yacen así espalda con espalda (una losa sobre una spline movida: 22, hasta 8e-8) y el
      círculo racional con el cilindro (2 de 6 aún fuera, un tercio de la lámina, hasta 5,2e-7).
+
+     **Después, el mismo día**, del punto 2, tras una sesión perdida sin commit (sus tres parches,
+     recuperados de sus worktrees y releídos): el círculo racional con el cilindro, en tres
+     arreglos. (1) `traceNearest` tomaba por segmento toda traza en [0, 1] de derivadas finales
+     iguales: el borde de la tapa del círculo (y una Bézier abierta de SPLINE, hallazgo de su segunda
+     lectura) se leía a 10 de sus propios puntos; ahora lo dice la traza (`straight`, solo las
+     aristas rectas). (2) Un encuentro a lo largo de la arista de una cara guarda su propia curva
+     como variante de esa pieza (`meetingVariant`): intersecciones y diferencias de 1.080 casos,
+     88 + 88 y 86 de fuera o abiertas a exactas, 16 a rehusadas, ninguna peor. (3) La unión que
+     pide entre los lados un escalón más estrecho que la tolerancia, rehusada (`nativeCurves`,
+     `STEP_MARGIN`): 418 uniones fuera → rehusadas (el cono sobre un cilindro un pelo más ancho,
+     también), ninguna exacta a fuera; cuesta 112 uniones exactas a 1e-12–3e-12, bajo el suelo
+     de las variantes; SWEEP, `solidPair` y las extrusiones con tramo común, idénticos. Del mismo
+     punto 2: las bolas de un pelo junto al ápice (3,8e-9) no se reproducen en 200 casos ni en HEAD
+     contra secciones por la latitud de la bola (las secciones por altura, atascadas en las raíces
+     de los polos, daban 3,7e-9 en uno: el error era de la referencia); la bola con la barra un pelo
+     por dentro, 5 de 1.200 operaciones a 5,4e-10–8,2e-10, la barra primero: el resultado queda
+     abierto por un poro en el nodo del toque y se medía desde un vértice de la tapa; ahora, como en
+     el ápice, desde un vértice donde dos caras se tocan (`brepMeasurePoint`): 5 → 0 fuera;
+     girado y reflejado 9 → 0, ×1.000 19 → 4, a 1e5 12 → 5 (lo peor, de 2e-7 a 1,9e-9).
+     **Encontrado**, anterior y sin arreglar: el anillo en el interior del giro de
+     `pathSweeps.test.ts` (ELL) rehusado en 1 de 36 casos (la puerta cae ~4 % de las veces): las
+     piezas recta y del arco, tangentes en la junta, comparten la cara de recorte, y la tira de ella
+     más estrecha que la tolerancia se cae; la unión queda abierta ~1e-6 y `MAX_OPENING` la rehúsa,
+     y una unión intermedia de las dos mitades del toro sin marca de toque pasa 6e-7 fuera.
+     **Sin arreglar** (anterior, igual antes y después): splines que se cruzan dentro de la traza
+     (40 pares movidos 1e-11–1e-8 a lados opuestos: las 240 operaciones fuera, 8e-10–8,2e-7, y la
+     diferencia que es la lámina sola devuelta vacía), dos círculos racionales de costuras
+     distintas a un pelo (hasta 1,1e-7) y un cilindro sobre otro un pelo más ancho, tomados por una
+     superficie como ACIS (la política de la 7d-12: se pierde la lámina).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
