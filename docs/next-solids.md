@@ -34,7 +34,8 @@ arregladas o rehusadas; la 7d-12, en parte (5/12/2026): los casquetes finos de u
 cajas y los cilindros a un pelo combinados otra vez (una regresión de la 7d-11) y los prismas espejados
 rehusados; la 7d-13, en parte (5/12/2026): las piezas separadas medidas cada una desde su ápice,
 los momentos de MASSPROP de una tapa de spline como su volumen y `lyingApart` leído en cada tramo,
-y el tubo de s64 girado medido bien y construido girado exacto (6/12/2026);
+el tubo de s64 girado medido bien y construido girado exacto y las extrusiones de splines casi
+tangentes en su extremo común exactas, la lámina entre ellas rehusada (6/12/2026);
 lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -1080,6 +1081,35 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      fijo de puntos el lazo quedaba fuera en proporción al tamaño (2,1e-5 con un toro de 2000 y tubo
      de 200); ahora se dobla hasta quedar en la cuarta parte de la tolerancia, como la marcha
      (`touchLoop`), o se marcha.
+
+     **Después, el 6/12/2026**, del punto 2: las extrusiones de splines que llegan casi tangentes a
+     su extremo común. Reproducido en un barrido de 800 pares que se cruzan, con el segundo punto
+     de control de uno igual al del otro más 1e-6–1e-2 (tangentes a ~5e-5): 62 con alguna
+     operación fuera, casi todos tres de seis. Dos causas, las dos la lámina entre el extremo y un
+     cruce a 0,01–0,1 de él. (1) Con la lámina bajo diez tolerancias, las aristas de A y de B del
+     cruce al extremo eran un trozo, la curva del primero: la cara de B que la unión guarda allí
+     quedaba con aristas de A, 4,2e-7 fuera (un tercio de la lámina). Ahora cada trozo guarda la
+     curva de cada arista y las superficies de sus caras, y toma la de las caras que lo usan
+     (`nativeCurves`); donde dos de ellas se pliegan una sobre otra (la lámina misma, en una
+     diferencia) se rehúsa, y donde se encuentran en ángulo queda la primera, como antes (las
+     piezas de SWEEP en el interior de un giro, s122–s136, rehusadas por la primera versión). (2)
+     Con la lámina más ancha, el cruce caía dentro de la última cuerda de las muestras del encuentro
+     de las secciones y Newton acababa en el extremo: sin esa regla, la lámina se perdía en las
+     seis, 3,3e-6. Ahora se sondea la primera cuerda desde un extremo común como ya hacía
+     `curveSurfaceHits` (`endCrossings`), sin leer el signo del redondeo (la primera versión
+     inventaba cruces y rehusaba pares exactos de tangentes a 2e-7) y dejando fuera solo láminas
+     de área bajo 1e-12 del tamaño al cuadrado; una más fina que la tolerancia y mayor se rehúsa.
+     Sobre 200 pares: fuera 58 → 0 operaciones, rehusadas 324 → 360 (la diferencia que contiene la
+     lámina, y las seis donde no se puede ordenar); ×1.000, 60 pares, 4 → 0; a 1e5 del origen,
+     igual (allí la lámina queda bajo la tolerancia). Su segunda lectura: ninguna regresión en las
+     suites (1.722 booleanas comparadas), los tres casos fijos bajo 21 transformaciones (escalas de
+     0,01 a 1.000, a 1e5, girados, reflejados), 128 operaciones de rehusadas o fuera a exactas, 42 de
+     fuera a rehusadas y 10 de exactas por suerte del orden o a 1e-9 a rehusadas; conos y cilindros
+     de radios a 2e-8–2e-6, 16 mejores, ninguno peor. **Sin arreglar**: dos curvas exactas distintas a
+     un pelo donde sus caras se encuentran en ángulo (un cilindro sobre otro 3e-7 más ancho, una
+     cuña de más de 5,7° entre conos: 6,3e-8–1,9e-6, anterior), la lámina más ancha que diez
+     tolerancias medida a 2,4e-6 de sí misma (a ×30 y más; nada frente a los operandos), y dos
+     cruces dentro de la primera cuerda (teórico, sin caso).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

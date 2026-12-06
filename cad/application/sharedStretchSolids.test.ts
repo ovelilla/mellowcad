@@ -618,6 +618,128 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     expect(apart).toBeLessThan(2e-8)
   })
 
+  it("combines extruded splines that reach their shared end nearly along one tangent and cross again by it, either first, exact, or refuses the sheet between them", () => {
+    // WHY: their tangents 5e-5 apart there, they cross again 0.07 from the
+    // end. With a sheet under 1e-6 wide between, the two edges from the
+    // crossing to the end were one piece, the first solid's: where the
+    // other's face was kept along it, its edges lay off it, and the union,
+    // the intersection the other way round and a difference came 4.2e-7
+    // off, closed and Euler's (`nativeCurves`). With one 1e-5 wide, the
+    // crossing lay inside the last chord the sections' meeting was sought
+    // from: the ruling there lost, every operation 3.3e-6 off
+    // (`endCrossings`). The difference that holds the sheet, its faces on
+    // both splines, is refused, and every operation where the sheet is too
+    // thin to be sorted.
+    for (const [pa, pb, h, sheet] of [
+      [
+        [
+          0, 24.846746486146003, 24.089346579508856, 18.82919330475852,
+          7.27954212250188, 12.050239642849192, 0,
+        ],
+        [
+          0, 2.935946678277105, 21.765075844712555, 13.739976008888334,
+          6.451033198274672, 12.051506839253346, 0,
+        ],
+        8.645093457307667,
+        "B",
+      ],
+      [
+        [
+          0, 23.86694149952382, 10.226725845364854, 18.035230129491538,
+          13.611136530293152, 24.404668586328626, 0,
+        ],
+        [
+          0, 23.87036161033396, 5.730200174963102, 22.537390248384327,
+          5.375715194270015, 9.714652923634276, 0,
+        ],
+        8.534050741465762,
+        "B",
+      ],
+      [
+        [
+          0, 14.780236990656704, 15.834059968125075, 23.040734654525295,
+          11.844861729070544, 6.362921803258359, 0,
+        ],
+        [
+          0, 14.781229227315634, 16.004718761425465, 9.367280486039817,
+          15.546479326672852, 6.357738264630412, 0,
+        ],
+        6.576798228779808,
+        "A",
+      ],
+      // Their tangents there 2e-7 apart, no sheet: every operation exact.
+      // WHY: probed for a crossing by that end, rounding's sign made one up.
+      [
+        [
+          0, 6.818311299430206, 17.060457088518888, 4.717540254816413,
+          20.316632500616834, 7.592846379382536, 0,
+        ],
+        [
+          0, 15.110432094195858, 20.334126846166328, 20.43612877256237,
+          2.613974311389029, 7.592850739244251, 0,
+        ],
+        8.188033561222255,
+        null,
+      ],
+      // A sheet 8.7e-7 wide, 0.015 long, too thin to be sorted: every
+      // operation refused. WHY: its crossing left out, the sheet was lost,
+      // five of them 1.07e-7 off.
+      [
+        [
+          0, 6.199303055647761, 12.684532699873671, 9.177558997645974,
+          11.744374151341617, 7.013188618468121, 0,
+        ],
+        [
+          0, 2.3670056655537337, 20.842762438580394, 2.3331365876365453,
+          2.8697064470034093, 7.015780425207291, 0,
+        ],
+        9.722305146045983,
+        "both",
+      ],
+    ] as const) {
+      const [sa, sb, low] = crossedAreas(pa, pb)
+      const a = prism(pa, h)
+      const b = prism(pb, h)
+      const common = h * low
+      if (sheet === "both") {
+        for (const [x, y] of [
+          [a, b],
+          [b, a],
+        ]) {
+          for (const op of ["union", "intersect", "subtract"] as const) {
+            expect(() => brepBoolean(op, x, y)).toThrow(SolidBooleanError)
+          }
+        }
+        continue
+      }
+      for (const [x, y] of [
+        [a, b],
+        [b, a],
+      ]) {
+        expect(sound(brepBoolean("union", x, y))).toBeCloseTo(
+          h * (sa + sb) - common,
+          9
+        )
+        expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(common, 9)
+      }
+      if (sheet === null) {
+        expect(sound(brepBoolean("subtract", a, b))).toBeCloseTo(
+          h * sa - common,
+          9
+        )
+        expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(
+          h * sb - common,
+          9
+        )
+        continue
+      }
+      const [x, y, rest] =
+        sheet === "B" ? [a, b, h * sa - common] : [b, a, h * sb - common]
+      expect(sound(brepBoolean("subtract", x, y))).toBeCloseTo(rest, 9)
+      expect(() => brepBoolean("subtract", y, x)).toThrow(SolidBooleanError)
+    }
+  })
+
   it("combines closed splines drawn from another control point, either first, exact (the 7d-13's second reading)", () => {
     // WHY: read from the seam of the other, where Newton stopped, two such
     // rings lying on each other were 34.6 apart and refused, where they are

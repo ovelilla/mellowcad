@@ -954,7 +954,7 @@ function parallelMeets(
   if (found === null) return null
   if (found === "unsupported") return found
   const { sa, sb, origin, axes, da } = found
-  const { meetings, overlaps } = curveMeetings(sa, sb)
+  const { meetings, overlaps } = curveMeetings(sa, sb, tolerance)
   // Two splines' sections sharing a stretch: the extrusions lie on each
   // other along it (`partlyLying`), and meet at its ends besides.
   if (overlaps.length > 0 && (sa.kind !== "spline" || sb.kind !== "spline")) {

@@ -14,6 +14,7 @@ import {
   BSplineCurve,
   bsplineBreakpoints,
   bsplineDomain,
+  bsplineReversed,
   bsplineSegment,
 } from "./nurbs"
 import { normalizeAngle } from "./primitives"
@@ -285,6 +286,133 @@ function meetingCurve(c: SpaceCurve, a: number, b: number): BrepCurve {
   }
 }
 
+/** A curve an edge piece may take, and the surfaces it lies on: its own edge's faces'. */
+interface Variant {
+  /** Null where it cannot be run the made piece's way (a swept edge). */
+  readonly curve: BrepCurve | null
+  readonly natives: readonly BrepSurface[]
+}
+
+/**
+ * An edge's curve found on a piece already made, run the piece's way, and
+ * how far its mid lies from the piece.
+ */
+function otherVariant(
+  points: readonly Vec3[],
+  made: Piece,
+  start: number,
+  end: number,
+  curve: BrepCurve,
+  mid: Vec3
+): { curve: BrepCurve | null; apart: number } | null {
+  if (made.curve.kind === "point" || curve.kind === "point") return null
+  const there = curveTrace(points[made.start], points[made.end], made)
+  const near = traceNearest(there, mid)
+  const own = curveTrace(points[start], points[end], { start, end, curve })
+  const at = traceNearest(own, mid)
+  const against = dot3(there.derivative(near.t), own.derivative(at.t)) < 0
+  return { curve: against ? reversedCurve(curve) : curve, apart: near.distance }
+}
+
+/** The curve run the other way, null where its kind cannot say so. */
+function reversedCurve(curve: BrepCurve): BrepCurve | null {
+  switch (curve.kind) {
+    case "line":
+    case "point":
+      return curve
+    case "spline":
+      return { kind: "spline", curve: bsplineReversed(curve.curve) }
+    case "circle":
+    case "ellipse":
+      return { ...curve, normal: unsigned0(scale3(curve.normal, -1)) }
+    case "swept":
+      return null
+  }
+}
+
+/**
+ * The working B-rep with each edge piece on the curve of the edge whose
+ * faces the kept faces using it lie on. WHY: two edges, one of each solid,
+ * between the same ends and within ten tolerances, are one piece, the
+ * first's curve; where they part by more than a trace that curve lies off
+ * the other's faces. Two extruded splines reaching their shared end nearly
+ * along one tangent cross again 0.075 from it, a sheet under 1e-6 wide
+ * between: the union's face there lay on B, its edges on A, and three
+ * operations of six came off by a third of the sheet (4.2e-7), closed and
+ * Euler's. Where no curve is every such face's own and two of those faces
+ * fold back onto each other there (the sheet itself kept, a face on each
+ * side of it), refused. Where they meet at an angle, the first is kept, as
+ * before: SWEEP's pieces on a turn's inside, a cylinder's face and a
+ * torus', meet along the cut each was trimmed by, each curve a fit of it,
+ * and refused they were not made; two distinct curves a hair apart there
+ * (a cylinder on one 3e-7 wider) stay off by the sheet between them.
+ */
+function nativeCurves(
+  work: Brep,
+  kept: readonly { patch: Patch; flip: boolean }[],
+  variants: ReadonlyMap<number, readonly Variant[]>,
+  solids: readonly [Brep, Brep],
+  tolerance: number
+): Brep {
+  const users = new Map<number, { patch: Patch; flip: boolean }[]>()
+  for (const use of kept) {
+    for (const loop of use.patch.loops) {
+      for (const u of loop) {
+        if ((variants.get(u.piece)?.length ?? 0) < 2) continue
+        const list = users.get(u.piece)
+        if (list) list.push(use)
+        else users.set(u.piece, [use])
+      }
+    }
+  }
+  if (users.size === 0) return work
+  const edges = [...work.edges]
+  for (const [piece, faces] of users) {
+    const options = variants.get(piece)!
+    const native = (v: Variant, s: BrepSurface) =>
+      v.natives.some((n) => n === s || sameSurface(n, s, tolerance))
+    const fits = options.filter((v) =>
+      faces.every(
+        ({ patch }) =>
+          native(v, patch.surface) ||
+          !options.some((w) => native(w, patch.surface))
+      )
+    )
+    const fit = fits.find((v) => v.curve !== null)
+    if (fit) {
+      if (fit !== options[0])
+        edges[piece] = { ...edges[piece], curve: fit.curve! }
+      continue
+    }
+    const edge = work.edges[piece]
+    const trace = curveTrace(
+      work.vertices[edge.start],
+      work.vertices[edge.end],
+      edge
+    )
+    const mid = trace.point((trace.t0 + trace.t1) / 2)
+    const normals = faces.map(({ patch, flip }) =>
+      scale3(faceNormal(solids[patch.solid], patch.face, mid), flip ? -1 : 1)
+    )
+    for (let i = 0; i < faces.length; i++) {
+      for (let j = i + 1; j < faces.length; j++) {
+        if (dot3(normals[i], normals[j]) < -FOLDED_COSINE) {
+          throw new SolidBooleanError("unsupported")
+        }
+      }
+    }
+  }
+  return { ...work, edges }
+}
+
+/**
+ * Faces whose outward normals are opposite within this, as a cosine, where
+ * they share an edge fold back onto each other: a sheet between them.
+ * Two extruded splines' sides at their crossing 0.075 from a shared end are
+ * 6e-5 rad from it.
+ */
+const FOLDED_COSINE = Math.cos(0.1)
+
 /**
  * Whether a piece already made runs against one asked for from `start` along
  * `curve`: from its other end, or round a closed curve the other way (a
@@ -362,13 +490,18 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         tolerance * 10
     )
   }
+  // Each edge's piece, with the surfaces its faces lie on and, where an
+  // edge of the other solid was found on it more than a trace apart, that
+  // one's curve and surfaces too ({@link nativeCurves}).
+  const variants = new Map<number, Variant[]>()
   // A piece found again (an edge of each solid on one curve) is the one
   // already made, which may run the other way: the use says so.
   const pieceUse = (
     start: number,
     end: number,
     curve: BrepCurve,
-    mid: Vec3
+    mid: Vec3,
+    natives?: readonly BrepSurface[]
   ): Use => {
     const key = start < end ? `${start}:${end}` : `${end}:${start}`
     for (const i of pieceIndex.get(key) ?? []) {
@@ -376,11 +509,26 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         length3(sub3(pieces[i].mid, mid)) <= tolerance * 10 ||
         sameStretch(pieces[i], start, end, curve, mid)
       ) {
+        const own = variants.get(i)
+        if (natives && own) {
+          const variant = otherVariant(
+            pool.points,
+            pieces[i],
+            start,
+            end,
+            curve,
+            mid
+          )
+          if (variant && variant.apart > lyingTrace(tolerance)) {
+            own.push({ curve: variant.curve, natives })
+          }
+        }
         return { piece: i, reversed: runsAgainst(pieces[i], start, curve) }
       }
     }
     const index = pieces.length
     pieces.push({ start, end, curve, mid })
+    if (natives) variants.set(index, [{ curve, natives }])
     const list = pieceIndex.get(key)
     if (list) list.push(index)
     else pieceIndex.set(key, [index])
@@ -393,6 +541,14 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     mid: Vec3
   ): number => pieceUse(start, end, curve, mid).piece
   const vertexIds = solids.map((s) => s.vertices.map((p) => pool.add(p)))
+  const edgeNatives = solids.map((s) => {
+    const out = s.edges.map((): BrepSurface[] => [])
+    for (const f of s.faces) {
+      for (const loop of f.loops)
+        for (const c of loop) out[c.edge].push(f.surface)
+    }
+    return out
+  })
   const boxes = solids.map((s) => s.faces.map((f) => faceBox(s, f)))
   // Faces lying on each other along part of them (two extrusions of
   // splines through the same first points, ssi/i62–i64): where they part,
@@ -516,6 +672,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         const hit = traceNearest(trace, q)
         if (hit.distance <= tolerance) cuts.push(hit.t)
       }
+      const natives = edgeNatives[x][e]
       const closed = edge.start === edge.end
       const stretches = piecesOf(
         trace,
@@ -547,7 +704,8 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
           start,
           end,
           stretchCurve(edge.curve, s0, s1),
-          trace.point((s0 + s1) / 2)
+          trace.point((s0 + s1) / 2),
+          natives
         )
       })
     })
@@ -900,7 +1058,11 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     if (crossed && op !== "union") throw new SolidBooleanError("failed")
     return null
   }
-  const made = assembled(work, kept, tolerance)
+  const made = assembled(
+    nativeCurves(work, kept, variants, solids, tolerance),
+    kept,
+    tolerance
+  )
   if (
     (touched || apexTouched(a, b, tolerance)) &&
     brepOpening(made) > MAX_OPENING

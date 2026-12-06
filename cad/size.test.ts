@@ -80,9 +80,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * surface, a sliver's point and two crossings of a ray's line within one
  * step of a spline (2026-12-03), to 562 KB for a meeting's point where its
  * spline gives way to it bounded by its distance from the edge's end
+ * (2026-12-06), to 563 KB for an edge piece on the curve of the faces that
+ * use it and a crossing sought within the first chord from a shared end
  * (2026-12-06).
  */
-const ENGINE_MAX_GZIP_BYTES = 562 * KB
+const ENGINE_MAX_GZIP_BYTES = 563 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

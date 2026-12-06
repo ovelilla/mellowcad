@@ -589,11 +589,14 @@ export interface CurveOverlap {
  * Where two curves cross or touch, and the stretches they share. Lines and
  * circles meet in closed form; anything with an ellipse or a spline is found
  * on chords of both and polished by Newton on `P(s) = Q(t)`, which finds
- * crossings and misses a mere touch (one with no closed form).
+ * crossings and misses a mere touch (one with no closed form). `tolerance`
+ * is the one the sheet between curves crossing again by a shared end is
+ * read against ({@link endCrossings}): a solid's sections', the booleans'.
  */
 export function curveMeetings(
   a: PlanarCurve,
-  b: PlanarCurve
+  b: PlanarCurve,
+  tolerance: number = MODEL_TOLERANCE
 ): { meetings: CurveMeeting[]; overlaps: CurveOverlap[] } {
   if (!boxesTouch(curveBox(a), curveBox(b), MODEL_TOLERANCE)) {
     return { meetings: [], overlaps: [] }
@@ -617,7 +620,7 @@ export function curveMeetings(
         })
       return {
         meetings: distinctMeetings(
-          numericMeetings(a, b).filter((m) => !shares(m.s))
+          numericMeetings(a, b, tolerance).filter((m) => !shares(m.s))
         ),
         overlaps: shared,
       }
@@ -629,7 +632,7 @@ export function curveMeetings(
   else if (a.kind === "arc" && b.kind === "line")
     meetings = lineArc(b, a).map(({ s, t }) => ({ s: t, t: s }))
   else if (a.kind === "arc" && b.kind === "arc") meetings = arcArc(a, b)
-  else meetings = numericMeetings(a, b)
+  else meetings = numericMeetings(a, b, tolerance)
   return { meetings: distinctMeetings(meetings), overlaps: [] }
 }
 
@@ -766,7 +769,11 @@ function seedPolyline(c: PlanarCurve): { s: number[]; points: Vec2[] } {
   return { s, points: s.map((t) => curvePoint(c, t)) }
 }
 
-function numericMeetings(a: PlanarCurve, b: PlanarCurve): CurveMeeting[] {
+function numericMeetings(
+  a: PlanarCurve,
+  b: PlanarCurve,
+  tolerance: number
+): CurveMeeting[] {
   const pa = seedPolyline(a)
   const pb = seedPolyline(b)
   const out: CurveMeeting[] = []
@@ -789,7 +796,121 @@ function numericMeetings(a: PlanarCurve, b: PlanarCurve): CurveMeeting[] {
       if (hit) out.push(hit)
     }
   }
-  return [...out, ...endTouches(a, b)]
+  const ends = endTouches(a, b)
+  return [
+    ...out,
+    ...ends,
+    ...endCrossings(a, b, pa.s[1], pb.s[1], ends, tolerance),
+  ]
+}
+
+/** Where along the chord from an end two curves touch at a crossing hidden in it is sought, as fractions of the chord. */
+const END_PROBES = [1e-6, 1e-4, 1e-2, 0.1, 0.25, 0.5, 0.75, 1]
+
+/** How far apart, as a share of the tolerance, curves probed by {@link endCrossings} must be to say which side they are on. */
+const END_FLAT = 1e-3
+
+/** Points along the sheet between an end and a crossing {@link endCrossings} reads its width at. */
+const LENS_SAMPLES = 16
+
+/** The share of the curves' size squared under which a sheet {@link endCrossings} finds is left out: the volume's rounding. */
+const LENS_NEGLIGIBLE = 1e-12
+
+/**
+ * Crossings within the first chord from an end where the curves touch.
+ * WHY: chords from a shared end meet only there, and Newton from it stays
+ * there. Two extruded splines reaching their shared end 5e-5 rad apart
+ * cross again 0.07 from it, inside the last chord (0.1): that ruling lost,
+ * the sheet between them, 1e-5 wide, went with it, every boolean 3.3e-6
+ * off. Probed from the end out, nearest first, as `curveSurfaceHits` does.
+ */
+function endCrossings(
+  a: PlanarCurve,
+  b: PlanarCurve,
+  stepA: number,
+  stepB: number,
+  ends: readonly CurveMeeting[],
+  tolerance: number
+): CurveMeeting[] {
+  const out: CurveMeeting[] = []
+  const ba = curveBox(a)
+  const bb = curveBox(b)
+  const size = V.distance(
+    { x: Math.min(ba.min.x, bb.min.x), y: Math.min(ba.min.y, bb.min.y) },
+    { x: Math.max(ba.max.x, bb.max.x), y: Math.max(ba.max.y, bb.max.y) }
+  )
+  const flat = END_FLAT * tolerance
+  for (const e of ends) {
+    for (const [x, y, u, step, flip] of [
+      [a, b, e.s, stepA, false],
+      [b, a, e.t, stepB, true],
+    ] as const) {
+      if (u !== 0 && u !== 1) continue
+      const way = u === 0 ? 1 : -1
+      // How far the point of `x` at `s` lies from `y`, signed by its side,
+      // and its foot.
+      const side = (s: number) => {
+        const p = curvePoint(x, s)
+        const foot = curveClosest(y, p)
+        const across = V.cross(curveDerivative(y, foot.s), V.sub(p, foot.point))
+        return { s, t: foot.s, g: Math.sign(across) * foot.distance }
+      }
+      let last: ReturnType<typeof side> | null = null
+      for (const k of END_PROBES) {
+        const here = side(clamp01(u + way * step * k))
+        // WHY: curves leaving the end within 2e-7 rad of each other part
+        // there by rounding's, whose sign is noise: a crossing made up of
+        // it cut the faces into a sliver no point of which could be sorted.
+        if (Math.abs(here.g) <= flat) continue
+        if (last && last.g * here.g < 0) {
+          let lo = last
+          let hi = here
+          for (let i = 0; i < 60 && lo.s !== hi.s; i++) {
+            const m = side((lo.s + hi.s) / 2)
+            if (m.g === 0) lo = hi = m
+            else if (m.g * lo.g < 0) hi = m
+            else lo = m
+          }
+          const at = side((lo.s + hi.s) / 2)
+          // WHY: a sheet between the end and the crossing no wider than the
+          // tolerance has no point clear of the other face to be sorted by,
+          // and the booleans refuse it; one whose area is under the volume's
+          // rounding is left out, the curves taken to touch all along it (0.005
+          // long and 1.5e-7 wide: every boolean refused where they came 2e-9
+          // off, 1e-12 of it). Wider, or larger, it is cut: 0.015 long and
+          // 8.7e-7 wide, left out, the sheet was lost, 1.07e-7 off.
+          let widest = 0
+          let area = 0
+          let before = curvePoint(x, u)
+          for (let i = 1; i <= LENS_SAMPLES; i++) {
+            const q = side(u + ((at.s - u) * i) / LENS_SAMPLES)
+            const p = curvePoint(x, q.s)
+            widest = Math.max(widest, Math.abs(q.g))
+            area += Math.abs(q.g) * V.distance(p, before)
+            before = p
+          }
+          if (widest <= tolerance && area <= LENS_NEGLIGIBLE * size * size) {
+            break
+          }
+          const hit = flip
+            ? newtonMeeting(a, b, at.t, at.s)
+            : newtonMeeting(a, b, at.s, at.t)
+          const own = flip ? hit?.t : hit?.s
+          // Newton from there may still slide to the end: the bisection's.
+          if (hit && own !== undefined && Math.abs(own - at.s) <= step) {
+            out.push(hit)
+          } else if (
+            V.distance(curvePoint(x, at.s), curvePoint(y, at.t)) <= tolerance
+          ) {
+            out.push(flip ? { s: at.t, t: at.s } : { s: at.s, t: at.t })
+          }
+          break
+        }
+        last = here
+      }
+    }
+  }
+  return out
 }
 
 function newtonMeeting(
