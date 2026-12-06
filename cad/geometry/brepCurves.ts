@@ -29,6 +29,8 @@ export interface EdgeTrace {
   readonly t1: number
   /** Whether `t` is an angle: a circle's or an ellipse's. */
   readonly angular: boolean
+  /** Whether it is a line edge's segment, `t` running 0 to 1 along it. */
+  readonly straight?: boolean
   point(t: number): Vec3
   derivative(t: number): Vec3
 }
@@ -74,6 +76,7 @@ export function curveTrace(
         t0: 0,
         t1: 1,
         angular: false,
+        straight: true,
         point: (t) => add3(a, scale3(d, t)),
         derivative: () => d,
       }
@@ -172,11 +175,17 @@ export function traceNearest(
     return { t: lo, distance: length3(sub3(trace.point(lo), p)) }
   }
   const gap = (t: number) => length3(sub3(trace.point(t), p))
-  if (!trace.angular && trace.t0 === 0 && trace.t1 === 1) {
+  // WHY asked of the trace, not read from it: a closed spline on [0, 1]
+  // leaves its start as it comes back to it, and taken for a segment by its
+  // ends' derivatives, a rational circle's edge was read 10 from a point on
+  // it (a cylinder's cut with its cap, inside the cap, where it ran 1.9e-9
+  // inside the edge); an open one whose ends' derivatives are its chord, a
+  // Bézier drawn with SPLINE, 0.35 (a second reading's finding).
+  if (trace.straight) {
+    const a = trace.point(0)
     const d = trace.derivative(0)
     const dd = dot3(d, d)
-    if (dd > 0 && length3(sub3(trace.derivative(1), d)) === 0) {
-      const a = trace.point(0)
+    if (dd > 0) {
       const t = Math.min(hi, Math.max(lo, dot3(sub3(p, a), d) / dd))
       return { t, distance: gap(t) }
     }

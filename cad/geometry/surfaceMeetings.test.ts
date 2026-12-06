@@ -22,7 +22,7 @@ import { brepSection, brepSliced } from "./solidEdits"
 import { facesArea } from "./planarRegions"
 import { marchedMeeting } from "./surfaceMeetings"
 import { SpaceCurve, spaceTrace, surfacesMeet } from "./intersections"
-import { traceMeetings, traceNearest } from "./brepCurves"
+import { curveTrace, traceMeetings, traceNearest } from "./brepCurves"
 import { surfaceLevel } from "./surfaces"
 import { Curved, surfaceFrame } from "./faceDomains"
 import { bsplineDomain, bsplinePoint } from "./nurbs"
@@ -2130,6 +2130,59 @@ describe("a torus and a cylinder of its tube's radius that touch it (the 7d-13's
           Math.min(...ends.map((end) => length3(sub3(q, end))))
         ).toBeLessThan(1e-12)
       }
+    }
+  })
+})
+
+describe("a cylinder a hair off an extruded rational circle (ssi/i35, the 7d-13's)", () => {
+  // The circle of 5 as a rational spline from `turn`.
+  const w = Math.SQRT1_2
+  const circleFrom = (turn: number) => ({
+    degree: 2,
+    knots: [0, 0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1, 1],
+    controlPoints: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => {
+      const a = turn + (k * Math.PI) / 4
+      const s = k % 2 === 1 ? Math.SQRT2 : 1
+      return { x: 5 * s * Math.cos(a), y: 5 * s * Math.sin(a), z: 0 }
+    }),
+    weights: [1, w, 1, w, 1, w, 1, w, 1],
+  })
+
+  it("reads a spline's edge on [0, 1] along it, never as a segment", () => {
+    // WHY: its ends' derivatives bit-equal, it was taken for a segment: a
+    // closed one, leaving its start as it comes back to it, read a point on
+    // it 10 away; an open Bézier, SPLINE's of five control points, whose
+    // ends' derivatives are its chord, 0.35 (a second reading's finding).
+    const O = { x: 0, y: 0, z: 0 }
+    const trace = curveTrace(O, O, {
+      start: 0,
+      end: 0,
+      curve: { kind: "spline", curve: circleFrom(0.9630297303280645) },
+    })
+    for (let k = 0; k < 24; k++) {
+      const a = (k * Math.PI) / 12
+      const q = { x: 5 * Math.cos(a), y: 5 * Math.sin(a), z: 0 }
+      expect(traceNearest(trace, q).distance).toBeLessThan(1e-12)
+    }
+    const bezier = {
+      degree: 4,
+      knots: [0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+      controlPoints: [
+        [4, 0],
+        [3, 0],
+        [1, 2],
+        [1, 0],
+        [0, 0],
+      ].map(([x, y]) => ({ x, y, z: 0 })),
+    }
+    const open = curveTrace({ x: 4, y: 0, z: 0 }, O, {
+      start: 0,
+      end: 1,
+      curve: { kind: "spline", curve: bezier },
+    })
+    for (const t of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      const q = bsplinePoint(bezier, t)
+      expect(traceNearest(open, q).distance).toBeLessThan(1e-12)
     }
   })
 })
