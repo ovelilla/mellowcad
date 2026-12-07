@@ -1240,6 +1240,27 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      (i28; repartir la apertura entre los dos nodos, de los que solo se conoce la suma) y la barra
      dentro de una bola a ×1.000 (no reproducida: construida de lado a lado de la bola, se rehúsan
      las seis, con estos cambios y sin ellos; falta cómo era la barra).
+     **Después, el 7/12/2026**, lo que salía exacto pero abierto junto a un toque. Desde el
+     extremo de una arista donde las superficies se tocan, las dos caras miden sobre la spline por
+     el cuello (`touchReach`), y cada nodo queda a su ajuste fuera de su superficie: `faceSamples`
+     lo pone en su pie y le daba de ancho de columna la marcha de la spline leída en el marco de
+     la superficie, que es (1 − hκ) la del pie, y las columnas no llegaban a donde caía el nodo
+     siguiente (un toro con una barra a 1,5e-11 de la tangencia por arriba: las seis operaciones
+     exactas medidas desde el toque, abiertas 1,9e-9 a 5,9e-9). Ahora se lee en el marco de la
+     superficie paralela que pasa por el nodo (`frameThrough`). En un barrido de dos familias (la
+     barra a un pelo dentro de la bola y el toro con una barra tangente por arriba, por abajo o
+     por ambos lados, exacta o a 1e-15–1e-8; 120 operaciones por colocación: en el origen, ×0,01,
+     ×1.000, a 1e4 y 1e5, girado y reflejado): la bola, abiertas 142 → 79 y fuera 27 → 0; el
+     toro, abiertas 252 → 199 y fuera 190 → 172, sin rehusadas nuevas. Su segunda lectura
+     (1.512 booleanas, también revoluciones, extrusiones, barridos y NURBS, Steinmetz, conos y
+     bolas en el ápice, lofts): nada peor, +1 % de tiempo; bajó el umbral de 1e-12 a 1e-15 de
+     las coordenadas (a 1e4 dejaba sin corregir casi todos los nodos de un cuello) y halló, igual
+     antes y después, **sin arreglar**: un toro con una barra a 1e-11 por arriba, las seis 0,16
+     fuera sin aviso (abiertas 1e-7 a 1e-5; en mi barrido, otros dos así por abajo, 1,6 y 1,9), la
+     unión y la diferencia de una barra a un pelo dentro de una bola a ×0,01 que ignoran lo que
+     comparten, y a 1e4 errores de 7e-10 a 1,6e-9 en revoluciones con barridos. Y en mi barrido,
+     igual antes y después: el toro con la barra tangente por arriba y por abajo a 1e5 del origen,
+     220 fuera de 2.553.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

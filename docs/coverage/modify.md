@@ -1550,7 +1550,11 @@ is measured; a second reading's finding), seven differences of a torus and a box
 second reading's finding, unverified here), a solid open by pinholes at two touches, measured about
 one (a cylinder across a torus touching its top twice, i28's, 3.7e-8 off; two bars tangent inside
 one ball, up to 6.1e-10), a bar 3,200 wide a hair inside a ball of 9,700, the bar less the ball
-closed at twice its volume (a second reading's finding, as before), two extruded splines nudged apart by less than a
+closed at twice its volume (a second reading's finding, as before), a bar across a torus a hair
+(1e-11, 1e-13) past tangent to its top or bottom (all six booleans 0.16 of 16.1 off, a second
+reading's finding; 1.6 of 471, 1.9 of 270), and one tangent to both 1e5 from the origin (220 of
+2,553), the union and difference of a bar a hair inside a ball at ×0.01, which leave out what they
+share (a second reading's finding), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a

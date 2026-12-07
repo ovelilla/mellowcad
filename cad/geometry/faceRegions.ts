@@ -1467,7 +1467,7 @@ function faceSamplesNow(
               v: nearest(known.v, near.v, periods.v),
             }
           : surfaceParams(s, q, near)
-        const { du, dv } = surfaceFrame(s, uv.u, uv.v)
+        const { du, dv } = frameThrough(s, uv, q)
         const uu = dot3(du, du)
         const uvv = dot3(du, dv)
         const vv = dot3(dv, dv)
@@ -1541,6 +1541,54 @@ function faceSamplesNow(
     }
   }
   return out
+}
+
+/**
+ * Below this share of its coordinates' size a node's height off its face's
+ * surface is rounding, a few of their last bits. WHY not 1e-12: 1e4 from the
+ * origin it left most of a neck's nodes as they were, a bar and a ball open
+ * by 2.3e-10 where 2e-11 (a second reading's finding).
+ */
+const OFF_SURFACE = 1e-15
+
+/** The step, in the surface's parameters, the normal's derivatives are taken across. */
+const NORMAL_STEP = 1e-5
+
+/**
+ * The surface's frame at `uv` as the surface parallel to it through `q`
+ * has it, `q` its height `h` off along the normal `n`: `du + h ∂n/∂u` and
+ * `dv + h ∂n/∂v`, the normal's derivatives by central differences. WHY: a
+ * node off the surface (on the spline through a touch's neck, up to its fit
+ * off the meeting) is placed at its foot, `uv`, and its column's width is
+ * the spline's run there, which in the surface's own frame is (1 − hκ) of
+ * the foot's: over a stretch on the spline the columns came short of where
+ * the next nodes lay, and a torus with a bar a hair from tangent at its top
+ * united exact but open by 1.9e-9 (exact about its touch only; the 7d-13's).
+ */
+function frameThrough(s: Curved, uv: UV, q: Vec3): { du: Vec3; dv: Vec3 } {
+  const frame = surfaceFrame(s, uv.u, uv.v)
+  const n = normalize3(cross3(frame.du, frame.dv))
+  if (!n) return frame
+  const h = dot3(sub3(q, frame.p), n)
+  const size = Math.max(1, Math.abs(q.x), Math.abs(q.y), Math.abs(q.z))
+  if (!(Math.abs(h) > OFF_SURFACE * size)) return frame
+  const normal = (u: number, v: number) => {
+    const f = surfaceFrame(s, u, v)
+    return normalize3(cross3(f.du, f.dv))
+  }
+  const e = NORMAL_STEP
+  const u0 = normal(uv.u - e, uv.v)
+  const u1 = normal(uv.u + e, uv.v)
+  const v0 = normal(uv.u, uv.v - e)
+  const v1 = normal(uv.u, uv.v + e)
+  if (!u0 || !u1 || !v0 || !v1) return frame
+  // Across a cone's apex or a sphere's pole the normal turns over: there
+  // the difference is no derivative (a second reading's finding).
+  if (!(dot3(u0, u1) > 0 && dot3(v0, v1) > 0)) return frame
+  return {
+    du: add3(frame.du, scale3(sub3(u1, u0), h / (2 * e))),
+    dv: add3(frame.dv, scale3(sub3(v1, v0), h / (2 * e))),
+  }
 }
 
 /**

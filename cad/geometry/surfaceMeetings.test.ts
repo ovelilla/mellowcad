@@ -95,6 +95,77 @@ function adaptive(f: (x: number) => number, a: number, b: number, tol = 1e-13) {
 }
 
 /**
+ * What a torus of radii `R` and `r` about Z shares with a bar of radius `q`
+ * along Y through `(cx, ·, cz)`, `y` within ±`L`: across Z, the run of `y`
+ * in both over each `x` of the bar's chord, cut where the tube's walls and
+ * the bar's ends cross it, and those cuts' heights found by bisection.
+ */
+function torusBarShared(
+  R: number,
+  r: number,
+  cx: number,
+  cz: number,
+  q: number,
+  L: number
+): number {
+  const walls = (z: number) => {
+    const h = Math.sqrt(Math.max(0, r * r - z * z))
+    const w = Math.sqrt(Math.max(0, q * q - (z - cz) ** 2))
+    const lo = R - h
+    const hi = R + h
+    const ends = [hi, lo].map((k) => Math.sqrt(Math.max(0, k * k - L * L)))
+    return { lo, hi, x0: cx - w, x1: cx + w, cuts: [lo, hi, ...ends] }
+  }
+  const slice = (z: number) => {
+    const { lo, hi, x0, x1, cuts } = walls(z)
+    const run = (x: number) => {
+      const out = Math.min(Math.sqrt(Math.max(0, hi * hi - x * x)), L)
+      const into = Math.sqrt(Math.max(0, lo * lo - x * x))
+      return 2 * Math.max(0, out - into)
+    }
+    const xs = [x0, x1, ...cuts.filter((k) => k > x0 && k < x1)].sort(
+      (a, b) => a - b
+    )
+    let sum = 0
+    for (let i = 1; i < xs.length; i++) {
+      sum += adaptive(run, xs[i - 1], xs[i], 1e-14)
+    }
+    return sum
+  }
+  const z0 = Math.max(-r, cz - q)
+  const z1 = Math.min(r, cz + q)
+  const sides = (z: number) => {
+    const { x0, x1, cuts } = walls(z)
+    return cuts.flatMap((k) => [k > x0, k > x1])
+  }
+  const zs = [z0, z1]
+  if (z0 < 0 && z1 > 0) zs.push(0)
+  const steps = 400
+  for (let i = 1; i <= steps; i++) {
+    const a0 = z0 + ((z1 - z0) * (i - 1)) / steps
+    const b0 = z0 + ((z1 - z0) * i) / steps
+    const before = sides(a0)
+    const after = sides(b0)
+    before.forEach((side, j) => {
+      if (side === after[j]) return
+      let [a, b] = [a0, b0]
+      for (let k = 0; k < 80; k++) {
+        const m = (a + b) / 2
+        if (sides(m)[j] === side) a = m
+        else b = m
+      }
+      zs.push((a + b) / 2)
+    })
+  }
+  zs.sort((a, b) => a - b)
+  let sum = 0
+  for (let i = 1; i < zs.length; i++) {
+    if (zs[i] > zs[i - 1]) sum += adaptive(slice, zs[i - 1], zs[i], 1e-13)
+  }
+  return sum
+}
+
+/**
  * What a cone of radius `r` and height `h` on Z shares with a ball of radius
  * `rho` at `c` on the XZ plane: its sections across Z, the lens of the
  * cone's disc and the ball's, over `z = c.z + ρ sin θ` (the ball's poles no
@@ -886,6 +957,37 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
       }
     }
     expect(made).toBeGreaterThan(0)
+  })
+
+  it("closes a torus with a bar a hair from tangent at its top, every boolean either first exact and closed (the 7d-13's)", () => {
+    // WHY: from the touch's ends both faces take the spline through its
+    // neck, each node up to the spline's fit off its surface, and its
+    // column's width was read in the surface's own frame, (1 − hκ) of the
+    // foot's: exact about the touch, open by 1.9e-9 to 5.9e-9.
+    const [R, r, q, cz, cx, L] = [
+      6.4117497857660055, 1.9681599675611319, 0.9835616048988338,
+      0.9845983626777404, 4.802356823488303, 8.901226454686453,
+    ]
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+    const bar = roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const made = brepBoolean(op, a, b)!
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(made)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(made) * v).toBeLessThan(5e-10)
+      }
+    }
   })
 
   it("measures a bar a hair inside a ball about the node where they touch, either first, exact (the 7d-13's)", () => {
