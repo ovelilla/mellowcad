@@ -1182,6 +1182,64 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("refuses a bar 1e-11 over a torus's top at x0.01 and 1e5 from the origin where each cap's lune is a few tolerances high, never a wrong figure (the 7d-13's)", () => {
+    // WHY: the bar ends short of where it would touch the torus, and the
+    // lune of each cap left outside the torus is 4.2 tolerances high there:
+    // the plane's cut of the torus across the cap and the cap's own rim
+    // between the same two vertices, their middles within ten tolerances,
+    // were taken for one piece, the cap left uncut and sorted inside whole:
+    // the union lost both lunes, the intersection kept them (1.29e-4 off at
+    // 1e5, 2.8e-7 of the intersection; the lunes, opposite, cancelled in the
+    // opening). At the origin they are 350 tolerances high, cut, and exact.
+    const [R, r, q, cx, L] = [
+      12.699477516114712, 6.816572462841137, 3.250690526582755,
+      10.417855291672527, 7.162744755856693,
+    ]
+    const cz = r - q + 1e-11
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    // Off as measured at the size drawn: at 1e5 the rounding of a sound
+    // result is some 5e-9 (the tolerance there 1e-4).
+    for (const [k, o, off] of [
+      [0.01, { x: 0, y: 0, z: 0 }, 5e-10],
+      [1, { x: 0.83e5, y: -0.61e5, z: 0.37e5 }, 1e-8],
+    ] as const) {
+      const placed = (s: Brep) =>
+        brepMapped(
+          s,
+          (p) => ({ x: k * p.x + o.x, y: k * p.y + o.y, z: k * p.z + o.z }),
+          (d) => d,
+          false,
+          k
+        )
+      const torus = placed(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+      const bar = placed(
+        roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+      )
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          let made: Brep
+          try {
+            made = brepBoolean(op, a, b)!
+          } catch (e) {
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          const want =
+            (op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared * k ** 3
+              : op === "intersect"
+                ? shared * k ** 3
+                : brepVolume(a) - shared * k ** 3) /
+            k ** 3
+          expect(Math.abs(brepVolume(made) / k ** 3 - want)).toBeLessThan(off)
+        }
+      }
+    }
+  })
+
   it("combines a bar tangent to a torus's top and bottom 1e5 from the origin, the bar first, within its rounding there (the 7d-13's)", () => {
     // WHY: the meeting's cuts beside its touches lie only within a few of
     // their last bits of a knot there, 1.6e-11 off, and its stretches kept

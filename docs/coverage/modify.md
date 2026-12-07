@@ -1549,8 +1549,15 @@ their volumes at ×0.01, 1.9e-8 1e4 from the origin and 2.1e-7 at 1e5, where the
 1e-4), its meeting marched straight through each touch and cut where it crosses itself there,
 and refused where the surfaces cross there by less than the tolerance and a span from the node,
 split, would settle on the other branch of the neck between them (a bar 6e-10 past tangent under a
-torus, or 2e-11 short at its top mirrored, which came up to 1.08e-6 off); off
-without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
+torus, or 2e-11 short at its top mirrored, which came up to 1.08e-6 off); a sliver between a
+meeting's curve and another curve with the same ends, parted by more than half the tolerance and
+less than ten times it, refused (a bar 1e-11 over a torus's top 1e5 from the origin or at ×0.01,
+each cap's lune outside the torus 4.2 tolerances high, which came up to 1.29e-4 off; such lunes from
+half a tolerance high to seven, up to 2.6e-4; some exact refused with them, lunes at ×1,000 and
+solids cut 1e4 from the origin and moved back: a second reading's count, 42 for some 700); off
+without a word, as before the 7d-11 (sweeps' and second readings' findings): a cap's lune
+outside the other solid under half the tolerance high, merged by it (a bar's on a torus's top, 6e-10
+to 8.3e-9: a second reading's finding), a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000

@@ -603,27 +603,26 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   const pool = new Points(tolerance)
   const pieces: Piece[] = []
   const pieceIndex = new Map<string, number[]>()
-  // Two curves between the same ends, each within the tolerance of the
-  // other: one curve marched twice, its points spaced apart, or an edge and
-  // the meeting that runs along it (an extruded spline's, in its own
-  // parameter, and a plane's section of it).
-  const sameStretch = (
+  // How far apart two curves between the same ends lie, each one's middle
+  // from the other: within ten tolerances one curve marched twice, its
+  // points spaced apart, or an edge and the meeting that runs along it (an
+  // extruded spline's, in its own parameter, and a plane's section of it).
+  // Infinity where their ends do not tell.
+  const stretchApart = (
     made: Piece,
     start: number,
     end: number,
     curve: BrepCurve,
     mid: Vec3
-  ): boolean => {
-    if (made.curve.kind === "point" || curve.kind === "point") return false
+  ): number => {
+    if (made.curve.kind === "point" || curve.kind === "point") return Infinity
     // A closed one's way round is not told by its ends: left to its mid.
-    if (start === end) return false
+    if (start === end) return Infinity
     const along = (s: number, e: number, c: BrepCurve) =>
       curveTrace(pool.points[s], pool.points[e], { start: s, end: e, curve: c })
-    return (
-      traceNearest(along(made.start, made.end, made.curve), mid).distance <=
-        tolerance * 10 &&
-      traceNearest(along(start, end, curve), made.mid).distance <=
-        tolerance * 10
+    return Math.max(
+      traceNearest(along(made.start, made.end, made.curve), mid).distance,
+      traceNearest(along(start, end, curve), made.mid).distance
     )
   }
   // Each edge's piece, with the surfaces its faces lie on and, where an
@@ -641,10 +640,30 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   ): Use => {
     const key = start < end ? `${start}:${end}` : `${end}:${start}`
     for (const i of pieceIndex.get(key) ?? []) {
-      if (
-        length3(sub3(pieces[i].mid, mid)) <= tolerance * 10 ||
-        sameStretch(pieces[i], start, end, curve, mid)
-      ) {
+      const near = length3(sub3(pieces[i].mid, mid)) <= tolerance * 10
+      const apart =
+        near && natives ? 0 : stretchApart(pieces[i], start, end, curve, mid)
+      if (near || apart <= tolerance * 10) {
+        // WHY refused past half the tolerance, a stretch of a meeting (one
+        // with no `natives`): it and a piece between the same ends that part
+        // by more are two curves, each fitted within a quarter of it to its
+        // own, and the sliver between them, under ten tolerances wide, too
+        // thin to sort: a bar 1e-11 over a torus's top at 1e5 from the
+        // origin, each cap's lune outside the torus 4.2 tolerances high, the
+        // cut across the cap was taken for the cap's own rim, the cap left
+        // whole and sorted inside: the union lost both lunes and the
+        // intersection kept them (1.29e-4 off, the two cancelling in the
+        // opening; such lunes half a tolerance to seven high came up to
+        // 2.6e-4 off). Kept apart, the lune's patch was refused when sorted.
+        // One curve's stretch found again lies within 0.22 of the tolerance
+        // (the suites); edges fitted at a coarser one (a solid cut 1e4 from
+        // the origin and moved back) may part by more, refused too. Two
+        // edges' pieces that far apart are not asked: two cylinders' rims a
+        // few tolerances apart on one plane, merged, combine exactly (a
+        // second reading's finding).
+        if (!natives && apart > tolerance / 2 && apart < Infinity) {
+          throw new SolidBooleanError("unsupported")
+        }
         const own = variants.get(i)
         if (natives && own) {
           const variant = otherVariant(

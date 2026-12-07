@@ -85,9 +85,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * (2026-12-06), to 564 KB for a meeting's own curve kept where it runs
  * along a face's edge (2026-12-06), to 565 KB for an edge measured on its
  * spline by a touch of its faces inside its run, and two extruded splines
- * parted where they cross within a trace (2026-12-06).
+ * parted where they cross within a trace (2026-12-06), to 566 KB for a
+ * meeting's stretch refused where it parts from a piece it would be taken
+ * for by half a tolerance (2026-12-07).
  */
-const ENGINE_MAX_GZIP_BYTES = 565 * KB
+const ENGINE_MAX_GZIP_BYTES = 566 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

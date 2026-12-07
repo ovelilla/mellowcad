@@ -1441,6 +1441,44 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      1,2664) −3,13e-9; (4,5019, 0,4949, −2,6911) −1,13e-9; (3,3467, 0,5352, 2,0095) 5,7e-10;
      (2,8853, 0,3334, 1,9808) 1,15e-9; (2,2261, 0,4440, −0,9707) 5,9e-10; (4,2979, 0,6339, −2,6994)
      6,7e-10; (3,6752, 0,4128, 0,2677) 5,9e-10; (3,9837, 0,8220, 1,5239) −1,12e-9.
+     **7/12/2026, por la noche**, del punto 2: la barra 1e-11 sobre la cima del toro (12,7, 6,82;
+     q 3,25) a 1e5 y a ×0,01, 1,29e-4 fuera. No se perdía al ordenar el parche sino antes, al hacer
+     los trozos: el corte del plano de cada tapa con el toro (la cuerda de la luna, 0,116) y el
+     trozo del borde de la tapa van entre los mismos vértices, a 4,2 tolerancias en lo más alto de
+     la luna, dentro de las diez con que `pieceUse` reconoce un trozo hallado dos veces: se tomaban
+     por uno, la tapa quedaba sin cortar y se ordenaba dentro entera. Ahora un tramo del encuentro
+     que se tomaría por un trozo de mismos extremos del que se aparta más de media tolerancia se
+     rehúsa; en las siete suites, los tramos tomados así por uno distan 0,22 tolerancias como mucho.
+     Mantenerlos como dos trozos (probado) rehusaba lo mismo más tarde, al ordenar la luna. La primera
+     versión, a una tolerancia y también entre trozos de aristas, la corrigió su segunda lectura
+     (17.000 booleanas): rehusaba dos cilindros de tapas coplanarias a 2–9 tolerancias que HEAD unía
+     exactos (dos aristas fundidas), y en su familia de lunas HEAD daba fuera desde media tolerancia
+     de alto hasta siete (de 6,7e-10 a 2,6e-4). En mi barrido, 9.144 operaciones por modo (la barra
+     arriba, abajo y por ambos lados, la bola y la barra, el toro con una caja y con una barra por el
+     ecuador exterior, la bola en el ápice, los cilindros cruzados, el cuello del loft con una caja;
+     siete colocaciones, dos semillas; 72 anillos): fuera → rehusado 28 (hasta 8e-6 relativo), nada
+     más, el mismo tiempo; en otro con una familia de lunas (4.230 por modo): las 107 de 0,5 a 10
+     tolerancias, todas fuera, rehusadas, ningún exacto rehusado, +0,9 % de tiempo. La segunda
+     lectura de esta versión (6.834 por modo): cientos de fuera → rehusado, y 42 exactos rehusados
+     (29 lunas a ×1.000, donde HEAD daba de 7e-12 a 3,1e-10, y 13 sólidos cortados a 1e4 o 1e5 del
+     origen y traídos de vuelta, cuyas aristas se ajustaron a una tolerancia mayor; en esa familia
+     HEAD daba 68 fuera y 53 exactos). **Sin arreglar**: las lunas de menos de media tolerancia,
+     fundidas por ella (de 6e-10 a 8,3e-9).
+     **Después, el mismo día**, del punto 2, **sin arreglar**: la barra de 0,93 tangente por fuera
+     al toro (10,09, 5,66) a 1e4 del origen, las seis sin lo que comparten. La marcha cruza recto el
+     cuello entre las dos lentes, en tramos de 0,39 y 0,56, y su lazo es un ocho; sus dos pasos por
+     el cuello, a 3,3e-7 (la tolerancia allí, 1e-5), las normales paralelas a 9e-8, parten el lazo
+     en 5,56 y 6,30, dentro de diez de esos tramos (`NODE_LOBE`): `withNodes` los toma por una
+     vuelta del lazo y no pone nodo, y los dos lóbulos, sin cortar, corren en sentidos opuestos. En
+     el origen los tramos son cortos, se hallan nodos y la regla de 6a1b5a7a lo rehúsa. Probado y
+     retirado: tomar por nodo un par así que parta un lazo cerrado en dos trozos de más del 5 % (en
+     las suites, los pares descartados que llegan a un nodo, 2,5e-3 como mucho). Con el alcance de
+     siempre (100 tolerancias) rehusaba lazos diminutos que HEAD hacía exactos (una bola rozando un
+     toro; sus lados, a menos de 100 tolerancias todo alrededor); con una tolerancia, el caso salía
+     exacto a 1e4, pero con la barra primero a 1e4 otro cuello, a 9,6–99 tolerancias, seguía sin lo
+     que comparten, y a ×0,01 hacía fuera (3,4e-9 de su tamaño, 3e-4 de lo que comparten) 9
+     operaciones que HEAD rehusaba (su segunda lectura). Falta decidir el cuello sin depender de la
+     longitud de los tramos con que la marcha lo cruzó.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
