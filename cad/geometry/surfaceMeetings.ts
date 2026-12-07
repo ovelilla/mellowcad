@@ -897,15 +897,25 @@ function spanMiddle(p: Vec3, tp: Vec3, q: Vec3, tq: Vec3): Vec3 {
 }
 
 /**
+ * How far from a span's middle, as a share of its chord, the meeting's point
+ * found under it lies where it is another branch of the meeting. One that
+ * crosses the span's own at less than some 45° comes nearer: not told.
+ */
+const BRANCH_JUMP = 0.5
+
+/**
  * The track's spans split at the meeting's point under each middle until the
- * spline lies within `fit` of the meeting there.
+ * spline lies within `fit` of the meeting there; null where Newton strays
+ * off the surfaces, "unresolved" where a span from one of the `nodes` would
+ * be split on another branch of it.
  */
 function refined(
   la: Level,
   lb: Level,
   track: Track,
-  fit: number
-): Track | null {
+  fit: number,
+  nodes?: ReadonlySet<Vec3>
+): Track | "unresolved" | null {
   let points = track.points
   let tangents = track.tangents
   for (let round = 0; round < 12; round++) {
@@ -929,6 +939,31 @@ function refined(
         ) {
           return null
         }
+        // WHY: where the surfaces nearly touch, within the tolerance either
+        // way, their meeting by the touch is no X but two branches with a
+        // neck between (a bar 6e-10 past tangent under a torus: 1e-4 apart,
+        // which the march crossed in one span of 0.07), and the node, put
+        // where the normals are parallel, lies on neither. The middles of
+        // the spans from it settled on one branch or the other, their halves
+        // again for twelve rounds: the curve zigzagged across the neck (527
+        // points where 210), crossed the other curve at five points beside
+        // the node, and the faces came open by 1e-6 of their area: the union
+        // 5.9e-8 off, open by 1.4e-9 of its volume, no more than a sound
+        // result's (mirrored, 2e-11 short of tangent at its top: 1.08e-6
+        // off). Kept unsplit there, the span gave faces where cases refused
+        // before hid another fault (a ball turned, 57 off, closed); a span
+        // from a node whose middle settles past half its chord, the normals
+        // there within a node's sine of parallel, is refused instead.
+        // "unresolved": thrown whatever the faces' samples say.
+        if (
+          nodes &&
+          found &&
+          (nodes.has(p) || nodes.has(q)) &&
+          length3(sub3(found.point, m)) > BRANCH_JUMP * length3(sub3(q, p)) &&
+          nearlyTouching(la, lb, m)
+        ) {
+          return "unresolved"
+        }
         if (found && length3(sub3(found.point, m)) > fit) {
           const t0 = tangentOf(found.a, found.b)
           if (t0) {
@@ -947,6 +982,13 @@ function refined(
     if (!split) return { points, tangents, closed: track.closed }
   }
   return { points, tangents, closed: track.closed }
+}
+
+/** Whether the surfaces' normals at `p` lie within a node's sine of parallel ({@link NODE_TOUCH}). */
+function nearlyTouching(la: Level, lb: Level, p: Vec3): boolean {
+  const na = normalize3(la(p).gradient)
+  const nb = normalize3(lb(p).gradient)
+  return na !== null && nb !== null && length3(cross3(na, nb)) <= NODE_TOUCH
 }
 
 /** The widest a loop may be, as tolerances, and be a point of contact. */
@@ -1186,17 +1228,18 @@ export function marchedMeeting(
     // is not: `planeMeetingNodes`).
     const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
     const done = refined(la, lb, track, fit * tolerance)
-    if (!done) return "unsupported"
+    if (!done || done === "unresolved") return "unsupported"
     const poles = [...polesOf(a), ...polesOf(b)]
     for (const piece of atPoles(la, lb, done, poles, size, tolerance)) {
       // A span put in to reach a pole is checked against the meeting too.
       const again =
         piece === done ? done : refined(la, lb, piece, fit * tolerance)
-      if (!again) return "unsupported"
+      if (!again || again === "unresolved") return "unsupported"
       fine.push(again)
     }
   }
-  const noded = withNodes(la, lb, fine, poles, size, tolerance)
+  const nodes = new Set<Vec3>()
+  const noded = withNodes(la, lb, fine, poles, size, tolerance, nodes)
   if (!noded) return "unsupported"
   // WHY again: a node put on a span cuts it in two the march never checked
   // against the meeting. A rod 7e-12 past tangent inside a bar of 2.6 was
@@ -1206,7 +1249,8 @@ export function marchedMeeting(
   const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
   const checked: Track[] = []
   for (const track of noded) {
-    const again = refined(la, lb, track, fit * tolerance)
+    const again = refined(la, lb, track, fit * tolerance, nodes)
+    if (again === "unresolved") return again
     if (!again) return "unsupported"
     checked.push(again)
   }
@@ -1511,7 +1555,7 @@ function touchPoint(
  * two branches through it (two cylinders tangent inside, ssi/i26: a figure
  * of eight) — the point is put on every pass through it, and a curve that
  * passes it twice is cut there into its loops; the booleans then find it as
- * a vertex where the curves meet.
+ * a vertex where the curves meet. Each node's point goes into `nodes`.
  */
 function withNodes(
   la: Level,
@@ -1519,7 +1563,8 @@ function withNodes(
   tracks: readonly Track[],
   poles: readonly Vec3[],
   size: number,
-  tolerance: number
+  tolerance: number,
+  nodes?: Set<Vec3>
 ): Track[] | null {
   type Hit = { track: number; span: number; s: number }
   let asked = 0
@@ -1728,6 +1773,7 @@ function withNodes(
     else settled.push({ point, hits: [...node.hits] })
   }
   for (const { point, hits } of settled) {
+    nodes?.add(point)
     // One pass through the node, found from two pairs of spans either side
     // of a point of it, is one: put there twice, it cut a loop of no size
     // out of the curve at the node.

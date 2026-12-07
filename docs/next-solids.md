@@ -1382,6 +1382,39 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      exactas); como la ventana de 6e-10, su apertura no se distingue de la de resultados sanos
      (1,07e-9 la bola de dos barras tangentes), así que `MAX_OPENING` no basta: falta medir de otro
      modo cuándo un nodo hallado por `nearestPasses` deja las caras abiertas.
+     **7/12/2026, por la tarde**, del punto 1: la ventana estrecha (la barra 6e-10 pasada bajo el
+     toro de 10,3 y 3,7) y el caso reflejado, fuera sin aviso desde 6dc55550. Cara a cara: las dos
+     caras de cada arista miden la misma curva (cancelan a 2,5e-10), pero cada cara por Green no
+     coincide con ½∮p×dp sobre sus propios nodos (2,4e-6 a 4,7e-6, frente a ≤ 1,7e-9 en los casos
+     exactos): el nudo no está en la curva. Con un hueco dentro de la tolerancia el encuentro junto a
+     cada toque no es una X sino un cuello de dos ramas a 1e-4; la marcha lo cruza de una rama a la
+     otra en un paso de 0,07, `withNodes` pone el nodo exacto (seno 0), y el `refined` de después
+     asienta el medio de los tramos del nodo en una rama o en la otra, doce vueltas: la curva hace
+     zigzag por el cuello (527 puntos donde 210), la booleana la ve cruzar la otra curva en cinco
+     puntos junto al nodo, y las caras quedan abiertas 1e-6 en ∑n·dA. Dejar ese tramo sin partir
+     (la X) daba las seis exactas en w1, w2, w4 y el reflejado, w35 y la bola a ×1.000 (las seis,
+     ≤ 1,8e-14), pero hacía, donde HEAD rehusaba, resultados con otra falla latente (una bola
+     girada 57 fuera, cerrada; toros a ×1.000 de 0,6 a 5e11; toros reflejados de 1,3e-7 a 3,4e-7,
+     abiertos 8e-6), y ninguna lectura los separaba de los sanos: la apertura sobre D² o D³ (las
+     suites llegan a 9,4e-11 de D³; esos, 1,3e-10 a 4,4e-10), la matriz ∫(p−o)⊗n, que sí ve dos
+     poros que se cancelan (las suites llegan a 1,1e-8 del volumen; el toro con la barra a 1e5,
+     2,2e-8), ni el seno (los sanos saltan de rama con 6e-5 a 4e-3). Rehusar todo salto rompía seis
+     pruebas sanas (la bola tangente en el ápice, la tapa fina del toro, el lazo en el bulto del
+     loft). Queda: se rehúsa el encuentro donde un tramo **de un nodo** se partiría en otra rama.
+     En tres semillas del barrido (toros con la barra arriba, abajo y a ambos lados, y la bola con
+     la barra; siete colocaciones; 6.300 booleanas por modo), solo rehúses de más, ninguno hecho
+     donde HEAD rehusaba: fuera → rehusado, el reflejado (2), 3 bolas en el origen, 2 a ×1.000;
+     exacto → rehusado, 3 bolas en el origen y 3 a 1e4, 3 toros reflejados, 27 bolas y 5 toros a
+     ×1.000; el mismo tiempo; los 150 anillos, idénticos al bit. w35 y la bola a ×1.000 siguen
+     rehusados. Su segunda lectura (9.324 booleanas: toros con una barra o una caja por el ecuador
+     interior y exterior, el cuello de un loft con una caja, cilindros cruzados tangentes, bolas en
+     el ápice de un cono y la ventana desplazada; siete colocaciones): ninguna de rehusada a hecha;
+     fuera → rehusado 9 (5,59e-7 la ventana con cx +0,05, 2,21e-6 el reflejado 2,09e-11 pasado);
+     exacto → rehusado 75 (30 toros con una caja, 18 barras por el ecuador exterior, 12 cuellos de
+     loft); y halló que un null de `refined` se volvía «unsupported», que deja pasar el par de caras
+     si `facesMayMeet` dice que no: ahora es «unresolved», que siempre se rehúsa. **Sin arreglar**, igual antes y después: la familia del punto 4 (la barra tangente
+     arriba y abajo, hasta 1e-9 fuera; sus dos caras miden el tramo entre toques 2e-10 distinto,
+     cada una con sus propios puntos), y el punto 2.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

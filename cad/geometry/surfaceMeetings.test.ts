@@ -70,8 +70,10 @@ function volumes(a: Brep, b: Brep) {
 function lens(p: number, q: number, d: number): number {
   if (!(p > 0 && q > 0) || d >= p + q) return 0
   if (d <= Math.abs(p - q)) return Math.PI * Math.min(p, q) ** 2
-  const a = Math.acos((d * d + p * p - q * q) / (2 * d * p))
-  const b = Math.acos((d * d + q * q - p * p) / (2 * d * q))
+  // Clamped: rounding past ±1 gives NaN, and the adaptive rule halves forever.
+  const cl = (x: number) => Math.min(1, Math.max(-1, x))
+  const a = Math.acos(cl((d * d + p * p - q * q) / (2 * d * p)))
+  const b = Math.acos(cl((d * d + q * q - p * p) / (2 * d * q)))
   return p * p * (a - Math.sin(2 * a) / 2) + q * q * (b - Math.sin(2 * b) / 2)
 }
 
@@ -1077,6 +1079,71 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
       }
     }
   })
+
+  it.each([
+    [
+      "6e-10 past tangent under",
+      10.31577278370969,
+      3.6902713436633348,
+      2.119217874971021,
+      7.983362307232718,
+      -1.5710534692995515,
+      8.261166438967809,
+      false,
+    ],
+    [
+      "2e-11 short of tangent at the top of, mirrored,",
+      8.263915500836447,
+      5.61435623546131,
+      3.8688700912329455,
+      6.240714440713474,
+      1.7454861442074847,
+      8.444607034847039,
+      true,
+    ],
+  ] as const)(
+    "refuses a bar %s a torus where its march crossed the neck between their meeting's branches, never a wrong figure (the 7d-13's)",
+    (_, R, r, q, cx, cz, L, mirrored) => {
+      // WHY: there the surfaces cross by less than the tolerance and their
+      // meeting by each touch is two branches 1e-4 apart; the spans from
+      // the node, split on either branch, zigzagged across the neck: the
+      // union and the difference came 5.9e-8 off (the second 1.08e-6),
+      // open by 1.4e-9 of their volume, no more than a sound result's.
+      const map = (s: Brep) =>
+        mirrored
+          ? brepMapped(
+              s,
+              (p) => ({ x: -p.x, y: p.y, z: p.z }),
+              (d) => ({ x: -d.x, y: d.y, z: d.z }),
+              true
+            )
+          : s
+      const torus = map(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+      const bar = map(roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1))
+      const shared = torusBarShared(R, r, cx, cz, q, L)
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          let made: Brep
+          try {
+            made = brepBoolean(op, a, b)!
+          } catch (e) {
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared
+              : op === "intersect"
+                ? shared
+                : brepVolume(a) - shared
+          expect(Math.abs(brepVolume(made) - want)).toBeLessThan(5e-10)
+        }
+      }
+    }
+  )
 
   it("refuses a torus and a bar 5e-11 short of tangent at its top built at a hundredth of the size, never one of them whole (the 7d-13's second reading)", () => {
     // WHY: there the tolerance is a ten-thousandth of their size, and the
