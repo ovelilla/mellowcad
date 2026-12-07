@@ -1555,8 +1555,7 @@ about one (a bar across a torus a hair, 1e-12, from tangent to both its top and 
 a hair (1e-11, 1e-13) past tangent to its top or bottom (all six booleans 0.16 of 16.1 off, a
 second reading's finding; 1.6 of 471, 1.9 of 270), one tangent to both 1e5 from the origin (220 of
 2,553), and one of radius 2 across a torus (10, 3) at x 9.9, z 1, poking 1.7e-3 out of its top
-(their intersection 4.1e-3 off, closed: a second reading's finding), the union and difference of a bar a hair inside a ball at ×0.01, which leave out what they
-share (a second reading's finding), two extruded splines nudged apart by less than a
+(their intersection 4.1e-3 off, closed: a second reading's finding), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a

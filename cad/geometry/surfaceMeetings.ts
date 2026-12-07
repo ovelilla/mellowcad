@@ -1708,17 +1708,30 @@ function withNodes(
     const at = run[h.span] + h.s * (run[h.span + 1] - run[h.span])
     return at <= reach || run[run.length - 1] - at <= reach
   }
+  // Each node's point on both surfaces; nodes whose points are one, one.
+  // WHY: two pairs of passes beside one touch may be found further apart
+  // than nodes are matched, and Newton takes both to the touch: put on the
+  // curve twice, 7e-18 apart, they cut a piece of no length out of it, the
+  // rest no loop, and nothing of a bar a hair inside a ball at x0.01, the
+  // bar first, was cut: their union the two whole, their intersection
+  // nothing (1.2e-5 of 3.3e-5 off).
+  const settled: { point: Vec3; hits: Hit[] }[] = []
   for (const node of found) {
     if (atPole(node.point) && node.hits.every(closing)) continue
     const point =
       touchPoint(la, lb, node.point, tolerance) ??
       ontoBothWith(la, lb, node.point, tolerance) ??
       node.point
+    const same = settled.find((x) => length3(sub3(x.point, point)) <= tolerance)
+    if (same) same.hits.push(...node.hits)
+    else settled.push({ point, hits: [...node.hits] })
+  }
+  for (const { point, hits } of settled) {
     // One pass through the node, found from two pairs of spans either side
     // of a point of it, is one: put there twice, it cut a loop of no size
     // out of the curve at the node.
     const passes: Hit[][] = []
-    const byPlace = [...node.hits].sort(
+    const byPlace = [...hits].sort(
       (p, q) => p.track - q.track || p.span - q.span || p.s - q.s
     )
     const place = (h: Hit) => along[h.track][h.span] + h.s * spanLength(h)

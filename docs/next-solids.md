@@ -1308,6 +1308,20 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      grupo de la regla en cuatro no mueve nada. Las uniones suman lo suyo: las dos caras de recorte
      pegadas difieren 2e-10 a 4e-10 y las dos mitades del toro fundidas pierden 3e-10 a 1,9e-9. El
      reflejado de 5,6e-8, sin mirar.
+     **Después, el mismo día**, del punto 2: la barra a un pelo dentro de una bola a ×0,01, la barra
+     primero. `withNodes` hallaba junto al toque dos pares de pasos a 1,3e-4 uno de otro, más de lo
+     que junta en un nodo (100 tolerancias, aquí 1e-2 del tamaño), y Newton llevaba ambos al mismo
+     toque: puesto dos veces en la curva, a 7e-18, cortaba una pieza sin longitud y el resto no
+     cerraba lazo; nada se cortaba, y la unión daba las dos enteras, la diferencia la barra entera y
+     la intersección nada (1,2e-5 fuera de 3,3e-5). Ahora los nodos cuyo punto es uno se funden: las
+     tres, exactas (relativo ≤ 8e-12). En el barrido (la bola y la barra a ±1e-15–1e-8, 40 por
+     colocación, siete colocaciones), nada peor. Su segunda lectura (1.510 casos: bola y barra, toro
+     y barra, cilindros cruzados, bolas en el ápice de un cono; ×0,01, ×1.000, 1e4 y 1e5, girados y
+     reflejados): nada peor, 4 mejor (una barra en una bola a ×0,01, 411 fuera llevado a escala 1, a
+     exacta), la fusión en 16 de ellos, el mismo tiempo. Halló, igual antes y después, **sin
+     arreglar**: toros con una barra a ×0,01 de 1e-10 a 1e-9 fuera en relativo, aceptados porque
+     `brepOpening` mide la apertura sobre max(1, volumen), absoluta por debajo de 1; y una bola en el
+     ápice de un cono 1e-8 fuera de su sitio, 2,8e-9 fuera.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

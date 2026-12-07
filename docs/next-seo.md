@@ -534,6 +534,10 @@ el dueño dio a las sesiones el 6/11).
    ARC e INSERT en inglés y siete ejercicios en inglés: bearing-block, flange, gasket,
    isometric-block, l-bracket, link y mounting-plate) hasta la cuota, en la duodécima
    (`/docs/exercises/plot-of-land`): 1.941 en la cola, rehecha del sitemap.
+   **7/12, 07:36 UTC (sesión de la 7d-13):** la tanda del día, 10 pedidas (cinco ejercicios en
+   inglés: plot-of-land, pulley, round-table, shaft y stairs; RECTANG en español, CIRCLE en
+   francés, LINE en italiano, DIMLINEAR en ruso y PLINE en árabe) hasta la cuota, en la undécima
+   (`/ja/docs/commands/mtext`): 1.930 en la cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la

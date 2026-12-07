@@ -1045,6 +1045,61 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     expect(() => brepBoolean("subtract", bar, ball)).toThrow(SolidBooleanError)
   })
 
+  it("cuts a bar a hair inside a ball at x0.01 where they touch once, the bar first, every boolean exact (the 7d-13's)", () => {
+    // WHY: two pairs of the meeting's passes beside the touch were found
+    // 1.3e-4 apart, further than nodes are matched, and Newton took both to
+    // the touch: the curve, cut at two points 7e-18 apart, gave a piece of
+    // no length and no loop, and nothing was cut: the union was the two
+    // whole, the difference the whole bar, the intersection nothing (1.2e-5
+    // of 3.3e-5 off). By the ball's latitudes, as below.
+    const s = 0.01
+    const [rb, q, psi] = [1.7, 1.2, 4.1]
+    const d = rb - q - 1e-9
+    const slice = (t: number) => lens(rb * Math.cos(t), q, d) * rb * Math.cos(t)
+    const cuts = [-Math.PI / 2, 0, Math.PI / 2]
+    for (const k of [d - q, d + q, q - d]) {
+      if (Math.abs(k) < rb) cuts.push(Math.acos(k / rb), -Math.acos(k / rb))
+    }
+    cuts.sort((x, y) => x - y)
+    let shared = 0
+    for (let i = 1; i < cuts.length; i++) {
+      shared += adaptive(slice, cuts[i - 1], cuts[i], 1e-15)
+    }
+    shared *= s ** 3
+    const small = (b: Brep) =>
+      brepMapped(
+        b,
+        (p) => ({ x: s * p.x, y: s * p.y, z: s * p.z }),
+        (v) => v,
+        false,
+        s
+      )
+    const ball = small(sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, rb))
+    const bar = small(
+      roundBrep(
+        { x: d * Math.cos(psi), y: d * Math.sin(psi), z: -rb - 1 },
+        Z,
+        X,
+        q,
+        q,
+        2 * rb + 2,
+        1
+      )
+    )
+    for (const op of ["union", "intersect", "subtract"] as const) {
+      const made = brepBoolean(op, bar, ball)!
+      const want =
+        op === "union"
+          ? brepVolume(bar) + brepVolume(ball) - shared
+          : op === "intersect"
+            ? shared
+            : brepVolume(bar) - shared
+      const v = brepVolume(made)
+      expect(Math.abs(v / want - 1)).toBeLessThan(1e-10)
+      expect(brepOpening(made)).toBeLessThan(1e-10)
+    }
+  })
+
   it("measures a bar a hair inside a ball about the node where they touch, either first, exact (the 7d-13's)", () => {
     // WHY: within the tolerance round the touch each face ends on the
     // meeting as its own surface reads it, and the result is open there by
