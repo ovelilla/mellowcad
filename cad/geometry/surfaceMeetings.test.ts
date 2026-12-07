@@ -990,6 +990,35 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
+    // WHY: where the surfaces touch exactly, their gap nought, no neck was
+    // measured on the spline from the ends of the edges there, and each
+    // face took its own point of the meeting by Newton, ill-conditioned by
+    // the touch: the solid came open by a pinhole at each, measured about
+    // one: the union the bar first 3.7e-8 off, the intersection the torus
+    // first 5.3e-8, all six open by 1.7e-7 to 5.8e-7.
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, 10, 3)
+    const bar = roundBrep({ x: 8, y: -10, z: 1 }, Y, X, 2, 2, 20, 1)
+    const shared = torusBarShared(10, 3, 8, 1, 2, 10)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const made = brepBoolean(op, a, b)!
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(made)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(made) * v).toBeLessThan(5e-10)
+      }
+    }
+  })
+
   it("measures a bar a hair inside a ball about the node where they touch, either first, exact (the 7d-13's)", () => {
     // WHY: within the tolerance round the touch each face ends on the
     // meeting as its own surface reads it, and the result is open there by

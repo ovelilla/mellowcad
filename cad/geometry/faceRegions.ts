@@ -1801,10 +1801,12 @@ function cuspOf(
  * How far, as the distance times the sine the normals part by there, the
  * spans measured on the spline reach for each unit the surfaces lie apart
  * at an end where they touch: past a neck √(gap / κ) across, its square
- * 10⁸ times over, up to {@link TOUCH_NECK}. WHY by the gap: where they touch
- * exactly (a sweep's torus and the cylinder filling its corner, s64) there
- * is no neck and the meeting's points are good to the end, where the spline
- * is not: taken on it 0.045 along, a box at the corner came 6.1e-5 off. And
+ * 10⁸ times over, up to {@link TOUCH_NECK}. WHY by the gap: where they keep
+ * touching along a stretch (a sweep's torus and the cylinder filling its
+ * corner, s64) there is no neck and the meeting's points are good to the
+ * end, where the spline is not: taken on it 0.045 along, a box at the
+ * corner came 6.1e-5 off (an isolated touch, its gap nought too, is
+ * {@link TOUCH_RISE}'s). And
  * no threshold of the gap tells a neck from an exact touch's rounding: a
  * ball and a bar 1e-14 apart, the spline left out, came 6.2e-9 off.
  */
@@ -1870,6 +1872,18 @@ const TOUCH_PROBE = 25
  * as 1e-3.
  */
 const TOUCH_SPLINE = 1e-3
+
+/**
+ * How much less than {@link TOUCH_SPLINE} the normals may part by halfway
+ * to where they reach it, from an edge's end where they touch, for the end
+ * to be taken as an isolated touch: they grow from it as the distance does,
+ * half there (5e-4 at every one of 928 ends in the suites: a second
+ * reading's count; a touch of the third order would read just 1/8). A
+ * stretch where the surfaces keep touching would stay near nought; none
+ * reaches here today (s64's corner, a ball tangent along a bar's or a
+ * cone's round, a torus inside a cylinder: not marched, or refused).
+ */
+const TOUCH_RISE = 8
 
 /** Golden-section steps that pin an interior touch along the spline. */
 const TOUCH_STEPS = 80
@@ -1973,7 +1987,13 @@ function interiorTouches(
  * finding). There the surfaces lie within the tolerance of each other, so
  * the spline is on both. WHY no further: the spline lies only within its fit
  * of the meeting, and taken over whole spans, or until the normals parted
- * by 0.05, a rod nearly tangent inside a bar of 2.6 came 4.5e-8 off.
+ * by 0.05, a rod nearly tangent inside a bar of 2.6 came 4.5e-8 off. And
+ * from an isolated touch ({@link TOUCH_RISE}) at least as far as an
+ * interior one's ({@link TOUCH_SPLINE}). WHY: where the surfaces touch
+ * exactly their gap is nought, no neck, and each face took its own point
+ * of the meeting by Newton there, ill-conditioned by the touch: a bar
+ * across a torus touching its top twice (i28) came open by a pinhole at
+ * each, its union 3.7e-8 off measured about one.
  */
 function touchReach(
   trace: EdgeTrace,
@@ -2001,21 +2021,11 @@ function touchReach(
     const p = trace.point(t)
     return length3(sub3(p, end)) * apart(p) <= reach
   }
-  // From `breaks[0]`, a touch, the breaks within its neck and the one where it ends.
-  const through = (breaks: readonly number[]): number[] => {
-    const end = trace.point(breaks[0])
-    let near: (t: number) => boolean
-    if (nodes.has(breaks[0])) {
-      near = (t) => apart(trace.point(t)) <= TOUCH_SPLINE
-    } else {
-      if (apart(end) > TOUCH_END) return []
-      const reach = Math.min(
-        TOUCH_NECK * MODEL_TOLERANCE,
-        TOUCH_GAP_REACH * gapOf(end)
-      )
-      if (!(reach > 0)) return []
-      near = (t) => within(t, end, reach)
-    }
+  // The breaks from `breaks[0]` while `near` holds, and the one where it ends.
+  const walk = (
+    breaks: readonly number[],
+    near: (t: number) => boolean
+  ): number[] => {
     let k = 1
     while (k < breaks.length && near(breaks[k])) k++
     if (k === breaks.length) return [...breaks]
@@ -2027,6 +2037,28 @@ function touchReach(
       else b = m
     }
     return [...breaks.slice(0, k), a]
+  }
+  const onSpline = (t: number) => apart(trace.point(t)) <= TOUCH_SPLINE
+  // From `breaks[0]`, a touch, the breaks within its neck and the one where it ends.
+  const through = (breaks: readonly number[]): number[] => {
+    if (nodes.has(breaks[0])) return walk(breaks, onSpline)
+    const end = trace.point(breaks[0])
+    if (apart(end) > TOUCH_END) return []
+    const reach = Math.min(
+      TOUCH_NECK * MODEL_TOLERANCE,
+      TOUCH_GAP_REACH * gapOf(end)
+    )
+    const byGap = (t: number) => reach > 0 && within(t, end, reach)
+    // An isolated touch: halfway to where the normals part by
+    // TOUCH_SPLINE they part by about half that, as they grow from it.
+    const spline = walk(breaks, onSpline)
+    const last = spline[spline.length - 1]
+    const mid = trace.point((breaks[0] + last) / 2)
+    if (apart(mid) >= TOUCH_SPLINE / TOUCH_RISE) {
+      return reach > 0 ? walk(breaks, (t) => onSpline(t) || byGap(t)) : spline
+    }
+    if (!(reach > 0)) return []
+    return walk(breaks, byGap)
   }
   const before = through(spans)
   // WHY by the last break, not the count: a neck ending inside the last

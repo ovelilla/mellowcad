@@ -1261,6 +1261,27 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      comparten, y a 1e4 errores de 7e-10 a 1,6e-9 en revoluciones con barridos. Y en mi barrido,
      igual antes y después: el toro con la barra tangente por arriba y por abajo a 1e5 del origen,
      220 fuera de 2.553.
+     **Después, el mismo día**, del punto 3: el sólido con dos poros de toque (i28). No hacía
+     falta repartir la apertura entre los nodos: en cada toque el hueco entre las superficies es
+     exactamente nulo, así que el alcance por el hueco (`TOUCH_GAP_REACH`) no tomaba la spline
+     desde el extremo de ninguna arista allí, y cada cara tomaba su propio punto de Newton junto
+     al toque, mal condicionado: un poro en cada nodo. Ahora, desde el extremo de una arista donde
+     las superficies se tocan y las normales se apartan al alejarse (a medio camino de donde su
+     seno llega a `TOUCH_SPLINE` ya va por la mitad, `TOUCH_RISE`; en un tramo donde siguen
+     tocándose, como s64, sigue en nada), las dos caras miden sobre la spline mientras el seno no
+     pasa de 1e-3, como junto a un toque interior. i28: las seis, de hasta 5,3e-8 fuera y abiertas
+     1,7e-7 a 5,8e-7, a exactas (≤ 3e-11) y cerradas (≤ 1,5e-10). En el mismo barrido, sobre el
+     arreglo anterior: el toro, fuera 170 → 109 y abiertas 191 → 126 (60 mejor, 5 peor: la barra
+     tangente por arriba y por abajo, medida desde uno de sus cuatro toques, tres a 1e5 del origen
+     de 4,5e-10 a 1,4e-9–2,8e-9); la bola, abiertas 15 → 0, nada peor. Su segunda lectura (i28
+     girado, reflejado, ×0,01, ×1.000, a 1e4 y 1e5; tori y barras tangentes de varias formas, la
+     bola y la barra, dos barras tangentes dentro de una bola, barras cruzadas, s64, conos y bolas
+     en el ápice, los tubos en el interior de un giro): nada peor salvo ruido a 1e5; dos barras
+     tangentes dentro de una bola, abiertas 1,7e-10 → 3,4e-12; con hueco por encima de ~1e-13,
+     idéntico al bit; el seno a medio camino, 5e-4 en los 928 extremos de las suites, y ningún
+     tramo tangente llega hoy a esa guarda. Halló, igual antes y después, **sin arreglar**: un toro
+     (10, 3) con una barra de radio 2 en x 9,9, z 1, que asoma 1,7e-3 por arriba, la intersección
+     4,1e-3 fuera, cerrada y sin aviso.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

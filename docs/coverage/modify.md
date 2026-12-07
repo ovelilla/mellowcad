@@ -1547,13 +1547,14 @@ some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of i
 from the origin, at its pinch, either here or before the 7d-11), a bar whose side passes 2e-8
 beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
-second reading's finding, unverified here), a solid open by pinholes at two touches, measured about
-one (a cylinder across a torus touching its top twice, i28's, 3.7e-8 off; two bars tangent inside
-one ball, up to 6.1e-10), a bar 3,200 wide a hair inside a ball of 9,700, the bar less the ball
-closed at twice its volume (a second reading's finding, as before), a bar across a torus a hair
-(1e-11, 1e-13) past tangent to its top or bottom (all six booleans 0.16 of 16.1 off, a second
-reading's finding; 1.6 of 471, 1.9 of 270), and one tangent to both 1e5 from the origin (220 of
-2,553), the union and difference of a bar a hair inside a ball at ×0.01, which leave out what they
+second reading's finding, unverified here), a solid open by necks at several touches, measured
+about one (a bar across a torus a hair, 1e-12, from tangent to both its top and bottom: up to
+1.4e-9 off, 3e-8 1e5 from the origin), a bar 3,200 wide a hair inside a ball of 9,700, the bar less
+the ball closed at twice its volume (a second reading's finding, as before), a bar across a torus
+a hair (1e-11, 1e-13) past tangent to its top or bottom (all six booleans 0.16 of 16.1 off, a
+second reading's finding; 1.6 of 471, 1.9 of 270), one tangent to both 1e5 from the origin (220 of
+2,553), and one of radius 2 across a torus (10, 3) at x 9.9, z 1, poking 1.7e-3 out of its top
+(their intersection 4.1e-3 off, closed: a second reading's finding), the union and difference of a bar a hair inside a ball at ×0.01, which leave out what they
 share (a second reading's finding), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
