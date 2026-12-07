@@ -1539,8 +1539,10 @@ ball and a bar so (of 200 each, gaps from 1e-15 and up to 1,000 from the origin,
 244 and 225 of 400 made, within 1e-9, the rest refused; a solid open by a pinhole where its faces
 touch is measured about that vertex, as at a cone's apex, and five of 1,200 that came 5e-10 to
 8.2e-10 off about another are exact: a result
-whose meeting is cut where its surfaces touch is measured once more and refused unless its faces
-close); off without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
+whose meeting is cut where its surfaces touch, or one of whose faces uses a piece it was cut along
+other than once either way round, is measured once more and refused unless its faces close: a bar
+3,200 wide a hair past tangent inside a ball of 9,700, the bar less the ball, which came closed at
+twice its volume); off without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
@@ -1549,8 +1551,7 @@ beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, a
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
 about one (a bar across a torus a hair, 1e-12, from tangent to both its top and bottom: up to
-1.4e-9 off, 3e-8 1e5 from the origin), a bar 3,200 wide a hair inside a ball of 9,700, the bar less
-the ball closed at twice its volume (a second reading's finding, as before), a bar across a torus
+1.4e-9 off, 3e-8 1e5 from the origin), a bar across a torus
 a hair (1e-11, 1e-13) past tangent to its top or bottom (all six booleans 0.16 of 16.1 off, a
 second reading's finding; 1.6 of 471, 1.9 of 270), one tangent to both 1e5 from the origin (220 of
 2,553), and one of radius 2 across a torus (10, 3) at x 9.9, z 1, poking 1.7e-3 out of its top

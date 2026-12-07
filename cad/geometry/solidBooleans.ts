@@ -1204,19 +1204,20 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     faces: [],
   }
   const patches: Patch[] = []
+  let uneven = false
   for (const x of [0, 1] as const) {
     solids[x].faces.forEach((face, fi) => {
-      patches.push(
-        ...splitFace(
-          work,
-          solids[x],
-          x,
-          face,
-          edgePieces[x],
-          [...cuts[x][fi]],
-          tolerance
-        )
+      const split = splitFace(
+        work,
+        solids[x],
+        x,
+        face,
+        edgePieces[x],
+        [...cuts[x][fi]],
+        tolerance
       )
+      patches.push(...split)
+      if (!cutEvenly(work, split, cuts[x][fi])) uneven = true
     })
   }
 
@@ -1250,7 +1251,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     tolerance
   )
   if (
-    (touched || apexTouched(a, b, tolerance)) &&
+    (touched || uneven || apexTouched(a, b, tolerance)) &&
     brepOpening(made) > MAX_OPENING
   ) {
     throw new SolidBooleanError("failed")
@@ -1258,7 +1259,41 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   return made
 }
 
-/** How open, as {@link brepOpening} says, a result whose meeting runs through a cone's apex or where its surfaces touch may be measured. */
+/**
+ * Whether a face's patches use each piece it was cut along once either way
+ * round, as two regions either side of it do. WHY: where the meeting's
+ * pieces run a hair apart beside a touch, two paths between the same
+ * vertices (a bar 4e-9 past tangent inside a ball at x1,000, within 0.009
+ * of each other), one was used by no patch and others once, and the region
+ * above lost its loop round the bar: bounded by the cap's circle alone, the
+ * whole side again, the bar less the ball came closed at twice its volume,
+ * open by 0.27 of it. Such a result is measured once more and refused
+ * unless it closes; one that lies on another uses a piece unevenly and
+ * closes (a second reading's count: 41 in the suites, open by 6e-14).
+ */
+function cutEvenly(
+  work: Brep,
+  patches: readonly Patch[],
+  cuts: ReadonlySet<number>
+): boolean {
+  const ahead = new Map<number, number>()
+  const back = new Map<number, number>()
+  for (const patch of patches) {
+    for (const loop of patch.loops) {
+      for (const { piece, reversed } of loop) {
+        const count = reversed ? back : ahead
+        count.set(piece, (count.get(piece) ?? 0) + 1)
+      }
+    }
+  }
+  for (const piece of cuts) {
+    if (work.edges[piece].curve.kind === "point") continue
+    if (ahead.get(piece) !== 1 || back.get(piece) !== 1) return false
+  }
+  return true
+}
+
+/** How open, as {@link brepOpening} says, a result whose meeting runs through a cone's apex or where its surfaces touch, or whose faces use a piece unevenly, may be measured. */
 const MAX_OPENING = 3e-9
 
 /** How near to parallel, as the sine of their angle, two surfaces' normals are where a meeting is cut at a touch. */

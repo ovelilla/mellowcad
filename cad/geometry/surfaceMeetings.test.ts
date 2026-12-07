@@ -1019,6 +1019,32 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("refuses a bar a hair past tangent inside a ball at x1,000 less the ball, which came closed at twice its volume (the 7d-13's)", () => {
+    // WHY: their meeting, a loop round the bar above the ball's middle and
+    // one below it, leaves two paths a hair apart between the same
+    // vertices beside the touch, where the bar pokes 4e-9 out; split along
+    // them, the bar's side came as two faces, one bounded by its top's
+    // circle alone, the whole side again: closed, open by 0.27 of its
+    // volume and twice what it should be. A face whose patches use a piece
+    // unevenly is measured once more, refused unless it closes (the 7d-13's
+    // second reading's find, its bar running 1,000 past the ball).
+    const [rb, q, psi] = [
+      4869.21984795481, 1600.7246955018577, 3.093273579786421,
+    ]
+    const d = rb - q + 3.996660441252468e-9
+    const ball = sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, rb)
+    const bar = roundBrep(
+      { x: d * Math.cos(psi), y: d * Math.sin(psi), z: -rb - 1000 },
+      Z,
+      X,
+      q,
+      q,
+      2 * rb + 2000,
+      1
+    )
+    expect(() => brepBoolean("subtract", bar, ball)).toThrow(SolidBooleanError)
+  })
+
   it("measures a bar a hair inside a ball about the node where they touch, either first, exact (the 7d-13's)", () => {
     // WHY: within the tolerance round the touch each face ends on the
     // meeting as its own surface reads it, and the result is open there by

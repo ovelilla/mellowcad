@@ -1282,6 +1282,32 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      tramo tangente llega hoy a esa guarda. Halló, igual antes y después, **sin arreglar**: un toro
      (10, 3) con una barra de radio 2 en x 9,9, z 1, que asoma 1,7e-3 por arriba, la intersección
      4,1e-3 fuera, cerrada y sin aviso.
+     **Después, el mismo día**, del punto 3: la barra dentro de una bola a ×1.000 cuya diferencia
+     salía cerrada al doble de volumen. La barra pasaba 1.000 más allá de la bola por cada lado
+     (no 1), y así sale igual en HEAD, con cualquier eje de la bola: la barra menos la bola, abierta
+     0,27 de su volumen; las otras cinco, rehusadas. El encuentro son dos lazos, sobre la mitad de
+     la bola y bajo ella, que junto al toque (la barra asoma 4e-9) dejan dos caminos a 0,009 entre
+     los mismos vértices; al partir el lado de la barra, una pieza no la usa ninguna región y otras
+     una sola vez, y la región de arriba pierde su lazo: acotada solo por el círculo de su tapa, es
+     otra vez el lado entero. Ahora una cara cuyas regiones no usan cada pieza del corte una vez en
+     cada sentido (`cutEvenly`) hace medir el resultado otra vez, y se rehúsa si no cierra, como
+     junto a un toque. La primera versión marcaba todo lazo cerrado que pasara por un toque; su
+     segunda lectura la halló cara (+36 % en las barras dentro de una bola, donde salta en un
+     tercio) y propuso esta, que apunta al defecto: en su recuento marca 41 resultados de las
+     suites, que cierran (6e-14), y ninguno de sus barridos (4.650 booleanas). En el mío, las
+     1.680 idénticas y el mismo tiempo. **Sin arreglar**: montar bien esas regiones (los dos
+     caminos tomados por uno).
+
+     Del punto 2, los ocho anillos de SWEEP en el interior del giro, diagnosticado sin arreglar.
+     El error no nace solo en las uniones: en los tres casos dados, el primer tramo recto (el tubo
+     menos la herramienta de la parábola) sale fuera y abierto en lo mismo (3,1e-10 a 1,8e-9),
+     mientras el último, su gemelo simétrico en ELL, sale exacto (3e-13); en LEFT la pieza del arco
+     sale además −2,5e-9. Cara a cara contra su gemelo, el lado del tubo y la cara de recorte
+     difieren cada una 1e-10 a 6e-10. Descartado: los nodos de la arista de recorte están sobre las
+     dos superficies a 1e-14, ninguno tomado de la spline; el lazo cierra en su vértice; partir cada
+     grupo de la regla en cuatro no mueve nada. Las uniones suman lo suyo: las dos caras de recorte
+     pegadas difieren 2e-10 a 4e-10 y las dos mitades del toro fundidas pierden 3e-10 a 1,9e-9. El
+     reflejado de 5,6e-8, sin mirar.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
