@@ -1115,6 +1115,43 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar tangent to a torus's top and bottom 1e5 from the origin, the bar first, within its rounding there (the 7d-13's)", () => {
+    // WHY: the meeting's cuts beside its touches lie only within a few of
+    // their last bits of a knot there, 1.6e-11 off, and its stretches kept
+    // a span of one point at the touch, its derivative nought: the walk
+    // round the bar's side read no way out of the touch and joined three
+    // of its patches, the torus's lost (the intersection 220 of 2,553 off,
+    // closed; the union refused). Here the tolerance is 1e-4; what the
+    // torus first gave there, 5e-9, is that rounding's.
+    const [R, r, cx, L] = [
+      12.95194906881079, 6.878458494240086, 10.74710914469131,
+      9.344739173460429,
+    ]
+    const o = { x: 0.83e5, y: -0.61e5, z: 0.37e5 }
+    const far = (s: Brep) =>
+      brepMapped(
+        s,
+        (p) => ({ x: p.x + o.x, y: p.y + o.y, z: p.z + o.z }),
+        (d) => d,
+        false
+      )
+    const torus = far(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+    const bar = far(roundBrep({ x: cx, y: -L, z: 0 }, Y, X, r, r, 2 * L, 1))
+    const shared = torusBarShared(R, r, cx, 0, r, L)
+    for (const op of ["union", "intersect", "subtract"] as const) {
+      const made = brepBoolean(op, bar, torus)!
+      const want =
+        op === "union"
+          ? brepVolume(bar) + brepVolume(torus) - shared
+          : op === "intersect"
+            ? shared
+            : brepVolume(bar) - shared
+      const v = brepVolume(made)
+      expect(Math.abs(v - want)).toBeLessThan(1e-8)
+      expect(brepOpening(made) * v).toBeLessThan(3e-8)
+    }
+  })
+
   it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
     // WHY: where the surfaces touch exactly, their gap nought, no neck was
     // measured on the spline from the ends of the edges there, and each

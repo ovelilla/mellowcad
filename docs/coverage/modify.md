@@ -1556,8 +1556,10 @@ beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, a
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
 about one (a bar across a torus a hair, 1e-12, from tangent to both its top and bottom: up to
-1.4e-9 off, 3e-8 1e5 from the origin), one tangent to both 1e5
-from the origin (220 of 2,553), one 6.0e-10 to 6.2e-10 past tangent under a torus (10.3, 3.7, the
+1.4e-9 off, 3e-8 1e5 from the origin), one 2e-11 short of tangent at a
+torus's top (8.26, 5.61, the bar of 3.87 at x 6.24) mirrored (its union and difference 1.08e-6
+off, open by 1e-9 of their volumes, where they were refused before the 7d-13; exact as drawn and
+turned), one 6.0e-10 to 6.2e-10 past tangent under a torus (10.3, 3.7, the
 bar of 2.1 at x 7.98: a union, a difference or an intersection 4.8e-9 to 7e-8 off, open by 1.4e-9
 of its volume, where they were refused before the 7d-13 cut its meeting there; others in that
 window off before: a second reading's finding), one of 0.93 across a torus (10.09, 5.66) at x

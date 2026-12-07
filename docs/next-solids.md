@@ -1348,6 +1348,40 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      ventana y, a ×0,01 y sin el primer cambio, un toro y una barra 5e-11 dentro de la tangencia
      cuya unión daba la barra sola (dos nodos de un toque, que el primer cambio funde: rehusadas
      ahora, su prueba); un 5–15 % más de CPU en las suites.
+     **Después, el mismo día**, del punto 1: la barra tangente arriba y abajo a 1e5 del origen, la
+     barra primero (220 fuera de 2.553). Los cortes del encuentro junto a sus toques caen allí a unos
+     pocos bits de un nudo (1,6e-11), y `splineStretch` solo los llevaba al nudo dentro de 1e-12 del
+     parámetro: el tramo dejado entre ambos era un punto, la derivada en el toque nula, el paseo por
+     el lado de la barra no veía salida del toque y juntaba tres parches en uno, perdiendo los del
+     toro. Ahora el ajuste cuenta también el redondeo de las coordenadas (`roundingStep`, 1e-14 de su
+     tamaño a la velocidad media de la spline). Las seis, al redondeo de allí (≤ 5,7e-9, lo que ya
+     daba el toro primero).
+     Los tres cambios juntos, en un barrido de 45 toros con una barra tangente por arriba, por abajo
+     o por ambos, a ±1e-15–1e-8 (270 operaciones por colocación; la referencia `torusBarShared`
+     cortando también en −x: sin ello, un toro casi de cuerno con la barra cruzando su eje daba
+     1,35e-8 «fuera» que eran de la referencia): fuera de 5e-10 en el origen 14 → 2 (el peor 6,1 →
+     6,9e-10), girado 16 → 2, reflejado 17 → 2, ×0,01 36 → 26 (relativo; el peor 1,4e-2 → 1,2e-9),
+     a 1e4 44 → 32 (6,1 → 1,9e-8), ×1.000 8 → 2 (1e-3 → 1e-11 relativo); a 1e5 77 → 93 (87,7 →
+     2,1e-7), por 29 rehusadas antes que ahora salen al redondeo de allí (tolerancia 1e-4). En el
+     origen, nada peor. La bola con la barra (40 por colocación): 36 mejor, nada peor, +2 % de
+     tiempo. 50 anillos de SWEEP en el interior del giro, idénticos al bit (y 100 más con versiones previas del cambio). Los toros, un 45 % más
+     de tiempo en las operaciones hechas antes y después (la medida de más donde dos curvas se
+     cruzan en un toque). **Sin arreglar**, igual antes y después: los anillos del punto 2 (en estos
+     50, 2 fuera, el peor 1,1e-9) y la barra tangente arriba y abajo en el origen (punto 4).
+     Su segunda lectura (2.640 booleanas: toros y barras en ocho colocaciones, 32 desplazamientos de
+     3e4 a 1e6, extrusiones de splines que comparten tramo o se cruzan, lofts con cajas y cilindros,
+     prismas de círculo racional): nada peor, 128 de rehusadas a exactas y 20 de fuera a exactas lejos
+     del origen, nada distinto en el origen ni a ×0,01, el mismo tiempo; halló el margen justo (cortes
+     llevados al nudo hasta 0,93 del paso, seis a 1,1 sin llevar), y el paso pasa de 1e-15 a 1e-14 (unos 45–90 bits; idéntico en 1.860 booleanas más). Igual antes y después, **sin
+     arreglar**: una barra 1e-11 sobre la cima de un toro (12,7, 6,82; q 3,25) 1,29e-4 fuera a 1e5 y a
+     ×0,01, exacta en el origen; la cintura de un loft cortada por el lado de una caja, su identidad
+     4,5e-8 fuera; lofts a 1e5 cuya unión depende del orden en 2,4e-6.
+     En otra semilla (45 toros más, con los tres cambios), **nuevo y sin arreglar**: reflejado, la
+     barra 2e-11 bajo la cima de un toro (8,26, 5,61; q 3,87, x 6,24), la unión y la diferencia
+     1,08e-6 fuera, abiertas 1e-9 de su volumen, donde HEAD las rehusaba (sin reflejar o girado,
+     exactas); como la ventana de 6e-10, su apertura no se distingue de la de resultados sanos
+     (1,07e-9 la bola de dos barras tangentes), así que `MAX_OPENING` no basta: falta medir de otro
+     modo cuándo un nodo hallado por `nearestPasses` deja las caras abiertas.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

@@ -248,15 +248,48 @@ function stretchCurve(curve: BrepCurve, a: number, b: number): BrepCurve {
  * its derivative there nonsense, and the walk round a face left that way.
  */
 function splineStretch(c: BSplineCurve, a: number, b: number): BSplineCurve {
+  const near = roundingStep(c)
   const snap = (x: number) => {
     for (const k of bsplineBreakpoints(c)) {
-      if (Math.abs(x - k) <= 1e-12 * Math.max(1, Math.abs(k))) return k
+      if (Math.abs(x - k) <= Math.max(1e-12 * Math.max(1, Math.abs(k)), near))
+        return k
     }
     return x
   }
   const [x, y] = [snap(a), snap(b)]
   // A stretch narrower than that, both ends on one knot, is cut as it is.
   return x === y ? bsplineSegment(c, a, b) : bsplineSegment(c, x, y)
+}
+
+/**
+ * Below this share of its coordinates' size a step along a curve is their
+ * rounding, some 45 to 90 of their last bits. WHY not 1e-15: snapped cuts
+ * lay up to 0.93 of that step from their knots, others 1.1 of it unsnapped
+ * (its second reading); far under the tolerance still (1e-9 at 1e5 from the
+ * origin, where it is 1e-4).
+ */
+const STRETCH_ROUNDING = 1e-14
+
+/**
+ * The step of a spline's parameter its points move by about
+ * {@link STRETCH_ROUNDING} of their coordinates' size, at its mean speed.
+ * WHY: a cut found on a meeting 1e5 from the origin lies only within a few
+ * of its last bits of a knot, 1.6e-11 off where 1e-12 of the parameter was
+ * snapped: the span left between was one point, the derivative at the
+ * stretch's end nought, and the walk round a bar tangent to a torus top
+ * and bottom, reading no way out of the touch, joined three patches into
+ * one (220 of 2,553 off, closed).
+ */
+function roundingStep(c: BSplineCurve): number {
+  const { start, end } = bsplineDomain(c)
+  let size = 0
+  let run = 0
+  c.controlPoints.forEach((p, i) => {
+    size = Math.max(size, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z))
+    if (i > 0) run += length3(sub3(p, c.controlPoints[i - 1]))
+  })
+  const speed = run / (end - start)
+  return speed > 0 ? (STRETCH_ROUNDING * size) / speed : 0
 }
 
 /** A closed spline run from `t` round to `t` again: the same curve, its first point moved. */
