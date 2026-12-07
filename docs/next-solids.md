@@ -1322,6 +1322,32 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      arreglar**: toros con una barra a ×0,01 de 1e-10 a 1e-9 fuera en relativo, aceptados porque
      `brepOpening` mide la apertura sobre max(1, volumen), absoluta por debajo de 1; y una bola en el
      ápice de un cono 1e-8 fuera de su sitio, 2,8e-9 fuera.
+     **Después, el mismo día**, del punto 1: el toro con una barra a un pelo de la tangencia, fuera
+     sin aviso. La marcha atraviesa recta cada toque (pasos de 0,07 frente a ramas a 1e-5) y el lazo
+     se cruza a sí mismo allí; `withNodes` buscaba dónde pasan más cerca dos tramos moviendo un
+     parámetro cada vez, un intento por paso, y en el valle diagonal de dos tramos que se cruzan se
+     quedaba a 7,5e-4 donde se cruzan a 7e-8: sin nodo, el lazo sin cortar acotaba cada cara como si
+     diera la vuelta (en el lado de la barra, 7,5 rad de `u` donde son 5,05), y las dos caras, mal
+     por igual, cerraban: las seis 0,16 fuera. Ahora se remata con Gauss–Newton (`nearestPasses`).
+     Al hallarse nodos que antes no, salió un hueco que antes tapaba el rehúse: un toque donde se
+     cruzan dos curvas del encuentro, cada una cortada allí una vez, no hacía medir otra vez el
+     resultado (la barra 3,5e-10 pasada bajo un toro: abiertas hasta 1,7e-3, 9e-5 fuera); ahora un
+     corte interior en un toque lo hace (no los extremos de un lazo cerrado en su propio nodo, como
+     antes: eso doblaba el tiempo de las bolas). Bajar `MAX_OPENING` de 3e-9 a 1e-9, probado y
+     retirado, rehusaba resultados sanos de 1,07e-9 a 2,2e-9 (la bola de dos barras tangentes, el
+     triángulo inclinado de SWEEP; lo vio su segunda lectura). Los casos dados de 0,16, 1,6 y 4,1e-3
+     (la barra que asoma 1,7e-3), exactos (≤ 1,8e-12) y cerrados; el de 1,85 de 270 no lo
+     reproduzco: exacto en HEAD y después con esos parámetros. **Queda, nuevo**: en una ventana
+     estrecha (la barra 6,0e-10–6,2e-10 pasada bajo un toro de 10,3 y 3,7, cx 7,98), una unión, una
+     diferencia o una intersección de 4,8e-9 a 7e-8 fuera, abierta 1,4e-9 de su volumen, que HEAD
+     rehusaba; en esa misma ventana HEAD daba otras fuera (1,8e-4 a 6e-10 justo), y fuera de ella
+     (80 valores de 2e-10 a 1,5e-9) nada. Su segunda lectura (P1 sin el primer cambio de hoy, 1.400
+     casos: toros y barras arriba, abajo, de lado y cruzando el eje, bolas y barras, cilindros
+     cruzados, bolas y conos; ×0,01, ×1.000, 1e4 y 1e5, girados y reflejados): en el origen 256 de
+     rehusadas a exactas y 56 de fuera a exactas, 192 más en torno a los casos dados; halló esa
+     ventana y, a ×0,01 y sin el primer cambio, un toro y una barra 5e-11 dentro de la tangencia
+     cuya unión daba la barra sola (dos nodos de un toque, que el primer cambio funde: rehusadas
+     ahora, su prueba); un 5–15 % más de CPU en las suites.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

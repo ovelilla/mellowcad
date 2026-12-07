@@ -1034,6 +1034,24 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
           const hit = traceNearest(trace, q)
           if (hit.distance <= tolerance) at.push(hit.t)
         }
+        // A cut inside the curve where the surfaces touch is a node too: a
+        // touch where two of the meeting's curves cross, each passing it
+        // once. WHY: a bar 3.5e-10 past tangent under a torus, its two
+        // curves crossing there, no end of either at the touch: the results
+        // came open by up to 1.7e-3 and 9e-5 off, measured no more. A closed
+        // loop through its own node has it at its ends, as before.
+        if (
+          at.some(
+            (t) =>
+              length3(sub3(trace.point(t), trace.point(trace.t0))) >
+                tolerance &&
+              length3(sub3(trace.point(t), trace.point(trace.t1))) >
+                tolerance &&
+              touchesAt(f.surface, g.surface, trace.point(t))
+          )
+        ) {
+          touched = true
+        }
         const closed = isClosedCurve(curve)
         let stretches: [number, number][]
         if (closed) {

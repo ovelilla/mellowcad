@@ -990,6 +990,131 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it.each([
+    [
+      6.620616193860769,
+      1.457221508026123,
+      0.7522785685889629,
+      1.457221508026123 - 0.7522785685889629 + 1e-11,
+      6.294582085373369,
+      9.757299181073904,
+    ],
+    [
+      9.183927550911903, 4.379821312831782, 2.803835510652453,
+      -1.5759858021792743, 8.500639906841027, 14.946077459635456,
+    ],
+    [10, 3, 2, 1, 9.9, 14],
+  ])(
+    "cuts a torus's meeting with a bar where it crosses itself at a touch, every boolean either first exact and closed (the 7d-13's: R %s, r %s, q %s, z %s, x %s, L %s)",
+    (R, r, q, cz, cx, L) => {
+      // WHY: marched straight through each touch, a hair from tangent, the
+      // loop crosses itself there; the search for where two of its spans
+      // pass nearest moved one parameter at a time and stalled in the
+      // valley between spans that cross, 7.5e-4 apart where they crossed
+      // 7e-8 apart: no node, and the loop, uncut, bounded each face as if
+      // wound round it. The first, 1e-11 past tangent at the top: all six
+      // 0.16 of 16 off, closed; the second, 5e-14 short of tangent at the bottom, the
+      // bar first, 1.6 of 471; the third, a bar poking 1.7e-3 out of the
+      // top, 4.1e-3 off.
+      const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+      const bar = roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+      const shared = torusBarShared(R, r, cx, cz, q, L)
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          const made = brepBoolean(op, a, b)!
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared
+              : op === "intersect"
+                ? shared
+                : brepVolume(a) - shared
+          const v = brepVolume(made)
+          expect(Math.abs(v - want)).toBeLessThan(5e-10)
+          expect(brepOpening(made) * v).toBeLessThan(5e-10)
+        }
+      }
+    }
+  )
+
+  it("refuses a bar 3.5e-10 past tangent under a torus open where two of their meeting's curves cross at the touch (the 7d-13's)", () => {
+    // WHY: the torus's meeting with the bar's side is two curves crossing
+    // at the touch, each cut there once, no end of either: the result was
+    // not measured again, and the union, the intersection and the
+    // difference came open by up to 1.7e-3, the intersection 9e-5 off.
+    // Exact or refused.
+    const cz = -(3.6902713436633348 - 2.119217874971021) - 3.5e-10
+    const [R, r, q, cx, L] = [
+      10.31577278370969, 3.6902713436633348, 2.119217874971021,
+      7.983362307232718, 8.261166438967809,
+    ]
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+    const bar = roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        let made: Brep
+        try {
+          made = brepBoolean(op, a, b)!
+        } catch (e) {
+          expect(e).toBeInstanceOf(SolidBooleanError)
+          continue
+        }
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(made)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(made) * v).toBeLessThan(5e-10)
+      }
+    }
+  })
+
+  it("refuses a torus and a bar 5e-11 short of tangent at its top built at a hundredth of the size, never one of them whole (the 7d-13's second reading)", () => {
+    // WHY: there the tolerance is a ten-thousandth of their size, and the
+    // pairs of passes found beside each touch were two nodes Newton took to
+    // one point: before they were merged, the meeting cut at both, nothing
+    // was cut, and the union came the bar alone, the intersection the whole
+    // torus, closed.
+    const [R, r, q, cx, L] = [
+      0.06620616193860769, 0.01457221508026123, 0.007522785685889629,
+      0.06294582085373369, 0.09757299181073904,
+    ]
+    const cz = r - q - 5e-11
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+    const bar = roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        let made: Brep
+        try {
+          made = brepBoolean(op, a, b)!
+        } catch (e) {
+          expect(e).toBeInstanceOf(SolidBooleanError)
+          continue
+        }
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        expect(Math.abs(brepVolume(made) / want - 1)).toBeLessThan(1e-10)
+      }
+    }
+  })
+
   it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
     // WHY: where the surfaces touch exactly, their gap nought, no neck was
     // measured on the spline from the ends of the edges there, and each

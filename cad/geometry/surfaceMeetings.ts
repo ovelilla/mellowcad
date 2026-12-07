@@ -1638,6 +1638,7 @@ function withNodes(
           if (gap < best.gap) best = { s, r, gap }
         }
       }
+      best = nearestPasses(tx, i, ty, j, best)
       if (best.gap > 100 * tolerance) continue
       const c = scale3(
         add3(span(tx, i, best.s).point, span(ty, j, best.r).point),
@@ -1854,6 +1855,58 @@ function cutAtSelfCrossings(
         ? { ...t, closed: true }
         : t
     )
+}
+
+/** Gauss–Newton steps that close in on where two spans pass nearest. */
+const PASS_STEPS = 12
+
+/**
+ * Where span `i` of `tx` and span `j` of `ty` pass nearest, from `from`
+ * (their parameters and gap): Gauss–Newton on the two cubics, each span
+ * kept to [0, 1]. WHY: the halving search moves one parameter at a time,
+ * once a step, and two spans that cross at an angle lie nearest along a
+ * diagonal valley of the gap it zigzags in: a torus with a bar 1e-11 past
+ * tangent at its top, its meeting marched straight through each touch,
+ * stalled 7.5e-4 apart where the spans crossed 7e-8 apart, no node was
+ * put, and the loop crossing itself at both touches bounded each face as
+ * if wound round it: all six booleans 0.16 of 16 off, closed.
+ */
+function nearestPasses(
+  tx: Track,
+  i: number,
+  ty: Track,
+  j: number,
+  from: { s: number; r: number; gap: number }
+): { s: number; r: number; gap: number } {
+  const at = (t: Track, k: number, s: number) =>
+    spanAt(t.points[k], t.tangents[k], t.points[k + 1], t.tangents[k + 1], s)
+      .point
+  const rate = (t: Track, k: number, s: number) => {
+    const lo = Math.max(0, s - 1e-6)
+    const hi = Math.min(1, s + 1e-6)
+    return scale3(sub3(at(t, k, hi), at(t, k, lo)), 1 / (hi - lo))
+  }
+  const clamp = (x: number) => Math.min(1, Math.max(0, x))
+  let best = from
+  for (let step = 0; step < PASS_STEPS; step++) {
+    const a = rate(tx, i, best.s)
+    const b = rate(ty, j, best.r)
+    const e = sub3(at(ty, j, best.r), at(tx, i, best.s))
+    const aa = dot3(a, a)
+    const bb = dot3(b, b)
+    const ab = dot3(a, b)
+    const det = aa * bb - ab * ab
+    // Spans along each other: no one nearest pair to close in on.
+    if (!(det > 1e-12 * aa * bb)) break
+    const ae = dot3(a, e)
+    const be = dot3(b, e)
+    const s = clamp(best.s + (ae * bb - ab * be) / det)
+    const r = clamp(best.r + (ab * ae - aa * be) / det)
+    const gap = length3(sub3(at(tx, i, s), at(ty, j, r)))
+    if (!(gap < best.gap)) break
+    best = { s, r, gap }
+  }
+  return best
 }
 
 /** The least distance between two segments, by sampling: enough to tell which spans to look at. */

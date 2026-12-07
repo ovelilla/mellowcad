@@ -1539,10 +1539,15 @@ ball and a bar so (of 200 each, gaps from 1e-15 and up to 1,000 from the origin,
 244 and 225 of 400 made, within 1e-9, the rest refused; a solid open by a pinhole where its faces
 touch is measured about that vertex, as at a cone's apex, and five of 1,200 that came 5e-10 to
 8.2e-10 off about another are exact: a result
-whose meeting is cut where its surfaces touch, or one of whose faces uses a piece it was cut along
-other than once either way round, is measured once more and refused unless its faces close: a bar
-3,200 wide a hair past tangent inside a ball of 9,700, the bar less the ball, which came closed at
-twice its volume); off without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
+whose meeting is cut where its surfaces touch, at an end of one of its curves or where two of them
+cross, or one of whose faces uses a piece it was cut along other than once either way round, is
+measured once more and refused unless its faces close: a bar 3,200 wide a hair past tangent inside
+a ball of 9,700, the bar less the ball, which came closed at twice its volume); about 30 % of the
+booleans of a bar across a torus a hair (1e-15 to 1e-8) from tangent to its top, its bottom or
+both (78 of 270 at the origin, either way round; the rest within 7e-10 there, within 1.2e-9 of
+their volumes at ×0.01, 1.9e-8 1e4 from the origin and 2.1e-7 at 1e5, where the tolerance is
+1e-4), its meeting marched straight through each touch and cut where it crosses itself there; off
+without a word, as before the 7d-11 (sweeps' and second readings' findings): a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
@@ -1551,11 +1556,13 @@ beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, a
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
 about one (a bar across a torus a hair, 1e-12, from tangent to both its top and bottom: up to
-1.4e-9 off, 3e-8 1e5 from the origin), a bar across a torus
-a hair (1e-11, 1e-13) past tangent to its top or bottom (all six booleans 0.16 of 16.1 off, a
-second reading's finding; 1.6 of 471, 1.9 of 270), one tangent to both 1e5 from the origin (220 of
-2,553), and one of radius 2 across a torus (10, 3) at x 9.9, z 1, poking 1.7e-3 out of its top
-(their intersection 4.1e-3 off, closed: a second reading's finding), two extruded splines nudged apart by less than a
+1.4e-9 off, 3e-8 1e5 from the origin), one tangent to both 1e5
+from the origin (220 of 2,553), one 6.0e-10 to 6.2e-10 past tangent under a torus (10.3, 3.7, the
+bar of 2.1 at x 7.98: a union, a difference or an intersection 4.8e-9 to 7e-8 off, open by 1.4e-9
+of its volume, where they were refused before the 7d-13 cut its meeting there; others in that
+window off before: a second reading's finding), one of 0.93 across a torus (10.09, 5.66) at x
+9.88, z 6.58, 1e4 from the origin (all six lose what they share, 9.7e-4; refused at the origin: a
+second reading's finding), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a
