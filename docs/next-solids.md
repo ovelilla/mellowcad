@@ -1479,6 +1479,37 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      que comparten, y a ×0,01 hacía fuera (3,4e-9 de su tamaño, 3e-4 de lo que comparten) 9
      operaciones que HEAD rehusaba (su segunda lectura). Falta decidir el cuello sin depender de la
      longitud de los tramos con que la marcha lo cruzó.
+     **Después, el mismo día**, de los puntos 4 y 3: la barra tangente arriba y abajo, y los anillos
+     de SWEEP en el interior del giro, la misma causa. Cara a cara (½∑w·p×d de las dos caras de cada
+     arista y, por cara, Green frente a Stokes sobre sus propios nodos), el ejemplo reflejado de 1,1e-9
+     tenía aristas que cancelaban 1e-11–4e-11 donde las de nodo a nodo cancelan 1e-12, y Green−Stokes
+     de 6,4e-10 en la cara del toro: las de las aristas que acaban en el vértice de una costura. El
+     primer punto de un lazo cerrado es la semilla de la marcha, que `ontoBothWith` deja a una
+     milésima de la tolerancia de las superficies (los demás, por Newton, a su redondeo), y es la
+     costura de su spline, que la booleana corta en un vértice en cuanto corta el lazo en otro sitio;
+     cada cara mide el extremo de sus aristas en un punto del encuentro, en el plano de su propio
+     grupo, y con la costura fuera del encuentro (aquí 2,2e-10; tal como se dibuja, 1e-15) los dos
+     extremos allí eran dos puntos y las caras no cerraban. Ahora se asienta ese punto sobre las dos
+     superficies por Newton, si no queda más lejos (no en un nodo, que ya lo está, ni en un polo o
+     un ápice, donde `atPoles` cerró el lazo: asentarlo allí movía rehúses de la bola en el ápice en
+     los dos sentidos). Probado también arrancar el lazo en un nodo: arregla el ejemplo pero solo
+     donde hay nodos, y en el barrido salía peor. Compartir los nodos de una arista entre sus dos
+     caras, probado: sin efecto. El ejemplo, 3e-11; los ocho anillos del brief, ≤ 2e-11 y cerrados.
+     En un barrido de 2.291 operaciones por modo (la barra arriba, abajo, por ambos lados y tangente
+     por fuera, la bola y la barra, la bola en el ápice, los cilindros cruzados; siete colocaciones;
+     anillos en el origen, a 1e4 y 1e5): fuera → exacto 67 de la barra por ambos lados (29 a ×0,01) y
+     7 anillos, exacto → fuera 2 a 1e5 (de 3,4e-10 a 6,3e-10, su redondeo), ningún rehúse distinto,
+     −4 % de tiempo; 150 anillos al azar en el origen, 14 fuera (hasta 1,7e-9) y 28 abiertos en HEAD,
+     ahora los 150 exactos y cerrados. Su segunda lectura (1.564 pares y 28 barridos: la barra arriba
+     y abajo, la barra dentro de la bola, cilindros cruzados, la bola en el ápice, varillas por los
+     polos de una bola, los anillos, lofts cortados; siete colocaciones): fuera → exacto 246, ninguno
+     al revés, ningún rehúse distinto, el mismo tiempo; asentar la semilla antes de marchar, la
+     alternativa, cambiaría todas las marchas. **Sin arreglar** del punto 4: con las tapas de la barra
+     cortando el toro (14,58, 7,50; la barra en x 9,18), hasta 3,8e-9 fuera, todos los vértices sobre
+     el encuentro (≤ 5e-14): la cara del toro acotada por cuatro aristas de toque a toque no cuadra
+     Green con Stokes (3,1e-10); `TOUCH_SPLINE` a 1e-2 lo deja exacto (a 3e-2 vuelve a fallar, el
+     ajuste de la spline), pero en un barrido de 2.966 operaciones solo mueve 4, sin empeorar nada:
+     no tomado. Y a 1e4 y 1e5 de la misma familia, hasta 2,8e-8 y 6,3e-7.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

@@ -1240,6 +1240,47 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar tangent to a mirrored torus's top and bottom, either first, exact and closed, its meeting's seams settled (the 7d-13's)", () => {
+    // WHY: the first point of each closed loop, the march's seed, is left
+    // within a thousandth of the tolerance of both surfaces, and it is the
+    // curve's seam, a vertex once the loop is cut at its touches: 2.2e-10 off
+    // the meeting here, the two faces' edges ending there each on its own
+    // point of the meeting, and the union the torus first came 1.1e-9 off,
+    // open by 2.6e-9 (exact as drawn and turned, whose seams fell on it).
+    const [R, r, cx, L] = [
+      7.657295216340572, 2.571703434277916, 4.657687287366581,
+      14.439772153187059,
+    ]
+    const q = 2.571703434277918
+    const mirror = (s: Brep) =>
+      brepMapped(
+        s,
+        (p) => ({ x: -p.x, y: p.y, z: p.z }),
+        (d) => ({ x: -d.x, y: d.y, z: d.z }),
+        true
+      )
+    const torus = mirror(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+    const bar = mirror(roundBrep({ x: cx, y: -L, z: 0 }, Y, X, q, q, 2 * L, 1))
+    const shared = torusBarShared(R, r, cx, 0, q, L)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const made = brepBoolean(op, a, b)!
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(made)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(made) * v).toBeLessThan(5e-10)
+      }
+    }
+  })
+
   it("combines a bar tangent to a torus's top and bottom 1e5 from the origin, the bar first, within its rounding there (the 7d-13's)", () => {
     // WHY: the meeting's cuts beside its touches lie only within a few of
     // their last bits of a knot there, 1.6e-11 off, and its stretches kept

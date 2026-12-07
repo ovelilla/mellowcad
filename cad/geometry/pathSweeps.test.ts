@@ -8,7 +8,13 @@ import { Vec3 } from "./Vec3"
 import { Axes3, arbitraryAxis } from "./ocs"
 import { PlanarCurve } from "./planarCurves"
 import { PlanarProfile } from "./sweeps"
-import { boxBrep, brepIsClosed, brepMapped, brepVolume } from "./solids"
+import {
+  boxBrep,
+  brepIsClosed,
+  brepMapped,
+  brepOpening,
+  brepVolume,
+} from "./solids"
 import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import {
   PathPiece,
@@ -953,6 +959,48 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       expect(Math.abs(brepVolume(brep) - exact)).toBeLessThan(
         far ? 1e-10 * exact : 5e-10
       )
+    }
+  )
+
+  // WHY one test per case: each sweeps and unites four pieces, 3–5 s alone.
+  it.each([
+    [2.1627, 0.794, 1.2664],
+    [4.5019, 0.4949, -2.6911],
+    [3.9837, 0.822, 1.5239],
+  ] as const)(
+    "sweeps a circle on a turn's inside beside an arc exact and closed, its meetings' seams settled (the 7d-13's: c %s, share %s, h %s)",
+    (c, share, h) => {
+      // WHY: the trimming cylinder's loops are cut where their pieces meet
+      // and so at their seams, each the march's seed, left within a
+      // thousandth of the tolerance of the surfaces; the faces either side
+      // ended their edges there each on its own point of the meeting: the
+      // first straight tube less the parabola's tool came open, and the
+      // tube 5.6e-10 to 3.1e-9 off, open by up to 3.9e-9.
+      const rho = share * Math.min(c, 3)
+      const ring: PlanarProfile = {
+        axes: level,
+        elevation: 0,
+        faces: [
+          {
+            loops: [
+              [
+                {
+                  kind: "arc",
+                  center: { x: c, y: h },
+                  radius: rho,
+                  startAngle: 0,
+                  sweep: 2 * Math.PI,
+                },
+              ],
+            ],
+          },
+        ],
+      }
+      const brep = swept(ring, p(0, 0), ELL)!
+      expect(brepIsClosed(brep)).toBe(true)
+      const v = brepVolume(brep)
+      expect(Math.abs(v - roundIn(trimmedAway, c, rho))).toBeLessThan(5e-10)
+      expect(brepOpening(brep) * v).toBeLessThan(5e-10)
     }
   )
 

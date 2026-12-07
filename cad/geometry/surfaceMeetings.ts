@@ -1254,10 +1254,61 @@ export function marchedMeeting(
     if (!again) return "unsupported"
     checked.push(again)
   }
-  return checked.map((track) => ({
-    curve: hermite(track.points, track.tangents),
-    closed: track.closed,
-  }))
+  return checked.map((track) => {
+    const settled = track.closed
+      ? seamSettled(la, lb, track, nodes, poles, tolerance)
+      : track
+    return {
+      curve: hermite(settled.points, settled.tangents),
+      closed: settled.closed,
+    }
+  })
+}
+
+/**
+ * A closed track with its first point, the curve's seam, settled onto both
+ * surfaces. WHY: that point is the march's seed, which `ontoBothWith` leaves
+ * within a thousandth of the tolerance of them (the others, by Newton, to
+ * their rounding), and where the boolean cuts a closed curve anywhere it
+ * cuts it at its seam too, a vertex; each face measures an edge's ends on
+ * the meeting, in the plane across its own span's chord, and by a seam off
+ * the meeting the two edges' ends there were two points: the faces came
+ * open (a bar tangent to a torus's top and bottom, mirrored, its seam
+ * 2.2e-10 off: 1.1e-9 off, open by 2.6e-9; SWEEP's tubes on a turn's
+ * inside, up to 3.1e-9). A node is settled already, and a loop's start at
+ * a pole or an apex, where `atPoles` closed it, is that point.
+ */
+function seamSettled(
+  la: Level,
+  lb: Level,
+  track: Track,
+  nodes: ReadonlySet<Vec3>,
+  poles: readonly Vec3[],
+  tolerance: number
+): Track {
+  const { points, tangents } = track
+  const start = points[0]
+  if (nodes.has(start)) return track
+  if (poles.some((pole) => length3(sub3(pole, start)) <= tolerance)) {
+    return track
+  }
+  const along = tangents[0]
+  const found = relaxed(la, lb, start, along, dot3(along, start))
+  if (!found || length3(sub3(found.point, start)) > tolerance) return track
+  // Newton's last step, settled or not: kept only where it is no further off.
+  const off = (a: number, b: number) => Math.max(Math.abs(a), Math.abs(b))
+  if (
+    off(found.a.value, found.b.value) > off(la(start).value, lb(start).value)
+  ) {
+    return track
+  }
+  const t = tangentOf(found.a, found.b)
+  const tangent = t ? (dot3(t, along) < 0 ? scale3(t, -1) : t) : along
+  return {
+    points: [found.point, ...points.slice(1, -1), found.point],
+    tangents: [tangent, ...tangents.slice(1, -1), tangent],
+    closed: true,
+  }
 }
 
 /**

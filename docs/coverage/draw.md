@@ -2371,7 +2371,7 @@ trimmed where they cross (s120's rectangle laid from -3,0, 481.9313, and s125's 
 the corner's way, 419.8038: the area between its sides' trimmed offsets times its height; s127 and
 s128, 1 and 4 high, half and double; the circles of s122, s126, s129 and s130 the same rule, exact
 here against an integral of its own, 810.9539436, 758.6291299, 202.6688481 and 824.8970399, within
-5e-3 of ACIS's fitted surface, and 100 circles so at random all made, within 2.5e-9; a triangle's
+5e-3 of ACIS's fitted surface, and 150 circles so at random all made, within 5e-10 and closed; a triangle's
 slanted sides alike, no probe), the segment and the arc
 cut by the cylinder of the parabola where the distances from the segment's line and the arc's circle
 are equal (2.5 s for s120, 1.1 to 3.7 s for the circles and triangles, against 0.16 s on the
