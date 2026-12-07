@@ -1415,6 +1415,32 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      si `facesMayMeet` dice que no: ahora es «unresolved», que siempre se rehúsa. **Sin arreglar**, igual antes y después: la familia del punto 4 (la barra tangente
      arriba y abajo, hasta 1e-9 fuera; sus dos caras miden el tramo entre toques 2e-10 distinto,
      cada una con sus propios puntos), y el punto 2.
+     **Después, el mismo día**, del punto 2, **sin arreglar**: los toros y barras a ×0,01 de 1e-10
+     a 1e-9 relativo fuera (hasta 3,7e-7 en el barrido). Probado y retirado: leer la apertura sobre
+     el propio volumen del sólido (o una diezmilésima del cubo de la diagonal de su caja, hasta 1)
+     en vez de max(1, volumen). En mi barrido, a ×0,01, 24 toros y 6 bolas de fuera a rehusados (el
+     peor 3,7e-7 → 2,9e-9) y nada distinto en otras colocaciones; pero su segunda lectura (1.206
+     booleanas a ×1, ×0,1 y ×0,01: bolas en el ápice de un cono, toros y barras, barras cruzadas,
+     cajas y cilindros, lofts) halló que a escala pequeña la apertura la dominan poros del tamaño de
+     la tolerancia absoluta (`toleranceOf`: 1e-6 bajo 1000, 1e-4 del tamaño a ×0,01), del orden de
+     tol²·D, igual en los exactos que en los erróneos: rehusaba 14 exactos (bolas en un ápice a ×0,1
+     y ×0,01, error 1e-14, apertura de 3,7e-9 a 2,4e-7 de su volumen) por 6 erróneos y dejaba pasar
+     otros 5 (1,3e-10 a 3,1e-10); el caso dado se rehusaba por un margen de 1,33. No es la lectura
+     sino la tolerancia fija a esa escala: decisión del dueño (o la tolerancia escala hacia abajo, o
+     a ×0,01 el criterio de 1e-10 relativo queda bajo lo que el núcleo garantiza). También **sin
+     arreglar**: la barra 1e-11 sobre la cima del toro (12,7, 6,82) a 1e5 y a ×0,01, 1,29e-4 fuera
+     (a 2,6 tolerancias del borde de cada tapa, la luna de cada tapa fuera del toro se corta bien,
+     dentro de las dos caras, y se pierde después, al ordenar el parche; las dos, opuestas, se
+     cancelan en ∑n·dA; la matriz ∫(p−o)⊗n la ve, 2,2e-8 de su volumen, pero las suites llegan a
+     1,1e-8), y la barra de 0,93 sobre el toro (10,09, 5,66) a 1e4: no es una barra sobre la cima
+     sino tangente por fuera a y = 0, 1,2e-9 dentro (un cuello entre dos lentes que llegan a
+     3,6e-3 en y = ±2,08), y la intersección sale vacía; en el origen se rehúsa.
+     Del punto 3, sin trabajar: los 150 anillos regenerados con la distribución de la propiedad
+     (los dos cambios de hoy, idénticos al bit en ellos): 8 fuera de 5e-10 y 28 abiertos más de
+     5e-10, todos los de fuera por ELL (`away`), con (c, share, h) y su error: (2,1627, 0,7940,
+     1,2664) −3,13e-9; (4,5019, 0,4949, −2,6911) −1,13e-9; (3,3467, 0,5352, 2,0095) 5,7e-10;
+     (2,8853, 0,3334, 1,9808) 1,15e-9; (2,2261, 0,4440, −0,9707) 5,9e-10; (4,2979, 0,6339, −2,6994)
+     6,7e-10; (3,6752, 0,4128, 0,2677) 5,9e-10; (3,9837, 0,8220, 1,5239) −1,12e-9.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
