@@ -1510,6 +1510,36 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      Green con Stokes (3,1e-10); `TOUCH_SPLINE` a 1e-2 lo deja exacto (a 3e-2 vuelve a fallar, el
      ajuste de la spline), pero en un barrido de 2.966 operaciones solo mueve 4, sin empeorar nada:
      no tomado. Y a 1e4 y 1e5 de la misma familia, hasta 2,8e-8 y 6,3e-7.
+     **8/12/2026**, del punto 2b: la barra de 0,93 tangente por fuera al toro (10,09, 5,66) a 1e4,
+     las seis exactas (≤ 2,8e-11) y cerradas. Medido otra vez: los tramos que cruzan el cuello son de
+     0,64 y 0,51 y los dos pasos distan 5,25 y 6,61 a lo largo del lazo (no 0,39, 0,56, 5,56 y 6,30).
+     Ahora dos pasos de un lazo cerrado a menos de `NODE_LOBE` tramos no son una vuelta si sus
+     cuerdas se cruzan en el plano tangente y la curva se aleja de ellos más de dos tramos por ambos
+     lados (`crossingLoop`), salvo un lazo que arranca en un polo (`closing`; sin esa salvedad, 90
+     bolas en el ápice pasaban de exactas a rehusadas); `near` los tiene por dos pasos, y si un lóbulo
+     tiene menos de 10 tolerancias de hondo (`lobeDepth`, `LENS_DEPTH`) se rehúsa el encuentro: a
+     ×0,01, con lentes de 3,1 tolerancias (8,42, 5,64; q 0,457), cortado en el cuello, la intersección
+     salía 3e-4 de sí misma fuera donde HEAD rehusaba. En las siete suites ningún par nuevo. En mi
+     barrido (12.252 operaciones por modo: tout, la barra arriba, abajo y por ambos lados, la bola y la
+     barra, el toro con una caja y con una barra por el ecuador exterior, la bola en el ápice, los
+     cilindros cruzados, el loft con una caja y las lunas; siete colocaciones; anillos): solo tout
+     cambia, fuera → exacto 50 (45 a ×0,01), fuera → rehusado 21 (a 1e5), rehusado → exacto 9, el
+     mismo tiempo. Su segunda lectura (8.526 por modo, 21 familias): fuera → exacto 142 (la peor,
+     9,77e-2 a ×0,01), fuera → rehusado 78, rehusado → hecho 30 (28 exactos, 2 exactos abiertos
+     7,3e-10 a 1e4, su redondeo), ninguno de exacto a fuera o rehusado, el mismo tiempo. **Sin
+     arreglar**: el caso a ×0,01, de 1,1e-9 a 2,3e-9 de su tamaño (antes 9,7e-4), algunas uniones
+     abiertas hasta 2,8e-8; la lente de 33 tolerancias y la de 3,1 fallan casi igual, así que no es
+     `LENS_DEPTH` lo que lo separa: es la tolerancia a esa escala, que espera la palabra del dueño.
+     Del punto 3, **sin arreglar**, lo medido: apagando la regla de 6a1b5a7a sobre todo lo que HEAD
+     rehúsa en ese barrido, salta en unas 1.200 operaciones, de las que 1.043 se rehúsan igual más
+     adelante; de las 142 que solo ella rehúsa, 136 salen exactas (51 lunas a ×1.000, 22 tout a
+     ×1.000, tbox, ttop) y 6 fuera (tout a ×0,01, 4,6e-7, abierta 2,4e-5; un loft a 1e5, 3,3e-8),
+     más los dos casos de la ventana de su prueba. Ninguna lectura del salto los separa: ni que el
+     refinado converja (los exactos saltan casi todos hasta la ronda 11 sin converger, como la
+     ventana), ni el seno en el medio del tramo (la ventana 4e-7 a 1,4e-5; los exactos 1e-7 a 7e-4),
+     ni el salto sobre la cuerda (0,5 a 4,8 frente a 0,6 a 28) o sobre el ajuste, ni los cruces de
+     tramos junto al nodo tras refinar (la ventana 1.590 y 6.806; 88 exactos más de 100, los 6
+     fuera ninguno).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

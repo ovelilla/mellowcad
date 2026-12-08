@@ -1549,7 +1549,10 @@ their volumes at ×0.01, 1.9e-8 1e4 from the origin and 2.1e-7 at 1e5, where the
 1e-4), its meeting marched straight through each touch and cut where it crosses itself there,
 and refused where the surfaces cross there by less than the tolerance and a span from the node,
 split, would settle on the other branch of the neck between them (a bar 6e-10 past tangent under a
-torus, or 2e-11 short at its top mirrored, which came up to 1.08e-6 off); a sliver between a
+torus, or 2e-11 short at its top mirrored, which came up to 1.08e-6 off), and where it crosses
+itself at a neck between two lobes either of which lies within ten tolerances of touching (a bar
+tangent outside a torus at ×0.01, its lenses 3.1 tolerances deep, whose intersection came 3e-4 of
+itself off); a sliver between a
 meeting's curve and another curve with the same ends, parted by more than half the tolerance and
 less than ten times it, refused (a bar 1e-11 over a torus's top 1e5 from the origin or at ×0.01,
 each cap's lune outside the torus 4.2 tolerances high, which came up to 1.29e-4 off; such lunes from
@@ -1566,9 +1569,7 @@ beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, a
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
 about one (a bar across a torus a hair, 1e-12, from tangent to both its top and bottom, its caps
-cutting the torus: up to 3.8e-9 off, 2.8e-8 1e4 from the origin and 6.3e-7 at 1e5), one of 0.93 across a torus (10.09, 5.66) at x
-9.88, z 6.58, 1e4 from the origin (all six lose what they share, 9.7e-4; refused at the origin: a
-second reading's finding), two extruded splines nudged apart by less than a
+cutting the torus: up to 3.8e-9 off, 2.8e-8 1e4 from the origin and 6.3e-7 at 1e5), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a

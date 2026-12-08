@@ -1514,6 +1514,9 @@ const NODE_APART = 0.5
 /** Spans' lengths along one curve two passes of it must lie apart to cross at a node. */
 const NODE_LOBE = 10
 
+/** Tolerances deep each lobe of a loop crossing itself at a neck must be, or the meeting is refused. */
+const LENS_DEPTH = 10
+
 /** How nearly parallel, as the sine of their angle, the normals are at a node. */
 const NODE_TOUCH = 0.05
 
@@ -1617,7 +1620,7 @@ function withNodes(
   tolerance: number,
   nodes?: Set<Vec3>
 ): Track[] | null {
-  type Hit = { track: number; span: number; s: number }
+  type Hit = { track: number; span: number; s: number; loop?: boolean }
   let asked = 0
   const found: { point: Vec3; hits: Hit[] }[] = []
   const span = (t: Track, i: number, s: number) =>
@@ -1691,12 +1694,37 @@ function withNodes(
       // Two passes of one curve a few spans apart along it are one turn of
       // it, no node: the tip of a loop where a rod grazes a loft, its
       // normals nearly parallel all round, its spans short where it turns.
+      // WHY not where they cross, the curve far off either way round from
+      // them: a loop the march crossed straight through a neck in long
+      // spans, a figure of eight. A bar tangent outside a torus 1e4 from the
+      // origin dips into the tube either side of the touch, its spans 0.64
+      // and 0.51 there and 5.25 and 6.61 apart either way round: taken for one
+      // turn, the loop was left uncut, its lobes run opposite ways, and all
+      // six booleans lost what the two share (9.7e-4). Not a loop whose
+      // start is at a pole, cut and closed there by `atPoles`: its two
+      // branches cross by the apex within the fit (`closing`).
+      let loop = false
       if (x === y) {
         const run = along[x]
         const between = run[j] - run[i + 1]
         const round = tx.closed ? run[run.length - 1] - between : Infinity
         const lobe = NODE_LOBE * Math.max(la0, lb0, 100 * tolerance)
-        if (Math.min(between, round) <= lobe) continue
+        if (Math.min(between, round) <= lobe) {
+          if (
+            poles.some((p) => length3(sub3(p, tx.points[0])) <= tolerance) ||
+            !crossingLoop(la, tx, i, j, Math.max(la0, lb0))
+          ) {
+            continue
+          }
+          // WHY the meeting refused where a lobe is a few tolerances deep:
+          // the surfaces run within the tolerance of each other along much
+          // of its rim, and cut at its neck the meeting is no better than
+          // that (the bar at a hundredth of the size, its lenses 3.1
+          // tolerances deep: the intersection 3e-4 of itself off, where
+          // uncut it was refused).
+          if (lobeDepth(la, lb, tx, i, j) < LENS_DEPTH * tolerance) return null
+          loop = true
+        }
       }
       // Where the surfaces cross well apart from touching, no node: a curve
       // passing a millionth from a cone's apex comes back by its other
@@ -1745,8 +1773,8 @@ function withNodes(
       if (!ga || !gb || length3(cross3(ga, gb)) > NODE_TOUCH) continue
       // Two passes at a span's end share the point already.
       const hits: Hit[] = [
-        { track: x, span: i, s: best.s },
-        { track: y, span: j, s: best.r },
+        { track: x, span: i, s: best.s, loop },
+        { track: y, span: j, s: best.r, loop },
       ]
       const near = found.find(
         (f) => length3(sub3(f.point, c)) <= 100 * tolerance
@@ -1839,7 +1867,19 @@ function withNodes(
       // Round a closed track a pass may straddle its start.
       const round = along[a.track][along[a.track].length - 1]
       if (tracks[a.track].closed) apart = Math.min(apart, round - apart)
-      return apart <= Math.max(reach, 100 * tolerance)
+      if (apart > Math.max(reach, 100 * tolerance)) return false
+      if (!a.loop && !b.loop) return true
+      // A loop's two passes through its neck, the curve far off between
+      // them either way round, are two, however few spans apart.
+      const [p, q] = a.span <= b.span ? [a, b] : [b, a]
+      const t = tracks[a.track]
+      const far = 2 * Math.max(spanLength(a), spanLength(b))
+      const off = (from: number, to: number) =>
+        t.points.slice(from, to + 1).some((x) => length3(sub3(x, point)) > far)
+      return !(
+        off(p.span + 1, q.span) &&
+        (off(q.span + 1, t.points.length - 1) || off(0, p.span))
+      )
     }
     for (const h of byPlace) {
       const last = passes[passes.length - 1]?.at(-1)
@@ -1952,6 +1992,86 @@ function cutAtSelfCrossings(
         ? { ...t, closed: true }
         : t
     )
+}
+
+/**
+ * Whether spans `i` and `j` of one closed track cross each other in the
+ * tangent plane, each chord parting the other's ends, and the curve runs
+ * on from them, either way round, further than twice `reach` (their longer
+ * span): a figure of eight's neck, not the tip of one turn.
+ */
+function crossingLoop(
+  la: Level,
+  t: Track,
+  i: number,
+  j: number,
+  reach: number
+): boolean {
+  if (!t.closed) return false
+  const a0 = t.points[i]
+  const a1 = t.points[i + 1]
+  const b0 = t.points[j]
+  const b1 = t.points[j + 1]
+  const n = normalize3(la(scale3(add3(a0, a1), 0.5)).gradient)
+  if (!n) return false
+  const side = (p: Vec3, o: Vec3, d: Vec3) => dot3(cross3(d, sub3(p, o)), n)
+  const da = sub3(a1, a0)
+  const db = sub3(b1, b0)
+  if (!(side(b0, a0, da) * side(b1, a0, da) < 0)) return false
+  if (!(side(a0, b0, db) * side(a1, b0, db) < 0)) return false
+  const c = scale3(add3(add3(a0, a1), add3(b0, b1)), 0.25)
+  const far = (from: number, to: number) => {
+    for (let k = from; k <= to; k++)
+      if (length3(sub3(t.points[k], c)) > 2 * reach) return true
+    return false
+  }
+  const last = t.points.length - 1
+  return far(i + 1, j) && (far(j + 1, last) || far(0, i))
+}
+
+/**
+ * How deep the thinner of the two lobes of a closed track parted at spans
+ * `i` and `j` is: across each, the most the second surface stands off the
+ * first halfway between points as many points along its rim from either end.
+ */
+function lobeDepth(
+  la: Level,
+  lb: Level,
+  t: Track,
+  i: number,
+  j: number
+): number {
+  const last = t.points.length - 1
+  const rims = [
+    t.points.slice(i + 1, j + 1),
+    [...t.points.slice(j + 1, last), ...t.points.slice(0, i + 1)],
+  ]
+  const off = (p: Vec3) => {
+    let q = p
+    for (let k = 0; k < 4; k++) {
+      const a = la(q)
+      const g = dot3(a.gradient, a.gradient)
+      if (!(g > 0)) return 0
+      q = sub3(q, scale3(a.gradient, a.value / g))
+    }
+    const b = lb(q)
+    const gb = length3(b.gradient)
+    return gb > 0 ? Math.abs(b.value) / gb : 0
+  }
+  let thinnest = Infinity
+  for (const rim of rims) {
+    const m = rim.length
+    let deepest = 0
+    for (let k = 1; k < 16; k++) {
+      const a = Math.floor((k * (m - 1)) / 32)
+      deepest = Math.max(
+        deepest,
+        off(scale3(add3(rim[a], rim[m - 1 - a]), 0.5))
+      )
+    }
+    thinnest = Math.min(thinnest, deepest)
+  }
+  return thinnest
 }
 
 /** Gauss–Newton steps that close in on where two spans pass nearest. */

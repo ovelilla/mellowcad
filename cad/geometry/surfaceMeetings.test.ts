@@ -1318,6 +1318,93 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar tangent outside a torus 1e4 from the origin, either first, exact and closed, its meeting cut at the neck between its two lenses (the 7d-13's)", () => {
+    // WHY: the bar dips into the tube either side of y = 0 and touches it
+    // between, 1.2e-9 inside: one loop, a figure of eight the march crossed
+    // straight at the neck in spans of 0.64 and 0.51. Its two passes there,
+    // 1.2e-6 apart (the tolerance 1e-5), lie 5.25 and 6.61 apart along it,
+    // within ten of those spans, and were taken for one turn of it: no node,
+    // the two lobes uncut and run opposite ways, and all six lost what the
+    // two share (9.7e-4), closed. At the origin its spans are short, the
+    // node found, and the booleans refused.
+    const [R, r, q, cx, cz, L] = [
+      10.092863582773134, 5.659142452253152, 0.9284563868853983,
+      9.876558531344045, 6.584046671615115, 16.457775219602375,
+    ]
+    const o = { x: 1547.56, y: 1e4, z: -1093.27 }
+    const far = (s: Brep) =>
+      brepMapped(
+        s,
+        (p) => ({ x: p.x + o.x, y: p.y + o.y, z: p.z + o.z }),
+        (d) => d,
+        false
+      )
+    const torus = far(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+    const bar = far(roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1))
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const made = brepBoolean(op, a, b)!
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(made)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(made) * v).toBeLessThan(5e-10)
+      }
+    }
+  })
+
+  it("refuses a bar tangent outside a torus at a hundredth of the size whose lenses are a few tolerances deep, never a wrong figure (the 7d-13's)", () => {
+    // WHY: there the tolerance (1e-6) is a five-thousandth of the bar's
+    // radius and each lens 3.1 tolerances deep, the surfaces within it of
+    // each other over a third of each lens's length: cut at its neck, the
+    // intersection came 3e-4 of itself off. Refused, as uncut before.
+    const [R, r, q, cx, cz, L] = [
+      8.42465773737058, 5.64341043587774, 0.45725287285167726, 8.3587555802386,
+      6.100307335712641, 9.489983027635237,
+    ]
+    const k = 0.01
+    const small = (s: Brep) =>
+      brepMapped(
+        s,
+        (p) => ({ x: k * p.x, y: k * p.y, z: k * p.z }),
+        (d) => d,
+        false,
+        k
+      )
+    const torus = small(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+    const bar = small(roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1))
+    const shared = torusBarShared(R, r, cx, cz, q, L) * k ** 3
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        let made: Brep
+        try {
+          made = brepBoolean(op, a, b)!
+        } catch (e) {
+          expect(e).toBeInstanceOf(SolidBooleanError)
+          continue
+        }
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        expect(Math.abs(brepVolume(made) - want) / k ** 3).toBeLessThan(5e-10)
+      }
+    }
+  })
+
   it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
     // WHY: where the surfaces touch exactly, their gap nought, no neck was
     // measured on the spline from the ends of the edges there, and each
