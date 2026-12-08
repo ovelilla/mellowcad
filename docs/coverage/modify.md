@@ -1559,12 +1559,11 @@ each cap's lune outside the torus 4.2 tolerances high, which came up to 1.29e-4 
 half a tolerance high to seven, up to 2.6e-4; some exact refused with them, lunes at ×1,000 and
 solids cut 1e4 from the origin and moved back: a second reading's count, 42 for some 700); off
 without a word, as before the 7d-11 (sweeps' and second readings' findings): a cap's lune
-outside the other solid under half the tolerance high, merged by it (a bar's on a torus's top: most
-exact at the origin, turned and mirrored since the 7d-13, where they came up to 5e-7, one 0.01 of
-the tolerance high still 5.6e-8 off; at ×1,000 2.2e-9 to 1.2e-8 a hair, 1e-13, from touching; up to
-9e-9 at ×0.01 and 1e4 from the origin, 4.2e-8 at 1e5: a second reading's finding and mine; where
-the cap ends by the touch, the meeting's two branches within the tolerance of each other across
-the lune, refused, which came off by up to the whole of one solid, anywhere), a horn
+outside the other solid under half the tolerance high, merged by it (a bar's on a torus's top, a hair,
+1e-13 to 1e-7, from touching it: exact or refused since the 7d-13 but 1e5 from the origin, up to
+4.8e-9 there, where they came up to 5e-7 at the origin, 9e-8 of k³ at ×0.01 and 1.2e-8 at ×1,000;
+where the cap ends by the touch, the meeting's two branches within the tolerance of each other
+across the lune, refused, which came off by up to the whole of one solid, anywhere), a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000

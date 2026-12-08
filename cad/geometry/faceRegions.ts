@@ -8,7 +8,12 @@ import {
   scale3,
   sub3,
 } from "./Vec3"
-import { BSplineCurve, bsplineBreakpoints, bsplineDomain } from "./nurbs"
+import {
+  BSplineCurve,
+  bsplineBreakpoints,
+  bsplineDomain,
+  bsplinePoint,
+} from "./nurbs"
 import { Rule, gaussRule } from "./quadrature"
 import { EdgeTrace, edgeTrace } from "./brepCurves"
 import { relaxedOnBoth, sameSurface, surfaceLevel } from "./surfaces"
@@ -1475,6 +1480,20 @@ function faceSamplesNow(
         if (!(Math.abs(det) > 0)) return
         const rate = (dot3(du, d) * vv - dot3(dv, d) * uvv) / det
         node(uv.u, uv.v, w * rate)
+        // WHY: a node off the surface (the meeting's spline, which both
+        // faces take by a touch, up to its fit off either) bounds the face
+        // where it lies, while its column ends at the surface's point of its
+        // parameters: each face missed the wall between them, along the run,
+        // and the two faces' feet are two curves. A bar a hair over a
+        // torus's top whose cap ends short of the touch, 1e4 from the
+        // origin: each face's Green 1.4e-9 and 1.9e-9 off its own Stokes,
+        // what they share 1.7e-9 off, closed (at x0.01, 9e-8 of k³). The
+        // wall, a sample of its own.
+        const foot = surfaceFrame(s, uv.u, uv.v).p
+        const up = sub3(q, foot)
+        if (up.x !== 0 || up.y !== 0 || up.z !== 0) {
+          out.push({ p: scale3(add3(q, foot), 0.5), n: cross3(up, d), w })
+        }
       }
       for (let i = 1; i < stops.length; i++) {
         const a = stops[i - 1]
@@ -2242,11 +2261,39 @@ function meetingNodesOn(
     }
     return { p, d }
   }
+  // WHY: the trace's ends lie on the edge's vertices (`endsOnVertices`),
+  // its spline only within its fit of them, and its derivative is the
+  // spline's: a stretch measured along the spline from an end (by a touch)
+  // ran from the spline's own end, and the loop came open by the fit times
+  // the face's column: a bar a hair over a torus's top whose cap ends just
+  // short of the touch, its lune a hundredth of the tolerance high, the
+  // torus less the bar 5.6e-8 off and open by 7.3e-6 (the spline 1.2e-7 off
+  // its vertex). Bent onto the vertex across that stretch, as onto the
+  // meeting where it gives way to it.
+  const endOff = (t: number): Vec3 | null => {
+    if ((t !== trace.t0 && t !== trace.t1) || edge.curve.kind !== "spline")
+      return null
+    const off = sub3(trace.point(t), bsplinePoint(edge.curve.curve, t))
+    return off.x === 0 && off.y === 0 && off.z === 0 ? null : off
+  }
+  const alongSpline = (a: number, b: number): MeetingNode[] => {
+    const ends = [
+      [endOff(a), a, b],
+      [endOff(b), b, a],
+    ] as const
+    return aside(a, b).map(({ t, w }) => {
+      let { p, d } = curve(t)
+      for (const [off, from, to] of ends) {
+        if (!off) continue
+        p = add3(p, scale3(off, (to - t) / (to - from)))
+        d = add3(d, scale3(off, -1 / (to - from)))
+      }
+      return { t, p, d, w }
+    })
+  }
   for (const breaks of [before, after]) {
     for (let k = 1; k < breaks.length; k++) {
-      for (const { t, w } of aside(breaks[k - 1], breaks[k])) {
-        out.push({ t, ...curve(t), w })
-      }
+      out.push(...alongSpline(breaks[k - 1], breaks[k]))
     }
   }
   for (const [g0, g1] of inner.length > 1
@@ -2275,9 +2322,7 @@ function meetingNodesOn(
       !runsAlong(trace, inner[g0], along) ||
       !runsAlong(trace, inner[g1], along)
     ) {
-      for (const { t, w } of aside(inner[g0], inner[g1])) {
-        out.push({ t, ...curve(t), w })
-      }
+      out.push(...alongSpline(inner[g0], inner[g1]))
       continue
     }
     // The spline's spans along the chord, to start each point from.

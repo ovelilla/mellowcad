@@ -1634,6 +1634,24 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      tiempo; en otro (5.700 por modo, con bolas junto al ápice y lunas de pelo hasta 1e-7), 60 más.
      Su segunda lectura: nulo → rehusado 30, fuera → rehusado 45, nada exacto rehusado ni vuelto
      erróneo, el mismo tiempo.
+     **Después, el mismo día**, del punto 1: la luna de 0,01 tolerancias en el origen (el toro menos la
+     barra 5,6e-8 fuera, abierto 7,3e-6, girada y reflejada). Cara a cara, una rama fallaba su cuerda
+     en 6e-8: junto al toque las dos caras miden por la spline, cuya traza acaba en el vértice
+     (`endsOnVertices`) mientras su derivada es la de la spline, que queda a 1,2e-7 de él. Ahora el
+     tramo medido por la spline desde un extremo se dobla sobre su vértice. Eso solo dejaba pasar lo
+     que HEAD rehusaba por ese hueco (su segunda lectura: la barra 1e-9 sobre el toro con la tapa a
+     5,4e-6 del toque, a 1e4 1,7e-9 fuera y cerrada; a ×0,01 hasta 9e-8 de k³ antes y después): la
+     Green de cada cara se apartaba de su Stokes justo la pared entre los nodos de la spline, hasta
+     3,2e-8 fuera de cada superficie, y su pie en la suya. Ahora cada nodo fuera de su superficie
+     añade como muestra propia la pared hasta el punto de sus parámetros, donde acaba su columna
+     (`faceSamples`; la variante de su segunda lectura: sin búsqueda, y una caja en el ecuador del
+     toro a 1e4 exacta también). Su segunda lectura: ningún rehúse ni hecho distinto, fuera → exacto
+     y cerrado 234, peor 8, todos a 1e5 en su redondeo. En mi barrido (5.700 por modo): fuera →
+     exacto 101, rehusado → exacto 35 (cerrados), abierto → cerrado 97; exacto → fuera 5 y cerrado →
+     abierto 12, todos a 1e4 y 1e5 en su redondeo; +1,6 % de tiempo. Con esto, en seis colocaciones
+     de siete cada familia sale exacta o rehusada; a 1e5, hasta 4,8e-9. Medido otra vez el refinado
+     del punto 2 (partir por mitades la regla que falla su cuerda más allá de lo que se devuelve): en
+     3.360 operaciones no cambia nada; no tomado.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

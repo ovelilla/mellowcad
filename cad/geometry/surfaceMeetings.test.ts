@@ -189,6 +189,21 @@ function ballConeShared(r: number, h: number, rho: number, c: Vec3): number {
   )
 }
 
+/** A turn by `angle` about `axis`, by Rodrigues' formula. */
+function rotation(angle: number, axis: Vec3): (p: Vec3) => Vec3 {
+  const n = normalize3(axis)!
+  const c = Math.cos(angle)
+  const s = Math.sin(angle)
+  return (p) => {
+    const d = (p.x * n.x + p.y * n.y + p.z * n.z) * (1 - c)
+    return {
+      x: p.x * c + (n.y * p.z - n.z * p.y) * s + n.x * d,
+      y: p.y * c + (n.z * p.x - n.x * p.z) * s + n.y * d,
+      z: p.z * c + (n.x * p.y - n.y * p.x) * s + n.z * d,
+    }
+  }
+}
+
 function circle(z: number, r: number): LoftSection {
   return {
     kind: "ellipse",
@@ -1320,6 +1335,123 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
       }
     }
   )
+
+  it("measures a bar a hair over a torus's top whose cap ends just short of the touch, its lune a hundredth of the tolerance high, exact or refused, turned and mirrored too (the 7d-13's)", () => {
+    // WHY: by the touch both faces measure the meeting along its spline,
+    // whose trace ends on the edge's vertex while its derivative is the
+    // spline's own, 1.2e-7 off it: each face's loop came open by that, times
+    // its column, and the torus less the bar 5.6e-8 off, open by 7.3e-6.
+    const [R, r, cx, q, L] = [
+      12.699477516114712, 6.816572462841137, 10.417855291672527,
+      3.250690526582755, 7.261931358250141,
+    ]
+    const turn = rotation(0.7, { x: 1, y: 2, z: 3 })
+    const maps = [
+      (s: Brep) => s,
+      (s: Brep) => brepMapped(s, turn, turn, false),
+      (s: Brep) =>
+        brepMapped(
+          s,
+          (p) => ({ x: -p.x, y: p.y, z: p.z }),
+          (d) => ({ x: -d.x, y: d.y, z: d.z }),
+          true
+        ),
+    ]
+    let made = 0
+    for (const g of [1e-11, -1e-11]) {
+      const cz = r - q + g
+      const shared = torusBarShared(R, r, cx, cz, q, L)
+      for (const map of maps) {
+        const torus = map(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+        const bar = map(
+          roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+        )
+        for (const [a, b] of [
+          [torus, bar],
+          [bar, torus],
+        ] as const) {
+          for (const op of ["union", "intersect", "subtract"] as const) {
+            let result: Brep
+            try {
+              result = brepBoolean(op, a, b)!
+            } catch (e) {
+              expect(e).toBeInstanceOf(SolidBooleanError)
+              continue
+            }
+            made++
+            const want =
+              op === "union"
+                ? brepVolume(a) + brepVolume(b) - shared
+                : op === "intersect"
+                  ? shared
+                  : brepVolume(a) - shared
+            const v = brepVolume(result)
+            expect(Math.abs(v - want)).toBeLessThan(5e-10)
+            expect(brepOpening(result) * v).toBeLessThan(5e-10)
+          }
+        }
+      }
+    }
+    expect(made).toBeGreaterThan(0)
+  })
+
+  it("measures a bar 1e-9 over a torus's top whose cap ends 5.4e-6 short of the touch, 1e4 from the origin and at x0.01, exact or refused, each face walled up to the meeting's spline (the 7d-13's second reading)", () => {
+    // WHY: by the touch both faces take the meeting's spline, up to 3.2e-8
+    // off either surface here, and each face's columns reached only its
+    // nodes' feet on its own surface: Green 1.4e-9 and 1.9e-9 off Stokes,
+    // what they share 1.7e-9 off 1e4 from the origin, closed (refused before
+    // only for the spline's ends, off their vertices); at x0.01 up to 9e-8
+    // of k³ off.
+    const [R, r, cx, q, L] = [
+      12.440199255943298, 7.316892147064209, 9.724676769454714,
+      1.5357828868997387, 7.758162506379332,
+    ]
+    const cz = r - q + 1e-9
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    let made = 0
+    for (const [k, o] of [
+      [1, { x: 1547.56, y: 1e4, z: -1093.27 }],
+      [0.01, { x: 0, y: 0, z: 0 }],
+    ] as const) {
+      const placed = (s: Brep) =>
+        brepMapped(
+          s,
+          (p) => ({ x: k * p.x + o.x, y: k * p.y + o.y, z: k * p.z + o.z }),
+          (d) => d,
+          false,
+          k
+        )
+      const torus = placed(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+      const bar = placed(
+        roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+      )
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          let result: Brep
+          try {
+            result = brepBoolean(op, a, b)!
+          } catch (e) {
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          made++
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared * k ** 3
+              : op === "intersect"
+                ? shared * k ** 3
+                : brepVolume(a) - shared * k ** 3
+          const v = brepVolume(result)
+          expect(Math.abs(v - want) / k ** 3).toBeLessThan(5e-10)
+          expect((brepOpening(result) * v) / k ** 3).toBeLessThan(5e-10)
+        }
+      }
+    }
+    expect(made).toBeGreaterThan(0)
+  })
 
   it("combines a bar tangent to a mirrored torus's top and bottom, either first, exact and closed, its meeting's seams settled (the 7d-13's)", () => {
     // WHY: the first point of each closed loop, the march's seed, is left
