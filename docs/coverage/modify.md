@@ -1559,8 +1559,10 @@ each cap's lune outside the torus 4.2 tolerances high, which came up to 1.29e-4 
 half a tolerance high to seven, up to 2.6e-4; some exact refused with them, lunes at ×1,000 and
 solids cut 1e4 from the origin and moved back: a second reading's count, 42 for some 700); off
 without a word, as before the 7d-11 (sweeps' and second readings' findings): a cap's lune
-outside the other solid under half the tolerance high, merged by it (a bar's on a torus's top, 6e-10
-to 8.3e-9: a second reading's finding), a horn
+outside the other solid under half the tolerance high, merged by it (a bar's on a torus's top: up to
+9e-9 at ×0.01 and 1e4 from the origin, and 1e5 from it some thousands of times their size off;
+exact at the origin, turned, mirrored and at ×1,000, where they came up to 5e-7 before the 7d-13),
+a horn
 torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading's finding,
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
@@ -1568,9 +1570,8 @@ from the origin, at its pinch, either here or before the 7d-11), a bar whose sid
 beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
-about one (a bar across a torus a hair, 1e-11, from tangent to both its top and bottom, its caps
-ending just short of the touches: 8.9e-10 off; that family 1e4 from the origin up to 4.3e-9 and
-2e-8 at 1e5), two extruded splines nudged apart by less than a
+about one (a bar across a torus a hair from tangent to both its top and bottom, 1e4 from the origin
+up to 4.3e-9 and 2e-8 at 1e5), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a

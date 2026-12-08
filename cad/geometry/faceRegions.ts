@@ -2323,6 +2323,20 @@ function meetingNodesOn(
     if (after.length > 1 && g1 === inner.length - 1) {
       touches.push(dot3(along, trace.point(spans[spans.length - 1])))
     }
+    // A run whose edge ends short of a touch: the touch beyond its end,
+    // where the normals' sine, small there and falling towards it, would
+    // reach nought ({@link TOUCH_BEYOND}).
+    for (const [end, own] of [
+      [s0, g0 === 0 && before.length <= 1],
+      [s1, g1 === inner.length - 1 && after.length <= 1],
+    ] as const) {
+      if (!own || !(s1 !== s0)) continue
+      const step = TOUCH_BEYOND_STEP * (end === s0 ? s1 - s0 : s0 - s1)
+      const at = normalsSine(s, other, trace.point(tAt(end)))
+      const inside = normalsSine(s, other, trace.point(tAt(end + step)))
+      if (!(at < TOUCH_BEYOND && inside > at)) continue
+      touches.push(end - (at / (inside - at)) * step)
+    }
     const cuts = towardTouches(s0, s1, touches)
     const rule = cuts.slice(1).flatMap((b, k) => ruleOn(cuts[k], b))
     for (const { t: sigma, w } of rule) {
@@ -2540,6 +2554,28 @@ function towardTouches(
   const rising = s1 >= s0
   return [...new Set(cuts)].sort((a, b) => (rising ? a - b : b - a))
 }
+
+/**
+ * How small, as the normals' sine, at the end of a run of a meeting and
+ * falling towards it, the run is taken to end short of a touch, and graded
+ * towards where the sine would reach nought beyond it ({@link
+ * towardTouches}). WHY: a bar 1e-11 thinner than a torus's tube, tangent to
+ * its top and bottom, its caps ending 0.027 short of the touches: its
+ * meeting runs from cap to cap bending fast towards them, no touch on the
+ * run to grade it towards, and one rule over eight spans to each cap missed
+ * 1.3e-10 of the chord's run of 2.35 (the others 4e-13), the torus's face
+ * 3.6e-10 off its own Stokes, the six booleans up to 5.9e-10 off and open by
+ * 9.5e-10 (mirrored 5.5e-10). Graded so, 1.4e-12 (with 3e-2, 4.5e-13).
+ * Not by halving a rule wherever it misses its chord, tried: that lowered
+ * the rules' error a result's opening is read against (`solidBooleans.ts`'s
+ * `MAX_OPENING`) where faults hid under it, refused before only by that
+ * error (a ball 1e-8 clear of a cone's apex, turned, made 2.2e-9 off; a bar
+ * a hair over a torus's top, mirrored, 2.4e-8).
+ */
+const TOUCH_BEYOND = 1e-2
+
+/** The share of a run, from its end, across which the sine's fall towards a touch beyond it is read ({@link TOUCH_BEYOND}). */
+const TOUCH_BEYOND_STEP = 0.02
 
 /** Spans of a meeting's spline integrated together, at most this many. */
 const GROUP_SPANS = 8

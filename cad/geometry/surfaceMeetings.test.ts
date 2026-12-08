@@ -1439,6 +1439,47 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar 1e-11 thinner than a torus's tube, tangent to its top and bottom, its caps just short of the touches, either first, exact and closed, mirrored too (the 7d-13's)", () => {
+    // WHY: its meeting runs from cap to cap past four touches 0.027 beyond
+    // the caps, bending fast towards them, and one rule over eight spans to
+    // each cap missed 1.3e-10 of its chord's run of 2.35 (no touch on the
+    // run to grade it towards): the torus's face Green 3.6e-10 off its own
+    // Stokes, all six up to 5.9e-10 off and open by 9.5e-10, mirrored 5.5e-10.
+    const [R, r, cx, L] = [7.0905, 4.7778, 6.9047, 1.5855]
+    const q = r - 1e-11
+    const shared = torusBarShared(R, r, cx, 0, q, L)
+    for (const mirrored of [false, true]) {
+      const map = (s: Brep) =>
+        mirrored
+          ? brepMapped(
+              s,
+              (p) => ({ x: -p.x, y: p.y, z: p.z }),
+              (d) => ({ x: -d.x, y: d.y, z: d.z }),
+              true
+            )
+          : s
+      const torus = map(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+      const bar = map(roundBrep({ x: cx, y: -L, z: 0 }, Y, X, q, q, 2 * L, 1))
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          const made = brepBoolean(op, a, b)!
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared
+              : op === "intersect"
+                ? shared
+                : brepVolume(a) - shared
+          const v = brepVolume(made)
+          expect(Math.abs(v - want)).toBeLessThan(1e-10)
+          expect(brepOpening(made) * v).toBeLessThan(1e-10)
+        }
+      }
+    }
+  })
+
   it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
     // WHY: where the surfaces touch exactly, their gap nought, no neck was
     // measured on the spline from the ends of the edges there, and each

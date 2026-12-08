@@ -1562,6 +1562,21 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      abierta de 1,9e-10 a 8,6e-10 (su error 2e-10), por los puntos que el corte concentra junto al
      seno 1e-3; medir (volumen y apertura) cuesta +22 % en esas familias (+47 % en la barra por
      ambos lados): hasta 11 trozos por grupo, mediana 4 a 6.
+     **8/12/2026, por la tarde**, de lo que quedaba del punto 4: la barra 1e-11 más fina que el tubo,
+     tangente arriba y abajo, cuyas tapas acaban 0,027 antes de los toques (con las cuatro cifras:
+     7,0905 y 4,7778, la barra en x 6,9047, L 1,5855; hasta 5,9e-10 fuera y abierta 9,5e-10, reflejada
+     5,5e-10). Era cuadratura: el encuentro va de tapa a tapa doblándose hacia los toques sin toque en
+     el tramo hacia el que graduar, y una regla sobre ocho tramos hasta cada tapa fallaba su cuerda
+     (∑w·d frente a la cuerda entre sus puntos del encuentro) por 1,3e-10 de 2,35 (los demás grupos,
+     ≤ 4e-13). Ahora un tramo cuyo seno de las normales es pequeño en su extremo (< 1e-2) y cae hacia
+     él se gradúa hacia el toque que habría más allá, donde ese seno llegaría a cero
+     (`TOUCH_BEYOND`): el caso, 1,4e-12 y cerrado. Probado y retirado: partir por mitades toda regla
+     que falle su cuerda. Arreglaba esto y las lunas, pero, al bajar el error de la regla, dejaba ver
+     fallas que HEAD rehusaba solo porque ese error les subía la apertura sobre `MAX_OPENING`
+     (una bola a 1e-8 del ápice de un cono, girada, de rehusada a 2,2e-9 fuera; lunas reflejadas,
+     2,4e-8; la segunda lectura y mi barrido), y ningún umbral de apertura las separa de lo sano (los
+     cortes por el ápice y la cúspide de las suites abren 2e-10 a 2,4e-10, esas fallas de 2e-10 a 1e-9);
+     ni la diferencia Green−Stokes por cara (exactos de hasta 1e-9·D², erróneos de 1e-16·D²).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

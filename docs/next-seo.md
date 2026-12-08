@@ -538,6 +538,10 @@ el dueño dio a las sesiones el 6/11).
    inglés: plot-of-land, pulley, round-table, shaft y stairs; RECTANG en español, CIRCLE en
    francés, LINE en italiano, DIMLINEAR en ruso y PLINE en árabe) hasta la cuota, en la undécima
    (`/ja/docs/commands/mtext`): 1.930 en la cola, rehecha del sitemap.
+   **8/12, 08:26 UTC (sesión de la 7d-13):** la tanda del día, 10 pedidas (MTEXT en japonés y
+   coreano, ARRAY en español, DIMLINEAR en alemán y japonés, LEADER y EXPLODE en inglés, COPY y MOVE
+   en portugués, LINE en árabe) hasta la cuota, en la undécima (`/docs/commands/join`): 1.910 en la
+   cola, rehecha del sitemap.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
