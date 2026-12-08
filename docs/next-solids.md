@@ -1577,6 +1577,19 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      2,4e-8; la segunda lectura y mi barrido), y ningún umbral de apertura las separa de lo sano (los
      cortes por el ápice y la cúspide de las suites abren 2e-10 a 2,4e-10, esas fallas de 2e-10 a 1e-9);
      ni la diferencia Green−Stokes por cara (exactos de hasta 1e-9·D², erróneos de 1e-16·D²).
+     **Después, el mismo día**, la caja con una cara tangente al ecuador interior del toro (en mi
+     barrido 13,79 y 8,80, δ −1e-15: 5,9e-10 fuera, la unión abierta hasta 1,9e-9). No era
+     cuadratura: con cuatro veces los puntos seguía en 1,2e-10, y movía al azar, en los dos signos, con
+     el seno al que la spline cede el encuentro. Junto al toque Newton deja cada punto del encuentro
+     desplazado de lado el redondeo de los niveles entre el seno (1e-12 a 1e-3), y la tangente de cada
+     nodo es la del campo allí, no la del camino que trazan los puntos: la regla falla su cuerda por
+     ese ruido. En un toro Green menos Stokes es −½ρ(v_ref)²·du, y la `u` de un lazo cerraba solo a
+     4,8e-13 (su imagen especular, a 8,6e-16): por una columna de 250, 1,2e-10; un plano lo multiplica
+     por su brazo. Ahora lo que la regla de cada trozo falla de su cuerda se devuelve a sus dos
+     extremos, mitad y mitad, entre superficies de forma cerrada y hasta 1e-7 de la cuerda
+     (`runClosed`): el caso, 1,6e-11. Su apertura en algunas uniones sigue hasta 1e-9: `brepOpening`
+     lee el área vectorial de un plano por flujos desde puntos a 30 de él, y un plano de 3.000 nodos
+     redondea allí 6,6e-11 (su normal por su área, a 5e-14).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

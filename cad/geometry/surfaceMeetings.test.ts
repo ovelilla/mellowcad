@@ -1480,6 +1480,55 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("measures a box whose face is tangent to a torus's inner equator, either first, exact, its meeting's rule put back on its chords by the touch (the 7d-13's)", () => {
+    // WHY: by the touch Newton leaves each point of the meeting off it across
+    // by the levels' rounding over the normals' sine (1e-12 at 1e-3), and
+    // each node's tangent is the field's there: the rule missed its chord by
+    // that noise, which no finer rule removes, and the torus's face, measured
+    // by columns as long as the tube, multiplied its miss along `u`: Green
+    // 1.3e-10 off its own Stokes, what they share 5.9e-10 off, wherever the
+    // spline gave way to the meeting. What they share by the torus's sections
+    // across Z, the annulus's part beyond the face.
+    const [R, r] = [13.791673360392451, 8.79989583377927]
+    const a = R - r - 1e-15
+    const beyond = (rho: number) =>
+      a >= rho
+        ? 0
+        : rho * rho * Math.acos(a / rho) - a * Math.sqrt(rho * rho - a * a)
+    const shared = adaptive(
+      (z) => {
+        const h = Math.sqrt(Math.max(0, r * r - z * z))
+        return beyond(R + h) - beyond(R - h)
+      },
+      -r,
+      r,
+      1e-14
+    )
+    const w = R + r + 1
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+    const box = boxBrep(
+      { x: a, y: -w, z: -r - 1 },
+      { x: w - a, y: 0, z: 0 },
+      { x: 0, y: 2 * w, z: 0 },
+      { x: 0, y: 0, z: 2 * r + 2 }
+    )
+    for (const [p, q] of [
+      [torus, box],
+      [box, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const made = brepBoolean(op, p, q)!
+        const want =
+          op === "union"
+            ? brepVolume(p) + brepVolume(q) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(p) - shared
+        expect(Math.abs(brepVolume(made) - want)).toBeLessThan(1e-10)
+      }
+    }
+  })
+
   it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
     // WHY: where the surfaces touch exactly, their gap nought, no neck was
     // measured on the spline from the ends of the edges there, and each

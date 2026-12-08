@@ -2338,15 +2338,13 @@ function meetingNodesOn(
       touches.push(end - (at / (inside - at)) * step)
     }
     const cuts = towardTouches(s0, s1, touches)
-    const rule = cuts.slice(1).flatMap((b, k) => ruleOn(cuts[k], b))
-    for (const { t: sigma, w } of rule) {
+    const nodeAt = (sigma: number, w: number): MeetingNode => {
       const t = tAt(sigma)
       // Within reach of a cusp both faces take the spline, which keeps to a
       // branch ({@link cuspOf}).
       if (cusp && length3(sub3(trace.point(t), cusp.at)) <= cusp.reach) {
         const d = trace.derivative(t)
-        out.push({ t, p: trace.point(t), d: scale3(d, 1 / dot3(along, d)), w })
-        continue
+        return { t, p: trace.point(t), d: scale3(d, 1 / dot3(along, d)), w }
       }
       const relaxed = relaxedOnBoth(
         s,
@@ -2358,20 +2356,99 @@ function meetingNodesOn(
       )
       if (relaxed) Object.assign(hint, relaxed.near)
       if (relaxed && Math.abs(dot3(along, relaxed.tangent)) > 0) {
-        out.push({
+        return {
           t,
           p: relaxed.point,
           d: scale3(relaxed.tangent, 1 / dot3(along, relaxed.tangent)),
           w,
           known: relaxed.near.a,
-        })
-      } else {
-        const d = trace.derivative(t)
-        out.push({ t, p: trace.point(t), d: scale3(d, 1 / dot3(along, d)), w })
+        }
       }
+      const d = trace.derivative(t)
+      return { t, p: trace.point(t), d: scale3(d, 1 / dot3(along, d)), w }
+    }
+    // WHY only between surfaces of closed forms: a loft's or a sweep's
+    // points of the meeting are found by a search of its own, whose error
+    // is no rounding, and put back a loft's waist with a box came 1.2e-8 off
+    // where it had been within 1.2e-10 (4e-8 turned).
+    const closedForm = analytic(s) && analytic(other)
+    const floor =
+      MEETING_ROUNDING *
+      Math.max(...[r0, r1].flatMap((r) => [r.x, r.y, r.z].map(Math.abs)))
+    // Each piece, then the meeting's point where it ends, Newton starting
+    // each from the last.
+    let from: RuleEnd = { t: inner[g0], p: r0 }
+    for (let k = 1; k < cuts.length; k++) {
+      const nodes = ruleOn(cuts[k - 1], cuts[k]).map(({ t, w }) => nodeAt(t, w))
+      const to: RuleEnd =
+        k === cuts.length - 1 ? { t: inner[g1], p: r1 } : nodeAt(cuts[k], 0)
+      out.push(...(closedForm ? runClosed(nodes, from, to, floor) : nodes))
+      from = to
     }
   }
   return out
+}
+
+/** A point of the meeting a piece of its rule runs from or to. */
+interface RuleEnd {
+  readonly t: number
+  readonly p: Vec3
+  readonly known?: UV
+}
+
+/**
+ * A piece's nodes with what their `Σ w d` misses of its chord, from `from`
+ * to `to`, put back at its two ends, half at each: any piece's, up to
+ * {@link MEETING_NOISE} of its chord. WHY: where the normals' sine is small
+ * (by a touch, along surfaces nearly tangent), Newton leaves each point of
+ * the meeting off it across by its levels' rounding over the sine (1e-12 at
+ * a sine of 1e-3), and each node's tangent is the field's there, not the run
+ * of the points beside it: the rule misses its chord by that noise, which no
+ * finer rule removes (four times the points: 1.2e-10), and a face multiplies
+ * its miss along `u` by a whole column (on a torus Green less Stokes is
+ * −½ρ(v_ref)² du) or a plane by its lever: a box's face tangent to a torus's
+ * inner equator (13.79, 8.80), what they share 5.9e-10 off and open by
+ * 5.8e-10, its torus's face Green 1.3e-10 off its own Stokes, wherever the
+ * spline gave way to the meeting (1e-4 to 3e-3 of the sine). Put back at the
+ * ends, the noise counts only by how much the face's measure changes across
+ * the piece: 1.6e-11.
+ */
+function runClosed(
+  nodes: MeetingNode[],
+  from: RuleEnd,
+  to: RuleEnd,
+  floor: number
+): MeetingNode[] {
+  const chord = sub3(to.p, from.p)
+  let { x, y, z } = chord
+  for (const { d, w } of nodes) {
+    x -= w * d.x
+    y -= w * d.y
+    z -= w * d.z
+  }
+  if (Math.hypot(x, y, z) > MEETING_NOISE * length3(chord) + floor) {
+    return nodes
+  }
+  const d = { x, y, z }
+  return [
+    ...nodes,
+    { t: from.t, p: from.p, d, w: 0.5, known: from.known },
+    { t: to.t, p: to.p, d, w: 0.5, known: to.known },
+  ]
+}
+
+/** Whether the surface's level is a closed form ({@link runClosed}). */
+function analytic(s: BrepSurface): boolean {
+  switch (s.kind) {
+    case "plane":
+    case "cylinder":
+    case "cone":
+    case "sphere":
+    case "torus":
+      return true
+    default:
+      return false
+  }
 }
 
 const meetings = new WeakMap<Brep, Map<number, BrepFace[]>>()
@@ -2576,6 +2653,26 @@ const TOUCH_BEYOND = 1e-2
 
 /** The share of a run, from its end, across which the sine's fall towards a touch beyond it is read ({@link TOUCH_BEYOND}). */
 const TOUCH_BEYOND_STEP = 0.02
+
+/**
+ * The most, of a piece's chord, its rule's miss is taken for noise and put
+ * back at its ends ({@link runClosed}). WHY a cap: a miss past it is no
+ * rounding but the rule off the meeting, which the faces' opening must
+ * still see (put back uncapped on lofts' meetings too, lofts 1e5 from the
+ * origin refused for their opening came closed, 1.5e-7 to 2.4e-7 off). No
+ * cap tells noise from error everywhere: by a cone's apex the misses run
+ * from 1e-10 to 1e-5 of a chord, and some of a meeting's pieces are put
+ * back and others not (a second reading's count).
+ */
+const MEETING_NOISE = 1e-7
+
+/**
+ * The rounding of a meeting's points, of their largest coordinate, which a
+ * piece's miss may reach before it is taken for more than noise ({@link
+ * MEETING_NOISE}): 1e4 from the origin, groups that miss up to three times
+ * the coordinates' last bit.
+ */
+const MEETING_ROUNDING = 8 * Number.EPSILON
 
 /** Spans of a meeting's spline integrated together, at most this many. */
 const GROUP_SPANS = 8

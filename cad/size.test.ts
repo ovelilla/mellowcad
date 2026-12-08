@@ -87,9 +87,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * spline by a touch of its faces inside its run, and two extruded splines
  * parted where they cross within a trace (2026-12-06), to 566 KB for a
  * meeting's stretch refused where it parts from a piece it would be taken
- * for by half a tolerance (2026-12-07).
+ * for by half a tolerance (2026-12-07), to 567 KB for a meeting's run graded
+ * towards a touch beyond its end and each piece of its rule put back on its
+ * chord (2026-12-08).
  */
-const ENGINE_MAX_GZIP_BYTES = 566 * KB
+const ENGINE_MAX_GZIP_BYTES = 567 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:
