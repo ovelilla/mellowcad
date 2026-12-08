@@ -988,6 +988,8 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   let touched = false
   // Whether a meeting runs inside both faces: the solids cross there.
   let crossed = false
+  // The pieces of a meeting along which the faces cross.
+  const crossing = new Set<number>()
   a.faces.forEach((f, fi) => {
     b.faces.forEach((g, gi) => {
       const box = overlapOf(boxes[0][fi], boxes[1][gi], tolerance)
@@ -1231,6 +1233,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
               normalsApart(f.surface, g.surface, mid) > CROSS_SINE
             ) {
               crossed = true
+              crossing.add(index)
             }
           }
         }
@@ -1275,6 +1278,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   }
   const patches: Patch[] = []
   let uneven = false
+  const dropped: number[] = []
   for (const x of [0, 1] as const) {
     solids[x].faces.forEach((face, fi) => {
       const split = splitFace(
@@ -1284,11 +1288,26 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         face,
         edgePieces[x],
         [...cuts[x][fi]],
-        tolerance
+        tolerance,
+        dropped
       )
       patches.push(...split)
       if (!cutEvenly(work, split, cuts[x][fi])) uneven = true
     })
+  }
+  // WHY: a piece along which the faces cross bounds a patch on either side;
+  // one a face's cuts drop as ending nowhere (`pruned`) means the meeting
+  // was left uncut where it leaves a face. A bar's cap ending by its touch
+  // with a torus's top, the lune it leaves under the tolerance high, the
+  // meeting's two branches within the tolerance of each other across it:
+  // one branch was cut at the cap's crossing and the other, passing its own
+  // 1.2 tolerances off, ran uncut from touch to touch (x1,000), or the
+  // cap's crossing was taken at its top, 3.5 tolerances off the branch (1e5
+  // from the origin): the torus's face, its cuts all dropped, was lost
+  // whole, the union empty and the intersection the whole bar. A touch's
+  // piece, along which the faces do not cross, is dropped as before.
+  if (dropped.some((piece) => crossing.has(piece))) {
+    throw new SolidBooleanError("unsupported")
   }
 
   // 5. Each patch sorted against the other solid and kept by the operation.
@@ -1892,7 +1911,8 @@ function splitFace(
   face: BrepFace,
   edgePieces: Use[][],
   cuts: number[],
-  tolerance: number
+  tolerance: number,
+  dropped: number[]
 ): Patch[] {
   const domain = domainOf(solid, face, false)
   const boundary: Use[][] = face.loops.map((loop) =>
@@ -1920,6 +1940,10 @@ function splitFace(
     else directed.push(...loop)
   }
   const live = pruned(work, directed, cuts)
+  for (const c of cuts) {
+    if (!live.includes(c) && !directed.some((u) => u.piece === c))
+      dropped.push(c)
+  }
   for (const piece of live) {
     directed.push({ piece, reversed: false }, { piece, reversed: true })
   }

@@ -1240,6 +1240,87 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it.each([
+    [
+      "1e5 from the origin (R 14.4)",
+      1,
+      { x: 0.83e5, y: -0.61e5, z: 0.37e5 },
+      [
+        14.3752644630149, 3.8799973921753157, 12.528268139831143,
+        1.9001066249074767, 1.9798907672700758, 7.047555705229106,
+      ],
+    ],
+    [
+      "1e5 from the origin (R 12.9)",
+      1,
+      { x: 0.83e5, y: -0.61e5, z: 0.37e5 },
+      [
+        12.936322041787207, 4.102339875153863, 9.416346980201743,
+        1.2143297541811744, 2.8880101209743962, 8.869037096718285,
+      ],
+    ],
+    [
+      "at x1,000",
+      1000,
+      { x: 0, y: 0, z: 0 },
+      [
+        14.850398237351328, 7.414751432497269, 13.171272085471594,
+        4.590562859733627, 2.8241885727646427, 6.8590827569668855,
+      ],
+    ],
+  ] as const)(
+    "refuses a bar a hair over a torus's top whose cap ends by the touch, its lune under the tolerance, %s, never one of them whole (the 7d-13's)",
+    (_, k, o, [R, r, cx, cz, q, L]) => {
+      // WHY: across the cap's lune, 4e-4 of the tolerance high, the
+      // meeting's two branches lie within the tolerance of each other; one
+      // was cut at the cap's crossing and the other, passing its own 1.2
+      // tolerances off (or its crossing taken at the cap's top, 3.5 off),
+      // ran on uncut, and the torus's face, its cuts ending nowhere, was
+      // dropped whole: the union empty, the intersection the whole bar,
+      // the torus less the bar its negative (up to 1.6e4 off). At x0.01 the
+      // branches run touch to touch together and are exact.
+      const placed = (s: Brep) =>
+        brepMapped(
+          s,
+          (p) => ({ x: k * p.x + o.x, y: k * p.y + o.y, z: k * p.z + o.z }),
+          (d) => d,
+          false,
+          k
+        )
+      const torus = placed(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+      const bar = placed(
+        roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+      )
+      const shared = torusBarShared(R, r, cx, cz, q, L) * k ** 3
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          let made: Brep | null
+          try {
+            made = brepBoolean(op, a, b)
+          } catch (e) {
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared
+              : op === "intersect"
+                ? shared
+                : brepVolume(a) - shared
+          // Off as measured at the size drawn: 1e5 from the origin a sound
+          // result's rounding is some 5e-9 (the tolerance there 1e-4).
+          const off = k === 1 ? 1e-8 : 5e-10
+          const v = brepVolume(made!)
+          expect(Math.abs(v - want) / k ** 3).toBeLessThan(off)
+          expect((brepOpening(made!) * v) / k ** 3).toBeLessThan(off)
+        }
+      }
+    }
+  )
+
   it("combines a bar tangent to a mirrored torus's top and bottom, either first, exact and closed, its meeting's seams settled (the 7d-13's)", () => {
     // WHY: the first point of each closed loop, the march's seed, is left
     // within a thousandth of the tolerance of both surfaces, and it is the

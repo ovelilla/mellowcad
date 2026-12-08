@@ -1615,6 +1615,25 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      en el origen, girada o reflejada, el toro menos la barra 5,6e-8 fuera; lunas a ×1.000 con g
      ±1e-13 de 2,2e-9 a 1,2e-8; a ×0,01 casi todas las familias del toro, hasta 5,75e-7 de k³; la bola
      a 1e-8 del ápice de un cono en el origen, 8,3e-9.
+     **8/12/2026, por la noche**, del punto 1: las lunas de tapa bajo la tolerancia que salían miles
+     de veces su tamaño fuera (a 1e5 y a ×1.000; en mi barrido también en el origen, girada y a 1e4,
+     de 1e-4 tolerancias de alto). Cara a cara: la tapa acaba junto al toque y, a través de la luna,
+     las dos ramas del encuentro quedan a menos de la tolerancia una de otra; una se cortaba en el
+     cruce de la tapa y la otra pasaba el suyo a 1,2 tolerancias y seguía de toque a toque sin cortar
+     (×1.000), o el cruce se tomaba en lo alto de la tapa, a 3,5 tolerancias de su rama, porque esa
+     muestra del borde de la tapa caía en la banda «plana» de `curveSurfaceHits` (1e5): los cortes
+     del toro, sin cerrar, se podaban todos (`pruned`) y la cara del toro se perdía entera: la unión
+     vacía, la intersección la barra entera. Ahora se rehúsa si la poda quita una pieza a lo largo de
+     la cual las caras se cruzan (la de un toque, no). Probado y retirado: leer el signo de esa
+     muestra «plana» por encima del redondeo (a 1e5 de rehusado a 1e-8 fuera; a ×0,01 un exacto a
+     1,1e-9) y rehusar todo tramo abierto que salga de una cara sin vértice (rehusaba lo exacto a
+     ×0,01, donde las dos ramas van de toque a toque juntas). En mi barrido (lunas de 1e-4 a 0,5
+     tolerancias, siete colocaciones, 6.666 operaciones por modo; y la barra arriba, abajo, por ambos
+     lados y por fuera, la bola y la barra, el toro con una caja, la barra vertical por el ecuador
+     exterior y los cilindros cruzados, 3.360): fuera → rehusado 88, nada más cambia, el mismo
+     tiempo; en otro (5.700 por modo, con bolas junto al ápice y lunas de pelo hasta 1e-7), 60 más.
+     Su segunda lectura: nulo → rehusado 30, fuera → rehusado 45, nada exacto rehusado ni vuelto
+     erróneo, el mismo tiempo.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
