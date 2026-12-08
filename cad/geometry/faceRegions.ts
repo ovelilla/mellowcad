@@ -2601,17 +2601,29 @@ function pieceOf(s: Curved, periods: Periods): (at: UV) => string {
 }
 
 /**
+ * How much farther from a touch each cut of a run from it lies than the one
+ * before ({@link towardTouches}). WHY not 2: at 2, measuring (volume and
+ * opening) took 7 % to 47 % longer than ungraded in tori with a bar or a box
+ * by a touch, the most for a bar tangent to a torus's top and bottom, up to
+ * 11 pieces a group (second readings' counts); at 4 half the pieces, as
+ * exact (the bar below 7.3e-12 off), and measuring them 8 % faster.
+ */
+const TOUCH_GRADE = 4
+
+/**
  * A run's coordinates from `s0` to `s1` cut where the distance from each
- * of `touches` (the touch's own coordinate, beyond the nearer end) doubles:
- * each piece about as long as its distance from the touch (the one across
- * the middle between two touches up to twice that). WHY: by a touch
+ * of `touches` (the touch's own coordinate, beyond the nearer end) grows
+ * {@link TOUCH_GRADE} times: each piece up to three times as long as its
+ * distance from the touch (the one across the middle between two touches up
+ * to six times). WHY: by a touch
  * the meeting, where its branches cross, is far from any polynomial along
  * the chord, and one rule over eight spans from where the spline gives way
  * to it (the normals' sine 1e-3, within a hundredth of the touch) to 5.46
  * along missed 2e-11 of the chord's own run: a bar tangent to a torus's
  * top and bottom whose caps cut the torus, the torus's face between the
  * four touches 3.1e-10 off its own Stokes measure, the union 3.8e-9 off.
- * Twice the points everywhere left 1.7e-9; graded, 3.6e-11.
+ * Twice the points everywhere left 1.7e-9; graded by 2, 3.6e-11, by
+ * {@link TOUCH_GRADE}, 7.3e-12.
  */
 function towardTouches(
   s0: number,
@@ -2626,7 +2638,9 @@ function towardTouches(
     const to = Math.abs(end - st)
     const way = Math.sign(end - st)
     if (!(from > 0)) continue
-    for (let d = 2 * from; d < to; d *= 2) cuts.push(st + way * d)
+    for (let d = TOUCH_GRADE * from; d < to; d *= TOUCH_GRADE) {
+      cuts.push(st + way * d)
+    }
   }
   const rising = s1 >= s0
   return [...new Set(cuts)].sort((a, b) => (rising ? a - b : b - a))

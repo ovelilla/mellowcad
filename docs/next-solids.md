@@ -1590,6 +1590,31 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      (`runClosed`): el caso, 1,6e-11. Su apertura en algunas uniones sigue hasta 1e-9: `brepOpening`
      lee el área vectorial de un plano por flujos desde puntos a 30 de él, y un plano de 3.000 nodos
      redondea allí 6,6e-11 (su normal por su área, a 5e-14).
+     **Después, el mismo día**, el coste de graduar (+22 % al medir, +47 % la barra arriba y abajo,
+     según la segunda lectura de cd1c9427; la de hoy mide de 7 % a 10 %):
+     cada corte, cuatro veces más lejos del toque que el anterior y no dos (`TOUCH_GRADE`): la mitad de
+     trozos, la barra cuyas tapas cortan el toro 7,3e-12 (antes 3,6e-11), y al medir −7,8 % (las lunas
+     finas, −20,5 %). Probado y retirado: no graduar y partir la regla donde falla su cuerda (esa barra
+     1e-9 fuera salvo tomando toda mitad que mejore, y entonces no más barato); cuatro veces exigiendo
+     mitades cuatro veces mejores (lunas en el origen, 8,4e-10). Su segunda lectura, de los tres
+     commits de la tarde intercalados con HEAD (16.632 y 5.928 booleanas por estado): ningún rehusado →
+     erróneo ni hecho → rehusado; fuera → exacto 43, 40 y 9; exacto → fuera 0, 11 y 2, todos a 1e4 y
+     1e5 (≤ 1,8e-9, su redondeo); abiertos → cerrados 80, 89 y 13; al medir +2,2 %, +6,8 % y −2,2 %
+     frente a HEAD; las siete suites, en verde.
+     **Después, el mismo día**, del punto 3, **sin arreglar**. Probado y retirado: que la regla de
+     6a1b5a7a no rehúse el encuentro sino que lo marque, y que la booleana rehúse su resultado si alguna
+     cara curva no cuadra su ∑w·n por Green en sus parámetros con el de Stokes sobre sus nodos (en su
+     ventana, de 2,5e-6 a 4,7e-6; en los 6 fuera de mi barrido con la regla apagada, de 7e-6 a 1,5e-5
+     de k²; en los exactos, ≤ 1,2e-12 de k²). En mi barrido daba 24 exactas a ×1.000 y nada mal,
+     pero su segunda lectura halló lunas a ×1.000 (de 0,01 a 0,3 tolerancias, g +1e-11; también a
+     ×100, ×200, ×500 y ×5.000) donde el encuentro marcado deja los trozos del lado equivocado: la
+     unión vacía, la intersección la barra entera, el toro menos la barra con volumen negativo, todo
+     cerrado y con Green y Stokes de acuerdo (2,5e-16); y que en 3.472 de 10.372 resultados sanos las
+     dos medidas se separan más de 1e-12 del tamaño al cuadrado (junto a un ápice, hasta 4,2e-8).
+     Sigue la regla. Halló también, igual en HEAD y en los tres commits: la luna de 0,01 tolerancias
+     en el origen, girada o reflejada, el toro menos la barra 5,6e-8 fuera; lunas a ×1.000 con g
+     ±1e-13 de 2,2e-9 a 1,2e-8; a ×0,01 casi todas las familias del toro, hasta 5,75e-7 de k³; la bola
+     a 1e-8 del ápice de un cono en el origen, 8,3e-9.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
