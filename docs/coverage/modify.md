@@ -1533,7 +1533,9 @@ where AutoCAD combines i52: a result whose meeting runs through a cone's apex on
 measured once more and refused unless its faces close), and more than half of those a hair either
 side of that position (of 150, 134 of 300 made, all within 1e-9; a pair once read 3.8e-9 off was
 not found again in 200 against sections by the ball's latitudes, where sections by height, stalled
-at the poles, read one 3.7e-9; the rest refused within 3 s), each refused as above; about a third
+at the poles, read one 3.7e-9; the rest refused within 3 s; fewer since the 7d-13, the rule's
+miss by the apex put back: of 1,260 booleans of 30 balls a hair, 1e-12 to 1e-6, either side of it
+at seven placements, 24 refused made exact, and a ball 1e-8 clear, which came 8.3e-9 off, exact), each refused as above; about a third
 of two bars at right angles one tangent inside the other's side within the tolerance, and of a
 ball and a bar so (of 200 each, gaps from 1e-15 and up to 1,000 from the origin, either way round,
 244 and 225 of 400 made, within 1e-9, the rest refused; a solid open by a pinhole where its faces

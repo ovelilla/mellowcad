@@ -2427,7 +2427,18 @@ function meetingNodesOn(
       const nodes = ruleOn(cuts[k - 1], cuts[k]).map(({ t, w }) => nodeAt(t, w))
       const to: RuleEnd =
         k === cuts.length - 1 ? { t: inner[g1], p: r1 } : nodeAt(cuts[k], 0)
-      out.push(...(closedForm ? runClosed(nodes, from, to, floor) : nodes))
+      // WHY uncapped at an apex: a meeting passing a cone's apex closer
+      // than the tolerance is cut there, its vertex the apex, while the rule
+      // follows the meeting round it: the rule's last piece missed its chord
+      // by the meeting's distance from the apex (a ball 1e-8 clear of it,
+      // the cone's and the ball's faces each open by 5e-8 and the union
+      // 8.3e-9 off, closed or not by where their misses fell).
+      const apex = atApex(brep, from.p) || atApex(brep, to.p)
+      out.push(
+        ...(closedForm
+          ? runClosed(nodes, from, to, apex ? Infinity : floor)
+          : nodes)
+      )
       from = to
     }
   }

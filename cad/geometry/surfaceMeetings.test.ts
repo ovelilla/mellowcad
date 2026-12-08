@@ -1453,6 +1453,52 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     expect(made).toBeGreaterThan(0)
   })
 
+  it("combines a ball 1e-8 clear of a cone's apex, tangent to a ruling, either first, exact and closed, turned and mirrored too (the 7d-13's)", () => {
+    // WHY: the meeting passes the apex closer than the tolerance and is cut
+    // there, its vertex the apex, while the rule of its last piece follows
+    // the meeting round it: it missed its chord by the meeting's distance
+    // from the apex, each face open by 5e-8, five of six 8.3e-9 off and
+    // open by 1.3e-7; turned, all refused for their opening.
+    const [r, h, rho] = [
+      4.570197300701402, 5.328088886667974, 3.7863741003506584,
+    ]
+    const n = Math.hypot(r, h)
+    const c = { x: ((rho + 1e-8) * h) / n, y: 0, z: h - ((rho + 1e-8) * r) / n }
+    const shared = ballConeShared(r, h, rho, c)
+    const turn = rotation(0.7, { x: 1, y: 2, z: 3 })
+    for (const map of [
+      (s: Brep) => s,
+      (s: Brep) => brepMapped(s, turn, turn, false),
+      (s: Brep) =>
+        brepMapped(
+          s,
+          (p) => ({ x: -p.x, y: p.y, z: p.z }),
+          (d) => ({ x: -d.x, y: d.y, z: d.z }),
+          true
+        ),
+    ]) {
+      const cone = map(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0))
+      const ball = map(sphereBrep(c, Z, X, rho))
+      for (const [a, b] of [
+        [cone, ball],
+        [ball, cone],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          const result = brepBoolean(op, a, b)!
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared
+              : op === "intersect"
+                ? shared
+                : brepVolume(a) - shared
+          const v = brepVolume(result)
+          expect(Math.abs(v - want)).toBeLessThan(5e-10)
+          expect(brepOpening(result) * v).toBeLessThan(5e-10)
+        }
+      }
+    }
+  })
+
   it("combines a bar tangent to a mirrored torus's top and bottom, either first, exact and closed, its meeting's seams settled (the 7d-13's)", () => {
     // WHY: the first point of each closed loop, the march's seed, is left
     // within a thousandth of the tolerance of both surfaces, and it is the

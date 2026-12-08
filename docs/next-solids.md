@@ -1652,6 +1652,14 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      de siete cada familia sale exacta o rehusada; a 1e5, hasta 4,8e-9. Medido otra vez el refinado
      del punto 2 (partir por mitades la regla que falla su cuerda más allá de lo que se devuelve): en
      3.360 operaciones no cambia nada; no tomado.
+     **Después, el mismo día**, del punto 1: la bola a 1e-8 del ápice de un cono (en el origen cinco de
+     seis 8,3e-9 fuera, girada rehusada, reflejada exacta por suerte). Cara a cara: el encuentro pasa
+     el ápice a menos de la tolerancia y se corta allí, en el ápice, mientras la regla de su último
+     trozo lo rodea: fallaba su cuerda por esa distancia (1e-8 en 4,2e-6), más de lo que `runClosed`
+     devuelve. Ahora lo que falla un trozo que acaba en el ápice se devuelve sin tope: las dieciocho
+     exactas y cerradas. En mi barrido: rehusado → exacto 24, fuera → exacto 12, abierto → cerrado
+     22, nada a peor; su segunda lectura, rehusado → exacto 27 y 70 (barras junto al ápice), fuera →
+     exacto 15, nada a peor, el mismo tiempo.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
