@@ -1405,6 +1405,40 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar tangent to a torus's top and bottom whose caps cut the torus, either first, exact and closed, its meeting measured graded towards each touch (the 7d-13's)", () => {
+    // WHY: one rule over the first eight spans past where the spline gives
+    // way to the meeting by a touch (the normals' sine 1e-3, 9.6e-3 from it)
+    // to 5.46 along missed 2e-11 of the chord's own run, the meeting
+    // bending fast by the touch: the torus's face between the four touches
+    // read Green 3.1e-10 off its edges' Stokes, the union 3.8e-9 off, open
+    // by 2.8e-9.
+    const [R, r, cx, L] = [
+      14.580172856803983, 7.495667890635808, 9.176306086267399,
+      14.699113366157937,
+    ]
+    const q = 7.495667890635857
+    const torus = torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r)
+    const bar = roundBrep({ x: cx, y: -L, z: 0 }, Y, X, q, q, 2 * L, 1)
+    const shared = torusBarShared(R, r, cx, 0, q, L)
+    for (const [a, b] of [
+      [torus, bar],
+      [bar, torus],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const made = brepBoolean(op, a, b)!
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(made)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(made) * v).toBeLessThan(5e-10)
+      }
+    }
+  })
+
   it("measures a bar across a torus touching its top twice, every boolean either first exact and closed (i28, the 7d-13's)", () => {
     // WHY: where the surfaces touch exactly, their gap nought, no neck was
     // measured on the spline from the ends of the edges there, and each

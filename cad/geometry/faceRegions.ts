@@ -2302,12 +2302,12 @@ function meetingNodesOn(
     const s0 = sigmas[0]
     const s1 = sigmas[ts.length - 1]
     const parts = g1 - g0 > 1 ? 1 : 2
-    const rule =
+    const ruleOn = (a: number, b: number): Rule =>
       poleTurn === null
-        ? gaussRule(s0, s1, parts)
+        ? gaussRule(a, b, parts)
         : unevenRule(
-            s0,
-            s1,
+            a,
+            b,
             parts,
             (sigma) => {
               const uv = uvAt(tAt(sigma))
@@ -2315,6 +2315,16 @@ function meetingNodesOn(
             },
             poleTurn
           )
+    // A run from where the spline gives way to the meeting by a touch.
+    const touches: number[] = []
+    if (before.length > 1 && g0 === 0) {
+      touches.push(dot3(along, trace.point(spans[0])))
+    }
+    if (after.length > 1 && g1 === inner.length - 1) {
+      touches.push(dot3(along, trace.point(spans[spans.length - 1])))
+    }
+    const cuts = towardTouches(s0, s1, touches)
+    const rule = cuts.slice(1).flatMap((b, k) => ruleOn(cuts[k], b))
     for (const { t: sigma, w } of rule) {
       const t = tAt(sigma)
       // Within reach of a cusp both faces take the spline, which keeps to a
@@ -2497,6 +2507,38 @@ function pieceOf(s: Curved, periods: Periods): (at: UV) => string {
     return k
   }
   return (at) => `${index(at.u, us, periods.u)}:${index(at.v, vs, periods.v)}`
+}
+
+/**
+ * A run's coordinates from `s0` to `s1` cut where the distance from each
+ * of `touches` (the touch's own coordinate, beyond the nearer end) doubles:
+ * each piece about as long as its distance from the touch (the one across
+ * the middle between two touches up to twice that). WHY: by a touch
+ * the meeting, where its branches cross, is far from any polynomial along
+ * the chord, and one rule over eight spans from where the spline gives way
+ * to it (the normals' sine 1e-3, within a hundredth of the touch) to 5.46
+ * along missed 2e-11 of the chord's own run: a bar tangent to a torus's
+ * top and bottom whose caps cut the torus, the torus's face between the
+ * four touches 3.1e-10 off its own Stokes measure, the union 3.8e-9 off.
+ * Twice the points everywhere left 1.7e-9; graded, 3.6e-11.
+ */
+function towardTouches(
+  s0: number,
+  s1: number,
+  touches: readonly number[]
+): number[] {
+  const cuts = [s0, s1]
+  for (const st of touches) {
+    const near = Math.abs(s0 - st) <= Math.abs(s1 - st) ? s0 : s1
+    const end = touches.length > 1 ? (s0 + s1) / 2 : near === s0 ? s1 : s0
+    const from = Math.abs(near - st)
+    const to = Math.abs(end - st)
+    const way = Math.sign(end - st)
+    if (!(from > 0)) continue
+    for (let d = 2 * from; d < to; d *= 2) cuts.push(st + way * d)
+  }
+  const rising = s1 >= s0
+  return [...new Set(cuts)].sort((a, b) => (rising ? a - b : b - a))
 }
 
 /** Spans of a meeting's spline integrated together, at most this many. */

@@ -1540,6 +1540,28 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      ni el salto sobre la cuerda (0,5 a 4,8 frente a 0,6 a 28) o sobre el ajuste, ni los cruces de
      tramos junto al nodo tras refinar (la ventana 1.590 y 6.806; 88 exactos más de 100, los 6
      fuera ninguno).
+     **Después, el mismo día**, del punto 4: la barra tangente arriba y abajo con las tapas cortando
+     el toro (14,58, 7,50; la barra en x 9,18), exacta (≤ 1,1e-10) y cerrada (≤ 3,8e-10) en el
+     origen, ≤ 4e-10 reflejada y girada, ≤ 5,8e-10 a 1e4. No era la tangente ni el ajuste de la
+     spline sino la cuadratura: el primer grupo del encuentro tras el tramo de spline junto a un
+     toque (seno 1e-3, a 9,6e-3 del toque en la cuerda) cubría ocho tramos hasta 5,46 con una sola
+     regla, y ∑w·d se apartaba de la cuerda 2,2e-11 (los demás grupos, ≤ 1e-12); el doble de puntos
+     en todo dejaba 1,7e-9.
+     Ahora el grupo pegado a un toque se corta donde se dobla su distancia al toque
+     (`towardTouches`): la cara del toro, Green frente a Stokes de 3,1e-10 a 3e-11. En mi barrido
+     (11.055 operaciones por modo; la barra arriba, abajo, por ambos lados y tangente por fuera, la
+     bola y la barra, cilindros cruzados, la bola en el ápice, lunas, el toro con una caja y con una
+     barra por el ecuador exterior, el loft con una caja; siete colocaciones; anillos): en la barra
+     por ambos lados fuera → exacto 178 y 159 abiertos cerrados (lo que queda en el origen, un caso
+     de 8,9e-10 cuyas tapas acaban justo antes de los toques; a 1e4 hasta 4,3e-9, a 1e5 de 3e-7 a
+     2e-8), anillos a 1e4 19 fuera → exactos; exacto → fuera 21 a 1e5 (hasta 4,7e-9, su redondeo:
+     la mediana de |error| allí, 9e-10 en los dos modos) y 4 a 1e4 rozando el umbral (≤ 7,4e-10);
+     +4 % el tiempo de las booleanas. Su segunda lectura (4.620 booleanas y 150 barridos por modo):
+     ningún rehusado → hecho, 2 lofts a 1e5 abiertos rehusados, fuera → exacto 72, abiertos cerrados
+     169, el caso exacto y cerrado; una unión caja ∪ toro (la cara tangente al ecuador interior)
+     abierta de 1,9e-10 a 8,6e-10 (su error 2e-10), por los puntos que el corte concentra junto al
+     seno 1e-3; medir (volumen y apertura) cuesta +22 % en esas familias (+47 % en la barra por
+     ambos lados): hasta 11 trozos por grupo, mediana 4 a 6.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

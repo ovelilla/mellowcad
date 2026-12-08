@@ -1568,8 +1568,9 @@ from the origin, at its pinch, either here or before the 7d-11), a bar whose sid
 beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
 is measured; a second reading's finding), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
-about one (a bar across a torus a hair, 1e-12, from tangent to both its top and bottom, its caps
-cutting the torus: up to 3.8e-9 off, 2.8e-8 1e4 from the origin and 6.3e-7 at 1e5), two extruded splines nudged apart by less than a
+about one (a bar across a torus a hair, 1e-11, from tangent to both its top and bottom, its caps
+ending just short of the touches: 8.9e-10 off; that family 1e4 from the origin up to 4.3e-9 and
+2e-8 at 1e5), two extruded splines nudged apart by less than a
 hundredth of the tolerance 1e5 from the origin (the tolerance 1e-4 there: up to 6.6e-8 in a
 difference that is the sheet alone, and in some unions, 1e-11 of them; crossing, up to 2.8e-8),
 and crossing or lying back to back within it 1e4 to 1e5 from the origin, where a sheet under a
