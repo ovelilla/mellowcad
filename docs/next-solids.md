@@ -1714,6 +1714,33 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      fuera de un toro a 1e4 (8,744 y 4,953; la barra de 0,673 en x 8,6855, z 5,62537, la barra
      primero) lanzaba un `TypeError` y no un rehúse, igual en HEAD: un lazo de un parche cuya región
      salía sin lazos se leía como uno. Ahora se rehúsa.
+     **Después, el mismo día**, del punto 1: la barra tangente por fuera del toro (10,093 y 5,659; la
+     barra de 0,928 en x 9,894, z 6,585) trasladada 1e4, la barra primero, con el volumen exacto
+     pero abierta (la unión 1,6e-6, la barra menos el toro 1,3e-7). Cara a cara: el grupo del
+     extremo de una lente, que gira 0,35 sobre su cuerda (más que `GROUP_TURN`), se mide sobre la
+     spline del encuentro, y a 1e4 (la tolerancia 1e-5) esa spline acababa 6e-7 del punto del
+     encuentro donde acaban los grupos vecinos: las dos caras, el mismo hueco. Ahora ese tramo se
+     dobla sobre esos dos puntos: las seis cerradas. En mi barrido, antes y después en un proceso
+     (6.048 booleanas de doce familias y 5.040 de la bola junto al ápice del cono, siete
+     colocaciones): en las doce, nada cambia; en el cono, fuera → rehusado 1, abierto → exacto 1,
+     exacto → rehusado 3 (un caso girado cuya intersección ya se rehusaba), exacto → abierto 2 (a
+     1e4, de 4,6e-10 a 5,2e-10 y de 4,9e-10 a 5,9e-10, en el umbral); la misma CPU. Su segunda
+     lectura (918 booleanas: barras y bolas tangentes, cilindros cruzados, cajas en los ecuadores
+     del toro): abierto → cerrado 4, nada a peor; y halló que en un extremo de la arista la flexión
+     deshacía la de `endOff` (forzada, la barra tangente por dentro a la cima del toro de cd296cb5
+     1,2e-7 fuera y abierta 1,2e-6): ahora se mide contra la curva ya doblada sobre el vértice.
+     Probado y **no tomado**, del punto 1: la bola tangente en el ápice del cono a ×0,01 (2,15e-9 y
+     1,11e-9 de k³, cerradas) es una cúspide semicúbica donde las dos ramas del encuentro van más
+     juntas que el ajuste de la spline, y Newton desde ella cae en una u otra: un trozo que cruza
+     falla su cuerda en el hueco, devuelto en sus extremos, donde las columnas de la bola tienen
+     otra altura. En una cúspide la tangente del encuentro va hacia el ápice en una rama y hacia
+     fuera en la otra, y con eso se sujeta cada punto a su rama (el sentido leído una vez por arista,
+     con las dos superficies en un orden fijo, y quitado el tramo sobre la spline junto a la
+     cúspide): las dos exactas y cerradas (4e-14 y 2e-11), y en 5.040 booleanas de ese cono,
+     rehusado → exacto 170, fuera → exacto 38 (los 33 de ×0,01 entre ellos), abierto → exacto 370;
+     pero fuera de nuevo 4 (a 1e4, una bola de 1,12 con δ −1e-10, hasta 1,3e-8) y abiertos 38,
+     +12 % de CPU. Conservar el tramo sobre la spline arregla ese caso y vuelve a abrir las
+     tangentes exactas (δ = 0) de i52 y la 7d-8: sin hacer.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

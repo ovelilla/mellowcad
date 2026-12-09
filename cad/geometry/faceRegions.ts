@@ -2276,17 +2276,42 @@ function meetingNodesOn(
     const off = sub3(trace.point(t), bsplinePoint(edge.curve.curve, t))
     return off.x === 0 && off.y === 0 && off.z === 0 ? null : off
   }
-  const alongSpline = (a: number, b: number): MeetingNode[] => {
+  // `onto`: the meeting's points the stretch's neighbours end at, which it
+  // is bent onto too.
+  const alongSpline = (
+    a: number,
+    b: number,
+    onto?: readonly [Vec3, Vec3]
+  ): MeetingNode[] => {
     const ends = [
       [endOff(a), a, b],
       [endOff(b), b, a],
     ] as const
-    return aside(a, b).map(({ t, w }) => {
+    const at = (t: number) => {
       let { p, d } = curve(t)
       for (const [off, from, to] of ends) {
         if (!off) continue
         p = add3(p, scale3(off, (to - t) / (to - from)))
         d = add3(d, scale3(off, -1 / (to - from)))
+      }
+      return { p, d }
+    }
+    // Against the curve already bent onto an end's vertex (`endOff`), which
+    // is that end's `onto`: against `at`, the bend undid it (a second
+    // reading's finding, forced: the bar tangent inside a torus's top of
+    // cd296cb5 1.2e-7 off, open by 1.2e-6).
+    const by =
+      onto &&
+      ([a, b] as const).map((t, j) => {
+        const off = ends[j][0]
+        return sub3(onto[j], off ? sub3(at(t).p, off) : at(t).p)
+      })
+    return aside(a, b).map(({ t, w }) => {
+      let { p, d } = at(t)
+      if (by) {
+        const k = (t - a) / (b - a)
+        p = add3(p, add3(scale3(by[0], 1 - k), scale3(by[1], k)))
+        d = add3(d, scale3(sub3(by[1], by[0]), 1 / (b - a)))
       }
       return { t, p, d, w }
     })
@@ -2316,13 +2341,19 @@ function meetingNodesOn(
     // the curve's other branch: the loop came open in the face's parameters
     // (a loft's waist beside a box's side, 1e-4 of a face's flux).
     // So a closed edge of one span, its chord nought (an extruded Bézier's).
+    // WHY bent onto `r0` and `r1`: the groups either side end there, on the
+    // meeting, and the spline only within its fit of it: the loop came open
+    // by that fit, both faces alike, a whole column's worth each (a bar
+    // tangent outside a torus 1e4 from the origin, the bar first, its lens's
+    // far end turning 0.35 over a group: the union open by 1.6e-6, the
+    // spline 6e-7 off the meeting there).
     if (
       !(size > 0) ||
       turnOf(trace, inner[g0], inner[g1]) > GROUP_TURN ||
       !runsAlong(trace, inner[g0], along) ||
       !runsAlong(trace, inner[g1], along)
     ) {
-      out.push(...alongSpline(inner[g0], inner[g1]))
+      out.push(...alongSpline(inner[g0], inner[g1], [r0, r1]))
       continue
     }
     // The spline's spans along the chord, to start each point from.

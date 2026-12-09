@@ -1826,6 +1826,46 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("closes a bar tangent outside a torus 1e4 from the origin, the bar first, its turning group bent onto the meeting (the 7d-13's)", () => {
+    // WHY: a group whose curve turns past `GROUP_TURN` (the lens's far end)
+    // is measured on the meeting's spline, which ended 6e-7 off the meeting's
+    // points the groups either side end at: both faces' loops came open by
+    // it, the union and the bar less the torus open by 1.6e-6 and 1.3e-7,
+    // 2.1e-10 off.
+    const [R, r, q, cx, cz, L] = [
+      10.092863582773134, 5.659142452253152, 0.9284563868853983,
+      9.893902298288788, 6.584593599661048, 16.457775219602375,
+    ]
+    const o = { x: 1547.56, y: 1e4, z: -1093.27 }
+    const far = (s: Brep) =>
+      brepMapped(
+        s,
+        (p) => ({ x: p.x + o.x, y: p.y + o.y, z: p.z + o.z }),
+        (d) => d,
+        false
+      )
+    const torus = far(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+    const bar = far(roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1))
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const [a, b] of [
+      [bar, torus],
+      [torus, bar],
+    ] as const) {
+      for (const op of ["union", "intersect", "subtract"] as const) {
+        const result = brepBoolean(op, a, b)!
+        const want =
+          op === "union"
+            ? brepVolume(a) + brepVolume(b) - shared
+            : op === "intersect"
+              ? shared
+              : brepVolume(a) - shared
+        const v = brepVolume(result)
+        expect(Math.abs(v - want)).toBeLessThan(5e-10)
+        expect(brepOpening(result) * v).toBeLessThan(5e-10)
+      }
+    }
+  })
+
   it("combines a bar tangent to a torus's top and bottom whose caps cut the torus, either first, exact and closed, its meeting measured graded towards each touch (the 7d-13's)", () => {
     // WHY: one rule over the first eight spans past where the spline gives
     // way to the meeting by a touch (the normals' sine 1e-3, 9.6e-3 from it)
