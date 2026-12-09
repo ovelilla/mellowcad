@@ -1664,6 +1664,59 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("refuses a bar tangent outside a torus 2.5e-9 inside it whose nodes fail, never its lenses lost (the 7d-13's)", () => {
+    // WHY: the bar dips 5.6e-5 into the tube either side of y = 0; the
+    // march followed the meeting and its nodes failed, "unsupported", and
+    // the faces' samples, which miss lenses 0.009 wide, read them apart:
+    // passed uncut, the six booleans came as if apart, 4.5e-7 off, at the
+    // origin, 1e4 from it and at x1,000.
+    const [R, r, q, cx, cz, L] = [
+      7.966325345914811, 3.106389961785859, 0.7321268964188204,
+      7.945602781381381, 3.838460919029268, 10.59456661987647,
+    ]
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const [k, o] of [
+      [1, { x: 0, y: 0, z: 0 }],
+      [1, { x: 1547.56, y: 1e4, z: -1093.27 }],
+      [1000, { x: 0, y: 0, z: 0 }],
+    ] as const) {
+      const placed = (s: Brep) =>
+        brepMapped(
+          s,
+          (p) => ({ x: k * p.x + o.x, y: k * p.y + o.y, z: k * p.z + o.z }),
+          (d) => d,
+          false,
+          k
+        )
+      const torus = placed(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+      const bar = placed(
+        roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+      )
+      for (const [a, b] of [
+        [torus, bar],
+        [bar, torus],
+      ] as const) {
+        for (const op of ["union", "intersect", "subtract"] as const) {
+          let made: Brep | null
+          try {
+            made = brepBoolean(op, a, b)
+          } catch (e) {
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          const want =
+            op === "union"
+              ? brepVolume(a) + brepVolume(b) - shared * k ** 3
+              : op === "intersect"
+                ? shared * k ** 3
+                : brepVolume(a) - shared * k ** 3
+          const v = made ? brepVolume(made) : 0
+          expect(Math.abs(v - want) / k ** 3).toBeLessThan(5e-10)
+        }
+      }
+    }
+  })
+
   it("combines a bar tangent to a torus's top and bottom whose caps cut the torus, either first, exact and closed, its meeting measured graded towards each touch (the 7d-13's)", () => {
     // WHY: one rule over the first eight spans past where the spline gives
     // way to the meeting by a touch (the normals' sine 1e-3, 9.6e-3 from it)

@@ -1142,6 +1142,21 @@ export function marchedMeeting(
   const { points: starts, leaf } = found
   const tracks: Track[] = []
   const touches: Vec3[] = []
+  // WHY: past the seeds the surfaces are known to cross; where the march,
+  // a span's check or the nodes then fail on what was followed, and the
+  // faces asked about both reach a point of it, "unresolved", thrown
+  // whatever the faces' samples say. "unsupported" let the boolean ask
+  // those samples, which miss a thin lens as the seeds' grid does: a bar
+  // tangent outside a torus, 2.5e-9 inside it at y = 0, its lenses either
+  // side 5.6e-5 deep, whose nodes failed, passed uncut, the six booleans
+  // as if apart (4.5e-7 off), at the origin, 1e4 from it and at x1,000.
+  const lost = (...followed: readonly Vec3[][]): MarchedMeeting =>
+    apart &&
+    [...tracks.map((t) => t.points), ...followed].some((points) =>
+      points.some((p) => !apart(p))
+    )
+      ? "unresolved"
+      : "unsupported"
   // A closed track that went round more than once, or set out from a sharp
   // turn, marched again from where it runs straightest; one from a sharp
   // turn kept where that march does not close (a lens deeper than its rod's
@@ -1163,17 +1178,17 @@ export function marchedMeeting(
       continue
     }
     const ahead = march(la, lb, start, 1, box, size, tolerance)
-    if (!ahead) return "unsupported"
+    if (!ahead) return lost([start])
     // WHY spent too: from a lens's tip a ten-thousandth deep the march went
     // round it until its points ran out, missing the start every time.
     if (ahead.closed || ahead.spent) {
       const again = roundOnce(ahead)
-      if (!again) return "unsupported"
+      if (!again) return lost(ahead.points)
       tracks.push(again)
       continue
     }
     const behind = march(la, lb, start, -1, box, size, tolerance)
-    if (!behind) return "unsupported"
+    if (!behind) return lost(ahead.points)
     // WHY: from a lens's sharp tip the march one way may be lost at once,
     // the surfaces nearly tangent there, and the other way go round the
     // loop, more than once, and close on it: a loop all the same (a rod of
@@ -1181,7 +1196,7 @@ export function marchedMeeting(
     // its faces were measured from the loop's own height; then refused).
     if (behind.closed || behind.spent) {
       const again = roundOnce(behind)
-      if (!again) return "unsupported"
+      if (!again) return lost(behind.points)
       tracks.push(again)
       continue
     }
@@ -1213,7 +1228,7 @@ export function marchedMeeting(
   // The octree ran out where the surfaces keep near each other: grids that
   // saw them touch nowhere may have run past their touching between lines,
   // which would go unasked of the faces (a second reading's finding).
-  if (fellBack && touches.length === 0) return "unsupported"
+  if (fellBack && touches.length === 0) return lost()
   const fine: Track[] = []
   for (const track of tracks) {
     if (track.points.length < 2) continue
@@ -1228,19 +1243,19 @@ export function marchedMeeting(
     // is not: `planeMeetingNodes`).
     const fit = a.kind === "plane" || b.kind === "plane" ? FIT_PLANE : FIT
     const done = refined(la, lb, track, fit * tolerance)
-    if (!done || done === "unresolved") return "unsupported"
+    if (!done || done === "unresolved") return lost(track.points)
     const poles = [...polesOf(a), ...polesOf(b)]
     for (const piece of atPoles(la, lb, done, poles, size, tolerance)) {
       // A span put in to reach a pole is checked against the meeting too.
       const again =
         piece === done ? done : refined(la, lb, piece, fit * tolerance)
-      if (!again || again === "unresolved") return "unsupported"
+      if (!again || again === "unresolved") return lost(piece.points)
       fine.push(again)
     }
   }
   const nodes = new Set<Vec3>()
   const noded = withNodes(la, lb, fine, poles, size, tolerance, nodes)
-  if (!noded) return "unsupported"
+  if (!noded) return lost()
   // WHY again: a node put on a span cuts it in two the march never checked
   // against the meeting. A rod 7e-12 past tangent inside a bar of 2.6 was
   // marched straight through the node in spans 0.126 long, and the node
@@ -1251,7 +1266,7 @@ export function marchedMeeting(
   for (const track of noded) {
     const again = refined(la, lb, track, fit * tolerance, nodes)
     if (again === "unresolved") return again
-    if (!again) return "unsupported"
+    if (!again) return lost(track.points)
     checked.push(again)
   }
   return checked.map((track) => {

@@ -1660,6 +1660,25 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      exactas y cerradas. En mi barrido: rehusado → exacto 24, fuera → exacto 12, abierto → cerrado
      22, nada a peor; su segunda lectura, rehusado → exacto 27 y 70 (barras junto al ápice), fuera →
      exacto 15, nada a peor, el mismo tiempo.
+     **9/12/2026**, del punto 1, medido otra vez en HEAD (6.552 booleanas de trece familias, el
+     loft y una barra en el prisma de un círculo racional por la identidad, siete colocaciones): el
+     toro con la caja desde R + r − 1e-5 sale exacto a ×1.000 y girado (la intersección, 1e-17 de
+     k³) y rehusado en las demás colocaciones; abierta a ×1.000 la unión con la caja primero, 1e-7
+     de k³, donde la misma caja apartada del toro abre 1,35e-8: el redondeo de `brepOpening` en
+     planos de 2e4. El cono con la bola, δ 1e-7, a ×0,01: exacto (2e-13). Halló una falla nueva:
+     la barra tangente por fuera de un toro 2,5e-9 dentro de él en y = 0 (7,966 y 3,106; la barra
+     de 0,732 en x 7,946), hundida 5,6e-5 en el tubo a cada lado. La marcha seguía el encuentro,
+     fallaban sus nodos (`withNodes`), «unsupported», y la booleana preguntaba entonces a las
+     muestras de las caras (`facesMayMeet`), que no ven lentes de 0,009 de ancho: sin cortar, las
+     seis como si no se tocaran, 4,5e-7 fuera, en el origen, a 1e4 y a ×1.000. Ahora, pasadas las
+     semillas, un fallo de la marcha, de la comprobación de sus tramos o de sus nodos sobre lo
+     seguido, donde las dos caras alcanzan un punto suyo, es «unresolved» y se rehúsa. En mi
+     barrido (3.276 por modo): nada cambia, el mismo tiempo. Su segunda lectura (3.192 por modo:
+     esa barra con g de ±1e-13 a ±1e-7 y seis familias más, siete colocaciones): fuera →
+     rehusado 213, nada más, el mismo tiempo; a propuesta suya, el fallo mira también lo seguido
+     antes y la salida en que las semillas cayeron a las rejillas sin toques (`fellBack`). Halló,
+     igual antes y después, la misma barra 1e-9 dentro: un lazo en ocho sin nodo (el commit
+     siguiente).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

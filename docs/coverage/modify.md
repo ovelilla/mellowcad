@@ -1554,7 +1554,10 @@ split, would settle on the other branch of the neck between them (a bar 6e-10 pa
 torus, or 2e-11 short at its top mirrored, which came up to 1.08e-6 off), and where it crosses
 itself at a neck between two lobes either of which lies within ten tolerances of touching (a bar
 tangent outside a torus at ×0.01, its lenses 3.1 tolerances deep, whose intersection came 3e-4 of
-itself off); a sliver between a
+itself off), and where the meeting, once followed, cannot be cut at its nodes or checked span by
+span on a stretch both faces reach (a bar tangent outside a torus 2.5e-9 inside it, its lenses either
+side 5.6e-5 deep, which came as if apart, 4.5e-7 off, at the origin, 1e4 from it and at ×1,000); a
+sliver between a
 meeting's curve and another curve with the same ends, parted by more than half the tolerance and
 less than ten times it, refused (a bar 1e-11 over a torus's top 1e5 from the origin or at ×0.01,
 each cap's lune outside the torus 4.2 tolerances high, which came up to 1.29e-4 off; such lunes from
