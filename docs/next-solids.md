@@ -1741,6 +1741,21 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      pero fuera de nuevo 4 (a 1e4, una bola de 1,12 con δ −1e-10, hasta 1,3e-8) y abiertos 38,
      +12 % de CPU. Conservar el tramo sobre la spline arregla ese caso y vuelve a abrir las
      tangentes exactas (δ = 0) de i52 y la 7d-8: sin hacer.
+     **Después, el mismo día**, de lo mismo: aquel caso de 1e4 (cr 5,317, ch 6,602, ρ 1,123,
+     δ −1e-10). Cara a cara, junto al ápice los puntos del encuentro se dispersaban 1e-7 de una rama
+     a otra (las ramas, a 1e-5 del ápice, a 3e-8): allí el signo de la tangente es el del redondeo, y
+     sin el tramo sobre la spline cada cara tomaba otros puntos. La zona de la spline definida por el
+     seno de las normales en su punto (bajo 1e-5 o 1e-4, a menos de 1e-2 de la caja) y no por una
+     distancia fija: ese caso exacto y cerrado (1,7e-10), las dos nuevas pruebas y las del ápice
+     (i52, la 7d-8) en verde. En 5.040 booleanas de ese cono, con 1e-5: rehusado → exacto 170,
+     fuera → exacto 38, abierto → exacto 373, nada fuera; pero abiertos 39 (exacto → abierto 24,
+     rehusado → abierto 15; de 5e-10 a 1,9e-7, la mediana 7,4e-9), que el control del núcleo deja
+     pasar porque mide la apertura relativa al volumen (`MAX_OPENING`, 3e-9), +13 % de CPU; con
+     1e-4, 47. Cada cara deja su lazo sin cerrar por dentro en la frontera de la zona (∑w·d de la
+     del cono 4,5e-6), igual que en HEAD (1,9e-6) pero sin que sus Green coincidan. Probado y
+     retirado: doblar la zona como el tramo de un toque, sobre el punto del encuentro donde acaba
+     (`touchReach`): otro caso a 1e4 1,4e-8 fuera; y, en la resiembra, un umbral de seno, el lado
+     más cercano o un alcance de 1e-3 de la caja, que no cambian nada. Sin hacer.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
