@@ -1283,4 +1283,14 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   recorte: `/fr` queda en 255.479 bytes, 521 bajo sus 250 KiB, así que el siguiente idioma `live`
   necesitará uno; `/tr` 270.626. Sus URL entran al final de la cola de §7 cuando el dueño publique;
   sin revisión nativa todavía (`docs/i18n/tr.md`).
+- L8, tailandés: el dueño pidió el 9/12/2026 el idioma de más demanda entre el tailandés, el
+  ucraniano y el neerlandés (el persa espera su decisión sobre Irán; el turco, otra sesión a la
+  vez). Medido el 9/12 con el método de la auditoría (`docs/plans/th-language.md`): el tailandés,
+  208 sugerencias en tailandés para todas las intenciones, las órdenes sobre todo («คำสั่ง autocad
+  ทั้งหมด», «คำสั่ง offset autocad»), Tailandia 133 en el índice; el ucraniano, 32, y Ucrania busca
+  en ruso, que ya sirve `/ru` (sus 1.733 impresiones en Search Console son consultas rusas); el
+  neerlandés busca las órdenes en inglés. `global`, como el vietnamita: sin AutoCAD ni ayuda en
+  tailandés. Una cara propia, Anuphan (18,9 KB, la única que cabe en los 275 KiB; Noto Sans Thai,
+  26,9 KB, no); el corte de palabras lo hacen los navegadores y, en la tarjeta, `Intl.Segmenter`;
+  la tarjeta necesita sus marcas de tono altas aparte, porque Satori no apila marcas.
 - 10 Medición: la primera, un mes después del push de 01–02.
