@@ -1,0 +1,166 @@
+---
+title: "AutoCAD çizim örnekleri"
+metaTitle: "AutoCAD çizim örnekleri, çözümlü ve ücretsiz"
+description: "Başlangıçtan ileri seviyeye AutoCAD çizim örnekleri: 2D, izometrik ve 3D; her biri adım adım çözülmüş ve ücretsiz online çizim editöründe çizimiyle açılır."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD alıştırma çizimlerini nerede bulabilirim?","answer":"Burada: her alıştırmanın ölçülendirilmiş çizimi, çalıştırdığı komutlar ve adım adım çözümü vardır; tarayıcıda, AutoCAD gibi çalışan ücretsiz bir çizim editöründe açılır. Başlangıç seviyesindekilerle başlayın; kullandıkları her komut, ne işe yaradığına ve sorduğu seçeneklere götürür."},{"question":"AutoCAD'i online ve ücretsiz çalışabilir miyim?","answer":"Evet. MellowCAD tarayıcıda, ücretsiz ve hesapsız çalışır: AutoCAD'in komutlarını ve kısayollarını yazar, istemlerine aynı sırayla, aynı seçenek harfleriyle yanıt verirsiniz. AutoCAD değildir: DXF dosyalarını açar ve kaydeder ama DWG'yi henüz açamaz; 3D katıları da henüz kısmidir."},{"question":"Alıştırmaların çözümleri var mı?","answer":"Her alıştırma, çiziminin altında adım adım çözülmüştür. Motor her adımı çizer ve komut satırı geçmişini yazar; böylece kendi geçmişinizi onunla satır satır karşılaştırabilirsiniz."},{"question":"Alıştırmaları yazdırabilir veya PDF olarak kaydedebilir miyim?","answer":"Evet. Bir alıştırmanın sayfası tek başına, beyaz üzerine koyu çizgilerle, önce çizim, sonra adımlar olarak yazdırılır; tarayıcınızın yazdırma penceresi onu PDF olarak kaydeder."}]
+---
+
+AutoCAD alıştırması için çizimler: ilk contadan 3D katılara kadar, her biri ölçüleri, çalıştırdığı komutlar ve adım adım çözümüyle. Motor her adımı çizer ve komut satırı geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Birini çizim editöründe açın; çizimi, sizinkini çizeceğiniz alanın yanında durur; tarayıcınızda, kurulacak bir şey ve açılacak bir hesap olmadan.
+
+## Başlangıç [#beginner]
+
+### AutoCAD 2D çizim örneği: conta [#gasket]
+
+<Session name="exercises/gasket" caption="Ölçülendirilmiş 120'ye 80 conta." />
+
+AutoCAD'de conta çizimi: köşeleri yuvarlatılmış plaka, merkez deliği, birinden kopyalanan dört delik, eksen çizgileri ve ölçüler, adım adım, ücretsiz.
+
+- **Alıştırma:** Başlangıç · Makine · 2D
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket)
+
+### AutoCAD 2D çizim örneği: L braket [#l-bracket]
+
+<Session name="exercises/l-bracket" caption="Sol alt köşesinden ölçülendirilmiş 100'e 80 L braket." />
+
+AutoCAD'de göreceli koordinatlarla L braket çizimi: dış çizgisi, bir fillet, iki delik ve ortak başlangıçlı ölçüler, adım adım çözümlü. Online ücretsiz.
+
+- **Alıştırma:** Başlangıç · Makine · 2D
+- **Komutlar:** [`LINE`](/docs/commands/line), [`FILLET`](/docs/commands/fillet), [`CIRCLE`](/docs/commands/circle), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMBASELINE`](/docs/commands/dimbaseline), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket)
+
+### AutoCAD 2D çizim örneği: plan görünüşünde merdiven [#stairs]
+
+<Session name="exercises/stairs" caption="Plan görünüşünde 280'e 100 santimetre düz bir merdiven kolu; oku çıkış yönünü gösteriyor." />
+
+AutoCAD'de düz merdiven planı çizimi: bir çizgi ve dikdörtgen çoğaltmayla on basamak, çıkış yönü oku ve ölçüler. Adım adım, online ücretsiz.
+
+- **Alıştırma:** Başlangıç · Mimarlık · 2D
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`LINE`](/docs/commands/line), [`ARRAYRECT`](/docs/commands/arrayrect), [`PLINE`](/docs/commands/pline), [`DIMLINEAR`](/docs/commands/dimlinear)
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs)
+
+### AutoCAD 3D çizim örneği: bağlantı plakası [#mounting-plate]
+
+<Session name="exercises/mounting-plate" caption="Plakanın dış çizgisi; 100'e 60, dört delikli, ölçülendirilmiş." />
+
+AutoCAD 3D'de bağlantı plakası modeli: bölgeler, delikler için çıkarma ve tek bir EXTRUDE katıyı oluşturur, adım adım. 3D'yi online ücretsiz deneyin.
+
+- **Alıştırma:** Başlangıç · Makine · 3D katı
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+
+## Orta [#intermediate]
+
+### AutoCAD 2D çizim örneği: flanş [#flange]
+
+<Session name="exercises/flange" caption="140 çapında flanş; kama yuvası, sekiz deliği ve çap ölçüleriyle." />
+
+AutoCAD'de flanş çizimi: kama yuvası budanmış merkez deliği, kutupsal çoğaltmayla sekiz delik, eksen çizgileri ve çaplar, adım adım. Online ücretsiz.
+
+- **Alıştırma:** Orta · Makine · 2D
+- **Komutlar:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`TRIM`](/docs/commands/trim), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`LINE`](/docs/commands/line), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange)
+
+### AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler [#round-table]
+
+<Session name="exercises/round-table" caption="Plan görünüşünde altı sandalyeli 120 çapında yuvarlak masa, santimetre cinsinden ölçülendirilmiş." />
+
+AutoCAD'de altı sandalyeli yuvarlak masa çizimi: bir sandalye, masanın merkezi etrafında kutupsal çoğaltma ve ölçüler, adım adım. Online ücretsiz.
+
+- **Alıştırma:** Orta · Mimarlık · 2D
+- **Komutlar:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table)
+
+### AutoCAD 2D çizim örneği: arsa planı [#plot-of-land]
+
+<Session name="exercises/plot-of-land" caption="Metre cinsinden beş kenarlı bir arsa; her kenarı ve bir açısı ölçülendirilmiş." />
+
+AutoCAD'de kenar uzunlukları ve açılarından kutupsal (polar) koordinatlarla arsa çizimi, alanını ölçme ve ölçülendirme. Adım adım, online ücretsiz.
+
+- **Alıştırma:** Orta · İnşaat · 2D
+- **Komutlar:** [`PLINE`](/docs/commands/pline), [`AREA`](/docs/commands/area), [`DIMALIGNED`](/docs/commands/dimaligned), [`DIMANGULAR`](/docs/commands/dimangular)
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land)
+
+### AutoCAD 2D çizim örneği: kademeli mil [#shaft]
+
+<Session name="exercises/shaft" caption="Yan görünüşte 150 uzunluğunda kademeli mil; uzunlukları zincirleme ölçülendirilmiş." />
+
+AutoCAD'de kademeli mil çizimi: polyline olarak dış çizgisinin yarısı, pah kırma, eksene göre aynalama ve zincirleme uzunluk ölçüleri. Adım adım, ücretsiz.
+
+- **Alıştırma:** Orta · Makine · 2D
+- **Komutlar:** [`PLINE`](/docs/commands/pline), [`CHAMFER`](/docs/commands/chamfer), [`MIRROR`](/docs/commands/mirror), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMCONTINUE`](/docs/commands/dimcontinue)
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft)
+
+### AutoCAD izometrik çizim örneği: kademeli blok [#isometric-block]
+
+<Session name="exercises/isometric-block" caption="İzometrik kademeli blok; 60 uzunluğunda, 40 derinliğinde ve 40 yüksekliğinde, boyutları kenarları boyunca ölçülendirilmiş." />
+
+AutoCAD'de kademeli bloğun izometrik çizimi: LINE ve 30°, 90° ve 150° eksenleri boyunca kutupsal (polar) koordinatlar ve ölçüler. Adım adım, ücretsiz.
+
+- **Alıştırma:** Orta · Makine · İzometrik
+- **Komutlar:** [`LINE`](/docs/commands/line), [`DIMALIGNED`](/docs/commands/dimaligned)
+- [AutoCAD izometrik çizim örneği: kademeli blok](/docs/exercises/isometric-block)
+
+### AutoCAD 3D çizim örneği: kasnak [#pulley]
+
+<Session name="exercises/pulley" caption="Ekseninin yanında kasnağın yarım kesiti; eksene olan mesafeleri ölçülendirilmiş." />
+
+AutoCAD 3D'de kasnak modeli: kapalı polyline olarak yarım kesiti, Y ekseni etrafında döndürülerek katıya dönüşür, adım adım. 3D'yi online ücretsiz deneyin.
+
+- **Alıştırma:** Orta · Makine · 3D katı
+- **Komutlar:** [`PLINE`](/docs/commands/pline), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`REVOLVE`](/docs/commands/revolve), [`ZOOM`](/docs/commands/zoom)
+- [AutoCAD 3D çizim örneği: kasnak](/docs/exercises/pulley)
+
+## İleri [#advanced]
+
+### AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu [#link]
+
+<Session name="exercises/link" caption="Teğet çizgilerle birleştirilmiş, aralarında 90 bulunan iki göbekli, ölçülendirilmiş bir bağlantı kolu." />
+
+AutoCAD'de bağlantı kolu çizimi: Teğet nesne kenetlemesiyle iki göbeğe teğet çizgiler, aradaki yayların budanması ve ölçüler. Online ücretsiz.
+
+- **Alıştırma:** İleri · Makine · 2D
+- **Komutlar:** [`CIRCLE`](/docs/commands/circle), [`LINE`](/docs/commands/line), [`TRIM`](/docs/commands/trim), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- [AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu](/docs/exercises/link)
+
+### AutoCAD 3D çizim örneği: yatak bloğu [#bearing-block]
+
+<Session name="exercises/bearing-block" caption="Plan görünüşünde 100'e 60 yatak bloğu; göbeği, mil deliği ve delikleri ölçülendirilmiş." />
+
+AutoCAD 3D'de yatak bloğu modeli: EXTRUDE, birleşim, ardından silindir olarak mil deliği ve iki cıvata deliği çıkarma, adım adım. 3D online ücretsiz.
+
+- **Alıştırma:** İleri · Makine · 3D katı
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## Adım adım kılavuzlar [#guides]
+
+Alıştırmaların becerileri tek tek: koordinat girme, bir evin kat planı, 3D'ye çevrilen bir 2D çizim. Her kılavuz her adımın çizimini ve geçmişini gösterir.
+
+- [AutoCAD koordinat sistemi](/docs/coordinates): AutoCAD'de nokta girmek: mutlak, göreceli ve kutupsal (polar) koordinat, verilen açıda verilen boyda çizgi, kutupsal izleme. Online ücretsiz deneyin.
+- [AutoCAD kat planı çizimi](/docs/floor-plan): AutoCAD'de bir evin kat planı nasıl çizilir: OFFSET ile duvarlar, iç duvar, TRIM ile açılan boşluklar, açılış yaylarıyla kapılar, pencereler ve ölçüler.
+- [AutoCAD'de 2D çizimi 3D'ye çevirme](/docs/2d-to-3d): AutoCAD'de 2D çizimi 3D katıya çevirme: kapalı profili EXTRUDE, PRESSPULL ve REVOLVE ile, birleşim ve çıkarma. Online ücretsiz 3D katılar, henüz kısmi.
+
+## Alıştırmalar nasıl çalışır [#how]
+
+Bir alıştırma çizim editöründe, ölçülendirilmiş çizimiyle, orijinin solunda açılır: sizinkini, çözümünde olduğu gibi 0,0'dan çizin. Çizdikleriniz bu tarayıcıda yalnızca o alıştırma için saklanır. Üzerinde çalıştığınız çizim olduğu gibi kalır ve editörü kendi başına açtığınızda geri gelir. Bir alıştırmaya baştan başlamak için NEW komutunu çalıştırın, sonra alıştırmayı sayfasından açın. Her sayfa tek başına yazdırılır, önce çizim, sonra adımlar; tarayıcınızın yazdırma penceresi onu PDF olarak kaydeder.
+
+## Sorular [#questions]
+
+### AutoCAD alıştırma çizimlerini nerede bulabilirim?
+
+Burada: her alıştırmanın ölçülendirilmiş çizimi, çalıştırdığı komutlar ve adım adım çözümü vardır; tarayıcıda, AutoCAD gibi çalışan ücretsiz bir çizim editöründe açılır. Başlangıç seviyesindekilerle başlayın; kullandıkları her komut, ne işe yaradığına ve sorduğu seçeneklere götürür.
+
+### AutoCAD'i online ve ücretsiz çalışabilir miyim?
+
+Evet. MellowCAD tarayıcıda, ücretsiz ve hesapsız çalışır: AutoCAD'in komutlarını ve kısayollarını yazar, istemlerine aynı sırayla, aynı seçenek harfleriyle yanıt verirsiniz. AutoCAD değildir: DXF dosyalarını açar ve kaydeder ama DWG'yi henüz açamaz; 3D katıları da henüz kısmidir.
+
+### Alıştırmaların çözümleri var mı?
+
+Her alıştırma, çiziminin altında adım adım çözülmüştür. Motor her adımı çizer ve komut satırı geçmişini yazar; böylece kendi geçmişinizi onunla satır satır karşılaştırabilirsiniz.
+
+### Alıştırmaları yazdırabilir veya PDF olarak kaydedebilir miyim?
+
+Evet. Bir alıştırmanın sayfası tek başına, beyaz üzerine koyu çizgilerle, önce çizim, sonra adımlar olarak yazdırılır; tarayıcınızın yazdırma penceresi onu PDF olarak kaydeder.

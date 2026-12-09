@@ -1,0 +1,67 @@
+---
+title: "AutoCAD DIMALIGNED komutu"
+metaTitle: "AutoCAD DIMALIGNED komutu (DAL): hizalı ölçü"
+description: "AutoCAD DIMALIGNED (DAL) ile eğik kenar ölçülendirme, istem istem: iki nokta ya da bir nesne, sonra paralel ölçü çizgisi. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de DIMALIGNED kısayolu nedir?","answer":"DAL ya da DIMALI yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; _DIMALIGNED ise AutoCAD'in her dilinde çalışır."},{"question":"DIMLINEAR ile DIMALIGNED arasındaki fark nedir?","answer":"Eğik bir kenarda DIMLINEAR, ölçü çizgisi yatay ya da dikey olduğu için kenarın genişliğini ya da yüksekliğini verir; DIMALIGNED ise ölçü çizgisini kenara paralel çizerek uzunluğunu verir. X ya da Y boyunca uzanan bir kenarda ikisi de aynı sayıyı verir."},{"question":"AutoCAD'de eğik çizgi nasıl ölçülendirilir?","answer":"DIMALIGNED ile: ilk istemde Enter tuşuna basın, çizgiyi seçin ve ölçüyü istediğiniz yana yerleştirin. Ya da iki ucunu, başlangıç noktaları tam olsun diye Uç nokta nesne kenetlemesiyle seçin."},{"question":"Ölçü yazısı elle nasıl değiştirilir?","answer":"Ölçüyü yerleştirmeden önce Text seçeneğini seçip metni yazın: <> ölçü değerinin yerini tutar, bu yüzden “<> mm” değeri ve ardından birimini yazar; hiçbir şey yazmadan basılan Enter yalnızca ölçü değerini korur. Yerleştirdikten sonra Özellikler paletindeki Yazı geçersiz kılma satırı onu değiştirir."}]
+---
+
+DIMALIGNED iki nokta arasındaki gerçek uzaklığı ölçer: ölçü çizgisi, açısı ne olursa olsun bu noktalardan geçen doğruya paralel uzanır; [`DIMLINEAR`](/docs/commands/dimlinear) ise yalnızca X ya da Y boyunca ölçer. İstemleri [`DIMLINEAR`](/docs/commands/dimlinear) komutununkilerle aynıdır: birinci ve ikinci ölçü bağlama çizgisinin başlangıç noktası ya da Enter tuşuna basıp iki ucu için bir çizgi, yay ya da polyline parçası seçmek; ardından ölçü çizgisinin yeri, iki yandan herhangi birinde. Seçilen bir çember, seçtiğiniz noktadan geçen çapını verir. Komut satırı ölçü değerini yazar ve komut sona erer.
+
+- **Komut:** `DIMALIGNED`
+- **Kısayollar:** `DIMALI`, `DAL`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DAL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="dimaligned" caption="Bir üçgenin eğik kenarı boyunca ölçülendirilmesi: iki ucu, ardından ölçü çizgisinin yeri." />
+
+## Seçenekler [#options]
+
+### `Text` (`T`) [#text]
+
+Ölçü değeri yerine yazılacak metni ister ve ölçü değerini varsayılan olarak önerir: Enter ölçü değerini korur. Yazdığınız metinde `<>` ölçü değerinin yerini tutar.
+
+### `Angle` (`A`) [#angle]
+
+Yazının açısını ister; yazı ölçü çizgisi boyunca değil, bu açıyla çizilir. 0 onu yeniden çizgi boyunca yerleştirir.
+
+## Henüz yapmadıkları [#missing]
+
+Mtext: bir ölçünün yazısı tek satırdır ve komut satırında `Text` ile verilir, yazı düzenleyicisinde asla. `Angle` ile bir açı verildiğinde AutoCAD yazıyı ölçü çizgisinin ortasına yerleştirir; burada yazı, açı verilmemiş gibi çizginin üstünde kalır. Ölçü ilişkisel değildir: ölçtüğü nesneyi izlemez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimaligned--dal--es-acoalineada--acoali--pt-br-cotaalin--coa--dimali--fr-cotali--cota--it-dimallineata--dal--de-bemausg--bma--ru-рзмпарал--рпа--pl-wymnormalny--wn--wymno--cs-kótysrovnej--kso--kotyso--hu-méretilleszt--mil--mill)
+
+## Sorular [#questions]
+
+### AutoCAD'de DIMALIGNED kısayolu nedir?
+
+`DAL` ya da `DIMALI` yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; `_DIMALIGNED` ise AutoCAD'in her dilinde çalışır.
+
+### DIMLINEAR ile DIMALIGNED arasındaki fark nedir?
+
+Eğik bir kenarda [`DIMLINEAR`](/docs/commands/dimlinear), ölçü çizgisi yatay ya da dikey olduğu için kenarın genişliğini ya da yüksekliğini verir; DIMALIGNED ise ölçü çizgisini kenara paralel çizerek uzunluğunu verir. X ya da Y boyunca uzanan bir kenarda ikisi de aynı sayıyı verir.
+
+### AutoCAD'de eğik çizgi nasıl ölçülendirilir?
+
+DIMALIGNED ile: ilk istemde Enter tuşuna basın, çizgiyi seçin ve ölçüyü istediğiniz yana yerleştirin. Ya da iki ucunu, başlangıç noktaları tam olsun diye Uç nokta nesne kenetlemesiyle seçin.
+
+### Ölçü yazısı elle nasıl değiştirilir?
+
+Ölçüyü yerleştirmeden önce `Text` seçeneğini seçip metni yazın: `<>` ölçü değerinin yerini tutar, bu yüzden `<> mm` değeri ve ardından birimini yazar; hiçbir şey yazmadan basılan Enter yalnızca ölçü değerini korur. Yerleştirdikten sonra Özellikler paletindeki Yazı geçersiz kılma satırı onu değiştirir.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land)
+- [AutoCAD izometrik çizim örneği: kademeli blok](/docs/exercises/isometric-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD'de ölçülendirme: DIMLINEAR komutu](/docs/commands/dimlinear)
+- [AutoCAD DIMANGULAR komutu](/docs/commands/dimangular)
+- [AutoCAD DIMCONTINUE komutu](/docs/commands/dimcontinue)
+- [AutoCAD DIMSTYLE komutu](/docs/commands/dimstyle)

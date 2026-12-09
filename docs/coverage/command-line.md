@@ -145,6 +145,11 @@ angle typed in the tooltip's two fields (`100<45` here), and Insertion's `of` (e
 ### Command names
 
 **Implemented:** names and aliases of the command language (the engine's catalog), case-insensitive;
+a Turkish keyboard's dotted `İ` and dotless `ı` read as `I` in a typed name, alias, keyword, system
+variable or colour name (`LİNE`, `lıne`, `CİRCLE`'s `DİAMETER`, `GRİDMODE`, `WHİTE`) — a deviation:
+the 2027 console refuses `LİNE` and `lıne` as unknown commands (en-US, 09/12/2026); WHY, the
+owner's word: a Turkish keyboard's Caps Lock types `İ`, and no word of any command language holds
+either letter (`typedUpper`, docs/i18n/tr.md); a name that is the drawing's keeps them;
 `_` plus the global name in every language, English included (`_LINE`); `'` before a transparent
 one mid-command, and an unknown name's refusal (both under Command window); Enter/Space repeats;
 autocomplete. While a command asks for a value or a point, what is typed there answers it —

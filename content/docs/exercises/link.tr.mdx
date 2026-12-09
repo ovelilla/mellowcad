@@ -1,0 +1,58 @@
+---
+title: "AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu"
+metaTitle: "AutoCAD çizim örneği: bağlantı kolu"
+description: "AutoCAD'de bağlantı kolu çizimi: Teğet nesne kenetlemesiyle iki göbeğe teğet çizgiler, aradaki yayların budanması ve ölçüler. Online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu bağlantı kolunu milimetre olarak çizin: aralarında 90 bulunan, 20 ve 12 yarıçaplı, 10 ve 6 yarıçapla delinmiş iki göbek; ikisine de teğet çizgilerle birleştirilmiş, çizgiler arasındaki yaylar budanarak atılmış. Teğet çizgiler iki uçta da Teğet nesne kenetlemesini kullanır; ardından [`TRIM`](/docs/commands/trim) her göbeğin çemberini bir yaya dönüştürür.
+
+- **Alıştırma:** İleri · Makine · 2D
+- **Komutlar:** [`CIRCLE`](/docs/commands/circle), [`LINE`](/docs/commands/line), [`TRIM`](/docs/commands/trim), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=link); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/link" caption="Teğet çizgilerle birleştirilmiş, aralarında 90 bulunan iki göbekli, ölçülendirilmiş bir bağlantı kolu." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Göbekleri çizin [#bosses]
+
+“Kalın çizgi” katmanında, [`CIRCLE`](/docs/commands/circle) ile, her biri yarıçapıyla dört çember: `0,0` noktasında `20` ve `10`, `90,0` noktasında `12` ve `6`.
+
+<Session name="exercises/link/bosses" caption="1. Göbekleri çizin" />
+
+### 2. Teğet çizgileri çizin [#tangents]
+
+[`LINE`](/docs/commands/line), ardından tek bir nokta için Teğet nesne kenetlemesi olan `_TAN` yazın ve büyük çemberi üst kısmına yakın bir yerden seçin; yine `_TAN` yazın ve küçük çemberi üst kısmına yakın bir yerden seçin. Çizgi ikisine de teğettir. Alt tarafta da aynısını yapın.
+
+<Session name="exercises/link/tangents" caption="2. Teğet çizgileri çizin" />
+
+### 3. Yayları budayın [#trim]
+
+[`TRIM`](/docs/commands/trim): her göbeği iki çizginin arasından, diğer göbeğe bakan tarafından seçin. İç yaylar kaybolur ve her çember bir yay olur.
+
+<Session name="exercises/link/trim" caption="3. Yayları budayın" />
+
+### 4. Eksen çizgilerini çizin [#centreLines]
+
+“Eksen çizgisi” katmanında, iki merkezden geçen eksen ve her göbeği enine kesen birer çizgi.
+
+<Session name="exercises/link/centreLines" caption="4. Eksen çizgilerini çizin" />
+
+### 5. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında, merkezler arası mesafe [`DIMLINEAR`](/docs/commands/dimlinear) ile, göbeklerin yarıçapları [`DIMRADIUS`](/docs/commands/dimradius) ile ve deliklerinin çapları [`DIMDIAMETER`](/docs/commands/dimdiameter) ile.
+
+<Session name="exercises/link/dimensions" caption="5. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block): İleri · Makine · 3D katı
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket): Başlangıç · Makine · 2D
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket): Başlangıç · Makine · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

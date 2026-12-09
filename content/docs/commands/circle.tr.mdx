@@ -1,0 +1,80 @@
+---
+title: "AutoCAD CIRCLE komutu"
+metaTitle: "AutoCAD CIRCLE komutu (C): çember çizimi"
+description: "AutoCAD CIRCLE (C) komutu nasıl kullanılır, istem istem: merkez ve yarıçap ya da Diameter, 2P, 3P ve Ttr, iki nesneye teğet çember. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de CIRCLE kısayolu nedir?","answer":"C, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _CIRCLE de."},{"question":"İki çizgiye teğet çember nasıl çizilir?","answer":"Ttr seçin, çemberin değmesi gereken yerin yakınından önce birinci, sonra ikinci çizgiyi seçin ve yarıçapı yazın."},{"question":"Üç nesneye teğet çember nasıl çizilir?","answer":"3P seçin ve üç noktanın her birinden önce _TAN yazın; her nesneyi çemberin ona değmesi gereken yerin yakınından seçin."},{"question":"Çapıyla çember nasıl çizilir?","answer":"Merkezi verin, ardından Diameter seçip çapı yazın. Ya da 2P seçin ve çapın iki ucunu verin."}]
+---
+
+CIRCLE (çember), merkezinden ve yazılan ya da çember üzerindeki bir noktayla verilen yarıçapından ya da ilk isteminin sunduğu diğer yollardan biriyle bir çember çizer. Yarıçapta Enter, çizim için saklanan son çemberin boyutunu yineler. Yarıçapı verirken merkezden imlece kehribar renkli kesikli bir çizgi uzanır; çapı verirken bu çizgi, AutoCAD'in çizdiği gibi çemberin dışına taşar. Çember ilk noktasının düzleminde durur; noktanın kendi Z'si yoksa geçerli yükseltide.
+
+- **Komut:** `CIRCLE`
+- **Kısayollar:** `C`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `C` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="circle" caption="Üç çember: merkez ve yarıçap, bir çapın iki ucu (2P), merkez ve Diameter." />
+
+## Seçenekler [#options]
+
+### `3P` [#3p]
+
+Üç noktadan geçen. Her birinde `_TAN` ile Teğet kenetlemesi yazılırsa AutoCAD'in Tan, Tan, Tan seçeneği olur: üç nesneye değen çember.
+
+### `2P` [#2p]
+
+Bir çapın iki ucundan.
+
+### `Ttr (tan tan radius)` (`T`) [#ttr]
+
+Bir yarıçapla iki nesneye teğet: her çizgiyi, çemberi ya da yayı çemberin ona değmesi gereken yerin yakınından seçin, sonra yarıçapı verin. Sığan çemberlerden seçimlerinize en yakın yerde değeni çizer; hiçbiri sığmazsa `Circle does not exist.` der.
+
+### `Diameter` (`D`) [#diameter]
+
+Yarıçap isteminde: yerine çapı verin, yazarak ya da bir noktayla.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in kabul ettiği, MellowCAD'in reddettiği polyline parçası üzerinde Ttr; şeritteki Tan, Tan, Tan girişi (üç Teğet kenetlemesiyle 3P yazmak çalışır); bir çembere çift tıklayınca açılan Quick Properties.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#circle--c--es-circulo--c--pt-br-circulo--ci--fr-cercle--c--it-cerchio--c--de-kreis--k--ru-круг--к--pl-okrąg--o--cs-kružnice--kr--hu-kör--k)
+
+## Sorular [#questions]
+
+### AutoCAD'de CIRCLE kısayolu nedir?
+
+`C`, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde `_CIRCLE` de.
+
+### İki çizgiye teğet çember nasıl çizilir?
+
+`Ttr` seçin, çemberin değmesi gereken yerin yakınından önce birinci, sonra ikinci çizgiyi seçin ve yarıçapı yazın.
+
+### Üç nesneye teğet çember nasıl çizilir?
+
+`3P` seçin ve üç noktanın her birinden önce `_TAN` yazın; her nesneyi çemberin ona değmesi gereken yerin yakınından seçin.
+
+### Çapıyla çember nasıl çizilir?
+
+Merkezi verin, ardından `Diameter` seçip çapı yazın. Ya da `2P` seçin ve çapın iki ucunu verin.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket)
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket)
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange)
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table)
+- [AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu](/docs/exercises/link)
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ARC komutu](/docs/commands/arc)
+- [AutoCAD ELLIPSE komutu](/docs/commands/ellipse)
+- [AutoCAD OFFSET komutu](/docs/commands/offset)
+- [AutoCAD DIMRADIUS komutu](/docs/commands/dimradius)

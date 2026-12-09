@@ -1,0 +1,85 @@
+---
+title: "AutoCAD EXTRUDE komutu"
+metaTitle: "AutoCAD EXTRUDE komutu (EXT): 2D'den 3D'ye"
+description: "AutoCAD EXTRUDE (EXT) kapalı bir 2D profili adım adım 3D katıya nasıl çevirir: yükseklik, Direction ve Taper açısı. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de EXTRUDE kısayolu nedir?","answer":"EXT, ardından Enter ya da Space tuşu. Tam adı da çalışır; _EXTRUDE ise AutoCAD hangi dilde olursa olsun çalışır."},{"question":"AutoCAD'de 2D çizim 3D'ye nasıl çevrilir?","answer":"Dış hattı tek bir kapalı nesne olarak çizin (kapalı polyline, çember ya da bölge), EXTRUDE'u çalıştırın, nesneyi seçin, Enter tuşuna basın ve yüksekliği yazın. Üstten bakıldığında katı, dış hattı gibi görünür: 3D görmek için görünümü ViewCube ile ya da -VIEW ve SEIso ile çevirin."},{"question":"EXTRUDE neden katı oluşturmuyor?","answer":"Profil açıktır ya da kendini kesiyordur. Çizgi, yay ya da açık polyline AutoCAD'de bir yüzey nesnesi oluşturur ve MellowCAD'de henüz yüzey nesnesi yoktur: EXTRUDE “Cannot sweep or extrude an object of this type.” der ve bunları seçimden çıkarır; kendini kesen bir profil “Cannot sweep or extrude a self-intersecting curve.” iletisini alır ve o da çıkarılır. Parçaları JOIN ile birleştirin, REGION ile onlardan bir bölge yapın ya da PRESSPULL ile içlerine tıklayın."},{"question":"Delikli bir şekil nasıl extrude edilir?","answer":"Ondan tek bir bölge yapın: dış hatta ve deliğe REGION uygulayın, ardından deliğin bölgesini dış hattın bölgesinden SUBTRACT ile çıkarın. Bu bölgeyi extrude edin; delik katının içinden boydan boya geçer. Ya da PRESSPULL komutunu çalıştırıp dış hat ile delik arasına tıklayın."},{"question":"Bir yol boyunca nasıl extrude edilir?","answer":"Yükseklik isteminde Path seçeneğini seçin ve yolu seçin: profil bulunduğu yerden yol boyunca süpürülür; yol profilden eğik ayrılıyorsa katı da eğik olur. SWEEP aynısını yapar, ancak önce profili yola dik çevirir; ayrıca ölçek ve burulma ekler."}]
+---
+
+EXTRUDE kapalı 2D profilleri 3D katılara dönüştürür: her profil, verdiğiniz yükseklik kadar kendi düzleminden dik olarak dışarı çekilir. Profilleri (çemberler, elipsler, kapalı polyline'lar ya da spline'lar, bölgeler) seçip Enter tuşuna basın, ardından yüksekliği yazın ya da bir noktayla gösterin; son yükseklik bir sonraki çalıştırmanın varsayılanı olur. Her profil geçerli katmanda ayrı bir katı olur ve DELOBJ'nin varsayılan değeri gereği silinir. Komutun tamamı, Geri al ile geri alınan tek bir adımdır.
+
+MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir: AutoCAD'in yüzey nesnesine (surface) dönüştürdüğü açık bir profil `Cannot sweep or extrude an object of this type.` iletisini alır ve seçimden çıkarılır.
+
+- **Komut:** `EXTRUDE`
+- **Kısayollar:** `EXT`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `EXT` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="extrude" caption="Kapalı, L biçimli bir polyline 20 yükseklikte katıya çevriliyor, ardından Gizli görsel stilinde güneydoğudan görülüyor." />
+
+## Seçenekler [#options]
+
+### `MOde` (`MO`) [#mode]
+
+`SOlid` ya da `SUrface` seçimini ister. `SOlid` varsayılandır ve var olan tek seçenektir: henüz yüzey nesnesi olmadığından `SUrface` reddedilir.
+
+### `Direction` (`D`) [#direction]
+
+Yükseklik yerine iki nokta yönü ve uzunluğu verir: profiller bu doğru boyunca, doğru eğikse eğik olarak extrude edilir. Profilin düzleminde yatan bir yön `Extrude direction is parallel to plane of sweep curve.` iletisini alır ve komut sona erer.
+
+### `Path` (`P`) [#path]
+
+Bir yol ister (çizgi, yay, polyline, 3D polyline, elips ya da spline) ve her profili bulunduğu yerde bu yol boyunca süpürür: yol, profile yakın olan ucundan profile taşınır ve profil yola dönük olacak şekilde çevrilmez; bu yüzden profilden eğik ayrılan bir yol eğik bir katı oluşturur. Profilin düzleminde yatan bir yol `Path curve is coplanar with or tangent to the plane of the profile curve.` iletisini alır ve komut sona erer; profilin kendisi ya da eğri olmayan bir nesne de aynı sonucu verir. `Taper` açıyı ve yolu yeniden ister, ancak yol boyunca koniklik henüz oluşturulamaz: `Unable to extrude the selected object.` iletisini alır. Profili önce yola dik çevirmek için `SWEEP` komutunu çalıştırın.
+
+### `Taper angle` (`T`) [#taper]
+
+−90 ile 90 derece arasında bir açı, ardından yeniden yüksekliği ister: pozitif açı katıyı yükseldikçe daraltır, negatif açı genişletir. Yükseklik bitmeden kapanan bir çember bir noktada, yani koni olarak biter; koniklik uygulanamayan bir profil hiçbir şey oluşturmaz.
+
+### `Expression` (`E`) [#expression]
+
+Yüksekliği bir ifade olarak alır: `2*3` 6'dır. Şimdilik yalnızca aritmetik.
+
+## Henüz yapmadıkları [#missing]
+
+Yol boyunca koniklik ve yol olarak Spline uydurma uygulanmış bir polyline. AutoCAD'in yüzey nesnesi oluşturduğu SUrface modu ve açık profiller: henüz yüzey nesnesi yoktur. Katıların yüzeyleri ve tıklamanın nesnelerin içinde bulduğu alanlar; bunları [`PRESSPULL`](/docs/commands/presspull) alır. Elips, spline ya da bir sonraki segmentle köşe yaparak birleşen bir yay üzerinde koniklik. Expression'ın parametreleri ve fonksiyonları. Yanları eğri olan extrude edilmiş bir katının [`EXPLODE`](/docs/commands/explode) ile patlatılması; AutoCAD onu yüzey nesnelerine ve bölgelere ayırır. Katının tutamaçları, yüksekliğinin ve koniklik açısının Özellikler paletinde düzenlenmesi.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#extrude--ext--es-extrusion--ext--pt-br-extrusao--ex--fr-extrusion--es--it-estrudi--eu--de-extrusion--ex--ru-выдавить--выд--pl-wyciągnij--wyc--cs-vytáhni--vyt--hu-kihúz--kh)
+
+## Sorular [#questions]
+
+### AutoCAD'de EXTRUDE kısayolu nedir?
+
+`EXT`, ardından Enter ya da Space tuşu. Tam adı da çalışır; `_EXTRUDE` ise AutoCAD hangi dilde olursa olsun çalışır.
+
+### AutoCAD'de 2D çizim 3D'ye nasıl çevrilir?
+
+Dış hattı tek bir kapalı nesne olarak çizin (kapalı polyline, çember ya da bölge), EXTRUDE'u çalıştırın, nesneyi seçin, Enter tuşuna basın ve yüksekliği yazın. Üstten bakıldığında katı, dış hattı gibi görünür: 3D görmek için görünümü ViewCube ile ya da `-VIEW` ve `SEIso` ile çevirin.
+
+### EXTRUDE neden katı oluşturmuyor?
+
+Profil açıktır ya da kendini kesiyordur. Çizgi, yay ya da açık polyline AutoCAD'de bir yüzey nesnesi oluşturur ve MellowCAD'de henüz yüzey nesnesi yoktur: EXTRUDE `Cannot sweep or extrude an object of this type.` der ve bunları seçimden çıkarır; kendini kesen bir profil `Cannot sweep or extrude a self-intersecting curve.` iletisini alır ve o da çıkarılır. Parçaları [`JOIN`](/docs/commands/join) ile birleştirin, [`REGION`](/docs/commands/region) ile onlardan bir bölge yapın ya da [`PRESSPULL`](/docs/commands/presspull) ile içlerine tıklayın.
+
+### Delikli bir şekil nasıl extrude edilir?
+
+Ondan tek bir bölge yapın: dış hatta ve deliğe [`REGION`](/docs/commands/region) uygulayın, ardından deliğin bölgesini dış hattın bölgesinden [`SUBTRACT`](/docs/commands/subtract) ile çıkarın. Bu bölgeyi extrude edin; delik katının içinden boydan boya geçer. Ya da [`PRESSPULL`](/docs/commands/presspull) komutunu çalıştırıp dış hat ile delik arasına tıklayın.
+
+### Bir yol boyunca nasıl extrude edilir?
+
+Yükseklik isteminde `Path` seçeneğini seçin ve yolu seçin: profil bulunduğu yerden yol boyunca süpürülür; yol profilden eğik ayrılıyorsa katı da eğik olur. `SWEEP` aynısını yapar, ancak önce profili yola dik çevirir; ayrıca ölçek ve burulma ekler.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PRESSPULL komutu](/docs/commands/presspull)
+- [AutoCAD REVOLVE komutu](/docs/commands/revolve)
+- [AutoCAD REGION komutu](/docs/commands/region)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)

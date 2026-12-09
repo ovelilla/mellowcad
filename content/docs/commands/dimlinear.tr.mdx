@@ -1,0 +1,87 @@
+---
+title: "AutoCAD'de ölçülendirme: DIMLINEAR komutu"
+metaTitle: "AutoCAD ölçülendirme komutu: DIMLINEAR (DLI)"
+description: "AutoCAD DIMLINEAR (DLI) ile ölçülendirme, istem istem: iki nokta ya da bir nesne, sonra yatay ya da dikey ölçü çizgisi. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de DIMLINEAR kısayolu nedir?","answer":"DLI ya da DIMLIN yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; _DIMLINEAR ise AutoCAD'in her dilinde çalışır."},{"question":"AutoCAD ölçülendirme komutları nelerdir?","answer":"Yatay ve dikey uzaklıklar için DIMLINEAR, eğik bir kenar boyunca uzaklık için DIMALIGNED, yaylar ve çemberler için DIMRADIUS ve DIMDIAMETER, açılar için DIMANGULAR, zincirler için DIMCONTINUE ve DIMBASELINE, aralıklarını eşitlemek için DIMSPACE ve görünümleri için DIMSTYLE. AutoCAD'in her türü tek bir istemden yapan DIM komutu ve birçok nesneyi bir kerede ölçülendiren QDIM henüz MellowCAD'de yok."},{"question":"Nesneyi değiştirince ölçü neden onu izlemiyor?","answer":"MellowCAD'in ölçüleri, “Non-associative dimension created.” iletisinin de söylediği gibi, henüz ilişkisel değildir: ölçü kendisine verilen noktaları korur. İkisini birlikte sündürün: taşıdığınız ucu ve ölçünün oradaki başlangıç noktasını tek bir STRETCH kesen penceresiyle yakalayın, ölçü değeri yeniden hesaplanır; ya da başlangıç noktasının tutamacını yeni yerine sürükleyin."},{"question":"Ölçü yazısı ve okların boyutu nasıl değiştirilir?","answer":"AutoCAD'de olduğu gibi ölçülendirme stilinde: DIMSTYLE (D) Ölçülendirme stili yöneticisini açar. Geçerli stilin yazı yüksekliği, ok boyutu, genel ölçeği ve ondalık basamakları orada ayarlanır; o stildeki her ölçü buna uyar."}]
+---
+
+DIMLINEAR iki nokta arasındaki uzaklığı X ya da Y boyunca ölçer ve bir ölçü olarak çizer: iki ölçü bağlama çizgisi, okları olan bir ölçü çizgisi ve üstünde ölçü değeri. Birinci ve ikinci ölçü bağlama çizgisinin başlangıç noktalarını, sonra ölçü çizgisinin yerini verirsiniz; AutoCAD'de olduğu gibi yönü, çizgiyi yerleştirdiğiniz yer belirler: iki noktanın üstüne ya da altına konursa yatay, yanlarına konursa dikey ölçer. Bunun yerine ilk istemde Enter tuşuna basıp bir çizgi, yay, polyline parçası ya da çember seçebilirsiniz: başlangıç noktaları onun iki ucu ya da çemberin çapıdır. Ardından komut satırı ölçü değerini yazar ve komut sona erer.
+
+Ölçü geçerli ölçülendirme stiliyle çizilir; yeni bir çizimde bu ISO-25'tir: AutoCAD'in metrik çizimlerinde olduğu gibi ondalık ayırıcı virgüldür ve sondaki sıfırlar yazılmaz. Yalnızca yazılarak çalıştırılan `DIMHORIZONTAL`, `DIMVERTICAL` ve `DIMROTATED`, tek bir yöne sabitlenmiş DIMLINEAR'dır.
+
+- **Komut:** `DIMLINEAR`
+- **Kısayollar:** `DIMLIN`, `DLI`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DLI` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="dimlinear" caption="İki kez ölçülendirilmiş bir dikdörtgen: üst kenarı iki köşesiyle, sağ kenarı Enter ve kenarın seçilmesiyle." />
+
+## Seçenekler [#options]
+
+### `Text` (`T`) [#text]
+
+Ölçü değeri yerine yazılacak metni ister ve ölçü değerini varsayılan olarak önerir: Enter ölçü değerini korur. Yazdığınız metinde `<>` ölçü değerinin yerini tutar, bu yüzden `<> mm` değeri ve ardından birimini yazar.
+
+### `Angle` (`A`) [#angle]
+
+Yazının açısını ister; yazı ölçü çizgisi boyunca değil, bu açıyla çizilir. 0 onu yeniden çizgi boyunca yerleştirir.
+
+### `Horizontal` (`H`) [#horizontal]
+
+Ölçü çizgisini nereye yerleştirirseniz yerleştirin X boyunca ölçer ve çizgi yatay kalır; istem bundan sonra yalnızca `Text` ve `Angle` seçeneklerini sunar.
+
+### `Vertical` (`V`) [#vertical]
+
+Ölçü çizgisini nereye yerleştirirseniz yerleştirin Y boyunca ölçer ve çizgi dikey kalır.
+
+### `Rotated` (`R`) [#rotated]
+
+Ölçü çizgisinin açısını ister (varsayılan `0`) ve başlangıç noktaları arasındaki uzaklığı bu açı boyunca ölçer. Eğik bir kenarda kenarın kendi açısı, [`DIMALIGNED`](/docs/commands/dimaligned) gibi, uzunluğunu verir.
+
+## Henüz yapmadıkları [#missing]
+
+Mtext: bir ölçünün yazısı tek satırdır ve komut satırında `Text` ile verilir, yazı düzenleyicisinde asla. `Angle` ile bir açı verildiğinde AutoCAD yazıyı ölçü çizgisinin ortasına yerleştirir; burada yazı, açı verilmemiş gibi çizginin üstünde kalır. Ölçü ilişkisel değildir: ölçtüğü nesneyi izlemez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimlinear--dimlin--dli--es-acolineal--acolin--dimlin--pt-br-cotalinear--cli--dimlin--fr-cotlin--li--cothor--cotrotation--cotvertical--it-dimlineare--dli--de-bemlinear--bmlin--ru-рзмлинейный--рли--pl-wymliniowy--wl--wymlin--cs-kótypřím--kpm--kotypm--hu-mérethossz--mho--mhosz)
+
+## Sorular [#questions]
+
+### AutoCAD'de DIMLINEAR kısayolu nedir?
+
+`DLI` ya da `DIMLIN` yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; `_DIMLINEAR` ise AutoCAD'in her dilinde çalışır.
+
+### AutoCAD ölçülendirme komutları nelerdir?
+
+Yatay ve dikey uzaklıklar için `DIMLINEAR`, eğik bir kenar boyunca uzaklık için [`DIMALIGNED`](/docs/commands/dimaligned), yaylar ve çemberler için [`DIMRADIUS`](/docs/commands/dimradius) ve [`DIMDIAMETER`](/docs/commands/dimdiameter), açılar için [`DIMANGULAR`](/docs/commands/dimangular), zincirler için [`DIMCONTINUE`](/docs/commands/dimcontinue) ve [`DIMBASELINE`](/docs/commands/dimbaseline), aralıklarını eşitlemek için [`DIMSPACE`](/docs/commands/dimspace) ve görünümleri için [`DIMSTYLE`](/docs/commands/dimstyle). AutoCAD'in her türü tek bir istemden yapan DIM komutu ve birçok nesneyi bir kerede ölçülendiren QDIM henüz MellowCAD'de yok.
+
+### Nesneyi değiştirince ölçü neden onu izlemiyor?
+
+MellowCAD'in ölçüleri, `Non-associative dimension created.` iletisinin de söylediği gibi, henüz ilişkisel değildir: ölçü kendisine verilen noktaları korur. İkisini birlikte sündürün: taşıdığınız ucu ve ölçünün oradaki başlangıç noktasını tek bir [`STRETCH`](/docs/commands/stretch) kesen penceresiyle yakalayın, ölçü değeri yeniden hesaplanır; ya da başlangıç noktasının tutamacını yeni yerine sürükleyin.
+
+### Ölçü yazısı ve okların boyutu nasıl değiştirilir?
+
+AutoCAD'de olduğu gibi ölçülendirme stilinde: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) Ölçülendirme stili yöneticisini açar. Geçerli stilin yazı yüksekliği, ok boyutu, genel ölçeği ve ondalık basamakları orada ayarlanır; o stildeki her ölçü buna uyar.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket)
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket)
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs)
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange)
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table)
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft)
+- [AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu](/docs/exercises/link)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD DIMALIGNED komutu](/docs/commands/dimaligned)
+- [AutoCAD DIMCONTINUE komutu](/docs/commands/dimcontinue)
+- [AutoCAD DIMBASELINE komutu](/docs/commands/dimbaseline)
+- [AutoCAD DIMRADIUS komutu](/docs/commands/dimradius)
+- [AutoCAD DIMSTYLE komutu](/docs/commands/dimstyle)

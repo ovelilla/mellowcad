@@ -1275,4 +1275,8 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   que teclea el Bloq Mayús turco (`LİNE`) se lee como I, aunque la consola de AutoCAD 2027 la
   rechaza, por petición del dueño; las búsquedas, «autocad offset komutu ne işe yarar», «autocad
   komutları ve anlamları», «autocad çizim örnekleri», «dxf dosyası açma online», «online cad çizim».
+  Borrador en `/tr` el 9/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
+  los 12 ejercicios, por diez agentes con un brief y un glosario de los cursos (Ankara, MEGEP,
+  İTÜ) y tres de coherencia; `/tr` y `/tr/draw` bajan las dos caras latinas y las de letras, nunca
+  el Latin Extended de Google.
 - 10 Medición: la primera, un mes después del push de 01–02.

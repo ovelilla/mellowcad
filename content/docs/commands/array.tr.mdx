@@ -1,0 +1,67 @@
+---
+title: "AutoCAD ARRAY komutu"
+metaTitle: "AutoCAD ARRAY komutu (AR): çoğaltma"
+description: "AutoCAD ARRAY (AR) komutu nasıl kullanılır: dikdörtgen, kutupsal ve yol boyunca çoğaltma, oluşturulmadan önce canlı düzenleme. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ARRAY kısayolu nedir?","answer":"AR, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _ARRAY de. ARRAYRECT, ARRAYPOLAR ve ARRAYPATH komutlarının kısayolu yoktur; tam adlarıyla yazıldıklarında tür sorusunu atlarlar."},{"question":"AutoCAD'de dairesel çoğaltma nasıl yapılır?","answer":"POlar seçin ya da ARRAYPOLAR komutunu çalıştırın ve merkez noktasını seçin: seçim onun çevresinde kopyalanır, başlangıçta 6 öğe. Sayıyı Items ile değiştirin, doldurdukları açıyı da Fill ile ayarlayın."},{"question":"Çoğaltma nasıl patlatılır?","answer":"Onu seçip EXPLODE komutunu çalıştırın: çoğaltma, öğelerinin nesnelerine dönüşür, her nesne kendi katmanında kalır. Baştan ayrı kopyalar elde etmek için Enter tuşuna basmadan önce ASsociative sorusuna No yanıtını verin."},{"question":"Oluşturulduktan sonra çoğaltma nasıl değiştirilir?","answer":"Onu seçin. Tutamaçları onu değiştirir: temel noktadaki kare onu taşır, oklar sayıları ve aralıkları ayarlar, bir adet oku sıcak tutamaç durumundayken yazılan sayı adedi belirler. Özellikler paleti sütunlarını, satırlarını ve aralıklarını ya da öğelerini ve açılarını yeniden yazmak üzere listeler. ARRAYEDIT henüz yoktur."}]
+---
+
+ARRAY (çoğaltma) bir seçimi bir düzende kopyalar: sütunlar ve satırlar halinde, bir merkez çevresinde ya da bir yol boyunca. Önce nesneleri, sonra çoğaltma türünü sorar (Enter dikdörtgen olanı seçer) ve seçimi [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) ya da [`ARRAYPATH`](/docs/commands/arraypath) komutuna devreder; bunlar nesneleri yeniden sormadan devam eder. Her biri çoğaltmayı hemen gösterir ve Enter onu oluşturana kadar seçenekleri ve tutamaçlarıyla canlı olarak düzenler: tek bir çoğaltma nesnesi ya da ilişkisel olmamasını söylediyseniz ayrı kopyalar. Bütün çalışma tek bir geri alma adımıdır; komut satırında Enter ARRAY'i yineler.
+
+- **Komut:** `ARRAY`
+- **Kısayollar:** `AR`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `AR` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="array" caption="Bir kare ve içindeki çember varsayılanlarla çoğaltılır: dikdörtgen çoğaltma için Enter, 4 sütun ve 3 satır." />
+
+## Seçenekler [#options]
+
+### `Rectangular` (`R`) [#rectangular]
+
+Sütunlar ve satırlar, isterseniz Z boyunca üst üste dizilen düzeyler de: [`ARRAYRECT`](/docs/commands/arrayrect). Seçimin boyutunun bir buçuk katı aralıklarla 4 sütun ve 3 satırla başlar.
+
+### `PAth` (`PA`) [#path]
+
+Bir çizgi, yay, çember ya da polyline boyunca: [`ARRAYPATH`](/docs/commands/arraypath). Yol eğrisini sorar, sonra öğeleri onun boyunca dizer, her biri yolun döndüğü gibi döner.
+
+### `POlar` (`PO`) [#polar]
+
+Bir merkez noktası çevresinde: [`ARRAYPOLAR`](/docs/commands/arraypolar). Merkezi sorar ve tam bir tur üzerinde 6 öğeyle başlar.
+
+## Henüz yapmadıkları [#missing]
+
+Sunulan tür her zaman Rectangular'dır: AutoCAD'in varsayılanını belirleyen ARRAYTYPE değişkeni okunmaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#array--ar--es-matriz--ma--pt-br-matriz--ma--fr-reseau--re--it-serie--sr--de-reihe--rh--ru-массив--мс--pl-szyk--sz--cs-pole--po--hu-kioszt--ki)
+
+## Sorular [#questions]
+
+### AutoCAD'de ARRAY kısayolu nedir?
+
+`AR`, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde `_ARRAY` de. [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) ve [`ARRAYPATH`](/docs/commands/arraypath) komutlarının kısayolu yoktur; tam adlarıyla yazıldıklarında tür sorusunu atlarlar.
+
+### AutoCAD'de dairesel çoğaltma nasıl yapılır?
+
+`POlar` seçin ya da [`ARRAYPOLAR`](/docs/commands/arraypolar) komutunu çalıştırın ve merkez noktasını seçin: seçim onun çevresinde kopyalanır, başlangıçta 6 öğe. Sayıyı `Items` ile değiştirin, doldurdukları açıyı da `Fill` ile ayarlayın.
+
+### Çoğaltma nasıl patlatılır?
+
+Onu seçip [`EXPLODE`](/docs/commands/explode) komutunu çalıştırın: çoğaltma, öğelerinin nesnelerine dönüşür, her nesne kendi katmanında kalır. Baştan ayrı kopyalar elde etmek için Enter tuşuna basmadan önce `ASsociative` sorusuna `No` yanıtını verin.
+
+### Oluşturulduktan sonra çoğaltma nasıl değiştirilir?
+
+Onu seçin. Tutamaçları onu değiştirir: temel noktadaki kare onu taşır, oklar sayıları ve aralıkları ayarlar, bir adet oku sıcak tutamaç durumundayken yazılan sayı adedi belirler. Özellikler paleti sütunlarını, satırlarını ve aralıklarını ya da öğelerini ve açılarını yeniden yazmak üzere listeler. ARRAYEDIT henüz yoktur.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ARRAYRECT komutu](/docs/commands/arrayrect)
+- [AutoCAD ARRAYPOLAR komutu](/docs/commands/arraypolar)
+- [AutoCAD ARRAYPATH komutu](/docs/commands/arraypath)
+- [AutoCAD COPY komutu](/docs/commands/copy)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)

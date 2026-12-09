@@ -1,0 +1,64 @@
+---
+title: "AutoCAD TEXTEDIT komutu"
+metaTitle: "AutoCAD TEXTEDIT komutu (ED): yazı düzenleme"
+description: "AutoCAD TEXTEDIT komutu (ED) yazıyı, çok satırlı yazıyı ve öznitelik tanımlarını art arda nasıl düzenler, Undo ve Mode ile. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de TEXTEDIT kısayolu nedir?","answer":"ED, ardından Enter ya da Space tuşu; AutoCAD'in eski adları DDEDIT ve TEDIT de olur. _TEXTEDIT AutoCAD'in her dilinde çalışır."},{"question":"AutoCAD'de yazı nasıl düzenlenir?","answer":"Üzerine çift tıklayın ya da ED yazıp yazıyı seçin; yeniden yazın ve Enter tuşuna basın. TEXTEDIT ardından Esc'e kadar düzenlenecek bir sonraki yazıyı sorar. Yüksekliği ve döndürmesi Özellikler paletinin satırlarıdır, stili de Stil satırı."},{"question":"Birkaç yazı art arda nasıl düzenlenir?","answer":"TEXTEDIT'i varsayılan modu olan Multiple modunda bırakın: her yazıdan sonra bir sonrakini sorar. Mode ve Single, çift tıklamada olduğu gibi onu bir nesneden sonra bitirir."},{"question":"Çift tıklama yazımı neden düzenlemiyor?","answer":"Yazı kilitli bir katmanda olabilir: katmanın kilidini Katman özellikleri yöneticisinde açın. Bir ölçünün yazısı henüz TEXTEDIT ile düzenlenmiyor; bir bloğun öznitelik değerleri de EATTEDIT komutunu açar."}]
+---
+
+TEXTEDIT açıklama nesnelerini düzenler: geçerli düzenleme modunu söyler, başta Multiple, ve bir nesne seçmenizi ister. Tek satırlı yazı olduğu yerde yeniden yazılmak üzere, çok satırlı yazı [`MTEXT`](/docs/commands/mtext) düzenleyicisinde, öznitelik tanımı da etiketi, istemi ve varsayılan değeriyle açılır. Multiple modunda ardından sonraki nesneyi sorar, ta ki Esc ya da Enter komutu bitirene kadar; bütün çalıştırma `U` ile geri alınan tek bir adımdır. Bir yazıya ya da öznitelik tanımına çift tıklamak TEXTEDIT'i çalıştırır; çok satırlı yazıda ise yalnızca o nesne için düzenleyiciyi açar.
+
+Tek satırlı yazının düzenleyicisinde Esc o düzenlemeyi bırakır ve sonraki nesneyi sorar; ikinci bir Esc komutu bitirir. Kilitli katmandaki bir nesne `The object is on a locked layer.` der ve yeniden sorar; başka herhangi bir şeye yapılan seçim sessizce yeniden sorar. Komuttan önce seçilmiş tek bir yazı hemen açılır.
+
+- **Komut:** `TEXTEDIT`
+- **Kısayollar:** `DDEDIT`, `ED`, `TEDIT`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ED` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="textedit" caption="Bir isim plakasında yanlış yazılmış PALTE, TEXTEDIT ile seçilip PLATE olarak yeniden yazıldı, ardından komutu bitirmek için Esc." />
+
+## Seçenekler [#options]
+
+### `Undo` (`U`) [#undo]
+
+Bu çalıştırmanın son düzenlemesini geri alır ve yeniden sorar; geri alınacak bir şey kalmadığında komutun tamamen geri alındığını söyler.
+
+### `Mode` (`M`) [#mode]
+
+Düzenleme modunu sorar: `Single` bir nesneden sonra komutu bitirir, `Multiple` bir başkasını sorar. Mod, her çizimde bir sonraki TEXTEDIT için korunur.
+
+## Henüz yapmadıkları [#missing]
+
+Ölçü yazısı: TEXTEDIT bir ölçünün yazısını düzenlemez; o yazıyı ölçü yerleştirilirken [`DIMLINEAR`](/docs/commands/dimlinear) komutunun Text seçeneği belirler. Bir yazının içeriğini Özellikler paletinde düzenlemek. Yazılarak MTEDIT ve -MTEDIT. Düzenleyici açıkken komut satırında `TEXTEDIT:` yazar; AutoCAD ise yerinde düzenler ve hiçbir şey sormaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#textedit--ed--ddedit--tedit--es-editartexto--ed--ddedic--tedit--pt-br-editartexto--tedit--ddedit--ed--fr-modiftexte--ed--ddedit--mo--it-modtesto--mod--ddedit--mt--de-textbearb--tbearb--ddedit--tbear--ru-текстред--тр--диалред--ред--pl-edtekst--edt--odtekst--et--cs-textedit--ted--diaedit--ed--hu-szövszerk--szo--dpedit--szerk)
+
+## Sorular [#questions]
+
+### AutoCAD'de TEXTEDIT kısayolu nedir?
+
+`ED`, ardından Enter ya da Space tuşu; AutoCAD'in eski adları `DDEDIT` ve `TEDIT` de olur. `_TEXTEDIT` AutoCAD'in her dilinde çalışır.
+
+### AutoCAD'de yazı nasıl düzenlenir?
+
+Üzerine çift tıklayın ya da `ED` yazıp yazıyı seçin; yeniden yazın ve Enter tuşuna basın. TEXTEDIT ardından Esc'e kadar düzenlenecek bir sonraki yazıyı sorar. Yüksekliği ve döndürmesi Özellikler paletinin satırlarıdır, stili de Stil satırı.
+
+### Birkaç yazı art arda nasıl düzenlenir?
+
+TEXTEDIT'i varsayılan modu olan `Multiple` modunda bırakın: her yazıdan sonra bir sonrakini sorar. `Mode` ve `Single`, çift tıklamada olduğu gibi onu bir nesneden sonra bitirir.
+
+### Çift tıklama yazımı neden düzenlemiyor?
+
+Yazı kilitli bir katmanda olabilir: katmanın kilidini Katman özellikleri yöneticisinde açın. Bir ölçünün yazısı henüz TEXTEDIT ile düzenlenmiyor; bir bloğun öznitelik değerleri de [`EATTEDIT`](/docs/commands/eattedit) komutunu açar.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD TEXT komutu](/docs/commands/text)
+- [AutoCAD MTEXT komutu](/docs/commands/mtext)
+- [AutoCAD ATTDEF komutu](/docs/commands/attdef)
+- [AutoCAD PROPERTIES komutu](/docs/commands/properties)

@@ -1,0 +1,68 @@
+---
+title: "AutoCAD DIMBASELINE komutu"
+metaTitle: "AutoCAD DIMBASELINE komutu (DBA)"
+description: "AutoCAD DIMBASELINE (DBA) ölçüleri tek bir ortak başlangıçtan dizer, istem istem: sonraki noktalar, aralık, Select ve Undo. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de DIMBASELINE kısayolu nedir?","answer":"DBA yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; _DIMBASELINE ise AutoCAD'in her dilinde çalışır."},{"question":"Ortak başlangıçlı ölçülerin aralığı nasıl değiştirilir?","answer":"Bu, ölçülendirme stilinin ortak başlangıç aralığıdır: DIMSTYLE (D) Ölçülendirme stili yöneticisini açar; ayar, AutoCAD'de olduğu gibi Çizgiler sekmesindedir. Daha önce çizilmiş ölçüler yerlerinde kalır; DIMSPACE onları yeniden ve eşit aralıklarla dizer."},{"question":"Başka bir ölçüden nasıl başlanır?","answer":"İlk istemde Enter tuşuna basın ya da Select seçeneğini seçin ve ölçüyü, ölçmeye başlanacak ölçü bağlama çizgisinin yakınından seçin: her yeni ölçü oradan başlar."},{"question":"DIMBASELINE ile DIMCONTINUE arasındaki fark nedir?","answer":"DIMBASELINE her ölçüyü aynı ölçü bağlama çizgisinden ölçer ve her birini bir çizgi daha dışarıya koyar. DIMCONTINUE ise ölçüleri tek bir çizgi üzerinde uç uca dizer; her biri bir öncekinin bittiği yerden başlar."}]
+---
+
+DIMBASELINE, hepsi aynı ölçü bağlama çizgisinden, yani ortak başlangıçtan ölçen ölçüler çizer: her ölçü son ölçünün birinci ölçü bağlama çizgisinden verdiğiniz sonraki noktaya kadar gider ve ölçü çizgisi bir adım daha dışarıda durur. Çizim açıldığından beri yapılan son doğrusal ya da hizalı ölçüden başlar; bu yüzden genellikle [`DIMLINEAR`](/docs/commands/dimlinear) ya da [`DIMALIGNED`](/docs/commands/dimaligned) komutundan sonra kullanılır; böyle bir ölçü yoksa hangisinden başlanacağını sorar. Komut satırı her ölçünün değerini, ölçü yapıldıkça yazar. Başlangıç noktası isteminde Enter `Select` seçeneğini seçer; orada Enter ise komutu, Esc gibi, sona erdirir.
+
+Adım, geçerli ölçülendirme stilinin ortak başlangıç aralığıdır (ISO-25'te 3.75), temel ölçünün genel ölçeğiyle çarpılır. AutoCAD'de olduğu gibi her yeni ölçü temel ölçünün doğrultusunda ölçer, onun ölçülendirme stilini ve katmanını alır; renk, çizgi tipi ve çizgi kalınlığı ise geçerli olanlardır.
+
+- **Komut:** `DIMBASELINE`
+- **Kısayollar:** `DBA`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DBA` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="dimbaseline" caption="Basamaklı bir profil sol kenarından 30 ölçülendirilir, ardından aynı kenardan 70 ve 100; her biri bir çizgi daha dışarıda." />
+
+## Seçenekler [#options]
+
+### `Select` (`S`) [#select]
+
+Temel ölçüyü ister: doğrusal ya da hizalı bir ölçüyü, ölçmeye başlanacak ölçü bağlama çizgisinin yakınından seçin. Burada yazılan bir nokta da seçim yapar. Yarıçap ya da çap ölçüsü `Linear, ordinate, or angular associative dimension required.` iletisiyle reddedilir ve soru yeniden sorulur.
+
+### `Undo` (`U`) [#undo]
+
+Yapılan son ölçüyü geri alır ve bir öncekinden devam eder; bu, ölçü sayısı kadar yinelenebilir. Hiç ölçü kalmayınca yanıtı `Command has been completely undone.` olur ve istem açık kalır.
+
+## Henüz yapmadıkları [#missing]
+
+Ölçü ilişkisel değildir: ölçüler ölçtükleri nesneleri izlemez. Açısal bir ölçü temel olamaz: AutoCAD son yapılan ya da seçilen açısal ölçüyü kabul eder; burada son yapılan açısalsa komut bir ölçü ister, seçilen açısal ölçü ise yarıçap ölçüsü gibi reddedilir. Koordinat ölçüleri (ordinate) henüz yok.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimbaseline--dba--es-acolineabase--acoline--pt-br-cotalinbase--clb--dimbase--fr-cotlign--cotl--it-dimlbase--dba--de-bembasisl--bmb--basislinie--ru-рзмбазовый--рба--pl-wymbaza--wb--wymba--cs-kótyzákl--kza--kotyza--hu-méretbvonal--mba--mbazis)
+
+## Sorular [#questions]
+
+### AutoCAD'de DIMBASELINE kısayolu nedir?
+
+`DBA` yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; `_DIMBASELINE` ise AutoCAD'in her dilinde çalışır.
+
+### Ortak başlangıçlı ölçülerin aralığı nasıl değiştirilir?
+
+Bu, ölçülendirme stilinin ortak başlangıç aralığıdır: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) Ölçülendirme stili yöneticisini açar; ayar, AutoCAD'de olduğu gibi Çizgiler sekmesindedir. Daha önce çizilmiş ölçüler yerlerinde kalır; [`DIMSPACE`](/docs/commands/dimspace) onları yeniden ve eşit aralıklarla dizer.
+
+### Başka bir ölçüden nasıl başlanır?
+
+İlk istemde Enter tuşuna basın ya da `Select` seçeneğini seçin ve ölçüyü, ölçmeye başlanacak ölçü bağlama çizgisinin yakınından seçin: her yeni ölçü oradan başlar.
+
+### DIMBASELINE ile DIMCONTINUE arasındaki fark nedir?
+
+DIMBASELINE her ölçüyü aynı ölçü bağlama çizgisinden ölçer ve her birini bir çizgi daha dışarıya koyar. [`DIMCONTINUE`](/docs/commands/dimcontinue) ise ölçüleri tek bir çizgi üzerinde uç uca dizer; her biri bir öncekinin bittiği yerden başlar.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD DIMCONTINUE komutu](/docs/commands/dimcontinue)
+- [AutoCAD'de ölçülendirme: DIMLINEAR komutu](/docs/commands/dimlinear)
+- [AutoCAD DIMSPACE komutu](/docs/commands/dimspace)
+- [AutoCAD DIMSTYLE komutu](/docs/commands/dimstyle)

@@ -1,0 +1,78 @@
+---
+title: "AutoCAD CHAMFER komutu"
+metaTitle: "AutoCAD CHAMFER komutu (CHA): pah kırma"
+description: "AutoCAD CHAMFER (CHA) komutu nasıl kullanılır, istem istem: iki mesafe, iki çizgi ya da polyline köşeleri, Multiple, Shift. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de CHAMFER kısayolu nedir?","answer":"CHA, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _CHAMFER de."},{"question":"AutoCAD'de 45 derece pah nasıl kırılır?","answer":"Distance seçin, mesafeyi yazın ve ikinci mesafede Enter tuşuna basın: dik bir köşede iki eşit mesafe 45 derecelik bir pah yapar."},{"question":"CHAMFER ile FILLET arasındaki fark nedir?","answer":"CHAMFER iki çizgiyi düz bir pahla birleştirir; FILLET ise ikisine de teğet bir yayla. İkisi de çizgileri ona kadar budar ya da uzatır; ikisi de 0 ile ya da ikinci çizgide Shift tuşu basılıyken keskin bir köşe yapar."},{"question":"AutoCAD'de CHAMFER neden çalışmıyor?","answer":"Nedenini söyler: bir mesafe çizgisinin ucunu aşınca “Chamfer distance is too large”, paralel çizgiler için “Lines are parallel”, bir yay ya da çember için “Chamfer requires 2 lines (not arc segments).”. İki mesafe de 0 iken pah değil, köşe yapar."},{"question":"Bir dikdörtgenin bütün köşelerine nasıl pah kırılır?","answer":"Dikdörtgen bir polyline'dır: Polyline seçip onu seçin; her köşeye geçerli mesafelerle pah kırılır."}]
+---
+
+CHAMFER (pah kır), iki çizgi arasındaki köşeyi düz bir pahla keser. Önce birinci çizgiyi, sonra ikinciyi seçin: her biri paha kadar budanır ya da uzatılır, birincisi birinci mesafe, ikincisi ikinci mesafe kadar; pah da onları birleştirir. İki çizgide, bir polyline'ın iki düz parçasında ya da bir çizgi ile bir polyline'da çalışır; sonuncusunda onları tek bir polyline'da birleştirir. AutoCAD'de olduğu gibi ilk satırı, çizimde saklanan geçerli mesafeleri söyler; varsayılan olan ikisinin de 0 olması, çizgilerin buluştuğu keskin bir köşe yapar. İkinci çizgiyi seçerken oluşacak köşe çizgilerin üzerinde gösterilir.
+
+- **Komut:** `CHAMFER`
+- **Kısayollar:** `CHA`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `CHA` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="chamfer" caption="Dört çizgi, ardından ikisi için de Distance 10 ve Multiple: iki köşeye pah kırılır, ikisi keskin bırakılır." />
+
+## Seçenekler [#options]
+
+### `Undo` (`U`) [#undo]
+
+Bu çalışmadaki son pahı ve onunla birlikte mesafelerde yapılan bir değişikliği geri alır.
+
+### `Polyline` (`P`) [#polyline]
+
+Bir 2D polyline sorar ve her köşesine pah kırar, ardından kaç çizgiye pah kırıldığını ve kırılmayanların nedenini söyler.
+
+### `Distance` (`D`) [#distance]
+
+Birinci ve ikinci pah mesafesini sorar. İkincisi birinciyi önerir; orada Enter pahı eşit yapar, dik bir köşede 45 derece.
+
+### `Multiple` (`M`) [#multiple]
+
+Her pahtan sonra, Enter ya da Esc tuşuna kadar, birinci çizgiyi sormaya devam eder.
+
+## Henüz yapmadıkları [#missing]
+
+Pahı bir mesafe ve bir açıyla belirleyen Angle, Method ve Trim: CHAMFER her zaman iki mesafeyle çalışır ve çizgileri her zaman budar. AutoCAD'de pah ikinci çizginin çizgi tipi ölçeğini alır, burada almaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#chamfer--cha--es-chaflan--ch--pt-br-chanfro--cha--fr-chanfrein--cf--it-cima--cm--de-fase--fa--ru-фаска--фас--pl-fazuj--fa--cs-zkos--zk--hu-letör--lt)
+
+## Sorular [#questions]
+
+### AutoCAD'de CHAMFER kısayolu nedir?
+
+`CHA`, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde `_CHAMFER` de.
+
+### AutoCAD'de 45 derece pah nasıl kırılır?
+
+`Distance` seçin, mesafeyi yazın ve ikinci mesafede Enter tuşuna basın: dik bir köşede iki eşit mesafe 45 derecelik bir pah yapar.
+
+### CHAMFER ile FILLET arasındaki fark nedir?
+
+CHAMFER iki çizgiyi düz bir pahla birleştirir; [`FILLET`](/docs/commands/fillet) ise ikisine de teğet bir yayla. İkisi de çizgileri ona kadar budar ya da uzatır; ikisi de 0 ile ya da ikinci çizgide Shift tuşu basılıyken keskin bir köşe yapar.
+
+### AutoCAD'de CHAMFER neden çalışmıyor?
+
+Nedenini söyler: bir mesafe çizgisinin ucunu aşınca `Chamfer distance is too large`, paralel çizgiler için `Lines are parallel`, bir yay ya da çember için `Chamfer requires 2 lines (not arc segments).`. İki mesafe de 0 iken pah değil, köşe yapar.
+
+### Bir dikdörtgenin bütün köşelerine nasıl pah kırılır?
+
+Dikdörtgen bir polyline'dır: `Polyline` seçip onu seçin; her köşeye geçerli mesafelerle pah kırılır.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD FILLET komutu](/docs/commands/fillet)
+- [AutoCAD TRIM komutu](/docs/commands/trim)
+- [AutoCAD EXTEND komutu](/docs/commands/extend)
+- [AutoCAD CHAMFEREDGE komutu](/docs/commands/chamferedge)

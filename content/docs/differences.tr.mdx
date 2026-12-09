@@ -1,0 +1,73 @@
+---
+title: MellowCAD'in AutoCAD'den farkları
+metaTitle: "AutoCAD ve MellowCAD farkları ve nedenleri"
+description: "MellowCAD'in AutoCAD'den farklı çalıştığı yerler ve nedenleri: tarayıcının kendine ayırdıkları ve burada bulunmayanlar."
+type: concept
+sourceHash: "ffdb2d3ac12e"
+---
+
+MellowCAD, AutoCAD 2027'yi izler: aynı komutlar ve kısayollar, aynı istem sırası, aynı seçenek harfleri ve varsayılanlar. Ondan yalnızca tarayıcı bunu zorunlu kıldığında ya da çevresindeki özellik burada bulunmadığında ayrılır. Aşağıdaki her fark, AutoCAD'in ne yaptığını, MellowCAD'in onun yerine ne yaptığını ve nedenini söyler. Tek bir komutta hâlâ eksik olanlara, [komutlar sayfasındaki](/docs/commands) girdisinden bağlantı verilir.
+
+## Aynı anda tek bir çizim [#one-drawing]
+
+AutoCAD yeni bir çizimi kendi sekmesinde açar ve eskisini açık tutar. MellowCAD tek bir çizim tutar: <Command id="NEW" /> ve <Command id="OPEN" /> onun yerini alır; <Command id="NEW" /> komutundan sonra tek bir <Command id="U" /> önceki çizimi geri getirir.
+
+## Kaydetmek bir dosya indirir [#saving]
+
+MellowCAD, siz çalışırken çizimi bu tarayıcıda, yalnızca bu cihazda saklar. <Command id="QSAVE" />, adı olan bir çizimdeki gibi, MellowCAD'in kendi sürümlü biçiminde bir dosyayı hemen indirir: burada hiçbir şey bir çizimin adını tutmaz. <Command id="SAVEAS" /> ve <Command id="SAVE" />, dosya adı ve aralarında DXF'in de bulunduğu dosya türleriyle Çizimi farklı kaydet (Save Drawing As) iletişim kutusunu açar, ama klasörleri olmadan: tarayıcı dosyayı her indirmeyi koyduğu yere koyar.
+
+## Tarayıcının kendine ayırdığı tuşlar [#browser-keys]
+
+Bir web sayfası, sekmeyi kapatan `Ctrl+W` tuşlarını da, pencere açan `Ctrl+N` tuşlarını da hiçbir zaman almaz. AutoCAD'de `Ctrl+W` olan seçim döngüsü burada `F4` tuşudur; AutoCAD `F4` tuşunu, MellowCAD'de henüz bulunmayan 3D nesne kenetlemeye ayırır. Yeni bir çizim, yazılarak <Command id="NEW" /> ile açılır.
+
+## Dinamik giriş her zaman açıktır [#dynamic-input]
+
+Dinamik giriş kapatılamaz, bu yüzden tuşu olan `F12` tarayıcıya bırakılmıştır.
+
+## Yalnızca model alanı [#model-space]
+
+Layout ve çizdirme (plot) yoktur: bir çizimin görüldüğü tek yer ekrandır. Bu yüzden çizgi kalınlıkları baştan gösterilir (AutoCAD kapalı başlarken `LWDISPLAY` açıktır) ve durum çubuğundaki `MODEL`, bir layout'a geçiş düğmesi değil, bir etikettir.
+
+## Bazı iletişim kutularının komut satırı sürümleri [#dialogs]
+
+AutoCAD'in burada bulunmayan bir iletişim kutusu açtığı yerde komut, sorularını tireli sürümünün yaptığı gibi komut satırında sorar: <Command id="COLOR" />, <Command id="-COLOR" /> komutunu; <Command id="LWEIGHT" />, <Command id="-LWEIGHT" /> komutunu; <Command id="LINETYPE" /> ise <Command id="-LINETYPE" /> komutunu çalıştırır.
+
+## Her çizimde altı çizgi tipi [#linetypes]
+
+Yeni bir AutoCAD çizimi tek bir sürekli çizgi tipi içerir; diğerleri, Linetype Manager'da ya da bir açılır listenin Other… öğesinde birini seçtiğinizde bir dosyadan yüklenir. Bunların ikisi de burada yoktur; bu yüzden açılır listelerin sunabilmesi için her çizim altı çizgi tipi içerir (Continuous, DASHED, HIDDEN, CENTER, PHANTOM ve DASHDOT); <Command id="LINETYPE" /> komutunun Load seçeneği diğerlerini acadiso.lin dosyasından yükler.
+
+## Durum çubuğunda koordinatlar [#coordinates]
+
+AutoCAD, 2015'ten beri imlecin koordinatlarını durum çubuğunda gizler. MellowCAD'de imlecin konumunu gösteren başka bir yer olmadığı için onları gösterir; durum çubuğunun Özelleştirme menüsü onları gizler.
+
+## Arapça, İngilizce AutoCAD'in komutlarını kullanır [#arabic]
+
+Arapça bir AutoCAD yoktur ve Arapça çizim yapan herkes İngilizce AutoCAD'de çalışır. Bu yüzden Arapçada arayüz Arapça konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: aynı adlar, kısayollar, istemler ve seçenek harfleri. Bir `Ctrl` kısayolu, bir masaüstü programındaki gibi klavye düzeni ne olursa olsun çalışır: Arapça düzen bir harf yazsa bile `Ctrl+Z` geri alır.
+
+## Japonca istemler İngilizce AutoCAD'inkilerdir [#japanese]
+
+Japonca AutoCAD, İngilizce komut adlarını, kısayolları ve seçenek harflerini korur ve istemlerini Japonca yazar: İngilizce AutoCAD'in `[Undo]` yazdığı yerde `[元に戻す(U)]`. Japoncada MellowCAD'in arayüzü Japonca konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: yazdığınız şey Japonca AutoCAD'de yazdığınızın aynısıdır, istemler ise Japonca AutoCAD'inkiler kopyalanana kadar İngilizcedeki gibi okunur.
+
+## Korece istemler İngilizce AutoCAD'inkilerdir [#korean]
+
+Korece AutoCAD de İngilizce komut adlarını, kısayolları ve seçenek harflerini korur ve istemlerini Korece yazar: İngilizce AutoCAD'in `[Undo]` yazdığı yerde `[명령 취소(U)]`. Korecede MellowCAD'in arayüzü Korece konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: yazdığınız şey Korece AutoCAD'de yazdığınızın aynısıdır, istemler ise Korece AutoCAD'inkiler kopyalanana kadar İngilizcedeki gibi okunur.
+
+## Basitleştirilmiş Çince istemler İngilizce AutoCAD'inkilerdir [#chinese]
+
+Çince AutoCAD de İngilizce komut adlarını, kısayolları ve seçenek harflerini korur ve istemlerini Çince yazar: İngilizce AutoCAD'in `[Undo]` yazdığı yerde `[放弃(U)]`. Basitleştirilmiş Çincede MellowCAD'in arayüzü Çince konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: yazdığınız şey Çince AutoCAD'de yazdığınızın aynısıdır, istemler ise Çince AutoCAD'inkiler kopyalanana kadar İngilizcedeki gibi okunur.
+
+## Geleneksel Çince istemler İngilizce AutoCAD'inkilerdir [#traditional-chinese]
+
+Tayvan AutoCAD'i de İngilizce komut adlarını, kısayolları ve seçenek harflerini korur ve istemlerini Geleneksel Çince yazar: İngilizce AutoCAD'in `[Undo]` yazdığı yerde `[退回(U)]`. Geleneksel Çincede MellowCAD'in arayüzü Çince konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: yazdığınız şey Tayvan AutoCAD'inde yazdığınızın aynısıdır, istemler ise Tayvan AutoCAD'inin istemleri kopyalanana kadar İngilizcedeki gibi okunur.
+
+## Vietnamca, İngilizce AutoCAD'in komutlarını kullanır [#vietnamese]
+
+Vietnamca bir AutoCAD de yoktur ve Vietnamca çizim yapan herkes İngilizce AutoCAD'de çalışır. Bu yüzden Vietnamcada arayüz Vietnamca konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: aynı adlar, kısayollar, istemler ve seçenek harfleri. Bir komut, AutoCAD'deki gibi Vietnamca yazım (Telex ya da VNI) kapalıyken yazılır: açıkken bir sesliden sonra gelen `S` ya da `F` gibi harfler ton işaretine dönüşür.
+
+## Endonezce, İngilizce AutoCAD'in komutlarını kullanır [#indonesian]
+
+Endonezce bir AutoCAD de yoktur ve Endonezce çizim yapan herkes İngilizce AutoCAD'de çalışır. Bu yüzden Endonezcede arayüz Endonezce konuşur, komut satırı ise İngilizce AutoCAD'i konuşur: aynı adlar, kısayollar, istemler ve seçenek harfleri. Endonezya'daki kurslar bir aracın İngilizce adını koruduğunda (Offset, Trim, Fillet, Array), arayüz de onu korur.
+
+## Türkçe, İngilizce AutoCAD'in komutlarını kullanır [#turkish]
+
+AutoCAD'in Türkçe sürümü de yoktur ve Türkçe çizim yapan herkes İngilizce sürümde çalışır. Bu nedenle Türkçede arayüz Türkçe, komut satırı ise İngilizce AutoCAD'in dilini konuşur: aynı adlar, kısayollar, istemler ve seçenek harfleri. Tek bir nokta AutoCAD'in kendisinden farklıdır: Türkçe klavyenin noktalı büyük `İ` harfiyle (Caps Lock açıkken `LİNE` olur) ya da noktasız `ı` harfiyle (`lıne`) yazılan bir komut, her dilde `LINE` olarak çalışır; AutoCAD ise komutu tanımadığını bildirir.

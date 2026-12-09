@@ -1,0 +1,95 @@
+---
+title: "AutoCAD RECTANG komutu"
+metaTitle: "AutoCAD RECTANG komutu (REC): dikdörtgen çizimi"
+description: "AutoCAD RECTANG (REC) ile dikdörtgen nasıl çizilir: iki köşe, Dimensions, Area ve Rotation, Fillet ile yuvarlatma ya da Chamfer ile pah. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de RECTANG kısayolu nedir?","answer":"REC, ardından Enter ya da Space tuşu; RECTANGLE da çalışır. Komutun tam adı da çalışır; _RECTANG ise AutoCAD'in her dil sürümünde çalışır."},{"question":"Belirli ölçülerde dikdörtgen nasıl çizilir?","answer":"Birinci köşeyi verin, ardından diğerini ona göre göreceli yazın: Dinamik giriş açıkken (başlangıçta açıktır) 100,50, kapalıyken @100,50, 100 uzunluğunda ve 50 genişliğinde bir dikdörtgen oluşturur. Ya da Dimensions seçip iki kenarı yazın."},{"question":"Köşeleri yuvarlatılmış dikdörtgen nasıl çizilir?","answer":"İlk istemde Fillet seçip yarıçapı yazın, ardından iki köşeyi verin."},{"question":"Dikdörtgenin köşeleri neden yuvarlak ya da pahlı çıkıyor?","answer":"RECTANG, Fillet ve Chamfer değerlerini oturum boyunca saklar; bu yüzden bunlardan biriyle çizilen dikdörtgenden sonrakiler de onu taşır: ilk satır bunu bildirir. Yeniden düz köşeler çizmek için Fillet seçip 0 yazın."},{"question":"AutoCAD'de dikdörtgen bir polyline mıdır?","answer":"Evet: kapalı tek bir polyline'dır. EXPLODE onu dört çizgiye ayırır, OFFSET ise tamamına offset uygular."}]
+---
+
+RECTANG, tıklanan ya da yazılan iki karşı köşeden bir dikdörtgen çizer: `0,0` ve ardından, Dinamik giriş açıkken birinciye göre göreceli olarak `100,50`, 100'e 50'lik bir dikdörtgen oluşturur. Dört köşe noktalı, kapalı tek bir polyline'dır ve geçerli katmanda oluşturulur. İlk istemin seçenekleri sonraki dikdörtgenlerin nasıl çizileceğini belirler ve her biri değerini oturumun geri kalanında korur: sonraki RECTANG geçerli olanları ilk satırında bildirir. Width seçeneği her kenara bir polyline genişliği verir. Diğer köşeyi yerleştirirken dikdörtgen imleci izler; Dinamik giriş açıkken uzunluğunu yazıp Tab tuşuna basarak genişliğini yazabilirsiniz.
+
+- **Komut:** `RECTANG`
+- **Kısayollar:** `REC`, `RECTANGLE`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `REC` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="rectang" caption="İki köşeden çizilmiş iki dikdörtgen, ikinci köşe birinciye göre göreceli yazılmış: biri Fillet 8 ile, sonraki Chamfer 8 ile." />
+
+## Seçenekler [#options]
+
+### `Chamfer` (`C`) [#chamfer]
+
+Birinci ve ikinci pah mesafesini sorar ve her köşeyi bu mesafelerle keser: sekiz köşe noktası. 0 mesafesi pahı kapatır. Fillet'in yerini alır.
+
+### `Elevation` (`E`) [#elevation]
+
+Dikdörtgenin çizileceği yükseltiyi, yani Z değerini sorar.
+
+### `Fillet` (`F`) [#fillet]
+
+Bir yarıçap sorar ve her köşeyi bu yarıçapla yuvarlatır. 0 yarıçapı bunu kapatır. Chamfer'ın yerini alır.
+
+### `Thickness` (`T`) [#thickness]
+
+Bir kalınlık sorar: dikdörtgen 3D görünümde bir duvar gibi o yükseklikte durur.
+
+### `Area` (`A`) [#area]
+
+Diğer köşe isteminde: alanı, ardından `Length` mı yoksa `Width` mı verileceğini, sonra o kenarı sorar. Diğer kenar, köşeler de hesaba katılarak hesaplanır ve dikdörtgen hemen oluşturulur.
+
+### `Dimensions` (`D`) [#dimensions]
+
+Diğer köşe isteminde: uzunluğu ve genişliği, ardından dikdörtgenin birinci köşeden hangi yönde uzanacağını belirleyen bir noktayı sorar.
+
+### `Rotation` (`R`) [#rotation]
+
+Diğer köşe isteminde: dikdörtgenin döndürüleceği açıyı sorar; açı yazılarak, birinci köşeden bir nokta olarak ya da `Pick` ile iki nokta olarak verilir. Açı oturum boyunca saklanır.
+
+## Henüz yapmadıkları [#missing]
+
+`Area` altında 0 uzunluk ya da genişlik burada hiçbir şey çizmez, AutoCAD'de ise kırık bir polyline çizer. Rotation isteminde reddedilen bir yanıttan sonra MellowCAD istemi baştan tam olarak yeniden sorar; AutoCAD ise başka bir şey yazmaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#rectang--rec--rectangle--es-rectang--rec--rectangle--pt-br-retangulo--ret--fr-rectangle--rec--rectang--it-rettangolo--rt--rettang--de-rechteck--re--ru-прямоугольник--прямоуг--пря--pl-prostok--pro--prostokąt--cs-obd--obdélník--hu-tégl--te--téglalap)
+
+## Sorular [#questions]
+
+### AutoCAD'de RECTANG kısayolu nedir?
+
+`REC`, ardından Enter ya da Space tuşu; `RECTANGLE` da çalışır. Komutun tam adı da çalışır; `_RECTANG` ise AutoCAD'in her dil sürümünde çalışır.
+
+### Belirli ölçülerde dikdörtgen nasıl çizilir?
+
+Birinci köşeyi verin, ardından diğerini ona göre göreceli yazın: Dinamik giriş açıkken (başlangıçta açıktır) `100,50`, kapalıyken `@100,50`, 100 uzunluğunda ve 50 genişliğinde bir dikdörtgen oluşturur. Ya da `Dimensions` seçip iki kenarı yazın.
+
+### Köşeleri yuvarlatılmış dikdörtgen nasıl çizilir?
+
+İlk istemde `Fillet` seçip yarıçapı yazın, ardından iki köşeyi verin.
+
+### Dikdörtgenin köşeleri neden yuvarlak ya da pahlı çıkıyor?
+
+RECTANG, Fillet ve Chamfer değerlerini oturum boyunca saklar; bu yüzden bunlardan biriyle çizilen dikdörtgenden sonrakiler de onu taşır: ilk satır bunu bildirir. Yeniden düz köşeler çizmek için `Fillet` seçip `0` yazın.
+
+### AutoCAD'de dikdörtgen bir polyline mıdır?
+
+Evet: kapalı tek bir polyline'dır. [`EXPLODE`](/docs/commands/explode) onu dört çizgiye ayırır, [`OFFSET`](/docs/commands/offset) ise tamamına offset uygular.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket)
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs)
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange)
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table)
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD POLYGON komutu](/docs/commands/polygon)
+- [AutoCAD PLINE komutu](/docs/commands/pline)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)
+- [AutoCAD FILLET komutu](/docs/commands/fillet)

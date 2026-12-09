@@ -1,0 +1,56 @@
+---
+title: "AutoCAD LTSCALE komutu: çizgi tipi ölçeği"
+metaTitle: "AutoCAD çizgi tipi ölçeği: LTSCALE (LTS)"
+description: "AutoCAD LTSCALE (LTS) tüm çizimin çizgi tipi ölçeğini nasıl ayarlar, böylece kesik çizgi her boyutta parçalarını gösterir. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de LTSCALE kısayolu nedir?","answer":"LTS, ardından Enter ya da Space tuşu. Tam adı da çalışır; _LTSCALE ise AutoCAD hangi dilde olursa olsun çalışır."},{"question":"Kesik çizgim neden düz çizgi olarak görünüyor?","answer":"Deseni geçerli ölçekte çizime uymuyordur. Deseninin bir tekrarından kısa olan çizgi düz çizilir; küçük bir ölçekte uzun bir çizgi ise çizgi parçalarını o kadar sık dizer ki düz görünür. Çizgi parçaları görünene kadar büyük bir çizimde LTSCALE'i artırın, küçük bir çizimde azaltın."},{"question":"Hangi LTSCALE değeri kullanılmalı?","answer":"Çizimin ölçeği: milimetre cinsinden, 1:50 okunacak bir çizimde 50. Kâğıt boyutundaki bir çizim için 1."},{"question":"LTSCALE ile çizgi tipinin kendisi arasındaki fark nedir?","answer":"LINETYPE ile ya da katmanla ayarlanan çizgi tipi desendir: çizgi parçaları, noktalar ve boşluklar. LTSCALE bu desenin ne uzunlukta çizileceğidir; çizimdeki her nesne için aynı faktördür."}]
+---
+
+LTSCALE genel çizgi tipi ölçek faktörünü ayarlar: çizimdeki her kesik çizgi tipinin çizgi parçalarının ve boşluklarının ne uzunlukta olacağını. Geçerli değeri (yeni bir çizimde 1.0000) önererek yeni faktörü sorar: 2 her çizgi parçasını iki kat uzun, 0.5 yarı uzunlukta yapar. Faktör 0'dan büyük olmalıdır, aksi halde `Value must be positive and nonzero.` der ve yeniden sorar; `1/2` ve `1e3` sayı olarak okunur. Bir değişiklik tüm çizimi yeniden çizer (AutoCAD 2027'nin yazdığı gibi `Regenerating model.`) ve çizimle birlikte kaydedilir; `U` ile geri alınan bir adımdır. Bir komutun içinde kesme işaretiyle, `'LTSCALE` olarak yazıldığında, çizim o komut bitince yeniden çizilir.
+
+Çizgi tipleri, kâğıt boyutundaki bir çizim için yapılmış desenlerdir: milimetre cinsinden 4 metre genişliğindeki bir çizimde, yaklaşık 51 birim uzunluğundaki CENTER deseni çizim boyunca 80 kadar kez tekrarlanır ve görülemeyecek kadar incedir; tek bir desenden kısa olan çizgi ise düz çizilir. Kullanılacak ölçek genellikle çizimin kendi ölçeğidir: 1:20 okunacak bir çizim için 20, 1:50 için 50.
+
+- **Komut:** `LTSCALE`
+- **Kısayollar:** `LTS`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `LTS` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="ltscaleBefore" caption="4 metre uzunluğunda bir plaka; deliği HIDDEN, eksenleri CENTER ile, varsayılan çizgi tipi ölçeği 1'de çizilmiş: çizgi parçaları görülemeyecek kadar ince." />
+
+<Session name="ltscale" caption="LTSCALE 20'den sonra aynı plaka: deliğin ve eksenlerin çizgi parçaları 20 kat uzun çiziliyor." />
+
+## Henüz yapmadıkları [#missing]
+
+Global scale factor değeri LTSCALE, Current object scale değeri CELTSCALE olan Linetype Manager. Kâğıt alanı olmadığından PSLTSCALE ve MSLTSCALE. BATTING gibi karmaşık çizgi tiplerinin şekilleri; bunlar boşlukları olarak çizilir.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#linetypes--ltscale--lts--linetype--lt--ltype--ddltype---linetype---lt---ltype--es-escalatl--ec--tipolin--tl--tlinea--ddltype---tipolin---tl---tlinea--pt-br-escalatl--etl--tipolinha--tl--ddltype---tipolinha---tl--fr-echltp--ect--typeligne--tl--typel--ddltype---typeligne---tl---typel--it-scalatl--ct--tlinea--tl--tlin--ddltype---tlinea---tl---tlin--de-ltfaktor--lk--linientyp--lt--ltyp--ddltype---linientyp---lt---ltyp--ru-лмасштаб--лм--типлин--тл--диалтиплин---типлин---тл--pl-rlskala--rls--rodzlin--rl--odrodzlin---rodzlin---rl--cs-tčměř--tcm--typč--tc--ddltype--diatypč---typč---tc--hu-vtlépték--vtl--vtípus--vt--dpvtípus---vtípus---vt)
+
+## Sorular [#questions]
+
+### AutoCAD'de LTSCALE kısayolu nedir?
+
+`LTS`, ardından Enter ya da Space tuşu. Tam adı da çalışır; `_LTSCALE` ise AutoCAD hangi dilde olursa olsun çalışır.
+
+### Kesik çizgim neden düz çizgi olarak görünüyor?
+
+Deseni geçerli ölçekte çizime uymuyordur. Deseninin bir tekrarından kısa olan çizgi düz çizilir; küçük bir ölçekte uzun bir çizgi ise çizgi parçalarını o kadar sık dizer ki düz görünür. Çizgi parçaları görünene kadar büyük bir çizimde LTSCALE'i artırın, küçük bir çizimde azaltın.
+
+### Hangi LTSCALE değeri kullanılmalı?
+
+Çizimin ölçeği: milimetre cinsinden, 1:50 okunacak bir çizimde `50`. Kâğıt boyutundaki bir çizim için 1.
+
+### LTSCALE ile çizgi tipinin kendisi arasındaki fark nedir?
+
+[`LINETYPE`](/docs/commands/linetype) ile ya da katmanla ayarlanan çizgi tipi desendir: çizgi parçaları, noktalar ve boşluklar. LTSCALE bu desenin ne uzunlukta çizileceğidir; çizimdeki her nesne için aynı faktördür.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD LINETYPE komutu](/docs/commands/linetype)
+- [AutoCAD LAYER komutu](/docs/commands/layer)
+- [AutoCAD PROPERTIES komutu](/docs/commands/properties)
+- [AutoCAD LWEIGHT komutu](/docs/commands/lweight)

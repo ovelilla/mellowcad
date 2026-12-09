@@ -1,0 +1,63 @@
+---
+title: "AutoCAD CHAMFEREDGE komutu"
+metaTitle: "AutoCAD CHAMFEREDGE komutu: 3D kenara pah kırma"
+description: "AutoCAD CHAMFEREDGE ile 3D katı kenarlarına pah kırma, istem istem: bir yüzeyin kenarları, Loop, Distance1 ve Distance2. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3D katının kenarına nasıl pah kırılır?","answer":"CHAMFEREDGE'i çalıştırın, Distance seçip iki mesafeyi verin, bir yüzeyin kenarlarını seçin, ardından iki kez Enter tuşuna basın: bir kez seçimi bitirmek, bir kez kabul etmek için. Oturumdaki 6 ve 6, bir kutunun iki üst kenarına pah kırar."},{"question":"CHAMFEREDGE neden kenarların tek bir yüzeye ait olması gerektiğini söylüyor?","answer":"Bir pahın kenarları bir yüzeyi paylaşır: birinci mesafe o yüzey boyunca uzanır. Başka bir yüzeyin kenarlarına ikinci bir çalıştırmada pah kırın."},{"question":"CHAMFER neden 3D katıda çalışmıyor?","answer":"AutoCAD'in CHAMFER komutu bir katının kenarına da pah kırar, ama MellowCAD'inki henüz kırmaz: CHAMFEREDGE kullanın, bir kenarı yuvarlatmak için de FILLETEDGE."},{"question":"Bir deliğin kenarına nasıl pah kırılır?","answer":"Yuvarlak kenarını düz yüzeyle buluştuğu yerden seçin: pah, deliğin çevresinde bir koni şerididir."}]
+---
+
+CHAMFEREDGE (kenara pah kır), bir 3D katının kenarlarına pah kırar. Geçerli iki mesafeyi söyler, ardından bir kenar ve ilkinden sonra Enter tuşuna kadar aynı yüzeydeki diğer kenarları sorar: bir tıklama imlecin altındaki kenarı, yazılan bir nokta da içinden geçen kenarı alır. İlk kenarlarla ortak yüzeyi olmayan bir kenar `Edges must belong to one face.`, başka bir katıya ait bir kenar `Chamfering multiple bodies not allowed.` der. Kenarlar alındıkça katı, alacağı haliyle çizilir. Ardından Enter, kabul etmek için yeniden Enter tuşuna basmanızı ya da bu pah için mesafeleri değiştirmenizi ister; o Enter pahı oluşturur.
+
+Birinci mesafe kenarların paylaştığı yüzey boyunca uzanır; tek bir kenarda ise AutoCAD'in aldığı yüzey boyunca: bir kutunun ön üst kenarında ön yüzey, bir silindirin ağzında üst yüzey. İki düz yüzey arasındaki düz bir kenar düz bir şerit olur, bir deliğin ya da ağzın yuvarlak kenarı bir koni şeridi olur; bir köşede buluşan pahlar bir çizgide birleşir. Mesafeler bir sonraki sefer yeniden önerilir. Katı katmanını ve özelliklerini korur, ama onu oluşturan bilgiyi kaybeder: bir kutu artık kutu değildir. Bütün komut tek bir geri alma adımıdır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `CHAMFEREDGE`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `CHAMFEREDGE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="chamferedge" caption="Güneydoğudan görülen bir kutu: iki mesafesi de 6 olan CHAMFEREDGE, ön köşesindeki iki üst kenara pah kırar; pahlar bir çizgide buluşur." />
+
+## Seçenekler [#options]
+
+### `Loop` (`L`) [#loop]
+
+Bir yüzeyin çevresindeki her kenarı alır: bir kenar seçin, ardından gösterilen halkayı `Accept` ile kabul edin ya da kenarın ait olduğu diğer yüzeyin halkası için `Next` seçin. `Edge` tek tek kenarlara geri döner.
+
+### `Distance` (`D`) [#distance]
+
+Önce birinci, sonra ikinci mesafeyi sorar; her biri yazılır ya da iki nokta arasındaki uzaklık olarak verilir; 0 ya da daha küçüğü `Distance too small. *Invalid*` der. `Expression` bir mesafeyi formül olarak alır. Kabul isteminde, yalnızca bu pah için, temel yüzeyin mesafesini ve diğer yüzeyinkini sorar.
+
+## Henüz yapmadıkları [#missing]
+
+Pah kırılmış üç kenarın buluştuğu bir köşe. Eğri bir yüzeyin yanındaki düz bir kenar, silindirinin ekseni dışındaki yuvarlak bir kenar ve bir kürenin, simidin, extrude edilmiş ya da döndürülerek oluşturulmuş bir katının herhangi bir kenarı: burada bir modelleme hatasıyla başarısız olurlar. AutoCAD'in kabul isteminde gösterdiği, her mesafe için bir tane olmak üzere iki ok tutamacı. AutoCAD'in de izin verdiği, [`CHAMFER`](/docs/commands/chamfer) ile bir katının kenarını seçmek. Seçim sırasında pahın mesh olarak çizilmesi ve yüzey nesneleri (surface).
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#chamferedge--es-achaflanaarista--pt-br-chanfrararesta--fr-aretechanfrein--it-cimaspigolo--de-gefastekante--ru-фаскакромки--pl-fazowkraw--cs-zkoshranu--hu-élletör)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3D katının kenarına nasıl pah kırılır?
+
+CHAMFEREDGE'i çalıştırın, `Distance` seçip iki mesafeyi verin, bir yüzeyin kenarlarını seçin, ardından iki kez Enter tuşuna basın: bir kez seçimi bitirmek, bir kez kabul etmek için. Oturumdaki `6` ve `6`, bir kutunun iki üst kenarına pah kırar.
+
+### CHAMFEREDGE neden kenarların tek bir yüzeye ait olması gerektiğini söylüyor?
+
+Bir pahın kenarları bir yüzeyi paylaşır: birinci mesafe o yüzey boyunca uzanır. Başka bir yüzeyin kenarlarına ikinci bir çalıştırmada pah kırın.
+
+### CHAMFER neden 3D katıda çalışmıyor?
+
+AutoCAD'in [`CHAMFER`](/docs/commands/chamfer) komutu bir katının kenarına da pah kırar, ama MellowCAD'inki henüz kırmaz: CHAMFEREDGE kullanın, bir kenarı yuvarlatmak için de [`FILLETEDGE`](/docs/commands/filletedge).
+
+### Bir deliğin kenarına nasıl pah kırılır?
+
+Yuvarlak kenarını düz yüzeyle buluştuğu yerden seçin: pah, deliğin çevresinde bir koni şerididir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD FILLETEDGE komutu](/docs/commands/filletedge)
+- [AutoCAD CHAMFER komutu](/docs/commands/chamfer)
+- [AutoCAD SOLIDEDIT komutu](/docs/commands/solidedit)
+- [AutoCAD BOX komutu](/docs/commands/box)

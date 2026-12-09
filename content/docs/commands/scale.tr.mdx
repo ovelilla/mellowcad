@@ -1,0 +1,68 @@
+---
+title: "AutoCAD SCALE komutu"
+metaTitle: "AutoCAD SCALE komutu (SC): ölçekleme, Reference"
+description: "AutoCAD SCALE (SC) nesneleri temel nokta etrafında nasıl ölçekler, istem istem: çarpan, Copy ve bilinen bir uzunluk için Reference. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de SCALE kısayolu nedir?","answer":"SC, ardından Enter ya da Space tuşu. _SCALE AutoCAD'in her dil sürümünde çalışır."},{"question":"AutoCAD'de referansla ölçekleme nasıl yapılır?","answer":"Çarpan isteminde Reference seçin, uzunluğunu bildiğiniz bir kenarın iki ucunu seçin, ardından olması gereken uzunluğu yazın. Seçilen her şey yeni uzunluğun eskisine oranı kadar ölçeklenir; böylece yanlış boyutta bir çizim, bilinen tek bir ölçüden doğru boyuta gelir."},{"question":"Nesne aslı korunarak nasıl ölçeklenir?","answer":"Çarpan isteminde Copy seçin: kopya ölçeklenir, asıl nesne olduğu yerde kalır."},{"question":"Çizgi tipi ölçeği nasıl değiştirilir?","answer":"SCALE ile değil; o, nesnelerin boyutunu değiştirir. LTSCALE her çizgi tipinin çizgi ve boşluklarının ne uzunlukta çizileceğini ayarlar."},{"question":"Çizdirme ya da layout ölçeği nasıl ayarlanır?","answer":"MellowCAD'de layout, görüntü penceresi (viewport) ya da çizdirme yoktur: model alanında gerçek boyutta çizersiniz ve SCALE nesnelerin kendi boyutunu değiştirir, nasıl çizdirileceklerini değil."}]
+---
+
+SCALE (ölçekle) seçtiğiniz nesneleri, yerinde kalan bir temel nokta etrafında büyütür ya da küçültür: 2 çarpanı onları iki katına çıkarır, 0.5 yarıya indirir, her yönde aynı oranda. Nesneleri seçin, temel noktayı seçin, ardından çarpanı yazın ya da imleci hareket ettirip tıklayın: nesneler imleci izler. Orada hiçbir şey yazmadan Enter, son kullanılan çarpanla ölçekler. Her çalıştırma Geri al ile geri alınan tek adımdır.
+
+Aldığı her şeyi AutoCAD'in yaptığı gibi ölçekler: bir taramanın deseni sınırıyla birlikte büyür, bir ölçü yeni uzunluğunu ölçer, düzlemin üstündeki bir nesne de temel noktaya göre Z yönünde ölçeklenir.
+
+- **Komut:** `SCALE`
+- **Kısayollar:** `SC`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SC` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="scale" caption="Bir plaka ve deliği, köşesi etrafında Reference ile bir kopya üzerinde ölçeklenmiş: 40 uzunluğundaki kenar seçilmiş, sonra 60 yapılmış." />
+
+## Seçenekler [#options]
+
+### `Copy` (`C`) [#copy]
+
+Bir kopyayı ölçekler ve nesneleri olduğu gibi bırakır: `Scaling a copy of the selected objects.` der ve çarpanı yeniden sorar; `Copy` listede kalır.
+
+### `Reference` (`R`) [#reference]
+
+Yazılan ya da iki nokta olarak seçilen bir referans uzunluğu, ardından olması gereken uzunluğu sorar: çarpan, yeni uzunluğun referansa oranıdır. Yeni uzunluk yazılır ya da temel noktaya uzaklığı bu uzunluk olan bir nokta olarak verilir; `Points` ise bunun yerine iki nokta sorar ve aralarını ölçer. İki uzunluk da son verilenleri önerir; yeni bir çizimde 1.
+
+## Henüz yapmadıkları [#missing]
+
+`Points` seçeneğinin birinci ya da ikinci noktasında Enter komutu ölçeklemeden bitirir; AutoCAD ise o anda imlecin gösterdiği değerle ölçekler. Çok küçük bir çarpan sessizce uygulanır; AutoCAD ise onu yok saydığını bildirir. Sürüklenen nesneler [`MOVE`](/docs/commands/move) komutundaki gibi, yalnızca renkleriyle çizilir.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#scale--sc--es-escala--es--pt-br-escala--es--fr-echelle--eh--it-scala--ss--de-varia--v--ru-масштаб--мш--pl-skala--s--cs-měřítko--me--hu-lépték--le)
+
+## Sorular [#questions]
+
+### AutoCAD'de SCALE kısayolu nedir?
+
+`SC`, ardından Enter ya da Space tuşu. `_SCALE` AutoCAD'in her dil sürümünde çalışır.
+
+### AutoCAD'de referansla ölçekleme nasıl yapılır?
+
+Çarpan isteminde `Reference` seçin, uzunluğunu bildiğiniz bir kenarın iki ucunu seçin, ardından olması gereken uzunluğu yazın. Seçilen her şey yeni uzunluğun eskisine oranı kadar ölçeklenir; böylece yanlış boyutta bir çizim, bilinen tek bir ölçüden doğru boyuta gelir.
+
+### Nesne aslı korunarak nasıl ölçeklenir?
+
+Çarpan isteminde `Copy` seçin: kopya ölçeklenir, asıl nesne olduğu yerde kalır.
+
+### Çizgi tipi ölçeği nasıl değiştirilir?
+
+SCALE ile değil; o, nesnelerin boyutunu değiştirir. [`LTSCALE`](/docs/commands/ltscale) her çizgi tipinin çizgi ve boşluklarının ne uzunlukta çizileceğini ayarlar.
+
+### Çizdirme ya da layout ölçeği nasıl ayarlanır?
+
+MellowCAD'de layout, görüntü penceresi (viewport) ya da çizdirme yoktur: model alanında gerçek boyutta çizersiniz ve SCALE nesnelerin kendi boyutunu değiştirir, nasıl çizdirileceklerini değil.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ROTATE komutu](/docs/commands/rotate)
+- [AutoCAD MOVE komutu](/docs/commands/move)
+- [AutoCAD STRETCH komutu](/docs/commands/stretch)
+- [AutoCAD LTSCALE komutu: çizgi tipi ölçeği](/docs/commands/ltscale)

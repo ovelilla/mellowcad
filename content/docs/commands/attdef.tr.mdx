@@ -1,0 +1,85 @@
+---
+title: "AutoCAD ATTDEF komutu"
+metaTitle: "AutoCAD ATTDEF komutu (ATT): blok öznitelikleri"
+description: "AutoCAD ATTDEF (ATT) komutuyla blok özniteliği tanımlama: modları, etiketi, istemi ve varsayılan değeri, ardından yazının yeri. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ATTDEF kısayolu nedir?","answer":"ATT, ardından Enter veya Space; DDATTDEF de olur. -ATT, komut satırı biçimi olan -ATTDEF komutudur; burada ATTDEF de onu çalıştırır. _ATTDEF AutoCAD'in her dilinde çalışır."},{"question":"AutoCAD'de öznitelikli blok nasıl oluşturulur?","answer":"Sembolü çizin, ardından her öznitelik için ATTDEF'i çalıştırın ve yazısını değerin görüneceği yere yerleştirin. BLOCK komutunu çalıştırın, bir temel nokta seçin ve sembolü ve öznitelikleri, INSERT'in onları sorması gereken sırayla seçin. Ardından bloğu INSERT ile her ekleyişinizde, her öznitelik için varsayılanı önerilerek bir değer sorulur."},{"question":"Etiket, istem ve varsayılan değer arasındaki fark nedir?","answer":"Etiket özniteliğe bir tanımlayıcı olarak ad verir: tanımın gösterdiği ve EATTEDIT komutunun alanı adlandırırken kullandığı odur. İstem, INSERT'in değeri için sorduğu sorudur. Varsayılan, önerilen ve Enter'ın kabul ettiği değerdir."},{"question":"Öznitelik tanımı nasıl düzenlenir?","answer":"Bir bloğa katılmadan önce üzerine çift tıklayın: TEXTEDIT etiketini, istemini ve varsayılan değerini açar. Bir bloğa katıldıktan sonra her referansın değerleri ATTEDIT ya da EATTEDIT ile düzenlenir."}]
+---
+
+ATTDEF bir öznitelik tanımlar: çizime tek satırlık bir yazı olarak yerleştirilen bir etiket (tag), bir istem (prompt) ve bir varsayılan değer. [`BLOCK`](/docs/commands/block) ile bir blok oluştururken onu diğer nesnelerle birlikte seçin; o bloğun her referansı bu öznitelik için kendi değerini taşır: bir kapının numarası, bir parçanın kodu, bir odanın adı. O zamana kadar tanım, etiketini gösterir.
+
+AutoCAD'in ATTDEF komutu, MellowCAD'de bulunmayan Attribute Definition iletişim kutusunu açar: burada ATTDEF, AutoCAD'in konsolunda olduğu gibi, `-ATTDEF` komutunun sorduklarını komut satırında sorar. Geçerli modları söyler ve Enter ile devam edilene kadar değiştirilecek bir mod sorar. Ardından etiket: boşluk içermez, çünkü boşluk onu bitirir; küçük harfler büyük harfe çevrilir; yalnızca Enter `Tag cannot be null` der. Ardından [`INSERT`](/docs/commands/insert) komutunun değeri soracağı istem (Enter etiketi alır) ve varsayılan değer. Son olarak, [`TEXT`](/docs/commands/text) komutunun sorularıyla yazının yeri: bir başlangıç noktası, yükseklik ve döndürme açısı. Yükseklik ve hizalama TEXT'inkilerdir, iki yönde de paylaşılır. Başlangıç noktasında Enter, tanımı son tanımlananın bir satır altına, onun yüksekliği, döndürme açısı, stili ve hizalamasıyla yerleştirir; böylece bir bloğun öznitelikleri alt alta dizilir.
+
+- **Komut:** `ATTDEF`
+- **Kısayollar:** `ATT`, `DDATTDEF`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ATT` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="attdef" caption="Bir kapı etiketi: bir çemberin ortasına yerleştirilmiş NUM özniteliği; istemi etiketin kendisi, varsayılan değeri 1, bir bloğa katılmaya hazır." />
+
+## Seçenekler [#options]
+
+### `Invisible` (`I`) [#invisible]
+
+Değer, [`ATTDISP`](/docs/commands/attdisp) onu açana kadar referanslarda görünmez. Her mod bir anahtardır: seçmek onu `Y` ile `N` arasında değiştirir, modları yeniden yazar ve bir kez daha sorar. Modlar bir sonraki ATTDEF için ayarlı kalır.
+
+### `Constant` (`C`) [#constant]
+
+Her referans aynı değeri taşır; ATTDEF istem ve varsayılan yerine bu değeri sorar, INSERT ise onu hiç sormaz.
+
+### `Verify` (`V`) [#verify]
+
+INSERT, her değeri bir kez sorduktan sonra bu değeri denetlemek için ikinci kez sorar.
+
+### `Preset` (`P`) [#preset]
+
+INSERT değeri sormaz: her referans varsayılanı alır.
+
+### `Lock position` (`L`) [#lock-position]
+
+Başlangıçta açıktır: öznitelik, bloğun koyduğu yerde kalır.
+
+### `Justify` (`J`) [#justify]
+
+TEXT gibi, yazının noktasına göre nereden asılacağını sorar: `Left`, `Center`, `Right`, `Middle` ya da üst, orta ve alt ile sol, orta ve sağdan oluşan dokuz noktadan biri. Başlangıç noktası istemi ardından bu noktanın adıyla sorar: orta-orta, değeri bir etiket sembolünün ortasına yerleştirir.
+
+### `Style` (`S`) [#style]
+
+Kullanılacak yazı stilini sorar, bu stil geçerli stil olur; `?` çizimin stillerini listeler.
+
+## Henüz yapmadıkları [#missing]
+
+Attribute Definition iletişim kutusu: ATTDEF komut satırında sorar. AutoCAD 2027'nin Lock position'dan sonra listelediği Annotative ve Multiple lines modları ve çok satırlı bir özniteliğin satırları. Alanlar (field), Align ve Fit hizalamaları ve Style'daki `?` seçeneğinin hangi stillerin listeleneceğini sorması.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attdef--att--ddattdef---attdef---att--es-atrdef--at---atrdef---at--pt-br-defatrib--da--defatr--defatribd---defatrib---da---defatr--fr-attdef--at--ddattdef---attdef---at--it-defatt--de--ddattdef---defatt---de--de-attdef--ad--ddattdef---attdef---att--ru-атопр--ат--диалатоп---атопр---ат--pl-atrdef--atr--odatrdef---atrdef--cs-atrdef--at--ddattdef--diatrdef---atrdef---at--hu-attdef--att--dpattdef---attdef---att)
+
+## Sorular [#questions]
+
+### AutoCAD'de ATTDEF kısayolu nedir?
+
+`ATT`, ardından Enter veya Space; `DDATTDEF` de olur. `-ATT`, komut satırı biçimi olan `-ATTDEF` komutudur; burada ATTDEF de onu çalıştırır. `_ATTDEF` AutoCAD'in her dilinde çalışır.
+
+### AutoCAD'de öznitelikli blok nasıl oluşturulur?
+
+Sembolü çizin, ardından her öznitelik için ATTDEF'i çalıştırın ve yazısını değerin görüneceği yere yerleştirin. [`BLOCK`](/docs/commands/block) komutunu çalıştırın, bir temel nokta seçin ve sembolü ve öznitelikleri, INSERT'in onları sorması gereken sırayla seçin. Ardından bloğu [`INSERT`](/docs/commands/insert) ile her ekleyişinizde, her öznitelik için varsayılanı önerilerek bir değer sorulur.
+
+### Etiket, istem ve varsayılan değer arasındaki fark nedir?
+
+Etiket özniteliğe bir tanımlayıcı olarak ad verir: tanımın gösterdiği ve [`EATTEDIT`](/docs/commands/eattedit) komutunun alanı adlandırırken kullandığı odur. İstem, INSERT'in değeri için sorduğu sorudur. Varsayılan, önerilen ve Enter'ın kabul ettiği değerdir.
+
+### Öznitelik tanımı nasıl düzenlenir?
+
+Bir bloğa katılmadan önce üzerine çift tıklayın: [`TEXTEDIT`](/docs/commands/textedit) etiketini, istemini ve varsayılan değerini açar. Bir bloğa katıldıktan sonra her referansın değerleri [`ATTEDIT`](/docs/commands/attedit) ya da [`EATTEDIT`](/docs/commands/eattedit) ile düzenlenir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD BLOCK komutu](/docs/commands/block)
+- [AutoCAD INSERT komutu](/docs/commands/insert)
+- [AutoCAD ATTEDIT komutu](/docs/commands/attedit)
+- [AutoCAD ATTDISP komutu](/docs/commands/attdisp)
+- [AutoCAD EATTEDIT komutu](/docs/commands/eattedit)

@@ -1,0 +1,58 @@
+---
+title: "AutoCAD 2D çizim örneği: plan görünüşünde merdiven"
+metaTitle: "AutoCAD mimari çizim örneği: merdiven planı"
+description: "AutoCAD'de düz merdiven planı çizimi: bir çizgi ve dikdörtgen çoğaltmayla on basamak, çıkış yönü oku ve ölçüler. Adım adım, online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Plan görünüşünde düz bir merdiven kolunu santimetre olarak çizin: 280 uzunluğunda ve 100 genişliğinde, 28'lik on basamak ve çıkış yönünü gösteren ok. Çizimin ölçü ölçeği santimetre cinsinden bir plana göre ayarlanmıştır; böylece ölçüler bu boyutta okunur. Tek bir basamağın kenarı çizilir; diğerlerini dikdörtgen çoğaltma yerleştirir.
+
+- **Alıştırma:** Başlangıç · Mimarlık · 2D
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`LINE`](/docs/commands/line), [`ARRAYRECT`](/docs/commands/arrayrect), [`PLINE`](/docs/commands/pline), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=stairs); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/stairs" caption="Plan görünüşünde 280'e 100 santimetre düz bir merdiven kolu; oku çıkış yönünü gösteriyor." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Dış çizgiyi çizin [#outline]
+
+“Kalın çizgi” katmanında `0,0` noktasından `280,100` noktasına [`RECTANG`](/docs/commands/rectang): merdiven kolunun dış çizgisi.
+
+<Session name="exercises/stairs/outline" caption="1. Dış çizgiyi çizin" />
+
+### 2. İlk basamağı çizin [#tread]
+
+İlk basamağın kenarı: `28,0` noktasından `0,100` yukarı bir [`LINE`](/docs/commands/line) ve Enter.
+
+<Session name="exercises/stairs/tread" caption="2. İlk basamağı çizin" />
+
+### 3. Basamakları çoğaltın [#array]
+
+[`ARRAYRECT`](/docs/commands/arrayrect) onu merdiven kolu boyunca kopyalar: çizgiyi seçin ve Enter tuşuna basın, ardından `COUnt` seçeneğini seçin, `9` sütun ve `1` satır; sonra `Spacing`, sütunlar arasında `28` ve satırlar arasında `1`, ki tek satırda bunun hiçbir etkisi yoktur. `eXit`, onu sonradan tutamaçlarıyla düzenlenebilen ilişkisel bir çoğaltma olarak bırakır.
+
+<Session name="exercises/stairs/array" caption="3. Basamakları çoğaltın" />
+
+### 4. Oku çizin [#arrow]
+
+`14,50` noktasından, merdiven kolu boyunca `226,0` ötesine [`PLINE`](/docs/commands/pline); ardından `Width`, başlangıçta `10` ve sonda `0`, ve son bir `24,0` parçası: ok ucu. Enter tuşu onu bitirir.
+
+<Session name="exercises/stairs/arrow" caption="4. Oku çizin" />
+
+### 5. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında üç kez [`DIMLINEAR`](/docs/commands/dimlinear): altta uzunluk, sağda genişlik ve üstte bir basamak, 28.
+
+<Session name="exercises/stairs/dimensions" caption="5. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate): Başlangıç · Makine · 3D katı
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange): Orta · Makine · 2D
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table): Orta · Mimarlık · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

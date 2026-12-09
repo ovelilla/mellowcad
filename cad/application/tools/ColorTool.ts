@@ -18,6 +18,7 @@ import {
   ToolContext,
   ToolQuestion,
 } from "./Tool"
+import { typedUpper } from "../../i18n/keywords"
 import { askValueOrWord } from "./valueWordPrompt"
 
 /** The words -COLOR reads as a colour: ByLayer and the first seven index colours, by name. */
@@ -216,7 +217,7 @@ export function readColor(
   }
   // Spanish AutoCAD takes the standard names whole in English too, bare:
   // `RED`, `BYLAYER` (p107b, p113b). Every other word is a hidden option.
-  const english = typed.toUpperCase()
+  const english = typedUpper(typed)
   if (english === BY_LAYER || NAMES.includes(english)) {
     return colorOfOption(english)
   }

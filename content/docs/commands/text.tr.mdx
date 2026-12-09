@@ -1,0 +1,64 @@
+---
+title: "AutoCAD TEXT komutu"
+metaTitle: "AutoCAD TEXT komutu (DT): tek satırlı yazı"
+description: "AutoCAD TEXT komutu (DT) nasıl kullanılır: başlangıç noktası, yükseklik ve döndürme, Justify ve Style, her satır ayrı nesne. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de TEXT kısayolu nedir?","answer":"DT, ardından Enter ya da Space tuşu; DTEXT ve TEXT de çalışır, AutoCAD'in her dilinde de _TEXT. T TEXT'in değildir: çok satırlı yazı olan MTEXT komutunu başlatır."},{"question":"AutoCAD'de yazı nasıl hizalanır?","answer":"İlk istemde Justify seçeneğini seçin ya da orada hizalamanın harflerini yazın, sonra adlandırdığı noktayı verin: orta merkez, bir etiketin bir kutunun ortasına yerleşmesi gibi her satırın ortasını kendi noktasına koyar. Yazıyı açılı bir çizgi boyunca yazmak için döndürme isteminde o açıyı yazın."},{"question":"TEXT ile MTEXT arasındaki fark nedir?","answer":"TEXT her satır için bir nesne oluşturur; her biri ayrı taşınır, düzenlenir ve hizalanır, hiçbir zaman satır kaydırmaz. MTEXT bir kutunun genişliğine göre kaydırılan paragraflardan tek bir nesne oluşturur ve onu bütün olarak hizalar. İkisi yazı yüksekliğini ve yazı stillerini paylaşır."},{"question":"AutoCAD'de yazı nasıl düzenlenir?","answer":"Üzerine çift tıklayın: TEXTEDIT onu yeniden yazılmak üzere açar, sonra Esc tuşuna basana kadar düzenlenecek bir sonraki yazıyı sorar. Yüksekliği ve döndürmesi Özellikler paletinin satırlarıdır, tutamaçları da onu taşır."}]
+---
+
+TEXT tek satırlı yazı yazar. Bir başlangıç noktası, bir yükseklik ve bir döndürme açısı verirsiniz, sonra bir satır yazıp Enter tuşuna basarsınız: satır ayrı bir nesne olur ve sonraki satır onun bir satır altında başlar. Boş bir satır komutu bitirir. Bundan önce başka bir yere tıklamak sonraki satırları o noktadan başlatır; Esc ise girilmiş satırları korur ve yazılmakta olanı bırakır. Bir genişliğe göre kaydırılan, tek nesne olan bir paragraf için [`MTEXT`](/docs/commands/mtext) kullanın.
+
+İlk satır geçerli stili, yüksekliği ve hizalamayı söyler. Yükseklik, [`MTEXT`](/docs/commands/mtext) ve [`ATTDEF`](/docs/commands/attdef) ile ortak olan, çizimde saklanan yüksekliktir; bir sonraki TEXT onu varsayılan olarak sunar. Kendi yüksekliği olan bir stil yükseklik istemini atlar. Başlangıç noktasında Enter, TEXT'in yazdığı son satırın altından devam eder; yüksekliği ya da açıyı yeniden sormaz. U bütün çalıştırmayı geri alır.
+
+- **Komut:** `TEXT`
+- **Kısayollar:** `DT`, `DTEXT`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DT` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="text" caption="Bir kutunun ortasında, orta merkeze hizalanmış iki satır tek satırlı yazı: her satır ayrı bir nesne." />
+
+## Seçenekler [#options]
+
+### `Justify` (`J`) [#justify]
+
+Yazının noktasına göre nasıl yerleşeceğini sorar: `Left` (varsayılan), `Center`, `Right`, `Middle` ya da istemin sıraladığı gibi dokuz noktadan biri: sol, merkez ve sağda üst, orta ve alt. Başlangıç noktası istemi bundan sonra hizalamanın adlandırdığı noktayı sorar: orta merkez için orta noktayı. AutoCAD'deki gibi, dokuz nokta ilk istemde listelenmeden de kabul edilir; orada orta merkezin harflerini yazmak orta noktayı hemen sorar. Hizalama, bir sonraki TEXT için çizimde saklanır.
+
+### `Style` (`S`) [#style]
+
+Geçerli yapılacak yazı stilinin adını sorar; Enter geçerli olanı korur. `?` çizimin stillerini listeler; çizimde olmayan bir ad reddedilir ve yeniden sorulur. Stiller [`STYLE`](/docs/commands/style) komutunun açtığı Yazı stili iletişim kutusunda oluşturulur.
+
+## Henüz yapmadıkları [#missing]
+
+Align ve Fit hizalamaları. Style'ın `?` seçeneği, hangilerinin isteneceğini sormadan ve sayfa sayfa durmadan bütün stilleri bir kerede listeler. Yazı, çizim üzerinde bir imleçle değil, Dinamik giriş kutusunda yazılır; metni Özellikler paletinde yeniden yazılamaz, palette Açıklayıcı, Width factor, Obliquing, Upside down ve Backward satırları da yoktur. Bir yazının kutusu içine yapılan tıklama, harflerinin dışında da olsa onu seçer; AutoCAD orada hiçbir şey seçmez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#text--dtext--dt---text--es-texto--t--textodin---texto--pt-br-texto--ete--etexto---texto--fr-texte--t--textdyn---texte--it-testo--t--td--testodin---testo--de-text--dt--dtext---text--ru-текст--дт--дтекст---текст--pl-tekst--dt--dtekst---tekst--cs-text--dt--dtext---text--hu-szöveg---szöveg)
+
+## Sorular [#questions]
+
+### AutoCAD'de TEXT kısayolu nedir?
+
+`DT`, ardından Enter ya da Space tuşu; `DTEXT` ve `TEXT` de çalışır, AutoCAD'in her dilinde de `_TEXT`. `T` TEXT'in değildir: çok satırlı yazı olan [`MTEXT`](/docs/commands/mtext) komutunu başlatır.
+
+### AutoCAD'de yazı nasıl hizalanır?
+
+İlk istemde `Justify` seçeneğini seçin ya da orada hizalamanın harflerini yazın, sonra adlandırdığı noktayı verin: orta merkez, bir etiketin bir kutunun ortasına yerleşmesi gibi her satırın ortasını kendi noktasına koyar. Yazıyı açılı bir çizgi boyunca yazmak için döndürme isteminde o açıyı yazın.
+
+### TEXT ile MTEXT arasındaki fark nedir?
+
+TEXT her satır için bir nesne oluşturur; her biri ayrı taşınır, düzenlenir ve hizalanır, hiçbir zaman satır kaydırmaz. [`MTEXT`](/docs/commands/mtext) bir kutunun genişliğine göre kaydırılan paragraflardan tek bir nesne oluşturur ve onu bütün olarak hizalar. İkisi yazı yüksekliğini ve yazı stillerini paylaşır.
+
+### AutoCAD'de yazı nasıl düzenlenir?
+
+Üzerine çift tıklayın: [`TEXTEDIT`](/docs/commands/textedit) onu yeniden yazılmak üzere açar, sonra Esc tuşuna basana kadar düzenlenecek bir sonraki yazıyı sorar. Yüksekliği ve döndürmesi Özellikler paletinin satırlarıdır, tutamaçları da onu taşır.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD MTEXT komutu](/docs/commands/mtext)
+- [AutoCAD TEXTEDIT komutu](/docs/commands/textedit)
+- [AutoCAD STYLE komutu: yazı stilleri](/docs/commands/style)
+- [AutoCAD MATCHPROP komutu](/docs/commands/matchprop)

@@ -1,0 +1,60 @@
+---
+title: "AutoCAD 3D çizim örneği: bağlantı plakası"
+metaTitle: "AutoCAD 3D başlangıç çizim örneği: plaka"
+description: "AutoCAD 3D'de bağlantı plakası modeli: bölgeler, delikler için çıkarma ve tek bir EXTRUDE katıyı oluşturur, adım adım. 3D'yi online ücretsiz deneyin."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Milimetre olarak 10 kalınlığında bir bağlantı plakası modelleyin: köşeleri 8 yarıçaplı, 100'e 60 bir dış çizgi ve merkezleri kenarlardan 15 içeride, 10 çapında dört delik. Plaka düz olarak başlar. Dış çizgi ve çemberler bölgeye dönüştürülür, delikler plaka henüz düzken çıkarılır ve tek bir extrude işlemi onu delikleriyle birlikte bir katıya dönüştürür.
+
+- **Alıştırma:** Başlangıç · Makine · 3D katı
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=mounting-plate); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/mounting-plate" caption="Plakanın dış çizgisi; 100'e 60, dört delikli, ölçülendirilmiş." />
+
+<Session name="exercises/mounting-plate/model" caption="10 kalınlığında katı olarak plaka, güneydoğudan, gizli çizgiler kaldırılmış." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Profili çizin [#profile]
+
+“Kalın çizgi” katmanında, `Fillet` değeri `8` olan bir [`RECTANG`](/docs/commands/rectang), `0,0` noktasından `100,60` noktasına. Ardından `15,15` noktasında `Diameter` değeri `10` olan bir çember; onu merkezinden `70,0`, `70,30` ve `0,30` ötesine [`COPY`](/docs/commands/copy) ile kopyalayın.
+
+<Session name="exercises/mounting-plate/profile" caption="1. Profili çizin" />
+
+### 2. Bölgeler oluşturun [#region]
+
+[`REGION`](/docs/commands/region) kapalı nesneleri bölgelere dönüştürür: dış çizgiyi ve dört çemberi seçin, ardından Enter. Beş kapalı sınır, beş bölge.
+
+<Session name="exercises/mounting-plate/region" caption="2. Bölgeler oluşturun" />
+
+### 3. Delikleri çıkarın [#subtract]
+
+[`SUBTRACT`](/docs/commands/subtract): plakanın bölgesini seçin ve Enter tuşuna basın, ardından dört çemberin bölgelerini seçip Enter. Geriye içinde dört delik bulunan tek bir bölge kalır.
+
+<Session name="exercises/mounting-plate/subtract" caption="3. Delikleri çıkarın" />
+
+### 4. Görünümü çevirin [#view]
+
+`-VIEW` ve `SEIso` modele güneydoğudan ve yukarıdan bakar; [`VSCURRENT`](/docs/commands/vscurrent) ve `Hidden`, yüzeylerin arkasında kalanı gizler. ViewCube da görünümü tek tıklamayla çevirir.
+
+<Session name="exercises/mounting-plate/view" caption="4. Görünümü çevirin" />
+
+### 5. Yükseltin [#extrude]
+
+[`EXTRUDE`](/docs/commands/extrude): bölgeyi seçin, Enter tuşuna basın ve yüksekliği, `10`, yazın. Plaka, delikleriyle birlikte bir katıdır. [`ZOOM`](/docs/commands/zoom) `Extents` onu çerçeveler, 0.8x ölçeği de çevresinde boşluk bırakır.
+
+<Session name="exercises/mounting-plate/extrude" caption="5. Yükseltin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange): Orta · Makine · 2D
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table): Orta · Mimarlık · 2D
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land): Orta · İnşaat · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

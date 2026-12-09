@@ -1,0 +1,77 @@
+---
+title: "AutoCAD CHPROP komutu"
+metaTitle: "AutoCAD CHPROP komutu: özellik değiştirme"
+description: "AutoCAD CHPROP: nesneleri seçin, komut satırında renk, katman, çizgi tipi ve ölçeği, çizgi kalınlığı ya da kalınlık değiştirin. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de CHPROP kısayolu var mı?","answer":"Kısayolu yoktur: CHPROP yazın ya da AutoCAD'in her dilinde _CHPROP. Komut isteminde Enter onu yineler."},{"question":"CHPROP ile PROPERTIES arasındaki fark nedir?","answer":"Aynı özellikleri değiştirirler. PROPERTIES onları her nesnenin geometrisiyle birlikte bir palette gösterir; CHPROP ise komut satırında sorar, bu da ellerinizi klavyede tutar."},{"question":"Nesnelerin rengi komut satırından nasıl değiştirilir?","answer":"CHPROP yazın, nesneleri seçin, Enter tuşuna basın, Color seçin ve rengi yazın, örneğin kırmızı için 1. Bitirmek için yeniden Enter tuşuna basın."},{"question":"Birkaç nesne başka bir katmana nasıl taşınır?","answer":"CHPROP'u çalıştırın, nesneleri seçin, LAyer seçin ve katmanın adını yazın. Katman var olmalıdır: önce LAYER ile oluşturun."}]
+---
+
+CHPROP, seçtiğiniz nesnelerin özelliklerini komut satırında değiştirir: Özellikler paletinin General satırları, istemler halinde sorulur. Nesneleri seçin ya da komuttan önce seçin, ardından değiştirilecek bir özellik seçin; her birinden sonra yeniden sorar, ta ki Enter komutu bitirene kadar. Her özelliğin istemi, kümenin değerini varsayılan olarak önerir; nesneler farklıysa `varies` görünür ve orada Enter her nesneye kendi değerini bırakır. Ayarladıklarınız komut biterken uygulanır, bu yüzden Esc her nesneyi olduğu gibi bırakır. Kilitli bir katmandaki nesneler sayılır ve dışarıda bırakılır, her biri için `The object is on a locked layer.` yazılır. Bütün çalışma, `U` komutunun geri aldığı tek bir adımdır.
+
+- **Komut:** `CHPROP`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `CHPROP` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="chprop" caption="Bir plakanın deliğinden geçen bir çizgide CHPROP: renk 1 ve çizgi tipi CENTER, bulunduğu katmanda bir eksen." />
+
+## Seçenekler [#options]
+
+### `Color` (`C`) [#color]
+
+1 ile 255 arasında bir renk numarası, `red` gibi bir ad, `BYLAYER` ya da `Truecolor` ve `Red,Green,Blue` değeri, [`COLOR`](/docs/commands/color) komutunun aldığı gibi; COLOR'ın reddettiği burada da reddedilir ve yeniden sorulur.
+
+### `LAyer` (`LA`) [#layer]
+
+Büyük-küçük harf fark etmeksizin bir katmanın adı. Katman adı olamayacak bir ad `Invalid layer name.` der, çizimde olmayan bir ad da bulunamadığını söyler; ikisi de yeniden sorar. CHPROP katman oluşturmaz.
+
+### `LType` (`LT`) [#ltype]
+
+Büyük-küçük harf fark etmeksizin bir çizgi tipinin adı ya da `ByLayer`. Çizimin yüklemediği bir çizgi tipi, AutoCAD'in inç cinsinden dosyası acad.lin'den yüklenir; AutoCAD de metrik bir çizimde bile böyle yapar. O dosyada da olmayan bir ad bulunamadığını söyler ve özellik istemine geri döner.
+
+### `ltScale` (`S`) [#ltscale]
+
+Nesnelerin kendi çizgi tipi ölçeği; yalnızca onlar için [`LTSCALE`](/docs/commands/ltscale) değerini çarpar: yazılan ya da iki noktayla ölçülen bir mesafe. Negatif bir değer büyüklüğü olarak alınır, 0 ise `Value must be nonzero.` der ve yeniden sorar.
+
+### `LWeight` (`LW`) [#lweight]
+
+Milimetre cinsinden bir çizgi kalınlığı ([`LWEIGHT`](/docs/commands/lweight) gibi en yakın standart değere yuvarlanır) ya da `ByLayer`; `?` bunları listeler.
+
+### `Thickness` (`T`) [#thickness]
+
+Yazılan ya da iki noktayla ölçülen bir mesafe; negatif ve sıfır da olabilir. Kümedeki çizgilere, çemberlere, yaylara ve polyline'lara, her birinin kendi normali boyunca uygulanır; diğer her tür için komut biterken kalınlığını değiştiremediğini söyler.
+
+## Henüz yapmadıkları [#missing]
+
+Buradaki nesnelerde bulunmayan TRansparency, Material ve Annotative; bu yüzden istem onları listelemez. Color, LType ve LWeight'te ByBlock ve LWeight'in Default seçeneği. Renk kitapları. Bir yazının ve bir öznitelik tanımının kalınlığı, olduğu gibi bırakılır. Properties seçeneği aynı istemi Elev ile birlikte soran CHANGE komutu.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#chprop--es-cambprop--pt-br-altprop--fr-chprop--it-caprop--de-eigändr--ru-свойства--pl-zmcechy--cs-změnav--hu-tvált)
+
+## Sorular [#questions]
+
+### AutoCAD'de CHPROP kısayolu var mı?
+
+Kısayolu yoktur: `CHPROP` yazın ya da AutoCAD'in her dilinde `_CHPROP`. Komut isteminde Enter onu yineler.
+
+### CHPROP ile PROPERTIES arasındaki fark nedir?
+
+Aynı özellikleri değiştirirler. [`PROPERTIES`](/docs/commands/properties) onları her nesnenin geometrisiyle birlikte bir palette gösterir; CHPROP ise komut satırında sorar, bu da ellerinizi klavyede tutar.
+
+### Nesnelerin rengi komut satırından nasıl değiştirilir?
+
+`CHPROP` yazın, nesneleri seçin, Enter tuşuna basın, `Color` seçin ve rengi yazın, örneğin kırmızı için `1`. Bitirmek için yeniden Enter tuşuna basın.
+
+### Birkaç nesne başka bir katmana nasıl taşınır?
+
+CHPROP'u çalıştırın, nesneleri seçin, `LAyer` seçin ve katmanın adını yazın. Katman var olmalıdır: önce [`LAYER`](/docs/commands/layer) ile oluşturun.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PROPERTIES komutu](/docs/commands/properties)
+- [AutoCAD MATCHPROP komutu](/docs/commands/matchprop)
+- [AutoCAD COLOR komutu](/docs/commands/color)
+- [AutoCAD LAYER komutu](/docs/commands/layer)

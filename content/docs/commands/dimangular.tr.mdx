@@ -1,0 +1,70 @@
+---
+title: "AutoCAD DIMANGULAR komutu"
+metaTitle: "AutoCAD DIMANGULAR komutu (DAN): açı ölçüsü"
+description: "AutoCAD DIMANGULAR (DAN) ile açı nasıl ölçülendirilir: iki çizgi, yay, çember ya da üç nokta, sonra ölçü yayının yeri. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de DIMANGULAR kısayolu nedir?","answer":"DAN ya da DIMANG yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; _DIMANGULAR ise AutoCAD'in her dilinde çalışır."},{"question":"180 dereceden büyük açı nasıl ölçülendirilir?","answer":"İlk istemde Enter tuşuna basın, köşe noktasını ve iki uç noktayı verin, sonra yayı iki kol arasındaki açının dışına yerleştirin: 180°'den büyük olan açıyı, yani 360° eksi diğer açıyı ölçer. Yay ya da çember de aynı şekilde çalışır. İki çizgi arasındaki açı ise her zaman 180°'den küçüktür."},{"question":"Yayın açısı nasıl ölçülendirilir?","answer":"İlk istemde yayı seçin: merkezi köşe noktası, uçları da ölçü bağlama çizgilerinin başlangıç noktaları olur; bu yüzden sıradaki soru doğrudan ölçünün nereye yerleştirileceğidir."},{"question":"DIMANGULAR neden çizgilerin paralel olduğunu söylüyor?","answer":"İki paralel çizgi ya da iki kez seçilen aynı çizgi bir açı oluşturmaz: komut “Lines are parallel.” iletisini verir ve sona erer."},{"question":"Açı ölçüsünün ondalık basamakları nasıl değiştirilir?","answer":"Ölçülendirme stilinde: DIMSTYLE (D) Ölçülendirme stili yöneticisini açar; burada Birincil birimler sekmesindeki açısal hassasiyet bunu belirler, ISO-25'te 0'dır. O stildeki tüm açısal ölçüler buna uyar."}]
+---
+
+DIMANGULAR bir açıyı, ölçü çizgisi bir yay olan bir ölçüyle ölçülendirir. AutoCAD'de olduğu gibi, ilk seçtiğiniz nesne gerisini belirler: bir çizgi ikinci bir çizgi ister (aynı polyline'ın iki parçası da olabilir); bir yay, merkezi etrafında uçtan uca ölçülür; bir çember, üzerinde seçtiğiniz noktadan vereceğiniz ikinci bir noktaya kadar ölçülür; ilk istemde Enter ise açının köşe noktasını, sonra iki uç noktasını ister. Ardından yayı yerleştirin: yayı koyduğunuz yer ölçülen açıyı seçer. İki çizgi arasında, oluşturdukları dört açıdan yayı içine alan ölçülür; diğer durumlarda açının kendisi ya da, yay kolların öbür yanına konursa, 180°'den büyük olan açı. Komut satırı ölçü değerini derece olarak yazar ve komut sona erer.
+
+- **Komut:** `DIMANGULAR`
+- **Kısayollar:** `DIMANG`, `DAN`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DAN` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="dimangular" caption="30 derecede birleşen iki çizgi: her çizgi seçilir, ardından ölçü yayı aralarına yerleştirilir." />
+
+## Seçenekler [#options]
+
+### `Text` (`T`) [#text]
+
+Ölçü değeri yerine yazılacak metni ister ve ölçü değerini varsayılan olarak önerir: Enter ölçü değerini korur. Yazdığınız metinde `<>` ölçü değerinin yerini tutar.
+
+### `Angle` (`A`) [#angle]
+
+Yazının açısını ister; yazı ölçü yayı boyunca değil, bu açıyla çizilir. 0 onu yeniden yay boyunca yerleştirir.
+
+## Henüz yapmadıkları [#missing]
+
+Mtext: bir ölçünün yazısı tek satırdır ve komut satırında `Text` ile verilir. Ölçüyü tek bir açı bölgesine kilitleyen ve böylece yazısının bu bölgenin dışına çıkabilmesini sağlayan Quadrant. Ondalık derece dışındaki açı birimleri (DIMAUNIT). Açısal bir ölçü zincirlenemez ve aralığı ayarlanamaz: [`DIMCONTINUE`](/docs/commands/dimcontinue), [`DIMBASELINE`](/docs/commands/dimbaseline) ve [`DIMSPACE`](/docs/commands/dimspace) yalnızca doğrusal ve hizalı ölçüleri kabul eder. Bir blok referansının içindeki çizgi ya da yay seçilemez. İki çizgi arasında ölçü, çizgileri değil, yayının onlarla buluştuğu noktaları saklar: sonradan taşınırsa yayı ölçü bağlama çizgilerini bu noktalardan çizmeyi sürdürür; AutoCAD ise çizgilere göre yeniden ölçer. Ölçü ilişkisel değildir: ölçtüğü nesneleri izlemez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimangular--dimang--dan--es-acoangular--acoang--pt-br-cotaang--cang--dimang--fr-cotang--can--it-dimangolo--dan--de-bemwinkel--bmwin--ru-рзмугловой--руг--pl-wymkątowy--wk--wymk--cs-kótyúhel--kuh--kotyuh--hu-méretszög--msz--mszog)
+
+## Sorular [#questions]
+
+### AutoCAD'de DIMANGULAR kısayolu nedir?
+
+`DAN` ya da `DIMANG` yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; `_DIMANGULAR` ise AutoCAD'in her dilinde çalışır.
+
+### 180 dereceden büyük açı nasıl ölçülendirilir?
+
+İlk istemde Enter tuşuna basın, köşe noktasını ve iki uç noktayı verin, sonra yayı iki kol arasındaki açının dışına yerleştirin: 180°'den büyük olan açıyı, yani 360° eksi diğer açıyı ölçer. Yay ya da çember de aynı şekilde çalışır. İki çizgi arasındaki açı ise her zaman 180°'den küçüktür.
+
+### Yayın açısı nasıl ölçülendirilir?
+
+İlk istemde yayı seçin: merkezi köşe noktası, uçları da ölçü bağlama çizgilerinin başlangıç noktaları olur; bu yüzden sıradaki soru doğrudan ölçünün nereye yerleştirileceğidir.
+
+### DIMANGULAR neden çizgilerin paralel olduğunu söylüyor?
+
+İki paralel çizgi ya da iki kez seçilen aynı çizgi bir açı oluşturmaz: komut `Lines are parallel.` iletisini verir ve sona erer.
+
+### Açı ölçüsünün ondalık basamakları nasıl değiştirilir?
+
+Ölçülendirme stilinde: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) Ölçülendirme stili yöneticisini açar; burada Birincil birimler sekmesindeki açısal hassasiyet bunu belirler, ISO-25'te 0'dır. O stildeki tüm açısal ölçüler buna uyar.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD'de ölçülendirme: DIMLINEAR komutu](/docs/commands/dimlinear)
+- [AutoCAD DIMALIGNED komutu](/docs/commands/dimaligned)
+- [AutoCAD DIMRADIUS komutu](/docs/commands/dimradius)
+- [AutoCAD DIMSTYLE komutu](/docs/commands/dimstyle)

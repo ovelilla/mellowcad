@@ -1,0 +1,44 @@
+---
+title: AutoCAD koordinat sistemi
+metaTitle: "AutoCAD koordinatları: mutlak, göreceli, polar"
+description: "AutoCAD'de nokta girmek: mutlak, göreceli ve kutupsal (polar) koordinat, verilen açıda verilen boyda çizgi, kutupsal izleme. Online ücretsiz deneyin."
+type: howTo
+sourceHash: "357757f5ae4d"
+---
+
+Bir komutun istediği her nokta çizimin üzerinde tıklanabilir ya da yazılabilir. Yazılan bir nokta virgülle ayrılmış iki sayıdır, X ve Y; nereden ölçüldükleri de nasıl yazdığınıza bağlıdır: orijinden, son noktadan ya da son noktadan bir uzunluk ve açı olarak. MellowCAD bunları, AutoCAD'in varsayılanı olan dinamik giriş açıkken AutoCAD'in okuduğu gibi okur. Her bölüm bir şekil çizer ve komut geçmişini gösterir.
+
+## Mutlak koordinatlar [#absolute]
+
+Orijinden, `0,0` noktasından ölçülür. Bir komutun istediği ilk nokta bu şekilde okunur: `20,10`, X boyunca 20 ve Y boyunca 10 demektir. Ondan sonra dinamik giriş, yazılan noktayı son noktadan okur; bu yüzden orijinden ölçülen bir noktanın önüne `#` yazılır: `#120,10`.
+
+<Session name="coordinatesAbsolute" caption="Her köşesi orijinden ölçülmüş bir üçgen." />
+
+## Göreceli koordinatlar [#relative]
+
+Son noktadan ölçülür: önce X boyunca, sonra Y boyunca ne kadar gidileceği. Bir komutun ilk noktasından sonra yazılan bir nokta bu anlama gelir ve komut geçmişi, komut satırının okuduğu gibi, onu önüne `@` koyarak yazar: `100,0` son noktanın 100 sağı, `-50,70` ise 50 geri ve 70 yukarısıdır. `@` işaretini kendiniz yazarsanız nokta, nerede yazılırsa yazılsın görecelidir.
+
+<Session name="coordinatesRelative" caption="Aynı üçgen, her köşesi bir öncekinden ölçülmüş." />
+
+## Kutupsal (polar) koordinatlar [#polar]
+
+Son noktadan ölçülen bir uzunluk ve bir açı: `100<0` X boyunca 100 gider, `60<120` ise 120°'de 60 gider. Açılar X ekseninden saat yönünün tersine ölçülür: 90° yukarı, 180° sol, 270° ya da -90° aşağıdır. Komut geçmişi bunları da `@` ile yazar.
+
+<Session name="coordinatesPolar" caption="Her biri bir öncekinin ucundan bir uzunluk ve açı olan üç kenar." />
+
+## Açılı bir çizgi [#angle]
+
+Verilen uzunlukta ve verilen açıda bir çizgi çizmek için ucunu kutupsal koordinat olarak yazın: `100<30`. Ya da önce açıyı sabitleyin: `<30` yazıp Enter tuşuna basın; sonraki nokta imlecin bulunduğu tarafta, bu doğrultu üzerinde kalır; ardından uzunluğu yazın: `100`.
+
+<Session name="coordinatesAngle" caption="30°'ye sabitlenmiş, ardından uzunluğu 100 verilmiş bir çizgi." />
+
+## Kutupsal izleme [#tracking]
+
+Kutupsal izleme açıkken (`F10` ya da durum çubuğundaki düğmesi), imleç, o düğmenin menüsünden ayarlanan açının her katında bir izleme çizgisi gösterir ve yazılan bir uzunluk bu çizgi boyunca gider. Araç ipucu, imlecin ne kadar uzakta ve hangi açıda olduğunu söyler.
+
+<Session name="coordinatesTracking" caption="30°'de kutupsal izleme: izleme çizgisi, imleçteki mesafe ve açı." />
+
+## Sonraki adımlar [#next]
+
+- Baştan sona yazılarak çizilen [alıştırmalar](/docs/exercises): göreceli koordinatlarla [bir L braket](/docs/exercises/l-bracket), kutupsal koordinatlarla [bir arsa](/docs/exercises/plot-of-land) ve izometrik açılar boyunca [izometrik bir blok](/docs/exercises/isometric-block).
+- <Command id="LINE" /> komutunun kendi sayfası ve komut satırındaki ilk adımlar için [Başlarken](/docs/getting-started).

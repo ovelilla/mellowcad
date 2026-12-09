@@ -1,0 +1,52 @@
+---
+title: "AutoCAD 2D çizim örneği: L braket"
+metaTitle: "AutoCAD başlangıç çizim örneği: L braket"
+description: "AutoCAD'de göreceli koordinatlarla L braket çizimi: dış çizgisi, bir fillet, iki delik ve ortak başlangıçlı ölçüler, adım adım çözümlü. Online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu braketi milimetre olarak çizin: 100 uzunluğunda; 20 yüksekliğinde bir taban ve 30 genişliğinde, 80 yüksekliğinde bir dikey kol; iç köşesi 10 yarıçapla yuvarlatılmış; tabanda 8, dikey kolda 10 çapında, her biri kendi kolunun ortasında birer delik. Dış çizgi tek bir [`LINE`](/docs/commands/line) komutuyla çizilir, her nokta bir öncekinden ne kadar uzakta olduğu yazılarak; ölçülerin hepsi sol alt köşeden başlar.
+
+- **Alıştırma:** Başlangıç · Makine · 2D
+- **Komutlar:** [`LINE`](/docs/commands/line), [`FILLET`](/docs/commands/fillet), [`CIRCLE`](/docs/commands/circle), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMBASELINE`](/docs/commands/dimbaseline), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=l-bracket); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/l-bracket" caption="Sol alt köşesinden ölçülendirilmiş 100'e 80 L braket." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Dış çizgiyi çizin [#outline]
+
+“Kalın çizgi” katmanında [`LINE`](/docs/commands/line) ile `0,0` noktasından başlayın, ardından her noktayı bir öncekinden bir adım olarak yazın: `100,0`, `0,20`, `-70,0`, `0,60` ve `-30,0`. `Close` son kenarı başlangıca çizer ve komutu bitirir.
+
+<Session name="exercises/l-bracket/outline" caption="1. Dış çizgiyi çizin" />
+
+### 2. İç köşeyi yuvarlatın [#fillet]
+
+[`FILLET`](/docs/commands/fillet): `Radius` seçeneğini seçin, `10` yazın, ardından iç köşede birleşen iki çizgiyi, tabanın üst kenarını ve dikey kolun yan kenarını seçin.
+
+<Session name="exercises/l-bracket/fillet" caption="2. İç köşeyi yuvarlatın" />
+
+### 3. Delikleri çizin [#holes]
+
+[`CIRCLE`](/docs/commands/circle) ile, her biri `Diameter` seçeneğiyle iki çember: tabanda, `80,10` noktasında `8`; dikey kolda, `15,65` noktasında `10`.
+
+<Session name="exercises/l-bracket/holes" caption="3. Delikleri çizin" />
+
+### 4. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında `0,0` noktasından tabandaki deliğe, `80,10`, [`DIMLINEAR`](/docs/commands/dimlinear), alta yerleştirilmiş: 80. [`DIMBASELINE`](/docs/commands/dimbaseline) aynı ilk ölçü bağlama çizgisinden devam eder: sağ ucu, `#100,0`, yazın (# orijinden ölçer), ardından bitirmek için iki kez Enter tuşuna basın. Sol kenar boyunca da aynısını yapın: üstteki deliğe, sonra tepeye, `#0,80`. Fillet'e [`DIMRADIUS`](/docs/commands/dimradius) ve her deliğe [`DIMDIAMETER`](/docs/commands/dimdiameter) ile çizim tamamlanır.
+
+<Session name="exercises/l-bracket/dimensions" caption="4. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs): Başlangıç · Mimarlık · 2D
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate): Başlangıç · Makine · 3D katı
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange): Orta · Makine · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

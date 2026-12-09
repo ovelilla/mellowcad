@@ -1,0 +1,46 @@
+---
+title: "AutoCAD 2D çizim örneği: arsa planı"
+metaTitle: "AutoCAD çizim örneği: arsa alanı ve kenarları"
+description: "AutoCAD'de kenar uzunlukları ve açılarından kutupsal (polar) koordinatlarla arsa çizimi, alanını ölçme ve ölçülendirme. Adım adım, online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu arsayı metre olarak, kenarlarının uzunluk ve doğrultularından çizin: 0°'de 40, 80°'de 30, 155°'de 35 ve 230°'de 25, ardından başlangıca dönüş. Alanını ve çevresini ölçün, her kenarı ve ikinci köşesindeki açıyı ölçülendirin. Kutupsal (polar) koordinatlar, yani bir uzunluk ve bir açı, her kenarı bir öncekinin ucundan çizer. Çizimin ölçü ölçeği metreye göre ayarlanmıştır.
+
+- **Alıştırma:** Orta · İnşaat · 2D
+- **Komutlar:** [`PLINE`](/docs/commands/pline), [`AREA`](/docs/commands/area), [`DIMALIGNED`](/docs/commands/dimaligned), [`DIMANGULAR`](/docs/commands/dimangular)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=plot-of-land); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/plot-of-land" caption="Metre cinsinden beş kenarlı bir arsa; her kenarı ve bir açısı ölçülendirilmiş." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Sınırı çizin [#boundary]
+
+“Kalın çizgi” katmanında, `0,0` noktasından [`PLINE`](/docs/commands/pline), ardından her kenarı uzunluğu ve açısıyla, her biri son noktadan ölçülerek: `40<0`, `30<80`, `35<155` ve `25<230`. `Close` beşinci kenarı çizer ve sınırı kapatır: [`AREA`](/docs/commands/area) komutunun ölçebileceği tek bir nesne.
+
+<Session name="exercises/plot-of-land/boundary" caption="1. Sınırı çizin" />
+
+### 2. Alanını ölçün [#area]
+
+[`AREA`](/docs/commands/area), ardından `Object`, ve sınırı seçin: komut satırı alanını metrekare olarak ve çevresini verir.
+
+<Session name="exercises/plot-of-land/area" caption="2. Alanını ölçün" />
+
+### 3. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında [`DIMALIGNED`](/docs/commands/dimaligned) ve ilk isteminde Enter: komut bu durumda bir nesne ister ve bir kenara tıklamak o kenarı, ona paralel olarak ölçülendirir. Her ölçüyü arsanın dışına yerleştirin. `40,0` noktasında birleşen iki kenara [`DIMANGULAR`](/docs/commands/dimangular), aralarındaki açıyı verir: 100°.
+
+<Session name="exercises/plot-of-land/dimensions" caption="3. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft): Orta · Makine · 2D
+- [AutoCAD izometrik çizim örneği: kademeli blok](/docs/exercises/isometric-block): Orta · Makine · İzometrik
+- [AutoCAD 3D çizim örneği: kasnak](/docs/exercises/pulley): Orta · Makine · 3D katı
+- [AutoCAD çizim örnekleri](/docs/exercises)

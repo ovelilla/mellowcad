@@ -1,0 +1,56 @@
+---
+title: "AutoCAD PTYPE komutu"
+metaTitle: "AutoCAD PTYPE: nokta stili, DDPTYPE, PDMODE"
+description: "AutoCAD PTYPE (DDPTYPE) nasıl kullanılır: Nokta stili kutusu, yirmi şekil, nokta boyutu, PDMODE ve PDSIZE, noktalar neden görünmez. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de DDPTYPE nedir?","answer":"PTYPE'ın kısayoludur: AutoCAD'in her dil sürümünde ikisi de Nokta stili (Point Style) iletişim kutusunu açar."},{"question":"AutoCAD'de noktalar neden görünmüyor?","answer":"Varsayılan nokta stili, içinden geçen bir çizginin gizlediği, bir piksel genişliğinde bir noktadır; PDMODE 1 ise hiçbir şey çizmez. PTYPE'ı açıp bir çarpı ya da çember içinde bir şekil seçin veya PDMODE yazıp 3 girin. Ekrana göre bir boyutla noktalar her yakınlaştırma düzeyinde görünür kalır."},{"question":"Nokta boyutu nasıl değiştirilir?","answer":"PTYPE'ta Nokta boyutunu yazın: Boyutu ekrana göre ayarla ile ekranın yüzdesi olarak, böylece nokta yakınlaştırdıkça boyutunu korur; ya da Boyutu mutlak birimlerle ayarla ile çizim birimi olarak, böylece çizimle birlikte büyüyüp küçülür. Ya da PDSIZE yazın: negatif değer yüzdedir."},{"question":"Tek bir noktaya kendi stili verilebilir mi?","answer":"Hayır: AutoCAD'de de burada da nokta stili çizime aittir ve her nokta nesnesi ona uyar. Yerleri farklı işaretlemek için oralara bir blok ekleyin; DIVIDE ve MEASURE noktalar yerine bir blok yerleştirebilir."}]
+---
+
+PTYPE, Nokta stili iletişim kutusunu açar; bu kutu çizimdeki her nokta nesnesinin nasıl çizileceğini belirler: `POINT` ile çizilenlerin ve [`DIVIDE`](/docs/commands/divide) ile [`MEASURE`](/docs/commands/measure) komutlarının bıraktıklarının. AutoCAD'de olduğu gibi `DDPTYPE` onun kısayoludur. Stil tek bir noktaya değil çizime aittir: değiştirdiğinizde tüm noktalar birden değişir ve stil çizimle birlikte kaydedilir. Düğmesi Yardımcı araçlar panelinde, Nokta koordinatı düğmesinin yanındadır; kesme işaretiyle, `'PTYPE` diye yazıldığında çalışan bir komutun içinde açılır.
+
+İletişim kutusu, beşerli dört sıra hâlinde yirmi şekil gösterir, geçerli olan seçili durumdadır: bir nokta, hiçbir şey, bir artı, bir çarpı ve kısa bir çentik; ardından her biri bir çemberin içinde, bir karenin içinde ve her ikisinin içinde. Altında Nokta boyutu ve bunun nasıl okunacağı yer alır: görünüm yüksekliğinin yüzdesi olarak Boyutu ekrana göre ayarla ya da çizim birimi olarak Boyutu mutlak birimlerle ayarla. Varsayılan, ekrana göre %5'tir. Tamam, seçimi `U` ile geri alınan tek bir adım olarak yazar; İptal ya da Esc hiçbir şeyi değiştirmez. Sayı olmayan ya da 0'dan küçük bir boyut reddedilir (Geçersiz giriş.) ve iletişim kutusu açık kalır.
+
+İletişim kutusunun yazdığı şey, komut satırına da yazılabilen iki değişkendir: şekil için PDMODE (0 ile 4 arası; çember için 32, kare için 64, ikisi için 96 eklenir: 35, çember içinde bir çarpıdır) ve boyut için PDSIZE (pozitif sayı çizim birimidir, negatif sayı ekranın yüzdesidir, 0 ise %5'tir).
+
+- **Komut:** `PTYPE`
+- **Kısayollar:** `DDPTYPE`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `PTYPE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="ptype" caption="PTYPE, Nokta stili iletişim kutusunu açar; Tamam düğmesi PDMODE ve PDSIZE değerlerini yazar (burada 35 ve 8 yazılmış), ardından bir plakanın içine üç nokta çizilir." />
+
+## Henüz yapmadıkları [#missing]
+
+İletişim kutusunun Yardım düğmesi yoktur. Ekrana göre boyutlandırılmış bir nokta, yakınlaştırıp uzaklaştırdıkça ekrandaki boyutunu korur; AutoCAD ise bunu yalnızca çizim bir sonraki kez yenilenene (regen) kadar korur.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#ptype--ddptype-pdmode-pdsize--es-tipopunto--ddptype--pt-br-tipop--tip--ddptype--tipopd--fr-typept--ddptype--it-tipop--ddptype--de-ptyp--ru-типточки--диалтточ--pl-ptype--cs-btyp--hu-ptípus--dpptípus)
+
+## Sorular [#questions]
+
+### AutoCAD'de DDPTYPE nedir?
+
+PTYPE'ın kısayoludur: AutoCAD'in her dil sürümünde ikisi de Nokta stili (Point Style) iletişim kutusunu açar.
+
+### AutoCAD'de noktalar neden görünmüyor?
+
+Varsayılan nokta stili, içinden geçen bir çizginin gizlediği, bir piksel genişliğinde bir noktadır; PDMODE 1 ise hiçbir şey çizmez. PTYPE'ı açıp bir çarpı ya da çember içinde bir şekil seçin veya PDMODE yazıp `3` girin. Ekrana göre bir boyutla noktalar her yakınlaştırma düzeyinde görünür kalır.
+
+### Nokta boyutu nasıl değiştirilir?
+
+PTYPE'ta Nokta boyutunu yazın: Boyutu ekrana göre ayarla ile ekranın yüzdesi olarak, böylece nokta yakınlaştırdıkça boyutunu korur; ya da Boyutu mutlak birimlerle ayarla ile çizim birimi olarak, böylece çizimle birlikte büyüyüp küçülür. Ya da PDSIZE yazın: negatif değer yüzdedir.
+
+### Tek bir noktaya kendi stili verilebilir mi?
+
+Hayır: AutoCAD'de de burada da nokta stili çizime aittir ve her nokta nesnesi ona uyar. Yerleri farklı işaretlemek için oralara bir blok ekleyin; [`DIVIDE`](/docs/commands/divide) ve [`MEASURE`](/docs/commands/measure) noktalar yerine bir blok yerleştirebilir.
+
+## İlgili komutlar [#related]
+
+- [POINT](/docs/commands#point): Çoklu nokta
+- [AutoCAD DIVIDE komutu](/docs/commands/divide)
+- [AutoCAD MEASURE komutu](/docs/commands/measure)
+- [AutoCAD -OSNAP komutu](/docs/commands/-osnap)

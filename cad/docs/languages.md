@@ -1,6 +1,6 @@
 # Languages
 
-The engine speaks English, Spanish, Arabic, Brazilian Portuguese, French, Italian, German, Russian, Polish, Czech, Hungarian, Japanese, Korean, Simplified Chinese, Traditional Chinese, Vietnamese and Indonesian, and a host can reword
+The engine speaks English, Spanish, Arabic, Brazilian Portuguese, French, Italian, German, Russian, Polish, Czech, Hungarian, Japanese, Korean, Simplified Chinese, Traditional Chinese, Vietnamese, Indonesian and Turkish, and a host can reword
 any of it or add a language of its own. A language is passed to the engine, never registered globally, so
 one page can run two engines in two languages.
 
@@ -32,6 +32,7 @@ As in AutoCAD's language packs, a language has two parts:
 | Traditional Chinese  | `zh-TW` (`zhTW`) | The global one, as Taiwanese AutoCAD keeps the English names and option letters           |
 | Vietnamese           | `vi`             | The global one, as there is no Vietnamese AutoCAD                                         |
 | Indonesian           | `id`             | The global one, as there is no Indonesian AutoCAD                                         |
+| Turkish              | `tr`             | The global one, as there is no Turkish AutoCAD                                            |
 
 In every language, `_` before a global name or keyword reaches the global vocabulary — `_LINE`,
 `_C` — as AutoCAD's scripts and macros rely on. A keyword whose global id has a space is typed as

@@ -1,0 +1,54 @@
+---
+title: "AutoCAD REDO komutu"
+metaTitle: "AutoCAD REDO komutu: yinele, Ctrl+Y ve MREDO"
+description: "AutoCAD REDO nasıl çalışır: son U ya da UNDO'nun geri aldığını hemen ardından geri getirir; MREDO ve Ctrl+Y adım adım yineler. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de REDO kısayolu nedir?","answer":"Ctrl+Y; bir adım yineler (MREDO 1). REDO'nun kendisinin kısayolu yoktur: REDO ya da AutoCAD'in her dil sürümünde _REDO yazın."},{"question":"AutoCAD'de REDO neden çalışmıyor?","answer":"REDO yalnızca hemen önündeki U ya da UNDO'yu tersine çevirir. Başka herhangi bir komuttan sonra, o komut hiçbir şeyi değiştirmemiş olsa bile, yinelenecek bir şey kalmaz: geri alın, sonra hemen yineleyin."},{"question":"REDO ile MREDO arasındaki fark nedir?","answer":"REDO son geri almanın tamamını, yalnızca hemen ardından geri getirir. MREDO geri alınan adımlardan belirli bir sayıda olanını tek tek ya da hepsini yineler ve bir REDO'dan sonra da çalışır."},{"question":"AutoCAD'de son komut nasıl tekrarlanır?","answer":"Komut isteminde Enter ya da Space tuşuna basın: son komut yeniden başlar. REDO bir komutu tekrarlamaz; bir geri almayı tersine çevirir."}]
+---
+
+REDO, son `U` ya da [`UNDO`](/docs/commands/undo) işlemini tersine çevirir: geri alınan her şey yeniden çizilir; bu yüzden beş komutluk bir UNDO'dan sonra REDO beşini de geri getirir. Bunu yaparken komutların adlarını yazar, yinelenecek bir şey kalmadığında da `Everything has been redone` der. Hiçbir şey sormaz ve seçeneği yoktur.
+
+Yalnızca geri almanın hemen ardından çalışır. Başka her yerde `REDO must immediately follow the U or UNDO command.` der; LIST ya da ZOOM gibi hiçbir şeyi değiştirmeyen bir komut bile çalıştıktan sonra ise `Nothing to redo` der. UNDO'nun Control None seçeneğiyle geri alma kapatılmışsa REDO devre dışı olduğunu söyler.
+
+`MREDO` adım adım yineler: bir eylem sayısı ya da `All` veya `Last` sorar ve aradan hangi U, UNDO ve REDO çalışmış olursa olsun, geri almaların geri aldığı adımlardan o kadarını yineler; Last, son geri almanın tamamıdır ve bir kez çalışır (`The last UNDO operation has been already redone.`). Ctrl+Y ve kısayol menüsündeki Yinele, MREDO'yu 1 ile çalıştırır ve çalışmakta olan komutu iptal eder.
+
+- **Komut:** `REDO`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `REDO` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="redo" caption="Bir plakaya çizilen delik, U ile geri alınmış ve REDO ile geri getirilmiş." />
+
+## Henüz yapmadıkları [#missing]
+
+Ctrl+Shift+Z de sessizce yineler; oysa AutoCAD bu tuşlara hiçbir şey atamaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/command-line.md#undo--u--undo--redo--mredo--ctrlz--ctrly)
+
+## Sorular [#questions]
+
+### AutoCAD'de REDO kısayolu nedir?
+
+Ctrl+Y; bir adım yineler (MREDO 1). REDO'nun kendisinin kısayolu yoktur: `REDO` ya da AutoCAD'in her dil sürümünde `_REDO` yazın.
+
+### AutoCAD'de REDO neden çalışmıyor?
+
+REDO yalnızca hemen önündeki U ya da UNDO'yu tersine çevirir. Başka herhangi bir komuttan sonra, o komut hiçbir şeyi değiştirmemiş olsa bile, yinelenecek bir şey kalmaz: geri alın, sonra hemen yineleyin.
+
+### REDO ile MREDO arasındaki fark nedir?
+
+REDO son geri almanın tamamını, yalnızca hemen ardından geri getirir. `MREDO` geri alınan adımlardan belirli bir sayıda olanını tek tek ya da hepsini yineler ve bir REDO'dan sonra da çalışır.
+
+### AutoCAD'de son komut nasıl tekrarlanır?
+
+Komut isteminde Enter ya da Space tuşuna basın: son komut yeniden başlar. REDO bir komutu tekrarlamaz; bir geri almayı tersine çevirir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD UNDO komutu](/docs/commands/undo)
+- [U](/docs/commands#u): Son işlemi geri alın
+- [MREDO](/docs/commands#mredo): Çoklu yinele

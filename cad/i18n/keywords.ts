@@ -22,12 +22,23 @@ export interface OfferedKeyword extends Keyword {
   readonly abbreviation: string
 }
 
-// WHY plain toUpperCase, never the locale-aware one: under a Turkish locale
-// that maps `i` to `İ`, and a typed keyword or command must match whatever
-// the page's language is.
-function upper(text: string): string {
-  return text.toUpperCase()
+/**
+ * What was typed, in the capitals names, aliases and keywords are compared
+ * in. WHY plain toUpperCase, never the locale-aware one: under a Turkish
+ * locale that maps `i` to `İ`, and a typed keyword or command must match
+ * whatever the page's language is. WHY `İ` (and `i` with a combining dot)
+ * read as `I`: a Turkish keyboard's Caps Lock types `LİNE`, which plain
+ * toUpperCase leaves, as dotless `ı` already becomes `I` (`lıne` → `LINE`).
+ * AutoCAD 2027's console refuses both (`Unknown command "LİNE"`, `"LıNE"`,
+ * docs/i18n/tr.md); no command, alias or keyword in any language holds
+ * either letter, so reading them as `I` runs what the Turkish user meant and
+ * can take nothing else.
+ */
+export function typedUpper(text: string): string {
+  return text.toUpperCase().replace(/İ|İ/g, "I")
 }
+
+const upper = typedUpper
 
 function isCapital(char: string): boolean {
   return char !== char.toLowerCase() && char === char.toUpperCase()

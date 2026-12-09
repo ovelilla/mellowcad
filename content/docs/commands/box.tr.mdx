@@ -1,0 +1,71 @@
+---
+title: "AutoCAD BOX komutu"
+metaTitle: "AutoCAD BOX komutu: 3D kutu çizimi"
+description: "AutoCAD BOX ile 3D katı kutu nasıl çizilir, istem istem: iki köşe ve yükseklik, Center, Cube, Length ve 2Point. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3D kutu nasıl çizilir?","answer":"BOX'u çalıştırın, bir köşeyi, ardından karşı köşeyi, sonra yüksekliği verin: 0,0, 60,40 ve 25 oturumdaki kutuyu çizer. Karşı köşe yerine Length ve bir genişlik, kutuyu herhangi bir açıya döndürür."},{"question":"Kutu neden dikdörtgen gibi görünüyor?","answer":"Ona yukarıdan, planda bakıyorsunuz. Görünümü çevirin: ViewCube'un bir köşesi, -VIEW ve SEIso, ya da 3DORBIT. VSCURRENT ile Hidden, arkada kalan kenarları gizler."},{"question":"Küp nasıl çizilir?","answer":"İlk köşeyi verin, ardından Cube seçin ve bir kenarın uzunluğunu yazın."},{"question":"Merkezinden kutu nasıl çizilir?","answer":"Center seçin ve merkez noktasını, ardından bir köşeyi, Cube ya da Length verin: kutu, yükseklikte de, noktaya göre ortalanır."}]
+---
+
+BOX, kenarları UCS'nin eksenleri boyunca uzanan bir 3D katı kutu çizer: ilk köşeyi, diğer köşeyi, ardından yüksekliği verin. Yükseklik UCS'nin Z ekseni boyunca yükselir, negatif bir yükseklik aşağı gider; bir nokta ise yüksekliği köşeye olan uzaklığıyla verir. İlkinden farklı bir Z'de verilen bir köşe, sormadan yüksekliği belirler. Son yükseklik ve bir küpün ya da Length'in son uzunluğu ve genişliği, Enter'ın kabul ettiği varsayılanlar olarak önerilir; bunlar diğer temel katılar ve [`EXTRUDE`](/docs/commands/extrude) ile paylaşılır. Kutu geçerli katmanda durur ve Geri al onu tek adımda geri alır.
+
+Kutu boyutlarını korur: [`LIST`](/docs/commands/list) konumunu, uzunluğunu, genişliğini, yüksekliğini ve dönüşünü gösterir; Özellikler paleti ilk dördünü yazmanıza izin verir. Tutamaçları onu taşır, uzatır ve plan dışındayken yüksekliğini ayarlar. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in yalnızca katılardan oluşan ve henüz kısmi olan 3D'sinin geri kalanı için bir 3D katıdır.
+
+- **Komut:** `BOX`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `BOX` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="box" caption="İki köşe ve bir yükseklikle çizilen 60'a 40'a 25'lik bir kutu, Gizli görsel stilinde güneydoğudan görünüş." />
+
+## Seçenekler [#options]
+
+### `Center` (`C`) [#center]
+
+İlk istemde: merkezi, ardından bir köşeyi, `Cube` ya da `Length` sorar. Kutu, yükseklikte de, noktaya göre ortalanır.
+
+### `Cube` (`C`) [#cube]
+
+Diğer köşede: yazılan ya da gösterilen bir uzunluk sorar ve her kenarı o uzunlukta bir küp yapar. Yazılan bir uzunluk imlece doğru, negatif bir uzunluk imleçten uzağa gider.
+
+### `Length` (`L`) [#length]
+
+Diğer köşede: uzunluğu, ardından genişliği sorar. Uzunluk imlece doğru gider, böylece kutu açılı durabilir; genişlik imlecin bulunduğu tarafa gider.
+
+### `2Point` (`2P`) [#2point]
+
+Yükseklikte: iki nokta sorar; yükseklik bu iki nokta arasındaki uzaklıktır.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in Enter ile aralarında dolaştığı, sıcak bir tutamaçtan Move, Rotate, Scale ve Mirror. AutoCAD'in kendi 3D komutları (3DSCALE, MIRROR3D, ROTATE3D, ALIGN, 3DALIGN) ve onların gizmoları: `3DMOVE` ve `3DROTATE` kutuyu kendi gizmolarıyla taşır ve döndürür. AutoCAD'in köşeyi, uzunluğu ve genişliği verirken çizdiği noktalı ölçüler. Kenarlarının [`FILLET`](/docs/commands/fillet) ve [`CHAMFER`](/docs/commands/chamfer) ile işlenmesi; bunu [`FILLETEDGE`](/docs/commands/filletedge) ve [`CHAMFEREDGE`](/docs/commands/chamferedge) yapar. Katı geçmişi grubunun Record History ve Show History seçenekleri ve Material satırı. [`VSCURRENT`](/docs/commands/vscurrent) komutunda 2D tel çerçeve, Gizli ve Kavramsal dışında eksik olan görsel stiller.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#box--es-prismarect--pt-br-caixa--fr-boite--it-parallelepipedo--de-quader--ru-ящик--pl-kostka--cs-kvádr--hu-ttest)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3D kutu nasıl çizilir?
+
+BOX'u çalıştırın, bir köşeyi, ardından karşı köşeyi, sonra yüksekliği verin: `0,0`, `60,40` ve `25` oturumdaki kutuyu çizer. Karşı köşe yerine `Length` ve bir genişlik, kutuyu herhangi bir açıya döndürür.
+
+### Kutu neden dikdörtgen gibi görünüyor?
+
+Ona yukarıdan, planda bakıyorsunuz. Görünümü çevirin: ViewCube'un bir köşesi, `-VIEW` ve `SEIso`, ya da [`3DORBIT`](/docs/commands/3dorbit). [`VSCURRENT`](/docs/commands/vscurrent) ile `Hidden`, arkada kalan kenarları gizler.
+
+### Küp nasıl çizilir?
+
+İlk köşeyi verin, ardından `Cube` seçin ve bir kenarın uzunluğunu yazın.
+
+### Merkezinden kutu nasıl çizilir?
+
+`Center` seçin ve merkez noktasını, ardından bir köşeyi, `Cube` ya da `Length` verin: kutu, yükseklikte de, noktaya göre ortalanır.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD WEDGE komutu](/docs/commands/wedge)
+- [AutoCAD CYLINDER komutu](/docs/commands/cylinder)
+- [AutoCAD EXTRUDE komutu](/docs/commands/extrude)
+- [AutoCAD UNION komutu](/docs/commands/union)

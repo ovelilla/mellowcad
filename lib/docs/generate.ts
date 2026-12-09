@@ -336,6 +336,7 @@ const LABEL_END: Record<AppLocale, string> = {
   "zh-TW": "\uff1a",
   vi: ":",
   id: ":",
+  tr: ":",
 }
 
 /** A list item's bold label, ended as its language ends one. */
@@ -376,6 +377,8 @@ const QUOTES: Record<AppLocale, readonly [string, string]> = {
   vi: ["\u201c", "\u201d"],
   // Indonesian quotes in curly double quotes, as English (docs/i18n/id.md).
   id: ["\u201c", "\u201d"],
+  // Turkish quotes in curly double quotes, as English (docs/i18n/tr.md).
+  tr: ["\u201c", "\u201d"],
 }
 
 /**

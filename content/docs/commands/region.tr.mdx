@@ -1,0 +1,59 @@
+---
+title: "AutoCAD REGION komutu"
+metaTitle: "AutoCAD REGION komutu (REG): bölge oluşturma"
+description: "AutoCAD REGION (REG) kapalı şekilleri nasıl bölgeye dönüştürür: hangi döngüleri bulur, neden bölge oluşturmaz, bölge ne işe yarar. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de REGION komutu nasıl kullanılır?","answer":"REGION komutunu (ya da REG) çalıştırın, kapalı şekilleri ya da uç uca bir şekli kapatan çizgileri seçin ve Enter tuşuna basın. Örnek oturumda dört çizgiyi ve bir çemberi çevreleyen pencere iki bölge oluşturur; komut satırı da çıkarılan iki döngüyü ve oluşturulan iki bölgeyi sayar."},{"question":"REGION neden bölge oluşturmuyor?","answer":"Şekil uç uca kapalı değildir. Kesişen ya da birbirine ulaşmadan biten çizgiler hiçbir şeyi kapatmaz: REGION açık nesneleri yalnızca uçlarından zincirler ve kıl kadar bir boşluk bile zinciri atmaya yeter. Papyon gibi kendisini kesen bir döngü reddedilir ve kendi kendini kesme (self intersections) başlığı altında sayılır. Uçları 0 yarıçaplı FILLET ile birleştirin ya da taşan kısmı TRIM ile budayın ve yeniden deneyin."},{"question":"Delikli bölge nasıl oluşturulur?","answer":"Dış hattan bir bölge, delikten bir bölge oluşturun, ardından SUBTRACT çalıştırın: dış hattı seçin, Enter, deliği seçin, Enter. Sonuç tek bir bölgedir ve EXTRUDE onu içinden delik geçen bir katıya dönüştürür."},{"question":"Bölgenin alanı nasıl bulunur?","answer":"Bölgeyi seçin ve Özellikler paletinde Alan satırını okuyun ya da AREA çalıştırın, Object seçin ve bölgeyi seçin. MASSPROP buna çevreyi, ağırlık merkezini ve atalet momentlerini ekler."}]
+---
+
+REGION (bölge) kapalı şekilleri bölgelere dönüştürür: her biri döngüleriyle sınırlanan, kalınlığı olmayan düz alanlar. Nesneleri seçip Enter tuşuna basın; oluşturdukları her döngü (loop) bir bölge olur. Kapalı bir nesne kendi başına bir döngüdür: çember, elips, kapalı polyline ya da spline. Açık nesneler (çizgiler, yaylar, eliptik yaylar, açık polyline'lar ve spline'lar) uç uca zincirlenir, kesiştikleri yerde asla zincirlenmez; kapanmayan bir zincir atılır. Ardından komut satırı bulduğu döngüleri, reddettiklerini ve nedenini, oluşturduğu bölgeleri sayar; hiçbir şey seçilmeden Enter `None found.` der.
+
+Bir bölgeye giren nesneler silinir, diğerleri korunur; bölgeler nesnelerin değil, geçerli katmanın ve geçerli özelliklerin değerlerini alır. Başka bir döngünün içindeki döngü onda bir delik değil, kendi başına bir bölge oluşturur: birini diğerinden [`SUBTRACT`](/docs/commands/subtract) çıkarır. Bölge kenarları olarak çizilir ve kenarlarına kenetlenir; Özellikler paleti alanını ve çevresini gösterir, [`AREA`](/docs/commands/area), [`LIST`](/docs/commands/list) ve [`MASSPROP`](/docs/commands/massprop) da bunları ölçer. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve [`INTERSECT`](/docs/commands/intersect) aynı düzlemdeki bölgeleri birleştirir; [`EXTRUDE`](/docs/commands/extrude), [`REVOLVE`](/docs/commands/revolve) ve [`PRESSPULL`](/docs/commands/presspull) onları 3D katılara dönüştürür; [`EXPLODE`](/docs/commands/explode) ise çizgilerini, yaylarını ve çemberlerini geri verir. Komutun tamamı tek bir geri alma adımıdır.
+
+- **Komut:** `REGION`
+- **Kısayollar:** `REG`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `REG` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="region" caption="Uç uca kapanan dört çizgi ve içlerinde bir çember: ikisini çevreleyen bir pencereyle REGION iki bölge oluşturur ve nesneleri siler." />
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in `DELOBJ` değişkeni yoktur: bir bölgeye giren nesneler burada her zaman silinir. Bir noktanın çevresindeki alandan bölge oluşturabilen BOUNDARY ve bir taramanın sınırından bölge oluşturma da yoktur. Bir bölge tutamaçlarıyla düzenlenemez: tutamaçlar görünür ama birini sürüklemek hiçbir şeyi değiştirmez. Kenarları Quick modunda [`TRIM`](/docs/commands/trim) ve [`EXTEND`](/docs/commands/extend) için kesme ya da sınır kenarı olarak kullanılamaz; eliptik ya da spline kenarlı bir bölge [`HATCH`](/docs/commands/hatch) ile taranamaz. MellowCAD'de olmayan yüzey nesneleriyle (surface) birleştirilen bölgeler ve Özellikler paletindeki Material satırı da yoktur.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#region--reg--es-region--reg--pt-br-regiao--reg--fr-region--reg--it-regione--reg--de-region--rio--ru-область--обл--pl-region--reg--cs-oblast--obl--hu-lemez--lem)
+
+## Sorular [#questions]
+
+### AutoCAD'de REGION komutu nasıl kullanılır?
+
+REGION komutunu (ya da `REG`) çalıştırın, kapalı şekilleri ya da uç uca bir şekli kapatan çizgileri seçin ve Enter tuşuna basın. Örnek oturumda dört çizgiyi ve bir çemberi çevreleyen pencere iki bölge oluşturur; komut satırı da çıkarılan iki döngüyü ve oluşturulan iki bölgeyi sayar.
+
+### REGION neden bölge oluşturmuyor?
+
+Şekil uç uca kapalı değildir. Kesişen ya da birbirine ulaşmadan biten çizgiler hiçbir şeyi kapatmaz: REGION açık nesneleri yalnızca uçlarından zincirler ve kıl kadar bir boşluk bile zinciri atmaya yeter. Papyon gibi kendisini kesen bir döngü reddedilir ve kendi kendini kesme (self intersections) başlığı altında sayılır. Uçları 0 yarıçaplı [`FILLET`](/docs/commands/fillet) ile birleştirin ya da taşan kısmı [`TRIM`](/docs/commands/trim) ile budayın ve yeniden deneyin.
+
+### Delikli bölge nasıl oluşturulur?
+
+Dış hattan bir bölge, delikten bir bölge oluşturun, ardından [`SUBTRACT`](/docs/commands/subtract) çalıştırın: dış hattı seçin, Enter, deliği seçin, Enter. Sonuç tek bir bölgedir ve [`EXTRUDE`](/docs/commands/extrude) onu içinden delik geçen bir katıya dönüştürür.
+
+### Bölgenin alanı nasıl bulunur?
+
+Bölgeyi seçin ve Özellikler paletinde Alan satırını okuyun ya da [`AREA`](/docs/commands/area) çalıştırın, `Object` seçin ve bölgeyi seçin. [`MASSPROP`](/docs/commands/massprop) buna çevreyi, ağırlık merkezini ve atalet momentlerini ekler.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)
+- [AutoCAD UNION komutu](/docs/commands/union)
+- [AutoCAD EXTRUDE komutu](/docs/commands/extrude)
+- [AutoCAD AREA komutu](/docs/commands/area)
+- [AutoCAD MASSPROP komutu](/docs/commands/massprop)

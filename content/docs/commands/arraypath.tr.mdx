@@ -1,0 +1,73 @@
+---
+title: "AutoCAD ARRAYPATH komutu"
+metaTitle: "AutoCAD ARRAYPATH komutu: yol boyunca çoğaltma"
+description: "AutoCAD ARRAYPATH komutu nasıl kullanılır, istem istem: yol eğrisi, Measure ya da Divide, öğe sayısı ve hizalanmaları. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de nesneler bir eğri boyunca nasıl çoğaltılır?","answer":"ARRAYPATH yazın, nesneleri seçin, Enter tuşuna basın ve yolu başlamak istediğiniz uca yakın bir yerden seçin; ya da ARRAY için AR yazıp nesnelerden sonra PAth seçin. Sonra aralığı ya da öğe sayısını ayarlayın ve oluşturmak için Enter tuşuna basın."},{"question":"Yol boyunca çoğaltma neden yolu izlemiyor?","answer":"Burada bir çoğaltma, yolu oluşturulduğu andaki haliyle korur: yolu sonradan taşırsanız ya da uzatırsanız çoğaltma olduğu gibi kalır; AutoCAD'in ilişkisel yol çoğaltması ise onu izlerdi. Yolu silmek de çoğaltmayı bırakır. Öğeler yolla birlikte dönmüyorsa Align seçin ve Yes yanıtını verin."},{"question":"Yol boyunca çoğaltmanın yönü nasıl değiştirilir?","answer":"Yolu diğer ucuna yakın bir yerden seçin: açık bir yol, tıklanan yere yakın uçtan başlar. Bir çember her zaman 0 açısından saat yönünün tersine gider."},{"question":"Öğeler bütün yol boyunca eşit aralıklarla nasıl dizilir?","answer":"Method, ardından Divide, ardından Items seçin ve kaç tane olacağını yazın: öğeler eşit dağıtılır, açık bir yolda ilki ve sonuncusu uçlara gelir."}]
+---
+
+ARRAYPATH bir seçimi bir yol boyunca, yani bir çizgi, yay, çember ya da polyline boyunca, tek bir çoğaltma nesnesi olarak kopyalar. Nesneleri sorar, türü ve çoğaltmanın ilişkisel olup olmadığını söyler, yol eğrisini sorar ve çoğaltmayı hemen gösterir: öğeler seçimin boyutunun bir buçuk katı aralıklarla, yola sığdığı kadar, her biri yolun döndüğü gibi dönerek dizilir. Açık bir yol, tıkladığınız yere yakın uçtan başlar; bir çember ise 0 açısından saat yönünün tersine gider. Ardından, AutoCAD'de olduğu gibi, tek bir istem Enter onu oluşturana kadar çoğaltmayı seçenekleri ya da önizlemenin tutamaçlarıyla canlı olarak düzenler. Seçilen nesneler yerinde kalır, ilk öğe olarak.
+
+- **Komut:** `ARRAYPATH`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ARRAYPATH` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="arraypath" caption="Bir yayın başındaki küçük bir kare, yay boyunca çoğaltılır: Divide, 7 öğe, her biri yayla birlikte döner." />
+
+## Seçenekler [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+Varsayılan olan `Yes`, tutamaçlarının ve Özellikler paletinin sonradan değiştirdiği tek bir çoğaltma nesnesi oluşturur; `No` seçilen nesnelerin yanında ayrı kopyalar oluşturur. Yanıt oturum boyunca saklanır, ARRAYRECT ve ARRAYPOLAR için de.
+
+### `Method` (`M`) [#method]
+
+Varsayılan olan `Measure`, öğeleri belirli bir mesafe arayla, sığdığı kadar yerleştirir; `Divide` belirli sayıda öğeyi bütün yola eşit olarak dağıtır, açık bir yolun her ucuna birer öğe gelir.
+
+### `Items` (`I`) [#items]
+
+Divide ile öğe sayısı. Measure ile önce aralarındaki mesafe, sonra en fazla sığan sayıya kadar kaç tane olacağı; komut bu en fazla sayıyı söyler. `Fill` hepsini alır.
+
+### `Align items` (`A`) [#align-items]
+
+Varsayılan olan `Yes`, her öğeyi yolun başlangıcından itibaren döndüğü kadar döndürür; `No` öğeyi yalnızca yol boyunca taşır.
+
+### `eXit` (`X`) [#exit]
+
+Enter gibi, çoğaltmayı oluşturur ve komutu bitirir.
+
+## Henüz yapmadıkları [#missing]
+
+Çoğaltma yolunu izlemez: yolu sonradan düzenlerseniz çoğaltma oluşturulduğu yolu korur. Spline'lar, elipsler ve 3D polyline'lar henüz yol olamaz, UCS düzleminin dışındaki bir yol da. Base point, Tangent direction, Rows, Levels, Z direction ve Expression sunulmaz, yol isteminde bir grup da; çoğaltmanın tutamaçlarının menüsü yoktur.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arraypath--es-matrizcamino--pt-br-matrizcaminho--fr-trajectoirereseau--it-serietraiett--de-reihepfad--ru-массивтраект--pl-ścieżkaszyk--cs-křivpole--hu-kiosztútvonal)
+
+## Sorular [#questions]
+
+### AutoCAD'de nesneler bir eğri boyunca nasıl çoğaltılır?
+
+`ARRAYPATH` yazın, nesneleri seçin, Enter tuşuna basın ve yolu başlamak istediğiniz uca yakın bir yerden seçin; ya da [`ARRAY`](/docs/commands/array) için `AR` yazıp nesnelerden sonra `PAth` seçin. Sonra aralığı ya da öğe sayısını ayarlayın ve oluşturmak için Enter tuşuna basın.
+
+### Yol boyunca çoğaltma neden yolu izlemiyor?
+
+Burada bir çoğaltma, yolu oluşturulduğu andaki haliyle korur: yolu sonradan taşırsanız ya da uzatırsanız çoğaltma olduğu gibi kalır; AutoCAD'in ilişkisel yol çoğaltması ise onu izlerdi. Yolu silmek de çoğaltmayı bırakır. Öğeler yolla birlikte dönmüyorsa `Align` seçin ve `Yes` yanıtını verin.
+
+### Yol boyunca çoğaltmanın yönü nasıl değiştirilir?
+
+Yolu diğer ucuna yakın bir yerden seçin: açık bir yol, tıklanan yere yakın uçtan başlar. Bir çember her zaman 0 açısından saat yönünün tersine gider.
+
+### Öğeler bütün yol boyunca eşit aralıklarla nasıl dizilir?
+
+`Method`, ardından `Divide`, ardından `Items` seçin ve kaç tane olacağını yazın: öğeler eşit dağıtılır, açık bir yolda ilki ve sonuncusu uçlara gelir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ARRAY komutu](/docs/commands/array)
+- [AutoCAD ARRAYRECT komutu](/docs/commands/arrayrect)
+- [AutoCAD ARRAYPOLAR komutu](/docs/commands/arraypolar)
+- [AutoCAD PLINE komutu](/docs/commands/pline)

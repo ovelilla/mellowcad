@@ -1,0 +1,90 @@
+---
+title: "AutoCAD SPLINE komutu"
+metaTitle: "AutoCAD SPLINE komutu (SPL): Fit ve CV"
+description: "AutoCAD SPLINE komutu (SPL) nasıl kullanılır: noktalardan geçen ya da kontrol köşelerine çekilen eğri, Knots, Degree, teğetler, Close. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de SPLINE kısayolu nedir?","answer":"SPL, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de _SPLINE."},{"question":"Fit ile CV arasındaki fark nedir?","answer":"Fit spline tıkladığınız noktalardan geçer; bu, noktalara değmesi gereken bir eğriye uyar. CV spline yalnızca yaklaştığı kontrol köşeleriyle biçimlenir; bu da dengeli, düzgün bir biçime uyar. İlk istemde Method ile seçin."},{"question":"Spline polyline'a nasıl dönüştürülür?","answer":"PEDIT komutunu çalıştırıp spline'ı seçin: “Object selected is not a polyline” der ve onu polyline'a dönüştürmeyi önerir, sonra 0 ile 99 arasında, varsayılanı 10 olan bir hassasiyet sorar. Polyline spline'ı kısa düz parçalarla izler, AutoCAD'in yaptığından daha fazla parçayla."},{"question":"Polyline spline'a nasıl dönüştürülür?","answer":"Polyline'ı PEDIT komutunun Spline seçeneğiyle eğriye uydurun, sonra SPLINE'ı çalıştırıp Object seçeneğini seçin: polyline aynı eğrinin spline'ı olur."},{"question":"AutoCAD'de spline patlatılabilir mi?","answer":"Hayır: EXPLODE, AutoCAD'deki gibi spline'ı reddeder. Parçalara ayırmak için önce PEDIT ile polyline'a dönüştürün, sonra onu çizgilere patlatın."}]
+---
+
+SPLINE düzgün bir eğri çizer, iki yoldan biriyle: verdiğiniz noktalardan geçerek (Fit, varsayılan) ya da yerleştirdiğiniz kontrol köşelerine doğru çekilerek (CV). Ayarlarını söyleyerek açılır, `Method=Fit   Knots=Chord`, sonra ilk noktayı sorar; orada Enter, AutoCAD'deki gibi reddedilir. Sonraki her nokta eğriyi büker, önizleme imleci izler, Enter eğriyi bitirir. Noktalar tıklanabilir, kenetlenebilir ya da yazılabilir; yazılan bir uzunluk imleç doğrultusunda uygulanır ve bir nokta Z'sini korur, böylece bir spline uzayda yükselebilir. Esc eğriyi bırakır; spline'ın tamamı `U` ile geri alınan tek bir adımdır. Şeritteki Spline uydurma ve Spline CV düğmeleri SPLINE'ı yöntemi önceden yanıtlanmış olarak çalıştırır.
+
+- **Komut:** `SPLINE`
+- **Kısayollar:** `SPL`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SPL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="spline" caption="Beş noktadan geçen bir fit spline ve altında aynı biçimde yerleştirilmiş beş kontrol köşeli bir CV spline: ilki noktalardan geçer, ikincisi onlara doğru çekilir." />
+
+## Seçenekler [#options]
+
+### `Method` (`M`) [#method]
+
+`Fit` ya da `CV`. Fit spline verdiğiniz her noktadan geçer; CV spline yalnızca ilk ve son kontrol köşesinden geçer, diğerleri onu kendilerine doğru çeker, bu yüzden daha düzgün ve onlardan daha uzak çıkar. Yöntem, knot türü ve derece gibi, oturumun geri kalanında korunur.
+
+### `Knots` (`K`) [#knots]
+
+Fit spline'ın noktalarını eğri boyunca nasıl aralıklandırdığı: `Chord` (varsayılan, aralarındaki mesafeye göre), o mesafenin `Square` değeri ya da `Uniform`, hepsi eşit. Aynı noktalardan geçerken her biri biraz farklı bir eğri verir.
+
+### `Degree` (`D`) [#degree]
+
+CV spline'ın derecesi, 1'den (kontrol köşeleri arasında düz çizgiler) 10'a kadar; varsayılan 3 kübik eğridir. Derecenin gerektirdiğinden az kontrol köşesi varsa eğri alabileceği en yüksek dereceyi alır.
+
+### `Object` (`O`) [#object]
+
+PEDIT'in Spline seçeneğiyle eğriye uydurulmuş 2D ya da 3D bir polyline'ı aynı eğrinin CV spline'ına dönüştürür ve polyline'ı siler, tek adımda. Başka her şey `Only spline fitted polylines can be converted to splines.` ile reddedilir.
+
+### `start Tangency` (`T`) [#start-tangency]
+
+İlk noktadan sonra sunulur: eğrinin o noktadan çıkış doğrultusu, o noktadan gösterilerek ya da yazılarak.
+
+### `end Tangency` (`T`) [#end-tangency]
+
+Eğrinin son noktasına varış doğrultusu; ardından spline biter.
+
+### `Undo` (`U`) [#undo]
+
+Son noktayı geri alır, ilk noktaya kadar.
+
+### `Close` (`C`) [#close]
+
+Üçüncü noktadan itibaren: sonu başa tek bir düzgün halkayla, köşesiz birleştirir ve komutu bitirir.
+
+## Henüz yapmadıkları [#missing]
+
+Fit toleransı: fit spline her zaman noktalarından tam olarak geçer ve toLerance seçeneği sunulmaz. Çizilirken spline, AutoCAD'deki gibi kenetlenecek ya da izlenecek bir nesne değildir henüz. Object polyline'ı her zaman siler (DELOBJ). Bitmiş bir spline'da CVSHOW ya da CVHIDE yok, nokta eklemek ya da kaldırmak için tutamaç menüleri yok; Özellikler paleti noktalarını düzenler ama yöntemini, derecesini, knot'larını, ağırlıklarını ya da kapalılığını düzenlemez; Geometrik merkez, Dik ve Teğet kenetlemeleri ona yapışmaz. HATCH bir spline'ı sınır olarak bulmaz ve BLEND henüz yok.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#spline--spl--es-spline--spl--pt-br-spline--spl--fr-spline--spl--it-spline--spl--de-spline--spl--ru-сплайн--спл--pl-splajn--spl--cs-spline--spl--hu-spline--spl)
+
+## Sorular [#questions]
+
+### AutoCAD'de SPLINE kısayolu nedir?
+
+`SPL`, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de `_SPLINE`.
+
+### Fit ile CV arasındaki fark nedir?
+
+Fit spline tıkladığınız noktalardan geçer; bu, noktalara değmesi gereken bir eğriye uyar. CV spline yalnızca yaklaştığı kontrol köşeleriyle biçimlenir; bu da dengeli, düzgün bir biçime uyar. İlk istemde `Method` ile seçin.
+
+### Spline polyline'a nasıl dönüştürülür?
+
+[`PEDIT`](/docs/commands/pedit) komutunu çalıştırıp spline'ı seçin: `Object selected is not a polyline` der ve onu polyline'a dönüştürmeyi önerir, sonra 0 ile 99 arasında, varsayılanı 10 olan bir hassasiyet sorar. Polyline spline'ı kısa düz parçalarla izler, AutoCAD'in yaptığından daha fazla parçayla.
+
+### Polyline spline'a nasıl dönüştürülür?
+
+Polyline'ı [`PEDIT`](/docs/commands/pedit) komutunun Spline seçeneğiyle eğriye uydurun, sonra SPLINE'ı çalıştırıp `Object` seçeneğini seçin: polyline aynı eğrinin spline'ı olur.
+
+### AutoCAD'de spline patlatılabilir mi?
+
+Hayır: [`EXPLODE`](/docs/commands/explode), AutoCAD'deki gibi spline'ı reddeder. Parçalara ayırmak için önce [`PEDIT`](/docs/commands/pedit) ile polyline'a dönüştürün, sonra onu çizgilere patlatın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PLINE komutu](/docs/commands/pline)
+- [AutoCAD PEDIT komutu](/docs/commands/pedit)
+- [AutoCAD SPLINEDIT komutu](/docs/commands/splinedit)
+- [AutoCAD ELLIPSE komutu](/docs/commands/ellipse)

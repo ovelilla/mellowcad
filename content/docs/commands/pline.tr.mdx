@@ -1,0 +1,113 @@
+---
+title: "AutoCAD PLINE komutu"
+metaTitle: "AutoCAD PLINE komutu (PL): polyline çizimi"
+description: "AutoCAD PLINE (PL) komutu nasıl kullanılır: tek polyline'da çizgiler ve yaylar, Width ve Halfwidth, Length, Close ve Undo. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de PLINE kısayolu nedir?","answer":"PL, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; _PLINE ise AutoCAD'in her dil sürümünde çalışır."},{"question":"Eğri bir polyline nasıl çizilir?","answer":"Arc seçin: bundan sonra, Line seçilene kadar her nokta bir önceki parçaya teğet bir yayı bitirir. Önceden çizilmiş bir polyline'ı köşelerinden geçecek şekilde yumuşatmak için PEDIT komutunu ve onun Fit ya da Spline seçeneğini kullanın."},{"question":"Polyline neden kalın çiziliyor?","answer":"Önceki bir PLINE'da verilen genişlik saklanır ve sonraki polyline, başlangıç noktasından sonraki satırın bildirdiği gibi bu genişlikle başlar. Yeniden ince çizmek için Width seçip iki kez 0 verin. FILL kapalıyken geniş polyline'lar yalnızca dış hatlarıyla görünür."},{"question":"Çizgiler polyline'a nasıl dönüştürülür?","answer":"JOIN komutunu çalıştırın ve uç uca değen çizgileri, yayları ve polyline'ları seçin: her zincir tek bir polyline olur. Ya da bir çizgi üzerinde PEDIT çalıştırın, onu polyline'a dönüştürmek için Yes yanıtını verin ve geri kalanları Join ile ekleyin."},{"question":"Polyline'ın alanı ya da uzunluğu nasıl bulunur?","answer":"AREA komutunu çalıştırın, Object için Enter tuşuna basın ve polyline'ı seçin: kapalı bir polyline alanını ve çevresini, açık bir polyline ise uzunluğunu bildirir."}]
+---
+
+PLINE bir polyline çizer: uç uca birleşmiş, her birinin bir genişliği olan düz parçalardan ve yaylardan oluşan tek bir nesne. Başlangıç noktasından sonra geçerli genişliği bildirir; ardından Enter ya da `Close` komutu bitirene kadar her nokta bir parça ekler. AutoCAD'de olduğu gibi çizgilerle başlar: `Arc` yay moduna geçer, her yay bir önceki parçaya teğettir; `Line` yeniden çizgilere döner. Başlangıç noktasında Enter, son çizilen çizginin, yayın ya da polyline'ın ucundan devam eder.
+
+- **Komut:** `PLINE`
+- **Kısayollar:** `PL`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `PL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="pline" caption="Bir çizgi, teğet bir yay ve geri dönen bir çizgi, ardından 10 genişlikte başlayıp 0'a daralan bir ok başı: tek bir polyline." />
+
+## Seçenekler [#options]
+
+### `Arc` (`A`) [#arc]
+
+Yay modu: her uç nokta, son parçaya teğet bir yay çizer; ilk parçaysa son çizilen çizgi, yay ya da polyline'ın bittiği yönde çıkar. Yönünü değiştirmek için Ctrl tuşunu basılı tutun. Aşağıdaki seçenekler sonraki yayın biçimini belirler.
+
+### `Close` (`C`) [#close]
+
+Bir parça çizildikten sonra listelenir: polyline'ı başlangıcına kapatır ve komutu bitirir; yay modunda bunu teğet bir yayla yapar.
+
+### `Halfwidth` (`H`) [#halfwidth]
+
+`Width` gibidir, ancak her genişlik parçanın ortasından kenarına kadar ölçülür.
+
+### `Length` (`L`) [#length]
+
+Polyline'ın gittiği yönde, verdiğiniz uzunlukta bir çizgi: son parça boyunca ya da son yaya teğet. Negatif uzunluk geriye gider.
+
+### `Undo` (`U`) [#undo]
+
+Son parçayı geri alır ve bir önceki parçanın modunda devam eder. Hiç parça kalmadığında `All segments already undone.` der
+
+### `Width` (`W`) [#width]
+
+Önce başlangıç genişliği, sonra bitiş genişliği; her biri yazılır ya da son köşeden tıklanarak verilir: 10'dan 0'a, bir ok başı gibi sivri bir uca daralır. Bitiş genişliği sonraki parçalara ve PLINEWID olarak sonraki PLINE'a geçer.
+
+### `Angle` (`A`) [#angle]
+
+Yay modu: yayın merkez açısı, ardından uç noktası, merkezi ya da yarıçapı.
+
+### `CEnter` (`CE`) [#center]
+
+Yay modu: yayın merkezi, ardından uç noktası, merkez açısı ya da kirişinin uzunluğu.
+
+### `Direction` (`D`) [#direction]
+
+Yay modu: teğet yerine yayın son köşeden çıkış yönü, ardından uç noktası.
+
+### `Line` (`L`) [#line]
+
+Yay modu: yeniden düz parçalara döner.
+
+### `Radius` (`R`) [#radius]
+
+Yay modu: yayın yarıçapı, ardından uç noktası ya da merkez açısı. Negatif yarıçap büyük yayı çizer.
+
+### `Second pt` (`S`) [#second-pt]
+
+Yay modu: yayın geçtiği bir nokta, ardından uç noktası: üç noktadan geçen bir yay.
+
+## Henüz yapmadıkları [#missing]
+
+PLINEGEN desteklenmez: yeni bir polyline çizgi tipini, PLINEGEN 0'daki gibi parça parça yerleştirir (PEDIT'in Ltype gen seçeneği bunu tek bir polyline için açar). Geniş bir parçadaki kesik çizgi tipi dolu çizilir. Geniş bir parçanın önizlemesi daha soluk bir tonda çizilmez; yay istemi de AutoCAD'in iki satıra böldüğü yerde tek satırda yazılır.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#pline--pl--es-pol--pl--pt-br-plinha--pl--fr-polyligne--po--polylign--it-plinea--pl--de-plinie--pl--ru-плиния--пл--pl-plinia--pl--cs-křivka--k--hu-vlánc--vl)
+
+## Sorular [#questions]
+
+### AutoCAD'de PLINE kısayolu nedir?
+
+`PL`, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; `_PLINE` ise AutoCAD'in her dil sürümünde çalışır.
+
+### Eğri bir polyline nasıl çizilir?
+
+`Arc` seçin: bundan sonra, `Line` seçilene kadar her nokta bir önceki parçaya teğet bir yayı bitirir. Önceden çizilmiş bir polyline'ı köşelerinden geçecek şekilde yumuşatmak için [`PEDIT`](/docs/commands/pedit) komutunu ve onun `Fit` ya da `Spline` seçeneğini kullanın.
+
+### Polyline neden kalın çiziliyor?
+
+Önceki bir PLINE'da verilen genişlik saklanır ve sonraki polyline, başlangıç noktasından sonraki satırın bildirdiği gibi bu genişlikle başlar. Yeniden ince çizmek için `Width` seçip iki kez 0 verin. `FILL` kapalıyken geniş polyline'lar yalnızca dış hatlarıyla görünür.
+
+### Çizgiler polyline'a nasıl dönüştürülür?
+
+[`JOIN`](/docs/commands/join) komutunu çalıştırın ve uç uca değen çizgileri, yayları ve polyline'ları seçin: her zincir tek bir polyline olur. Ya da bir çizgi üzerinde [`PEDIT`](/docs/commands/pedit) çalıştırın, onu polyline'a dönüştürmek için `Yes` yanıtını verin ve geri kalanları `Join` ile ekleyin.
+
+### Polyline'ın alanı ya da uzunluğu nasıl bulunur?
+
+[`AREA`](/docs/commands/area) komutunu çalıştırın, `Object` için Enter tuşuna basın ve polyline'ı seçin: kapalı bir polyline alanını ve çevresini, açık bir polyline ise uzunluğunu bildirir.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs)
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land)
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft)
+- [AutoCAD 3D çizim örneği: kasnak](/docs/exercises/pulley)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PEDIT komutu](/docs/commands/pedit)
+- [AutoCAD JOIN komutu](/docs/commands/join)
+- [AutoCAD RECTANG komutu](/docs/commands/rectang)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)

@@ -1,0 +1,95 @@
+---
+title: "AutoCAD UCS komutu"
+metaTitle: "AutoCAD UCS komutu: seçenekler ve World'e dönüş"
+description: "AutoCAD UCS komutu kullanıcı koordinat sistemini nasıl taşır ve döndürür: orijin ve 3 nokta, Object, View, X, Y, Z, ZAxis, Named, World. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de UCS World'e nasıl sıfırlanır?","answer":"UCS'yi çalıştırın ve Enter tuşuna basın: World varsayılandır. Çizime yeniden tam yukarıdan bakmak için PLAN komutunu çalıştırın ve World seçeneğini seçin."},{"question":"UCS nasıl döndürülür?","answer":"UCS'yi çalıştırın, Z seçeneğini seçin ve açıyı yazın: 30 X ve Y'yi saat yönünün tersine 30 derece döndürür. X ve Y XY düzlemini yukarı eğer, varsayılan olarak 90 derece."},{"question":"UCS ile WCS arasındaki fark nedir?","answer":"Dünya koordinat sistemi (WCS) hiç kıpırdamaz; kullanıcı koordinat sistemi (UCS) sizin taşıyıp döndürdüğünüz sistemdir. Başlangıçta ikisi aynıdır ve UCS geçerli olanın *WORLD* olduğunu söyler. Yazdığınız koordinatlar UCS'de okunur ve çizdiğiniz şey onun XY düzleminde durur."},{"question":"3D katının yüzeyine nasıl çizim yapılır?","answer":"UCS'yi yüzeyin üzerine taşıyın. UCS, Face, sonra yüzeye tıklayıp Enter tuşuna basın: UCS yüzeyin üzerinde durur, Z katının dışına doğrudur. Bir kutunun üstünde yalnızca orijin de yeterlidir: oturumdaki gibi UCS, sonra üst yüzeyin bir köşesi, sonra Enter. Ardından çizin: çizdiğiniz şey yüzeyin üzerinde durur."}]
+---
+
+UCS, kullanıcı koordinat sistemini ayarlar: uzayın herhangi bir yerinde bir orijin ve X ile Y eksenleri; böylece XY düzlemi eğilebilir. Yazdığınız koordinatlar onda okunur ve çizdiğiniz şey onun XY düzleminde durur: orijin bir kutunun üstüne taşındığında, merkezi `30,20` olan bir çember üst yüzeyde durur. Önce geçerli UCS'nin adını söyler (`*WORLD*`, `*NO NAME*` ya da kaydedildiği ad), sonra yeni orijini ya da bir seçeneği sorar; orada Enter World'e döner. Bir nokta, Z'siyle birlikte orijin olur; Z'si olmayan bir nokta geçerli yükseltide durur. Ardından pozitif X ekseni üzerinde bir nokta ve XY düzlemi üzerinde bir nokta, geçerli UCS'de okunur: ikisinde de Enter eksenleri olduğu gibi bırakır. Tek nokta UCS'yi taşır; üç nokta onu istenen her yöne döndürür.
+
+Komutlar bundan sonra UCS'nin XY düzleminde çalışır: [`LINE`](/docs/commands/line) ve [`CIRCLE`](/docs/commands/circle) onun üzerine çizer, [`BOX`](/docs/commands/box) ve [`EXTRUDE`](/docs/commands/extrude) onun Z'si boyunca ondan yükselir. UCS değiştiğinde her nesne kendi düzlemini korur; [`PLAN`](/docs/commands/plan) geçerli UCS'ye tam yukarıdan bakar. UCS çizimde kaydedilir ve her çalıştırma tek bir geri alma adımıdır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `UCS`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `UCS` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="ucs" caption="Güneydoğudan görülen bir kutu: UCS orijini kutunun üstüne taşır; ardından 30,20'de çizilen çember zeminde değil, üst yüzeyde durur." />
+
+## Seçenekler [#options]
+
+### `Face` (`F`) [#face]
+
+UCS'yi bir katının yüzeyine hizalar: imlecin altındaki yüzey parlar, UCS simgesi UCS'nin nereye gideceğini gösterir ve bir tıklama onu alır; orijin seçilen noktada, Z katının dışına doğrudur. X, imlecin yüzeye girdiği yere en yakın kenar boyunca, o kenar dik duruyorsa da yatay uzanır. Ardından `Next` bakış doğrultunuz boyunca arkadaki sonraki yüzeye geçer (bir kenarda, onun öteki yüzeyine), `Xflip` ve `Yflip` UCS'yi X ya da Y ekseni etrafında yarım tur döndürür, Enter da kabul eder. Altında katı yüzeyi olmayan bir nokta `No 3D solid, surface or mesh detected.` der ve UCS biter.
+
+### `NAmed` (`NA`) [#named]
+
+Adla kaydedilmiş UCS'ler. `Save` geçerli olanı saklar; önceden kaydedilmiş bir adı değiştirmeden önce `Yes` ya da `No` sorar. `Restore` kaydedilmiş birini geçerli yapar, adı büyük ya da küçük harfle yazılabilir; `Delete` virgüllerle ve joker karakterlerle adlar alır; `?` onları her birinin orijini ve eksenleriyle listeler. Bir ad boşluk içerebilir ama `<>/\":;|,=*?` ya da ters tırnak içeremez: `Invalid UCS name.`.
+
+### `OBject` (`OB`) [#object]
+
+UCS'yi seçtiğiniz bir nesneye hizalar: bir çizgi, çember, yay, elips, polyline, spline, tek satırlı yazı, çok satırlı yazı, öznitelik tanımı ya da blok referansı. Orijin ve X ekseni AutoCAD'in her tür için koyduğu yere gider, Z de nesnenin kendi normalidir; böylece UCS nesnenin düzleminde durur. Kilitli katmandaki bir nesne seçilebilir. Bir tarama `This object does not define a coordinate system` der ve UCS, UCS'yi olduğu gibi bırakarak biter.
+
+### `Previous` (`P`) [#previous]
+
+Bir önceki UCS'ye döner; bir oturumda adlı ve ortografik olanlar dahil on taneye kadar geriye. Hiç kalmadığında: `No previous coordinate system saved.`.
+
+### `View` (`V`) [#view]
+
+Orijini koruyarak XY düzlemini bakış doğrultunuza dik, X'i ekranın yatayı boyunca çevirir: bundan sonra yazılan yazı, bir 3D görünümde ekranda düz okunur.
+
+### `World` (`W`) [#world]
+
+Hiç kıpırdamayan dünya koordinat sistemine döner. İlk istemin varsayılanıdır, bu yüzden orada Enter onu seçer; yükseltiyi de 0'a geri getirir.
+
+### `X` [#x]
+
+UCS'yi X ekseni etrafında döndürür: varsayılan olarak 90 derece, yazılan bir açı ya da açıyı veren bir nokta. Pozitif açı sağ el kuralına göre döndürür; böylece 90, XY düzlemini eski X ekseni üzerinde dikeltir.
+
+### `Y` [#y]
+
+UCS'yi, `X` seçeneğinin X etrafında yaptığı gibi Y ekseni etrafında döndürür.
+
+### `Z` [#z]
+
+UCS'yi, `X` seçeneğinin X etrafında yaptığı gibi Z ekseni etrafında döndürür: 30, yukarıdan bakıldığında X ve Y'yi saat yönünün tersine 30 derece döndürür.
+
+### `ZAxis` (`ZA`) [#zaxis]
+
+Yeni bir orijin (Enter geçerli olanı korur), sonra pozitif Z ekseni üzerinde bir nokta: XY düzlemi ona dik durur, X'i dünya XY düzlemine yatay tutulur. Çakışan iki nokta `Points are coincident` der. Onun `Object` seçeneği bir çizgi, yay, açık polyline ya da spline alır: orijin seçilen yere en yakın uçta, Z de onun boyunca dışarıyı gösterir.
+
+## Henüz yapmadıkları [#missing]
+
+MellowCAD'de olmayan yüzey nesneleri ve mesh'ler üzerinde `Face`, bir katı üzerinde de pencere ve çit modları. İlk istemde listelenen ama burada reddedilen Apply ve SEction; tek bir görüntü penceresi olduğu ve kesit nesneleri bulunmadığı için. UCS iletişim kutusu (UCSMAN), simgenin tutamaçları ve sağ tık menüsü, yerleştirilirken yeni UCS'yi gösteren simge. UCS ile birlikte dönen artı imleci: [`PLAN`](/docs/commands/plan) görünümü onunla hizalayana kadar ekranda dik kalır. UCSFOLLOW ve UCSVP. Bir ölçü üzerinde `OBject`, seçiminde de Group. Ortografik bir UCS'nin koruduğu derinlik. Uzun bir listedeki Press ENTER to continue duraklaması.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucs--es-scp--pt-br-ucs--ucsdd--fr-scu--dducs--it-ucs--dducs--de-bks--dducs--ru-пск--диалпск--pl-luw--cs-uss--hu-fkr--dpfkr)
+
+## Sorular [#questions]
+
+### AutoCAD'de UCS World'e nasıl sıfırlanır?
+
+UCS'yi çalıştırın ve Enter tuşuna basın: `World` varsayılandır. Çizime yeniden tam yukarıdan bakmak için [`PLAN`](/docs/commands/plan) komutunu çalıştırın ve `World` seçeneğini seçin.
+
+### UCS nasıl döndürülür?
+
+UCS'yi çalıştırın, `Z` seçeneğini seçin ve açıyı yazın: `30` X ve Y'yi saat yönünün tersine 30 derece döndürür. `X` ve `Y` XY düzlemini yukarı eğer, varsayılan olarak 90 derece.
+
+### UCS ile WCS arasındaki fark nedir?
+
+Dünya koordinat sistemi (WCS) hiç kıpırdamaz; kullanıcı koordinat sistemi (UCS) sizin taşıyıp döndürdüğünüz sistemdir. Başlangıçta ikisi aynıdır ve UCS geçerli olanın `*WORLD*` olduğunu söyler. Yazdığınız koordinatlar UCS'de okunur ve çizdiğiniz şey onun XY düzleminde durur.
+
+### 3D katının yüzeyine nasıl çizim yapılır?
+
+UCS'yi yüzeyin üzerine taşıyın. UCS, `Face`, sonra yüzeye tıklayıp Enter tuşuna basın: UCS yüzeyin üzerinde durur, Z katının dışına doğrudur. Bir kutunun üstünde yalnızca orijin de yeterlidir: oturumdaki gibi UCS, sonra üst yüzeyin bir köşesi, sonra Enter. Ardından çizin: çizdiğiniz şey yüzeyin üzerinde durur.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PLAN komutu](/docs/commands/plan)
+- [AutoCAD 3DORBIT komutu](/docs/commands/3dorbit)
+- [AutoCAD BOX komutu](/docs/commands/box)
+- [AutoCAD EXTRUDE komutu](/docs/commands/extrude)

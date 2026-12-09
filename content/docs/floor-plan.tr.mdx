@@ -1,0 +1,55 @@
+---
+title: AutoCAD kat planı çizimi
+metaTitle: "AutoCAD'de kat planı çizimi, adım adım"
+description: "AutoCAD'de bir evin kat planı nasıl çizilir: OFFSET ile duvarlar, iç duvar, TRIM ile açılan boşluklar, açılış yaylarıyla kapılar, pencereler ve ölçüler."
+type: howTo
+sourceHash: "41b2bdb216d4"
+---
+
+Kat planı, yaklaşık bir buçuk metre yükseklikten yatay olarak kesilip yukarıdan bakılan evdir: her duvar, aralarında duvar kalınlığı bulunan iki çizgi olarak; duvarlardaki boşluklar, açılış yaylarıyla açık çizilen kapılar, pencereler ve ölçüler. Bu kılavuz, iki odalı, 8'e 6 metrelik bir evi santimetre olarak çizer: bir birim bir santimetredir, bu yüzden dış duvarlar 20, iç duvar 10 kalınlığındadır. Her adım, çizimini ve komut satırı geçmişini sizin yazacağınız gibi gösterir. Bu sayfanın yanında [çizim editörünü açın](/tr/draw) ve adımları izleyin.
+
+## Katmanları hazırlayın [#layers]
+
+Her nesne türü, rengiyle birlikte kendi katmanına konur; böylece herhangi birini kapatabilirsiniz: “Duvarlar”, “Kapılar”, “Pencereler” ve “Ölçüler”. Bunları Katman özellikleri yöneticisinde, <Command id="LAYER" /> komutuyla oluşturun ve her adımdan önce Katman denetiminde doğru katmanı geçerli yapın. Ölçülerin bir ev boyutunda okunabilmesi için ölçülendirme stilinin genel ölçeğini <Command id="DIMSTYLE" /> ile ayarlayın: burada 12; böylece ölçü yazılarının yüksekliği 30 olur.
+
+## Dış duvarları çizin [#walls]
+
+“Duvarlar” katmanında <Command id="RECTANG" /> ile `0,0` noktasından `800,600` noktasına: duvarların dış yüzü. <Command id="OFFSET" /> (öteleme) iç yüzü verir: kalınlığı, `20`, yazın, dikdörtgeni seçin ve içine tıklayın.
+
+<Session name="floorPlanWalls" caption="Dış duvarlar: bir dikdörtgen ve 20 içeri ötelenmiş kopyası." />
+
+## İç duvarı çizin [#inner-wall]
+
+<Command id="LINE" /> ile `500,20` noktasından, `0,560` yukarı, dış duvarların iç yüzüne kadar bir çizgi ve sağına `10` mesafeyle bir <Command id="OFFSET" />: iki oda arasındaki duvar.
+
+<Session name="floorPlanInnerWall" caption="İç duvar: bir çizgi ve 10 sağa ötelenmiş kopyası." />
+
+## Boşlukları açın [#openings]
+
+Bir boşluk, duvarı enine kesen iki çizgi, yani söveleri arasında açılır. Bunları <Command id="LINE" /> ile çizin, ardından duvarın aralarında kalan çizgilerini <Command id="TRIM" /> ile budayın, her biri için bir tıklama: giriş kapısı, 90 genişliğinde, `100,0` noktasından; iç kapı, 80 genişliğinde, `500,200` noktasından; pencereler, 120 genişliğinde, üst duvarda `200,580` ve sağ duvarda `780,250` noktasından.
+
+<Session name="floorPlanOpenings" caption="Dört boşluk: her birinde iki söve ve aralarında budanmış duvar çizgileri." />
+
+## Kapıları çizin [#doors]
+
+“Kapılar” katmanında her kapı, <Command id="LINE" /> ile açık çizilen kanadı ve <Command id="ARC" /> ile çizilen bir yay olan açılışıdır: merkez seçeneğini seçin, ardından menteşeyi merkez olarak, açılışın başlangıcını ve sonunu verin. İki uç da zaten çizilmiş noktalardır, sövenin köşesi ve kanadın ucu: tek bir nokta için Uç nokta nesne kenetlemesi olan `_END` yazın ve her birini seçin.
+
+<Session name="floorPlanDoors" caption="Her kapı: 90° açık kanadı ve açılış yayı." />
+
+## Pencereleri çizin [#windows]
+
+“Pencereler” katmanında bir <Command id="RECTANG" /> her boşluğu sövesinden başlayarak doldurur ve ortasından geçen bir çizgi camı gösterir.
+
+<Session name="floorPlanWindows" caption="Pencereler: her boşlukta bir dikdörtgen ve cam için bir çizgi." />
+
+## Planı ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında dış ölçüleri <Command id="DIMLINEAR" /> ile, sonra odaları içeriden ölçülendirin: ilk odanın genişliğini <Command id="DIMLINEAR" /> ile, ardından iç duvarı ve ikinci odayı <Command id="DIMCONTINUE" /> ile, orijinden `#` ile yazarak.
+
+<Session name="floorPlanDimensions" caption="Ölçülendirilmiş plan: dışta 800'e 600, içte odalar." />
+
+## Sonraki adımlar [#next]
+
+- Her odaya <Command id="TEXT" /> ile adını yazın, duvarları da iki çizgisi arasında bir nokta seçerek <Command id="HATCH" /> ile tarayın.
+- [Alıştırmalarla](/docs/exercises) pratik yapın: [plandaki merdiven](/docs/exercises/stairs) ve [yuvarlak masa ve sandalyeler](/docs/exercises/round-table) de santimetre olarak çizilir.
+- [Koordinatlar](/docs/coordinates): bir noktayı yazmanın bütün yolları.

@@ -1,0 +1,61 @@
+---
+title: "AutoCAD DIMSPACE komutu"
+metaTitle: "AutoCAD DIMSPACE komutu: ölçü aralığı"
+description: "AutoCAD DIMSPACE ölçüler arasındaki aralığı nasıl eşitler ya da 0 ile hizalar; Auto aralığı yazı yüksekliğinden gelir. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ölçüler nasıl hizalanır?","answer":"DIMSPACE'i çalıştırın, diğerlerinin hizalanacağı ölçüyü seçin, sonra diğerlerini seçin, Enter tuşuna basın ve 0 yazın: her ölçü çizgisi temel ölçünün çizgisine taşınır."},{"question":"Ölçüler arasındaki aralık nasıl eşitlenir?","answer":"DIMSPACE'i çalıştırın, temel ölçü olarak nesneye en yakın ölçüyü seçin, diğerlerini seçin ve iki kez Enter tuşuna basın: Auto onları yazı yüksekliğinin iki katı aralıkla dizer. Ya da istediğiniz uzaklığı yazın, örneğin 8."},{"question":"AutoCAD'de varsayılan ölçü aralığı nedir?","answer":"DIMSPACE'in Auto seçeneği, ölçülendirme stilindeki yazı yüksekliğinin iki katıdır. DIMBASELINE ise eklediği her ölçü için stilin ortak başlangıç aralığını kullanır; bu, ISO-25'te 3.75'tir."},{"question":"DIMSPACE neden bir ölçüyü taşımıyor?","answer":"Yalnızca temel ölçüye paralel ölçülerin aralığını ayarlar: başka bir açıda duran ölçü sayılır ve yerinde bırakılır. Açısal ölçülerin aralığı henüz ayarlanmaz."}]
+---
+
+DIMSPACE paralel doğrusal ve hizalı ölçüler arasındaki aralığı ayarlar. Yerinde kalacak temel ölçüyü, sonra aralığı ayarlanacak ölçüleri seçersiniz; Enter seçimi bitirir ve aralığı sorar. Ardından her ölçünün çizgisi, temel ölçüden uzaklaşarak dizildikleri sırayla, bir öncekinden bu uzaklıkta olacak şekilde taşınır. 0 aralığı hepsini temel ölçünün çizgisi üzerinde hizalar: çizildiği gibi kademeli duran bir zincir tek bir sıra olarak okunur. Değiştirdiği tek şey ölçü çizgilerinin yeridir ve bu, `U` ile geri alınan tek bir adımdır.
+
+Temel ölçü tıklanarak seçilir, bir nokta olarak yazılır ya da `Last` ile alınır; ölçü olmayan bir nesne için `Selected object is not a dimension.` der ve yeniden sorar. Komuttan önce seçilmiş bir küme, aralığı ayarlanacak kümedir. Temel ölçüye açılı duran bir ölçü sayılır ve yerinde bırakılır; negatif bir aralık `Invalid spacing value, spacing value cannot be negative.` iletisiyle reddedilir.
+
+- **Komut:** `DIMSPACE`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DIMSPACE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="dimspaceBefore" caption="Bir plakanın üst kenarı üç ölçülük bir zincirle ölçülendirilmiş; her ölçü, çizildiği gibi kendi yüksekliğinde duruyor." />
+
+<Session name="dimspace" caption="İlk ölçüden DIMSPACE, diğer ikisi seçili ve aralık 0: zincir tek bir çizgi üzerinde hizalanır." />
+
+## Seçenekler [#options]
+
+### `Auto` (`A`) [#auto]
+
+Varsayılan, Enter: temel ölçünün ölçülendirme stilindeki yazı yüksekliğinin iki katı, stilin genel ölçeğiyle ölçeklenmiş bir aralık; böylece ölçü yığını kendi yazısına sığar.
+
+## Henüz yapmadıkları [#missing]
+
+DIMSPACE'in henüz aralığını ayarlamadığı açısal ölçüler. AutoCAD bir ölçüyü yalnızca gerektiğinde taşır; burada seçilen her ölçünün aralığı yeniden ayarlanır.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimspace--es-acoespac--pt-br-espacocota--fr-espacecotes--it-spazioquote--de-bemplatz--ru-рзмсмещ--pl-przestrzwym--cs-kótmezera--hu-méretköz)
+
+## Sorular [#questions]
+
+### AutoCAD'de ölçüler nasıl hizalanır?
+
+DIMSPACE'i çalıştırın, diğerlerinin hizalanacağı ölçüyü seçin, sonra diğerlerini seçin, Enter tuşuna basın ve `0` yazın: her ölçü çizgisi temel ölçünün çizgisine taşınır.
+
+### Ölçüler arasındaki aralık nasıl eşitlenir?
+
+DIMSPACE'i çalıştırın, temel ölçü olarak nesneye en yakın ölçüyü seçin, diğerlerini seçin ve iki kez Enter tuşuna basın: `Auto` onları yazı yüksekliğinin iki katı aralıkla dizer. Ya da istediğiniz uzaklığı yazın, örneğin `8`.
+
+### AutoCAD'de varsayılan ölçü aralığı nedir?
+
+DIMSPACE'in `Auto` seçeneği, ölçülendirme stilindeki yazı yüksekliğinin iki katıdır. [`DIMBASELINE`](/docs/commands/dimbaseline) ise eklediği her ölçü için stilin ortak başlangıç aralığını kullanır; bu, ISO-25'te 3.75'tir.
+
+### DIMSPACE neden bir ölçüyü taşımıyor?
+
+Yalnızca temel ölçüye paralel ölçülerin aralığını ayarlar: başka bir açıda duran ölçü sayılır ve yerinde bırakılır. Açısal ölçülerin aralığı henüz ayarlanmaz.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD'de ölçülendirme: DIMLINEAR komutu](/docs/commands/dimlinear)
+- [AutoCAD DIMCONTINUE komutu](/docs/commands/dimcontinue)
+- [AutoCAD DIMBASELINE komutu](/docs/commands/dimbaseline)
+- [AutoCAD DIMSTYLE komutu](/docs/commands/dimstyle)

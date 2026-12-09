@@ -1,0 +1,71 @@
+---
+title: "AutoCAD SPHERE komutu"
+metaTitle: "AutoCAD SPHERE komutu: 3D küre çizimi"
+description: "AutoCAD SPHERE komutu 3D katı küre nasıl çizer: merkez ve yarıçap, Diameter, 3P, 2P ve Ttr, küre neden çizgilerle görünür. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de küre nasıl çizilir?","answer":"SPHERE'i çalıştırın, merkezi, sonra yarıçapı verin: 0,0,0 ve 25 oturumdaki küreyi çizer. Yuvarlak görmek için görünümü ViewCube'un bir köşesiyle ya da -VIEW ve SEIso ile döndürün."},{"question":"Küre neden çizgili bir çember gibi görünüyor?","answer":"2D tel çerçeve ve Gizli, küreyi meridyenleri ve paralelleriyle çizer; planda bunlar bir çember ve içinden geçen çizgilerdir. VSCURRENT ile Conceptual onu gölgelendirir; ISOLINES kaç çizgi göstereceğini belirler."},{"question":"Yarım küre nasıl yapılır?","answer":"Küreyi çizin, sonra SLICE ile merkezinden kesin: düzlem üzerinde üç nokta ya da XY ve merkez, ardından saklanacak taraf."},{"question":"Küre çapıyla nasıl çizilir?","answer":"Yarıçapta Diameter seçeneğini seçin ve çapı yazın. 2P ile bir çapın iki ucu da küreyi yerleştirir."}]
+---
+
+SPHERE bir 3D katı küre çizer: önce merkezi, sonra yarıçapı verin. Fareyle gösterilen yarıçap merkezden geçen düzlemde okunur; son yarıçap, Enter'ın kabul ettiği varsayılan olarak sunulur ve [`CYLINDER`](/docs/commands/cylinder), [`CONE`](/docs/commands/cone) ve diğer temel katılarla ortaktır. Küre geçerli katmanda oluşur ve Geri al onu tek adımda geri alır.
+
+2D tel çerçeve ve Gizli stillerinde çizgilerle çizilir: `ISOLINES` değeri kadar meridyen ve paralel; merkezi dışında üzerinde hiçbir şey kenetlenmez. [`LIST`](/docs/commands/list) konumunu ve yarıçapını gösterir; Özellikler paletinde yarıçapı ya da çapı yazabilirsiniz. Tutamaçları onu taşır ve ekvatorunun her çeyreğindekiler yarıçapını ayarlar. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır.
+
+- **Komut:** `SPHERE`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SPHERE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="sphere" caption="Merkezinden 25 yarıçaplı bir küre, Kavramsal görsel stilde güneydoğudan görünüm." />
+
+## Seçenekler [#options]
+
+### `3P` [#3p]
+
+Merkezde: üç nokta sorar; küre, bu noktalardan geçen çemberin merkezinde ve onun yarıçapıyla oluşur.
+
+### `2P` [#2p]
+
+Merkezde: uzayın herhangi bir yerinde bir çapın iki ucunu sorar.
+
+### `Ttr` (`T`) [#ttr]
+
+Merkezde: Teğet kenetlemesiyle iki çizgi, çember ya da yay seçin ve bir yarıçap verin: merkez, ikisine de değen o yarıçaplı çemberin merkezinde, onların yüksekliğinde olur.
+
+### `Diameter` (`D`) [#diameter]
+
+Yarıçapta: bunun yerine çapı sorar ve son yarıçapın iki katını sunar.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in bir yüzey nesnesine (surface) dönüştürdüğü kürenin [`EXPLODE`](/docs/commands/explode) ile patlatılması: MellowCAD'de yüzey nesnesi olmadığı için küreyi patlatamadığını söyler. Sıcak tutamaçtan Move, Rotate, Scale ve Mirror ile kendine ait 3D komutları (3DSCALE): `3DMOVE` ve `3DROTATE` onu taşır ve döndürür. AutoCAD'in `DISPSILH` ile çizdiği siluet. [`VSCURRENT`](/docs/commands/vscurrent) komutunda 2D tel çerçeve, Gizli ve Kavramsal dışında eksik olan görsel stiller.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#sphere--es-esfera--pt-br-esfera--fr-sphere--it-sfera--de-kugel--ru-шар--pl-sfera--cs-koule--hu-gömb)
+
+## Sorular [#questions]
+
+### AutoCAD'de küre nasıl çizilir?
+
+SPHERE'i çalıştırın, merkezi, sonra yarıçapı verin: `0,0,0` ve `25` oturumdaki küreyi çizer. Yuvarlak görmek için görünümü ViewCube'un bir köşesiyle ya da `-VIEW` ve `SEIso` ile döndürün.
+
+### Küre neden çizgili bir çember gibi görünüyor?
+
+2D tel çerçeve ve Gizli, küreyi meridyenleri ve paralelleriyle çizer; planda bunlar bir çember ve içinden geçen çizgilerdir. [`VSCURRENT`](/docs/commands/vscurrent) ile `Conceptual` onu gölgelendirir; `ISOLINES` kaç çizgi göstereceğini belirler.
+
+### Yarım küre nasıl yapılır?
+
+Küreyi çizin, sonra [`SLICE`](/docs/commands/slice) ile merkezinden kesin: düzlem üzerinde üç nokta ya da `XY` ve merkez, ardından saklanacak taraf.
+
+### Küre çapıyla nasıl çizilir?
+
+Yarıçapta `Diameter` seçeneğini seçin ve çapı yazın. `2P` ile bir çapın iki ucu da küreyi yerleştirir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD TORUS komutu](/docs/commands/torus)
+- [AutoCAD CYLINDER komutu](/docs/commands/cylinder)
+- [AutoCAD SLICE komutu](/docs/commands/slice)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)

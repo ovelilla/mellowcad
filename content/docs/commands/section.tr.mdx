@@ -1,0 +1,84 @@
+---
+title: "AutoCAD SECTION komutu"
+metaTitle: "AutoCAD SECTION komutu (SEC): 3D katı kesiti"
+description: "AutoCAD SECTION (SEC) bir düzlemin 3D katıları kestiği yerde nasıl bölge oluşturur: 3points, Object, Zaxis, View, XY, YZ, ZX. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3D katının kesiti nasıl alınır?","answer":"SECTION komutunu çalıştırın, katıyı seçip Enter tuşuna basın, ardından düzlemi verin: ZX ve ortadan geçen bir nokta katıyı önden arkaya keser, XY ve belirli bir yükseklikteki bir nokta onu yatay keser. Bölge katının içinde kalır: görmek için MOVE ile dışarı taşıyın."},{"question":"SECTION ile SLICE arasındaki fark nedir?","answer":"SLICE katıyı ikiye keser ve bir parçasını ya da ikisini birden korur. SECTION katıyı bütün bırakır ve düzlemin onu kestiği yerde bir bölge çizer."},{"question":"AutoCAD'de SECTION kısayolu nedir?","answer":"SEC, ardından Enter ya da Space tuşu."},{"question":"SECTION neden düzlemin katıyı kesmediğini söylüyor?","answer":"Düzlem katıyı ıskalıyordur: düzlemi nasıl verdiğinizi kontrol edin. XY, YZ ve ZX UCS'nin düzlemleridir; bu yüzden yanlış yükseklikte ya da yanlış taraftaki bir nokta düzlemi katının dışına koyar."}]
+---
+
+SECTION (kesit) 3D katıların kesitini çıkarır: bir düzlemin her katıyı kestiği yerde bir bölge oluşturur, katılar ise olduğu gibi kalır. Enter tuşuna basılana kadar katıları sorar: AutoCAD 2027'de olduğu gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur, katı olmayan nesneler atlanır, hiç katı içermeyen bir küme için `No Solids, Surfaces or Meshes selected.` der. Ardından düzlemi sorar: varsayılan olarak düzlem üzerinde üç nokta verirsiniz; seçenekler, [`SLICE`](/docs/commands/slice) komutunda olduğu gibi, düzlemi başka yollarla verir.
+
+Düzlemin kestiği her katı, düzlem üzerinde yer alan kendi bölgesini alır: içinden delik geçen bir blok, deliğin boşluğuyla birlikte dış hattı verir; ekseni boyunca kesilen bir silindir bir dikdörtgen verir. Bir katının yüzeylerinden biri üzerindeki düzlem o yüzeyi verir. Düzlemin ıskaladığı bir katı için `Sectioning plane does not intersect the selected solid.` der. Bölgeler katının değil, geçerli katmanın ve geçerli özelliklerin değerlerini alır; [`MOVE`](/docs/commands/move) görmek için birini dışarı taşır, [`AREA`](/docs/commands/area) ve [`MASSPROP`](/docs/commands/massprop) onu ölçer, [`EXTRUDE`](/docs/commands/extrude) onu bir katıya dönüştürür. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'de 3D yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `SECTION`
+- **Kısayollar:** `SEC`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SEC` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="section" caption="İçinden delik geçen bir blok, deliğin merkezinden geçen ZX düzlemiyle kesilmiş: SECTION kesit profilini oluşturur; öne taşınan profil, aralarında deliğin boşluğu olan iki dikdörtgendir." />
+
+## Seçenekler [#options]
+
+### `Object` (`O`) [#object]
+
+Seçtiğiniz bir nesnenin düzlemini alır: çember, elips, yay, 2D spline ya da 2D polyline.
+
+### `Zaxis` (`Z`) [#zaxis]
+
+Düzlem üzerinde bir nokta, ardından düzlemin Z ekseni, yani ona dik çizgi üzerinde bir nokta sorar.
+
+### `View` (`V`) [#view]
+
+Verdiğiniz bir noktadan geçen, ekrana paralel düzlem.
+
+### `XY` [#xy]
+
+Verdiğiniz bir noktadan geçen UCS'nin XY düzlemi: belirli bir yükseklikteki nokta orada yatay bir kesit oluşturur. Enter UCS'nin orijinini alır.
+
+### `YZ` [#yz]
+
+Verdiğiniz bir noktadan geçen UCS'nin YZ düzlemi; Enter UCS'nin orijinini alır.
+
+### `ZX` [#zx]
+
+Verdiğiniz bir noktadan geçen UCS'nin ZX düzlemi; Enter UCS'nin orijinini alır. Örnek oturumdaki kesit, deliğin merkezinden geçen bu düzlemdir.
+
+### `3points` (`3`) [#3points]
+
+Düzlem üzerinde üç nokta; düzlem böylece herhangi bir yöne eğilebilir. İlk istemin varsayılanıdır; bu yüzden orada verilen bir nokta üç noktanın ilkidir.
+
+## Henüz yapmadıkları [#missing]
+
+MellowCAD'de olmayan yüzey nesneleri (surface) ve mesh'ler desteklenmez. AutoCAD'in kabul ettiği düzlemsel bir 3D polyline, düzlem nesnesi olarak kullanılamaz. [`SLICE`](/docs/commands/slice) komutunun henüz hesaplayamadığı, bir Boolean işleminin başarısız olduğunu bildiren kesimler burada da yapılamaz. AutoCAD şeridinin SECTION yerine sunduğu SECTIONPLANE ve canlı kesit (live sectioning) yoktur: burada SECTION yazılarak çalıştırılır.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#section--sec--es-seccion--sc--pt-br-corte--secao--fr-coupe--cou--it-sezione--sez--de-querschnitt--qu--ru-сечение--сеч--pl-przekrój--pkr--cs-průřez--pru--hu-kmetszet--km)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3D katının kesiti nasıl alınır?
+
+SECTION komutunu çalıştırın, katıyı seçip Enter tuşuna basın, ardından düzlemi verin: `ZX` ve ortadan geçen bir nokta katıyı önden arkaya keser, `XY` ve belirli bir yükseklikteki bir nokta onu yatay keser. Bölge katının içinde kalır: görmek için [`MOVE`](/docs/commands/move) ile dışarı taşıyın.
+
+### SECTION ile SLICE arasındaki fark nedir?
+
+[`SLICE`](/docs/commands/slice) katıyı ikiye keser ve bir parçasını ya da ikisini birden korur. SECTION katıyı bütün bırakır ve düzlemin onu kestiği yerde bir bölge çizer.
+
+### AutoCAD'de SECTION kısayolu nedir?
+
+`SEC`, ardından Enter ya da Space tuşu.
+
+### SECTION neden düzlemin katıyı kesmediğini söylüyor?
+
+Düzlem katıyı ıskalıyordur: düzlemi nasıl verdiğinizi kontrol edin. `XY`, `YZ` ve `ZX` UCS'nin düzlemleridir; bu yüzden yanlış yükseklikte ya da yanlış taraftaki bir nokta düzlemi katının dışına koyar.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD SLICE komutu](/docs/commands/slice)
+- [AutoCAD REGION komutu](/docs/commands/region)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)
+- [AutoCAD MASSPROP komutu](/docs/commands/massprop)

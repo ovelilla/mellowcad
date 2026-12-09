@@ -1,0 +1,83 @@
+---
+title: "AutoCAD VIEW komutu"
+metaTitle: "AutoCAD VIEW komutu: izometrik ve üst görünüm"
+description: "AutoCAD VIEW komutu (V, -VIEW) altı ortografik ve dört izometrik görünüme nasıl geçer, her ortografik görünüm hangi UCS'yi ayarlar. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de izometrik görünüm nasıl alınır?","answer":"-VIEW yazın, sonra güneybatı izometrik için SWIso; SEIso, NEIso ve NWIso diğer üç köşeyi verir. Ya da sol üstteki görünüm denetiminde Güneybatı izometrik'i seçin ya da ViewCube'un bir üst köşesine tıklayın. VSCURRENT ile Hidden arkadaki kenarları gizler."},{"question":"Üst görünüm komutu nedir?","answer":"-VIEW, ardından Top; bu UCS'yi de dünya eksenlerine ayarlar. PLAN ise geçerli UCS'ye yukarıdan bakar ve onu olduğu gibi bırakır."},{"question":"Ön görünümden sonra UCS neden değişti?","answer":"Ortografik bir görünüm, çizdiğiniz şey ekranda dursun diye UCS'yi size doğru çevirir. UCS ve Enter World'e döner; U görünümü ve UCS'sini birlikte geri alır."},{"question":"İzometrik görünüm ile izometrik çizim aynı şey mi?","answer":"Hayır. İzometrik görünüm bir 3D modele bir köşeden bakar. İzometrik çizim ise 2D'dir; SNAP'in, MellowCAD'de henüz olmayan izometrik stiliyle izometrik düzlemler üzerinde çizilir."},{"question":"View Manager nerede?","answer":"VIEW, komut satırında -VIEW komutunu çalıştırır: View Manager yoktur ve adlı görünümler (Save, Restore) burada henüz yok."}]
+---
+
+VIEW görünümü AutoCAD'in on hazır görünümünden birine çevirir: modelin bir yüzüne doğrudan bakan altı ortografik görünüm ve bir köşeden aşağı bakan dört izometrik görünüm. Çizimdeki hiçbir şey kıpırdamaz. VIEW, komut satırı biçimi olan `-VIEW` komutunu çalıştırır: ilk istemi `Orthographic` seçeneğini listeler, o da ardından yüzü sorar; AutoCAD'in menülerinin yanıtladığı gibi bir görünümün adını da doğrudan kabul eder: `-VIEW`, ardından `SWIso`. Her görünüm çizimin tamamını çerçeveler ve `Regenerating model.` der.
+
+Çizim alanının sol üstündeki görünüm denetimi aynı on görünümü listeler ve `-VIEW` komutunu çalıştırır; ViewCube'un yüzleri ve köşeleri de UCS'yi olduğu gibi bırakarak onlara çevirir. Her VIEW tek bir geri alma adımıdır, bu yüzden `U` görünümü, ayarladığı UCS ile birlikte geri alır. Başka bir komutun içinde kesme işaretiyle yazıldığında `** Requires a regen, cannot be transparent.` ile reddeder. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `VIEW`
+- **Kısayollar:** `V`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `V` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="view" caption="Planda çizilmiş basamaklı bir blok: -VIEW ve SW Isometric ile güneybatıdan ve yukarıdan, Gizli görsel stilde görünür." />
+
+## Seçenekler [#options]
+
+### `Orthographic` (`O`) [#orthographic]
+
+Bakılacak yüzü sorar, varsayılan `Top`; bu yüzden orada Enter planı verir: `Top`, `Bottom`, `Front`, `BAck`, `Left` ya da `RIght`. Her biri diktir: Top X'i sağa, Y'yi yukarı; Front X'i sağa, Z'yi yukarı gösterir; alttan görülen Bottom ise X'i sola. İlk istemde yazıldığında her yüz seçenek olmadan da çalışır.
+
+Her biri, [`UCS`](/docs/commands/ucs) komutunun ortografik seçeneğinin yaptığı gibi, UCS'yi de önceki UCS ne olursa olsun dünya eksenlerinden, orijini `0,0,0`'da olacak şekilde size doğru çevirir: Front'tan sonra XY düzlemi ön yüzdür, böylece çizdiğiniz şey ekranda düz durur ve UCS'nin adı `*FRONT*` olur. Top'tan sonra dünya eksenlerine sahiptir ve adı `*TOP*` olur.
+
+### `SWIso` (`SWI`) [#swiso]
+
+Güneybatı izometrik: önde ve solda kalan köşeden aşağı bakar; ön yüzü, sol yanı ve üstü görür. UCS olduğu gibi kalır. Oturumdaki görünüm budur.
+
+### `SEIso` (`SEI`) [#seiso]
+
+Güneydoğu izometrik: önde ve sağda kalan köşeden aşağı bakar; ön yüzü, sağ yanı ve üstü görür. UCS olduğu gibi kalır.
+
+### `NEIso` (`NEI`) [#neiso]
+
+Kuzeydoğu izometrik: arkada ve sağda kalan köşeden aşağı bakar; arka yüzü, sağ yanı ve üstü görür. UCS olduğu gibi kalır.
+
+### `NWIso` (`NWI`) [#nwiso]
+
+Kuzeybatı izometrik: arkada ve solda kalan köşeden aşağı bakar; arka yüzü, sol yanı ve üstü görür. UCS olduğu gibi kalır.
+
+## Henüz yapmadıkları [#missing]
+
+Adlı görünümler: ilk istemin listelediği tek seçenek `Orthographic` seçeneğidir; AutoCAD'inki `?`, Delete, Restore, Save, sEttings ve Window seçeneklerini de listeler; orada yazılan bir ad reddedilir. AutoCAD'de VIEW'un açtığı View Manager. Hiçbir şey çizilmemişken görünüm yakınlaştırmayı korur; AutoCAD ise çizim sınırlarını çerçeveler. Değişken olarak UCSORTHO ve UCSBASE: ortografik bir görünüm UCS'yi her zaman dünya eksenlerinden hizalar. Hizalanan UCS'nin [`UCS`](/docs/commands/ucs) komutunun `Previous` listesinde yer alması.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
+
+## Sorular [#questions]
+
+### AutoCAD'de izometrik görünüm nasıl alınır?
+
+`-VIEW` yazın, sonra güneybatı izometrik için `SWIso`; `SEIso`, `NEIso` ve `NWIso` diğer üç köşeyi verir. Ya da sol üstteki görünüm denetiminde Güneybatı izometrik'i seçin ya da ViewCube'un bir üst köşesine tıklayın. [`VSCURRENT`](/docs/commands/vscurrent) ile `Hidden` arkadaki kenarları gizler.
+
+### Üst görünüm komutu nedir?
+
+`-VIEW`, ardından `Top`; bu UCS'yi de dünya eksenlerine ayarlar. [`PLAN`](/docs/commands/plan) ise geçerli UCS'ye yukarıdan bakar ve onu olduğu gibi bırakır.
+
+### Ön görünümden sonra UCS neden değişti?
+
+Ortografik bir görünüm, çizdiğiniz şey ekranda dursun diye UCS'yi size doğru çevirir. [`UCS`](/docs/commands/ucs) ve Enter World'e döner; `U` görünümü ve UCS'sini birlikte geri alır.
+
+### İzometrik görünüm ile izometrik çizim aynı şey mi?
+
+Hayır. İzometrik görünüm bir 3D modele bir köşeden bakar. İzometrik çizim ise 2D'dir; SNAP'in, MellowCAD'de henüz olmayan izometrik stiliyle izometrik düzlemler üzerinde çizilir.
+
+### View Manager nerede?
+
+VIEW, komut satırında `-VIEW` komutunu çalıştırır: View Manager yoktur ve adlı görünümler (Save, Restore) burada henüz yok.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PLAN komutu](/docs/commands/plan)
+- [AutoCAD 3DORBIT komutu](/docs/commands/3dorbit)
+- [AutoCAD UCS komutu](/docs/commands/ucs)
+- [AutoCAD VSCURRENT komutu](/docs/commands/vscurrent)
+- [AutoCAD ZOOM komutu](/docs/commands/zoom)

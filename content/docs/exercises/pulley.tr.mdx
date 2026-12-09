@@ -1,0 +1,48 @@
+---
+title: "AutoCAD 3D çizim örneği: kasnak"
+metaTitle: "AutoCAD 3D çizim örneği: REVOLVE ile kasnak"
+description: "AutoCAD 3D'de kasnak modeli: kapalı polyline olarak yarım kesiti, Y ekseni etrafında döndürülerek katıya dönüşür, adım adım. 3D'yi online ücretsiz deneyin."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu kasnağı, yarım kesitini ekseni etrafında döndürerek milimetre olarak modelleyin: 20 çapında bir mil deliği, 30 uzunluğunda ve 40 çapında bir göbek, 10 kalınlığında bir gövde ve göbeğe ortalanmış, 90'dan 110'a kadar çapta, 24 genişliğinde bir çevre (jant). Kesit, Y ekseni boyunca yukarı uzanan eksene olan mesafeler olarak çizilir; bu yüzden her çap yarısı olarak çizilir.
+
+- **Alıştırma:** Orta · Makine · 3D katı
+- **Komutlar:** [`PLINE`](/docs/commands/pline), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`REVOLVE`](/docs/commands/revolve), [`ZOOM`](/docs/commands/zoom)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=pulley); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/pulley" caption="Ekseninin yanında kasnağın yarım kesiti; eksene olan mesafeleri ölçülendirilmiş." />
+
+<Session name="exercises/pulley/model" caption="Katı olarak kasnak, güneydoğudan, Kavramsal görsel stilde." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Yarım kesiti çizin [#profile]
+
+“Kalın çizgi” katmanında, `10,0` noktasından tek bir kapalı [`PLINE`](/docs/commands/pline), ondan sonraki her nokta bir öncekinden bir adım olarak: `10,0`, `0,10`, `25,0`, `0,-7`, `10,0`, `0,24`, `-10,0`, `0,-7`, `-25,0`, `0,10` ve `-10,0`, ardından `Close`.
+
+<Session name="exercises/pulley/profile" caption="1. Yarım kesiti çizin" />
+
+### 2. Görünümü çevirin [#view]
+
+`-VIEW` ve `SEIso` modele güneydoğudan ve yukarıdan bakar; [`VSCURRENT`](/docs/commands/vscurrent) ve `Conceptual` yüzeyleri gölgelendirir, bu da tornalanmış bir parçayı en iyi gösterir.
+
+<Session name="exercises/pulley/view" caption="2. Görünümü çevirin" />
+
+### 3. Döndürün [#revolve]
+
+[`REVOLVE`](/docs/commands/revolve): kesiti seçin ve Enter tuşuna basın, ardından `Y`: Y ekseni kasnağın eksenidir. Enter tuşu varsayılan açıyı, tam bir turu kabul eder. [`ZOOM`](/docs/commands/zoom) `Extents` onu çerçeveler, 0.8x ölçeği de çevresinde boşluk bırakır.
+
+<Session name="exercises/pulley/revolve" caption="3. Döndürün" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu](/docs/exercises/link): İleri · Makine · 2D
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block): İleri · Makine · 3D katı
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket): Başlangıç · Makine · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

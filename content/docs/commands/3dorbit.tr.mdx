@@ -1,0 +1,54 @@
+---
+title: "AutoCAD 3DORBIT komutu"
+metaTitle: "AutoCAD 3DORBIT komutu (3DO): 3D yörünge"
+description: "AutoCAD'de 3D yörünge (3DORBIT, 3DO, ORBIT) sürükledikçe görünümü döndürür: nasıl çıkılır, Shift ve tekerlekle yörünge, plana dönüş. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3D yörünge kısayolu nedir?","answer":"3DO ya da ORBIT, ardından Enter veya Space. Hiçbir şey yazmadan da Shift tuşunu ve tekerlek düğmesini basılı tutup sürükleyin."},{"question":"Fareyle yörünge nasıl yapılır?","answer":"Shift tuşunu basılı tutun, tekerlek düğmesine basın ve sürükleyin: modeli çevirmek için yana, daha yukarıdan ya da aşağıdan bakmak için yukarı ve aşağı. Bıraktığınızda bulunduğunuz komuta geri dönersiniz."},{"question":"3D yörüngeden nasıl çıkılır?","answer":"Enter ya da Esc tuşuna basın. Görünüm bıraktığınız yerde kalır."},{"question":"Yörüngeden sonra plan görünümüne nasıl dönülür?","answer":"PLAN komutunu çalıştırıp Enter tuşuna basın, ya da -VIEW ve Top, ya da ViewCube'un üst yüzüne tıklayın. ZOOM Previous her seferinde bir sürükleme geri gider."}]
+---
+
+3DORBIT, siz sürükledikçe görünümü çizimin çevresinde döndürür; çizimde hiçbir şey yer değiştirmez ya da değişmez. Yana sürüklemek kamerayı dünyanın Z ekseni çevresinde döndürür, yukarı ve aşağı sürüklemek onu yükseltir ya da alçaltır; dönüş, ekranın ortasının altında kalan çizim ortasının çevresinde ve paralel izdüşümde olur. Komut, nasıl çıkılacağını söyleyerek başlar: çalıştığı sürece yalnızca yörünge yapılabilir, Enter ya da Esc de sürüklenmiş olsun olmasın onu bitirir.
+
+Shift tuşunu ve tekerlek düğmesini basılı tutmak, başka bir komutun içinde bile her yerden yörünge yapar; gezinme çubuğundaki Yörünge düğmesi de komutu çalıştırır. Kesme işaretiyle `'3DORBIT` yazıldığında başka bir komutun içinde çalışır, o komut da ardından devam eder. Her sürükleme, [`ZOOM`](/docs/commands/zoom) komutunun `Previous` seçeneği için bir adımdır; komutun bütün çalışması da tek bir geri alma adımıdır, böylece `U` görünümü geri getirir. Katıları tel olarak değil katı olarak görmek için [`VSCURRENT`](/docs/commands/vscurrent) kullanın; MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `3DORBIT`
+- **Kısayollar:** `3DO`, `ORBIT`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `3DO` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="3dorbit" caption="Önce planda görülen bir kutu: 3DORBIT, yana ve aşağı bir sürükleme, ardından Enter; kutu artık ön köşesinin üstünden görülür." />
+
+## Henüz yapmadıkları [#missing]
+
+İzdüşümleri, görsel stilleri ve diğer gezinme modlarıyla sağ tık menüsü. Yalnızca seçili nesnelerin çevresinde yörünge. Perspektif. 3DFORBIT, 3DCORBIT ve AutoCAD'in diğer 3D gezinme araçları.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#3dorbit--3do--orbit--es-3dorbita--3do--orbit--pt-br-orbita3d--o3d--fr-orbite3d--3o--it-3dorbita--3do--orbit--de-3dorbit--ru-3dорбита--3о--орбита--3-орбита--pl-3dorbita--3do--or--cs-3dorbit--3do--orbit--hu-3dkeringés--3dk--3do--kering)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3D yörünge kısayolu nedir?
+
+`3DO` ya da `ORBIT`, ardından Enter veya Space. Hiçbir şey yazmadan da Shift tuşunu ve tekerlek düğmesini basılı tutup sürükleyin.
+
+### Fareyle yörünge nasıl yapılır?
+
+Shift tuşunu basılı tutun, tekerlek düğmesine basın ve sürükleyin: modeli çevirmek için yana, daha yukarıdan ya da aşağıdan bakmak için yukarı ve aşağı. Bıraktığınızda bulunduğunuz komuta geri dönersiniz.
+
+### 3D yörüngeden nasıl çıkılır?
+
+Enter ya da Esc tuşuna basın. Görünüm bıraktığınız yerde kalır.
+
+### Yörüngeden sonra plan görünümüne nasıl dönülür?
+
+[`PLAN`](/docs/commands/plan) komutunu çalıştırıp Enter tuşuna basın, ya da `-VIEW` ve `Top`, ya da ViewCube'un üst yüzüne tıklayın. [`ZOOM`](/docs/commands/zoom) `Previous` her seferinde bir sürükleme geri gider.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD VSCURRENT komutu](/docs/commands/vscurrent)
+- [AutoCAD VIEW komutu](/docs/commands/view)
+- [AutoCAD PLAN komutu](/docs/commands/plan)
+- [AutoCAD ZOOM komutu](/docs/commands/zoom)

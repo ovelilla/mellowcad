@@ -1,0 +1,85 @@
+---
+title: "AutoCAD ARRAYRECT komutu"
+metaTitle: "AutoCAD ARRAYRECT komutu: dikdörtgen çoğaltma"
+description: "AutoCAD ARRAYRECT komutu nasıl kullanılır, istem istem: sütunlar, satırlar ve düzeyler, aralıkları, ilişkisel olup olmadığı. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de dikdörtgen çoğaltma nasıl başlatılır?","answer":"Kısayolu olmayan ARRAYRECT yazın, ya da ARRAY için AR yazıp sorusunda Enter tuşuna basın, çünkü varsayılanı dikdörtgendir. Nesneleri seçip Enter tuşuna basın: çoğaltma hemen çizilir, düzenlenmeye hazırdır."},{"question":"Satırlar ve sütunlar arasındaki mesafe nasıl ayarlanır?","answer":"Spacing seçin ve önce sütunlar, sonra satırlar arasındaki mesafeyi yazın; negatif bir değer sola ya da aşağıya gider. Unit ile iki köşe ikisini birden verir. Ya da ikinci sütundaki ve satırdaki okları sürükleyin."},{"question":"Kopyalar ayrı nesneler olarak nasıl elde edilir?","answer":"Enter tuşuna basmadan önce ASsociative seçin ve No yanıtını verin: her kopya kendi başına bir nesne olur. İlişkisel bir çoğaltma da sonradan EXPLODE ile öğelerine ayrılabilir."},{"question":"AutoCAD'de 3D çoğaltma nasıl yapılır?","answer":"Levels seçin: satırlar ve sütunlar UCS'nin Z ekseni boyunca yukarı doğru, söylediğiniz sayıda düzey halinde, verdiğiniz mesafe aralıklarla kopyalanır. Rows da her satırı bir öncekinin üzerine kaldıran bir yükselti sorar."}]
+---
+
+ARRAYRECT bir seçimi sütunlar ve satırlar halinde, isterseniz düzeyler halinde de, tek bir çoğaltma nesnesi olarak kopyalar. Nesneleri sorar, türü ve çoğaltmanın ilişkisel olup olmadığını söyler ve onu hemen gösterir: UCS'nin X ekseni boyunca 4 sütun, Y ekseni boyunca 3 satır, seçimin boyutunun bir buçuk katı aralıklarla. Ardından, AutoCAD'de olduğu gibi, tek bir istem Enter onu oluşturana kadar çoğaltmayı seçenekleri ya da önizlemenin tutamaçlarıyla canlı olarak düzenler: bir adedi ya da aralığı ayarlamak için oklarından birine tıklayın, sonra gitmesi gereken yere tıklayın ya da bir sayı yazın. Orada Esc tuşu da çoğaltmayı oluşturur. Seçilen nesneler ilk öğe olur.
+
+- **Komut:** `ARRAYRECT`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ARRAYRECT` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="arrayrect" caption="Bir kare ve içindeki çember 5 sütun ve 3 satırda, 16 ve 14 aralıkla: önce adet, sonra aralık verilir." />
+
+## Seçenekler [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+Varsayılan olan `Yes`, tek bir çoğaltma nesnesi oluşturur: tutamaçları ve Özellikler paleti onu sonradan değiştirir, [`EXPLODE`](/docs/commands/explode) da onu öğelerine ayırır. `No` seçilen nesnelerin yanında ayrı kopyalar oluşturur. Yanıt oturum boyunca saklanır, ARRAYPOLAR ve ARRAYPATH için de.
+
+### `COUnt` (`COU`) [#count]
+
+Önce sütun, sonra satır sayısı; her biri 1 ile 32767 arası.
+
+### `Spacing` (`S`) [#spacing]
+
+Önce sütunlar, sonra satırlar arasındaki mesafe; negatif değer sola ya da aşağıya doğrudur. Ya da `Unit`: kenarları bu iki mesafe olan bir dikdörtgenin iki köşesi.
+
+### `COLumns` (`COL`) [#columns]
+
+Sütun sayısı ve aralarındaki mesafe.
+
+### `Rows` (`R`) [#rows]
+
+Satır sayısı, aralarındaki mesafe ve her satırın bir öncekine göre yükseldiği yükselti.
+
+### `Levels` (`L`) [#levels]
+
+UCS'nin Z ekseni boyunca üst üste dizilen kopyalar: düzey sayısı, ardından aralarındaki mesafe ya da `Total` ile ilk düzeyden sonuncuya olan mesafe.
+
+### `eXit` (`X`) [#exit]
+
+Enter gibi, çoğaltmayı oluşturur ve komutu bitirir.
+
+## Henüz yapmadıkları [#missing]
+
+Base point; sütunlar ve satırlar arasındaki mesafelerde Total (Levels'ta vardır); bir değeri çizimin parametrelerine bağlayan Expression. Bir çoğaltmanın kaynağını düzenleyen ya da öğelerini değiştiren ARRAYEDIT ve ARRAYCLOSE. Bu yüzden seçili bir çoğaltmanın açtığı Çoğaltma sekmesinde Base Point, Options ve Close Array yoktur. Çoğaltmanın tutamaç menüleri (Column Count, Total Column Spacing, Axis Angle…) ve aralarında Ctrl ile dolaşma; bu yüzden toplam aralık ya da eksen açısı bir tutamaçtan ayarlanamaz, bir tutamaç komut satırına satırlarını da yazmaz. Paletteki Temel X ve Temel Y yeniden yazılamaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arrayrect--es-matrizrectang--pt-br-matrizretang--fr-reseaurect--it-serierettang--de-reiherechteck--ru-массивпрямоуг--pl-szykprost--cs-obdpole--hu-kiosztnégysz)
+
+## Sorular [#questions]
+
+### AutoCAD'de dikdörtgen çoğaltma nasıl başlatılır?
+
+Kısayolu olmayan `ARRAYRECT` yazın, ya da [`ARRAY`](/docs/commands/array) için `AR` yazıp sorusunda Enter tuşuna basın, çünkü varsayılanı dikdörtgendir. Nesneleri seçip Enter tuşuna basın: çoğaltma hemen çizilir, düzenlenmeye hazırdır.
+
+### Satırlar ve sütunlar arasındaki mesafe nasıl ayarlanır?
+
+`Spacing` seçin ve önce sütunlar, sonra satırlar arasındaki mesafeyi yazın; negatif bir değer sola ya da aşağıya gider. `Unit` ile iki köşe ikisini birden verir. Ya da ikinci sütundaki ve satırdaki okları sürükleyin.
+
+### Kopyalar ayrı nesneler olarak nasıl elde edilir?
+
+Enter tuşuna basmadan önce `ASsociative` seçin ve `No` yanıtını verin: her kopya kendi başına bir nesne olur. İlişkisel bir çoğaltma da sonradan [`EXPLODE`](/docs/commands/explode) ile öğelerine ayrılabilir.
+
+### AutoCAD'de 3D çoğaltma nasıl yapılır?
+
+`Levels` seçin: satırlar ve sütunlar UCS'nin Z ekseni boyunca yukarı doğru, söylediğiniz sayıda düzey halinde, verdiğiniz mesafe aralıklarla kopyalanır. `Rows` da her satırı bir öncekinin üzerine kaldıran bir yükselti sorar.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ARRAY komutu](/docs/commands/array)
+- [AutoCAD ARRAYPOLAR komutu](/docs/commands/arraypolar)
+- [AutoCAD ARRAYPATH komutu](/docs/commands/arraypath)
+- [AutoCAD COPY komutu](/docs/commands/copy)

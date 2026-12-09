@@ -1,0 +1,58 @@
+---
+title: "AutoCAD 2D çizim örneği: flanş"
+metaTitle: "AutoCAD çizim örneği: kama yuvalı flanş"
+description: "AutoCAD'de flanş çizimi: kama yuvası budanmış merkez deliği, kutupsal çoğaltmayla sekiz delik, eksen çizgileri ve çaplar, adım adım. Online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu flanşı milimetre olarak çizin: 140 çapında; 60 çapında bir merkez deliği ve bu delikte, üst kenarı merkezden 36 uzakta, 16 genişliğinde bir kama yuvası; 110 çapında bir bölüm çemberi üzerinde 14 çapında sekiz delik ve eksen çizgileri. Kama yuvası, merkez deliğine budanarak açılan bir dikdörtgendir; delikler ise tek bir çember ve bir kutupsal çoğaltmadır.
+
+- **Alıştırma:** Orta · Makine · 2D
+- **Komutlar:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`TRIM`](/docs/commands/trim), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`LINE`](/docs/commands/line), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=flange); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/flange" caption="140 çapında flanş; kama yuvası, sekiz deliği ve çap ölçüleriyle." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Çemberleri çizin [#circles]
+
+“Kalın çizgi” katmanında, `0,0` noktasında, her biri `Diameter` seçeneğiyle iki çember: `140` ve `60`.
+
+<Session name="exercises/flange/circles" caption="1. Çemberleri çizin" />
+
+### 2. Kama yuvasını açın [#keyway]
+
+[`RECTANG`](/docs/commands/rectang) ile `-8,20` noktasından, oradan `16,16` ötesine: dikdörtgen merkez deliğini keser. [`TRIM`](/docs/commands/trim), bir nesneyi diğerlerinin onu kestiği yerden budar: merkez deliğinin yayını dikdörtgenin kenarları arasından, ardından dikdörtgenin alt kenarını merkez deliğinin içinden seçin. Geriye kama yuvası, yani iki yan kenarı ve üst kenarı kalır.
+
+<Session name="exercises/flange/keyway" caption="2. Kama yuvasını açın" />
+
+### 3. Delikleri çoğaltın [#holes]
+
+Bölüm çemberi üzerinde bir delik: `55<22.5` noktasında, yani orijinden 22.5°'de 55 uzakta, `Diameter` değeri `14` olan bir çember. [`ARRAYPOLAR`](/docs/commands/arraypolar): çemberi seçin, Enter tuşuna basın ve merkezi verin, `0,0`; `ASsociative` ve `No` bir ölçünün seçebileceği sekiz ayrı çember bırakır, `Items`, `8`, ise onları tam çemberin çevresine dağıtır. Ardından “Eksen çizgisi” katmanında, `0,0` noktasında, çapı `110` olan bölüm çemberi.
+
+<Session name="exercises/flange/holes" caption="3. Delikleri çoğaltın" />
+
+### 4. Eksen çizgilerini çizin [#centreLines]
+
+Yine “Eksen çizgisi” katmanında, [`LINE`](/docs/commands/line) ile merkezden geçen, 156 uzunluğunda iki çizgi: `-78,0` noktasından `156,0` yatay; `0,-78` noktasından `0,156` yukarı.
+
+<Session name="exercises/flange/centreLines" caption="4. Eksen çizgilerini çizin" />
+
+### 5. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında merkez deliğine, bir deliğe, bölüm çemberine ve dış çembere [`DIMDIAMETER`](/docs/commands/dimdiameter), her birini henüz hiçbir ölçünün kesmediği bir yerinden seçerek; ardından kama yuvasının üst kenarı boyunca [`DIMLINEAR`](/docs/commands/dimlinear): 16.
+
+<Session name="exercises/flange/dimensions" caption="5. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table): Orta · Mimarlık · 2D
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land): Orta · İnşaat · 2D
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft): Orta · Makine · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

@@ -1,0 +1,62 @@
+---
+title: "AutoCAD BREAK komutu"
+metaTitle: "AutoCAD BREAK komutu (BR): kırma"
+description: "AutoCAD BREAK (BR) nasıl kullanılır, istem istem: seçim noktası ilk noktadır, sonra ikincisi ya da First point; bir noktada kırma. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de BREAK kısayolu nedir?","answer":"BR, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _BREAK de."},{"question":"Çizgi bir noktadan nasıl kırılır?","answer":"BREAKATPOINT komutunu çalıştırın, çizgiyi seçin ve noktayı verin: çizgi orada birleşen iki çizgi olur. BREAK'te aynısı için ikinci kırma noktasında @ yazın."},{"question":"Çizgi iki nokta arasından nasıl kırılır?","answer":"Çizgiyi seçin, First seçin, ardından birinci ve ikinci noktayı verin: aralarındaki parça silinir. Ya da çizgiyi ilk noktadan seçin ve yalnızca ikincisini verin."},{"question":"Blok ya da yazı neden kırılamıyor?","answer":"BREAK çizgileri, yayları, çemberleri, polyline'ları, elipsleri ve spline'ları kırar. Bir blok referansı “Can't break a block”, bir yazı, ölçü ya da tarama da “Object can't be broken” der; parçalarını kırmak için bloğu önce EXPLODE ile patlatın."},{"question":"BREAK çemberi hangi yönde keser?","answer":"AutoCAD'de olduğu gibi, ilk noktadan ikinciye saat yönünün tersine. Diğer parçayı korumak için noktaları ters sırayla verin."}]
+---
+
+BREAK (kır) bir nesneden bir boşluk çıkarır ya da onu ikiye ayırır. Nesneyi seçin: AutoCAD'de olduğu gibi, onu seçtiğiniz nokta ilk kırma noktasıdır; bu yüzden sonraki istem yalnızca ikincisini sorar ve ikisi arasındaki parça silinir. Bir çizgi, yay, açık polyline, elips yayı ya da spline noktalar arasındaki parçayı kaybeder ve iki nesne olur; bir çember ya da elips ilk noktadan ikinciye saat yönünün tersine giden parçayı, kapalı bir polyline ise köşelerinin sırasına göre aralarında kalan parçayı kaybeder: her biri tek bir açık nesne olur. Nesnenin dışındaki bir nokta nesnenin en yakın noktasında alınır, bir ucun ötesindeki nokta da o uca kadar keser. İkinci noktayı verirken BREAK'in koruyacağı parça nesnenin üzerinde gösterilir. Kırma, Geri al ile geri alınan tek bir adımdır.
+
+- **Komut:** `BREAK`
+- **Kısayollar:** `BR`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `BR` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="break" caption="First point ile verilen iki nokta arasından kırılan bir çizgi ve seçildiği yerden saat yönünün tersine ikinci bir noktaya kadar kırılan bir çember." />
+
+## Seçenekler [#options]
+
+### `First point` (`F`) [#first-point]
+
+İkinci kırma noktasında: nesneyi seçtiğiniz yer boşluğun başladığı yer değilse, ilk kırma noktasını yeniden, ardından ikincisini verin.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in kırdığı ama MellowCAD'in bulamadığı, UCS'ye paralel durmayan bir yay, çember ya da elips. [`MIRROR`](/docs/commands/mirror) ile ters çevrilmiş, AutoCAD'in ters yönde kırdığı tam bir elips.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#break--br--breakatpoint--es-parte--p--partirenpunto--pt-br-quebrar--qu--quebraremponto--fr-coupure--cu--coupureaupoint--it-spezza--sz--spezzaalpunto--de-bruch--br--anpunktbrech--ru-разорвать--ра--разорватьвточке--pl-przerwij--prz--przerwijwpunkcie--cs-přeruš--pr--přerušvbodě--hu-megtör--mg--megtöréspontban)
+
+## Sorular [#questions]
+
+### AutoCAD'de BREAK kısayolu nedir?
+
+`BR`, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde `_BREAK` de.
+
+### Çizgi bir noktadan nasıl kırılır?
+
+`BREAKATPOINT` komutunu çalıştırın, çizgiyi seçin ve noktayı verin: çizgi orada birleşen iki çizgi olur. BREAK'te aynısı için ikinci kırma noktasında `@` yazın.
+
+### Çizgi iki nokta arasından nasıl kırılır?
+
+Çizgiyi seçin, `First` seçin, ardından birinci ve ikinci noktayı verin: aralarındaki parça silinir. Ya da çizgiyi ilk noktadan seçin ve yalnızca ikincisini verin.
+
+### Blok ya da yazı neden kırılamıyor?
+
+BREAK çizgileri, yayları, çemberleri, polyline'ları, elipsleri ve spline'ları kırar. Bir blok referansı `Can't break a block`, bir yazı, ölçü ya da tarama da `Object can't be broken` der; parçalarını kırmak için bloğu önce [`EXPLODE`](/docs/commands/explode) ile patlatın.
+
+### BREAK çemberi hangi yönde keser?
+
+AutoCAD'de olduğu gibi, ilk noktadan ikinciye saat yönünün tersine. Diğer parçayı korumak için noktaları ters sırayla verin.
+
+## İlgili komutlar [#related]
+
+- [BREAKATPOINT](/docs/commands#breakatpoint): Noktada kır
+- [AutoCAD TRIM komutu](/docs/commands/trim)
+- [AutoCAD JOIN komutu](/docs/commands/join)
+- [AutoCAD ERASE komutu](/docs/commands/erase)

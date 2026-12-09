@@ -1,0 +1,92 @@
+---
+title: "AutoCAD SLICE komutu"
+metaTitle: "AutoCAD SLICE komutu (SL): 3D katıyı dilimleme"
+description: "AutoCAD SLICE (SL) nasıl kullanılır, istem istem: katılar, iki noktayla düzlem, 3points, bir nesne ya da UCS, sonra korunacak taraf. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de SLICE kısayolu nedir?","answer":"SL, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; _SLICE ise AutoCAD'in her dil sürümünde çalışır."},{"question":"AutoCAD 3D'de SLICE nasıl kullanılır?","answer":"Katıyı seçip Enter tuşuna basın. Kesimin geçeceği iki nokta seçin: düzlem bu noktalardan geçerek dik durur. Ardından korunacak taraf üzerinde bir nokta seçin ya da iki yarıyı da korumak için Enter tuşuna basıp birini MOVE ile uzaklaştırın. Açılı bir kesim için 3points seçin ve düzlem üzerinde üç nokta verin."},{"question":"SLICE çizgileri ya da 2D nesneleri kesebilir mi?","answer":"Hayır: SLICE 3D katıları keser; çizgileri, bölgeleri ve blokları atlar, yalnızca bunlardan oluşan bir küme komutu bitirir. 2D nesneleri kesmek için TRIM ya da BREAK kullanın. AutoCAD'de SLICE, MellowCAD'de henüz olmayan yüzey nesnelerini ve mesh'leri de keser."},{"question":"SLICE neden kesme düzleminin katıyı kesmediğini söylüyor?","answer":"Çünkü düzlem katıyı ıskalıyor ya da ona yalnızca bir yüzeyde, bir kenar boyunca veya bir köşede değiyordur: o katı bütün kalır. Düzlemin nasıl verildiğini kontrol edin. İki noktayla verilen düzlem dik durur; bu yüzden bir katının üst yüzeyindeki iki nokta onu yatay değil dikey keser; yatay bir kesim için XY seçin ve kesimin yüksekliğinde bir nokta verin."}]
+---
+
+SLICE (dilimle) 3D katıları bir düzlemle keser ve düzlemin bir tarafındaki parçayı ya da iki parçayı da iki ayrı katı olarak korur. Enter tuşuna basılana kadar dilimlenecek katıları sorar: AutoCAD 2027'de olduğu gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur, katı olmayan nesneler atlanır. Ardından düzlemi sorar: varsayılan olarak iki nokta verirsiniz ve düzlem bu noktalardan geçer, UCS'nin XY düzlemine dik durur; seçenekler düzlemi başka yollarla verir. Son olarak korunacak taraf üzerinde bir nokta, ya da ikisini de korumak için Enter.
+
+Kümedeki her katı aynı düzlemle kesilir. Düzlemin ıskaladığı ya da yalnızca bir yüzeyde, bir kenar boyunca veya bir köşede değdiği katı olduğu gibi kalır ve SLICE bunu bildirir. Kesilen bir katı artık kutu ya da silindir değildir ve geçmişi (history) yoktur. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'de 3D henüz kısmidir: katılar vardır, yüzey nesneleri ve mesh'ler yoktur.
+
+- **Komut:** `SLICE`
+- **Kısayollar:** `SL`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="slice" caption="Bir silindir ekseninden iki noktayla dilimlenmiş, seçilen taraftaki yarısı korunmuş: güneydoğudan görünüm." />
+
+## Seçenekler [#options]
+
+### `planar Object` (`O`) [#object]
+
+Seçtiğiniz bir nesnenin düzlemini alır: çember, elips, yay, 2D polyline ya da düzlemsel bir spline; eğik bir çember de olur. Bir çizginin ya da katının kendisinin kendine ait bir düzlemi yoktur: `Unable to extract the plane of the selected object.` der ve yeniden sorar. Enter komutu bitirir.
+
+### `Surface` (`S`) [#surface]
+
+Boyunca kesilecek bir yüzey nesnesi (surface) sorar. MellowCAD'de henüz yüzey nesneleri olmadığından bir seçim `No surfaces selected.` yanıtını alır; Enter ise komutu bitirir.
+
+### `Zaxis` (`Z`) [#zaxis]
+
+Düzlem üzerinde bir nokta, ardından düzlemin Z ekseni, yani ona dik çizgi üzerinde bir nokta sorar. İki nokta aynı olamaz.
+
+### `View` (`V`) [#view]
+
+Verdiğiniz bir noktadan geçen, ekrana paralel düzlem; Enter 0,0,0 noktasını alır.
+
+### `XY` [#xy]
+
+Verdiğiniz bir noktadan geçen UCS'nin XY düzlemi: belirli bir yükseklikteki nokta orada yatay bir kesim yapar. Enter UCS'nin orijinini alır.
+
+### `YZ` [#yz]
+
+Verdiğiniz bir noktadan geçen UCS'nin YZ düzlemi; Enter UCS'nin orijinini alır.
+
+### `ZX` [#zx]
+
+Verdiğiniz bir noktadan geçen UCS'nin ZX düzlemi; Enter UCS'nin orijinini alır.
+
+### `3points` (`3`) [#3points]
+
+Düzlem üzerinde üç nokta; düzlem böylece herhangi bir yöne eğilebilir. İlk istemin varsayılanıdır; bu yüzden orada Enter onu seçer. İkinci nokta birinciden farklı olmalı, üçüncüsü de bu ikisinden geçen doğru üzerinde olmamalıdır.
+
+### `keep Both sides` (`B`) [#both]
+
+Taraf isteminde, onun varsayılanı olarak; bu yüzden Enter onu seçer: iki parça da korunur. Katı birini korur, diğeri ise geçerli olanlar değil, aynı katman, renk, çizgi tipi ve çizgi kalınlığıyla yeni bir katı olur. Bunun yerine verilen bir nokta bulunduğu tarafı korur ve diğerini atar; düzlem üzerindeki bir nokta reddedilir.
+
+## Henüz yapmadıkları [#missing]
+
+Kesme düzlemi olarak ve dilimlenecek nesne olarak yüzey nesneleri ile mesh'ler desteklenmez. AutoCAD'in kabul ettiği düzlemsel bir 3D polyline, düzlem nesnesi olarak kullanılamaz. [`UNION`](/docs/commands/union) komutunun henüz hesaplayamadığı, bir Boolean işleminin başarısız olduğunu bildiren kesimler burada da yapılamaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#slice--sl--es-corte--co--pt-br-fatiar--fat--fr-section--se--it-trancia--tc--de-kappen--ka--ru-разрез--раз--pl-płat--pat--cs-odřízni--oz--hu-szel--sl)
+
+## Sorular [#questions]
+
+### AutoCAD'de SLICE kısayolu nedir?
+
+`SL`, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; `_SLICE` ise AutoCAD'in her dil sürümünde çalışır.
+
+### AutoCAD 3D'de SLICE nasıl kullanılır?
+
+Katıyı seçip Enter tuşuna basın. Kesimin geçeceği iki nokta seçin: düzlem bu noktalardan geçerek dik durur. Ardından korunacak taraf üzerinde bir nokta seçin ya da iki yarıyı da korumak için Enter tuşuna basıp birini [`MOVE`](/docs/commands/move) ile uzaklaştırın. Açılı bir kesim için `3points` seçin ve düzlem üzerinde üç nokta verin.
+
+### SLICE çizgileri ya da 2D nesneleri kesebilir mi?
+
+Hayır: SLICE 3D katıları keser; çizgileri, bölgeleri ve blokları atlar, yalnızca bunlardan oluşan bir küme komutu bitirir. 2D nesneleri kesmek için [`TRIM`](/docs/commands/trim) ya da [`BREAK`](/docs/commands/break) kullanın. AutoCAD'de SLICE, MellowCAD'de henüz olmayan yüzey nesnelerini ve mesh'leri de keser.
+
+### SLICE neden kesme düzleminin katıyı kesmediğini söylüyor?
+
+Çünkü düzlem katıyı ıskalıyor ya da ona yalnızca bir yüzeyde, bir kenar boyunca veya bir köşede değiyordur: o katı bütün kalır. Düzlemin nasıl verildiğini kontrol edin. İki noktayla verilen düzlem dik durur; bu yüzden bir katının üst yüzeyindeki iki nokta onu yatay değil dikey keser; yatay bir kesim için `XY` seçin ve kesimin yüksekliğinde bir nokta verin.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD SECTION komutu](/docs/commands/section)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)
+- [AutoCAD UNION komutu](/docs/commands/union)
+- [AutoCAD EXTRUDE komutu](/docs/commands/extrude)

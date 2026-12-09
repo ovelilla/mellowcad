@@ -1,0 +1,72 @@
+---
+title: "AutoCAD WEDGE komutu"
+metaTitle: "AutoCAD WEDGE komutu (WE): 3D kama"
+description: "AutoCAD WEDGE komutu (WE) 3D katı kamayı nasıl çizer: iki köşe ve yükseklik, Center, Cube, Length ve 2Point, istem istem. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de WEDGE kısayolu nedir?","answer":"WE. Yazın ve Enter ya da Space tuşuna basın, sonra ilk köşeyi, diğer köşeyi ve yüksekliği verin: 0,0, 60,40 ve 25 oturumdaki kamayı çizer."},{"question":"Kama hangi yöne eğimlidir?","answer":"İlk köşenin ucundan aşağı, UCS'nin X'i boyunca. Çevirmek için diğer köşeyi daha küçük bir X'te verin, bu onu 180° döndürür; ya da sonradan ROTATE ile döndürün."},{"question":"Üçgen prizma nasıl çizilir?","answer":"Kama zaten odur: her iki ucunda bir dik üçgen, genişlik boyunca süpürülmüş. Başka herhangi bir üçgen için onu PLINE ile kapalı çizin ve EXTRUDE ile extrude edin."},{"question":"Kama merkezinden nasıl çizilir?","answer":"Center seçeneğini seçin ve merkez noktasını verin, sonra bir köşe, Cube ya da Length: kama, yükseklikte de, noktayı merkez alır."}]
+---
+
+WEDGE bir 3D katı kama çizer: üstü bir uçtan diğerine eğimle inen bir kutu. [`BOX`](/docs/commands/box) komutunun sorduklarını sorar: ilk köşe, diğer köşe, sonra yükseklik. Yüksek uç ilk köşededir ve eğim, UCS'nin X'i boyunca diğer köşenin tarafına iner; daha küçük X'teki bir köşe onu ters çevirir. Yükseklik UCS'nin Z'si boyunca yükselir, negatif bir yükseklik aşağı iner. Uzunluk, genişlik ve yükseklik [`BOX`](/docs/commands/box) komutunun varsayılanlarıdır ve Enter onları kabul eder. Kama geçerli katmanda oluşur ve Geri al onu tek adımda geri alır.
+
+[`LIST`](/docs/commands/list) konumunu, uzunluğunu, genişliğini, yüksekliğini ve dönüşünü gösterir; Özellikler paletinde bunları yazabilirsiniz. Tutamaçları [`BOX`](/docs/commands/box) komutununkilerdir. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır; [`EXPLODE`](/docs/commands/explode) onu her yüzeyi için bir bölgeye dönüştürür.
+
+- **Komut:** `WEDGE`
+- **Kısayollar:** `WE`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `WE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="wedge" caption="İki köşe ve bir yükseklikten 60'a 40'a 25'lik bir kama; eğimi ilk köşenin ucundan iner; Gizli görsel stilde güneydoğudan görünüm." />
+
+## Seçenekler [#options]
+
+### `Center` (`C`) [#center]
+
+İlk istemde: merkezi, sonra bir köşeyi, `Cube` ya da `Length` sorar. Kama, yükseklikte de, noktayı merkez alır; yüksek ucu verilen köşenin karşısındadır.
+
+### `Cube` (`C`) [#cube]
+
+Diğer köşede: bir uzunluk sorar ve her kenarı o uzunlukta bir kama oluşturur. [`BOX`](/docs/commands/box) komutundakinden farklı olarak UCS'nin X'i boyunca, negatifse geriye doğru uzanır.
+
+### `Length` (`L`) [#length]
+
+Diğer köşede: UCS'nin X'i boyunca uzunluğu, sonra Y'si boyunca genişliği sorar; negatif olan geriye doğru uzanır. Bir nokta yalnızca mesafesini verir, doğrultusunu asla.
+
+### `2Point` (`2P`) [#2point]
+
+Yükseklikte: iki nokta sorar; yükseklik aralarındaki mesafedir.
+
+## Henüz yapmadıkları [#missing]
+
+[`BOX`](/docs/commands/box) komutunda eksik olanlar: sıcak tutamaçtan Move, Rotate, Scale ve Mirror, kendine ait 3D komutları, köşeyi verirken gösterilen noktalı ölçüler ve [`VSCURRENT`](/docs/commands/vscurrent) komutunda eksik olan görsel stiller. Planda, yüksek ucun altındaki Uç nokta kenetlemesi üst yüzeyin köşesini bulur; AutoCAD ise tabanınkini bulur.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#wedge--we--es-cuña--cu--pt-br-cunha--cn--fr-biseau--bi--it-cuneo--cn--de-keil--ke--ru-клин--кл--pl-klin--kl--cs-klín--kl--hu-ék--ek)
+
+## Sorular [#questions]
+
+### AutoCAD'de WEDGE kısayolu nedir?
+
+`WE`. Yazın ve Enter ya da Space tuşuna basın, sonra ilk köşeyi, diğer köşeyi ve yüksekliği verin: `0,0`, `60,40` ve `25` oturumdaki kamayı çizer.
+
+### Kama hangi yöne eğimlidir?
+
+İlk köşenin ucundan aşağı, UCS'nin X'i boyunca. Çevirmek için diğer köşeyi daha küçük bir X'te verin, bu onu 180° döndürür; ya da sonradan [`ROTATE`](/docs/commands/rotate) ile döndürün.
+
+### Üçgen prizma nasıl çizilir?
+
+Kama zaten odur: her iki ucunda bir dik üçgen, genişlik boyunca süpürülmüş. Başka herhangi bir üçgen için onu [`PLINE`](/docs/commands/pline) ile kapalı çizin ve [`EXTRUDE`](/docs/commands/extrude) ile extrude edin.
+
+### Kama merkezinden nasıl çizilir?
+
+`Center` seçeneğini seçin ve merkez noktasını verin, sonra bir köşe, `Cube` ya da `Length`: kama, yükseklikte de, noktayı merkez alır.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD BOX komutu](/docs/commands/box)
+- [AutoCAD PYRAMID komutu](/docs/commands/pyramid)
+- [AutoCAD EXTRUDE komutu](/docs/commands/extrude)
+- [AutoCAD UNION komutu](/docs/commands/union)

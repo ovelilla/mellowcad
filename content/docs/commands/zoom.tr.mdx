@@ -1,0 +1,87 @@
+---
+title: "AutoCAD ZOOM komutu"
+metaTitle: "AutoCAD ZOOM komutu (Z): Extents, Window ve All"
+description: "AutoCAD ZOOM komutu (Z) nasıl kullanılır: Extents, Window, Previous, nX ile Scale, Object ve All, fare tekerleği, komut içinde ZOOM. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ZOOM kısayolu nedir?","answer":"Z, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de _ZOOM. Z ardından E, ZOOM Extents'tir."},{"question":"Çizimin tamamı ekrana nasıl sığdırılır?","answer":"Extents: Z, Enter, E, Enter yazın. Ya da fare tekerleği düğmesine çift tıklayın."},{"question":"AutoCAD'de ZOOM XP ne anlama gelir?","answer":"nXP bir layout görüntü penceresini kâğıt alanına göre bir ölçeğe yakınlaştırır: 1/50XP modeli paftada 1:50 gösterir. MellowCAD'de layout olmadığı için XP, X olarak okunur."},{"question":"AutoCAD'de bir nesneye nasıl yakınlaştırılır?","answer":"Object seçeneğini seçip nesneyi seçin ya da önce nesneyi seçip sonra ZOOM Object çalıştırın: görünüm onu çerçeveler."},{"question":"Önceki görünüme nasıl dönülür?","answer":"Previous; daha önceki görünümler için 20'ye kadar tekrar tekrar."}]
+---
+
+ZOOM görünümü büyütür ya da küçültür; çizimdeki hiçbir şey kıpırdamaz ya da boyut değiştirmez. İlk istemi bir pencere başlatan bir köşe, bir ölçek faktörü ya da bir seçenek kabul eder. Kesme işaretiyle `'ZOOM` ya da `'Z` olarak yazıldığında başka bir komutun içinde çalışır ve o komut ardından devam eder. Fare tekerleği imlecin çevresinde yakınlaştırır ve uzaklaştırır; tekerlek düğmesine çift tıklamak ZOOM Extents'tir. Her ZOOM bir geri alma adımıdır, art arda olanlar tek adımdır; böylece `U` görünümü de geri alır.
+
+- **Komut:** `ZOOM`
+- **Kısayollar:** `Z`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `Z` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="zoom" caption="Köşesine yakın küçük bir deliği olan plaka: ZOOM Extents, ardından deliğin çevresinde bir pencere; delik görünümü doldurur." />
+
+## Seçenekler [#options]
+
+### `All` (`A`) [#all]
+
+`Extents` gibi, çizilen her şeyi çerçeveler.
+
+### `Extents` (`E`) [#extents]
+
+Çizilen her şeyi pencerenin izin verdiği kadar büyük çerçeveler. Hiçbir şey çizilmemişken `Regenerating model.` der; başka bir komutun içinde yazıldığında da AutoCAD'deki gibi `** Requires a regen, cannot be transparent.` ile reddeder.
+
+### `Previous` (`P`) [#previous]
+
+Bir önceki görünüme döner, 20 görünüme kadar geriye. Hiç kalmadığında: `No previous view saved.`.
+
+### `Scale` (`S`) [#scale]
+
+Bir faktör: `2X` geçerli görünümün iki katı yakına, `0.5X` yarısı kadar yakına yakınlaştırır; X'siz `2` ise ZOOM All görünümünün iki katı ölçek verir. Kâğıt alanı faktörü olan `nXP`, `nX` olarak okunur: burada yalnızca model alanı vardır. İlk istemde yazılan bir faktör, seçeneği seçmeden aynısını yapar.
+
+### `Window` (`W`) [#window]
+
+Seçilen ya da sürüklenen iki köşe o dikdörtgeni çerçeveler. İlk istemde seçilen bir köşe de aynısını yapar.
+
+### `Object` (`O`) [#object]
+
+Seçtiğiniz nesneleri ya da ZOOM'dan önce seçilmiş olanları çerçeveler.
+
+## Henüz yapmadıkları [#missing]
+
+Realtime: ilk istemde Enter ZOOM'u bitirir; AutoCAD ise fareyle yakınlaştırmaya başlar; burada bunu tekerlek yapar. Dynamic, Center ve gizli Left ile Vmax.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#zoom--z--es-zoom--z--pt-br-zoom--z--fr-zoom--z--it-zoom--z--de-zoom--zo--ru-показать--по--pl-zoom--z--cs-zoom--zo--hu-zoom--z)
+
+## Sorular [#questions]
+
+### AutoCAD'de ZOOM kısayolu nedir?
+
+`Z`, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de `_ZOOM`. `Z` ardından `E`, ZOOM Extents'tir.
+
+### Çizimin tamamı ekrana nasıl sığdırılır?
+
+`Extents`: `Z`, Enter, `E`, Enter yazın. Ya da fare tekerleği düğmesine çift tıklayın.
+
+### AutoCAD'de ZOOM XP ne anlama gelir?
+
+`nXP` bir layout görüntü penceresini kâğıt alanına göre bir ölçeğe yakınlaştırır: `1/50XP` modeli paftada 1:50 gösterir. MellowCAD'de layout olmadığı için `XP`, `X` olarak okunur.
+
+### AutoCAD'de bir nesneye nasıl yakınlaştırılır?
+
+`Object` seçeneğini seçip nesneyi seçin ya da önce nesneyi seçip sonra ZOOM Object çalıştırın: görünüm onu çerçeveler.
+
+### Önceki görünüme nasıl dönülür?
+
+`Previous`; daha önceki görünümler için 20'ye kadar tekrar tekrar.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+- [AutoCAD 3D çizim örneği: kasnak](/docs/exercises/pulley)
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PAN komutu](/docs/commands/pan)
+- [AutoCAD VIEW komutu](/docs/commands/view)
+- [REGEN](/docs/commands#regen): Yenile

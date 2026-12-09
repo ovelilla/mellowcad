@@ -1,0 +1,58 @@
+---
+title: "AutoCAD 2D çizim örneği: conta"
+metaTitle: "AutoCAD başlangıç çizim örneği: conta"
+description: "AutoCAD'de conta çizimi: köşeleri yuvarlatılmış plaka, merkez deliği, birinden kopyalanan dört delik, eksen çizgileri ve ölçüler, adım adım, ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu contayı milimetre olarak çizin: köşeleri 10 yarıçapla yuvarlatılmış 120'ye 80 bir plaka, ortasında 40 çapında bir merkez deliği ve merkezleri kenarlardan 12 içeride, 10 çapında dört delik; merkez deliğinin eksen çizgileri ve ölçüler. Her şey yazılarak girilir: bir komutun ilk noktası yazdığınız yerdedir, ondan sonraki her nokta son noktadan ölçülür. Dış çizgi, eksen çizgileri ve ölçüler kendi katmanlarına konur.
+
+- **Alıştırma:** Başlangıç · Makine · 2D
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=gasket); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/gasket" caption="Ölçülendirilmiş 120'ye 80 conta." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Dış çizgiyi çizin [#outline]
+
+Katman denetiminde “Kalın çizgi” katmanını geçerli yapın. [`RECTANG`](/docs/commands/rectang) plakayı tek seferde çizer: `Fillet` seçeneğini seçip yarıçapı, `10`, yazın; ardından ilk köşeyi, `0,0`, ve ilkinden ölçülen diğer köşeyi, `120,80`.
+
+<Session name="exercises/gasket/outline" caption="1. Dış çizgiyi çizin" />
+
+### 2. Merkez deliğini çizin [#bore]
+
+Plakanın ortasında, `60,40` noktasında [`CIRCLE`](/docs/commands/circle): `Diameter` seçeneğini seçin ve `40` yazın.
+
+<Session name="exercises/gasket/bore" caption="2. Merkez deliğini çizin" />
+
+### 3. Delikleri kopyalayın [#holes]
+
+Bir delik çizin, `12,12` noktasında `Diameter` değeri `10` olan bir çember; sonra onu [`COPY`](/docs/commands/copy) ile kopyalayın: çemberi seçin, Enter tuşuna basın, merkezini, `12,12`, temel nokta olarak alın ve her kopyanın oradan nereye konacağını yazın: `96,0`, sonra `96,56`, sonra `0,56`. Enter tuşu kopyalamayı bitirir.
+
+<Session name="exercises/gasket/holes" caption="3. Delikleri kopyalayın" />
+
+### 4. Eksen çizgilerini çizin [#centreLines]
+
+“Eksen çizgisi” katmanını geçerli yapın. [`LINE`](/docs/commands/line) ile çizilen iki çizgi merkez deliğinin merkezinde kesişir ve kenarının 6 ötesine uzanır: `60,14` noktasından `0,52` yukarı; `34,40` noktasından `52,0` yatay. Enter tuşu her birini bitirir.
+
+<Session name="exercises/gasket/centreLines" caption="4. Eksen çizgilerini çizin" />
+
+### 5. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanını geçerli yapın. [`DIMLINEAR`](/docs/commands/dimlinear) iki nokta ve ardından ölçü çizgisinin yerini alır: `0,10` noktasından `120,0` ötesine uzunluk, alta yerleştirilmiş; sağda yükseklik; deliklerin aralıkları, 96 ve 56. İstemlerinde yazılan bir nokta hiçbir nesneye dokunmaz; bu yüzden bu ölçülerin her biri ilişkisel olmayan ölçü olarak oluşturulur ve komut satırı bunu bildirir. [`DIMDIAMETER`](/docs/commands/dimdiameter) bir çember seçer ve çapını yerleştirir: önce merkez deliğinin, sonra bir deliğin.
+
+<Session name="exercises/gasket/dimensions" caption="5. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket): Başlangıç · Makine · 2D
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs): Başlangıç · Mimarlık · 2D
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate): Başlangıç · Makine · 3D katı
+- [AutoCAD çizim örnekleri](/docs/exercises)

@@ -1,0 +1,86 @@
+---
+title: DXF düzenleme (online)
+metaTitle: "DXF düzenleme online: ücretsiz DXF editörü"
+description: "DXF dosyasını tarayıcıda AutoCAD komutlarıyla ücretsiz düzenleyin ve yeniden DXF olarak kaydedin, AutoCAD R12'den 2018'e. Kurulum yok, yükleme yok."
+type: howTo
+sourceHash: "0d867e1a9660"
+faq:
+  - question: "DXF dosyası online nasıl düzenlenir?"
+    answer: "Dosyayı bu sayfanın üst kısmında seçin ya da oraya bırakın: tarayıcınızda, MellowCAD'in çizim editöründe açılır. AutoCAD komutlarıyla değiştirin; ardından SAVEAS (Ctrl+Shift+S) veya DXFOUT onu yeniden DXF dosyası olarak kaydeder."
+  - question: "Ücretsiz mi? Hesap gerekiyor mu?"
+    answer: "Ücretsizdir; hesap gerekmez, kurulacak bir şey yoktur. Dosya bilgisayarınızda okunur ve hiçbir zaman bir yere yüklenmez."
+  - question: "Hangi DXF sürümleriyle kaydedebilirim?"
+    answer: "AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 ve R12; metin (ASCII) ya da ikili biçimde. DWG değil."
+  - question: "Kaydettiğim DXF'i AutoCAD açar mı?"
+    answer: "Evet. MellowCAD'in yazdığı her nesne türü, her sürümde, metin ve ikili biçimde AutoCAD 2027'de açıldı ve AUDIT komutu hiçbir hata bulmadı."
+  - question: "Kaydederken bir şey kaybolur mu?"
+    answer: "Açılmamış olan, kaydettiğiniz dosyada da yoktur: çoklu çizgiler (multiline), toleranslar ve dosya açılırken komut satırının saydığı diğer nesneler. 3D katılar ve bölgeler de yazılmaz; komut satırı bunları listeler. Özgün dosyanızı saklayın."
+  - question: "Sıfırdan yeni bir DXF dosyası oluşturabilir miyim?"
+    answer: "Evet. Çizim editörünü açın, çizin ve dosya türü olarak DXF seçerek SAVEAS ile kaydedin."
+---
+
+<OpenDxf />
+
+MellowCAD, DXF dosyalarını tarayıcınızda, AutoCAD'in komutları, istemleri ve seçenekleriyle, İngilizce AutoCAD'deki gibi yazarak düzenlemenizi sağlar ve onları AutoCAD ile DXF okuyan her program için yeniden DXF olarak kaydeder. Dosya bilgisayarınızda okunur: hiçbir şey yüklenmez, kurulacak bir şey ve açılacak bir hesap yoktur.
+
+## Düzenleyin [#edit]
+
+Yukarıda bir DXF seçin ya da bırakın, çizim editöründe açılır; ya da editörde <Command id="OPEN" /> (`Ctrl+O`) veya <Command id="DXFIN" /> ile açın. Ondan sonra diğerleri gibi bir çizimdir:
+
+- **Değiştirin**: <Command id="MOVE" />, <Command id="COPY" />, <Command id="ROTATE" />, <Command id="SCALE" />, <Command id="STRETCH" />, <Command id="TRIM" />, <Command id="EXTEND" />, <Command id="OFFSET" /> ya da <Command id="ERASE" /> ile; üzerine de çizin.
+- **Yazılarını ve katmanlarını düzeltin**: <Command id="TEXTEDIT" />, <Command id="LAYER" />, <Command id="PROPERTIES" /> ve <Command id="MATCHPROP" /> ile.
+- **Ölçün**: <Command id="DIST" /> ve <Command id="AREA" /> ile.
+
+[Neyin açıldığı ve neyin dışarıda kaldığı](/docs/open-dxf#opens), DXF açma sayfasında anlatılır. Siz çalışırken çizim bu tarayıcıda saklanır.
+
+## DXF olarak kaydedin [#save]
+
+<Command id="SAVEAS" /> (`Ctrl+Shift+S`), <Command id="SAVE" /> ve <Command id="DXFOUT" />, AutoCAD'deki gibi Çizimi farklı kaydet (Save Drawing As) iletişim kutusunu açar: bir dosya adı ve AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 ve R12/LT2 DXF arasından bir dosya türü (<Command id="DXFOUT" /> AutoCAD 2018 DXF seçili olarak açılır). Araçlar ▸ Seçenekler…, Farklı kaydetme seçenekleri iletişim kutusunun DXF seçenekleri sekmesini açar:
+
+- **Biçim**: çoğu programın okuduğu metin olan ASCII ya da İkili (BINARY).
+- **Nesne seç**: iletişim kutusu kapandıktan sonra komut sizden nesne seçmenizi ister ve dosya yalnızca onları içerir.
+- **Ondalık basamak sayısı (0 ile 16 arası)**: 16'nın altında komut satırı, AutoCAD'deki gibi bir uyarı verir; koordinatlar, açılar ve yazı boyutları o kadar basamağa yuvarlanır.
+
+Dosya, burada kaydedilen her şey gibi indirilir ([kaydetme tam olarak AutoCAD'deki gibi değildir](/docs/differences#saving)). `Ctrl+S` ise çizimi MellowCAD'in kendi sürümlü biçiminde kaydeder: bir DXF saklamak için <Command id="SAVEAS" /> kullanın.
+
+## DXF'in içerdikleri [#holds]
+
+MellowCAD'in sahip olduğu her nesne, AutoCAD'in yazdığı gibi yazılır: çizgiler, yaylar, çemberler, elipsler, genişlikleri ve eğri uydurmalarıyla polyline'lar, 3D polyline'lar, spline'lar, tek satırlı ve çok satırlı yazılar, öznitelikleriyle bloklar, her birinin stilinden geçersiz kıldığı ayarlarla ölçüler, desenleriyle taramalar, noktalar, 2D solid'ler, çokgen mesh'ler (polygon mesh) ve öğelerinden oluşan birer blok olarak çoğaltmalar. Bunlarla birlikte her renk olduğu gibi, dizin numarasıyla ya da gerçek renk (true color) olarak; rengi, çizgi tipi ve çizgi kalınlığıyla katmanlar (açık, kapalı, kilitli), karmaşık olanlar da dahil çizimin çizgi tipleri ve her nesnenin çizgi tipi ölçeği, yazı ve ölçülendirme stilleri, bloklar, çizimin birimleri ve ayarları. Yazılar karakterlerini korur: 2004'e kadar AutoCAD'in kullandığı Windows kod sayfasında, geri kalan karakterler için bir kaçış koduyla; 2007'den itibaren UTF-8'de.
+
+## Geri gelmeyenler [#lost]
+
+- **Açılmamış olan kaydedilmez.** MellowCAD'de henüz karşılığı olmayan nesneler — çoklu çizgiler (multiline), toleranslar ve [o listenin geri kalanı](/docs/open-dxf#left-out) — dosya açılırken komut satırında sayılır ve kaydettiğiniz dosyada yer almaz. Özgün dosyayı saklayın.
+- **3D katılar ve bölgeler yazılmaz**: komut satırı kaç tanesinin dışarıda kaldığını listeler.
+- Bir çoğaltmanın parametreleri yazılmaz: AutoCAD çoğaltmayı öğelerinden oluşan bir blok olarak açar. Bir ölçünün stilinden geçersiz kıldığı ve MellowCAD'de ayarı bulunmayan şeyler, örneğin renkleri, de yazılmaz.
+- **R12'de kendisinden sonra gelenlerin çoğu için bir nesne yoktur**, bu yüzden bunlar AutoCAD'deki gibi sessizce dönüştürülür: bir elips ya da spline 3D polyline olur; çok satırlı bir yazı, bir tarama, bir kılavuz çizgi, bir çoklu kılavuz, bir tablo, bir bölge ya da bir 3D katı, çizdiklerinden oluşan bir blok olur; bir XLINE ya da RAY, çizimi boydan boya geçen bir çizgi olur. Görüntüler (image) ve maskeler (wipeout) dışarıda kalır; katman, blok ve stil adları en fazla 26 karakter olarak büyük harfle yazılır. Bir gradyan, AutoCAD'in yazdığı gibi, kendi renkleri kaybolarak, alanının taramanın rengiyle doldurulması olarak yazılır.
+- Küçük resim önizlemesi yoktur, DWG de yoktur.
+
+## Sıfırdan bir DXF başlatın [#new]
+
+Başlangıç dosyası olmadan bir DXF oluşturmak için [çizim editörünü açın](/tr/draw), çizin ve dosya türü olarak DXF seçerek <Command id="SAVEAS" /> ile kaydedin. Başlamak için [Başlarken](/docs/getting-started) sayfasına bakın.
+
+## Sık sorulan sorular [#questions]
+
+### DXF dosyası online nasıl düzenlenir? [#how]
+
+Dosyayı bu sayfanın üst kısmında seçin ya da oraya bırakın: tarayıcınızda, MellowCAD'in çizim editöründe açılır. AutoCAD komutlarıyla değiştirin; ardından <Command id="SAVEAS" /> (`Ctrl+Shift+S`) veya <Command id="DXFOUT" /> onu yeniden DXF dosyası olarak kaydeder.
+
+### Ücretsiz mi? Hesap gerekiyor mu? [#free]
+
+Ücretsizdir; hesap gerekmez, kurulacak bir şey yoktur. Dosya bilgisayarınızda okunur ve hiçbir zaman bir yere yüklenmez.
+
+### Hangi DXF sürümleriyle kaydedebilirim? [#versions]
+
+AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 ve R12; metin (ASCII) ya da ikili biçimde. DWG değil.
+
+### Kaydettiğim DXF'i AutoCAD açar mı? [#autocad]
+
+Evet. MellowCAD'in yazdığı her nesne türü, her sürümde, metin ve ikili biçimde AutoCAD 2027'de açıldı ve AUDIT komutu hiçbir hata bulmadı.
+
+### Kaydederken bir şey kaybolur mu? [#lost-on-save]
+
+Açılmamış olan, kaydettiğiniz dosyada da yoktur: çoklu çizgiler (multiline), toleranslar ve dosya açılırken komut satırının saydığı diğer nesneler. 3D katılar ve bölgeler de yazılmaz; komut satırı bunları listeler. Özgün dosyanızı saklayın.
+
+### Sıfırdan yeni bir DXF dosyası oluşturabilir miyim? [#from-scratch]
+
+Evet. [Çizim editörünü açın](/tr/draw), çizin ve dosya türü olarak DXF seçerek <Command id="SAVEAS" /> ile kaydedin.

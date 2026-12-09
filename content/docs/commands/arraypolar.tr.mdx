@@ -1,0 +1,82 @@
+---
+title: "AutoCAD ARRAYPOLAR komutu"
+metaTitle: "AutoCAD ARRAYPOLAR komutu: kutupsal çoğaltma"
+description: "AutoCAD ARRAYPOLAR komutu nasıl kullanılır, istem istem: merkez, öğe sayısı, aradaki ya da doldurulan açı, döndürülen öğeler. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de kutupsal çoğaltma nasıl yapılır?","answer":"ARRAYPOLAR yazın, nesneleri seçin, Enter tuşuna basın ve merkez noktasını seçin; ya da ARRAY için AR yazıp nesnelerden sonra POlar seçin. Ardından kaç tane olacağını ayarlamak için Items seçin ve oluşturmak için Enter tuşuna basın."},{"question":"Nesneler çemberin bir bölümü boyunca nasıl çoğaltılır?","answer":"Fill seçin ve açıyı yazın: 180 öğeleri yarım çember üzerine saat yönünün tersine, -180 saat yönünde dizer. Öğe sayısı korunur, ilki ve sonuncusu açının iki ucunda olur."},{"question":"Öğelerin dönmesi nasıl engellenir?","answer":"ROTate seçin ve No yanıtını verin: her öğe dönmeden merkez çevresinde taşınır."},{"question":"Kutupsal çoğaltmanın yarıçapı nasıl değiştirilir?","answer":"Çoğaltmayı seçin ve temel noktadaki kare tutamacını merkeze doğru ya da merkezden uzağa sürükleyin: merkeze olan mesafe yeni yarıçaptır. Ya da Özellikler paletinde Yarıçap değerini yeniden yazın."}]
+---
+
+ARRAYPOLAR bir seçimi bir merkez noktası çevresinde, tek bir çoğaltma nesnesi olarak kopyalar. Nesneleri sorar, türü ve çoğaltmanın ilişkisel olup olmadığını söyler, merkez noktasını sorar ve çoğaltmayı hemen gösterir: tam bir tur üzerinde 6 öğe, her biri döndükçe kendisi de döner. Ardından, AutoCAD'de olduğu gibi, tek bir istem Enter onu oluşturana kadar çoğaltmayı seçenekleri ya da önizlemenin tutamaçlarıyla canlı olarak düzenler. Seçilen nesneler ilk öğe olur.
+
+- **Komut:** `ARRAYPOLAR`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ARRAYPOLAR` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="arraypolar" caption="Bir flanştaki delik, flanşın merkezi çevresinde çoğaltılır: tam bir turda 8 öğe." />
+
+## Seçenekler [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+Varsayılan olan `Yes`, tutamaçlarının ve Özellikler paletinin sonradan değiştirdiği tek bir çoğaltma nesnesi oluşturur; `No` seçilen nesnelerin yanında ayrı kopyalar oluşturur. Yanıt oturum boyunca saklanır, ARRAYRECT ve ARRAYPATH için de.
+
+### `Items` (`I`) [#items]
+
+Öğe sayısı, 1 ile 32767 arası; doldurdukları açı korunur.
+
+### `Angle between` (`A`) [#angle-between]
+
+Bir öğeden sonrakine olan açı. Doldurulan açı, yönü korunarak bu adımların toplamı olur; 360°'ye ulaştıklarında da tam bir tur olur.
+
+### `Fill angle` (`F`) [#fill-angle]
+
+Öğelerin doldurduğu açı: pozitifse saat yönünün tersine, negatifse saat yönünde; öğe sayısı korunur. Tam bir turda öğeler, bir turun öğe sayısına bölümü kadar aralıklıdır; daha azında sonuncusu açının sonuna gelir.
+
+### `ROTate items` (`ROT`) [#rotate-items]
+
+Varsayılan olan `Yes`, her öğeyi merkez çevresinde dönerken döndürür; `No` onu yalnızca taşır, böylece her öğe ilki gibi durur.
+
+### `eXit` (`X`) [#exit]
+
+Enter gibi, çoğaltmayı oluşturur ve komutu bitirir.
+
+## Henüz yapmadıkları [#missing]
+
+Base point; uzayda bir eksen çevresinde çoğaltma için Axis of rotation; öğe halkaları ve Z boyunca üst üste kopyalar için ROWs ve Levels; bir değeri çizimin parametrelerine bağlayan Expression. Çoğaltmanın tutamaç menüleri (Stretch Radius, Item Count, Fill Angle…) ve aralarında Ctrl ile dolaşma.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arraypolar--es-matrizpolar--pt-br-matrizpolar--fr-reseaupolaire--it-seriepolare--de-reihekreis--ru-массивкруг--pl-szykbiegun--cs-polárpole--hu-kiosztpoláris)
+
+## Sorular [#questions]
+
+### AutoCAD'de kutupsal çoğaltma nasıl yapılır?
+
+`ARRAYPOLAR` yazın, nesneleri seçin, Enter tuşuna basın ve merkez noktasını seçin; ya da [`ARRAY`](/docs/commands/array) için `AR` yazıp nesnelerden sonra `POlar` seçin. Ardından kaç tane olacağını ayarlamak için `Items` seçin ve oluşturmak için Enter tuşuna basın.
+
+### Nesneler çemberin bir bölümü boyunca nasıl çoğaltılır?
+
+`Fill` seçin ve açıyı yazın: 180 öğeleri yarım çember üzerine saat yönünün tersine, -180 saat yönünde dizer. Öğe sayısı korunur, ilki ve sonuncusu açının iki ucunda olur.
+
+### Öğelerin dönmesi nasıl engellenir?
+
+`ROTate` seçin ve `No` yanıtını verin: her öğe dönmeden merkez çevresinde taşınır.
+
+### Kutupsal çoğaltmanın yarıçapı nasıl değiştirilir?
+
+Çoğaltmayı seçin ve temel noktadaki kare tutamacını merkeze doğru ya da merkezden uzağa sürükleyin: merkeze olan mesafe yeni yarıçaptır. Ya da Özellikler paletinde Yarıçap değerini yeniden yazın.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange)
+- [AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler](/docs/exercises/round-table)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ARRAY komutu](/docs/commands/array)
+- [AutoCAD ARRAYRECT komutu](/docs/commands/arrayrect)
+- [AutoCAD ARRAYPATH komutu](/docs/commands/arraypath)
+- [AutoCAD ROTATE komutu](/docs/commands/rotate)

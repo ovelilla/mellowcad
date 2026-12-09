@@ -1,0 +1,47 @@
+---
+title: "AutoCAD ID komutu"
+metaTitle: "AutoCAD ID komutu: nokta koordinatlarını bulma"
+description: "AutoCAD ID komutu nasıl kullanılır: bir nokta seçin ya da ona kenetlenin, geçerli UCS'deki X, Y ve Z değerlerini komut satırında okuyun. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ID komutu ne işe yarar?","answer":"Bir noktanın nerede olduğunu bildirir: geçerli UCS'deki X, Y ve Z değerlerini. Hiçbir şey çizmez, hiçbir şeyi değiştirmez."},{"question":"Bir noktanın koordinatları nasıl bulunur?","answer":"ID yazın, ardından noktanın tam üzerine oturması için Uç nokta ya da Merkez gibi bir nesne kenetlemesiyle noktaya tıklayın. Koordinatlar komut satırına yazılır."},{"question":"Bir noktanın Z koordinatı nasıl bulunur?","answer":"Bir nesne kenetlemesiyle noktaya kenetlenin: ID orada nesnenin Z değerini yazar. Düz bir tıklama yükselti düzleminin Z değerini verir; ELEVATION ya da UCS onu yükseltmedikçe bu değer 0'dır."},{"question":"ID neden beklemediğim koordinatları gösteriyor?","answer":"ID geçerli UCS'de okur. UCS taşındıysa ya da döndürüldüyse, sayılar onun orijininden ve eksenleri boyunca ölçülür: dünya koordinatlarını okumak için UCS komutunda World seçeneğini kullanın."}]
+---
+
+ID bir noktanın koordinatlarını yazar. `Specify point:` isteminde noktayı seçin, ona kenetlenin ya da yazın: ID noktanın X, Y ve Z değerlerini komut satırına tek bir satır olarak yazar ve sona erer. Değerler geçerli UCS'de, çizimin hassasiyetindedir. Nesne kenetlemesiyle Z, nesnenin o noktadaki yüksekliğidir; aksi halde yükselti düzleminin (elevation) Z değeridir. Enter komutu hiçbir şey yazmadan bitirir; ID'den önce seçilmiş nesneler komut başlarken bırakılır. Kesme işaretiyle `'ID` olarak yazıldığında başka bir komutun içinde çalışır ve o komut ardından kaldığı yerden devam eder.
+
+- **Komut:** `ID`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ID` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="id" caption="Bir plakanın deliğinde Merkez kenetlemesiyle ID: merkezin X, Y ve Z değerleri." />
+
+## Sorular [#questions]
+
+### AutoCAD'de ID komutu ne işe yarar?
+
+Bir noktanın nerede olduğunu bildirir: geçerli UCS'deki X, Y ve Z değerlerini. Hiçbir şey çizmez, hiçbir şeyi değiştirmez.
+
+### Bir noktanın koordinatları nasıl bulunur?
+
+`ID` yazın, ardından noktanın tam üzerine oturması için Uç nokta ya da Merkez gibi bir nesne kenetlemesiyle noktaya tıklayın. Koordinatlar komut satırına yazılır.
+
+### Bir noktanın Z koordinatı nasıl bulunur?
+
+Bir nesne kenetlemesiyle noktaya kenetlenin: ID orada nesnenin Z değerini yazar. Düz bir tıklama yükselti düzleminin Z değerini verir; ELEVATION ya da UCS onu yükseltmedikçe bu değer 0'dır.
+
+### ID neden beklemediğim koordinatları gösteriyor?
+
+ID geçerli UCS'de okur. UCS taşındıysa ya da döndürüldüyse, sayılar onun orijininden ve eksenleri boyunca ölçülür: dünya koordinatlarını okumak için [`UCS`](/docs/commands/ucs) komutunda World seçeneğini kullanın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD DIST komutu](/docs/commands/dist)
+- [AutoCAD LIST komutu](/docs/commands/list)
+- [AutoCAD UCS komutu](/docs/commands/ucs)
+- [AutoCAD AREA komutu](/docs/commands/area)
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#id--es-id--pt-br-id--fr-id--it-id--de-id--ru-коорд--pl-id--cs-id--hu-koord)

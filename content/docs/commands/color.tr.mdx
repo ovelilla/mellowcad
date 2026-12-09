@@ -1,0 +1,93 @@
+---
+title: "AutoCAD COLOR komutu"
+metaTitle: "AutoCAD COLOR komutu (COL): nesne rengi, ByLayer"
+description: "AutoCAD COLOR (COL) yeni nesnelerin rengini nasıl ayarlar: ByLayer, adı ya da numarasıyla indeks rengi veya RGB ile gerçek renk. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de COLOR kısayolu nedir?","answer":"COL, ardından Enter veya Space; COLOUR de olur. Tam adı da çalışır, AutoCAD'in her dilinde _COLOR de."},{"question":"AutoCAD'de bir nesnenin rengi nasıl değiştirilir?","answer":"Nesneyi seçin ve rengi şeritteki renk listesinden (Giriş › Özellikler) ya da Özellikler paletinin Renk satırından seçin: tek adımda değişir. Ya da başka bir nesnenin rengini MATCHPROP ile kopyalayın. COLOR yalnızca ondan sonra çizilen nesnelerin rengini ayarlar."},{"question":"AutoCAD'de ByLayer ne demek?","answer":"Nesnenin katmanının rengini alması demektir; böylece Katman özellikleri yöneticisinde katmanın rengini değiştirmek, o katmandaki her ByLayer nesneyi değiştirir. Varsayılandır ve bir çizimin renklerini katmanlara göre düzenli tutar: LAYER."},{"question":"AutoCAD'de RGB renkler nasıl kullanılır?","answer":"Truecolor seçin ve üç değeri virgülle ayırarak yazın, örneğin 0,128,255."}]
+---
+
+COLOR (renk), yeni nesnelerin hangi renkle çizileceğini ayarlar. AutoCAD'de Select Color iletişim kutusunu açar; MellowCAD'de bu henüz yoktur, bu yüzden COLOR, AutoCAD'de de bulunan komut satırı biçimini, `-COLOR` komutunu çalıştırır. Varsayılan nesne rengini sorar ve geçerli olanı önerir; yeni bir çizimde bu `BYLAYER`'dır. ByLayer, her nesnenin katmanının rengini alması demektir; onun yerine seçilen bir renk ise nesnenin kendi rengidir. 1 ile 255 arasında bir indeks renginin numarasını ya da ilk yedisinden birinin adını yazın veya `Truecolor` seçin. Enter geçerli rengi korur; değişiklik, `U` komutunun geri aldığı bir adımdır.
+
+Okuyamadığı bir sözcük `A color number or standard color name is required.`, 0, negatif bir sayı ya da 255'ten büyük bir sayı `Invalid color number.` der; ardından yeniden sorar. Bir komutun içinde kesme işaretiyle `'COLOR` yazıldığında, ondan sonra çizilen her nesne yeni rengi alır: bir [`LINE`](/docs/commands/line) komutunun her parçası, başladığı anda geçerli olan rengi alır. COLOR yalnızca bundan sonra çizilecekleri ayarlar; daha önce çizilmiş nesneleri Özellikler paleti ya da şeritteki renk listesi (Giriş › Özellikler) değiştirir.
+
+- **Komut:** `COLOR`
+- **Kısayollar:** `COL`, `COLOUR`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `COL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="color" caption="ByLayer çizilmiş bir plaka, deliği kırmızı, iç çapı 0,128,255 gerçek renginde; ardından COLOR yeniden ByLayer yapılır." />
+
+## Seçenekler [#options]
+
+### `Truecolor` (`T`) [#truecolor]
+
+Bir rengi, boşluksuz virgüllerle ayrılmış, 0 ile 255 arasında üç değer olarak sorar (kırmızı, yeşil ve mavi): `0,128,255` orta tonda bir mavidir. Bir indeks renginin aynı RGB'ye sahip olduğu yerde bile gerçek renk olarak kalır: `255,0,0`'dan sonra COLOR kırmızıyı değil, `255,0,0`'ı önerir.
+
+### `BYLayer` (`BYL`) [#bylayer]
+
+Yeni nesneler, başlangıçta olduğu gibi, katmanlarının rengini alır.
+
+### `Red` (`R`) [#red]
+
+İndeks rengi 1, `1` olarak da yazılır.
+
+### `Yellow` (`Y`) [#yellow]
+
+İndeks rengi 2, `2` olarak da yazılır.
+
+### `Green` (`G`) [#green]
+
+İndeks rengi 3, `3` olarak da yazılır.
+
+### `Cyan` (`C`) [#cyan]
+
+İndeks rengi 4, `4` olarak da yazılır.
+
+### `Blue` (`B`) [#blue]
+
+İndeks rengi 5, `5` olarak da yazılır.
+
+### `Magenta` (`M`) [#magenta]
+
+İndeks rengi 6, `6` olarak da yazılır.
+
+### `White` (`W`) [#white]
+
+İndeks rengi 7, `7` olarak da yazılır: koyu bir arka planda beyaz, açık bir arka planda siyah.
+
+## Henüz yapmadıkları [#missing]
+
+Select Color iletişim kutusu, Color Books ve HSL biçimi. ByBlock. Saydamlık (CETRANSPARENCY) ve tür başına varsayılanlar HPCOLOR, HPLAYER, DIMLAYER ve TEXTLAYER.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#colour--color--col--colour---color--es-color--col---color--pt-br-cor--c--colour--cordiag---cor--fr-couleur--cl--coul--ddcolor---couleur--it-colore--co--ddcolor---colore--de-farbe--far--fe--ddcolor---farbe--ru-цвет--цв--диалцвет---цвет--pl-kolor--kol--odkolor---kolor--cs-barva--bar--ddcolor--diabarva---barva--hu-szín--s--szin--dpszín---szín)
+
+## Sorular [#questions]
+
+### AutoCAD'de COLOR kısayolu nedir?
+
+`COL`, ardından Enter veya Space; `COLOUR` de olur. Tam adı da çalışır, AutoCAD'in her dilinde `_COLOR` de.
+
+### AutoCAD'de bir nesnenin rengi nasıl değiştirilir?
+
+Nesneyi seçin ve rengi şeritteki renk listesinden (Giriş › Özellikler) ya da Özellikler paletinin Renk satırından seçin: tek adımda değişir. Ya da başka bir nesnenin rengini [`MATCHPROP`](/docs/commands/matchprop) ile kopyalayın. COLOR yalnızca ondan sonra çizilen nesnelerin rengini ayarlar.
+
+### AutoCAD'de ByLayer ne demek?
+
+Nesnenin katmanının rengini alması demektir; böylece Katman özellikleri yöneticisinde katmanın rengini değiştirmek, o katmandaki her ByLayer nesneyi değiştirir. Varsayılandır ve bir çizimin renklerini katmanlara göre düzenli tutar: [`LAYER`](/docs/commands/layer).
+
+### AutoCAD'de RGB renkler nasıl kullanılır?
+
+`Truecolor` seçin ve üç değeri virgülle ayırarak yazın, örneğin `0,128,255`.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD LAYER komutu](/docs/commands/layer)
+- [AutoCAD PROPERTIES komutu](/docs/commands/properties)
+- [AutoCAD MATCHPROP komutu](/docs/commands/matchprop)
+- [AutoCAD LINETYPE komutu](/docs/commands/linetype)
+- [AutoCAD LWEIGHT komutu](/docs/commands/lweight)

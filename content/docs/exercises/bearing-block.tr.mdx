@@ -1,0 +1,66 @@
+---
+title: "AutoCAD 3D çizim örneği: yatak bloğu"
+metaTitle: "AutoCAD 3D çizim örneği: yatak bloğu"
+description: "AutoCAD 3D'de yatak bloğu modeli: EXTRUDE, birleşim, ardından silindir olarak mil deliği ve iki cıvata deliği çıkarma, adım adım. 3D online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Bu yatak bloğunu milimetre olarak modelleyin: köşeleri 10 yarıçaplı, 12 kalınlığında 100'e 60 bir taban; ortasında 40 yüksekliğinde yükselen 40 çapında bir göbek; göbekten geçen 20 çapında bir mil deliği ve tabandan geçen, aralarında 76 bulunan 10 çapında iki cıvata deliği. Taban ve göbek dış çizgilerinden yükseltilir (extrude) ve tek bir katıda birleştirilir; mil deliği ve cıvata delikleri, ondan çıkarılan silindirlerdir.
+
+- **Alıştırma:** İleri · Makine · 3D katı
+- **Komutlar:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=bearing-block); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/bearing-block" caption="Plan görünüşünde 100'e 60 yatak bloğu; göbeği, mil deliği ve delikleri ölçülendirilmiş." />
+
+<Session name="exercises/bearing-block/model" caption="Katı olarak yatak bloğu, güneydoğudan, Kavramsal görsel stilde." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Planı çizin [#plan]
+
+“Kalın çizgi” katmanında, `Fillet` değeri `10` olan bir [`RECTANG`](/docs/commands/rectang), `0,0` noktasından `100,60` noktasına; ve merkezinde, `50,30` noktasında, `Diameter` değeri `40` olan bir çember.
+
+<Session name="exercises/bearing-block/plan" caption="1. Planı çizin" />
+
+### 2. Tabanı ve göbeği yükseltin [#extrude]
+
+[`EXTRUDE`](/docs/commands/extrude) ile dış çizgiyi `12`, ardından çemberi `40` yükseltin: iki katı.
+
+<Session name="exercises/bearing-block/extrude" caption="2. Tabanı ve göbeği yükseltin" />
+
+### 3. Birleştirin [#union]
+
+[`UNION`](/docs/commands/union): ikisini de seçin ve Enter tuşuna basın. Artık tek bir katıdırlar.
+
+<Session name="exercises/bearing-block/union" caption="3. Birleştirin" />
+
+### 4. Silindirleri çizin [#holes]
+
+Mil deliği ve bir cıvata deliği, [`CYLINDER`](/docs/commands/cylinder) ile silindir olarak: mil deliği `50,30` noktasında, `Diameter` `20` ve `40` yüksekliğinde; bir cıvata deliği `12,30` noktasında, çapı `10` ve `12` yüksekliğinde. Ardından deliği [`COPY`](/docs/commands/copy) ile `12,30` noktasından `76,0` ötesine kopyalayın.
+
+<Session name="exercises/bearing-block/holes" caption="4. Silindirleri çizin" />
+
+### 5. Çıkarın [#subtract]
+
+[`SUBTRACT`](/docs/commands/subtract): bloğu seçin ve Enter tuşuna basın, ardından üç silindiri seçip Enter. Mil deliği ve cıvata delikleri bloğun içinden geçer.
+
+<Session name="exercises/bearing-block/subtract" caption="5. Çıkarın" />
+
+### 6. Görünümü çevirin [#view]
+
+`-VIEW` ve `SEIso`, [`VSCURRENT`](/docs/commands/vscurrent) ve `Conceptual`, ardından modeli çerçevelemek için [`ZOOM`](/docs/commands/zoom) `Extents` ve 0.8x.
+
+<Session name="exercises/bearing-block/view" caption="6. Görünümü çevirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: conta](/docs/exercises/gasket): Başlangıç · Makine · 2D
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket): Başlangıç · Makine · 2D
+- [AutoCAD 2D çizim örneği: plan görünüşünde merdiven](/docs/exercises/stairs): Başlangıç · Mimarlık · 2D
+- [AutoCAD çizim örnekleri](/docs/exercises)

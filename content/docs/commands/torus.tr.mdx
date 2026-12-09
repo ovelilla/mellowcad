@@ -1,0 +1,76 @@
+---
+title: "AutoCAD TORUS komutu"
+metaTitle: "AutoCAD TORUS komutu (TOR): 3D simit"
+description: "AutoCAD TORUS komutu (TOR) 3D katı halkayı nasıl çizer: merkez, halka yarıçapı, boru yarıçapı, Diameter, 3P, 2P ve Ttr. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de TORUS kısayolu nedir?","answer":"TOR. Yazın ve Enter ya da Space tuşuna basın, sonra merkezi, halka yarıçapını ve boru yarıçapını verin: 0,0,0, 30 ve 8 oturumdaki simidi çizer."},{"question":"Yarıçap ile boru yarıçapı arasındaki fark nedir?","answer":"Yarıçap simidin merkezinden borunun ortasına kadar uzanır; boru yarıçapı borunun kendi yarıçapıdır. Dış çapı 76, boru kalınlığı 16 olan bir simidin yarıçapı 30, boru yarıçapı 8'dir."},{"question":"Rugby topu biçiminde simit nasıl çizilir?","answer":"Negatif bir yarıçap, ardından onun büyüklüğünden büyük bir boru yarıçapı verin: -5 ve 8 iki ucu sivri kapalı bir biçim oluşturur. Bundan büyük olmayan bir boru yarıçapı reddedilir ve yeniden sorulur."},{"question":"Simit neden iki çember gibi görünüyor?","answer":"Ona yukarıdan, planda bakıyorsunuz. Görünümü döndürün: ViewCube'un bir köşesi, -VIEW ve SEIso ya da 3DORBIT. VSCURRENT ile Conceptual onu gölgelendirir."}]
+---
+
+TORUS bir 3D katı halka, bir simit çizer: merkezi, sonra merkezden borunun ortasına kadar olan halka yarıçapını, sonra borunun yarıçapını verin. Halka UCS'nin XY düzleminde, merkezin Z'sinde durur. Boru isteminde verilen bir nokta, halkanın yarıçapın verildiği noktasından ölçülür. Halka yarıçapı temel katıların ortak varsayılanıdır, boru yarıçapının ise kendine ait bir varsayılanı vardır; Enter onu kabul eder. Simit geçerli katmanda oluşur ve Geri al onu tek adımda geri alır.
+
+Negatif bir halka yarıçapı ve ondan geniş bir boru, uçları sivri, rugby topu gibi bir top oluşturur; borusundan dar bir halka ise bir elma. 2D tel çerçeve ve Gizli stillerinde, `ISOLINES` değeri kadar, borunun ve halkanın çevresinde dolanan çizgilerle çizilir. [`LIST`](/docs/commands/list) konumunu, normalini, simit yarıçapını ve boru yarıçapını gösterir; Özellikler paletinde ikisini de yazabilirsiniz. Tutamaçları onu taşır, halkanın yarıçapını ve borunun yarıçapını ayarlar. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır.
+
+- **Komut:** `TORUS`
+- **Kısayollar:** `TOR`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `TOR` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="torus" caption="30 yarıçaplı, 8 yarıçaplı bir boru etrafında simit; Kavramsal görsel stilde güneydoğudan görünüm." />
+
+## Seçenekler [#options]
+
+### `3P` [#3p]
+
+Merkezde: üç nokta sorar; halka, onların düzleminde, onlardan geçen çemberdir.
+
+### `2P` [#2p]
+
+Merkezde: halkanın çapının iki ucunu sorar.
+
+### `Ttr` (`T`) [#ttr]
+
+Merkezde: Teğet kenetlemesiyle iki çizgi, çember ya da yay seçin ve bir yarıçap verin: halka ikisine de, onların yüksekliğinde değer.
+
+### `Diameter` (`D`) [#diameter]
+
+Halka yarıçapında: bunun yerine simidin çapını sorar. Boru yarıçapında: borunun çapını sorar. Her biri kendi varsayılanının iki katını sunar.
+
+### `2Point` (`2P`) [#2point]
+
+Boru yarıçapında: iki nokta sorar; boru yarıçapı aralarındaki mesafedir.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in bir yüzey nesnesine (surface) dönüştürdüğü simidin [`EXPLODE`](/docs/commands/explode) ile patlatılması: MellowCAD'de yüzey nesnesi olmadığı için simidi patlatamadığını söyler. Sıcak tutamaçtan Move, Rotate, Scale ve Mirror; AutoCAD'in `DISPSILH` ile çizdiği siluet.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#torus--tor--es-toroide--tor--pt-br-toroide--toro--fr-tore--tor--it-toro--tor--de-torus--tor--ru-тор--pl-torus--tor--cs-anuloid--anu--hu-tórusz--tor)
+
+## Sorular [#questions]
+
+### AutoCAD'de TORUS kısayolu nedir?
+
+`TOR`. Yazın ve Enter ya da Space tuşuna basın, sonra merkezi, halka yarıçapını ve boru yarıçapını verin: `0,0,0`, `30` ve `8` oturumdaki simidi çizer.
+
+### Yarıçap ile boru yarıçapı arasındaki fark nedir?
+
+Yarıçap simidin merkezinden borunun ortasına kadar uzanır; boru yarıçapı borunun kendi yarıçapıdır. Dış çapı 76, boru kalınlığı 16 olan bir simidin yarıçapı 30, boru yarıçapı 8'dir.
+
+### Rugby topu biçiminde simit nasıl çizilir?
+
+Negatif bir yarıçap, ardından onun büyüklüğünden büyük bir boru yarıçapı verin: `-5` ve `8` iki ucu sivri kapalı bir biçim oluşturur. Bundan büyük olmayan bir boru yarıçapı reddedilir ve yeniden sorulur.
+
+### Simit neden iki çember gibi görünüyor?
+
+Ona yukarıdan, planda bakıyorsunuz. Görünümü döndürün: ViewCube'un bir köşesi, `-VIEW` ve `SEIso` ya da [`3DORBIT`](/docs/commands/3dorbit). [`VSCURRENT`](/docs/commands/vscurrent) ile `Conceptual` onu gölgelendirir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD SPHERE komutu](/docs/commands/sphere)
+- [AutoCAD CYLINDER komutu](/docs/commands/cylinder)
+- [AutoCAD REVOLVE komutu](/docs/commands/revolve)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)

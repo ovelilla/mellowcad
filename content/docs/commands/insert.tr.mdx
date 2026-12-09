@@ -1,0 +1,68 @@
+---
+title: "AutoCAD INSERT komutu"
+metaTitle: "AutoCAD INSERT komutu (I): blok nasıl eklenir"
+description: "AutoCAD INSERT (I) ile blok nasıl eklenir: Bloklar paleti ya da komut satırında ölçek, dönüş açısı ve özniteliklerle -INSERT. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de INSERT kısayolu nedir?","answer":"I, ardından Enter ya da Space tuşu: AutoCAD 2027'deki gibi Bloklar paletini açar. -I ise komut satırında soran -INSERT komutudur. _INSERT AutoCAD hangi dilde olursa olsun çalışır."},{"question":"Komut satırından blok nasıl eklenir?","answer":"-I ve bloğun adını yazın, ardından ekleme noktasını seçin ve ölçeği ile dönüş açısını yanıtlayın; Enter her varsayılanı korur. Ad isteminde ? mevcut blokları listeler."},{"question":"Blok farklı bir ölçekte nasıl eklenir?","answer":"Ekleme noktasından sonra X ölçek faktörünü yazın ve ikisini eşit tutmak için Y faktöründe Enter tuşuna basın; ya da noktadan önce Scale seçeneğini seçip her ikisi için tek bir faktör yazın. Negatif bir faktör bloğu aynalar. Bloklar paletinde faktörü Seçenekler'deki X ve Y alanlarına yazın ya da noktadan sonra sorulması için Ölçek kutusunu işaretleyin."},{"question":"Başka bir çizimden blok nasıl eklenir?","answer":"Dosyasından eklenemez: INSERT yalnızca çizimde tanımlı blokları yerleştirir. Bunun yerine bloğun bir referansını kopyalayın (Ctrl+C), bloğu istediğiniz çizimi açın ve yapıştırın (Ctrl+V): blok da referansla birlikte gelir; ancak o çizimde aynı adda bir blok zaten varsa, o çizimdeki tanım korunur."}]
+---
+
+INSERT (ekle) çizimde tanımlı bir bloğu referans olarak yerleştirir: [`BLOCK`](/docs/commands/block) komutunun oluşturduğu tek tanımdan çizilen, kendi noktası, ölçeği ve dönüş açısı olan bir kopya daha. AutoCAD 2027'nin INSERT komutu gibi, çizimin bloklarını gösteren Bloklar paletini açar: birine tıklayın, komut satırı ekleme noktasını ister ve blok imlecin altında sürüklenir; ölçeği ve dönüş açısı paletin Seçenekler bölümündedir ve orada bunların sorulması da sağlanabilir. Palet açık kalır; böylece bloklar ardı ardına, her biri için tek tıklamayla eklenir.
+
+`-INSERT` her şeyi komut satırında sorar: bloğun adı (Enter önerileni alır: son eklenen blok, yoksa son tanımlanan), ekleme noktası, ardından X ölçek faktörü, Y ölçek faktörü (Enter X'inkini alır) ve dönüş açısı. Negatif bir faktör bloğu yansıtır, eşit olmayan faktörler onu uzatır: içindeki bir çember elips olarak çizilir. Öznitelikleri olan bir blok ardından her değeri kendi istemiyle, varsayılanını önererek sorar. Bloğun 0 katmanındaki nesneleri referansın katmanını alır, diğerleri kendi katmanlarını korur. Her ekleme, Geri al ile geri alınan bir adımdır.
+
+- **Komut:** `INSERT`
+- **Kısayollar:** `I`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `I` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="insert" caption="Blok yapılan bir sandalye, bir masaya iki kez ekleniyor: biri noktasından sonra 180 döndürülerek, diğeri noktadan önce Rotate ile 90 döndürülerek." />
+
+## Seçenekler [#options]
+
+### `?` [#list]
+
+Blok adı isteminde: [`BLOCK`](/docs/commands/block) komutunun yaptığı gibi çizimdeki blokları listeler ve sona erer.
+
+### `Scale` (`S`) [#scale]
+
+Ekleme noktası isteminde: her iki eksen için tek bir faktör ister, ardından noktayı yeniden sorar; blok bu boyutta sürüklenir. Noktadan sonra X ve Y faktörleri sorulmaz.
+
+### `Rotate` (`R`) [#rotate]
+
+Ekleme noktası isteminde: açıyı yazılarak ya da iki nokta arasında ister, ardından noktayı yeniden sorar; blok döndürülmüş olarak sürüklenir. Noktadan sonra dönüş açısı sorulmaz.
+
+## Henüz yapmadıkları [#missing]
+
+Başka bir çizim dosyasını ekleme: yalnızca çizimde tanımlı bloklar eklenebilir, çizimde bulunmayan bir ad reddedilir. Ekleme noktasında Basepoint, X, Y, Z, Explode ve Repeat; X ölçeğinde Corner ve XYZ, ve karşı köşe için seçilen bir nokta. Eşit olmayan X ve Y faktörlerinde bir yazı ya da öznitelik uzatılmak yerine X'in boyutunda çizilir, bir polyline yayı da yay olarak kalır; negatif X bir yazıyı ters yazmaz. ATTDIA 1, ekleme sırasında Edit Attributes iletişim kutusu ve ATTREQ 0. Özellikler paletindeki Açıklayıcı, Blok birimi ve Birim faktörü. ByBlock: bir bloğun içindeki nesne, AutoCAD'de ByBlock çizilmiş bir nesnenin yaptığı gibi referansın kendi rengini, çizgi tipini ya da çizgi kalınlığını alamaz.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#insert--i--insert---i--es-insert--in--insert---in--pt-br-inserir--i--inserirurl--inserird--inserir---i--fr-inserer--i--inserurl--inserer---i--it-inser--in--inserurl--inser---in--de-einfüge--ein--urleinfügen--einfüge---e--ru-вставить--в--урлвставь--диалвст--вставить---в--pl-wstaw--w--wstawurl--odwstaw--wstaw---w--cs-vlož--vl--vložurl--vlož---vl--hu-beill--be--urlbeill--beill---be)
+
+## Sorular [#questions]
+
+### AutoCAD'de INSERT kısayolu nedir?
+
+`I`, ardından Enter ya da Space tuşu: AutoCAD 2027'deki gibi Bloklar paletini açar. `-I` ise komut satırında soran `-INSERT` komutudur. `_INSERT` AutoCAD hangi dilde olursa olsun çalışır.
+
+### Komut satırından blok nasıl eklenir?
+
+`-I` ve bloğun adını yazın, ardından ekleme noktasını seçin ve ölçeği ile dönüş açısını yanıtlayın; Enter her varsayılanı korur. Ad isteminde `?` mevcut blokları listeler.
+
+### Blok farklı bir ölçekte nasıl eklenir?
+
+Ekleme noktasından sonra X ölçek faktörünü yazın ve ikisini eşit tutmak için Y faktöründe Enter tuşuna basın; ya da noktadan önce `Scale` seçeneğini seçip her ikisi için tek bir faktör yazın. Negatif bir faktör bloğu aynalar. Bloklar paletinde faktörü Seçenekler'deki X ve Y alanlarına yazın ya da noktadan sonra sorulması için Ölçek kutusunu işaretleyin.
+
+### Başka bir çizimden blok nasıl eklenir?
+
+Dosyasından eklenemez: INSERT yalnızca çizimde tanımlı blokları yerleştirir. Bunun yerine bloğun bir referansını kopyalayın (Ctrl+C), bloğu istediğiniz çizimi açın ve yapıştırın (Ctrl+V): blok da referansla birlikte gelir; ancak o çizimde aynı adda bir blok zaten varsa, o çizimdeki tanım korunur.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD BLOCK komutu](/docs/commands/block)
+- [BLOCKSPALETTE](/docs/commands#blockspalette): Bloklar paletini gösterin
+- [AutoCAD ATTEDIT komutu](/docs/commands/attedit)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)

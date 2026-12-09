@@ -11,6 +11,7 @@ import {
 import { DEFAULT_HATCH_PATTERN_ID } from "../domain/hatchPatterns"
 import { LINETYPE_BYLAYER } from "../domain/linetypes"
 import { isPointMode } from "../domain/entities"
+import { typedUpper } from "../i18n/keywords"
 import { LINEWEIGHT_BYLAYER, LINEWEIGHTS } from "../domain/lineweights"
 import {
   type DocumentSettings,
@@ -701,7 +702,7 @@ const BY_NAME = new Map(
 
 /** The variable `name` names, case-blind; global names only (p100). */
 export function systemVariableNamed(name: string): SystemVariable | undefined {
-  return BY_NAME.get(name.trim().toUpperCase())
+  return BY_NAME.get(typedUpper(name.trim()))
 }
 
 /**
@@ -765,7 +766,7 @@ function colorNamed(
   typed: string,
   ctx: ToolContext
 ): string | typeof COLOR_BYLAYER | null {
-  const word = typed.replace(/^#/, "").toUpperCase()
+  const word = typedUpper(typed.replace(/^#/, ""))
   if (/^\d+$/.test(word)) {
     const index = Number(word)
     if (index === 256) return COLOR_BYLAYER

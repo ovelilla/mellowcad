@@ -1,0 +1,64 @@
+---
+title: "AutoCAD 3DPOLY komutu"
+metaTitle: "AutoCAD 3DPOLY komutu (3P): 3D polyline çizimi"
+description: "AutoCAD 3DPOLY (3P) komutu nasıl kullanılır: her noktası kendi Z'sinde, düz parçalı 3D polyline, Close ve Undo, PLINE'dan farkı. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3DPOLY kısayolu nedir?","answer":"3P, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _3DPOLY de."},{"question":"PLINE ile 3DPOLY arasındaki fark nedir?","answer":"PLINE ile çizilen polyline tek bir düzlemde durur, yayları ve genişlikleri olabilir. Bir 3D polyline'ın yalnızca düz parçaları vardır, ama her köşesi farklı bir yükseklikte olabilir: bir boru hattı, bir yolun eksen çizgisi, bir kablo."},{"question":"Farklı yüksekliklerde 3D polyline nasıl çizilir?","answer":"Her noktayı Z'siyle yazın, x,y,z, ya da istediğiniz yükseklikteki nesnelere kenetlenin. Dinamik giriş açıkken ilkinden sonraki noktalar görecelidir: 60,0,15, son noktadan X boyunca 60, yukarı doğru 15 gider."},{"question":"3D polyline nasıl yumuşatılır?","answer":"Onu PEDIT ile düzenleyip Spline curve seçeneğini seçin: köşelerin çerçevelediği yumuşak bir eğri. Decurve onu yeniden düzleştirir."}]
+---
+
+3DPOLY bir 3D polyline çizer: her biri kendi Z değerine sahip noktalardan geçen düz parçalar, tek bir nesne olarak. Başlangıç noktasını, ardından her parça için bir bitiş noktası verin, ta ki Enter komutu bitirene kadar; yalnızca bir başlangıç noktası bile tek köşeli bir polyline olarak saklanır. Başlangıç noktasında Enter `Invalid point.` ile reddedilir: LINE'daki Continue seçeneği burada yoktur. Z ile yazılan bir nokta onu korur, `30,0,15`; Z'siz yazılan ya da tıklanan bir nokta çalışma düzleminin yükseltisinde durur, bir nesneye kenetlenen nokta ise nesnenin o noktadaki Z değerini alır. Noktalar geçerli UCS'de okunur.
+
+[`PLINE`](/docs/commands/pline) ile çizilenden farklı olarak düzlemi, yayları, genişlikleri ve kalınlığı yoktur; çizgi tipi ne olursa olsun sürekli çizilir, çizgi tipini yine de saklar. Bütün polyline, `U` komutunun geri aldığı tek bir adımdır; Esc tuşu çizilmiş olanı korur. PEDIT onu daha kısa bir seçenek listesiyle düzenler, Spline curve seçeneği de ona yumuşak bir eğri oturtur.
+
+- **Komut:** `3DPOLY`
+- **Kısayollar:** `3P`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `3P` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="3dpoly" caption="Zemindeki 60'a 40'lık bir dikdörtgenin her köşesinde 15 yükselen bir 3D polyline, güneydoğudan görünüş." />
+
+## Seçenekler [#options]
+
+### `Close` (`C`) [#close]
+
+İkinci parçadan itibaren: başlangıç noktasına geri bir parça çizer ve biter.
+
+### `Undo` (`U`) [#undo]
+
+Son köşeyi geri alır ve bir öncekinden devam eder. Hiç parça kalmadığında: `All segments already undone.`.
+
+## Henüz yapmadıkları [#missing]
+
+Eğri oturtulmuş bir 3D polyline, Özellikler paletinin Uydur/Yumuşat satırında Yok olarak görünür (AutoCAD buna İkinci derece ya da Kübik der) ve orada değiştirilemez. Tarama sınırı ya da ARRAYPATH'in yolu olamaz, paletin de Material satırı yoktur. Dinamik giriş başlangıç noktasını tek kutuda ister, Z'si ikinci virgülden sonra yazılır; AutoCAD ise X, Y ve Z alanları gösterir. Tutamaçların üzerine gelince açılan menüleri: Stretch, Add Vertex, Remove Vertex ve diğerleri.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#3dpoly--3p--es-3dpol--3p--pt-br-poli3d--p3--fr-poly3d--3p--it-3dpoli--3p--de-3dpoly--3dp--ru-3dплиния--3п--3-плиния--pl-3wplinia--3p--cs-3dkřivka--3k--hu-3dvlánc--3v)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3DPOLY kısayolu nedir?
+
+`3P`, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde `_3DPOLY` de.
+
+### PLINE ile 3DPOLY arasındaki fark nedir?
+
+[`PLINE`](/docs/commands/pline) ile çizilen polyline tek bir düzlemde durur, yayları ve genişlikleri olabilir. Bir 3D polyline'ın yalnızca düz parçaları vardır, ama her köşesi farklı bir yükseklikte olabilir: bir boru hattı, bir yolun eksen çizgisi, bir kablo.
+
+### Farklı yüksekliklerde 3D polyline nasıl çizilir?
+
+Her noktayı Z'siyle yazın, `x,y,z`, ya da istediğiniz yükseklikteki nesnelere kenetlenin. Dinamik giriş açıkken ilkinden sonraki noktalar görecelidir: `60,0,15`, son noktadan X boyunca 60, yukarı doğru 15 gider.
+
+### 3D polyline nasıl yumuşatılır?
+
+Onu [`PEDIT`](/docs/commands/pedit) ile düzenleyip Spline curve seçeneğini seçin: köşelerin çerçevelediği yumuşak bir eğri. Decurve onu yeniden düzleştirir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PLINE komutu](/docs/commands/pline)
+- [AutoCAD PEDIT komutu](/docs/commands/pedit)
+- [AutoCAD SPLINE komutu](/docs/commands/spline)
+- [AutoCAD UCS komutu](/docs/commands/ucs)

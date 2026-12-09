@@ -189,6 +189,16 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "turkish",
+    sources: [
+      { file: "docs/i18n/tr.md", quote: "there is no Turkish AutoCAD" },
+      {
+        file: "docs/i18n/tr.md",
+        quote: "typed with `İ` or `ı` is read as with `I`, in every language",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

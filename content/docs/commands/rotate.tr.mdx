@@ -1,0 +1,66 @@
+---
+title: "AutoCAD ROTATE komutu"
+metaTitle: "AutoCAD ROTATE komutu (RO): döndürme, Reference"
+description: "AutoCAD ROTATE (RO) nasıl kullanılır, istem istem: temel nokta ve açı, aslını korumak için Copy, bir açıya döndürmek için Reference. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ROTATE kısayolu nedir?","answer":"RO, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; _ROTATE ise AutoCAD'in her dil sürümünde çalışır."},{"question":"Bir nesne başka bir nesneyle hizalanacak şekilde nasıl döndürülür?","answer":"Reference seçin, nesnenin kenarı boyunca iki nokta seçin, ardından Points seçin ve nesnenin izlemesi gereken çizgi boyunca iki nokta seçin."},{"question":"Nesne aslı korunarak nasıl döndürülür?","answer":"Açıyı vermeden önce Copy seçin: kopya döner, asıl nesne yerinde kalır."},{"question":"ROTATE neden ters yöne döndürüyor?","answer":"Pozitif açı, ilk satırdaki ANGDIR değerinin bildirdiği gibi saat yönünün tersine döndürür. Saat yönünde döndürmek için -30 gibi negatif bir açı yazın."}]
+---
+
+ROTATE (döndür) seçtiğiniz nesneleri bir temel nokta etrafında döndürür: nesneleri seçin, temel noktayı verin, ardından açıyı; açı yazılır ya da temel noktaya göre yönü açıyı veren bir nokta olarak seçilir. İlk satırı hangi yönün pozitif olduğunu (varsayılan olarak saat yönünün tersi, ANGDIR) ve 0'ın nerede olduğunu (ANGBASE) bildirir. Açı isteminde Enter son döndürmeyi yineler; yeni bir çizimde bu 0'dır. Nesneler temel noktadan geçen, UCS'nin Z eksenine paralel bir eksen etrafında döner; bu yüzden 3D'de yüksekliklerini korurlar. Döndürme Geri al ile geri alınan tek adımdır.
+
+- **Komut:** `ROTATE`
+- **Kısayollar:** `RO`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `RO` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="rotate" caption="Bir dikdörtgen Copy ile köşesi etrafında 30° döndürülmüş, aslı korunmuş." />
+
+## Seçenekler [#options]
+
+### `Copy` (`C`) [#copy]
+
+Bir kopyayı döndürür ve nesneleri yerinde bırakır; `Rotating a copy of the selected objects.` der. Ardından istem açıyı yeniden sorar.
+
+### `Reference` (`R`) [#reference]
+
+Elinizdeki bir açıdan istediğiniz açıya döndürür: referans açıyı (yazılarak ya da onu ölçen iki noktayla), ardından yeni açıyı sorar ve aradaki fark kadar döndürür. Eğik bir kenarı yataya getirmek için iki ucunu referans olarak seçin ve 0 yazın.
+
+### `Points` (`P`) [#points]
+
+Reference seçeneğinin yeni açı isteminde: yeni açı, seçtiğiniz iki nokta arasındaki çizginin açısıdır; böylece nesneler önceden çizilmiş bir kenarla hizalanır.
+
+## Henüz yapmadıkları [#missing]
+
+Açıyı verirken döndürülen küme imleci her nesnenin rengiyle izler, ama çizgi tipiyle ya da çizgi kalınlığıyla değil.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#rotate--ro--es-gira--gi--pt-br-rotac--ro--fr-rotation--ri--it-ruota--ru--de-drehen--dh--ru-повернуть--пов--pl-obróć--ob--cs-otoč--ot--hu-forgat--for)
+
+## Sorular [#questions]
+
+### AutoCAD'de ROTATE kısayolu nedir?
+
+`RO`, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; `_ROTATE` ise AutoCAD'in her dil sürümünde çalışır.
+
+### Bir nesne başka bir nesneyle hizalanacak şekilde nasıl döndürülür?
+
+`Reference` seçin, nesnenin kenarı boyunca iki nokta seçin, ardından `Points` seçin ve nesnenin izlemesi gereken çizgi boyunca iki nokta seçin.
+
+### Nesne aslı korunarak nasıl döndürülür?
+
+Açıyı vermeden önce `Copy` seçin: kopya döner, asıl nesne yerinde kalır.
+
+### ROTATE neden ters yöne döndürüyor?
+
+Pozitif açı, ilk satırdaki ANGDIR değerinin bildirdiği gibi saat yönünün tersine döndürür. Saat yönünde döndürmek için `-30` gibi negatif bir açı yazın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD MOVE komutu](/docs/commands/move)
+- [AutoCAD COPY komutu](/docs/commands/copy)
+- [AutoCAD MIRROR komutu](/docs/commands/mirror)
+- [AutoCAD SCALE komutu](/docs/commands/scale)

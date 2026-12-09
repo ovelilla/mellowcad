@@ -1,0 +1,74 @@
+---
+title: "AutoCAD ELLIPSE komutu"
+metaTitle: "AutoCAD ELLIPSE komutu (EL): elips nasıl çizilir"
+description: "AutoCAD ELLIPSE (EL) ile elips çizimi, istem istem: bir eksen ve diğer yarı eksen, Center, Rotation ve eliptik yay için Arc. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ELLIPSE kısayolu nedir?","answer":"EL yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; _ELLIPSE ise AutoCAD'in her dilinde çalışır."},{"question":"AutoCAD'de yarım elips nasıl çizilir?","answer":"Arc seçeneğini seçin, ekseni ve uzaklığı verin, sonra başlangıç açısı olarak 0, bitiş açısı olarak 180 girin. Ya da varsayılan olarak 180 derece tarayan Included isteminde Enter tuşuna basın."},{"question":"Elips merkezinden nasıl çizilir?","answer":"Center seçeneğini seçin, merkezi verin, sonra bir eksenin ucunu, sonra merkezden diğer eksenin ucuna olan uzaklığı: elipsin iki yarı ekseni."},{"question":"AutoCAD'de izometrik çember nasıl çizilir?","answer":"AutoCAD onu, snap stili izometrik olduğunda ELLIPSE'in Isocircle seçeneğiyle çizer. İkisi de MellowCAD'de henüz yok."}]
+---
+
+ELLIPSE bir elipsi bir ekseninin iki ucundan, sonra ortasından diğer eksenin ucuna olan uzaklıktan çizer: bu uzaklık diğer eksenin yarı uzunluğudur. İki eksenden herhangi biri uzun eksen olabilir. AutoCAD'deki gibi gerçek bir elipstir, polyline değil; bu yüzden Merkez, Çeyrek ve En yakın kenetlemeleri ona oturur, tutamaçları onu taşır ve her yarı ekseni ayarlar. İkinci ucu verirken birinci uçtan kehribar renkli kesik bir çizgi uzanır; uzaklık isteminde elips imleci izler. Elips geçerli katmanda, sabitlendiği anda geçerli olan özelliklerle oluşur.
+
+- **Komut:** `ELLIPSE`
+- **Kısayollar:** `EL`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `EL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="ellipse" caption="Bir ekseninin iki ucuyla çizilen bir elips, Center ile çizilen bir elips ve 0'dan 180 dereceye yarım bir eliptik yay (Arc)." />
+
+## Seçenekler [#options]
+
+### `Arc` (`A`) [#arc]
+
+Eliptik bir yay çizer: elipsle aynı istemler, sonra verdiğiniz ilk eksenin ucundan saat yönünün tersine ölçülen bir başlangıç açısı ve bir bitiş açısı.
+
+### `Center` (`C`) [#center]
+
+Merkezden başlar: sonra bir eksenin ucu, sonra diğer eksene olan uzaklık.
+
+### `Rotation` (`R`) [#rotation]
+
+Uzaklık yerine: elipsin ilk ekseni etrafında döndürüldüğü açı; o açıdan görülen bir çember gibi. 0 bir çember çizer; 90 dereceden en çok 0.6 derece farklı bir açı `*Invalid*` iletisiyle reddedilir.
+
+### `Parameter` (`P`) [#parameter]
+
+Bir yayda başlangıç ya da bitiş açısı yerine: elipsin türetildiği çember üzerindeki açı, yani AutoCAD'in parametresi. `Angle` açılara geri döner.
+
+### `Included angle` (`I`) [#included-angle]
+
+Bir yayda bitiş açısı yerine: başlangıçtan ne kadar taradığı. Enter 180'i, yani elipsin yarısını alır.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'in yalnızca izometrik snap stilinde sunduğu Isocircle; bu stil burada yok. PELLIPSE 1, yani polyline olarak çizilen elips. Elipsi taramak ya da ölçülendirmek, üzerinde Kesişim, Teğet ve Dik kenetlemeleri. Eliptik yayın uçlarındaki ok biçimli tutamaçlar (burada kare çizilir) ve bir tutamaç sıcakken uzunluk ya da açı yazmak. Uzaklık isteminde Z değeri olan bir nokta planda ölçülür; AutoCAD ise onu uzayda ölçer.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#ellipse--el--es-elipse--el--pt-br-elipse--el--fr-ellipse--el--it-ellisse--el--de-ellipse--el--ru-эллипс--э--pl-elipsa--e--cs-elipsa--el--hu-ellipsz--ell)
+
+## Sorular [#questions]
+
+### AutoCAD'de ELLIPSE kısayolu nedir?
+
+`EL` yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; `_ELLIPSE` ise AutoCAD'in her dilinde çalışır.
+
+### AutoCAD'de yarım elips nasıl çizilir?
+
+`Arc` seçeneğini seçin, ekseni ve uzaklığı verin, sonra başlangıç açısı olarak `0`, bitiş açısı olarak `180` girin. Ya da varsayılan olarak 180 derece tarayan `Included` isteminde Enter tuşuna basın.
+
+### Elips merkezinden nasıl çizilir?
+
+`Center` seçeneğini seçin, merkezi verin, sonra bir eksenin ucunu, sonra merkezden diğer eksenin ucuna olan uzaklığı: elipsin iki yarı ekseni.
+
+### AutoCAD'de izometrik çember nasıl çizilir?
+
+AutoCAD onu, snap stili izometrik olduğunda ELLIPSE'in Isocircle seçeneğiyle çizer. İkisi de MellowCAD'de henüz yok.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD CIRCLE komutu](/docs/commands/circle)
+- [AutoCAD ARC komutu](/docs/commands/arc)
+- [AutoCAD OFFSET komutu](/docs/commands/offset)
+- [AutoCAD BREAK komutu](/docs/commands/break)

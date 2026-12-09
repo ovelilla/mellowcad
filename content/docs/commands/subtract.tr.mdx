@@ -1,0 +1,64 @@
+---
+title: "AutoCAD SUBTRACT komutu"
+metaTitle: "AutoCAD SUBTRACT komutu (SU): çıkarma"
+description: "AutoCAD SUBTRACT komutu (SU) nasıl kullanılır: kalacak katılar ya da bölgeler, Enter, sonra onlardan çıkarılacaklar; delikler ve alanlar. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de SUBTRACT kısayolu nedir?","answer":"SU, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de _SUBTRACT."},{"question":"Bir katı diğerinden nasıl çıkarılır?","answer":"Çıkarılacak katıyı diğeriyle örtüştüğü yerde çizin: delik için kutunun içinden geçen bir silindir. SUBTRACT'i çalıştırın, kutuyu seçip Enter tuşuna basın, sonra silindiri seçip Enter tuşuna basın: kutu delikli kalır, silindir gider. Sıra önemlidir, çünkü önce seçtiğiniz şey kalır."},{"question":"AutoCAD'de SUBTRACT neden çalışmıyor?","answer":"Çoğu zaman sıra yüzünden: kalacak olan ilk kümeye, çıkarılacak olan ikinciye girer. İlk kümede hiç katı ya da bölge yoksa ya da ikincide ilk kümede olmayan hiçbiri yoksa “No solids, surfaces, or regions selected.” der ve biter; ikinciden hiçbir şey ilkinden çıkarılamıyorsa, örneğin bir bölgeden katı ya da başka düzlemdeki bir bölge, “At least two solids, surfaces, or coplanar regions must be selected.” der ve hiçbir şeyi değiştirmez. Çizgiler ve polyline'lar önce bölgeye dönüştürülmelidir. Bir Boolean işleminin başarısız olduğunu söylüyorsa, katılar MellowCAD'in henüz çözemediği bir biçimde buluşuyordur ve olduğu gibi bırakılır."},{"question":"AutoCAD'de alan nasıl çıkarılır?","answer":"Bir 2D biçimi başka birinden kesmek için ikisini de REGION ile bölge yapın ve içtekini dıştakinden SUBTRACT ile çıkarın: çemberi çıkarılmış bir kare, delikli tek bir bölge olur. Çizimi değiştirmeden alan ölçmek için AREA, Subtract ile alanları ara toplamından çıkarır."},{"question":"Nesneyi silmeden çıkarma yapılabilir mi?","answer":"SUBTRACT, AutoCAD'deki gibi çıkardığını siler. Onu korumak için önce yerinde kopyalayın: COPY, nesne ve Enter, 0,0 temel noktası, sonra yine Enter; nesne 0,0 kadar, kendi üzerine kopyalanır. SUBTRACT ardından ikisinden birini kullanır."}]
+---
+
+SUBTRACT (çıkarma) 3D katıları başka katılardan ya da bölgeleri aynı düzlemdeki bölgelerden çıkarır: bir kutudan çıkarılan silindir içinden geçen bir delik bırakır, bir kareden çıkarılan çember de delikli bir kare. İki kez sorar. Önce `Select solids, surfaces, and regions to subtract from ..` der ve Enter'a kadar kalacak nesneleri ister; sonra `Select solids, surfaces, and regions to subtract ..` der ve yine Enter'a kadar çıkarılacak nesneleri ister. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur.
+
+İlk kümenin katıları tek bir katı olur ve ikinci kümenin her katısı, örtüşsün ya da örtüşmesin, ondan çıkarılır ve silinir. Bölgeler düzlem düzlem işlenir: ilk kümenin bir düzlemdeki bölgeleri birleştirilir, ikinci kümenin o düzlemdekileri onlardan çıkarılır ve silinir; ilk kümenin hiç bölgesi olmayan bir düzlemdeki bölge olduğu gibi bırakılır. Katı sonuç bileşik bir katıdır; artık kutu ya da silindir değildir ve geçmişi yoktur. Geriye hiçbir şey kalmadığında `Null solid created - deleted` ya da `Null region created - deleted` der ve onları siler. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'in 3D'si henüz kısmidir: katılar vardır, yüzey nesneleri ve mesh'ler yoktur.
+
+- **Komut:** `SUBTRACT`
+- **Kısayollar:** `SU`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SU` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="subtract" caption="SUBTRACT ile bir kutudan çıkarılan silindir, içinden geçen bir delik: önce kutu, sonra silindir seçildi." />
+
+## Henüz yapmadıkları [#missing]
+
+Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüzey, ikisi de extrude edilmiş spline'ların yan yüzeyleri değilse. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. SUBTRACT'ten sonra Previous, AutoCAD'in silinen nesnelerin hiçbirini bulamadığı yerde, önceki seçim kümesi olmadığını söyler. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#subtract--su--es-diferencia--dif--pt-br-subtrair--su--fr-soustraction--su--it-sottrai--sot--de-differenz--di--ru-вычитание--выч--pl-różnica--roz--cs-rozdíl--rz--hu-kivon--kv)
+
+## Sorular [#questions]
+
+### AutoCAD'de SUBTRACT kısayolu nedir?
+
+`SU`, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de `_SUBTRACT`.
+
+### Bir katı diğerinden nasıl çıkarılır?
+
+Çıkarılacak katıyı diğeriyle örtüştüğü yerde çizin: delik için kutunun içinden geçen bir silindir. SUBTRACT'i çalıştırın, kutuyu seçip Enter tuşuna basın, sonra silindiri seçip Enter tuşuna basın: kutu delikli kalır, silindir gider. Sıra önemlidir, çünkü önce seçtiğiniz şey kalır.
+
+### AutoCAD'de SUBTRACT neden çalışmıyor?
+
+Çoğu zaman sıra yüzünden: kalacak olan ilk kümeye, çıkarılacak olan ikinciye girer. İlk kümede hiç katı ya da bölge yoksa ya da ikincide ilk kümede olmayan hiçbiri yoksa `No solids, surfaces, or regions selected.` der ve biter; ikinciden hiçbir şey ilkinden çıkarılamıyorsa, örneğin bir bölgeden katı ya da başka düzlemdeki bir bölge, `At least two solids, surfaces, or coplanar regions must be selected.` der ve hiçbir şeyi değiştirmez. Çizgiler ve polyline'lar önce bölgeye dönüştürülmelidir. Bir Boolean işleminin başarısız olduğunu söylüyorsa, katılar MellowCAD'in henüz çözemediği bir biçimde buluşuyordur ve olduğu gibi bırakılır.
+
+### AutoCAD'de alan nasıl çıkarılır?
+
+Bir 2D biçimi başka birinden kesmek için ikisini de [`REGION`](/docs/commands/region) ile bölge yapın ve içtekini dıştakinden SUBTRACT ile çıkarın: çemberi çıkarılmış bir kare, delikli tek bir bölge olur. Çizimi değiştirmeden alan ölçmek için [`AREA`](/docs/commands/area), `Subtract` ile alanları ara toplamından çıkarır.
+
+### Nesneyi silmeden çıkarma yapılabilir mi?
+
+SUBTRACT, AutoCAD'deki gibi çıkardığını siler. Onu korumak için önce yerinde kopyalayın: [`COPY`](/docs/commands/copy), nesne ve Enter, 0,0 temel noktası, sonra yine Enter; nesne 0,0 kadar, kendi üzerine kopyalanır. SUBTRACT ardından ikisinden birini kullanır.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 3D çizim örneği: bağlantı plakası](/docs/exercises/mounting-plate)
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD UNION komutu](/docs/commands/union)
+- [AutoCAD INTERSECT komutu](/docs/commands/intersect)
+- [AutoCAD REGION komutu](/docs/commands/region)
+- [AutoCAD CYLINDER komutu](/docs/commands/cylinder)
+- [AutoCAD SLICE komutu](/docs/commands/slice)

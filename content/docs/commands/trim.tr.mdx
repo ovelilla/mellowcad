@@ -1,0 +1,87 @@
+---
+title: "AutoCAD TRIM komutu"
+metaTitle: "AutoCAD TRIM komutu (TR): nasıl kullanılır"
+description: "AutoCAD TRIM komutu (TR) nasıl kullanılır: Quick ve Standard modları, kesici kenarlar, Fence ve Crossing, uzatmak için Shift. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de TRIM kısayolu nedir?","answer":"TR, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de _TRIM."},{"question":"TRIM neden çizginin tamamını siliyor?","answer":"Çünkü TRIM, AutoCAD'in 2021 sürümünden beri varsayılanı olan Quick modundadır: hiçbir kenarın kesmediği bir nesneye yapılan seçim onu siler. TRIM'in onu bırakıp bunu söylemesi için mOde, ardından Standard seçeneğini seçin."},{"question":"Birçok çizgi aynı anda nasıl budanır?","answer":"Boş bir yere tıklayın ve ikinci bir nokta seçin: o çitin kestiği her nesne tek adımda budanır. Ya da Crossing seçeneğini seçin ve kaldırılacak parçaların üzerine bir pencere çizin."},{"question":"TRIM ile çizgi nasıl uzatılır?","answer":"Çizgiyi uzatılacak ucunun yakınından seçerken Shift tuşunu basılı tutun: EXTEND ile olduğu gibi en yakın kenara uzar; Shift olmadan yapılan sonraki seçim yine budar."}]
+---
+
+TRIM (buda), bir nesneyi başka nesnelerin onu kestiği yere kadar keser: kaldırılacak parçayı seçersiniz, parça her iki yanda en yakın kesişime kadar gider. AutoCAD'deki gibi Quick modunda başlar: her nesne bir kesici kenardır ve hiçbir şeyin kesmediği bir nesne bütünüyle silinir. Seçerken Shift tuşunu basılı tutmak, bunun yerine nesneyi [`EXTEND`](/docs/commands/extend) gibi en yakın kenara uzatır. Her seçim, Geri al'ın geri aldığı tek bir adımdır; Enter komutu bitirir.
+
+- **Komut:** `TRIM`
+- **Kısayollar:** `TR`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `TR` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="trim" caption="Kendisini kesen iki çizgiye kadar budanan bir çizgi: Quick modunda her uç bir kez seçildi." />
+
+## Seçenekler [#options]
+
+### `cuTting edges` (`T`) [#cutting]
+
+Hangi nesnelerin keseceğini seçer: onları seçin ya da her nesneyi almak için Enter tuşuna basın. Bundan sonra, mod ne olursa olsun, komut bitene kadar yalnızca onlar keser.
+
+### `Fence` (`F`) [#fence]
+
+Enter'a kadar istediğiniz kadar bir çizginin noktalarını sorar: kestiği her nesne, kestiği yerden tek adımda budanır. Standard modu onu listeler; Quick modu da kabul eder ve orada boşluğa yapılan bir seçim kendiliğinden iki noktalı bir çit başlatır.
+
+### `Crossing` (`C`) [#crossing]
+
+Bir pencerenin iki köşesini sorar: çerçevesinin kestiği her şey tek adımda budanır. Tamamen pencerenin içinde kalan bir nesne, çerçevenin kestiği bir nesne sayılmaz.
+
+### `mOde` (`O`) [#mode]
+
+`Quick` ile `Standard` arasında geçiş yapar. Standard modunda TRIM önce kesici kenarları sorar (Enter hepsini alır), hiçbir kenarın kesmediği bir nesneyi `Does not intersect with the cutting edge.` ile bırakır, Fence ve Edge seçeneklerini listeler; boşluğa yapılan seçim de bir kesen pencere başlatır. Mod hem TRIM'in hem EXTEND'in modudur ve oturum boyunca sürer.
+
+### `Edge` (`E`) [#edge]
+
+Yalnızca Standard modunda. `Extend` ile bir kenar, uzatılsaydı keseceği yerden de keser: bir çizgi iki yöne, bir yay da çemberi boyunca. Varsayılan `No extend` seçeneğidir.
+
+### `eRase` (`R`) [#erase]
+
+Komuttan çıkmadan nesneleri siler: onları seçin, sonra Enter onları siler; bu, TRIM'in Geri al ile geri alınabilen bir adımıdır.
+
+### `Undo` (`U`) [#undo]
+
+İstem bir yanıt aldıktan sonra listelenir (bir seçim, bir çit, bir pencere): son budamayı geri alır; geri alınacak bir şey kalmadığında bunu söyler.
+
+## Henüz yapmadıkları [#missing]
+
+Project: AutoCAD'in izdüşüm seçeneği (None, Ucs, View) sunulmaz; her şey, AutoCAD'in varsayılanı Ucs gibi, UCS'nin XY düzlemine izdüşürülerek hesaplanır. Bir çit henüz imleçle sürüklenemez, yalnızca nokta nokta seçilir. Budama modu ve Edge'in seçimi oturum boyunca sürer; AutoCAD ise onları bir oturumdan diğerine korur. UCS'ye açılı duran bir nesne, spline dışında, ne keser ne de budanır.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#trim--extend--es-recorta--rr--alarga--al--pt-br-aparar--ap--estender--est--fr-ajuster--aj--prolonger--pr--prolonge--it-taglia--ta--estendi--es--de-stutzen--su--dehnen--de--ru-обрезать--обр--удлинить--у--pl-utnij--ut--wydłuż--wyd--cs-ořež--or--prodluž--pd--hu-metsz--me--elér--el)
+
+## Sorular [#questions]
+
+### AutoCAD'de TRIM kısayolu nedir?
+
+`TR`, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de `_TRIM`.
+
+### TRIM neden çizginin tamamını siliyor?
+
+Çünkü TRIM, AutoCAD'in 2021 sürümünden beri varsayılanı olan Quick modundadır: hiçbir kenarın kesmediği bir nesneye yapılan seçim onu siler. TRIM'in onu bırakıp bunu söylemesi için `mOde`, ardından `Standard` seçeneğini seçin.
+
+### Birçok çizgi aynı anda nasıl budanır?
+
+Boş bir yere tıklayın ve ikinci bir nokta seçin: o çitin kestiği her nesne tek adımda budanır. Ya da `Crossing` seçeneğini seçin ve kaldırılacak parçaların üzerine bir pencere çizin.
+
+### TRIM ile çizgi nasıl uzatılır?
+
+Çizgiyi uzatılacak ucunun yakınından seçerken Shift tuşunu basılı tutun: [`EXTEND`](/docs/commands/extend) ile olduğu gibi en yakın kenara uzar; Shift olmadan yapılan sonraki seçim yine budar.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: flanş](/docs/exercises/flange)
+- [AutoCAD 2D çizim örneği: teğet çizgili bağlantı kolu](/docs/exercises/link)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD EXTEND komutu](/docs/commands/extend)
+- [AutoCAD OFFSET komutu](/docs/commands/offset)
+- [AutoCAD FILLET komutu](/docs/commands/fillet)
+- [AutoCAD BREAK komutu](/docs/commands/break)

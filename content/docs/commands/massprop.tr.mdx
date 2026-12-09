@@ -1,0 +1,60 @@
+---
+title: "AutoCAD MASSPROP komutu"
+metaTitle: "AutoCAD MASSPROP komutu: hacim, ağırlık merkezi"
+description: "AutoCAD MASSPROP 3D katı ve bölgelerin kütle özelliklerini nasıl verir: hacim, alan, ağırlık merkezi, atalet momentleri, .mpr dosyası. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3D katının hacmi nasıl bulunur?","answer":"MASSPROP'u çalıştırın, katıyı seçip Enter tuşuna basın: Volume, raporun ikinci satırıdır. Örnek oturumdaki 60 × 40 × 25 boyutlarındaki kutu 60000 verir. Bitirmek için dosya sorusunda Enter tuşuna basın."},{"question":"Bir şeklin ağırlık merkezi nasıl bulunur?","answer":"REGION ile onu bir bölge ya da bir katı yapın, ardından MASSPROP'u çalıştırıp onu seçin: Centroid satırı, geçerli UCS'de X ve Y değerlerini, katı için Z değerini de verir."},{"question":"MASSPROP neden katı ya da bölge seçilmedi diyor?","answer":"Seçtiğiniz şey ikisi de değildir: çizgilerin, polyline'ların, çemberlerin ve taramaların kütle özellikleri yoktur, içinde katı bulunan bir blok da katı değildir. Kapalı şekilleri REGION ile bölgelere ya da EXTRUDE ile katılara dönüştürün."},{"question":"Kütle neden hacme eşit?","answer":"MASSPROP, AutoCAD'deki gibi 1 yoğunlukla ölçer: burada katıların malzemesi yoktur. Gerçek kütle için hacmi malzemenin yoğunluğuyla çarpın."}]
+---
+
+MASSPROP 3D katıları ve bölgeleri ölçer. Bunları seçip Enter tuşuna basın: rapor AutoCAD'in sütunlarıyla komut satırına yazılır, ardından komut raporun bir dosyaya yazılıp yazılmayacağını sorar. İkisini de içermeyen bir seçim `No solids or regions selected.` iletisini verir ve komut sona erer.
+
+Katılarda seçim, yoğunluğu 1 olan tek bir cisim olarak ölçülür, bu yüzden kütle hacme eşittir: kütle, hacim, sınırlayıcı kutu, ağırlık merkezi, atalet momentleri, atalet çarpımları ve dönme yarıçapları, hepsi geçerli UCS'ye göre; ardından ağırlık merkezine göre asal momentler ve doğrultuları. Örtüşen katılar iki kez sayılır. UCS'nin XY düzlemindeki bölgeler için: alan, çevre, sınırlayıcı kutu, ağırlık merkezi, atalet momentleri ve atalet çarpımı, dönme yarıçapları ve asal momentler; bu düzlemin dışındaki bir bölge yalnızca alanını, çevresini, sınırlayıcı kutusunu ve ağırlık merkezini verir. Önce bölgeler, sonra katılar gelir; ilk bölgenin düzleminin dışındaki bölgeler dışarıda bırakılır ve sayıları bildirilir. Sayılar çizimin [`UNITS`](/docs/commands/units) ile ayarlanan hassasiyetinde yazılır ve kesindir; katılarınki yüz yüz integralle hesaplanır. MASSPROP çizimde hiçbir şeyi değiştirmez; şeridinde bunun için düğme bulunmayan AutoCAD'deki gibi yazılarak çalıştırılır.
+
+- **Komut:** `MASSPROP`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `MASSPROP` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="massprop" caption="Orijinde 60 × 40 × 25 boyutlarında bir kutu: MASSPROP hacmini, sınırlayıcı kutusunu, ağırlık merkezini ve momentlerini yazıyor; Enter dosyayı reddediyor." />
+
+## Seçenekler [#options]
+
+### `Yes` (`Y`) [#yes]
+
+Varsayılanı `No` olan dosya sorusunda: raporu, AutoCAD'in yazdığı gibi satırı satırına bir dosyaya yazar. AutoCAD'de nereye kaydedileceğini bir iletişim kutusu sorar; tarayıcıda o iletişim kutusunun yerini indirme alır ve dosya, çizimin adıyla `.mpr` uzantılı olarak adlandırılır.
+
+## Henüz yapmadıkları [#missing]
+
+Mimari ya da mühendislik birimlerinde AutoCAD'in her sayının ardından yazdığı birimler (`sq in`, `cu in`, `lb`): burada sayılardan sonra birim gelmez. Dosya adını seçme ve var olan bir dosyanın yerine yazmadan önceki soru. Orijinden uzakta AutoCAD büyük sayıları üslü biçimde yazar ve basamak kaybeder; son basamağı da kendi yuvarlaması yüzünden farklı olabilir: MellowCAD'inkiler kesindir. İki asal momenti eşit olan bir katı için AutoCAD'in yuvarlamasının seçtiği doğrultu çifti.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#massprop--es-propfis--pt-br-propmass--fr-propmeca--it-propmass--de-masseig--ru-масс-хар--pl-paramfiz--cs-hmotv--hu-fizjell)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3D katının hacmi nasıl bulunur?
+
+MASSPROP'u çalıştırın, katıyı seçip Enter tuşuna basın: Volume, raporun ikinci satırıdır. Örnek oturumdaki 60 × 40 × 25 boyutlarındaki kutu 60000 verir. Bitirmek için dosya sorusunda Enter tuşuna basın.
+
+### Bir şeklin ağırlık merkezi nasıl bulunur?
+
+[`REGION`](/docs/commands/region) ile onu bir bölge ya da bir katı yapın, ardından MASSPROP'u çalıştırıp onu seçin: Centroid satırı, geçerli UCS'de X ve Y değerlerini, katı için Z değerini de verir.
+
+### MASSPROP neden katı ya da bölge seçilmedi diyor?
+
+Seçtiğiniz şey ikisi de değildir: çizgilerin, polyline'ların, çemberlerin ve taramaların kütle özellikleri yoktur, içinde katı bulunan bir blok da katı değildir. Kapalı şekilleri [`REGION`](/docs/commands/region) ile bölgelere ya da [`EXTRUDE`](/docs/commands/extrude) ile katılara dönüştürün.
+
+### Kütle neden hacme eşit?
+
+MASSPROP, AutoCAD'deki gibi 1 yoğunlukla ölçer: burada katıların malzemesi yoktur. Gerçek kütle için hacmi malzemenin yoğunluğuyla çarpın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD AREA komutu](/docs/commands/area)
+- [AutoCAD LIST komutu](/docs/commands/list)
+- [AutoCAD REGION komutu](/docs/commands/region)
+- [AutoCAD BOX komutu](/docs/commands/box)
+- [AutoCAD UNITS komutu](/docs/commands/units)

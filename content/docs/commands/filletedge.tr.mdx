@@ -1,0 +1,67 @@
+---
+title: "AutoCAD FILLETEDGE komutu"
+metaTitle: "AutoCAD FILLETEDGE komutu: katı kenarı"
+description: "AutoCAD FILLETEDGE bir 3D katının kenarlarını adım adım nasıl yuvarlatır: kenarlar, Chain, Loop, Radius ve ok tutamacı. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de 3D katının bir kenarına nasıl fillet atılır?","answer":"FILLETEDGE'i çalıştırın, Radius seçeneğini seçip yarıçapı yazın, kenarları seçin, ardından iki kez Enter tuşuna basın: bir kez seçimi bitirmek, bir kez kabul etmek için. Örnek oturumdaki 8 bir kutunun iki kenarını yuvarlatır."},{"question":"Bir yüzeyin tüm kenarlarına nasıl fillet atılır?","answer":"Loop seçeneğini seçip yüzeyin bir kenarını seçin, ardından Accept ya da gösterilen döngü diğer yüzeydeyse Next seçeneğini seçin. Zaten birbirine akan kenarlar için, örneğin kenarları yuvarlatılmış bir bloğun üstünde, Chain hepsini alır."},{"question":"FILLET neden 3D katıda çalışmıyor?","answer":"AutoCAD'in FILLET komutu bir katının kenarını da yuvarlatır, ancak MellowCAD'inki henüz yuvarlatmaz: FILLETEDGE'i, pah için de CHAMFEREDGE komutunu kullanın."},{"question":"Fillet yarıçapı nasıl değiştirilir?","answer":"Seçimden önce ya da kabul isteminde Radius seçeneğini seçin ya da ilk yuvarlatmanın ortasındaki ok tutamacını sürükleyin. Son yarıçap bir dahaki sefere sunulur."}]
+---
+
+FILLETEDGE (kenarı fillet) bir 3D katının kenarlarını yuvarlatır. Geçerli yarıçapı bildirir, ardından Enter tuşuna basılana kadar kenar ister: bir tıklama imlecin altındaki kenarı alır (kenar, imleç üzerinden geçerken vurgulanır), yazılan bir nokta da içinden geçen kenarı alır. Kenarlar alındıkça katı, yuvarlatmalar yerinde olmak üzere sonuçta olacağı gibi çizilir. Enter kenarları sayar ve kabul etmek için yeniden Enter tuşuna basmanızı ya da yarıçapı değiştirmenizi ister; bu Enter yuvarlatmaları oluşturur. Yalnızca tek bir katının kenarları alınır: başka bir katınınki `Cannot fillet multiple bodies.`, iki kez alınan bir kenar `Edge has already been picked.` iletisini verir.
+
+İki düz yüzey arasındaki düz bir kenar çeyrek silindire, bir deliğin ya da bir ağzın yuvarlak kenarı çeyrek simide dönüşür; bir köşede buluşan yuvarlatmalar birleştirilir, üç tanesi bir küre parçasıyla. Yarıçap çizime kaydedilir ve bir dahaki sefere yeniden sunulur. Katı katmanını ve özelliklerini korur, ancak onu oluşturan bilgiyi kaybeder: bir kutu artık kutu değildir. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `FILLETEDGE`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `FILLETEDGE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="filletedge" caption="Güneydoğudan görülen bir kutu: 8 yarıçaplı FILLETEDGE, sağdaki iki dik kenarını yuvarlatıyor." />
+
+## Seçenekler [#options]
+
+### `Chain` (`C`) [#chain]
+
+Seçtiğiniz kenarı ve ona teğet olan her kenarı birbiri ardına alır: dik kenarları zaten yuvarlatılmış bir bloğun üstünü çevreleyen sekiz kenar gibi. Teğet kenar yoksa `No adjacent tangent edges found in chain.` der ve yalnızca seçilen kenarı alır. `Edge` tek tek kenar seçimine geri döner.
+
+### `Loop` (`L`) [#loop]
+
+Bir yüzeyin çevresindeki her kenarı alır: bir kenar seçin, ardından gösterilen döngü için `Accept`, kenarın ait olduğu diğer yüzeyin döngüsü için `Next` seçeneğini seçin.
+
+### `Radius` (`R`) [#radius]
+
+Yarıçapı yazılarak ya da iki nokta arasındaki uzaklık olarak ister; 0 ya da daha küçük bir değer `Radius too small. *Invalid*` iletisini verir. `Expression` yarıçapı bir formül olarak alır. Kabul isteminde, gösterilen yuvarlatmaların yarıçapını değiştirir. İlk yuvarlatmanın ortasındaki ok tutamacı yarıçapı sürükleyerek ayarlar: tıklayın, taşıyın, tıklayın; `eXit` ya da Esc onu olduğu gibi bırakır.
+
+## Henüz yapmadıkları [#missing]
+
+Buluşan iki farklı yarıçaplı yuvarlatma ve eğri bir yüzeyde biten bir yuvarlatma. Yanındaki bir yüzeyden daha geniş olan ve AutoCAD'in bir sonraki kenarın üzerinden yuvarladığı bir yuvarlatma: burada bir modelleme hatasıyla başarısız olur. Eğri bir yüzeyin yanındaki düz bir kenar, silindirinin ekseninin dışında kalan yuvarlak bir kenar ve bir kürenin, simidin, extrude edilmiş ya da döndürülerek oluşturulmuş bir katının herhangi bir kenarı da aynı şekilde başarısız olur. Yuvarlatmaların farklı eğimdeki kenarlarda buluştuğu bazı köşeler. İlk kenar dışındaki kenarlarda ok tutamacı ve ondan imlece uzanan çizgi. AutoCAD'in buna da izin verdiği, [`FILLET`](/docs/commands/fillet) ile bir katının kenarının seçilmesi. Seçim sırasında yuvarlatmanın mesh olarak çizilmesi ve yüzey nesneleri (surface).
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#filletedge--es-aristaempalme--pt-br-arestaconcord--fr-areteraccord--it-raccordaspigolo--de-abrundkante--ru-сопряжениекромки--pl-zaokrąglkraw--cs-zaoblihranu--hu-éllekerekít)
+
+## Sorular [#questions]
+
+### AutoCAD'de 3D katının bir kenarına nasıl fillet atılır?
+
+FILLETEDGE'i çalıştırın, `Radius` seçeneğini seçip yarıçapı yazın, kenarları seçin, ardından iki kez Enter tuşuna basın: bir kez seçimi bitirmek, bir kez kabul etmek için. Örnek oturumdaki `8` bir kutunun iki kenarını yuvarlatır.
+
+### Bir yüzeyin tüm kenarlarına nasıl fillet atılır?
+
+`Loop` seçeneğini seçip yüzeyin bir kenarını seçin, ardından `Accept` ya da gösterilen döngü diğer yüzeydeyse `Next` seçeneğini seçin. Zaten birbirine akan kenarlar için, örneğin kenarları yuvarlatılmış bir bloğun üstünde, `Chain` hepsini alır.
+
+### FILLET neden 3D katıda çalışmıyor?
+
+AutoCAD'in [`FILLET`](/docs/commands/fillet) komutu bir katının kenarını da yuvarlatır, ancak MellowCAD'inki henüz yuvarlatmaz: FILLETEDGE'i, pah için de [`CHAMFEREDGE`](/docs/commands/chamferedge) komutunu kullanın.
+
+### Fillet yarıçapı nasıl değiştirilir?
+
+Seçimden önce ya da kabul isteminde `Radius` seçeneğini seçin ya da ilk yuvarlatmanın ortasındaki ok tutamacını sürükleyin. Son yarıçap bir dahaki sefere sunulur.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD CHAMFEREDGE komutu](/docs/commands/chamferedge)
+- [AutoCAD FILLET komutu](/docs/commands/fillet)
+- [AutoCAD SOLIDEDIT komutu](/docs/commands/solidedit)
+- [AutoCAD BOX komutu](/docs/commands/box)

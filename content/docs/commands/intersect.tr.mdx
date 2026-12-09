@@ -1,0 +1,54 @@
+---
+title: "AutoCAD INTERSECT komutu"
+metaTitle: "AutoCAD INTERSECT komutu (IN): kesişim"
+description: "AutoCAD INTERSECT (IN) nasıl kullanılır: iki ya da daha çok 3D katı ya da tek düzlemdeki bölgeler ortak kısma indirilir, gerisi silinir. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de INTERSECT kısayolu nedir?","answer":"IN, ardından Enter ya da Space tuşu. Tam adı da çalışır; _INTERSECT ise AutoCAD hangi dilde olursa olsun çalışır."},{"question":"UNION, SUBTRACT ve INTERSECT arasındaki fark nedir?","answer":"Üçü de 3D katılardan ya da aynı düzlemdeki bölgelerden tek bir nesne oluşturur. UNION herhangi birinin kapladığı her şeyi, SUBTRACT birinci kümeden ikinci kümenin çıkarılmış halini, INTERSECT ise yalnızca hepsinin ortak kısmını korur. Her biri tek bir geri alma adımıdır ve her biri kullandığı nesneleri siler."},{"question":"AutoCAD'de çizgiler nasıl kesiştirilir?","answer":"INTERSECT ile değil: o katılar ve bölgeler üzerinde çalışır, çizgileri atlar. İki çizginin kesiştiği yeri bulmak için Kesişim nesne kenetlemesiyle oraya kenetlenin; birleşmelerini sağlamak için 0 yarıçaplı FILLET, TRIM ya da EXTEND kullanın."},{"question":"INTERSECT nesnelerimi neden siliyor?","answer":"Çünkü ortak hiçbir kısımları yoktur: ortak kısım olmadığında “Null solid created - deleted”, bölgeler için “Null region created - deleted” der ve AutoCAD'in yaptığı gibi onları siler. U onları geri getirir. Bir katı ile bir bölge ya da farklı düzlemlerdeki iki bölge hiç kesiştirilmez: “At least 2 solids, surfaces, or coplanar regions must be selected.” der ve hiçbir şeyi değiştirmez."}]
+---
+
+INTERSECT (kesişim) iki ya da daha fazla 3D katının ya da aynı düzlemdeki iki ya da daha fazla bölgenin yalnızca ortak kısmını korur ve gerisini siler: bir kutu ve onunla örtüşen bir küre, düz yüzeyli bir top bırakır. [`UNION`](/docs/commands/union) gibi Enter tuşuna basılana kadar nesne ister ve katı ya da bölge olmayanları atlar. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur. Katılar ve bölgeler ayrı ayrı, bölgeler de düzlem düzlem hesaplanır.
+
+İlk seçilen nesne, katmanı ve rengiyle sonuç olur, diğerleri silinir; pencere, kesen pencere ya da ALL ile seçimde bu, aralarındaki en yeni nesnedir. Sonuç bileşik bir katıdır: artık kutu ya da küre değildir ve geçmişi yoktur. Nesnelerin ortak hiçbir kısmı yoksa `Null solid created - deleted` ya da `Null region created - deleted` der ve AutoCAD'in yaptığı gibi hepsini siler. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'in 3D'si henüz kısmidir: katılar vardır, yüzey nesneleri (surface) ve mesh'ler yoktur.
+
+- **Komut:** `INTERSECT`
+- **Kısayollar:** `IN`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `IN` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="intersect" caption="Bir kutu ve onunla örtüşen bir küre kesiştiriliyor: ortak kısımları altı düz yüzeyli bir top; güneydoğudan görünüm." />
+
+## Henüz yapmadıkları [#missing]
+
+Burada bulunmayan yüzey nesneleri. MellowCAD'in henüz hesaplayamadığı, AutoCAD'in ise katıları birleştirdiği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüzey, ikisi de extrude edilmiş spline'ların yan yüzeyleri değilse. Bunlar bir boolean işlemin başarısız olduğunu bildiren bir iletiyle reddedilir ve katılar olduğu gibi bırakılır; bir kesim ile bir kenar arasında kalan çok ince bir şerit de öyle. Bir kutunun yüzeyi boyunca yatan bir silindir doğru hacimle birleşir, ancak AutoCAD'inkinden bir kenar ve bir yüzey eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY) ve Fence ya da Previous ile seçimde hangi nesnenin korunduğu doğrulanmamıştır.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#intersect--in--es-intersec--int--pt-br-intersec--int--fr-intersect--ir--it-intersezione--it--de-schnittmenge--sm--ru-пересечение--пер--pl-iloczyn--il--cs-průnik--pn--hu-közösrész--ko)
+
+## Sorular [#questions]
+
+### AutoCAD'de INTERSECT kısayolu nedir?
+
+`IN`, ardından Enter ya da Space tuşu. Tam adı da çalışır; `_INTERSECT` ise AutoCAD hangi dilde olursa olsun çalışır.
+
+### UNION, SUBTRACT ve INTERSECT arasındaki fark nedir?
+
+Üçü de 3D katılardan ya da aynı düzlemdeki bölgelerden tek bir nesne oluşturur. [`UNION`](/docs/commands/union) herhangi birinin kapladığı her şeyi, [`SUBTRACT`](/docs/commands/subtract) birinci kümeden ikinci kümenin çıkarılmış halini, INTERSECT ise yalnızca hepsinin ortak kısmını korur. Her biri tek bir geri alma adımıdır ve her biri kullandığı nesneleri siler.
+
+### AutoCAD'de çizgiler nasıl kesiştirilir?
+
+INTERSECT ile değil: o katılar ve bölgeler üzerinde çalışır, çizgileri atlar. İki çizginin kesiştiği yeri bulmak için Kesişim nesne kenetlemesiyle oraya kenetlenin; birleşmelerini sağlamak için 0 yarıçaplı [`FILLET`](/docs/commands/fillet), [`TRIM`](/docs/commands/trim) ya da [`EXTEND`](/docs/commands/extend) kullanın.
+
+### INTERSECT nesnelerimi neden siliyor?
+
+Çünkü ortak hiçbir kısımları yoktur: ortak kısım olmadığında `Null solid created - deleted`, bölgeler için `Null region created - deleted` der ve AutoCAD'in yaptığı gibi onları siler. `U` onları geri getirir. Bir katı ile bir bölge ya da farklı düzlemlerdeki iki bölge hiç kesiştirilmez: `At least 2 solids, surfaces, or coplanar regions must be selected.` der ve hiçbir şeyi değiştirmez.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD UNION komutu](/docs/commands/union)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)
+- [AutoCAD SLICE komutu](/docs/commands/slice)
+- [AutoCAD REGION komutu](/docs/commands/region)

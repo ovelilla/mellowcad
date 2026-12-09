@@ -43,12 +43,12 @@ const fontMono = Geist_Mono({
 // one page whose font stack names it keep it to Arabic.
 const fontArabic = Readex_Pro({ subsets: ["arabic"], preload: false })
 
-// Polish's, Czech's and Hungarian's letters alone, cut from Inter's and Geist Mono's Latin
-// Extended files (assets/fonts/README.md), before them on those pages
-// (lib/fonts.ts).
+// Polish's, Czech's, Hungarian's and Turkish's letters alone, cut from Inter's and
+// Geist Mono's Latin Extended files (assets/fonts/README.md), before them on those
+// pages (lib/fonts.ts).
 // The range is a literal: next/font reads its options statically. One range
-// for Latin Extended-A: only a Polish, Czech or Hungarian page names the face, and a
-// letter it lacks there falls through to Inter.
+// for Latin Extended-A: only a Polish, Czech, Hungarian or Turkish page names the
+// face, and a letter it lacks there falls through to Inter.
 const fontLettersSans = localFont({
   src: "../../../assets/fonts/inter-letters-wght.woff2",
   weight: "100 900",

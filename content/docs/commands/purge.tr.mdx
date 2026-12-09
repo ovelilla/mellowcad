@@ -1,0 +1,64 @@
+---
+title: "AutoCAD PURGE komutu"
+metaTitle: "AutoCAD PURGE komutu (PU): kullanılmayan bloklar"
+description: "AutoCAD PURGE (PU) kullanılmayan blokları ve çizgi tiplerini nasıl siler: adla ya da hepsi, onaylı ya da onaysız, iç içe olanlar dahil. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de PURGE kısayolu nedir?","answer":"PU, ardından Enter ya da Space tuşu. -PU ise -PURGE, yani komut satırı biçimidir; PURGE burada da onu çalıştırır. _PURGE AutoCAD'in her dil sürümünde çalışır."},{"question":"AutoCAD'de kullanılmayan bloklar nasıl temizlenir?","answer":"PU yazın, Blocks seçin, tüm adlar için Enter tuşuna basın ve her birini tek tek sormadan hepsini silmek için No yanıtını verin."},{"question":"AutoCAD'de blok neden temizlenmiyor?","answer":"Çünkü kullanımdadır: çizimdeki bir referans onu yerleştirir ya da kullanımdaki bir blok, belki birkaç düzey iç içe, onu içerir. Referanslarını silin ya da onu içeren blokları patlatın; ardından PURGE onu silebilir."},{"question":"Katmanlar nasıl temizlenir?","answer":"AutoCAD'de PURGE komutunun Layers türüyle. Burada henüz yok, PURGE burada blokları ve çizgi tiplerini temizler; bunun yerine boş bir katmanı Katman özellikleri yöneticisinde silin."}]
+---
+
+PURGE (temizle) komutu, çizimin tanımladığı ama kullanmadığı şeyleri kaldırır; burada bunlar bloklar ve çizgi tipleridir. AutoCAD'in PURGE komutu Purge iletişim kutusunu açar; MellowCAD'de bu kutu yoktur, bu yüzden PURGE, AutoCAD'in konsolunda olduğu gibi `-PURGE` komutunun sorduklarını komut satırında sorar. İkisi de kapalı olan Nested items ve Orphaned data ayarlarını bildirir ve hangi tür kullanılmayan nesnelerin temizleneceğini sorar; `Blocks` ve `LTypes` seçeneklerini sunar; orada Enter komutu bitirir.
+
+Bir blok, çizimdeki bir referans onu yerleştirdiği ya da kullanımdaki bir bloğun tanımı onu, ne kadar derinde olursa olsun, içerdiği sürece kullanımdadır. Bir bloğun son referansını silmek tanımını çizimde bırakır; [`INSERT`](/docs/commands/insert) onu oradan yeniden yerleştirebilir: tanımı silen PURGE'dür. Korunan bir bloğun içerdiği blok hiçbir zaman alınmaz; yalnızca birbirini içeren bloklardan oluşan bir zincir ise tek çalıştırmada gider. Alınacak blok yoksa `No unreferenced blocks found.` der. Her çalıştırma `U` ile geri alınan tek adımdır.
+
+- **Komut:** `PURGE`
+- **Kısayollar:** `PU`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `PU` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="purge" caption="İki blok: bir duvara yerleştirilmiş TAG ve tek referansı silinmiş BOX. PURGE, tüm adlar, onaysız: yalnızca BOX silinir." />
+
+## Seçenekler [#options]
+
+### `Blocks` (`B`) [#blocks]
+
+Temizlenecek adları sorar: varsayılan olarak kullanılmayan her blok için `*`, ya da virgülle ayrılmış, joker karakterli adlar. Ardından her adın onaylanıp onaylanmayacağını sorar: varsayılan `Yes` her bloğu silmeden önce sorar, `No` hepsini siler, her adı ve kaç tane olduğunu bildirir.
+
+### `LTypes` (`LT`) [#ltypes]
+
+`Blocks` gibi adları ve her birinin onaylanıp onaylanmayacağını sorar ve hiçbir şeyin kullanmadığı çizgi tiplerini siler. Continuous, geçerli çizgi tipi ve bir katmanın ya da bir nesnenin, bir bloğun içinde bile olsa, kullandığı çizgi tipi her zaman kalır; alınacak çizgi tipi yoksa `No unreferenced linetypes found.` der. [`LINETYPE`](/docs/commands/linetype) komutunun Load seçeneği bir çizgi tipini geri getirir.
+
+## Henüz yapmadıkları [#missing]
+
+Purge iletişim kutusu ve diğer tüm türler yoktur: katmanlar, yazı ve ölçülendirme stilleri, gruplar, malzemeler, çoklu kılavuz, tablo ve görsel stiller, kayıtlı uygulamalar, sıfır uzunluklu geometri, boş yazı nesneleri, sahipsiz veriler (orphaned data) ve All. Nested items ve Orphaned data ayarları değiştirilemez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#purge--pu--purge---pu--es-limpia--li--limpia---li--pt-br-eliminar--elm--eliminar---elm--fr-purger--ur--purger---pu--it-elimina--en--elimina---en--de-bereinig--bereinig--ru-очистить--оч--удали--очистить--pl-usuń--us--usuń--cs-čisti--ci--čisti--hu-tisztít--tt--tisztít---tt)
+
+## Sorular [#questions]
+
+### AutoCAD'de PURGE kısayolu nedir?
+
+`PU`, ardından Enter ya da Space tuşu. `-PU` ise `-PURGE`, yani komut satırı biçimidir; PURGE burada da onu çalıştırır. `_PURGE` AutoCAD'in her dil sürümünde çalışır.
+
+### AutoCAD'de kullanılmayan bloklar nasıl temizlenir?
+
+`PU` yazın, `Blocks` seçin, tüm adlar için Enter tuşuna basın ve her birini tek tek sormadan hepsini silmek için `No` yanıtını verin.
+
+### AutoCAD'de blok neden temizlenmiyor?
+
+Çünkü kullanımdadır: çizimdeki bir referans onu yerleştirir ya da kullanımdaki bir blok, belki birkaç düzey iç içe, onu içerir. Referanslarını silin ya da onu içeren blokları patlatın; ardından PURGE onu silebilir.
+
+### Katmanlar nasıl temizlenir?
+
+AutoCAD'de PURGE komutunun Layers türüyle. Burada henüz yok, PURGE burada blokları ve çizgi tiplerini temizler; bunun yerine boş bir katmanı Katman özellikleri yöneticisinde silin.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD BLOCK komutu](/docs/commands/block)
+- [AutoCAD INSERT komutu](/docs/commands/insert)
+- [AutoCAD ERASE komutu](/docs/commands/erase)
+- [BLOCKSPALETTE](/docs/commands#blockspalette): Bloklar paletini gösterin

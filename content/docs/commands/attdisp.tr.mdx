@@ -1,0 +1,59 @@
+---
+title: "AutoCAD ATTDISP komutu"
+metaTitle: "AutoCAD ATTDISP komutu: öznitelik görünürlüğü"
+description: "AutoCAD ATTDISP blok özniteliklerini gösterir: Normal, görünmezleri de göstermek için ON, hepsini gizlemek için OFF. Çizimle kaydedilir. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de görünmez öznitelikler nasıl gösterilir?","answer":"ATTDISP yazın ve ON seçin: görünmezler de dahil her öznitelik görünür. Normal onları yeniden gizler."},{"question":"Blok öznitelikleri neden görünmüyor?","answer":"ATTDISP, her özniteliği gizleyen OFf durumunda olabilir, ya da Normal durumundadır ve öznitelikler görünmez olarak tanımlanmıştır. Hepsini görmek için ON seçin. Bloğunda hiç öznitelik olmayan bir referans, ayar ne olursa olsun hiçbirini göstermez."},{"question":"AutoCAD'de öznitelik değerleri nasıl gizlenir?","answer":"Bloğu oluşturmadan önce onları görünmez olarak tanımlayın: ATTDEF komutunun Invisible modu. ATTDISP OFf, bütün çizimdeki her özniteliği bir kerede gizler."}]
+---
+
+ATTDISP, çizimdeki blok referanslarının hangi öznitelikleri göstereceğini ayarlar. Ayarı sorar ve geçerli olanı önerir; yeni bir çizimde bu Normal'dir. Başka herhangi bir sözcük seçeneğin geçersiz olduğunu söyler ve yeniden sorar; Enter ayarı korur. Bir değişiklik bütün çizimi yeniden oluşturur (AutoCAD 2027'nin dediği gibi `Regenerating model.`) ve ATTMODE olarak çizimle birlikte kaydedilir; bu, `U` komutunun geri aldığı bir adımdır. Bir komutun içinde kesme işaretiyle yazıldığında orada da çalışır.
+
+Yalnızca görüneni değiştirir: görünmez bir öznitelik değerini korur, gizlenmiş bir öznitelik de yine [`ATTEDIT`](/docs/commands/attedit) ya da [`EATTEDIT`](/docs/commands/eattedit) ile düzenlenebilir.
+
+- **Komut:** `ATTDISP`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `ATTDISP` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="attdisp" caption="Parça numaraları görünmez öznitelik olan iki masa: ATTDISP ON, bunları her masanın altında, görünen numaraların yanında gösterir." />
+
+## Seçenekler [#options]
+
+### `Normal` (`N`) [#normal]
+
+Her özniteliği tanımlandığı gibi gösterir: görünür olanları gösterir, [`ATTDEF`](/docs/commands/attdef) komutunun `Invisible` seçeneğiyle tanımlananları göstermez.
+
+### `ON` [#on]
+
+Görünmezler de dahil her özniteliği gösterir.
+
+### `OFF` (`OF`) [#off]
+
+Görünürler de dahil her özniteliği gizler.
+
+## Sorular [#questions]
+
+### AutoCAD'de görünmez öznitelikler nasıl gösterilir?
+
+`ATTDISP` yazın ve `ON` seçin: görünmezler de dahil her öznitelik görünür. `Normal` onları yeniden gizler.
+
+### Blok öznitelikleri neden görünmüyor?
+
+`ATTDISP`, her özniteliği gizleyen `OFf` durumunda olabilir, ya da `Normal` durumundadır ve öznitelikler görünmez olarak tanımlanmıştır. Hepsini görmek için `ON` seçin. Bloğunda hiç öznitelik olmayan bir referans, ayar ne olursa olsun hiçbirini göstermez.
+
+### AutoCAD'de öznitelik değerleri nasıl gizlenir?
+
+Bloğu oluşturmadan önce onları görünmez olarak tanımlayın: [`ATTDEF`](/docs/commands/attdef) komutunun `Invisible` modu. ATTDISP `OFf`, bütün çizimdeki her özniteliği bir kerede gizler.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD ATTDEF komutu](/docs/commands/attdef)
+- [AutoCAD ATTEDIT komutu](/docs/commands/attedit)
+- [AutoCAD EATTEDIT komutu](/docs/commands/eattedit)
+- [AutoCAD BLOCK komutu](/docs/commands/block)
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attdisp--es-atrvis--pt-br-visatrib--fr-attecran--it-visatt--de-attzeig--ru-атэкр--pl-atrwid--cs-atrdisp--hu-attláth)

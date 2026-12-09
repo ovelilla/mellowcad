@@ -103,6 +103,10 @@
       "types": "./dist/locales/id.d.ts",
       "default": "./dist/locales/id.js"
     },
+    "./locales/tr": {
+      "types": "./dist/locales/tr.d.ts",
+      "default": "./dist/locales/tr.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },

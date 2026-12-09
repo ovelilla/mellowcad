@@ -1,0 +1,52 @@
+---
+title: "AutoCAD 2D çizim örneği: yuvarlak masa ve sandalyeler"
+metaTitle: "AutoCAD çizim örneği: yuvarlak masa, 6 sandalye"
+description: "AutoCAD'de altı sandalyeli yuvarlak masa çizimi: bir sandalye, masanın merkezi etrafında kutupsal çoğaltma ve ölçüler, adım adım. Online ücretsiz."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Santimetre olarak 120 çapında, altı sandalyeli yuvarlak bir masa çizin: her sandalye, köşeleri 4 yarıçapla yuvarlatılmış 44'e 40 bir oturak ve 8 derinliğinde bir arkalıktan oluşur, ön kenarı masanın kenarından 8 uzaktadır. Masanın üstüne bir sandalye çizin ve altısını da bir kutupsal çoğaltmanın yerleştirmesine bırakın. Çizimin ölçü ölçeği santimetreye göre ayarlanmıştır.
+
+- **Alıştırma:** Orta · Mimarlık · 2D
+- **Komutlar:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **Çizim editöründe:** [Çizimiyle birlikte açın](/tr/draw?drawing=round-table); ölçülendirilmiş hâlde, sizinkini çizeceğiniz yerin yanında
+
+## Çizim [#drawing]
+
+<Session name="exercises/round-table" caption="Plan görünüşünde altı sandalyeli 120 çapında yuvarlak masa, santimetre cinsinden ölçülendirilmiş." />
+
+## Adım adım [#steps]
+
+Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle. Bir komutun ilk noktasından sonra yazılan bir nokta, dinamik girişin ölçtüğü gibi bir öncekinden ölçülür ve geçmiş onu @ ile yazar; \# orijinden ölçer.
+
+### 1. Masayı çizin [#table]
+
+“Kalın çizgi” katmanında `0,0` noktasında [`CIRCLE`](/docs/commands/circle), `Diameter` `120`.
+
+<Session name="exercises/round-table/table" caption="1. Masayı çizin" />
+
+### 2. Bir sandalye çizin [#chair]
+
+Masanın üstünde oturak: `Fillet` değeri `4` olan bir [`RECTANG`](/docs/commands/rectang), `-22,68` noktasından `44,40` ötesine. Ardından fillet yeniden `0` yapılarak arkalık, `-22,108` noktasından `44,8` ötesine. [`RECTANG`](/docs/commands/rectang), siz değiştirene kadar fillet yarıçapını korur.
+
+<Session name="exercises/round-table/chair" caption="2. Bir sandalye çizin" />
+
+### 3. Sandalyeleri çoğaltın [#array]
+
+[`ARRAYPOLAR`](/docs/commands/arraypolar): oturağı ve arkalığı seçin, Enter tuşuna basın, masanın merkezini, `0,0`, verin, ardından `Items`, `6`. Her sandalye yerleştirilirken döner; böylece altısı da masaya bakar.
+
+<Session name="exercises/round-table/array" caption="3. Sandalyeleri çoğaltın" />
+
+### 4. Ölçülendirin [#dimensions]
+
+“Ölçüler” katmanında masaya, içine yerleştirilmiş bir [`DIMDIAMETER`](/docs/commands/dimdiameter); üstteki sandalyenin genişliği, 44, ve arkalıkla birlikte derinliği, 48, için [`DIMLINEAR`](/docs/commands/dimlinear).
+
+<Session name="exercises/round-table/dimensions" caption="4. Ölçülendirin" />
+
+## Diğer alıştırmalar [#more]
+
+- [AutoCAD 2D çizim örneği: arsa planı](/docs/exercises/plot-of-land): Orta · İnşaat · 2D
+- [AutoCAD 2D çizim örneği: kademeli mil](/docs/exercises/shaft): Orta · Makine · 2D
+- [AutoCAD izometrik çizim örneği: kademeli blok](/docs/exercises/isometric-block): Orta · Makine · İzometrik
+- [AutoCAD çizim örnekleri](/docs/exercises)

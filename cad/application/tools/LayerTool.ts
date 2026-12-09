@@ -38,6 +38,7 @@ import {
   ToolQuestion,
 } from "./Tool"
 import { typedPick } from "./typedPick"
+import { typedUpper } from "../../i18n/keywords"
 import { askValueOrWord } from "./valueWordPrompt"
 
 /** The options ON, OFF, LOck and Unlock change, each a layer's flag. */
@@ -1043,7 +1044,7 @@ function readLayerColor(typed: string, ctx: ToolContext): Change | "refused" {
     ctx.report(ctx.text.message("invalidColorNumber"), "error")
     return "refused"
   }
-  const at = COLOR_NAMES.indexOf(typed.toUpperCase())
+  const at = COLOR_NAMES.indexOf(typedUpper(typed))
   if (at >= 0) {
     return { kind: "color", color: STANDARD_COLORS[at].value, off: false }
   }

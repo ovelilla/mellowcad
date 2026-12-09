@@ -1,0 +1,61 @@
+---
+title: Başlarken
+metaTitle: "Başlarken: online ilk CAD çiziminiz"
+description: "MellowCAD'de ilk çiziminiz: komut satırı, istemler ve seçenekler, çizim yardımcıları, geri alma ve kaydetme."
+type: gettingStarted
+sourceHash: "527b2d24b274"
+---
+
+MellowCAD, AutoCAD gibi çalışır: bir komut yazar, istemlerini yanıtlarsınız ve çizim buna göre oluşur. AutoCAD'i zaten kullanıyorsanız [komutlar](/docs/commands) ve [farklar](/docs/differences) size yeter; bu sayfa ilk on dakika içindir.
+
+## Çizim editörünü açın [#open]
+
+Masaüstü bir tarayıcıda [çizim editörünü açın](/tr/draw). Kurulacak bir şey ve açılacak bir hesap yoktur. Çizim, siz çalışırken bu tarayıcıda saklanır ve editörü bir sonraki açışınızda yine oradadır.
+
+## Bir komut yazın [#command]
+
+İmleç nerede olursa olsun, doğrudan çizimin üzerine yazın: harfler alttaki komut satırına gider ve komut satırı bu harflerle başlayan komutları önerir. Enter veya Space tuşu komutu çalıştırır. <Command id="LINE" /> çizgi çizer, daha kısa olan kısayolu da; bütün kısayollar [komutlar sayfasındadır](/docs/commands).
+
+## İstemleri yanıtlayın [#prompts]
+
+Bir komut her seferinde tek bir şey sorar: komut satırında ve imlecin yanında. Bir nokta, çizimin üzerinde bir tıklama ya da `x,y` biçiminde yazılan iki koordinattır. İlk noktadan sonra yazılan koordinatlar, AutoCAD'in dinamik girişinin ölçtüğü gibi son noktadan ölçülür ve komut geçmişi bunları `@` ile yazar; `#x,y` ise orijinden ölçülür. Tek başına yazılan bir mesafe, imlecin yönünde o kadar ilerler.
+
+<Session name="firstLine" />
+
+## Bir seçenek seçin [#options]
+
+Bir istemin sunduğu seçenekler köşeli parantez içindedir, her biri büyük harfleriyle: bu harfleri yazın ve Enter tuşuna basın. Açılı parantez içindeki değer varsayılandır ve Enter tuşu onu kabul eder.
+
+<Session name="circleDiameter" />
+
+## Bitirme, yineleme, iptal [#end]
+
+Enter veya Space tuşu, <Command id="LINE" /> gibi sormayı sürdüren bir komutu bitirir; çalışan bir komut yokken de son komutu yineler. Sağ tıklama aynı seçenekleri içeren bir menü açar. Esc tuşu iptal eder. Bütün tuşlar [kısayol tuşları sayfasındadır](/docs/shortcuts).
+
+## Hassas çizim [#precision]
+
+Nesne kenetleme, imleci çizilmiş nesnelerin tam noktalarına götürür: uçlarına, orta noktalarına, merkezlerine. `F3` nesne kenetlemeyi, `F8` Ortho modunu, `F10` kutupsal izlemeyi açıp kapatır; durum çubuğundaki düğmeleri de aynısını yapar.
+
+<Session name="endpointSnap" />
+
+## Çizileni değiştirin [#modify]
+
+Bir düzenleme komutu, üzerinde çalışacağı nesneleri ya da önce bir değeri sorar; <Command id="OFFSET" /> (öteleme) komutu böyledir: önce mesafe, sonra nesne, ardından kopyanın konacağı taraf.
+
+<Session name="offsetRectangle" />
+
+## Geri alma ve yineleme [#undo]
+
+<Command id="U" /> veya `Ctrl+Z` son komutu bütünüyle geri alır, `Ctrl+Y` ise yineler. Bunu sunan bir komutun içinde, komutun kendi geri alma seçeneği tek bir adımı geri alır; örneğin <Command id="LINE" /> komutunun bir parçasını.
+
+## Kaydetme [#save]
+
+Çizim, siz çalışırken bu tarayıcıda saklanır. <Command id="QSAVE" /> veya `Ctrl+S` onu MellowCAD'in kendi sürümlü biçiminde bir dosya olarak indirir; <Command id="OPEN" /> veya `Ctrl+O` böyle bir dosyayı ya da [bir DXF dosyasını](/docs/open-dxf) açar ve <Command id="SAVEAS" /> onu yeniden [DXF olarak kaydeder](/docs/edit-dxf); [kaydetme tam olarak AutoCAD'deki gibi değildir](/docs/differences#saving).
+
+## Sonraki adımlar [#next]
+
+- [Alıştırmalar](/docs/exercises): pratik için çizimler; her biri adım adım çözülmüştür ve çizim editöründe kendi çizimiyle açılır.
+- [Koordinatlar](/docs/coordinates): bir noktayı yazmanın bütün yolları ve açılı bir çizgi.
+- [Komutlar](/docs/commands): her komut, kısayolları ve sorduğu ilk şey.
+- [Kısayol tuşları](/docs/shortcuts): çizim editörünün yanıt verdiği tuşlar.
+- [AutoCAD'den farklar](/docs/differences): nerede farklı çalıştığı ve neden.

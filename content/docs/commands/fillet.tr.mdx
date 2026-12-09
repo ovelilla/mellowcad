@@ -1,0 +1,78 @@
+---
+title: "AutoCAD FILLET komutu"
+metaTitle: "AutoCAD FILLET komutu (F): ne işe yarar"
+description: "AutoCAD FILLET (F) komutu nedir, nasıl kullanılır: yarıçap, iki çizgi, polyline köşeleri, 0 yarıçap ve Multiple, adım adım. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de FILLET kısayolu nedir?","answer":"F, ardından Enter ya da Space tuşu. Tam adı da çalışır; _FILLET ise AutoCAD hangi dilde olursa olsun çalışır."},{"question":"AutoCAD'de iki çizgiye nasıl fillet atılır?","answer":"Radius seçeneğini seçip yarıçapı yazın, ardından her çizgiyi korumak istediğiniz tarafından seçin. Birleşmeyen çizgiler yaya kadar uzatılır, kesişen çizgiler yaya kadar budanır. İki paralel çizgi, yarıçap ne olursa olsun bir yarım çemberle birleştirilir. Bir çizgi ile bir polyline segmenti tek bir polyline olarak birleştirilir."},{"question":"Fillet yarıçapı 0 olunca ne olur?","answer":"Keskin bir köşe oluşur: her çizgi birleşene kadar budanır ya da uzatılır ve yay çizilmez. Yarıçapı değiştirmeden tek bir keskin köşe yapmak için ikinci nesneyi seçerken Shift tuşunu basılı tutun."},{"question":"AutoCAD'de FILLET neden çalışmıyor?","answer":"Nedenini komut satırında söyler. “Fillet radius is too large”, yayın çizgilerin arasına sığmadığı anlamına gelir; “Lines belonging to polylines must be consecutive or separated by one segment” ise aynı polyline'ın iki segmentinin birbirinden çok uzak olduğu anlamına gelir. Yazılar, bloklar, ölçüler ve taramalar reddedilir, farklı yükseklikteki nesneler için aynı düzlemde olmadıkları söylenir ve kilitli katmandaki bir nesne alınmaz."},{"question":"3D katının kenarlarına nasıl fillet atılır?","answer":"FILLETEDGE komutunu çalıştırın: yarıçap bildirdiği değer değilse Radius seçeneğini seçin, katının kenarlarını seçin, ardından Enter tuşuna, yuvarlatmayı kabul etmek için de bir kez daha Enter tuşuna basın. 3D katılarda çalışır; bunlar burada henüz kısmidir."}]
+---
+
+FILLET (köşe yuvarlatma) iki nesne arasındaki köşeyi, verdiğiniz yarıçapta bir yayla yuvarlatır ve her nesneyi bu yaya kadar budar ya da uzatır. İlk satırı modu ve geçerli yarıçapı bildirir; ardından birinci ve ikinci nesneyi, her birini korunacak tarafından seçersiniz ve komut biter. Çizgileri, yayları, çemberleri, elipsleri, spline'ları ve 2D polyline segmentlerini kabul eder. İki çizginin birleşmesi gerekmez: AutoCAD'deki gibi yaya kadar uzatılırlar. Yarıçap 0 iken ya da ikinci seçimde Shift tuşu basılıyken yay yerine keskin bir köşe oluşturur.
+
+- **Komut:** `FILLET`
+- **Kısayollar:** `F`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `F` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="fillet" caption="Dört çizgi, ardından Radius 15 ve Multiple: iki köşe yuvarlatıldı, ikisi keskin bırakıldı." />
+
+## Seçenekler [#options]
+
+### `Undo` (`U`) [#undo]
+
+Bu FILLET içinde yapılan son yuvarlatmayı, `Polyline` işlemini ya da girilen yarıçapı birer birer geri alır. Geri alınacak bir şey kalmadığında `Command has been completely undone.` der.
+
+### `Polyline` (`P`) [#polyline]
+
+Bir 2D polyline ister ve iki segmentinin birleştiği her köşeyi tek adımda yuvarlatır; ardından kaç köşeyi yuvarlattığını ve paralel ya da yarıçap için çok kısa olduğu için kaçını atladığını bildirir. [`RECTANG`](/docs/commands/rectang) ile çizilen bir dikdörtgen de böyle bir polyline'dır.
+
+### `Radius` (`R`) [#radius]
+
+Yarıçapı ister; ikinci istemde de sunulur. Yarıçap çizime aittir (FILLETRAD): bir sonraki FILLET onunla başlar ve çizimle birlikte kaydedilir. 0 keskin köşeler oluşturur; negatif yarıçap reddedilir.
+
+### `Multiple` (`M`) [#multiple]
+
+Her yuvarlatmadan sonra birinci nesneyi yeniden ister; böylece komutu baştan başlatmadan, Enter tuşuna basana kadar köşe köşe yuvarlatırsınız.
+
+## Henüz yapmadıkları [#missing]
+
+Trim: nesneler her zaman yaya kadar budanır ya da uzatılır, AutoCAD'in varsayılanı olan TRIMMODE 1'deki gibi; No trim sunulmaz. Burada hiçbir nesnenin kendine ait bir çizgi tipi ölçeği olmadığından yay, ikinci nesnenin çizgi tipi ölçeğini almaz. Tıklamadan önce araç ipucu, bir çiftin neden yuvarlatılamadığını değil istemi gösterir; kilitli katmandaki bir nesneyi de bir asma kilit simgesi işaretlemez. Birkaç nadir elips ya da spline çifti farklı sonuçlanır: 0 yarıçapta bir çizgiyle kapalı bir spline, bir elipsin ötelenmiş eğrisine yalnızca değen bir yay ve eğik bir düzlemdeki böyle bir çift.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#fillet--f--es-empalme--mp--pt-br-concord--cnc--fr-raccord--rd--it-raccordo--ra--de-abrunden--ar--ru-сопряжение--соп--pl-zaokrągl--za--cs-zaobli--za--hu-lekerekít--lk)
+
+## Sorular [#questions]
+
+### AutoCAD'de FILLET kısayolu nedir?
+
+`F`, ardından Enter ya da Space tuşu. Tam adı da çalışır; `_FILLET` ise AutoCAD hangi dilde olursa olsun çalışır.
+
+### AutoCAD'de iki çizgiye nasıl fillet atılır?
+
+`Radius` seçeneğini seçip yarıçapı yazın, ardından her çizgiyi korumak istediğiniz tarafından seçin. Birleşmeyen çizgiler yaya kadar uzatılır, kesişen çizgiler yaya kadar budanır. İki paralel çizgi, yarıçap ne olursa olsun bir yarım çemberle birleştirilir. Bir çizgi ile bir polyline segmenti tek bir polyline olarak birleştirilir.
+
+### Fillet yarıçapı 0 olunca ne olur?
+
+Keskin bir köşe oluşur: her çizgi birleşene kadar budanır ya da uzatılır ve yay çizilmez. Yarıçapı değiştirmeden tek bir keskin köşe yapmak için ikinci nesneyi seçerken Shift tuşunu basılı tutun.
+
+### AutoCAD'de FILLET neden çalışmıyor?
+
+Nedenini komut satırında söyler. `Fillet radius is too large`, yayın çizgilerin arasına sığmadığı anlamına gelir; `Lines belonging to polylines must be consecutive or separated by one segment` ise aynı polyline'ın iki segmentinin birbirinden çok uzak olduğu anlamına gelir. Yazılar, bloklar, ölçüler ve taramalar reddedilir, farklı yükseklikteki nesneler için aynı düzlemde olmadıkları söylenir ve kilitli katmandaki bir nesne alınmaz.
+
+### 3D katının kenarlarına nasıl fillet atılır?
+
+[`FILLETEDGE`](/docs/commands/filletedge) komutunu çalıştırın: yarıçap bildirdiği değer değilse `Radius` seçeneğini seçin, katının kenarlarını seçin, ardından Enter tuşuna, yuvarlatmayı kabul etmek için de bir kez daha Enter tuşuna basın. 3D katılarda çalışır; bunlar burada henüz kısmidir.
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 2D çizim örneği: L braket](/docs/exercises/l-bracket)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD CHAMFER komutu](/docs/commands/chamfer)
+- [AutoCAD FILLETEDGE komutu](/docs/commands/filletedge)
+- [AutoCAD TRIM komutu](/docs/commands/trim)
+- [AutoCAD OFFSET komutu](/docs/commands/offset)

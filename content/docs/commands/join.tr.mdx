@@ -1,0 +1,58 @@
+---
+title: "AutoCAD JOIN komutu"
+metaTitle: "AutoCAD JOIN komutu (J): birleştirme"
+description: "AutoCAD JOIN (J) nasıl kullanılır: birleşen çizgi ve yaylar polyline, doğrusal çizgiler tek çizgi, yaylar çember, eğriler spline olur. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de JOIN kısayolu nedir?","answer":"J, ardından Enter ya da Space tuşu. Tam adı da çalışır; _JOIN ise AutoCAD hangi dilde olursa olsun çalışır."},{"question":"AutoCAD'de çizgiler nasıl polyline yapılır?","answer":"JOIN'i çalıştırın, çizgileri (isterseniz bir pencereyle) seçin ve Enter tuşuna basın: uç uca birleşenler tek bir polyline olur."},{"question":"AutoCAD'de JOIN neden çalışmıyor?","answer":"Nesneler uç uca ve aynı düzlemde tam olarak birleşmelidir: bir boşluk ya da kesişme onları dışarıda bırakır ve JOIN kaç tanesini attığını söyler. Aralarında boşluk olsa da yalnızca aynı doğru üzerindeki çizgiler, aynı çemberin yayları ve aynı elipsin yayları birleştirilir. Kapalı bir polyline hiçbir şeyle birleşmez."},{"question":"Yaylar nasıl çembere dönüştürülür?","answer":"Çemberin tamamını kaplayan, aynı çembere ait yayları seçip Enter tuşuna basın: JOIN bunları çembere dönüştürüp dönüştürmeyeceğini sorar; varsayılan olan Yes dönüştürür."}]
+---
+
+JOIN (birleştir) birkaç nesneden tek bir nesne yapar. İstediğiniz kadar nesne seçip Enter tuşuna basın: uç uca birleşen çizgi ve yaylar tek bir polyline olur, aralarında bir polyline varsa ona eklenir; aynı doğru üzerindeki çizgiler, aralarında boşluk olsa da tek çizgi olur; aynı çemberin yayları tek yay olur ve çemberi kapattıklarında JOIN çembere dönüştürüp dönüştürmeyeceğini sorar: varsayılan `Yes`, yay olarak bırakmak için `No`. Aynı elipsin eliptik yayları tek yay olur; birleşen eğriler arasında bir spline ya da eliptik yay varsa sonuç spline olur. Ardından ne oluşturduğunu ve kaç nesneyi dışarıda bıraktığını bildirir. Polyline yalnızca uçlarından birleşir, kapalı bir polyline hiçbir şeyle birleşmez. Birleştirme, Geri al ile geri alınan tek bir adımdır.
+
+- **Komut:** `JOIN`
+- **Kısayollar:** `J`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `J` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="join" caption="Tek bir polyline olarak birleştirilen üç çizgi; OFFSET tek bir seçimle onu bütünüyle izliyor." />
+
+## Seçenekler [#options]
+
+### `cLose` (`L`) [#close]
+
+Kaynak, tek başına seçilmiş bir eliptik yay olduğunda: elipsini tamamlar.
+
+## Henüz yapmadıkları [#missing]
+
+Kaynak olarak tek başına seçilmiş bir çizgi, yay ya da polyline için AutoCAD'in kendi adımı (`Select lines to join to source:`): burada hiçbir şey birleştirmez. Tek başına seçilmiş kapalı bir nesne; AutoCAD bunun için yeniden sorar. Helisler, eğik bir düzlemde ya da ters duran nesneler ve tek bir düzlemde bulunmayan çizgiler; AutoCAD bunları bir 3D polyline olarak birleştirir ya da düzleştirip polyline yapar.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#join--j--es-unir--u--pt-br-unir--une--fr-joindre--j--it-unisci--u--de-verbinden--vb--ru-соединить--со--pl-połącz--cs-spoj--hu-egybefűz)
+
+## Sorular [#questions]
+
+### AutoCAD'de JOIN kısayolu nedir?
+
+`J`, ardından Enter ya da Space tuşu. Tam adı da çalışır; `_JOIN` ise AutoCAD hangi dilde olursa olsun çalışır.
+
+### AutoCAD'de çizgiler nasıl polyline yapılır?
+
+JOIN'i çalıştırın, çizgileri (isterseniz bir pencereyle) seçin ve Enter tuşuna basın: uç uca birleşenler tek bir polyline olur.
+
+### AutoCAD'de JOIN neden çalışmıyor?
+
+Nesneler uç uca ve aynı düzlemde tam olarak birleşmelidir: bir boşluk ya da kesişme onları dışarıda bırakır ve JOIN kaç tanesini attığını söyler. Aralarında boşluk olsa da yalnızca aynı doğru üzerindeki çizgiler, aynı çemberin yayları ve aynı elipsin yayları birleştirilir. Kapalı bir polyline hiçbir şeyle birleşmez.
+
+### Yaylar nasıl çembere dönüştürülür?
+
+Çemberin tamamını kaplayan, aynı çembere ait yayları seçip Enter tuşuna basın: JOIN bunları çembere dönüştürüp dönüştürmeyeceğini sorar; varsayılan olan `Yes` dönüştürür.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PEDIT komutu](/docs/commands/pedit)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)
+- [AutoCAD BREAK komutu](/docs/commands/break)
+- [AutoCAD PLINE komutu](/docs/commands/pline)

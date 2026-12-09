@@ -23,6 +23,7 @@ export default defineConfig({
     "locales/zh-TW": "src/locales/zh-TW.ts",
     "locales/vi": "src/locales/vi.ts",
     "locales/id": "src/locales/id.ts",
+    "locales/tr": "src/locales/tr.ts",
   },
   format: "esm",
   platform: "neutral",

@@ -1,0 +1,67 @@
+---
+title: "AutoCAD MINSERT komutu"
+metaTitle: "AutoCAD MINSERT komutu: blok dizisi"
+description: "AutoCAD MINSERT bir bloğu tek nesne olarak satır ve sütunlara nasıl yerleştirir, ne sorar ve EXPLODE onu neden reddeder. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de MINSERT komutu nedir?","answer":"Çoklu ekleme (multiple insert): bir bloğu satır ve sütunlardan oluşan dikdörtgen bir ızgarada, tek bir nesne olarak yerleştirir. Sayıları ya da aralıkları sonradan Özellikler paletinde değiştirebilirsiniz."},{"question":"MINSERT bloğu nasıl patlatılır?","answer":"Patlatılamaz: EXPLODE, burada olduğu gibi AutoCAD'de de, satır ve sütunları 1'e ayarlandıktan sonra bile onun minsert edildiğini söyler ve olduğu gibi bırakır. Bloğu -INSERT ile yeniden ekleyin ya da kopyaları, çoğaltması öğelerine patlatılabilen ARRAYRECT ile dizin."},{"question":"MINSERT'ün kısayolu var mı?","answer":"Hayır: AutoCAD MINSERT'e ne kısayol ne de şerit düğmesi verir; bu yüzden MINSERT komutunu tam adıyla yazın. _MINSERT ise AutoCAD hangi dilde olursa olsun çalışır."},{"question":"MINSERT ile ARRAY arasındaki fark nedir?","answer":"MINSERT tek bir bloğu, patlatılamayan tek bir referans olarak tekrarlar. ARRAYRECT ise herhangi nesneleri, sayılarını ve aralıklarını değiştirmek için tutamaçları olan ilişkisel bir çoğaltma olarak tekrarlar; bu çoğaltmayı EXPLODE parçalarına ayırır."}]
+---
+
+MINSERT, çizimde tanımlı bir bloğu satırlar ve sütunlar halinde defalarca, tek bir nesne olarak ekler. `-INSERT` komutunun sorduklarını sorar: bloğun adı (Enter önerileni, yani son eklenen bloğu alır), ekleme noktası, X ve Y ölçek faktörleri ve dönüş açısı; ardından satır sayısını ve sütun sayısını (Enter 1 alır), sonra da satırlar arası ve sütunlar arası uzaklığı. Yalnızca sayıların gerektirdiği uzaklıklar sorulur; bir satır ve bir sütun sıradan bir blok referansıdır. Öznitelikli bir blok değerlerini en sonda, bir kez sorar ve her kopya bunları gösterir.
+
+Satırlar bloğun Y ekseni, sütunlar X ekseni boyunca uzanır; ikisi de dönüş açısı kadar döndürülür. Uzaklıklar, ölçek ne olursa olsun çizim birimindedir ve negatif bir uzaklık kopyaları aşağıya ya da sola dizer. Satırlar arası uzaklık isteminde iki nokta, bunun yerine bir birim hücre belirler: genişliği sütunlar arası, yüksekliği satırlar arası uzaklıktır. Sonuç AutoCAD'in MInsert bloğudur: tek parça olarak taşınır, kopyalanır, döndürülür, ölçeklenir ve aynalanır; [`LIST`](/docs/commands/list) satır ve sütunlarını da yazar; Özellikler paleti bunları, her biri yazılarak değiştirilebilen Sütunlar, Sütun aralığı, Satırlar ve Satır aralığı olarak gösterir. [`EXPLODE`](/docs/commands/explode), AutoCAD'deki gibi onu minsert edilmiş olarak sayar ve bütün bırakır. Bir DXF onu AutoCAD'in kendi nesnesi olarak açar ve kaydeder.
+
+- **Komut:** `MINSERT`
+- **Panel:** [Organizasyon](/docs/commands#organize)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `MINSERT` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="minsert" caption="Blok yapılan bir koltuk, MINSERT ile beşerli üç sıra halinde diziliyor: tek bir nesne." />
+
+## Seçenekler [#options]
+
+### `?` [#list]
+
+Blok adı isteminde: [`BLOCK`](/docs/commands/block) komutunun yaptığı gibi çizimdeki blokları listeler ve sona erer.
+
+### `Scale` (`S`) [#scale]
+
+Ekleme noktası isteminde: her iki eksen için tek bir faktör ister, ardından noktayı yeniden sorar. Noktadan sonra X ve Y faktörleri sorulmaz.
+
+### `Rotate` (`R`) [#rotate]
+
+Ekleme noktası isteminde: her kopyayı ve tüm ızgarayı döndüren açıyı ister, ardından noktayı yeniden sorar. Noktadan sonra dönüş açısı sorulmaz.
+
+## Henüz yapmadıkları [#missing]
+
+-INSERT'te de eksik oldukları gibi, ekleme noktasında Basepoint, X, Y ve Z, X ölçeğinde de Corner ve XYZ; bir çizim dosyasını açan `~`; burada bulunmayan açıklayıcı (annotative) bloklar. Doğrusal bir ölçü, kopyalardan birinin içindeki bir nesneyi değil, MINSERT'ün tamamını seçer. Özellikler paletindeki Açıklayıcı, Blok birimi ve Birim faktörü.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#minsert--es-insertm--pt-br-inserirm--fr-inserm--it-inserm--de-meinfüg--ru-мвставить--pl-wwstaw--cs-nvlož--hu-tbeill)
+
+## Sorular [#questions]
+
+### AutoCAD'de MINSERT komutu nedir?
+
+Çoklu ekleme (multiple insert): bir bloğu satır ve sütunlardan oluşan dikdörtgen bir ızgarada, tek bir nesne olarak yerleştirir. Sayıları ya da aralıkları sonradan Özellikler paletinde değiştirebilirsiniz.
+
+### MINSERT bloğu nasıl patlatılır?
+
+Patlatılamaz: [`EXPLODE`](/docs/commands/explode), burada olduğu gibi AutoCAD'de de, satır ve sütunları 1'e ayarlandıktan sonra bile onun minsert edildiğini söyler ve olduğu gibi bırakır. Bloğu `-INSERT` ile yeniden ekleyin ya da kopyaları, çoğaltması öğelerine patlatılabilen [`ARRAYRECT`](/docs/commands/arrayrect) ile dizin.
+
+### MINSERT'ün kısayolu var mı?
+
+Hayır: AutoCAD MINSERT'e ne kısayol ne de şerit düğmesi verir; bu yüzden `MINSERT` komutunu tam adıyla yazın. `_MINSERT` ise AutoCAD hangi dilde olursa olsun çalışır.
+
+### MINSERT ile ARRAY arasındaki fark nedir?
+
+MINSERT tek bir bloğu, patlatılamayan tek bir referans olarak tekrarlar. [`ARRAYRECT`](/docs/commands/arrayrect) ise herhangi nesneleri, sayılarını ve aralıklarını değiştirmek için tutamaçları olan ilişkisel bir çoğaltma olarak tekrarlar; bu çoğaltmayı [`EXPLODE`](/docs/commands/explode) parçalarına ayırır.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD INSERT komutu](/docs/commands/insert)
+- [AutoCAD ARRAYRECT komutu](/docs/commands/arrayrect)
+- [AutoCAD BLOCK komutu](/docs/commands/block)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)

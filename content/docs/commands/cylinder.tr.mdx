@@ -1,0 +1,88 @@
+---
+title: "AutoCAD CYLINDER komutu"
+metaTitle: "AutoCAD CYLINDER komutu (CYL): silindir"
+description: "AutoCAD CYLINDER (CYL) ile 3D katı silindir çizimi, istem istem: taban, yarıçap, yükseklik, 3P, 2P, Ttr, Elliptical ve Axis. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de CYLINDER kısayolu nedir?","answer":"CYL. Yazıp Enter ya da Space tuşuna basın, sonra taban merkezini, yarıçapı ve yüksekliği verin: 0,0, 20 ve 40 bu sayfadaki oturumun silindirini çizer."},{"question":"AutoCAD'de yatay silindir nasıl çizilir?","answer":"Yükseklik isteminde Axis seçeneğini seçin ve eksenin diğer ucunu verin: tabanı 0,0,0 noktasında olan silindiri 60,0,0 noktası X boyunca yatırır."},{"question":"İçi boş silindir ya da boru nasıl çizilir?","answer":"Aynı merkezden iki silindir çizin, içteki daha dar olsun; sonra SUBTRACT komutunu çalıştırın: dıştakini seçin, Enter, içtekini seçin, Enter."},{"question":"Silindir neden çember gibi görünüyor?","answer":"Ona yukarıdan, plan görünüşünde bakıyorsunuz. Görünüşü çevirin: ViewCube'un bir köşesi, -VIEW ve SEIso ya da 3DORBIT."}]
+---
+
+CYLINDER (silindir) bir 3D katı silindir çizer: önce tabanının merkezini, sonra yarıçapı, sonra yüksekliği verin. Taban, UCS'nin XY düzleminde, merkezin Z değerinde durur ve yükseklik UCS'nin Z ekseni boyunca yükselir; negatif bir yükseklik aşağı iner, bir nokta ise yüksekliği tabana olan uzaklığıyla verir, [`BOX`](/docs/commands/box) komutunda olduğu gibi. Yarıçap ve yükseklik, Enter tuşuyla kabul edilen varsayılan değerler olarak önerilir; bu değerler diğer temel katılar ve [`EXTRUDE`](/docs/commands/extrude) ile ortaktır. Silindir geçerli katmanda oluşur ve Geri al onu tek adımda geri alır.
+
+Silindir boyutlarını korur: [`LIST`](/docs/commands/list) konumunu, normalini, yarıçapını ve yüksekliğini gösterir; Özellikler paletinde yarıçap ve yükseklik yazılarak değiştirilebilir. Tutamaçları onu taşır, yüksekliğini ve tabanın her çeyreğinde yarıçapını ayarlar. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in diğer 3D araçları için bir 3D katıdır; MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+
+- **Komut:** `CYLINDER`
+- **Kısayollar:** `CYL`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `CYL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="cylinder" caption="Yarıçapı 20, yüksekliği 40 olan, taban merkezinden çizilmiş bir silindir; Gizli görsel stilinde güneydoğudan görünüş." />
+
+## Seçenekler [#options]
+
+### `3P` [#3p]
+
+Taban merkezi isteminde: üç nokta ister; taban, bu noktalardan geçen ve onların düzleminde duran çemberdir. UCS'nin XY düzlemindeki üç nokta yine de silindiri Z boyunca yükseltir.
+
+### `2P` [#2p]
+
+Taban merkezi isteminde: taban çapının iki ucunu ister; ikinci nokta birincinin düzleminde okunur.
+
+### `Ttr` (`T`) [#ttr]
+
+Taban merkezi isteminde: Teğet kenetleme altında iki çizgi, çember ya da yay seçin ve bir yarıçap verin: taban, seçilen noktalara en yakın yerde ve onların yüksekliğinde ikisine de teğet olur.
+
+### `Elliptical` (`E`) [#elliptical]
+
+Taban merkezi isteminde: taban bir elipstir. İlk ekseninin iki ucunu, sonra ikinci eksenin ucunu verin; ya da `Center` seçeneğini seçip merkezini, ilk eksenin yarı uzunluğunu, sonra ikinci eksenin ucunu verin.
+
+### `Diameter` (`D`) [#diameter]
+
+Yarıçap isteminde: onun yerine çapı ister ve son yarıçapın iki katını önerir.
+
+### `2Point` (`2P`) [#2point]
+
+Yükseklik isteminde: iki nokta ister; yükseklik bu iki nokta arasındaki uzaklıktır.
+
+### `Axis endpoint` (`A`) [#axis]
+
+Yükseklik isteminde: eksenin diğer ucunu ister. Silindir, taban merkezinden bu noktaya herhangi bir yönde uzanır ve tabanı eksene diktir.
+
+## Henüz yapmadıkları [#missing]
+
+Bir silindire [`EXPLODE`](/docs/commands/explode) uygulamak: AutoCAD onu iki ucuna ve bir yüzey nesnesine (surface) ayırır; MellowCAD'de yüzey nesnesi olmadığından komut onu patlatamadığını söyler. Sıcak tutamaçtan Move, Rotate, Scale ve Mirror; tabanın öbür yanına sürüklenen bir yükseklik. AutoCAD'in yarıçapı, elipsin noktalarını ve ekseni verirken çizdiği noktalı ölçüler. Özellikler paletinde yazarak yuvarlak bir silindiri eliptik bir silindire çevirmek. AutoCAD'in `DISPSILH` ile çizdiği siluetler. Üst çemberin tabandakini örttüğü plan görünüşünde En yakın kenetleme tabanın çemberini bulur; AutoCAD ise üsttekini bulur. [`VSCURRENT`](/docs/commands/vscurrent) komutunda 2D tel çerçeve, Gizli ve Kavramsal dışında eksik olan görsel stiller.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#cylinder--cyl--es-cilindro--cil--pt-br-cilindro--cil--fr-cylindre--cyl--it-cilindro--cil--de-zylinder--zyl--ru-цилиндр--ци--pl-walec--wal--cs-válec--val--hu-henger--hen)
+
+## Sorular [#questions]
+
+### AutoCAD'de CYLINDER kısayolu nedir?
+
+`CYL`. Yazıp Enter ya da Space tuşuna basın, sonra taban merkezini, yarıçapı ve yüksekliği verin: `0,0`, `20` ve `40` bu sayfadaki oturumun silindirini çizer.
+
+### AutoCAD'de yatay silindir nasıl çizilir?
+
+Yükseklik isteminde `Axis` seçeneğini seçin ve eksenin diğer ucunu verin: tabanı `0,0,0` noktasında olan silindiri `60,0,0` noktası X boyunca yatırır.
+
+### İçi boş silindir ya da boru nasıl çizilir?
+
+Aynı merkezden iki silindir çizin, içteki daha dar olsun; sonra [`SUBTRACT`](/docs/commands/subtract) komutunu çalıştırın: dıştakini seçin, Enter, içtekini seçin, Enter.
+
+### Silindir neden çember gibi görünüyor?
+
+Ona yukarıdan, plan görünüşünde bakıyorsunuz. Görünüşü çevirin: ViewCube'un bir köşesi, `-VIEW` ve `SEIso` ya da [`3DORBIT`](/docs/commands/3dorbit).
+
+## Alıştırma yapın [#practice]
+
+- [AutoCAD 3D çizim örneği: yatak bloğu](/docs/exercises/bearing-block)
+
+## İlgili komutlar [#related]
+
+- [AutoCAD CONE komutu](/docs/commands/cone)
+- [AutoCAD BOX komutu](/docs/commands/box)
+- [AutoCAD SUBTRACT komutu](/docs/commands/subtract)
+- [AutoCAD EXTRUDE komutu](/docs/commands/extrude)

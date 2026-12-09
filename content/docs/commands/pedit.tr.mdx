@@ -1,0 +1,102 @@
+---
+title: "AutoCAD PEDIT komutu"
+metaTitle: "AutoCAD PEDIT komutu (PE): polyline düzenleme"
+description: "AutoCAD PEDIT (PE) komutu nasıl kullanılır: çizgileri polyline yapın, Join, Width, Fit ve Spline, Edit vertex, Multiple. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de PEDIT kısayolu nedir?","answer":"PE, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; _PEDIT ise AutoCAD'in her dil sürümünde çalışır. Bir polyline'a çift tıklamak da komutu çalıştırır."},{"question":"Çizgiler nasıl polyline'a birleştirilir?","answer":"PEDIT'i çalıştırın, çizgilerden birini seçin ve onu polyline'a dönüştürmek için Enter tuşuna basın; ardından Join seçeneğini seçin ve diğer çizgileri seçin: uç uca değenler tek bir polyline olur. JOIN aynısını tek adımda yapar."},{"question":"AutoCAD'de PEDIT neden çalışmıyor?","answer":"PEDIT polyline'ları düzenler ve çizgileri, yayları, spline'ları dönüştürmeyi önerir; başka her şey, yazı, çember ya da blok reddedilir ve yeniden sorulur. Kilitli bir katmandaki nesne için “The object is on a locked layer.” der. Join yalnızca uçları polyline'ın uçlarıyla tam olarak çakışan nesneleri ekler: aralıklar için Multiple ve bir tolerans mesafesi kullanın."},{"question":"Polyline genişliği nasıl değiştirilir?","answer":"Width seçeneğini seçin ve genişliği yazın: tüm parçalar bu genişliği alır. Tek bir parça için Edit kullanın, X'i parçanın başladığı köşeye götürün ve oradaki Width seçeneğini seçin."},{"question":"Polyline nasıl eğri yapılır?","answer":"Fit her köşeden yaylar geçirir; Spline köşelerinin çerçevelediği daha yumuşak bir eğri yapar. Decurve onu yeniden düzleştirir."}]
+---
+
+PEDIT bir polyline'ı düzenler. `Select polyline or [Multiple]:` isteminde bir polyline seçin ya da komuttan önce seçin; bir polyline'a çift tıklamak da üzerinde PEDIT'i çalıştırır. Bunun yerine bir çizgi, yay ya da spline seçilirse `Object selected is not a polyline` der ve onu polyline'a dönüştürmek isteyip istemediğinizi sorar, varsayılan Yes: yeni polyline onun yerini ve özelliklerini alır. Ardından Enter komutu bitirene kadar tekrar tekrar bir seçenek sorar; her biri hemen uygulanır. 3D polyline daha kısa bir liste alır: genişlik, eğri uydurma ve çizgi tipi üretimi yoktur, spline seçeneği de `Spline` adını taşır. Esc yapılanı korur; düzenlemenin tamamı `U` ile geri alınan tek adımdır.
+
+- **Komut:** `PEDIT`
+- **Kısayollar:** `PE`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `PE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="pedit" caption="Uç uca buluşan üç çizgi: PEDIT ilkini polyline'a dönüştürür, diğer ikisini ona birleştirir ve ona 2 genişlik verir." />
+
+## Seçenekler [#options]
+
+### `Multiple` (`M`) [#multiple]
+
+Birkaç polyline'ı aynı anda düzenler: onları seçin, aralarındaki çizgi, yay ve spline'ların dönüştürülüp dönüştürülmeyeceğini belirtin; ardından her seçenek hepsine uygulanır. Buradaki Join bir tolerans (fuzz) mesafesi ve bir `Jointype` sorar: `Extend` uç parçaları buluşacak şekilde budar ya da uzatır, `Add` boşluğu yeni bir parçayla kapatır, `Both` uzatabildiği yerde uzatır, uzatamadığı yerde parça ekler.
+
+### `Close` (`C`) [#close]
+
+Polyline'ı son köşesinden ilk köşesine bir parçayla kapatır; son parça bir yaysa bu parça da yay olur. Kapalı bir polyline'da seçenek `Open` olur ve o parçayı kaldırır.
+
+### `Join` (`J`) [#join]
+
+Polyline'ın uçlarına uç uca değen çizgileri, yayları ve açık polyline'ları ekler ve kaç parça eklediğini bildirir. Kapalı bir polyline'a ekleme yapılamaz: `Can't join to a closed polyline`.
+
+### `Width` (`W`) [#width]
+
+Tüm parçalar için tek bir genişlik: yazılır ya da iki noktayla ölçülür; 0 genişliği kaldırır.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+İlk köşeye bir X koyar ve orada ne yapılacağını sorar: `Next` ve `Previous` X'i ileri ya da geri götürür, `Move` köşeyi taşır, `Insert` ondan sonra bir köşe ekler; `Break` ve `Straighten` köşeyi hatırlar, siz X'i başka bir köşeye götürürsünüz ve `Go` polyline'ı ikisinin arasında kırar ya da aradaki kısmı tek bir düz parça yapar; `Width` sonraki parçanın başlangıç ve bitiş genişliğini ayarlar, `Tangent` köşeye sonraki bir Fit için bir yön verir, `eXit` ise geri döner.
+
+### `Fit` (`F`) [#fit]
+
+AutoCAD'in eğri uydurmasının yerleştirdiği gibi, her köşeden geçen ve birleştikleri yerde teğet olan yaylardan düzgün bir eğri çizer. Köşeler yerinde kalır; onları düzenlemek eğrinin biçimini değiştirir.
+
+### `Spline` (`S`) [#spline]
+
+Polyline'a, köşelerinden geçmeyen ama köşelerinin çerçevelediği bir B-spline uydurur: SPLINETYPE değişkenine göre ikinci ya da üçüncü dereceden, SPLINESEGS değeri kadar ince. 3D polyline'da bu seçenek `Spline` olur. SPLINE komutunun Object seçeneği böyle bir polyline'ı gerçek bir spline'a dönüştürür.
+
+### `Decurve` (`D`) [#decurve]
+
+Fit ya da Spline eğrisini kaldırır: köşeler arasında yeniden düz parçalar olur.
+
+### `Ltype gen` (`L`) [#ltype-gen]
+
+`ON`, çizgi tipini tüm polyline boyunca tek bir desen olarak yayar; böylece kısa parçalı, kesik çizgili bir polyline'da da kesikler görünür; varsayılan `OFf` ise deseni her köşede yeniden başlatır.
+
+### `Reverse` (`R`) [#reverse]
+
+Polyline'ın yönünü çevirir: köşeleri ters sıraya girer, yaylar ve genişlikler de onlarla birlikte.
+
+### `Undo` (`U`) [#undo]
+
+Bu çalıştırmadaki son seçeneği geri alır ve sormaya devam eder.
+
+## Henüz yapmadıkları [#missing]
+
+PEDITACCEPT desteklenmez: bir çizgi, yay ya da spline seçildiğinde dönüştürmeden önce her zaman sorulur. PLINECONVERTMODE da yoktur: bir spline, AutoCAD'in oluşturduğundan çok daha fazla düz parçadan oluşan bir polyline'a dönüşür, hiçbir zaman yaylara değil. Eğri uydurulmuş bir polyline Özellikler paletinde, AutoCAD'deki 2D Polyline başlığı ve Uydur/Yumuşat satırı olmadan, sıradan bir polyline olarak görünür. Kümede yalnızca 3D polyline'lar varken Multiple 3D istemini sorar, AutoCAD ise 2D istemini sorar. `Multiple` çokgen mesh'leri (polygon mesh) düzenlemez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#pedit--pe--es-editpol--pe--pt-br-editarp--edp--fr-pedit--pe--it-editpl--ep--de-pedit--pe--ru-полред--прд--pl-edplin--edp--cs-kedit--ke--hu-vledit--ve)
+
+## Sorular [#questions]
+
+### AutoCAD'de PEDIT kısayolu nedir?
+
+`PE`, ardından Enter ya da Space tuşu. Komutun tam adı da çalışır; `_PEDIT` ise AutoCAD'in her dil sürümünde çalışır. Bir polyline'a çift tıklamak da komutu çalıştırır.
+
+### Çizgiler nasıl polyline'a birleştirilir?
+
+PEDIT'i çalıştırın, çizgilerden birini seçin ve onu polyline'a dönüştürmek için Enter tuşuna basın; ardından `Join` seçeneğini seçin ve diğer çizgileri seçin: uç uca değenler tek bir polyline olur. [`JOIN`](/docs/commands/join) aynısını tek adımda yapar.
+
+### AutoCAD'de PEDIT neden çalışmıyor?
+
+PEDIT polyline'ları düzenler ve çizgileri, yayları, spline'ları dönüştürmeyi önerir; başka her şey, yazı, çember ya da blok reddedilir ve yeniden sorulur. Kilitli bir katmandaki nesne için `The object is on a locked layer.` der. Join yalnızca uçları polyline'ın uçlarıyla tam olarak çakışan nesneleri ekler: aralıklar için `Multiple` ve bir tolerans mesafesi kullanın.
+
+### Polyline genişliği nasıl değiştirilir?
+
+`Width` seçeneğini seçin ve genişliği yazın: tüm parçalar bu genişliği alır. Tek bir parça için `Edit` kullanın, X'i parçanın başladığı köşeye götürün ve oradaki `Width` seçeneğini seçin.
+
+### Polyline nasıl eğri yapılır?
+
+`Fit` her köşeden yaylar geçirir; `Spline` köşelerinin çerçevelediği daha yumuşak bir eğri yapar. `Decurve` onu yeniden düzleştirir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD PLINE komutu](/docs/commands/pline)
+- [AutoCAD JOIN komutu](/docs/commands/join)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)
+- [AutoCAD SPLINE komutu](/docs/commands/spline)

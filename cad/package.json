@@ -104,6 +104,10 @@
       "types": "./dist/locales/id.d.ts",
       "default": "./dist/locales/id.js"
     },
+    "./locales/tr": {
+      "types": "./dist/locales/tr.d.ts",
+      "default": "./dist/locales/tr.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

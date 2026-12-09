@@ -1,4 +1,5 @@
 import { Observable } from "../shared/Observable"
+import { typedUpper } from "../i18n/keywords"
 import type { Tool } from "./tools/Tool"
 
 /**
@@ -412,7 +413,7 @@ export function matchCommands(
   text: string,
   limit = 8
 ): CommandSuggestion[] {
-  const prefix = text.trim().toUpperCase()
+  const prefix = typedUpper(text.trim())
   if (prefix === "") return []
 
   const rank = (command: Pick<CommandInfo, "name" | "aliases">): number => {

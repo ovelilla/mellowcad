@@ -1,0 +1,82 @@
+---
+title: "AutoCAD DIST komutu"
+metaTitle: "AutoCAD'de mesafe ölçme: DIST komutu (DI)"
+description: "AutoCAD DIST (DI) ile mesafe ölçme: iki nokta arası mesafe, açıları ve X, Y, Z farkları ya da bir nokta dizisinin uzunluğu. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de DIST kısayolu nedir?","answer":"DI yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; _DIST ise AutoCAD'in her dilinde çalışır."},{"question":"AutoCAD'de mesafe nasıl ölçülür?","answer":"DI yazın, sonra iki noktayı seçin; nesnelerin uç noktalarına ya da merkezlerine tam oturmak için nesne kenetlemelerini kullanın. Mesafe, açı ve farklarla birlikte komut satırına yazılır."},{"question":"Birkaç parçanın toplam uzunluğu nasıl ölçülür?","answer":"İkinci noktada Multiple seçeneğini seçin ve noktaları seçmeyi sürdürün: o ana kadarki mesafe her noktada gösterilir, Enter da toplamı yazar."},{"question":"AutoCAD'de 3D mesafe nasıl ölçülür?","answer":"Noktaları Z değerleriyle verin ya da nesnelere kendi yüksekliklerinde kenetleyin: DIST uzaydaki gerçek mesafeyi ölçer, XY düzlemiyle yapılan açıyı ve Z farkını yazar."},{"question":"DIST neden yeterince ondalık basamak göstermiyor?","answer":"Uzunlukları çizimin hassasiyetiyle yazar; burada yeni bir çizimde bu iki basamaktır. UNITS ile sekiz basamağa kadar artırın."}]
+---
+
+DIST iki nokta arasındaki mesafeyi ölçer. Birinci ve ikinci noktayı tıklayarak, kenetleyerek ya da yazarak verin; komut satırına mesafeyi, XY düzlemindeki açıyı ve bu düzlemle yaptığı açıyı, X, Y ve Z farklarını yazar ve sona erer. Her nokta, Z değeri de dahil bulunduğu yerde ölçülür; bu yüzden mesafe uzaydaki gerçek mesafedir. Birinci nokta isteminde Enter son verilen noktadan başlar, ikincide ise birinci noktaya geri ölçer. Sayılar çizimin hassasiyetine, açılar ise AUPREC'e uyar.
+
+- **Komut:** `DIST`
+- **Kısayollar:** `DI`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `DI` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="dist" caption="100'e 60'lık bir plakanın köşegeni boyunca DIST: mesafe, XY düzlemindeki açı ve farklar." />
+
+## Seçenekler [#options]
+
+### `Multiple points` (`M`) [#multiple]
+
+İkinci istemde `Multiple` (çoklu nokta): tek bir parça yerine bir nokta dizisi; o ana kadarki mesafe her sonraki noktadan önce yazılır ve imlecin üstünde gösterilir; Enter ya da `Total` ile biter.
+
+### `Arc` (`A`) [#arc]
+
+Bunun yerine yaylar boyunca ölçer, PLINE'ın yay seçenekleriyle: `Angle`, `CEnter`, `Close`, `Direction`, `Line`, `Radius`, `Second pt`, `Undo`. Her yayın uzunluğu diziye eklenir.
+
+### `Close` (`C`) [#close]
+
+İlk noktaya döner, bu son parçayı ekler, toplamı yazar ve sona erer.
+
+### `Length` (`L`) [#length]
+
+Son parçanın doğrultusunda, yazdığınız uzunlukta bir parça ekler.
+
+### `Undo` (`U`) [#undo]
+
+Dizinin son noktasını geri alır.
+
+### `Total` (`T`) [#total]
+
+Dizinin toplamını yazar ve sona erer; Enter da aynısını yapar.
+
+## Henüz yapmadıkları [#missing]
+
+MEASUREGEOM, yani şeritteki Ölç araçları: DIST'in istemlerini Radius, Angle, Area, Volume ve Quick ile birlikte bir döngü içinde sorar; burada şeritteki Mesafe düğmesi DIST'i çalıştırır. Arc seçeneğinin `CEnter` isteminde merkez açı derece olarak okunur; AutoCAD 2027 ise orada yazılan bir sayıyı imleç doğrultusunda bir uzaklık olarak okur.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#dist--es-dist--di--area--aa--pt-br-dist--di--fr-dist--di--it-dist--di--de-abstand--ab--ru-дист--ди--pl-odleg--odl--cs-vzd--vz--hu-távs--tá)
+
+## Sorular [#questions]
+
+### AutoCAD'de DIST kısayolu nedir?
+
+`DI` yazıp Enter ya da Space tuşuna basın. Tam adı da çalışır; `_DIST` ise AutoCAD'in her dilinde çalışır.
+
+### AutoCAD'de mesafe nasıl ölçülür?
+
+`DI` yazın, sonra iki noktayı seçin; nesnelerin uç noktalarına ya da merkezlerine tam oturmak için nesne kenetlemelerini kullanın. Mesafe, açı ve farklarla birlikte komut satırına yazılır.
+
+### Birkaç parçanın toplam uzunluğu nasıl ölçülür?
+
+İkinci noktada `Multiple` seçeneğini seçin ve noktaları seçmeyi sürdürün: o ana kadarki mesafe her noktada gösterilir, Enter da toplamı yazar.
+
+### AutoCAD'de 3D mesafe nasıl ölçülür?
+
+Noktaları Z değerleriyle verin ya da nesnelere kendi yüksekliklerinde kenetleyin: DIST uzaydaki gerçek mesafeyi ölçer, XY düzlemiyle yapılan açıyı ve Z farkını yazar.
+
+### DIST neden yeterince ondalık basamak göstermiyor?
+
+Uzunlukları çizimin hassasiyetiyle yazar; burada yeni bir çizimde bu iki basamaktır. [`UNITS`](/docs/commands/units) ile sekiz basamağa kadar artırın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD AREA komutu](/docs/commands/area)
+- [AutoCAD ID komutu](/docs/commands/id)
+- [AutoCAD LIST komutu](/docs/commands/list)
+- [AutoCAD UNITS komutu](/docs/commands/units)

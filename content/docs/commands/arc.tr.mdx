@@ -1,0 +1,58 @@
+---
+title: "AutoCAD ARC komutu"
+metaTitle: "AutoCAD ARC komutu (A): yay çizimi"
+description: "AutoCAD ARC (A) komutu nasıl kullanılır, istem istem: üç nokta, Start-Center-End ya da Center-Start-End ve saat yönü için Ctrl. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de ARC kısayolu nedir?","answer":"A, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _ARC de."},{"question":"AutoCAD'de üç noktadan yay nasıl çizilir?","answer":"ARC'ı çalıştırın ve üç nokta verin: başlangıç, yayın üzerinden geçtiği herhangi bir nokta ve bitiş. Bu varsayılandır, seçilecek bir seçenek yoktur."},{"question":"Yay neden ters yöne çiziliyor?","answer":"Merkeziyle çizilen bir yay, AutoCAD'de olduğu gibi başlangıcından saat yönünün tersine gider. Başlangıçla bitişin yerini değiştirin ya da saat yönünde gitmesi için bitiş noktasını verirken Ctrl tuşunu basılı tutun."},{"question":"İki çizgiye teğet yay nasıl çizilir?","answer":"Bir yarıçapla FILLET kullanın: iki çizgiye teğet yayı çizer ve çizgileri ona göre budar. Önceki parçaya teğet bir yay için onu bir polyline içinde, PLINE komutunun yay seçeneğiyle çizin."}]
+---
+
+ARC (yay) varsayılan olarak üç noktadan geçen bir yay çizer: başlangıcı, üzerinden geçtiği bir nokta ve bitişi. Ya da şeritteki Başlangıç, merkez, bitiş ve Merkez, başlangıç, bitiş düğmelerinin yaptığı gibi, bir başlangıç noktasından bir bitişe, bir merkez çevresinde yay çizer. AutoCAD'de olduğu gibi merkeziyle verilen bir yay başlangıcından saat yönünün tersine gider; bitiş yalnızca nerede duracağını belirler, yayın üzerinde olması gerekmez. Noktaları yerleştirirken yay imleci izler, başlangıçtan ya da merkezden de kehribar renkli kesikli bir çizgi çıkar. Yay, ilk noktasının düzleminde durur. Oluşturulamayan bir yay, yani tek doğru üzerindeki üç nokta ya da başlangıcın üzerindeki bir bitiş, `*Invalid*` der ve hiçbir şey çizmez.
+
+- **Komut:** `ARC`
+- **Kısayollar:** `A`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `A` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="arc" caption="Üç yay: üç noktadan geçen, bir başlangıçtan bir Center çevresinde bir bitişe giden ve bir Center'dan başlangıcına, sonra bitişine çizilen." />
+
+## Seçenekler [#options]
+
+### `Center` (`C`) [#center]
+
+İlk istemde: önce merkezi, sonra başlangıç ve bitiş noktalarını verin. İkinci istemde, başlangıçtan sonra: sırada merkez, ardından bitiş gelir. İkisinde de bitişte Ctrl tuşunu basılı tutarsanız yay saat yönünde gider.
+
+## Henüz yapmadıkları [#missing]
+
+Yayı bitiş noktası yerine Angle (açı), kiriş Length (uzunluk), Direction (doğrultu) ya da Radius (yarıçap) ile bitiren seçenekler ve ikinci noktada bunlara götüren End; şeritte bu yolların düğmeleri de eksiktir. Continue: AutoCAD'de son çizgiye ya da yaya teğet bir yay çizen ilk istemdeki Enter, burada ARC'ı bitirir. Merkezli bir modun sonunda dinamik girişin gösterdiği iç açı kutusu.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#arc--a--es-arco--a--pt-br-arco--a--fr-arc--a--it-arco--ar--de-bogen--b--ru-дуга--д--pl-łuk--u--cs-oblouk--o--hu-ív--i)
+
+## Sorular [#questions]
+
+### AutoCAD'de ARC kısayolu nedir?
+
+`A`, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde `_ARC` de.
+
+### AutoCAD'de üç noktadan yay nasıl çizilir?
+
+ARC'ı çalıştırın ve üç nokta verin: başlangıç, yayın üzerinden geçtiği herhangi bir nokta ve bitiş. Bu varsayılandır, seçilecek bir seçenek yoktur.
+
+### Yay neden ters yöne çiziliyor?
+
+Merkeziyle çizilen bir yay, AutoCAD'de olduğu gibi başlangıcından saat yönünün tersine gider. Başlangıçla bitişin yerini değiştirin ya da saat yönünde gitmesi için bitiş noktasını verirken Ctrl tuşunu basılı tutun.
+
+### İki çizgiye teğet yay nasıl çizilir?
+
+Bir yarıçapla [`FILLET`](/docs/commands/fillet) kullanın: iki çizgiye teğet yayı çizer ve çizgileri ona göre budar. Önceki parçaya teğet bir yay için onu bir polyline içinde, [`PLINE`](/docs/commands/pline) komutunun yay seçeneğiyle çizin.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD CIRCLE komutu](/docs/commands/circle)
+- [AutoCAD ELLIPSE komutu](/docs/commands/ellipse)
+- [AutoCAD PLINE komutu](/docs/commands/pline)
+- [AutoCAD FILLET komutu](/docs/commands/fillet)

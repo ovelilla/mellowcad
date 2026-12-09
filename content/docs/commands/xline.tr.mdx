@@ -1,0 +1,80 @@
+---
+title: "AutoCAD XLINE komutu"
+metaTitle: "AutoCAD XLINE komutu (XL): yardımcı çizgi"
+description: "AutoCAD XLINE komutu (XL) sonsuz uzunlukta yardımcı çizgileri nasıl çizer: iki noktadan, yatay, düşey, açılı, açıortay ya da öteleme. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de XLINE kısayolu nedir?","answer":"XL, ardından Enter ya da Space tuşu. Şerit onu genişletilmiş Çizim panelinde Construction Line olarak adlandırır; burada Çizim araçlarında Işın'ın yanında Yardımcı çizgi olarak yer alır."},{"question":"Yatay ya da düşey yardımcı çizgi nasıl çizilir?","answer":"XLINE'ı çalıştırın, Hor için H ya da Ver için V yazın ve geçeceği noktaları seçin. Yatay ve düşey, geçerli UCS'ye göredir."},{"question":"Yardımcı çizgi nasıl budanır?","answer":"Her çizgi gibi TRIM ile: bir tarafından kesilen xline ışın, iki tarafından kesilen ise çizgi olur. BREAK ile de aynısı olur."},{"question":"ZOOM Extents neden yardımcı çizgileri yok sayıyor?","answer":"Bir xline'ın sınırı yoktur: iki yöne de sonsuza uzanır. AutoCAD xline'ları ve ışınları çizimin sınırlarının dışında bırakır, MellowCAD de öyle."},{"question":"XLINE ile RAY arasındaki fark nedir?","answer":"Xline iki yöne de sonsuza uzanır; RAY ise bir noktadan başlar ve yalnızca bir yöne uzanır."}]
+---
+
+XLINE yardımcı çizgiler çizer: ne kadar kaydırırsanız ya da yakınlaştırırsanız yakınlaştırın bütün görünüm boyunca uzanan, gerçek çizgiler gelmeden önce çizimi yerleştirmeye yarayan sonsuz uzunlukta çizgiler. Bir nokta, sonra bir geçiş noktası seçin: xline ikisinden de geçer ve sonraki her nokta, Enter komutu bitirene kadar, ilk noktadan geçen bir başkasını oluşturur. İlk nokta üzerindeki bir geçiş noktası `*Invalid*` ile reddedilir. Her xline geçerli katmanda, geçerli renk, çizgi tipi ve çizgi kalınlığıyla oluşur.
+
+Bir xline'ın ucu yoktur: çizimin sınırlarına yakınlaştırıldığında AutoCAD'deki gibi dışarıda bırakılır. Orta nokta kenetlemesi içinden çizildiği noktayı bulur; En yakın, Dik ve Kesişim onun boyunca çalışır; [`TRIM`](/docs/commands/trim) ya da [`BREAK`](/docs/commands/break) onu bir ya da iki ışına dönüştürür; yardımcı çizgiler böyle çizim çizgilerine dönüşür. [`RAY`](/docs/commands/ray) onun bir noktadan başlayan yarısını çizer.
+
+- **Komut:** `XLINE`
+- **Kısayollar:** `XL`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `XL` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="xline" caption="Bir noktadan geçen yardımcı çizgiler, yatay bir çizgi ve iki çizgi arasındaki açının açıortayı; her biri bütün görünüm boyunca uzanır." />
+
+## Seçenekler [#options]
+
+### `Hor` (`H`) [#hor]
+
+UCS'nin X ekseni boyunca, Enter'a kadar her biri verdiğiniz bir noktadan geçen yatay xline'lar.
+
+### `Ver` (`V`) [#ver]
+
+UCS'nin Y ekseni boyunca, her biri verdiğiniz bir noktadan geçen düşey xline'lar.
+
+### `Ang` (`A`) [#ang]
+
+Bir açıda xline'lar: açıyı yazın ya da iki nokta verin, sonra geçiş noktalarını. Açıda Enter 0 alır. `Reference` açıyı seçtiğiniz bir çizgiden (bir çizgi, xline ya da ışın) saat yönünün tersine ölçer: başka her şey `No usable object selected` ile reddedilir.
+
+### `Bisect` (`B`) [#bisect]
+
+Bir açıyı ikiye bölen xline: tepe noktasını, ilk kolu üzerinde bir noktayı, sonra ikinci kolu üzerinde bir noktayı verin; açıortay tepe noktasından geçer. İkinci kol üzerindeki sonraki her nokta, aynı ilk kolun bir başka açıortayını oluşturur.
+
+### `Offset` (`O`) [#offset]
+
+Bir çizgi nesnesine (bir çizgi, xline ya da ışın) paralel xline'lar: mesafeyi verin, nesneyi seçin ve tarafı gösterin; Enter'a kadar tekrar tekrar. `Through` bunun yerine her birini verdiğiniz bir noktadan geçirir. Mesafe, [`OFFSET`](/docs/commands/offset) komutunun hatırladığı ve bir sonraki sefer sunduğu mesafedir.
+
+## Henüz yapmadıkları [#missing]
+
+Bir yardımcı çizginin LENGTHEN ve JOIN ile davranışı ve tutamaç menüleri henüz AutoCAD'e karşı doğrulanmadı.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#xline--xl--es-lineax--xl--pt-br-linhainf--linf--fr-droite--do--it-xlinea--xl--de-klinie--kl--ru-прямая--пр--pl-prosta--prt--cs-přímka--pk--hu-szvonal--sv)
+
+## Sorular [#questions]
+
+### AutoCAD'de XLINE kısayolu nedir?
+
+`XL`, ardından Enter ya da Space tuşu. Şerit onu genişletilmiş Çizim panelinde Construction Line olarak adlandırır; burada Çizim araçlarında Işın'ın yanında Yardımcı çizgi olarak yer alır.
+
+### Yatay ya da düşey yardımcı çizgi nasıl çizilir?
+
+XLINE'ı çalıştırın, Hor için `H` ya da Ver için `V` yazın ve geçeceği noktaları seçin. Yatay ve düşey, geçerli UCS'ye göredir.
+
+### Yardımcı çizgi nasıl budanır?
+
+Her çizgi gibi [`TRIM`](/docs/commands/trim) ile: bir tarafından kesilen xline ışın, iki tarafından kesilen ise çizgi olur. [`BREAK`](/docs/commands/break) ile de aynısı olur.
+
+### ZOOM Extents neden yardımcı çizgileri yok sayıyor?
+
+Bir xline'ın sınırı yoktur: iki yöne de sonsuza uzanır. AutoCAD xline'ları ve ışınları çizimin sınırlarının dışında bırakır, MellowCAD de öyle.
+
+### XLINE ile RAY arasındaki fark nedir?
+
+Xline iki yöne de sonsuza uzanır; [`RAY`](/docs/commands/ray) ise bir noktadan başlar ve yalnızca bir yöne uzanır.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD RAY komutu](/docs/commands/ray)
+- [AutoCAD LINE komutu](/docs/commands/line)
+- [AutoCAD OFFSET komutu](/docs/commands/offset)
+- [AutoCAD TRIM komutu](/docs/commands/trim)

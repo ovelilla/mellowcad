@@ -1,0 +1,70 @@
+---
+title: "AutoCAD UCSICON komutu"
+metaTitle: "AutoCAD UCSICON komutu: UCS simgesi"
+description: "AutoCAD UCSICON komutu UCS simgesini nasıl gösterir, gizler, orijine ya da köşeye koyar: ON, OFF, Noorigin, ORigin ve ne gösterdiği. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de UCS simgesi nasıl kapatılır?","answer":"UCSICON yazın, Enter tuşuna basın, sonra OFF. ON onu geri getirir."},{"question":"UCS simgesi orijine nasıl taşınır?","answer":"UCSICON, sonra ORigin: simge UCS'nin orijininde durur. Köşede kalıyorsa orijin ekranın dışındadır ya da kenarına çok yakındır: kaydırın ya da uzaklaştırın. Noorigin onu köşede tutar."},{"question":"UCS simgesindeki kare ne anlama gelir?","answer":"UCS'nin dünya koordinat sistemi olduğu anlamına gelir. UCS'yi UCS ile taşıyın ya da döndürün, kare kaybolur; UCS ve Enter dünya sistemini, onunla birlikte kareyi geri getirir."},{"question":"UCS simgesinin stili, boyutu ya da rengi nasıl değiştirilir?","answer":"AutoCAD'de UCSICON'un Properties seçeneğiyle, UCS Icon iletişim kutusunda. MellowCAD'de henüz yok: simge, AutoCAD 2027'nin varsayılan olarak çizdiği gibi, 3D stilde çizilir."}]
+---
+
+UCSICON, UCS simgesini, yani geçerli UCS'nin nerede olduğunu ve hangi yöne baktığını gösteren X ve Y kollarını gösterir ya da gizler ve nerede duracağını söyler: UCS'nin orijininde ya da çizimin sol alt köşesinde. Tek istemi geçerli durumu varsayılan olarak sunar, bu yüzden Enter onu korur. Ayar çizimde kaydedilir ve her UCSICON bir geri alma adımıdır.
+
+Simge AutoCAD 2027'nin 3D simgesidir: X için bir kol, Y için bir kol, her birinin ucunda bir harf ve UCS dünya sistemi olduğu sürece orijinde bir kare. Plan dışında bir Z kolu UCS'nin Z'sinin nereyi gösterdiğini gösterir; uç tarafından görülen bir kol çizilmez. 2D tel çerçevede beyazdır; Gizli ve Kavramsal stillerde X'i kırmızı, Y'si yeşil, Z'si mavidir. Kesme işaretiyle yazıldığında `'UCSICON` bunun yerine, başka bir komutun içinde bile, UCSICON değişkenini ayarlar: 0 ile 3 arası; 1 simgeyi gösterir, 2 onu orijine koyar.
+
+- **Komut:** `UCSICON`
+- **Panel:** [Sorgulama ve görünüm](/docs/commands#inquiry)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `UCSICON` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="ucsicon" caption="UCSICON Noorigin simgeyi köşeye gönderir; UCS orijini bloğun basamağına taşır ve ORigin simgeyi orada çizer: X kırmızı, Y yeşil, Z mavi." />
+
+## Seçenekler [#options]
+
+### `ON` [#on]
+
+Simgeyi gösterir.
+
+### `OFF` [#off]
+
+Simgeyi gizler. UCS yine de yerindedir ve çizdiğiniz şey yine onda durur.
+
+### `Noorigin` (`N`) [#noorigin]
+
+Orijin nerede olursa olsun simgeyi çizimin sol alt köşesinde tutar.
+
+### `ORigin` (`OR`) [#origin]
+
+Simgeyi UCS'nin orijininde çizer; varsayılan budur. Orijin ekranın dışındaysa ya da kenarına simgenin sığmayacağı kadar yakınsa, simge orijin yeniden görünene kadar sol alt köşeye gider.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD'de ayarı her görüntü penceresine uygulayan All (burada yalnızca bir tane var); simgenin tutamaçları olan Selectable; 2D stili, boyutu, çizgi genişliği ve renkleriyle UCS Icon iletişim kutusu olan Properties.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucsicon--es-simbscp--pt-br-iconeucs--fr-iconescu--it-iconaucs--de-bksymbol--ru-знакпск--pl-luwsymb--cs-ussi--hu-fkrikon)
+
+## Sorular [#questions]
+
+### AutoCAD'de UCS simgesi nasıl kapatılır?
+
+`UCSICON` yazın, Enter tuşuna basın, sonra `OFF`. `ON` onu geri getirir.
+
+### UCS simgesi orijine nasıl taşınır?
+
+UCSICON, sonra `ORigin`: simge UCS'nin orijininde durur. Köşede kalıyorsa orijin ekranın dışındadır ya da kenarına çok yakındır: kaydırın ya da uzaklaştırın. `Noorigin` onu köşede tutar.
+
+### UCS simgesindeki kare ne anlama gelir?
+
+UCS'nin dünya koordinat sistemi olduğu anlamına gelir. UCS'yi [`UCS`](/docs/commands/ucs) ile taşıyın ya da döndürün, kare kaybolur; [`UCS`](/docs/commands/ucs) ve Enter dünya sistemini, onunla birlikte kareyi geri getirir.
+
+### UCS simgesinin stili, boyutu ya da rengi nasıl değiştirilir?
+
+AutoCAD'de UCSICON'un Properties seçeneğiyle, UCS Icon iletişim kutusunda. MellowCAD'de henüz yok: simge, AutoCAD 2027'nin varsayılan olarak çizdiği gibi, 3D stilde çizilir.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD UCS komutu](/docs/commands/ucs)
+- [AutoCAD PLAN komutu](/docs/commands/plan)
+- [AutoCAD VIEW komutu](/docs/commands/view)

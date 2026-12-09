@@ -1,0 +1,90 @@
+---
+title: "AutoCAD SPLINEDIT komutu"
+metaTitle: "AutoCAD SPLINEDIT komutu (SPE): spline düzenleme"
+description: "AutoCAD SPLINEDIT komutu (SPE) nasıl kullanılır: Close, Join, Fit data, Edit vertex, convert to Polyline ve Reverse. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de SPLINEDIT kısayolu nedir?","answer":"SPE, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de _SPLINEDIT. Bir spline'a çift tıklamak da komutu çalıştırır."},{"question":"Spline polyline'a nasıl dönüştürülür?","answer":"SPLINEDIT'i çalıştırın, spline'ı seçin ve Polyline seçeneğini seçin; 10 hassasiyet düzgün bir polyline verir. Bir spline üzerinde PEDIT de onu dönüştürmeyi önerir."},{"question":"Spline'a nasıl nokta eklenir ya da noktası taşınır?","answer":"Geçtiği noktalar üzerinde çalışmak için Fit, ardından Add ya da Move seçeneğini seçin. Onu çerçeveleyen kontrol köşeleri üzerinde çalışmak için Edit seçeneğini seçin."},{"question":"Spline nasıl kapatılır?","answer":"Close seçeneğini seçin: kendisiyle buluştuğu yerde köşe olmadan düzgünce kapanır. Open onu yeniden açar."},{"question":"İki spline nasıl birleştirilir?","answer":"Join seçeneğini seçin ve ucu bu spline'ın ucuna değen spline'ı seçin ya da JOIN kullanın."}]
+---
+
+SPLINEDIT bir spline'ı düzenler. `Select spline:` isteminde bir spline seçin ya da komuttan önce seçin; bir spline'a çift tıklamak da onun üzerinde SPLINEDIT'i çalıştırır. Başka bir nesne `Object selected is not a spline.` der ve yeniden sorar; PEDIT'in Spline seçeneğiyle eğriye uydurulmuş bir polyline ise hiçbir şey söylenmeden aynı eğrinin spline'ına dönüştürülür. Ardından `EXit` ya da Enter'a kadar tekrar tekrar bir seçenek sorar ve her birini hemen uygular. Spline uydurma noktalarının tutamaçlarını, kontrol köşelerini düzenlerken de kontrol köşelerini ve çerçevesini gösterir. Düzenlemenin tamamı `U` ile geri alınan tek bir adımdır. Yazılan `'ZOOM` her isteminde çalışır.
+
+- **Komut:** `SPLINEDIT`
+- **Kısayollar:** `SPE`
+- **Panel:** [Düzenleme](/docs/commands#modify)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `SPE` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="splinedit" caption="Beş uydurma noktasından geçen, SPLINEDIT ile kapatılmış bir spline: hepsinden geçen düzgün bir halka." />
+
+## Seçenekler [#options]
+
+### `Close` (`C`) [#close]
+
+Spline'ı düzgünce kapatır: fit spline'ı uydurma noktalarından, CV spline'ı kontrol köşeleri üzerinden. Kapalı bir spline'da seçenek `Open` olur ve Join sunulmaz.
+
+### `Join` (`J`) [#join]
+
+Uçlarına değen açık eğrileri, JOIN'in spline kurallarıyla birleştirir ve kaç tanesini birleştirdiğini söyler.
+
+### `Fit data` (`F`) [#fit-data]
+
+Spline'ın geçtiği noktaları düzenler. Hiç uydurma noktası olmayan bir CV spline'a önce eğrisi üzerinde uydurma noktaları verilir. Seçenekleri: `Add` bir uydurma noktası seçer ve ondan sonra tekrar tekrar yenilerini ekler (açık bir spline'ın ilk noktasında `After` ya da `Before`); `Delete` uydurma noktalarını iki taneye, kapalı spline'da üç taneye kadar kaldırır (`Cannot delete beyond this.`); `Move` uydurma noktaları arasında `Next` ve `Previous` ile ya da `Select` ile ilerler ve geçerli noktayı verdiğiniz noktaya taşır; `Purge` fit verisini atar ve geriye bir CV spline bırakır; `Tangents` başlangıç ve bitiş doğrultularını ya da `System` değerini ayarlar; `Close` ve `EXit` ilk istemdeki gibidir. Uydurma noktası olmayan bir seçim `Not a fit point.` der.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+Kontrol köşelerini düzenler; fit spline ilk düzenlemede fit verisini kaybeder. `Add` spline üzerinde gösterdiğiniz noktaya bir kontrol köşesi koyar; `Delete` birini kaldırır, iki taneye, kapalı spline'da üç taneye kadar; `Elevate` mertebeyi 26'ya kadar yükseltir, hiçbir zaman düşürmez; `Move` kontrol köşelerini, Fit data'nın Move'u gibi ilerleyerek taşır; `Weight` `Spline is not rational. Will make it so.` sonrasında bir kontrol köşesinin ağırlığını ayarlar, böylece eğri ona daha çok yaklaşır ya da ondan uzaklaşır. Kontrol köşesi olmayan bir seçim `Not a control vertex.` der.
+
+### `convert to Polyline` (`P`) [#convert-to-polyline]
+
+0 ile 99 arasında, varsayılanı 10 olan bir hassasiyet sorar ve spline'ı düz parçalardan oluşan bir polyline ile değiştirir; hassasiyet yükseldikçe parça sayısı artar. Spline XY düzlemine paralel, düz durmuyorsa 3D bir polyline olur. Komutu bitirir. Hassasiyet oturum boyunca korunur ve PEDIT'in dönüştürmesi de onu kullanır.
+
+### `Reverse` (`RE`) [#reverse]
+
+Spline'ı ters çevirir, ilk noktası son olur: `Spline has been reversed.`.
+
+### `Undo` (`U`) [#undo]
+
+Son seçeneği geri alır; bütün bir Fit data ya da Edit vertex'i tek seferde. Geri alınacak bir şey kalmadığında: `Command has been completely undone.`.
+
+### `eXit` (`EX`) [#exit]
+
+Enter gibi komutu bitirir.
+
+## Henüz yapmadıkları [#missing]
+
+Bir uydurma noktasına ya da kontrol köşesine keskin köşe koyan Kink; spline'ı bir tolerans içinde yeniden uyduran toLerance; kapalı spline'ın Tangents'ı. convert to Polyline, bir fit spline'dan AutoCAD'den çok daha fazla köşe noktası üretir, hiçbir zaman yay üretmez ve spline'ı her zaman değiştirir. `Select spline:` isteminde Group. Noktalar arasında ilerlerken AutoCAD'in geçerli noktaya çizdiği `+`.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#splinedit--spe--es-editspline--spe--pt-br-editarspline--espl--fr-editspline--esi--it-editspline--esi--de-splineedit--sie--ru-редсплайн--рсп--pl-edsplajn--spe--cs-splinedit--spe--hu-splinedit--spe)
+
+## Sorular [#questions]
+
+### AutoCAD'de SPLINEDIT kısayolu nedir?
+
+`SPE`, ardından Enter ya da Space tuşu. Tam adı da çalışır, AutoCAD'in her dilinde de `_SPLINEDIT`. Bir spline'a çift tıklamak da komutu çalıştırır.
+
+### Spline polyline'a nasıl dönüştürülür?
+
+SPLINEDIT'i çalıştırın, spline'ı seçin ve `Polyline` seçeneğini seçin; 10 hassasiyet düzgün bir polyline verir. Bir spline üzerinde [`PEDIT`](/docs/commands/pedit) de onu dönüştürmeyi önerir.
+
+### Spline'a nasıl nokta eklenir ya da noktası taşınır?
+
+Geçtiği noktalar üzerinde çalışmak için `Fit`, ardından `Add` ya da `Move` seçeneğini seçin. Onu çerçeveleyen kontrol köşeleri üzerinde çalışmak için `Edit` seçeneğini seçin.
+
+### Spline nasıl kapatılır?
+
+`Close` seçeneğini seçin: kendisiyle buluştuğu yerde köşe olmadan düzgünce kapanır. `Open` onu yeniden açar.
+
+### İki spline nasıl birleştirilir?
+
+`Join` seçeneğini seçin ve ucu bu spline'ın ucuna değen spline'ı seçin ya da [`JOIN`](/docs/commands/join) kullanın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD SPLINE komutu](/docs/commands/spline)
+- [AutoCAD PEDIT komutu](/docs/commands/pedit)
+- [AutoCAD JOIN komutu](/docs/commands/join)
+- [AutoCAD LIST komutu](/docs/commands/list)

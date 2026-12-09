@@ -1,0 +1,42 @@
+---
+title: AutoCAD'de 2D çizimi 3D'ye çevirme
+metaTitle: "AutoCAD 3D: 2D çizimden katı modele"
+description: "AutoCAD'de 2D çizimi 3D katıya çevirme: kapalı profili EXTRUDE, PRESSPULL ve REVOLVE ile, birleşim ve çıkarma. Online ücretsiz 3D katılar, henüz kısmi."
+type: howTo
+sourceHash: "0bd5e23c7dfd"
+---
+
+AutoCAD'de bir katı genellikle 2D bir çizim olarak başlar: herhangi bir plan gibi çizilen kapalı bir profil, bir yüksekliğe kadar uzatılır (extrude) ya da bir eksen etrafında döndürülür, sonra başka katılarla birleştirilir ya da onlarla kesilir. MellowCAD'in 3D katıları da aynı yoldan, aynı komutlarla yapılır. Henüz kısmidir: LOFT yalnızca aynı türden kesitleri birleştirir, mesh ve render de henüz yoktur. Her bölüm, MellowCAD'in motorunun çizdiği bir oturumu ve komut geçmişini sizin yazacağınız gibi gösterir.
+
+## Kapalı bir profil çizin [#profile]
+
+Bir katı için kapalı bir profil gerekir: kapalı bir polyline, bir dikdörtgen, bir çember ya da bir bölge. Uç uca birleşen çizgiler yine de ayrı nesnelerdir: <Command id="JOIN" /> onlardan tek bir polyline, <Command id="REGION" /> ise bir bölge yapar. Profili, noktalarını yazmanın en kolay olduğu plan görünüşünde çizin.
+
+## Extrude ile yükseltin [#extrude]
+
+<Command id="EXTRUDE" />: profili seçin, Enter tuşuna basın ve yüksekliği yazın. Üstten bakıldığında katı tıpkı profili gibi görünür: görmek için görünümü <Command id="VIEW" /> ya da ViewCube ile çevirin, nasıl gösterileceğini de <Command id="VSCURRENT" /> (görsel stiller) ile seçin.
+
+<Session name="solidExtrude" caption="Tek bir kapalı polyline olarak L profili, 30 yükseltilmiş, güneydoğudan görünüş." />
+
+## Bir alanı itip çekin [#presspull]
+
+<Command id="PRESSPULL" /> için profil gerekmez: ayrı çizgilerle sınırlanmış olsa bile herhangi bir kapalı alanın içine tıklayın ve yüksekliği yazın. Bir katının yüzeyine tıklandığında o yüzeyi iter ya da çeker.
+
+<Session name="presspull" caption="İçinden itilip çekilen kapalı bir alan: katı olur." />
+
+## Revolve ile döndürün [#revolve]
+
+<Command id="REVOLVE" />, bir profili bir eksen etrafında döndürür: profili seçin, ekseni iki noktayla, bir nesneyle ya da X, Y veya Z ekseniyle verin, ardından açıyı; varsayılanı tam bir turdur.
+
+<Session name="revolve" caption="Y ekseni etrafında döndürülmüş bir yarım kesit." />
+
+## Katıları birleştirin ve çıkarın [#booleans]
+
+<Command id="UNION" /> birkaç katıdan tek bir katı yapar, <Command id="SUBTRACT" /> bir ya da birkaç katıyı bir başkasından çıkarır, <Command id="INTERSECT" /> ise ortak kısımlarını bırakır. Bir delik, içinden geçtiği katıdan çıkarılmış bir silindirdir.
+
+<Session name="subtract" caption="Bir kutudan çıkarılmış bir silindir: içinden geçen bir delik." />
+
+## Sonraki adımlar [#next]
+
+- 3D [alıştırmalar](/docs/exercises): bölgelerden ve tek bir extrude işleminden yapılan [bir bağlantı plakası](/docs/exercises/mounting-plate), kesitinden döndürülen [bir kasnak](/docs/exercises/pulley) ve birleştirilip delinen [bir yatak bloğu](/docs/exercises/bearing-block).
+- <Command id="3DORBIT" /> görünümü fareyle döndürür, <Command id="VSCURRENT" /> ise yüzeyleri gölgelendirir.

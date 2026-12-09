@@ -1,0 +1,84 @@
+---
+title: DXF dosyası açma (online)
+metaTitle: "DXF dosyası açma online: ücretsiz görüntüleyici"
+description: "DXF dosyasını tarayıcıda ücretsiz açın, hiçbir şey yüklenmeden: AutoCAD R12'den 2018'e, metin ya da ikili; katmanlar, yazılar, ölçüler, taramalar, bloklar."
+type: howTo
+sourceHash: "0d6bc654ece6"
+faq:
+  - question: "AutoCAD olmadan DXF dosyası nasıl açılır?"
+    answer: "Dosyayı bu sayfanın üst kısmında seçin ya da oraya bırakın: MellowCAD onu kendi çizim editöründe, tarayıcınızda açar; kurulacak bir şey ve hesap gerekmez. Editörde OPEN (Ctrl+O) ve DXFIN de bir DXF dosyası açar."
+  - question: "DXF dosyam bir yere yükleniyor mu?"
+    answer: "Hayır. Dosyayı tarayıcınız okur ve bu cihazdaki editöre verir; dosya hiçbir zaman bir sunucuya gönderilmez."
+  - question: "DWG dosyası açılabilir mi?"
+    answer: "Henüz değil. Dosyayı, onu oluşturan programda DXF olarak kaydedin (AutoCAD'de dosya türü DXF seçilerek SAVEAS ile) ve o dosyayı açın."
+  - question: "Değişikliklerimi DXF dosyası olarak kaydedebilir miyim?"
+    answer: "Evet. SAVEAS (Ctrl+Shift+S) veya DXFOUT çizimi, AutoCAD'in açtığı, AutoCAD 2000 ile 2018 arası bir DXF olarak, metin ya da ikili biçimde kaydeder. 3D katılar ve bölgeler dosyaya alınmaz; komut satırı bunu bildirir."
+  - question: "Bazı nesneler neden görünmüyor?"
+    answer: "MellowCAD'de henüz karşılığı olmayan nesneler, örneğin çoklu çizgiler (multiline), toleranslar ya da 3D katılar dışarıda bırakılır ve dosya açılırken komut satırı her türden kaç tane olduğunu söyler. Layout'lardakiler ayrıca sayılır: henüz layout yoktur."
+---
+
+<OpenDxf />
+
+MellowCAD, DXF dosyalarını tarayıcınızda açar ve çizim editöründe çizer; orada çizimi inceleyebilir, ölçebilir ve İngilizce AutoCAD'deki gibi yazılan AutoCAD komutlarıyla değiştirebilirsiniz. Dosya bilgisayarınızda okunur: hiçbir şey yüklenmez, kurulacak bir şey ve açılacak bir hesap yoktur.
+
+## Neler açılır [#opens]
+
+- **AutoCAD R12'den 2018'e kadar DXF**, yani AutoCAD'in yazdığı en yeni DXF biçimi; metin (ASCII) ya da ikili (binary), AutoCAD'de ya da başka bir programda oluşturulmuş olabilir. Yazılar karakterlerini korur: 2004'e kadar dosyanın belirttiği kod sayfasında, 2007'den itibaren UTF-8'de.
+- **Çizgiler, yaylar, çemberler, elipsler ve polyline'lar**, genişlikleri ve eğri uydurmalı (curve fit) ve spline uydurmalı biçimleriyle; 3D polyline'lar ve spline'lar; çizimin [nokta stiliyle](/docs/commands/ptype) çizilen noktalar; FILLMODE'un söylediği gibi doldurulan 2D solid'ler; 3D yüzler (3D face), çokgen mesh'ler (polygon mesh), maskeler (wipeout), yardımcı çizgiler ve ışınlar.
+- **Tek satırlı ve çok satırlı yazılar**, yazılarıyla kılavuz çizgiler, öznitelikleriyle bloklar; her birinin stilinden geçersiz kıldığı ayarlarla doğrusal, hizalı, açısal, yarıçap ve çap ölçüleri; ve her biri içerdiği desen çizgileriyle, AutoCAD'in çizdiği gibi taramalar: kullanıcı tanımlı bir desen ya da başka bir programın deseni de.
+- **Her nesnenin katmanı**, dizin numarasıyla ya da gerçek renk (true color) olarak rengi, çizgi tipi ve ölçeği, çizgi kalınlığı, kalınlığı ve yükseltisi (elevation); açık, kapalı ya da kilitli katmanlar; dondurulmuş bir katman kapalı olarak açılır.
+- **Çizimin çizgi tipleri**, çizimin çizgi tipi ölçeğinde çizgi, nokta ve boşluklarıyla çizilir; GAS_LINE gibi karmaşık çizgi tiplerinin yazıları da.
+- **Çizimin yazı ve ölçülendirme stilleri** ve milimetre, santimetre ya da metre olduğunda birimleri.
+
+## Neler dışarıda kalır [#left-out]
+
+Bir DXF, MellowCAD'de henüz karşılığı olmayan bir nesne içerdiğinde geri kalanı açılır ve komut satırı her türden kaç nesnenin dışarıda bırakıldığını söyler. Bugün bunlar şunlardır:
+
+- trace'ler, çok yüzlü mesh'ler (polyface mesh) ve MESH nesneleri;
+- çoklu çizgiler (multiline);
+- toleranslar;
+- 3D katılar, bölgeler ve yüzey nesneleri (surface);
+- koordinat (ordinate) ve yay uzunluğu ölçüleri.
+
+Henüz layout olmadığı için layout'lardaki nesneler ayrıca sayılır: bütün nesneleri layout'larında olan bir çizim boş açılır.
+
+Bazı şeyler açılır ama tam eskisi gibi değil:
+
+- BATTING ya da ZIGZAG gibi karmaşık çizgi tiplerinin şekilleri çizilmez, yalnızca çevrelerindeki çizgiler ve boşluklar çizilir.
+- ByBlock, ByLayer olarak açılır; bir ölçünün stilinden geçersiz kıldığı ve MellowCAD'de ayarı bulunmayan şeyler, örneğin renkleri, atılır.
+- İnç ya da fit cinsinden bir çizim sayılarını korur ve milimetre olarak okunur.
+- Yazılar, stilinin belirttiği yazı tipi ne olursa olsun Arial'ın ölçüleriyle, genişlik faktörü ve eğiklik açısı olmadan çizilir.
+- Bir dış referans (xref) yerini ve yolunu korur ve AutoCAD'in, çizimini bulamadığı bir dış referansı çizdiği gibi çizilir: ekleme noktasında `Xref` ve yol. Bir web sayfası yalnızca kendisine verilen dosyayı okur, yanındaki çizimleri asla okumaz; yeniden DXF olarak kaydedildiğinde referans korunur.
+- Bir görüntü (image) yerini, boyutunu ve dosyasının yolunu korur ve AutoCAD'in, dosyasını bulamadığı bir görüntüyü çizdiği gibi çizilir: IMAGEFRAME'in gösterdiği gibi çerçevesi ve onu boydan boya kesen yol. Yeniden DXF olarak kaydedildiğinde görüntü korunur.
+- Bir tablo satırlarını, sütunlarını, hücrelerini ve stilini korur ve bunlardan AutoCAD'in çizdiği gibi çizilir: her hücrenin yazısı kendi hizalamasıyla, bir hücredeki blok hücreye sığdırılarak. Yeniden DXF olarak kaydedildiğinde tablo korunur.
+- Bir çoklu kılavuz, kılavuz çizgilerini, yazısını ya da bloğunu ve stilini korur ve bunlardan AutoCAD'in çizdiği gibi çizilir: her kılavuz çizgi oku ve yatay bağlantısıyla (landing). Yeniden DXF olarak kaydedildiğinde çoklu kılavuz korunur.
+
+## Çizim editöründe açın [#editor]
+
+Editörde bir DXF, bir çizim gibi açılır: <Command id="OPEN" /> (`Ctrl+O`), AutoCAD'in Select File iletişim kutusu gibi çizimleri ve DXF dosyalarını sunar, <Command id="DXFIN" /> ise yalnızca DXF dosyalarını. Bu sayfadan ya da <Command id="OPEN" /> ile açılan bir dosya editördeki çizimin yerini alır; bu yüzden önce kendi çiziminizi `Ctrl+S` ile saklayın: [aynı anda tek bir çizim](/docs/differences#one-drawing) açık olabilir.
+
+## Düzenleyin ve saklayın [#keep]
+
+Açıldıktan sonra bir DXF, diğerleri gibi bir çizimdir: <Command id="DIST" /> ve <Command id="AREA" /> ile ölçün, <Command id="MOVE" />, <Command id="TRIM" /> ya da <Command id="OFFSET" /> ile değiştirin ve üzerine çizin. Siz çalışırken bu tarayıcıda saklanır; `Ctrl+S` onu MellowCAD'in kendi sürümlü biçiminde bir dosya olarak kaydeder. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) ve <Command id="DXFOUT" /> onu yeniden DXF olarak, AutoCAD 2000 ile 2018 arası, metin ya da ikili biçimde kaydeder: [DXF düzenleme (online)](/docs/edit-dxf) sayfası nasıl yapılacağını ve dosyada neyin korunduğunu anlatır. DWG dosyaları henüz desteklenmiyor.
+
+## Sık sorulan sorular [#questions]
+
+### AutoCAD olmadan DXF dosyası nasıl açılır? [#without-autocad]
+
+Dosyayı bu sayfanın üst kısmında seçin ya da oraya bırakın: MellowCAD onu kendi çizim editöründe, tarayıcınızda açar; kurulacak bir şey ve hesap gerekmez. Editörde <Command id="OPEN" /> (`Ctrl+O`) ve <Command id="DXFIN" /> de bir DXF dosyası açar.
+
+### DXF dosyam bir yere yükleniyor mu? [#uploaded]
+
+Hayır. Dosyayı tarayıcınız okur ve bu cihazdaki editöre verir; dosya hiçbir zaman bir sunucuya gönderilmez.
+
+### DWG dosyası açılabilir mi? [#dwg]
+
+Henüz değil. Dosyayı, onu oluşturan programda DXF olarak kaydedin (AutoCAD'de dosya türü DXF seçilerek <Command id="SAVEAS" /> ile) ve o dosyayı açın.
+
+### Değişikliklerimi DXF dosyası olarak kaydedebilir miyim? [#save-dxf]
+
+Evet. <Command id="SAVEAS" /> (`Ctrl+Shift+S`) veya <Command id="DXFOUT" /> çizimi, AutoCAD'in açtığı, AutoCAD 2000 ile 2018 arası bir DXF olarak, metin ya da ikili biçimde kaydeder. 3D katılar ve bölgeler dosyaya alınmaz; komut satırı bunu bildirir. [DXF düzenleme (online)](/docs/edit-dxf) sayfası daha fazlasını anlatır.
+
+### Bazı nesneler neden görünmüyor? [#missing]
+
+MellowCAD'de henüz karşılığı olmayan nesneler, örneğin çoklu çizgiler (multiline), toleranslar ya da 3D katılar dışarıda bırakılır ve dosya açılırken komut satırı her türden kaç tane olduğunu söyler. Layout'lardakiler ayrıca sayılır: henüz layout yoktur.

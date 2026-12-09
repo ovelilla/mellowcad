@@ -1,0 +1,80 @@
+---
+title: "AutoCAD MTEXT komutu"
+metaTitle: "AutoCAD MTEXT komutu (T): çok satırlı yazı"
+description: "AutoCAD MTEXT (T) komutu nasıl kullanılır: iki köşe ya da Width, Height, Justify ve Line spacing; tek nesnede paragraflar. Tarayıcıda ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de MTEXT kısayolu nedir?","answer":"T ya da MT, ardından Enter ya da Space tuşu; AutoCAD'in her dil sürümünde _MTEXT. -MTEXT, yani -T, aynı soruları sorar ve yazıyı komut satırında alır."},{"question":"Çok satırlı yazıda yeni satıra nasıl geçilir?","answer":"Enter tuşuna basın: yeni bir paragraf başlar. Bir paragrafın içinde satırlar kutunun genişliğinde kendiliğinden alt satıra kayar. Ctrl+Enter ya da çerçevenin dışına bir tıklama düzenleyiciyi kapatır ve yazıyı korur."},{"question":"Çok satırlı yazının genişliği nasıl değiştirilir?","answer":"Yazıyı seçin ve yanındaki tutamacı sürükleyin: genişlik değiştikçe yazı, hizalama noktasına göre yeniden satır kaydırır. Özellikler paletindeki Tanımlı genişlik bunu sayıyla yapar, satır aralığı satırları da aralığı değiştirir."},{"question":"MTEXT tek satırlı yazıya nasıl dönüştürülür?","answer":"EXPLODE ile patlatın: AutoCAD'de olduğu gibi her satırı, bulunduğu yerde sola yaslı bir TEXT olur. Yazıyı düzenleyicisinde yeniden yazmak içinse üzerine çift tıklayın."}]
+---
+
+MTEXT çok satırlı yazı yazar: belirli bir genişlikte satır kaydıran paragraflardan oluşan tek bir nesne. Birinci köşeyi ve karşı köşeyi seçersiniz, aradaki kutu genişliği belirler; ardından yerinde açılan bir düzenleyicide yazarsınız: Enter yeni bir paragraf başlatır, Ctrl+Enter ya da çerçevenin dışına bir tıklama yazıyı korur. Düzenleyici açıkken şerit Yazı düzenleyici sekmesini gösterir; orada seçilen stil, yükseklik ya da hizalama tüm yazıya uygulanır. Bir şey yazılmışken Esc tuşuna basılırsa, AutoCAD'in Unsaved Changes iletişim kutusu gibi, yazının kaydedilip kaydedilmeyeceği sorulur. Her biri ayrı bir nesne olan satırlar için [`TEXT`](/docs/commands/text) kullanın.
+
+İlk satır geçerli stili ve yüksekliği bildirir. Her seçenek karşı köşe isteminde sorulur ve yine o isteme döner; böylece kutu kapanmadan önce aynı çalıştırmada yükseklik, hizalama ve diğerleri ayarlanır. Sözcükler, satırın genişliği aşacağı yerde alt satıra kayar; genişlikten uzun bir sözcük genişliğin dışına taşar. Yükseklik [`TEXT`](/docs/commands/text) ile ortaktır ve çizimde saklanır; hizalama, döndürme ve satır aralığı her çalıştırmada varsayılanlarından başlar. `-MTEXT` aynı soruları sorar, ardından yazıyı komut satırında, satır satır alır.
+
+- **Komut:** `MTEXT`
+- **Kısayollar:** `T`, `MT`
+- **Panel:** [Açıklama](/docs/commands#annotate)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `T` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="mtext" caption="Kutu içinde bir not: önce yükseklik ayarlanmış, sonra karşı köşe verilmiş; tek paragraf aradaki genişliğe göre satır kaydırmış." />
+
+## Seçenekler [#options]
+
+### `Height` (`H`) [#height]
+
+Yazı yüksekliğini ayarlar: değer yazılır ya da birinci köşeden bir noktaya olan mesafe olarak verilir; sıfırdan büyük olmalıdır. Sonraki çalıştırma için ve [`TEXT`](/docs/commands/text) için de geçerli kalır.
+
+### `Justify` (`J`) [#justify]
+
+Yazının kutunun dokuz noktasından hangisine asılacağını ayarlar: varsayılan olarak sol üst, ya da istemin sıraladığı gibi üst, orta ve alt; her biri sol, orta ve sağ ile. Kutu hangi yöne sürüklenmiş olursa olsun yazı kutunun o noktasından asılır.
+
+### `Line spacing` (`L`) [#line-spacing]
+
+Önce türü sorar: daha uzun harfli bir satıra yer açan at least (varsayılan) ya da exactly; ardından `2x` gibi x ile yazılan bir çarpan ya da bir mesafe. Tek satır aralığı 1x'tir; çarpan 0.25x ile 4x arasındadır.
+
+### `Rotation` (`R`) [#rotation]
+
+Kutuyu ve yazısını, yazılan ya da birinci köşeden gösterilen bir açı kadar döndürür.
+
+### `Style` (`S`) [#style]
+
+Bir yazı stilini adıyla geçerli yapar; `?` çizimdeki stilleri listeler, çizimde olmayan bir ad reddedilir. Stiller, [`STYLE`](/docs/commands/style) komutunun açtığı Yazı stili iletişim kutusunda oluşturulur.
+
+### `Width` (`W`) [#width]
+
+Karşı köşe yerine genişliği sorar: değer yazılır ya da bir noktaya olan mesafe olarak verilir; ardından düzenleyici açılır. 0 genişlik ya da Enter, satırları kaydırmadan bırakır; her satır yazıldığı kadar uzun olur.
+
+## Henüz yapmadıkları [#missing]
+
+AutoCAD 2027'nin karşı köşe isteminde listelediği Columns sunulmaz. Yazının içindeki biçimlendirme, örneğin bir sözcüğün yüksekliği, yazı tipi ya da rengi, yığılmış kesirler ya da alt çizgi, çizilmez ve uygulanmaz; düzenleyicide cetvel, sekme durakları, girintiler ya da listeler yoktur, çizim üzerinde yazma imleci de yoktur. Şeridin Yazı düzenleyici sekmesinde stil galerisi, yükseklik, Hizalama ve Yazı düzenleyiciyi kapat bulunur; ama AutoCAD'deki Annotative, Mask, biçimlendirme, madde işaretleri ve numaralandırma, satır aralığı ve paragraf hizalama, Insert, Spell Check, Tools ve Options yoktur; ayrıca buradaki yükseklik tüm yazıyı değiştirir, AutoCAD'deki ise bundan sonra yazılacak metnin yüksekliğini ayarlar. Arka plan maskesi ya da yazı çerçevesi, tanımlı yükseklik, açıklayıcı (annotative) ölçekleme ve köşelerinde Düğüm kenetlemesi yoktur; kutusunun içine yapılan bir tıklama harflerine denk gelmese bile yazıyı seçer, AutoCAD'de ise hiçbir şey seçilmez.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#mtext--t--mt---mtext---t--es-textom--txm--mtext---textom---txm--pt-br-textom--t--txm---textom---t--fr-textmult--tt--tx---textmult---tx--it-testom--tsm--tstm--mtext---testom--de-mtext--mt--t---mtext---t--ru-мтекст--мт---мтекст---мт--pl-wtekst---wtekst---t---wt--cs-mtext--mt--t---mtext---t--hu-bszöveg--bs--sz---bszöveg---bs---sz)
+
+## Sorular [#questions]
+
+### AutoCAD'de MTEXT kısayolu nedir?
+
+`T` ya da `MT`, ardından Enter ya da Space tuşu; AutoCAD'in her dil sürümünde `_MTEXT`. `-MTEXT`, yani `-T`, aynı soruları sorar ve yazıyı komut satırında alır.
+
+### Çok satırlı yazıda yeni satıra nasıl geçilir?
+
+Enter tuşuna basın: yeni bir paragraf başlar. Bir paragrafın içinde satırlar kutunun genişliğinde kendiliğinden alt satıra kayar. Ctrl+Enter ya da çerçevenin dışına bir tıklama düzenleyiciyi kapatır ve yazıyı korur.
+
+### Çok satırlı yazının genişliği nasıl değiştirilir?
+
+Yazıyı seçin ve yanındaki tutamacı sürükleyin: genişlik değiştikçe yazı, hizalama noktasına göre yeniden satır kaydırır. Özellikler paletindeki Tanımlı genişlik bunu sayıyla yapar, satır aralığı satırları da aralığı değiştirir.
+
+### MTEXT tek satırlı yazıya nasıl dönüştürülür?
+
+[`EXPLODE`](/docs/commands/explode) ile patlatın: AutoCAD'de olduğu gibi her satırı, bulunduğu yerde sola yaslı bir [`TEXT`](/docs/commands/text) olur. Yazıyı düzenleyicisinde yeniden yazmak içinse üzerine çift tıklayın.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD TEXT komutu](/docs/commands/text)
+- [AutoCAD TEXTEDIT komutu](/docs/commands/textedit)
+- [AutoCAD STYLE komutu: yazı stilleri](/docs/commands/style)
+- [AutoCAD EXPLODE komutu](/docs/commands/explode)

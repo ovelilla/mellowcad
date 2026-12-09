@@ -1,0 +1,84 @@
+---
+title: "AutoCAD PYRAMID komutu"
+metaTitle: "AutoCAD PYRAMID komutu (PYR): 3D piramit"
+description: "AutoCAD PYRAMID (PYR) ile 3D piramit nasıl çizilir: kenar sayısı, taban, yükseklik, Edge, Inscribed ve kesik piramit için Top radius. Ücretsiz deneyin."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"AutoCAD'de PYRAMID kısayolu nedir?","answer":"PYR. Yazıp Enter ya da Space tuşuna basın, ardından tabanın merkezini, yarıçapı ve yüksekliği verin."},{"question":"Altıgen piramit nasıl çizilir?","answer":"Tabanın merkezinden önce Sides seçin ve 6 yazın, ardından merkezi, yarıçapı ve yüksekliği verin: 0,0, 25 ve 40, örnek oturumdaki piramidi çizer. Sonraki PYRAMID altı kenarı korur."},{"question":"Taban kenarı belli bir piramit nasıl çizilir?","answer":"Edge seçin ve bir kenarın iki ucunu verin: varsayılan 4 kenarla, 0,0 noktasından 50,0 noktasına bir kenar 50'lik kare bir taban oluşturur."},{"question":"Kesik piramit nasıl çizilir?","answer":"Yükseklik isteminde Top seçin, üst yarıçapı ve ardından yüksekliği yazın. Piramit, tabanıyla aynı sayıda kenarı olan daha küçük bir çokgenle biter."}]
+---
+
+PYRAMID (piramit) bir 3D katı piramit çizer: ilk satırı tabanın kaç kenarlı olduğunu ve yarıçapının nasıl okunduğunu bildirir, ardından tabanın merkezini, yarıçapı ve yüksekliği sorar. Taban, [`POLYGON`](/docs/commands/polygon) komutunun çizdiği gibi düzgün bir çokgendir, başlangıçta 4 kenarlı: yazılan bir yarıçap onu imlece doğru, bir nokta ise o noktaya doğru döndürür. Yükseklik UCS'nin Z ekseni boyunca yükselir, negatif yükseklik aşağı iner; bir nokta ise yüksekliği tabana olan uzaklığıyla verir. Kenar sayısı ve yarıçapın okunma biçimi sonraki PYRAMID için saklanır; yarıçap ve yükseklik, temel katıların ortak varsayılanlarıdır. Piramit geçerli katmanda yer alır ve Geri al onu tek adımda geri alır.
+
+[`LIST`](/docs/commands/list) konumunu, tabanın ve tepenin yarıçaplarını, yüksekliğini, dönüşünü ve kenar sayısını gösterir; Özellikler paletinde yarıçapları, kenar sayısını ve yüksekliği yazabilirsiniz. Tutamaçları onu taşır, yüksekliğini ayarlar ve tabanı bir köşeden ya da bir kenarın ortasından boyutlandırır. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in geri kalan 3D araçları için bir 3D katıdır; MellowCAD'de 3D yalnızca katılardan oluşur ve henüz kısmidir. [`EXPLODE`](/docs/commands/explode) onu her yüzeyi için bir bölgeye dönüştürür.
+
+- **Komut:** `PYRAMID`
+- **Kısayollar:** `PYR`
+- **Panel:** [Çizim](/docs/commands#draw)
+- **Deneyin:** [Çizim editörünü açın](/tr/draw), `PYR` yazın ve Enter tuşuna basın.
+
+## Komut satırında [#session]
+
+Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
+
+<Session name="pyramid" caption="Altı kenarlı bir piramit: tabanı her kenarın ortasına kadar 25, yüksekliği 40; güneydoğudan Gizli görsel stilde görülüyor." />
+
+## Seçenekler [#options]
+
+### `Edge` (`E`) [#edge]
+
+Taban merkezi isteminde: tabanın bir kenarının iki ucunu sorar; taban o kenarın soluna çizilir.
+
+### `Sides` (`S`) [#sides]
+
+Taban merkezi isteminde: 3 ile 32 arasında kenar sayısını, ardından yeniden merkezi sorar.
+
+### `Inscribed` (`I`) [#inscribed]
+
+Yarıçap isteminde: yarıçapı tabanın bir köşesine kadar okur, çokgen o çemberin içine çizilir; ardından yarıçapı yeniden sorar.
+
+### `Circumscribed` (`C`) [#circumscribed]
+
+Yarıçap isteminde, `Inscribed` seçildikten sonra: yarıçapı başlangıçtaki gibi bir kenarın ortasına kadar okur, çokgen o çemberin dışına çizilir; ardından yarıçapı yeniden sorar.
+
+### `2Point` (`2P`) [#2point]
+
+Yükseklik isteminde: iki nokta sorar; yükseklik aralarındaki mesafedir.
+
+### `Axis endpoint` (`A`) [#axis]
+
+Yükseklik isteminde: tepe noktasını sorar. Piramit tabanın merkezinden o noktaya herhangi bir yönde uzanır, tabanı eksene diktir.
+
+### `Top radius` (`T`) [#top]
+
+Yükseklik isteminde: tabanınki gibi okunan üst yarıçapı, ardından yeniden yüksekliği sorar. Piramit bir nokta yerine daha küçük bir çokgenle biter, yani kesik piramit olur; tabanla aynı büyüklükte bir üst yüzey prizma oluşturur.
+
+## Henüz yapmadıkları [#missing]
+
+[`BOX`](/docs/commands/box) komutunda eksik olanlar burada da eksiktir: sıcak tutamaçtan Move, Rotate, Scale ve Mirror, kendine ait 3D komutları ve [`VSCURRENT`](/docs/commands/vscurrent) komutunda bulunmayan görsel stiller. Türünü (inscribed ya da circumscribed) Özellikler paletinde yazmak mümkün değildir. AutoCAD'in yarıçapı ve bir kenarı verirken çizdiği noktalı ölçüler de yoktur.
+
+[Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#pyramid--pyr--es-piramide--pir--pt-br-piramide--pir--fr-pyramide--pyr--it-piramide--pir--de-pyramide--pyr--ru-пирамида--пи--pl-ostrosłup--ost--cs-jehlan--je--hu-gúla--gú)
+
+## Sorular [#questions]
+
+### AutoCAD'de PYRAMID kısayolu nedir?
+
+`PYR`. Yazıp Enter ya da Space tuşuna basın, ardından tabanın merkezini, yarıçapı ve yüksekliği verin.
+
+### Altıgen piramit nasıl çizilir?
+
+Tabanın merkezinden önce `Sides` seçin ve `6` yazın, ardından merkezi, yarıçapı ve yüksekliği verin: `0,0`, `25` ve `40`, örnek oturumdaki piramidi çizer. Sonraki PYRAMID altı kenarı korur.
+
+### Taban kenarı belli bir piramit nasıl çizilir?
+
+`Edge` seçin ve bir kenarın iki ucunu verin: varsayılan 4 kenarla, `0,0` noktasından `50,0` noktasına bir kenar 50'lik kare bir taban oluşturur.
+
+### Kesik piramit nasıl çizilir?
+
+Yükseklik isteminde `Top` seçin, üst yarıçapı ve ardından yüksekliği yazın. Piramit, tabanıyla aynı sayıda kenarı olan daha küçük bir çokgenle biter.
+
+## İlgili komutlar [#related]
+
+- [AutoCAD CONE komutu](/docs/commands/cone)
+- [AutoCAD POLYGON komutu](/docs/commands/polygon)
+- [AutoCAD BOX komutu](/docs/commands/box)
+- [AutoCAD WEDGE komutu](/docs/commands/wedge)
