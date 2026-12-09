@@ -1267,4 +1267,12 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   bajo sus 250 KiB, así que el siguiente idioma `live` necesitará uno. Sus URL entran al final de
   la cola de §7 cuando el dueño publique; sin revisión nativa todavía (`docs/i18n/vi.md`,
   `docs/i18n/id.md`).
+- L8, turco: por encargo del dueño (9/12/2026). Investigado y planeado el 9/12
+  (`docs/plans/tr-language.md`): sin AutoCAD ni ayuda de Autodesk en turco, `global`; la interfaz
+  con las palabras de los módulos MEGEP y los cursos turcos; sus cinco letras de Latin Extended-A
+  (Ğ ğ İ Ş ş) entran en la cara de letras del polaco, el checo y el húngaro (9.244 y 6.448 bytes,
+  medidos; una cara propia añadiría `@font-face` al CSS de todas las landings); la I con punto
+  que teclea el Bloq Mayús turco (`LİNE`) se lee como I, aunque la consola de AutoCAD 2027 la
+  rechaza, por petición del dueño; las búsquedas, «autocad offset komutu ne işe yarar», «autocad
+  komutları ve anlamları», «autocad çizim örnekleri», «dxf dosyası açma online», «online cad çizim».
 - 10 Medición: la primera, un mes después del push de 01–02.
