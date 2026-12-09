@@ -2355,7 +2355,14 @@ function gathered(
   const shape = measured.surface.kind === "plane" ? surface : measured.surface
   const frame = measured.domain ?? domain
   const figures = loops.map((loop) => {
-    const region = faceRegion(work, loneFace(shape, frame, [loop]))!
+    const region = faceRegion(work, loneFace(shape, frame, [loop]))
+    // WHY refused: a loop whose region comes out with no loop of its own
+    // was read as one, and the boolean threw a TypeError instead of a
+    // refusal (a bar tangent outside a torus 1e4 from the origin, the bar
+    // first: a second reading's finding).
+    if (!region || region.loops.length === 0) {
+      throw new SolidBooleanError("failed")
+    }
     return {
       loop,
       region,

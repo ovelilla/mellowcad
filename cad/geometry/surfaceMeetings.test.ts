@@ -1790,6 +1790,42 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   )
 
+  it("refuses a bar tangent outside a torus 1e4 from the origin, the bar first, never a TypeError (the 7d-13's second reading)", () => {
+    // WHY: a loop of a patch whose region came out with no loop of its own
+    // was read as one: a TypeError, the same before the 7d-13, no refusal.
+    const [R, r, q, cx, cz, L] = [
+      8.743628330295905, 4.95292506646702, 0.6727426081646383,
+      8.685488846160682, 5.62536723908126, 9.3704056396405,
+    ]
+    const o = { x: 1547.56, y: 1e4, z: -1093.27 }
+    const far = (s: Brep) =>
+      brepMapped(
+        s,
+        (p) => ({ x: p.x + o.x, y: p.y + o.y, z: p.z + o.z }),
+        (d) => d,
+        false
+      )
+    const torus = far(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+    const bar = far(roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1))
+    const shared = torusBarShared(R, r, cx, cz, q, L)
+    for (const op of ["union", "intersect", "subtract"] as const) {
+      let made: Brep | null
+      try {
+        made = brepBoolean(op, bar, torus)
+      } catch (e) {
+        expect(e).toBeInstanceOf(SolidBooleanError)
+        continue
+      }
+      const want =
+        op === "union"
+          ? brepVolume(bar) + brepVolume(torus) - shared
+          : op === "intersect"
+            ? shared
+            : brepVolume(bar) - shared
+      expect(Math.abs((made ? brepVolume(made) : 0) - want)).toBeLessThan(5e-10)
+    }
+  })
+
   it("combines a bar tangent to a torus's top and bottom whose caps cut the torus, either first, exact and closed, its meeting measured graded towards each touch (the 7d-13's)", () => {
     // WHY: one rule over the first eight spans past where the spline gives
     // way to the meeting by a touch (the normals' sine 1e-3, 9.6e-3 from it)

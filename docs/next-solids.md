@@ -1710,6 +1710,10 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      a ×0,01 (1,4e-4): la regla no se retira. Su segunda lectura (14.280 booleanas): fuera →
      rehusado 41, exacto → rehusado 4 (a ×1.000 y a 1e4), nada a peor, el mismo tiempo. Queda,
      igual antes y después, la bola junto al ápice de un cono a ×0,01, hasta 2,1e-9 de k³ (9 de 36).
+     **Después, el mismo día**, de la segunda lectura del primer arreglo: una barra tangente por
+     fuera de un toro a 1e4 (8,744 y 4,953; la barra de 0,673 en x 8,6855, z 5,62537, la barra
+     primero) lanzaba un `TypeError` y no un rehúse, igual en HEAD: un lazo de un parche cuya región
+     salía sin lazos se leía como uno. Ahora se rehúsa.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
