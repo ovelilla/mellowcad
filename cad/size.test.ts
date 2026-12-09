@@ -89,9 +89,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * meeting's stretch refused where it parts from a piece it would be taken
  * for by half a tolerance (2026-12-07), to 567 KB for a meeting's run graded
  * towards a touch beyond its end and each piece of its rule put back on its
- * chord (2026-12-08).
+ * chord (2026-12-08), to 568 KB for a meeting refused where it crosses
+ * itself with no node (2026-12-09).
  */
-const ENGINE_MAX_GZIP_BYTES = 567 * KB
+const ENGINE_MAX_GZIP_BYTES = 568 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

@@ -1717,6 +1717,79 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it.each([
+    [
+      "1e-9 inside it at y = 0, its meeting zigzagging across the bridge between its lenses",
+      [
+        7.966325345914811, 3.106389961785859, 0.7321268964188204,
+        7.945602781381381, 3.8384609205205735, 10.59456661987647,
+      ],
+      [1, -1],
+    ],
+    [
+      "at x0.01, its lenses 2.4 tolerances deep, crossed at their neck in long spans",
+      [
+        8.743628330295905, 4.95292506646702, 0.6727426081646383,
+        8.691278341334787, 5.625424096592637, 9.3704056396405,
+      ],
+      [0.01],
+    ],
+  ] as const)(
+    "refuses a bar tangent outside a torus %s, never its lenses lost (the 7d-13's)",
+    (_, [R, r, q, cx, cz, L], scales) => {
+      // WHY: the meeting crossed itself with no node, its lobes running
+      // opposite ways: each face took the outside of the loop and the six
+      // booleans came as if apart (4.5e-7 off at the origin, the bar first,
+      // and mirrored, the torus first; 6.8e-6 of k³ at x0.01).
+      const shared = torusBarShared(R, r, cx, cz, q, L)
+      for (const k of scales) {
+        // A negative scale: mirrored, x -> -x.
+        const placed = (s: Brep) =>
+          k < 0
+            ? brepMapped(
+                s,
+                (p) => ({ x: -p.x, y: p.y, z: p.z }),
+                (d) => ({ x: -d.x, y: d.y, z: d.z }),
+                true
+              )
+            : brepMapped(
+                s,
+                (p) => ({ x: k * p.x, y: k * p.y, z: k * p.z }),
+                (d) => d,
+                false,
+                k
+              )
+        const m = Math.abs(k)
+        const torus = placed(torusBrep({ x: 0, y: 0, z: 0 }, Z, X, R, r))
+        const bar = placed(
+          roundBrep({ x: cx, y: -L, z: cz }, Y, X, q, q, 2 * L, 1)
+        )
+        for (const [a, b] of [
+          [torus, bar],
+          [bar, torus],
+        ] as const) {
+          for (const op of ["union", "intersect", "subtract"] as const) {
+            let made: Brep | null
+            try {
+              made = brepBoolean(op, a, b)
+            } catch (e) {
+              expect(e).toBeInstanceOf(SolidBooleanError)
+              continue
+            }
+            const want =
+              op === "union"
+                ? brepVolume(a) + brepVolume(b) - shared * m ** 3
+                : op === "intersect"
+                  ? shared * m ** 3
+                  : brepVolume(a) - shared * m ** 3
+            const v = made ? brepVolume(made) : 0
+            expect(Math.abs(v - want) / m ** 3).toBeLessThan(5e-10)
+          }
+        }
+      }
+    }
+  )
+
   it("combines a bar tangent to a torus's top and bottom whose caps cut the torus, either first, exact and closed, its meeting measured graded towards each touch (the 7d-13's)", () => {
     // WHY: one rule over the first eight spans past where the spline gives
     // way to the meeting by a touch (the normals' sine 1e-3, 9.6e-3 from it)

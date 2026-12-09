@@ -1679,6 +1679,37 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      antes y la salida en que las semillas cayeron a las rejillas sin toques (`fellBack`). Halló,
      igual antes y después, la misma barra 1e-9 dentro: un lazo en ocho sin nodo (el commit
      siguiente).
+     **Después, el mismo día**, del punto 1, lo que halló esa segunda lectura: la misma barra 1e-9
+     dentro del toro en y = 0, sus dos lentes unidas por un puente de 7e-5, en el origen (la barra
+     primero) y reflejada (el toro primero), las seis como si no se tocaran, cerradas. Cara a cara:
+     las caras tomaban el exterior del lazo (áreas de 67 y 61 donde el puente y sus lentes no llegan
+     a 0,02) porque sus lóbulos giraban en sentidos opuestos: las comprobaciones de los tramos
+     asentaban sus medios a uno y otro lado del puente, donde las superficies distan menos que el
+     redondeo, y el encuentro se cruzaba a sí mismo sin nodo. Y en mi barrido, a ×0,01, lentes de 2,4
+     tolerancias marchadas en tramos de 6,5e-3 cuyas cuerdas se cruzan en el cuello, cada lóbulo a
+     1,95 tramos de él: `crossingLoop` pide dos, lo tomaba por una vuelta, y la lente se perdía
+     entera (6,8e-6 de k³). Ahora se rehúsa una pista cuya curva (cada tramo en ocho cuerdas de su
+     cúbica, por su distancia exacta) se cruza a sí misma lejos de sus nodos, polos y ápices (el
+     alcance de `withNodes`) y corre más de cien tolerancias desde el cruce a cada lado
+     (`LOOP_AWAY`): una arista que se corta no es curva de un sólido, aunque a veces el volumen salga
+     bien (un cuello a ×1.000, exacto, rehusado ahora); y un cruce que el lazo deja antes de dos
+     tramos, si corre cien tolerancias y su lóbulo tiene menos de diez (`lobeDepth`). Probado y
+     retirado: pedir un tramo y no dos en `crossingLoop` (ponía nodo en un cuello de 180 tolerancias
+     a 1e4, de rehusado a 5,3e-6 fuera); el cruce sin alcance de polos (32 exactos de bolas junto al
+     ápice de un cono rehusados, que se cruzan a 3,6e-5 de él) ni de nodos (un cuello a ×1.000 cruzado
+     a 1,2e-2 del suyo); sus cuerdas en vez de su curva; y, de su segunda lectura, sin la carrera
+     mínima (rompía dos pruebas: la tapa fina que una caja saca de un donut, plegada en su costura en
+     cuerdas de 3e-7, y el lazo de un plano en el bulto de un loft), con `segmentGap`, que muestrea
+     cinco puntos y no veía cruces de cuerdas de 0,2 (lentes de cien tolerancias reflejadas, 1,25e-6
+     fuera), y barrido solo por x (×5 a ×8 cuando la pista queda en un plano x constante). En mi
+     barrido, antes y después en un proceso (4.662 por modo: trece familias, el cuello con diez
+     semillas y el loft a dy 0,04; siete colocaciones): fuera → rehusado 111, en todas; sano →
+     rehusado 30, todos cuellos a ×1.000 cuya curva se cruza; nada exacto a erróneo; la misma CPU
+     (−2,6 %, en los cuellos −11 %). Del punto 2, medido en el mismo barrido (la regla apagada sobre
+     estos dos commits): rehusado → exacto 20 (lunas y cuellos), pero rehusado → fuera 2, un cuello
+     a ×0,01 (1,4e-4): la regla no se retira. Su segunda lectura (14.280 booleanas): fuera →
+     rehusado 41, exacto → rehusado 4 (a ×1.000 y a 1e4), nada a peor, el mismo tiempo. Queda,
+     igual antes y después, la bola junto al ápice de un cono a ×0,01, hasta 2,1e-9 de k³ (9 de 36).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

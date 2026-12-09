@@ -1269,6 +1269,24 @@ export function marchedMeeting(
     if (!again) return lost(track.points)
     checked.push(again)
   }
+  // WHY: where the surfaces run within the tolerance of each other across a
+  // neck, the spans' checks settle their middles on either side of it, and
+  // the curve may come to cross itself with no node: a bar tangent outside
+  // a torus 1e-9 inside it at y = 0, its two lenses joined by a bridge 7e-5
+  // wide, whose meeting zigzagged across the bridge. Its lobes then ran
+  // opposite ways, each face took the outside of the loop, and the six
+  // booleans came as if apart, 4.5e-7 off, closed. Not within reach of a
+  // node, a pole or an apex (`withNodes`' reach): a loop leaving a cone's
+  // apex along a ruling either way crosses itself 3.6e-5 from it, and a
+  // long span from a neck's node may cross a short one beside it (1.2e-2
+  // from it at x1,000, the result exact).
+  const atNode = (p: Vec3) =>
+    [...nodes, ...poles].some(
+      (q) => length3(sub3(p, q)) <= Math.max(100 * tolerance, 1e-3 * size)
+    )
+  for (const track of checked) {
+    if (crossesItself(la, track, atNode, tolerance)) return lost(track.points)
+  }
   return checked.map((track) => {
     const settled = track.closed
       ? seamSettled(la, lb, track, nodes, poles, tolerance)
@@ -1278,6 +1296,183 @@ export function marchedMeeting(
       closed: settled.closed,
     }
   })
+}
+
+/**
+ * How far, as tolerances, a curve must run from where it crosses itself,
+ * either way round, for the crossing to be no fold of its noise.
+ */
+const LOOP_AWAY = 100
+
+/** The nearest points of two segments, and the point halfway between them. */
+function segmentsNearest(
+  p0: Vec3,
+  p1: Vec3,
+  q0: Vec3,
+  q1: Vec3
+): { distance: number; point: Vec3 } {
+  const d1 = sub3(p1, p0)
+  const d2 = sub3(q1, q0)
+  const r = sub3(p0, q0)
+  const a = dot3(d1, d1)
+  const e = dot3(d2, d2)
+  const f = dot3(d2, r)
+  const clamp = (x: number) => Math.min(1, Math.max(0, x))
+  let s = 0
+  let t = 0
+  if (a <= 0 && e <= 0) {
+    s = 0
+    t = 0
+  } else if (a <= 0) {
+    t = clamp(f / e)
+  } else {
+    const c = dot3(d1, r)
+    if (e <= 0) {
+      s = clamp(-c / a)
+    } else {
+      const b = dot3(d1, d2)
+      const den = a * e - b * b
+      s = den > 0 ? clamp((b * f - c * e) / den) : 0
+      t = (b * s + f) / e
+      if (t < 0) {
+        t = 0
+        s = clamp(-c / a)
+      } else if (t > 1) {
+        t = 1
+        s = clamp((b - c) / a)
+      }
+    }
+  }
+  const x = add3(p0, scale3(d1, s))
+  const y = add3(q0, scale3(d2, t))
+  return { distance: length3(sub3(x, y)), point: scale3(add3(x, y), 0.5) }
+}
+
+/** Pieces each span of a track is read in by {@link crossesItself}. */
+const SELF_PIECES = 8
+
+/**
+ * Whether the track's curve, each span read in {@link SELF_PIECES} chords
+ * of its own cubic, crosses itself in the plane of the first surface's
+ * tangent, two chords within ten tolerances of each other and of spans
+ * that share no point, neither span's ends within `at` (a node, a pole):
+ * a meeting crosses itself only at a node. WHY its cubic, not the span's
+ * chord: the cubic is the edge the solid keeps, and a long span's chord
+ * sags off it. An edge crossing itself is refused even where the volume
+ * came right: a span 64.5 long across a neck at x1,000 crossed the other
+ * pass 3.6e-6 from it, the result exact by its measure on the meeting.
+ */
+function crossesItself(
+  la: Level,
+  t: Track,
+  at: (p: Vec3) => boolean,
+  tolerance: number
+): boolean {
+  const P = t.points
+  const reach = 10 * tolerance
+  type Piece = { i: number; a: Vec3; b: Vec3; lo: Vec3; hi: Vec3 }
+  const pieces: Piece[] = []
+  for (let i = 0; i + 1 < P.length; i++) {
+    if (at(P[i]) || at(P[i + 1])) continue
+    let a = P[i]
+    for (let k = 1; k <= SELF_PIECES; k++) {
+      const b =
+        k === SELF_PIECES
+          ? P[i + 1]
+          : spanAt(
+              P[i],
+              t.tangents[i],
+              P[i + 1],
+              t.tangents[i + 1],
+              k / SELF_PIECES
+            ).point
+      pieces.push({
+        i,
+        a,
+        b,
+        lo: {
+          x: Math.min(a.x, b.x) - reach,
+          y: Math.min(a.y, b.y) - reach,
+          z: Math.min(a.z, b.z) - reach,
+        },
+        hi: {
+          x: Math.max(a.x, b.x) + reach,
+          y: Math.max(a.y, b.y) + reach,
+          z: Math.max(a.z, b.z) + reach,
+        },
+      })
+      a = b
+    }
+  }
+  // Swept along the track's longest extent: a meeting along a bar keeps
+  // nearly one x, and swept along X every piece was asked of every other.
+  const extent = (k: "x" | "y" | "z") => {
+    let lo = Infinity
+    let hi = -Infinity
+    for (const p of P) {
+      lo = Math.min(lo, p[k])
+      hi = Math.max(hi, p[k])
+    }
+    return hi - lo
+  }
+  const axis = (["x", "y", "z"] as const).reduce((m, k) =>
+    extent(k) > extent(m) ? k : m
+  )
+  pieces.sort((x, y) => x.lo[axis] - y.lo[axis])
+  const last = P.length - 2
+  for (let m = 0; m < pieces.length; m++) {
+    const A = pieces[m]
+    for (
+      let k = m + 1;
+      k < pieces.length && pieces[k].lo[axis] <= A.hi[axis];
+      k++
+    ) {
+      const B = pieces[k]
+      if (
+        B.lo.x > A.hi.x ||
+        B.hi.x < A.lo.x ||
+        B.lo.y > A.hi.y ||
+        B.hi.y < A.lo.y ||
+        B.lo.z > A.hi.z ||
+        B.hi.z < A.lo.z
+      ) {
+        continue
+      }
+      const i = Math.min(A.i, B.i)
+      const j = Math.max(A.i, B.i)
+      if (j <= i + 1 || (t.closed && i === 0 && j === last)) continue
+      const { a: a0, b: a1 } = A
+      const { a: b0, b: b1 } = B
+      const nearest = segmentsNearest(a0, a1, b0, b1)
+      if (nearest.distance > reach) continue
+      const n = normalize3(la(scale3(add3(a0, a1), 0.5)).gradient)
+      if (!n) continue
+      const side = (q: Vec3, o: Vec3, d: Vec3) => dot3(cross3(d, sub3(q, o)), n)
+      const da = sub3(a1, a0)
+      const db = sub3(b1, b0)
+      if (!(
+        side(b0, a0, da) * side(b1, a0, da) < 0 &&
+        side(a0, b0, db) * side(a1, b0, db) < 0
+      )) {
+        continue
+      }
+      // A fold of the curve under `LOOP_AWAY` tolerances is its noise, no
+      // crossing: the tip of a thin cap, or of a plane's loop on a loft.
+      const away = LOOP_AWAY * tolerance
+      const runs = (from: number, to: number) => {
+        for (let k = from; k <= to; k++)
+          if (length3(sub3(P[k], nearest.point)) > away) return true
+        return false
+      }
+      if (
+        runs(i + 1, j) &&
+        (!t.closed || runs(j + 1, P.length - 1) || runs(0, i))
+      ) {
+        return true
+      }
+    }
+  }
+  return false
 }
 
 /**
@@ -1725,10 +1920,34 @@ function withNodes(
         const round = tx.closed ? run[run.length - 1] - between : Infinity
         const lobe = NODE_LOBE * Math.max(la0, lb0, 100 * tolerance)
         if (Math.min(between, round) <= lobe) {
-          if (
-            poles.some((p) => length3(sub3(p, tx.points[0])) <= tolerance) ||
-            !crossingLoop(la, tx, i, j, Math.max(la0, lb0))
-          ) {
+          if (poles.some((p) => length3(sub3(p, tx.points[0])) <= tolerance)) {
+            continue
+          }
+          if (!crossingLoop(la, tx, i, j, Math.max(la0, lb0))) {
+            // WHY a thin lobe refused where the curve runs on from the
+            // crossing less than two spans: a bar tangent outside a torus at
+            // x0.01, its lenses 2.4 tolerances deep, marched in spans of
+            // 6.5e-3 whose chords cross at the neck, each lobe running on
+            // 1.95 of them: taken for one turn, no node, the lobes ran
+            // opposite ways and the six booleans lost what the two share
+            // (6.8e-6 of k³). Cut there instead, a lobe 180 tolerances deep
+            // 1e4 from the origin came 5.3e-6 off where it was refused. The
+            // run at least `LOOP_AWAY` tolerances: a thin cap's tip folds
+            // across its seam in chords of 3e-7, a lens and no neck.
+            if (
+              crossingLoop(
+                la,
+                tx,
+                i,
+                j,
+                Math.max(la0, lb0),
+                1,
+                LOOP_AWAY * tolerance
+              ) &&
+              lobeDepth(la, lb, tx, i, j) < LENS_DEPTH * tolerance
+            ) {
+              return null
+            }
             continue
           }
           // WHY the meeting refused where a lobe is a few tolerances deep:
@@ -2012,15 +2231,18 @@ function cutAtSelfCrossings(
 /**
  * Whether spans `i` and `j` of one closed track cross each other in the
  * tangent plane, each chord parting the other's ends, and the curve runs
- * on from them, either way round, further than twice `reach` (their longer
- * span): a figure of eight's neck, not the tip of one turn.
+ * on from them, either way round, further than `runs` times `reach` (their
+ * longer span) and than `floor`: a figure of eight's neck, not the tip of
+ * one turn.
  */
 function crossingLoop(
   la: Level,
   t: Track,
   i: number,
   j: number,
-  reach: number
+  reach: number,
+  runs = 2,
+  floor = 0
 ): boolean {
   if (!t.closed) return false
   const a0 = t.points[i]
@@ -2037,7 +2259,8 @@ function crossingLoop(
   const c = scale3(add3(add3(a0, a1), add3(b0, b1)), 0.25)
   const far = (from: number, to: number) => {
     for (let k = from; k <= to; k++)
-      if (length3(sub3(t.points[k], c)) > 2 * reach) return true
+      if (length3(sub3(t.points[k], c)) > Math.max(runs * reach, floor))
+        return true
     return false
   }
   const last = t.points.length - 1
