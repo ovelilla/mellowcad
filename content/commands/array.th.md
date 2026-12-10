@@ -30,7 +30,7 @@ ARRAY คัดลอกชุดที่เลือกเป็นรูป�
 
 ### คำสั่ง ARRAY ใน AutoCAD คีย์ลัดอะไร
 
-`AR` แล้ว Enter หรือ Space ชื่อเต็มก็ใช้ได้ และ `_ARRAY` ใน AutoCAD ทุกภาษา <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> และ <Command id="ARRAYPATH" /> ไม่มีคีย์ลัด และเมื่อพิมพ์ชื่อเต็มจะข้ามคำถามเรื่องชนิด
+`AR` แล้ว Enter หรือ Space ชื่อเต็มก็ใช้ได้ และ `_ARRAY` ใช้ได้ใน AutoCAD ทุกภาษา <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> และ <Command id="ARRAYPATH" /> ไม่มีคีย์ลัด และเมื่อพิมพ์ชื่อเต็มจะข้ามคำถามเรื่องชนิด
 
 ### วิธีทำอาร์เรย์แบบวงกลม
 

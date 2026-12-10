@@ -334,6 +334,29 @@ html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
    (docs/i18n/ja.md, "Going live"). */
 @utility key-cap {
   @apply inline-flex h-7 items-center gap-2 rounded border border-border bg-bg-raised px-2 font-mono text-xs shadow-[0_1px_0_var(--border)] transition-colors duration-150 group-hover:border-fg-subtle;
+  /* The key, then the name where it differs: by place, as a class on each
+     was some 300 more of those bytes (docs/i18n/th.md, "Going live"). */
+  & > :first-child {
+    @apply font-semibold text-fg;
+  }
+  & > :nth-child(2) {
+    @apply text-fg-subtle;
+  }
+}
+
+/* A command's cap as a link to its page, on the commands board and in the
+   solids section, and a key or a command's name set as a key: one utility each
+   for the same reason as `key-cap`, one class list per cap in the HTML and the
+   payload (docs/i18n/th.md, "Going live"). */
+@utility cap-link {
+  @apply rounded decoration-fg-subtle underline-offset-4;
+  & span {
+    text-decoration-line: underline;
+  }
+}
+
+@utility key-chip {
+  @apply inline-flex h-6 items-center rounded border border-border bg-bg px-1.5 font-mono;
 }
 
 @utility underline-link {

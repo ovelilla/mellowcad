@@ -538,7 +538,7 @@ export const th: EngineLocale = {
         "pattern": "ลวดลาย",
         "block": "บล็อก",
         "attributes": "แอตทริบิวต์",
-        "misc": "อื่นๆ",
+        "misc": "อื่น ๆ",
         "dataPoints": "จุดข้อมูล",
         "linesArrows": "เส้นและหัวลูกศร",
         "fit": "จัดให้พอดี",

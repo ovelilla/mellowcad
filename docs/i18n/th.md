@@ -1,7 +1,7 @@
 # Thai (`th`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 10/12/2026.
-> **Review:** none yet, by a model or a native speaker.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 10/12/2026.
+> **Review:** a model's second reading (10/12/2026); none by a native speaker yet.
 
 `/th/draw` is English AutoCAD with its interface in Thai: palettes, menus, tooltips, the status bar
 and the language menu speak Thai; the command line, the dynamic input, what is drawn on the canvas
@@ -132,6 +132,38 @@ syllable whole, where private-use ones split it.
 
 `Intl.PluralRules("th")` has only `other`: a count changes no word.
 
+## Going live
+
+On 10/12/2026, with Turkish live before it, from a production build (`vercel build`, offline; every
+page `○` or `●` but `/mcp`):
+
+- **The landing's first load**, Brotli q11 of every response until the network is idle, in bytes,
+  Thai live: `/` 252,962, `/es` 254,479, `/pt-br` 254,707, `/ar` 277,914, `/fr` 255,274 (726 under
+  250 KiB), `/it` 254,418, `/de` 254,740, `/ru` 288,054, `/pl` 271,154, `/cs` 271,177, `/hu`
+  271,456, `/ja` 255,083, `/ko` 254,859, `/zh-cn` 254,105, `/zh-tw` 254,366, `/vi` 272,817, `/id`
+  253,886, `/tr` 270,458; `/th` 274,378, with Anuphan's 18,949 bytes, 7,222 under the 275 KiB of a
+  page with a script's font. `/th` and `/th/draw` fetch Anuphan, and no other page does.
+- **`/fr` was 392 bytes under its 250 KiB with Thai live** (521 with Turkish alone). **The cuts**,
+  none seen, each one class list per command in the HTML and again in the payload: the commands
+  board's and the solids section's link to a command's page is one utility, `cap-link`, and the
+  keys of the solids and drafting sections another, `key-chip` (some 220 bytes); the key cap styles
+  its key and its name by place, where each had a class (some 120); and the board hides what a phone
+  does not show by one rule on its list, `nth-child(n+9)`, where each command carried `max-md:hidden`.
+- **The browser** (Chrome): the landing at 360 px, nothing wider than the screen, eight commands a
+  group; the editor at 1280×720, every ribbon tab, nothing cut, the Thai roles on their 20 px line;
+  the share cards with every tone mark in its place.
+- **A model's second reading**, by an agent that had not seen the plan, of the site's catalog, the
+  ribbon, status bar and dialogs, the engine's names, four "Use" pages, fifteen command notes and
+  three exercises, every change read again before the commit.
+
 ## Review
 
-Nobody who reads Thai has reviewed it yet.
+Nobody who reads Thai has reviewed it; a model read it a second time on 10/12/2026 (above). It fixed
+what changed the meaning — the polar array's Fill angle «เติม» (a colour fill) for «ครอบคลุม»,
+its angle between items «ระยะห่าง» (a distance) for «ระหว่าง», `*VARIES*` «หลากหลาย» (diverse) for
+«ต่างกัน», HATCH's objects on a layer that is off «not counted» for «not seen», TTR's circles
+«compatible» for «possible» — and some twenty literal turns. A native reviewer should look first
+at: the † terms and the labels that keep or transliterate the English tool names; «ของมัน» (its),
+some hundred times in the command notes, informal in technical Thai; Multileader's «เส้นชี้หลายเส้น»
+(several leaders); ZOOM Window's «หน้าต่าง», a window on the screen; the landing's FAQ, which ends
+its questions with «?» where the pages do not.

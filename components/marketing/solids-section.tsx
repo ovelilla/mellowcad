@@ -27,20 +27,12 @@ function CommandCap({
   page?: string
 }) {
   const cap = (
-    <span
-      dir="ltr"
-      lang={text.commandTag}
-      className="inline-flex h-6 items-center rounded border border-border bg-bg px-1.5 font-mono text-xs text-fg"
-    >
+    <span dir="ltr" lang={text.commandTag} className="key-chip text-xs text-fg">
       {text.commandNames(id)[0]}
     </span>
   )
   return page ? (
-    <Link
-      href={page}
-      prefetch={false}
-      className="rounded decoration-fg-subtle underline-offset-4 [&>span]:underline"
-    >
+    <Link href={page} prefetch={false} className="cap-link">
       {cap}
     </Link>
   ) : (

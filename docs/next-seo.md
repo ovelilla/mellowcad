@@ -1297,5 +1297,10 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   los 12 ejercicios, por nueve agentes con un glosario de los cursos tailandeses (el libro de
   AutoCAD de la Universidad Suranaree) y una pasada de coherencia; la cara Anuphan y la de la
   tarjeta, con sus marcas colocadas. Falta la fase 6 (medir con el turco ya `live`, el recorte que
-  pida `/fr`, la segunda lectura, `live`).
+  pida `/fr`, la segunda lectura, `live`). `live` el 10/12 (fase 6): una segunda lectura por un
+  modelo, con sus correcciones (el ángulo de relleno del array polar, «rellenar» por «abarcar»), el
+  navegador y la medida; `/fr` quedaba a 392 bytes de sus 250 KiB y dos recortes del tablero de
+  órdenes (una clase por orden, ahora una utilidad o una regla de la lista) lo dejan a 726; `/th`
+  274.378, 7.222 bajo sus 275 KiB. Sus URL entran al final de la cola de §7 cuando el dueño
+  publique; sin revisión nativa todavía (`docs/i18n/th.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.

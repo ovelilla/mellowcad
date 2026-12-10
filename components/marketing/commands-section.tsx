@@ -14,9 +14,6 @@ import { pageEngineLocale } from "@/lib/plot"
 import { ForwardArrow } from "./forward-arrow"
 import { SectionHeading } from "./section-heading"
 
-/** Under `md` a group shows this many commands; the reference has them all. */
-const ON_A_PHONE = 8
-
 /** The command the languages line names, by its global name. */
 const OFFSET = "OFFSET"
 
@@ -105,8 +102,11 @@ export async function CommandsSection() {
           {COMMAND_GROUPS.map((group) => (
             <div key={group} className="flex flex-col gap-3 bg-bg p-4">
               <h3 className="label-mono">{groups(group)}</h3>
-              <ul className="flex flex-wrap gap-1">
-                {byGroup[group].map((command, index) => {
+              {/* Under md a group shows its first eight commands, the
+                  reference has them all: one rule on the list, where a class
+                  on each command weighed on every landing. */}
+              <ul className="flex flex-wrap gap-1 max-md:[&>li:nth-child(n+9)]:hidden">
+                {byGroup[group].map((command) => {
                   // The key and the name are on the cap; the tooltip adds
                   // whatever else types the same command.
                   const also = command.aliases.filter(
@@ -124,24 +124,19 @@ export async function CommandsSection() {
                     // A key cap of the command language: left to right, or
                     // -MTEXT reads MTEXT- in a right-to-left page.
                     <span dir="ltr" lang={text.commandTag} className="key-cap">
-                      <span className="font-semibold text-fg">
-                        {command.key}
-                      </span>
+                      <span>{command.key}</span>
                       {command.key !== command.name && (
-                        <span className="text-fg-subtle">{command.name}</span>
+                        <span>{command.name}</span>
                       )}
                     </span>
                   )
                   return (
-                    <li
-                      key={command.name}
-                      className={`tip group ${index >= ON_A_PHONE ? "max-md:hidden" : ""}`}
-                    >
+                    <li key={command.name} className="tip group">
                       {pages.has(command.id) ? (
                         <Link
                           href={localePath(locale, commandPagePath(command.id))}
                           prefetch={false}
-                          className="rounded decoration-fg-subtle underline-offset-4 [&_span]:underline"
+                          className="cap-link"
                         >
                           {cap}
                         </Link>
