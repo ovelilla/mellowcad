@@ -121,8 +121,8 @@ console.log(`${OUTPUT}: ${glyphs.length} glyphs`)
  * The font with one table left out. WHY: opentype.js always writes names of
  * the Unicode platform, and with them an `ltag` table, which the older
  * opentype.js inside Satori throws on reading (`ltagTable is not defined`).
- * Each table's bytes and checksum stay as they were; only the directory and
- * the offsets change.
+ * Each table's bytes and checksum stay as they were; the directory, the
+ * offsets and `head`'s checksum of the whole file are written anew.
  */
 function withoutTable(font: Buffer, tag: string): Buffer {
   const records = Array.from({ length: font.readUInt16BE(4) }, (_, i) => {
@@ -143,7 +143,9 @@ function withoutTable(font: Buffer, tag: string): Buffer {
   header.writeUInt16BE(16 * (records.length - power), 10)
   const tables: Buffer[] = []
   let offset = header.length
+  let head = -1
   records.forEach((record, i) => {
+    if (record.tag === "head") head = offset
     const at = 12 + 16 * i
     header.write(record.tag, at, "latin1")
     header.writeUInt32BE(record.checksum, at + 4)
@@ -154,5 +156,14 @@ function withoutTable(font: Buffer, tag: string): Buffer {
     tables.push(padded)
     offset += padded.length
   })
-  return Buffer.concat([header, ...tables])
+  const result = Buffer.concat([header, ...tables])
+  // checkSumAdjustment: 0xB1B0AFBA less the sum of the file's 32-bit words,
+  // summed with the field itself at 0 (OpenType's `head` table).
+  result.writeUInt32BE(0, head + 8)
+  let sum = 0
+  for (let at = 0; at < result.length; at += 4) {
+    sum = (sum + result.readUInt32BE(at)) >>> 0
+  }
+  result.writeUInt32BE((0xb1b0afba - sum) >>> 0, head + 8)
+  return result
 }

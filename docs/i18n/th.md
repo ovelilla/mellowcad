@@ -126,7 +126,10 @@ those forms as glyphs of their own, which only its GPOS chooses; the card's face
 Combining Diacritical Marks Extended block, and `thaiCardText` puts it in place before Satori sees
 the text: a raised tone mark over an upper vowel, a mark moved off the stem of ป ฝ ฟ ฬ, nikhahit
 and the mark as one before ำ. Those code points are `Extend` characters, so the segmenter keeps a
-syllable whole, where private-use ones split it.
+syllable whole, where private-use ones split it. Its Thai dictionary sees only Thai letters,
+though: around such a mark it joins words, or breaks one where the dictionary would not
+(`คำสั่งทั้งหมด`), so a longer line of the card's copy may find no place to wrap, or one inside a
+word. Today's copy wraps as it should; a new one is looked at on its card.
 
 ## Plurals
 
