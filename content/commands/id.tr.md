@@ -6,7 +6,7 @@ figure: "Bir plakanın deliğinde Merkez kenetlemesiyle ID: merkezin X, Y ve Z d
 sourceHash: "3f6bc32d12e5"
 ---
 
-ID bir noktanın koordinatlarını yazar. `Specify point:` isteminde noktayı seçin, ona kenetlenin ya da yazın: ID noktanın X, Y ve Z değerlerini komut satırına tek bir satır olarak yazar ve sona erer. Değerler geçerli UCS'de, çizimin hassasiyetindedir. Nesne kenetlemesiyle Z, nesnenin o noktadaki yüksekliğidir; aksi halde yükselti düzleminin (elevation) Z değeridir. Enter komutu hiçbir şey yazmadan bitirir; ID'den önce seçilmiş nesneler komut başlarken bırakılır. Kesme işaretiyle `'ID` olarak yazıldığında başka bir komutun içinde çalışır ve o komut ardından kaldığı yerden devam eder.
+ID bir noktanın koordinatlarını yazar. `Specify point:` isteminde noktayı seçin, ona kenetlenin ya da yazın: ID noktanın X, Y ve Z değerlerini komut satırına tek bir satır olarak yazar ve sona erer. Değerler geçerli UCS'de, çizimin hassasiyetindedir. Nesne kenetlemesiyle Z, nesnenin o noktadaki yüksekliğidir; aksi hâlde yükselti düzleminin (elevation) Z değeridir. Enter komutu hiçbir şey yazmadan bitirir; ID'den önce seçilmiş nesneler komut başlarken bırakılır. Kesme işaretiyle `'ID` olarak yazıldığında başka bir komutun içinde çalışır ve o komut ardından kaldığı yerden devam eder.
 
 ## Questions
 

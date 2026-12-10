@@ -16,7 +16,7 @@ Temel nokta isteminde seçilir ya da orada varsayılanı olan Enter ile: taşım
 
 ## Missing
 
-Nesne isteminde AutoCAD'in iki seçim modu, Group ve Multiple, yoktur; bir katının yüzeylerini, kenarlarını ya da köşelerini Ctrl ile seçerek biçimini değiştirmek de mümkün değildir. Seçim kümesi imleci izlerken her nesnenin rengini taşır ama çizgi tipini ya da çizgi kalınlığını taşımaz; bir blok referansının tüm nesneleri de referansın rengiyle görünür.
+Nesne isteminde AutoCAD'in iki seçim modu, Group ve Multiple, yoktur; bir katının yüzlerini, kenarlarını ya da köşelerini Ctrl ile seçerek biçimini değiştirmek de mümkün değildir. Seçim kümesi imleci izlerken her nesnenin rengini taşır ama çizgi tipini ya da çizgi kalınlığını taşımaz; bir blok referansının tüm nesneleri de referansın rengiyle görünür.
 
 ## Questions
 

@@ -8,7 +8,7 @@ sourceHash: "acbc5ffa71cb"
 
 PYRAMID (piramit) bir 3D katı piramit çizer: ilk satırı tabanın kaç kenarlı olduğunu ve yarıçapının nasıl okunduğunu bildirir, ardından tabanın merkezini, yarıçapı ve yüksekliği sorar. Taban, <Command id="POLYGON" /> komutunun çizdiği gibi düzgün bir çokgendir, başlangıçta 4 kenarlı: yazılan bir yarıçap onu imlece doğru, bir nokta ise o noktaya doğru döndürür. Yükseklik UCS'nin Z ekseni boyunca yükselir, negatif yükseklik aşağı iner; bir nokta ise yüksekliği tabana olan uzaklığıyla verir. Kenar sayısı ve yarıçapın okunma biçimi sonraki PYRAMID için saklanır; yarıçap ve yükseklik, temel katıların ortak varsayılanlarıdır. Piramit geçerli katmanda yer alır ve Geri al onu tek adımda geri alır.
 
-<Command id="LIST" /> konumunu, tabanın ve tepenin yarıçaplarını, yüksekliğini, dönüşünü ve kenar sayısını gösterir; Özellikler paletinde yarıçapları, kenar sayısını ve yüksekliği yazabilirsiniz. Tutamaçları onu taşır, yüksekliğini ayarlar ve tabanı bir köşeden ya da bir kenarın ortasından boyutlandırır. <Command id="UNION" />, <Command id="SUBTRACT" /> ve MellowCAD'in geri kalan 3D araçları için bir 3D katıdır; MellowCAD'de 3D yalnızca katılardan oluşur ve henüz kısmidir. <Command id="EXPLODE" /> onu her yüzeyi için bir bölgeye dönüştürür.
+<Command id="LIST" /> konumunu, tabanın ve tepenin yarıçaplarını, yüksekliğini, dönüşünü ve kenar sayısını gösterir; Özellikler paletinde yarıçapları, kenar sayısını ve yüksekliği yazabilirsiniz. Tutamaçları onu taşır, yüksekliğini ayarlar ve tabanı bir köşeden ya da bir kenarın ortasından boyutlandırır. <Command id="UNION" />, <Command id="SUBTRACT" /> ve MellowCAD'in geri kalan 3D araçları için bir 3D katıdır; MellowCAD'de 3D yalnızca katılardan oluşur ve henüz kısmidir. <Command id="EXPLODE" /> onu her yüzü için bir bölgeye dönüştürür.
 
 ## Options
 
@@ -38,7 +38,7 @@ Yükseklik isteminde: tepe noktasını sorar. Piramit tabanın merkezinden o nok
 
 ### Top
 
-Yükseklik isteminde: tabanınki gibi okunan üst yarıçapı, ardından yeniden yüksekliği sorar. Piramit bir nokta yerine daha küçük bir çokgenle biter, yani kesik piramit olur; tabanla aynı büyüklükte bir üst yüzey prizma oluşturur.
+Yükseklik isteminde: tabanınki gibi okunan üst yarıçapı, ardından yeniden yüksekliği sorar. Piramit bir nokta yerine daha küçük bir çokgenle biter, yani kesik piramit olur; tabanla aynı büyüklükte bir üst yüz prizma oluşturur.
 
 ## Missing
 

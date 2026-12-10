@@ -12,7 +12,7 @@ SUBTRACT (çıkarma) 3D katıları başka katılardan ya da bölgeleri aynı dü
 
 ## Missing
 
-Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüzey, ikisi de extrude edilmiş spline'ların yan yüzeyleri değilse. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. SUBTRACT'ten sonra Previous, AutoCAD'in silinen nesnelerin hiçbirini bulamadığı yerde, önceki seçim kümesi olmadığını söyler. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
+Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş spline'ların yan yüzleri değilse. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. SUBTRACT'ten sonra Previous, AutoCAD'in silinen nesnelerin hiçbirini bulamadığı yerde, önceki seçim kümesi olmadığını söyler. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

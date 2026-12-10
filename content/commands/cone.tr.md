@@ -64,4 +64,4 @@ Negatif bir yükseklik yazın: koni tabanından aşağı doğru uzanır. Ya da <
 
 ### Koninin tabanı elips olabilir mi?
 
-Evet: tabanın merkezinde <Keyword id="Elliptical" /> seçin ve eksenlerini verin. Bir üst yarıçap, üst yüzeyi aynı elipsin küçültülmüş hali yapar.
+Evet: tabanın merkezinde <Keyword id="Elliptical" /> seçin ve eksenlerini verin. Bir üst yarıçap, üst yüzü aynı elipsin küçültülmüş hâli yapar.

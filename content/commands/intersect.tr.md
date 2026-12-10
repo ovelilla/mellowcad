@@ -2,17 +2,17 @@
 title: "AutoCAD INTERSECT komutu"
 metaTitle: "AutoCAD INTERSECT komutu (IN): kesişim"
 description: "AutoCAD INTERSECT (IN) nasıl kullanılır: iki ya da daha çok 3D katı ya da tek düzlemdeki bölgeler ortak kısma indirilir, gerisi silinir. Ücretsiz deneyin."
-figure: "Bir kutu ve onunla örtüşen bir küre kesiştiriliyor: ortak kısımları altı düz yüzeyli bir top; güneydoğudan görünüm."
+figure: "Bir kutu ve onunla örtüşen bir küre kesiştiriliyor: ortak kısımları altı düz yüzlü bir top; güneydoğudan görünüm."
 sourceHash: "91958bff6eae"
 ---
 
-INTERSECT (kesişim) iki ya da daha fazla 3D katının ya da aynı düzlemdeki iki ya da daha fazla bölgenin yalnızca ortak kısmını korur ve gerisini siler: bir kutu ve onunla örtüşen bir küre, düz yüzeyli bir top bırakır. <Command id="UNION" /> gibi Enter tuşuna basılana kadar nesne ister ve katı ya da bölge olmayanları atlar. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur. Katılar ve bölgeler ayrı ayrı, bölgeler de düzlem düzlem hesaplanır.
+INTERSECT (kesişim) iki ya da daha fazla 3D katının ya da aynı düzlemdeki iki ya da daha fazla bölgenin yalnızca ortak kısmını korur ve gerisini siler: bir kutu ve onunla örtüşen bir küre, düz yüzlü bir top bırakır. <Command id="UNION" /> gibi Enter tuşuna basılana kadar nesne ister ve katı ya da bölge olmayanları atlar. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur. Katılar ve bölgeler ayrı ayrı, bölgeler de düzlem düzlem hesaplanır.
 
 İlk seçilen nesne, katmanı ve rengiyle sonuç olur, diğerleri silinir; pencere, kesen pencere ya da ALL ile seçimde bu, aralarındaki en yeni nesnedir. Sonuç bileşik bir katıdır: artık kutu ya da küre değildir ve geçmişi yoktur. Nesnelerin ortak hiçbir kısmı yoksa <Message id="nullSolid" /> ya da <Message id="nullRegion" /> der ve AutoCAD'in yaptığı gibi hepsini siler. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'in 3D'si henüz kısmidir: katılar vardır, yüzey nesneleri (surface) ve mesh'ler yoktur.
 
 ## Missing
 
-Burada bulunmayan yüzey nesneleri. MellowCAD'in henüz hesaplayamadığı, AutoCAD'in ise katıları birleştirdiği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüzey, ikisi de extrude edilmiş spline'ların yan yüzeyleri değilse. Bunlar bir boolean işlemin başarısız olduğunu bildiren bir iletiyle reddedilir ve katılar olduğu gibi bırakılır; bir kesim ile bir kenar arasında kalan çok ince bir şerit de öyle. Bir kutunun yüzeyi boyunca yatan bir silindir doğru hacimle birleşir, ancak AutoCAD'inkinden bir kenar ve bir yüzey eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY) ve Fence ya da Previous ile seçimde hangi nesnenin korunduğu doğrulanmamıştır.
+Burada bulunmayan yüzey nesneleri. MellowCAD'in henüz hesaplayamadığı, AutoCAD'in ise katıları birleştirdiği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş spline'ların yan yüzleri değilse. Bunlar bir boolean işlemin başarısız olduğunu bildiren bir iletiyle reddedilir ve katılar olduğu gibi bırakılır; bir kesim ile bir kenar arasında kalan çok ince bir şerit de öyle. Bir kutunun yüzü boyunca yatan bir silindir doğru hacimle birleşir, ancak AutoCAD'inkinden bir kenar ve bir yüz eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY) ve Fence ya da Previous ile seçimde hangi nesnenin korunduğu doğrulanmamıştır.
 
 ## Questions
 
@@ -22,7 +22,7 @@ Burada bulunmayan yüzey nesneleri. MellowCAD'in henüz hesaplayamadığı, Auto
 
 ### UNION, SUBTRACT ve INTERSECT arasındaki fark nedir?
 
-Üçü de 3D katılardan ya da aynı düzlemdeki bölgelerden tek bir nesne oluşturur. <Command id="UNION" /> herhangi birinin kapladığı her şeyi, <Command id="SUBTRACT" /> birinci kümeden ikinci kümenin çıkarılmış halini, INTERSECT ise yalnızca hepsinin ortak kısmını korur. Her biri tek bir geri alma adımıdır ve her biri kullandığı nesneleri siler.
+Üçü de 3D katılardan ya da aynı düzlemdeki bölgelerden tek bir nesne oluşturur. <Command id="UNION" /> herhangi birinin kapladığı her şeyi, <Command id="SUBTRACT" /> birinci kümeden ikinci kümenin çıkarılmış hâlini, INTERSECT ise yalnızca hepsinin ortak kısmını korur. Her biri tek bir geri alma adımıdır ve her biri kullandığı nesneleri siler.
 
 ### AutoCAD'de çizgiler nasıl kesiştirilir?
 

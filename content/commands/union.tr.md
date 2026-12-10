@@ -12,7 +12,7 @@ UNION (birleşim) iki ya da daha fazla 3D katıyı tek bir katıda, tek bir düz
 
 ## Missing
 
-Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüzey, ikisi de extrude edilmiş spline'ların yan yüzeyleri değilse; böyle iki yan yüzeyin de paylaştıkları kesim boyunca yüz yüze değmesi. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. Bir kutunun yüzeyi boyunca yatan silindir doğru hacimle birleşir, ama AutoCAD'inkinden bir kenar ve bir yüzey eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
+Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş spline'ların yan yüzleri değilse; böyle iki yan yüzün de paylaştıkları kesim boyunca yüz yüze değmesi. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. Bir kutunun yüzü boyunca yatan silindir doğru hacimle birleşir, ama AutoCAD'inkinden bir kenar ve bir yüz eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

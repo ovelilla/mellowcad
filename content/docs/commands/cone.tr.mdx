@@ -4,7 +4,7 @@ metaTitle: "AutoCAD CONE komutu: 3D koni ve kesik koni"
 description: "AutoCAD CONE ile 3D katı koni ya da kesik koni çizimi, istem istem: taban, yarıçap, yükseklik, Top radius, Elliptical ve Axis endpoint. Ücretsiz deneyin."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"AutoCAD'de koni nasıl çizilir?","answer":"CONE'u çalıştırın, tabanın merkezini, yarıçapı ve yüksekliği verin: 0,0, 20 ve 40 oturumdaki koniyi çizer. Onu görmek için görünümü ViewCube'un bir köşesiyle ya da -VIEW ve SEIso ile çevirin."},{"question":"Kesik koni nasıl çizilir?","answer":"Yükseklikte Top seçin, üst yarıçapı, ardından yüksekliği yazın. Koni o yarıçapta bir çemberle biter."},{"question":"Ters koni nasıl çizilir?","answer":"Negatif bir yükseklik yazın: koni tabanından aşağı doğru uzanır. Ya da Axis seçin ve tepe noktasını nereye gidecekse oraya verin."},{"question":"Koninin tabanı elips olabilir mi?","answer":"Evet: tabanın merkezinde Elliptical seçin ve eksenlerini verin. Bir üst yarıçap, üst yüzeyi aynı elipsin küçültülmüş hali yapar."}]
+faq: [{"question":"AutoCAD'de koni nasıl çizilir?","answer":"CONE'u çalıştırın, tabanın merkezini, yarıçapı ve yüksekliği verin: 0,0, 20 ve 40 oturumdaki koniyi çizer. Onu görmek için görünümü ViewCube'un bir köşesiyle ya da -VIEW ve SEIso ile çevirin."},{"question":"Kesik koni nasıl çizilir?","answer":"Yükseklikte Top seçin, üst yarıçapı, ardından yüksekliği yazın. Koni o yarıçapta bir çemberle biter."},{"question":"Ters koni nasıl çizilir?","answer":"Negatif bir yükseklik yazın: koni tabanından aşağı doğru uzanır. Ya da Axis seçin ve tepe noktasını nereye gidecekse oraya verin."},{"question":"Koninin tabanı elips olabilir mi?","answer":"Evet: tabanın merkezinde Elliptical seçin ve eksenlerini verin. Bir üst yarıçap, üst yüzü aynı elipsin küçültülmüş hâli yapar."}]
 ---
 
 CONE bir 3D katı koni çizer: tabanının merkezini, ardından yarıçapı, sonra yüksekliği verin; koni bir noktaya doğru daralır. [`CYLINDER`](/docs/commands/cylinder) komutunun sorduklarını sorar, yükseklikte de kesik bir koni için `Top` seçeneği vardır. Taban, merkezin Z'sinde, UCS'nin XY düzleminde durur, yükseklik de UCS'nin Z ekseni boyunca yükselir; negatif bir yükseklik koniyi aşağı çevirir, bir nokta ise yüksekliği tabana olan uzaklığıyla verir. Yarıçap ve yükseklik, Enter'ın kabul ettiği varsayılanlar olarak önerilir ve diğer temel katılarla paylaşılır. Koni geçerli katmanda durur ve Geri al onu tek adımda geri alır.
@@ -77,7 +77,7 @@ Negatif bir yükseklik yazın: koni tabanından aşağı doğru uzanır. Ya da `
 
 ### Koninin tabanı elips olabilir mi?
 
-Evet: tabanın merkezinde `Elliptical` seçin ve eksenlerini verin. Bir üst yarıçap, üst yüzeyi aynı elipsin küçültülmüş hali yapar.
+Evet: tabanın merkezinde `Elliptical` seçin ve eksenlerini verin. Bir üst yarıçap, üst yüzü aynı elipsin küçültülmüş hâli yapar.
 
 ## İlgili komutlar [#related]
 

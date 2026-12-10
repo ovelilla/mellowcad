@@ -6,7 +6,7 @@ figure: "Bir kare ve içindeki çember varsayılanlarla çoğaltılır: dikdört
 sourceHash: "5e0a412c9f13"
 ---
 
-ARRAY (çoğaltma) bir seçimi bir düzende kopyalar: sütunlar ve satırlar halinde, bir merkez çevresinde ya da bir yol boyunca. Önce nesneleri, sonra çoğaltma türünü sorar (Enter dikdörtgen olanı seçer) ve seçimi <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> ya da <Command id="ARRAYPATH" /> komutuna devreder; bunlar nesneleri yeniden sormadan devam eder. Her biri çoğaltmayı hemen gösterir ve Enter onu oluşturana kadar seçenekleri ve tutamaçlarıyla canlı olarak düzenler: tek bir çoğaltma nesnesi ya da ilişkisel olmamasını söylediyseniz ayrı kopyalar. Bütün çalışma tek bir geri alma adımıdır; komut satırında Enter ARRAY'i yineler.
+ARRAY (çoğaltma) bir seçimi bir düzende kopyalar: sütunlar ve satırlar hâlinde, bir merkez çevresinde ya da bir yol boyunca. Önce nesneleri, sonra çoğaltma türünü sorar (Enter dikdörtgen olanı seçer) ve seçimi <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> ya da <Command id="ARRAYPATH" /> komutuna devreder; bunlar nesneleri yeniden sormadan devam eder. Her biri çoğaltmayı hemen gösterir ve Enter onu oluşturana kadar seçenekleri ve tutamaçlarıyla canlı olarak düzenler: tek bir çoğaltma nesnesi ya da ilişkisel olmamasını söylediyseniz ayrı kopyalar. Bütün çalışma tek bir geri alma adımıdır; komut satırında Enter ARRAY'i yineler.
 
 ## Options
 

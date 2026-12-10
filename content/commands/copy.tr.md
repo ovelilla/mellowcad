@@ -34,7 +34,7 @@ COPYMODE'un Single seçeneği (bir kez kopyala ve bitir) sunulmaz: COPY her zama
 
 ### Aynı anda birden fazla kopya nasıl yapılır?
 
-Yerleştirmeyi sürdürün: verdiğiniz her nokta, Enter tuşuna kadar, aynı temel noktadan bir kopya daha demektir. Satırlar, sütunlar halinde ya da bir merkez çevresinde kopyalar için <Command id="ARRAY" /> onları tek seferde yapar.
+Yerleştirmeyi sürdürün: verdiğiniz her nokta, Enter tuşuna kadar, aynı temel noktadan bir kopya daha demektir. Satırlar, sütunlar hâlinde ya da bir merkez çevresinde kopyalar için <Command id="ARRAY" /> onları tek seferde yapar.
 
 ### Bir nesne belirli bir mesafeye nasıl kopyalanır?
 

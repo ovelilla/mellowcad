@@ -2,4 +2,4 @@
 "@mellowcad/editor": minor
 ---
 
-`@mellowcad/editor/locales/tr`, Turkish's catalog, is an entry point, in progress: a key it lacks shows English.
+`@mellowcad/editor/locales/tr`, Turkish's catalog, is an entry point.

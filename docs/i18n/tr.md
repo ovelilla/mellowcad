@@ -1,7 +1,7 @@
 # Turkish (`tr`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 09/12/2026.
-> **Review:** none yet, by a native speaker or a model.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 10/12/2026.
+> **Review:** a model's second reading (10/12/2026); none by a native speaker yet.
 
 `/tr/draw` is English AutoCAD with its interface in Turkish: palettes, menus, tooltips, the status
 bar and the language menu speak Turkish; the command line, the dynamic input, what is drawn on the
@@ -148,6 +148,41 @@ alike. Turkish runs some 20–35 % longer than English. Turkish Q and F layouts 
 nothing composed; a Ctrl shortcut is read by its physical key (`shortcutKey`), so Ctrl with the Q
 layout's `ı` key is `KeyI`.
 
+## Going live
+
+On 10/12/2026, from a production build (`vercel build`, offline; every page a file but `/mcp`):
+
+- **The landing's first load**, Brotli q11 of every response until the network is idle, in bytes,
+  before → after Turkish went live: `/` 253,113 → 253,103, `/es` 254,580 → 254,621, `/pt-br`
+  254,810 → 254,934, `/ar` 278,113 → 278,057, `/fr` 255,320 → 255,479 (521 under 250 KiB, the
+  tightest: the next live language needs a cut), `/it` 254,689 → 254,560, `/de` 254,980 →
+  254,794, `/ru` 288,211 → 288,185, `/pl` 271,313 → 271,338, `/cs` 271,251 → 271,325, `/hu`
+  271,666 → 271,657, `/ja` 255,231 → 255,316, `/ko` 255,146 → 255,131, `/zh-cn` 254,235 →
+  254,354, `/zh-tw` 254,548 → 254,472, `/vi` 273,067 → 273,067, `/id` 254,057 → 254,085; `/tr`
+  270,604 → 270,626, with the letters' two faces, under the 275 KiB of a page with a script's font.
+  No cut was needed. «Türkçe» in the language links takes Inter's latin face: no other landing
+  fetches the letters' faces.
+- **The rest**: the search index `/tr/search-index.json` 6.2 MB, no file near Vercel's 20 MB;
+  the editor's and the engine's catalogs reach `/tr/draw` only; `hreflang="tr"` on every page
+  with a Turkish twin, `/tr` in the sitemap, no `noindex`.
+- **The browser** (Chrome, 1280×720): every ribbon tab, the Layer Properties Manager, Properties,
+  Drawing Units, the Dimension Style Manager and Text Style: nothing cut; the palettes' title bars
+  in Turkish capitals («KATMAN ÖZELLİKLERİ YÖNETİCİSİ»). At 360 px the header's button broke onto
+  two lines, «Çizmeye başla»: it is one verb now, «Çiz», as every other language's.
+- **A model's second reading**, by an agent that had not seen the plan, of the site's catalog, the
+  status bar, title bar, palettes, dialogs and the ribbon's labels and 30 tooltips, the engine's
+  names, four "Use" pages, fifteen command notes and three exercises: 38 findings, every one
+  applied and read again before the commit.
+
 ## Review
 
-Nobody who reads Turkish has reviewed it yet.
+Nobody who reads Turkish has reviewed it; a model read it a second time on 10/12/2026 (above). It
+found «yüzey» (a surface) written for a solid's face, «yüz», across the 3D labels, tooltips and
+notes, and the fix took every face in the 3D notes too; ZOOM's «yakınlaştırır» (zooms in) where it
+also zooms out; «bırakır» for *drops*, which reads «keeps»; COPYCLIP and COPY both «Kopyala» on one
+tab; «çizim stili» for a plot style, «çizdirme stili»; ARRAYPOLAR's fill angle «Dolgu», HATCH's
+solid fill; and a dozen sentences with broken grammar or a calque. A native reviewer should look
+first at: the † terms and the labels that keep the English tool names; the suffixes after English
+names and abbreviations (UCS'nin, read as Turkish letters, against OFFSET'i, read as English);
+«Ortak başlangıç» for Baseline and «Yardımcı çizgi» for XLINE; and «görünüm» against
+technical drawing's «görünüş» for a view.

@@ -8,7 +8,7 @@ sourceHash: "06fba2eeb7be"
 
 WEDGE bir 3D katı kama çizer: üstü bir uçtan diğerine eğimle inen bir kutu. <Command id="BOX" /> komutunun sorduklarını sorar: ilk köşe, diğer köşe, sonra yükseklik. Yüksek uç ilk köşededir ve eğim, UCS'nin X'i boyunca diğer köşenin tarafına iner; daha küçük X'teki bir köşe onu ters çevirir. Yükseklik UCS'nin Z'si boyunca yükselir, negatif bir yükseklik aşağı iner. Uzunluk, genişlik ve yükseklik <Command id="BOX" /> komutunun varsayılanlarıdır ve Enter onları kabul eder. Kama geçerli katmanda oluşur ve Geri al onu tek adımda geri alır.
 
-<Command id="LIST" /> konumunu, uzunluğunu, genişliğini, yüksekliğini ve dönüşünü gösterir; Özellikler paletinde bunları yazabilirsiniz. Tutamaçları <Command id="BOX" /> komutununkilerdir. <Command id="UNION" />, <Command id="SUBTRACT" /> ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır; <Command id="EXPLODE" /> onu her yüzeyi için bir bölgeye dönüştürür.
+<Command id="LIST" /> konumunu, uzunluğunu, genişliğini, yüksekliğini ve dönüşünü gösterir; Özellikler paletinde bunları yazabilirsiniz. Tutamaçları <Command id="BOX" /> komutununkilerdir. <Command id="UNION" />, <Command id="SUBTRACT" /> ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır; <Command id="EXPLODE" /> onu her yüzü için bir bölgeye dönüştürür.
 
 ## Options
 
@@ -30,7 +30,7 @@ Yükseklikte: iki nokta sorar; yükseklik aralarındaki mesafedir.
 
 ## Missing
 
-<Command id="BOX" /> komutunda eksik olanlar: sıcak tutamaçtan Move, Rotate, Scale ve Mirror, kendine ait 3D komutları, köşeyi verirken gösterilen noktalı ölçüler ve <Command id="VSCURRENT" /> komutunda eksik olan görsel stiller. Planda, yüksek ucun altındaki Uç nokta kenetlemesi üst yüzeyin köşesini bulur; AutoCAD ise tabanınkini bulur.
+<Command id="BOX" /> komutunda eksik olanlar: sıcak tutamaçtan Move, Rotate, Scale ve Mirror, kendine ait 3D komutları, köşeyi verirken gösterilen noktalı ölçüler ve <Command id="VSCURRENT" /> komutunda eksik olan görsel stiller. Planda, yüksek ucun altındaki Uç nokta kenetlemesi üst yüzün köşesini bulur; AutoCAD ise tabanınkini bulur.
 
 ## Questions
 

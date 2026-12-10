@@ -9,7 +9,7 @@ faq: [{"question":"AutoCAD'de WEDGE kısayolu nedir?","answer":"WE. Yazın ve En
 
 WEDGE bir 3D katı kama çizer: üstü bir uçtan diğerine eğimle inen bir kutu. [`BOX`](/docs/commands/box) komutunun sorduklarını sorar: ilk köşe, diğer köşe, sonra yükseklik. Yüksek uç ilk köşededir ve eğim, UCS'nin X'i boyunca diğer köşenin tarafına iner; daha küçük X'teki bir köşe onu ters çevirir. Yükseklik UCS'nin Z'si boyunca yükselir, negatif bir yükseklik aşağı iner. Uzunluk, genişlik ve yükseklik [`BOX`](/docs/commands/box) komutunun varsayılanlarıdır ve Enter onları kabul eder. Kama geçerli katmanda oluşur ve Geri al onu tek adımda geri alır.
 
-[`LIST`](/docs/commands/list) konumunu, uzunluğunu, genişliğini, yüksekliğini ve dönüşünü gösterir; Özellikler paletinde bunları yazabilirsiniz. Tutamaçları [`BOX`](/docs/commands/box) komutununkilerdir. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır; [`EXPLODE`](/docs/commands/explode) onu her yüzeyi için bir bölgeye dönüştürür.
+[`LIST`](/docs/commands/list) konumunu, uzunluğunu, genişliğini, yüksekliğini ve dönüşünü gösterir; Özellikler paletinde bunları yazabilirsiniz. Tutamaçları [`BOX`](/docs/commands/box) komutununkilerdir. [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) ve MellowCAD'in yalnızca katılardan oluşan, henüz kısmi 3D'sinin geri kalanı için bir 3D katıdır; [`EXPLODE`](/docs/commands/explode) onu her yüzü için bir bölgeye dönüştürür.
 
 - **Komut:** `WEDGE`
 - **Kısayollar:** `WE`
@@ -42,7 +42,7 @@ Yükseklikte: iki nokta sorar; yükseklik aralarındaki mesafedir.
 
 ## Henüz yapmadıkları [#missing]
 
-[`BOX`](/docs/commands/box) komutunda eksik olanlar: sıcak tutamaçtan Move, Rotate, Scale ve Mirror, kendine ait 3D komutları, köşeyi verirken gösterilen noktalı ölçüler ve [`VSCURRENT`](/docs/commands/vscurrent) komutunda eksik olan görsel stiller. Planda, yüksek ucun altındaki Uç nokta kenetlemesi üst yüzeyin köşesini bulur; AutoCAD ise tabanınkini bulur.
+[`BOX`](/docs/commands/box) komutunda eksik olanlar: sıcak tutamaçtan Move, Rotate, Scale ve Mirror, kendine ait 3D komutları, köşeyi verirken gösterilen noktalı ölçüler ve [`VSCURRENT`](/docs/commands/vscurrent) komutunda eksik olan görsel stiller. Planda, yüksek ucun altındaki Uç nokta kenetlemesi üst yüzün köşesini bulur; AutoCAD ise tabanınkini bulur.
 
 [Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#wedge--we--es-cuña--cu--pt-br-cunha--cn--fr-biseau--bi--it-cuneo--cn--de-keil--ke--ru-клин--кл--pl-klin--kl--cs-klín--kl--hu-ék--ek)
 

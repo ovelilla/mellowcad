@@ -8,7 +8,7 @@ sourceHash: "17eb9edb0355"
 
 SLICE (dilimle) 3D katıları bir düzlemle keser ve düzlemin bir tarafındaki parçayı ya da iki parçayı da iki ayrı katı olarak korur. Enter tuşuna basılana kadar dilimlenecek katıları sorar: AutoCAD 2027'de olduğu gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur, katı olmayan nesneler atlanır. Ardından düzlemi sorar: varsayılan olarak iki nokta verirsiniz ve düzlem bu noktalardan geçer, UCS'nin XY düzlemine dik durur; seçenekler düzlemi başka yollarla verir. Son olarak korunacak taraf üzerinde bir nokta, ya da ikisini de korumak için Enter.
 
-Kümedeki her katı aynı düzlemle kesilir. Düzlemin ıskaladığı ya da yalnızca bir yüzeyde, bir kenar boyunca veya bir köşede değdiği katı olduğu gibi kalır ve SLICE bunu bildirir. Kesilen bir katı artık kutu ya da silindir değildir ve geçmişi (history) yoktur. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'de 3D henüz kısmidir: katılar vardır, yüzey nesneleri ve mesh'ler yoktur.
+Kümedeki her katı aynı düzlemle kesilir. Düzlemin ıskaladığı ya da yalnızca bir yüz üzerinde, bir kenar boyunca veya bir köşede değdiği katı olduğu gibi kalır ve SLICE bunu bildirir. Kesilen bir katı artık kutu ya da silindir değildir ve geçmişi (history) yoktur. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'de 3D henüz kısmidir: katılar vardır, yüzey nesneleri ve mesh'ler yoktur.
 
 ## Options
 
@@ -68,4 +68,4 @@ Hayır: SLICE 3D katıları keser; çizgileri, bölgeleri ve blokları atlar, ya
 
 ### SLICE neden kesme düzleminin katıyı kesmediğini söylüyor?
 
-Çünkü düzlem katıyı ıskalıyor ya da ona yalnızca bir yüzeyde, bir kenar boyunca veya bir köşede değiyordur: o katı bütün kalır. Düzlemin nasıl verildiğini kontrol edin. İki noktayla verilen düzlem dik durur; bu yüzden bir katının üst yüzeyindeki iki nokta onu yatay değil dikey keser; yatay bir kesim için <Keyword id="XY" /> seçin ve kesimin yüksekliğinde bir nokta verin.
+Çünkü düzlem katıyı ıskalıyor ya da ona yalnızca bir yüz üzerinde, bir kenar boyunca veya bir köşede değiyordur: o katı bütün kalır. Düzlemin nasıl verildiğini kontrol edin. İki noktayla verilen düzlem dik durur; bu yüzden bir katının üst yüzündeki iki nokta onu yatay değil dikey keser; yatay bir kesim için <Keyword id="XY" /> seçin ve kesimin yüksekliğinde bir nokta verin.

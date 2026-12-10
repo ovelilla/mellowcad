@@ -6,7 +6,7 @@ figure: "Bir kare ve içindeki çember 5 sütun ve 3 satırda, 16 ve 14 aralıkl
 sourceHash: "27ed7142411e"
 ---
 
-ARRAYRECT bir seçimi sütunlar ve satırlar halinde, isterseniz düzeyler halinde de, tek bir çoğaltma nesnesi olarak kopyalar. Nesneleri sorar, türü ve çoğaltmanın ilişkisel olup olmadığını söyler ve onu hemen gösterir: UCS'nin X ekseni boyunca 4 sütun, Y ekseni boyunca 3 satır, seçimin boyutunun bir buçuk katı aralıklarla. Ardından, AutoCAD'de olduğu gibi, tek bir istem Enter onu oluşturana kadar çoğaltmayı seçenekleri ya da önizlemenin tutamaçlarıyla canlı olarak düzenler: bir adedi ya da aralığı ayarlamak için oklarından birine tıklayın, sonra gitmesi gereken yere tıklayın ya da bir sayı yazın. Orada Esc tuşu da çoğaltmayı oluşturur. Seçilen nesneler ilk öğe olur.
+ARRAYRECT bir seçimi sütunlar ve satırlar hâlinde, isterseniz düzeyler hâlinde de, tek bir çoğaltma nesnesi olarak kopyalar. Nesneleri sorar, türü ve çoğaltmanın ilişkisel olup olmadığını söyler ve onu hemen gösterir: UCS'nin X ekseni boyunca 4 sütun, Y ekseni boyunca 3 satır, seçimin boyutunun bir buçuk katı aralıklarla. Ardından, AutoCAD'de olduğu gibi, tek bir istem Enter onu oluşturana kadar çoğaltmayı seçenekleri ya da önizlemenin tutamaçlarıyla canlı olarak düzenler: bir adedi ya da aralığı ayarlamak için oklarından birine tıklayın, sonra gitmesi gereken yere tıklayın ya da bir sayı yazın. Orada Esc tuşu da çoğaltmayı oluşturur. Seçilen nesneler ilk öğe olur.
 
 ## Options
 
@@ -58,4 +58,4 @@ Enter tuşuna basmadan önce <Keyword id="ASsociative" /> seçin ve <Keyword id=
 
 ### AutoCAD'de 3D çoğaltma nasıl yapılır?
 
-<Keyword id="Levels" /> seçin: satırlar ve sütunlar UCS'nin Z ekseni boyunca yukarı doğru, söylediğiniz sayıda düzey halinde, verdiğiniz mesafe aralıklarla kopyalanır. <Keyword id="Rows" /> da her satırı bir öncekinin üzerine kaldıran bir yükselti sorar.
+<Keyword id="Levels" /> seçin: satırlar ve sütunlar UCS'nin Z ekseni boyunca yukarı doğru, söylediğiniz sayıda düzey hâlinde, verdiğiniz mesafe aralıklarla kopyalanır. <Keyword id="Rows" /> da her satırı bir öncekinin üzerine kaldıran bir yükselti sorar.

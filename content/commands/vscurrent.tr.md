@@ -2,23 +2,23 @@
 title: "AutoCAD VSCURRENT komutu"
 metaTitle: "AutoCAD VSCURRENT komutu (VS): görsel stiller"
 description: "AutoCAD VSCURRENT komutu (VS) görsel stili nasıl ayarlar: 2D tel çerçeve, Gizli ve Kavramsal, neyi çizdikleri ve tel çerçeveye dönüş. Ücretsiz deneyin."
-figure: "İçinden delik geçen bir blok, güneydoğudan görünüm: VSCURRENT Conceptual yüzeylerini gölgelendirir ve kenarlarını üzerlerine çizer."
+figure: "İçinden delik geçen bir blok, güneydoğudan görünüm: VSCURRENT Conceptual yüzlerini gölgelendirir ve kenarlarını üzerlerine çizer."
 sourceHash: "d06873f62261"
 ---
 
-VSCURRENT görsel stili, yani görünümün 3D katıları nasıl çizdiğini ayarlar. Bir stil sorar, geçerli olanı varsayılan olarak sunar; Enter onu korur. <Keyword id="2dwireframe" /> arkadakiler dahil her kenarı çizer; <Keyword id="Hidden" /> yüzeylerin gizlediğini gizler; <Keyword id="Conceptual" /> yüzeyleri gölgeli olarak boyar. Stil görünüme aittir ve çizimle birlikte kaydedilir; her çalıştırma tek bir geri alma adımıdır. Başka bir komutun içinde kullanılamaz.
+VSCURRENT görsel stili, yani görünümün 3D katıları nasıl çizdiğini ayarlar. Bir stil sorar, geçerli olanı varsayılan olarak sunar; Enter onu korur. <Keyword id="2dwireframe" /> arkadakiler dahil her kenarı çizer; <Keyword id="Hidden" /> yüzlerin gizlediğini gizler; <Keyword id="Conceptual" /> yüzleri gölgeli olarak boyar. Stil görünüme aittir ve çizimle birlikte kaydedilir; her çalıştırma tek bir geri alma adımıdır. Başka bir komutun içinde kullanılamaz.
 
-Katı olmayan şeyler (çizgiler, çemberler, bölgeler, yazılar) stil ne olursa olsun, kendi renkleriyle 2D tel çerçevedeki gibi çizilir. Gizli ve Kavramsal stillerde bir tıklama, imlecin altında yüzeyi size en yakın olan katıyı alır, onu gizleyen bir yüzeyin arkasındakini asla; nesne kenetleme ise yine her kenarı bulur. Kilitli katmandaki bir katının kenarları daha soluk çizilir. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+Katı olmayan şeyler (çizgiler, çemberler, bölgeler, yazılar) stil ne olursa olsun, kendi renkleriyle 2D tel çerçevedeki gibi çizilir. Gizli ve Kavramsal stillerde bir tıklama, imlecin altında yüzü size en yakın olan katıyı alır, onu gizleyen bir yüzün arkasındakini asla; nesne kenetleme ise yine her kenarı bulur. Kilitli katmandaki bir katının kenarları daha soluk çizilir. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
 
 ## Options
 
 ### 2dwireframe
 
-Her katının, arkadakiler dahil her kenarı ve eğri yüzeylerini gösteren çizgiler; yeni bir çizimde varsayılan. Başka bir stilden ona dönülürken VSCURRENT <Message id="regeneratingModel" /> der.
+Her katının, arkadakiler dahil her kenarı ve eğri yüzlerini gösteren çizgiler; yeni bir çizimde varsayılan. Başka bir stilden ona dönülürken VSCURRENT <Message id="regeneratingModel" /> der.
 
 ### Hidden
 
-Her katının kenarları ve eğri yüzeylerinin dış hatları, hiçbir katının yüzeyinin onları gizlemediği yerlerde, nesnenin renginde: başka bir katının arkasındaki katı onun tarafından gizlenir. 2D tel çerçevede eğri bir yüzeyi gösteren çizgiler çizilmez.
+Her katının kenarları ve eğri yüzlerinin dış hatları, hiçbir katının yüzünün onları gizlemediği yerlerde, nesnenin renginde: başka bir katının arkasındaki katı onun tarafından gizlenir. 2D tel çerçevede eğri bir yüzü gösteren çizgiler çizilmez.
 
 ### Conceptual
 
@@ -32,7 +32,7 @@ AutoCAD'in diğer stilleri (Tel çerçeve, Gerçekçi, Gölgeli, Kenarlı gölge
 
 ### AutoCAD'de görsel stil nasıl değiştirilir?
 
-VSCURRENT'ı (ya da `VS`) çalıştırın ve stili seçin: arkadaki kenarları gizlemek için <Keyword id="Hidden" />, yüzeyleri gölgelendirmek için <Keyword id="Conceptual" />. Yalnızca görünümü değiştirir, nesneleri değil. Yazmadan, çizim alanının sol üstünde geçerli stilin adını gösteren etiketten seçin.
+VSCURRENT'ı (ya da `VS`) çalıştırın ve stili seçin: arkadaki kenarları gizlemek için <Keyword id="Hidden" />, yüzleri gölgelendirmek için <Keyword id="Conceptual" />. Yalnızca görünümü değiştirir, nesneleri değil. Yazmadan, çizim alanının sol üstünde geçerli stilin adını gösteren etiketten seçin.
 
 ### 2D tel çerçeveye nasıl dönülür?
 
@@ -40,7 +40,7 @@ VSCURRENT'ı çalıştırın ve harfi `2` olan <Keyword id="2dwireframe" /> seç
 
 ### Gizli ile Kavramsal arasındaki fark nedir?
 
-İkisi de yüzeylerin gizlediğini gizler. Gizli, bir çizgi çizimi gibi arka plan üzerinde yalnızca kenarları çizer; Kavramsal yüzeyleri de ışığa göre gölgeli boyar ve aynı kenarları üzerlerine çizer.
+İkisi de yüzlerin gizlediğini gizler. Gizli, bir çizgi çizimi gibi arka plan üzerinde yalnızca kenarları çizer; Kavramsal yüzleri de ışığa göre gölgeli boyar ve aynı kenarları üzerlerine çizer.
 
 ### Katının içinden neden hâlâ çizgiler görünüyor?
 

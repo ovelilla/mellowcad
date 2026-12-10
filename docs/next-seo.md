@@ -1278,5 +1278,9 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   Borrador en `/tr` el 9/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
   los 12 ejercicios, por diez agentes con un brief y un glosario de los cursos (Ankara, MEGEP,
   İTÜ) y tres de coherencia; `/tr` y `/tr/draw` bajan las dos caras latinas y las de letras, nunca
-  el Latin Extended de Google.
+  el Latin Extended de Google. `live` el 10/12 (fase 6): una segunda lectura por un modelo, con sus
+  38 correcciones (la cara de un sólido, «yüz», no «yüzey»), el navegador y la medida, sin
+  recorte: `/fr` queda en 255.479 bytes, 521 bajo sus 250 KiB, así que el siguiente idioma `live`
+  necesitará uno; `/tr` 270.626. Sus URL entran al final de la cola de §7 cuando el dueño publique;
+  sin revisión nativa todavía (`docs/i18n/tr.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.

@@ -27,7 +27,7 @@
     "closeMenu": "Menüyü kapat",
     "navLabel": "Ana",
     "language": "Dil",
-    "cta": "Çizmeye başla"
+    "cta": "Çiz"
   },
   "Hero": {
     "pill": "Ücretsiz · Üyelik yok · Kurulum yok",
@@ -38,9 +38,9 @@
     "solids": "Yeni: 3D katılar, henüz kısmi",
     "tagline": "L yazın. Enter tuşuna basın. Çizin.",
     "continue": "{count, plural, one {Çizime devam et · # nesne} other {Çizime devam et · # nesne}}",
-    "mobileNote": "En iyisi klavyesi ve faresi olan bir bilgisayarda.",
+    "mobileNote": "En iyi sonuç için klavye ve fare olan bir bilgisayar kullanın.",
     "drawingTitle": "MellowCAD'de çizilen, ardından 3D katı olarak modellenen bir flanş",
-    "drawingDescription": "Ortasında bir merkez deliği ve eksen çizgisiyle çizilmiş bir cıvata dairesi üzerinde altı cıvata deliği olan bir flanşın ön görünüşü; yanında ANSI31 ile taranmış A–A kesiti, bir çap ve bir kalınlık ölçüsüyle. Ardından görünüm SW Isometric'e döner: çizim yatay uzanır ve flanş, gizli çizgileri kaldırılmış bir 3D katı olarak önünde durur.",
+    "drawingDescription": "Ortasında bir merkez deliği ve eksen çizgisiyle çizilmiş bir bölüm çemberi üzerinde altı cıvata deliği olan bir flanşın ön görünüşü; yanında ANSI31 ile taranmış A–A kesiti, bir çap ve bir kalınlık ölçüsüyle. Ardından görünüm güneybatı izometrik görünüme döner: çizim yatay uzanır ve flanş, gizli çizgileri kaldırılmış bir 3D katı olarak önünde durur.",
     "caption": "Bu sayfadaki her çizim MellowCAD'de çizildi.",
     "transcriptSummary": "Komut geçmişini göster",
     "transcriptLabel": "Flanşı çizen ve katısını modelleyen komutlar",
@@ -93,11 +93,11 @@
     "title": "Hassas 2D teknik çizim: nesne kenetleme, izleme ve kutupsal açılar.",
     "lead": "Nesne kenetleme, izleme ve kutupsal açılar ellerinizin beklediği gibi davranır; koordinatlar AutoCAD'deki gibi doğrudan imlecin yanında yazılır: göreceli kutupsal için @100<30, mutlak için #120,80.",
     "osnapTitle": "Nesne kenetleme",
-    "osnapBody": "AutoCAD'in işaretleri ve ipuçlarıyla {count, number} nesne kenetleme. Shift+sağ tık, sonraki seçim için birini zorunlu kılar — burada Teğet.",
+    "osnapBody": "AutoCAD'in işaretleri ve ipuçlarıyla {count, number} nesne kenetleme. Shift+sağ tık, sonraki nokta için bunlardan birini tek seferlik uygular — burada Teğet.",
     "otrackTitle": "Nesne kenetleme izleme",
     "otrackBody": "İki noktayı yakalamak için imleci üzerlerinde bekletin, sonra hizalama yollarını kesiştikleri yere kadar izleyin.",
     "polarTitle": "Kutupsal izleme ve Ortho",
-    "polarBody": "Kutupsal izleme çizilen çizgiyi açı artımınızda tutar, uzaklığı ve açıyı gösterir. Ortho onu yatay ya da dikeye kilitler.",
+    "polarBody": "Kutupsal izleme çizilen çizgiyi açı artımınızın katlarında tutar, uzaklığı ve açıyı gösterir. Ortho onu yatay ya da dikeye kilitler.",
     "selectionTitle": "Pencere ve kesen pencere",
     "selectionBody": "Sağa sürükleyin: pencere, tamamen içine aldığını seçer. Sola sürükleyin: kesen pencere, dokunduğu her şeyi seçer.",
     "windowLabel": "Pencere",
@@ -127,7 +127,7 @@
     "stylesTitle": "Tek katı, üç görsel stil",
     "wireframeAlt": "2D tel çerçeve stilinde L biçimli bir katı: gizli olanlar dahil her kenar çizilmiş.",
     "hiddenAlt": "Aynı katı Gizli stilinde: yalnızca görünen kenarlar.",
-    "conceptualAlt": "Aynı katı Kavramsal stilde: yüzeyleri ışığa dönük yanda sıcak, uzak yanda soğuk tonlarla gölgelenmiş, kenarları üzerlerine çizilmiş.",
+    "conceptualAlt": "Aynı katı Kavramsal stilde: yüzleri ışığa dönük yanda sıcak, uzak yanda soğuk tonlarla gölgelenmiş, kenarları üzerlerine çizilmiş.",
     "todayTitle": "Bugün çalışanlar",
     "notYetTitle": "Henüz yok",
     "notYet": "Farklı kesitler arasında ya da bir yol boyunca loft, helis boyunca süpürme, mesh ve render."
@@ -195,7 +195,7 @@
     "q1": "MellowCAD ücretsiz mi?",
     "a1": "Evet: kullanımı ücretsizdir, hesap ve deneme süresi yoktur. Aktif olarak geliştirilen bağımsız bir projedir.",
     "q2": "MellowCAD açık kaynak mı?",
-    "a2": "Evet. Kodu MIT lisansıyla <github>GitHub</github>'da; motor ise npm'de <npm>{package}</npm> adıyla yayımlanmıştır. Lisans kodu kapsar; MellowCAD adını ve logosunu kapsamaz.",
+    "a2": "Evet. Kod, MIT lisansıyla <github>GitHub</github>'da; motor ise npm'de <npm>{package}</npm> adıyla yayımlanmıştır. Lisans kodu kapsar; MellowCAD adını ve logosunu kapsamaz.",
     "q3": "Bir şey kurmam gerekiyor mu?",
     "a3": "Hayır. Modern bir masaüstü tarayıcıda çalışır: Chrome, Edge, Firefox ya da Safari. mellowcad.com/draw adresini açın ve bir komut yazın.",
     "q4": "Gerçekten AutoCAD gibi mi çalışıyor?",
@@ -211,7 +211,7 @@
     "q9": "Hangi komutlar destekleniyor?",
     "a9": "LINE, PLINE, CIRCLE, ARC, ELLIPSE, HATCH, OFFSET, TRIM, FILLET, ARRAY, ölçüler, bloklar ve katmanlar dahil {commands, number} komut. <reference>Komut listesi</reference> her birini kısayolları ve ilk istemiyle verir.",
     "q10": "3D çizim yapılabiliyor mu?",
-    "a10": "Kısmen. 3D katılar oluşturur: temel katılar, extrude ve döndürme, çizgi, yay, polyline, spline ve elips boyunca süpürme, çember, elips ve çokgenlerden geçen loft, birleşim, çıkarma ve kesişim, dilimler ve kesitler, fillet ve pah kırılmış kenarlar, düzenlenmiş yüzeyler. Kütle özelliklerini ölçer; katıları yörüngede, ViewCube'den ve gölgeli görsel stillerde gösterir. Farklı kesitler arasında loft, mesh ve render henüz yok.",
+    "a10": "Kısmen. 3D katılar oluşturur: temel katılar, extrude ve döndürme, çizgi, yay, polyline, spline ve elips boyunca süpürme, çember, elips ve çokgenlerden geçen loft, birleşim, çıkarma ve kesişim, dilimler ve kesitler, fillet uygulanmış ve pah kırılmış kenarlar, düzenlenmiş yüzler. Kütle özelliklerini ölçer; katıları yörüngede, ViewCube'den ve gölgeli görsel stillerde gösterir. Farklı kesitler arasında loft, mesh ve render henüz yok.",
     "q11": "AutoCAD dersime çalışmak için kullanabilir miyim?",
     "a11": "Evet, komutlar için: adları ve kısayolları, istemlerinin sırası ve seçenekleri İngilizce, İspanyolca, Brezilya Portekizcesi, Fransızca, İtalyanca, Almanca veya Rusça olarak AutoCAD'i izler; <exercises>alıştırmalar</exercises> da üzerinde çalışacağınız, her biri adım adım çözülmüş çizimler sunar. Henüz DWG dosyası açıp kaydedemez; DWG ya da PDF olarak teslim edeceğiniz işler için yine başka bir program gerekir."
   },
@@ -281,10 +281,10 @@
     "navLabel": "Belgeler",
     "breadcrumb": "Sayfa yolu",
     "metaTitle": "Belgeler",
-    "metaDescription": "MellowCAD ile nasıl çizilir ve onunla nasıl geliştirilir: tüm komutlar ve kısayol tuşları, AutoCAD'den farkları, motor, React bağlamaları ve editör.",
+    "metaDescription": "MellowCAD ile nasıl çizim yapılır ve onunla nasıl uygulama geliştirilir: tüm komutlar ve kısayol tuşları, AutoCAD'den farkları, motor, React bağlamaları ve editör.",
     "label": "Belgeler",
     "title": "Belgeler",
-    "lead": "MellowCAD ile nasıl çizilir, paketleriyle nasıl geliştirilir.",
+    "lead": "MellowCAD ile nasıl çizim yapılır, paketleriyle nasıl uygulama geliştirilir.",
     "buildTitle": "MellowCAD ile geliştirin",
     "buildLead": "Motor, React bağlamaları ve editörün tamamı; bunları kendi uygulamasına koyacaklar için. İngilizce.",
     "guide": "Kılavuz",
@@ -316,7 +316,7 @@
         "title": "AutoCAD komutları",
         "metaTitle": "AutoCAD komut listesi, kısayolları ve istemleri",
         "description": "MellowCAD'in çalıştırdığı AutoCAD komutları, şerit paneline göre: her ad ve kısayol, ilk istemi ve ana komutlar için tüm seçenekleriyle bir sayfa.",
-        "lead": "Her komut, komut satırına yazdığınız gibi ve şeritte onu arayacağınız panelin altında. İlk istem motorun kendisinindir: çalıştırdığınızda göreceğiniz aynı sıra ve aynı seçenek harfleri. Kendi sayfası olan bir komut ona bağlanır: seçenekleri, motorun çizdiği bir oturum ve henüz yapmadıkları."
+        "lead": "Her komut, komut satırına yazdığınız gibi ve şeritte onu arayacağınız panelin altında. İlk istem motorun kendisinindir: çalıştırdığınızda göreceğiniz aynı sıra ve aynı seçenek harfleri. Kendi sayfası olan bir komut o sayfaya bağlantı verir: seçenekleri, motorun çizdiği bir oturum ve henüz yapmadıkları."
       },
       "shortcuts": {
         "title": "AutoCAD kısayol tuşları",
@@ -394,7 +394,7 @@
     "keys": {
       "shift": "Shift",
       "ctrl": "Ctrl",
-      "space": "Boşluk",
+      "space": "Space",
       "enter": "Enter",
       "escape": "Esc",
       "tab": "Tab",
@@ -453,7 +453,7 @@
       "local": "Dosya bu tarayıcıda, çizim editöründe açılır: yüklenmez.",
       "replaces": "OPEN'ın yaptığı gibi, çizim editöründeki çiziminizin yerini alır: önce orada Ctrl+S ile kendi çiziminizi saklayın.",
       "opening": "Açılıyor…",
-      "dwg": "DWG dosyaları burada henüz açılmıyor. Dosyayı, onu oluşturan programda DXF olarak kaydedin ve onu açın.",
+      "dwg": "DWG dosyaları burada henüz açılmıyor. Dosyayı, onu oluşturan programda DXF olarak kaydedin ve bu DXF dosyasını açın.",
       "failed": "Bu tarayıcı, sayfanın dosyayı çizim editörüne vermesine izin vermedi: dosyayı orada Ctrl+O ile açın.",
       "editor": "Çizim editörünü aç"
     }

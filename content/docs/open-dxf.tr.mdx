@@ -23,7 +23,7 @@ MellowCAD, DXF dosyalarını tarayıcınızda açar ve çizim editöründe çize
 
 ## Neler açılır [#opens]
 
-- **AutoCAD R12'den 2018'e kadar DXF**, yani AutoCAD'in yazdığı en yeni DXF biçimi; metin (ASCII) ya da ikili (binary), AutoCAD'de ya da başka bir programda oluşturulmuş olabilir. Yazılar karakterlerini korur: 2004'e kadar dosyanın belirttiği kod sayfasında, 2007'den itibaren UTF-8'de.
+- **AutoCAD R12'den 2018'e kadar DXF** (2018, AutoCAD'in yazdığı en yeni DXF biçimidir); metin (ASCII) ya da ikili (binary), AutoCAD'de ya da başka bir programda oluşturulmuş olabilir. Yazılar karakterlerini korur: 2004'e kadar dosyanın belirttiği kod sayfasında, 2007'den itibaren UTF-8'de.
 - **Çizgiler, yaylar, çemberler, elipsler ve polyline'lar**, genişlikleri ve eğri uydurmalı (curve fit) ve spline uydurmalı biçimleriyle; 3D polyline'lar ve spline'lar; çizimin [nokta stiliyle](/docs/commands/ptype) çizilen noktalar; FILLMODE'un söylediği gibi doldurulan 2D solid'ler; 3D yüzler (3D face), çokgen mesh'ler (polygon mesh), maskeler (wipeout), yardımcı çizgiler ve ışınlar.
 - **Tek satırlı ve çok satırlı yazılar**, yazılarıyla kılavuz çizgiler, öznitelikleriyle bloklar; her birinin stilinden geçersiz kıldığı ayarlarla doğrusal, hizalı, açısal, yarıçap ve çap ölçüleri; ve her biri içerdiği desen çizgileriyle, AutoCAD'in çizdiği gibi taramalar: kullanıcı tanımlı bir desen ya da başka bir programın deseni de.
 - **Her nesnenin katmanı**, dizin numarasıyla ya da gerçek renk (true color) olarak rengi, çizgi tipi ve ölçeği, çizgi kalınlığı, kalınlığı ve yükseltisi (elevation); açık, kapalı ya da kilitli katmanlar; dondurulmuş bir katman kapalı olarak açılır.
@@ -51,7 +51,7 @@ Bazı şeyler açılır ama tam eskisi gibi değil:
 - Bir dış referans (xref) yerini ve yolunu korur ve AutoCAD'in, çizimini bulamadığı bir dış referansı çizdiği gibi çizilir: ekleme noktasında `Xref` ve yol. Bir web sayfası yalnızca kendisine verilen dosyayı okur, yanındaki çizimleri asla okumaz; yeniden DXF olarak kaydedildiğinde referans korunur.
 - Bir görüntü (image) yerini, boyutunu ve dosyasının yolunu korur ve AutoCAD'in, dosyasını bulamadığı bir görüntüyü çizdiği gibi çizilir: IMAGEFRAME'in gösterdiği gibi çerçevesi ve onu boydan boya kesen yol. Yeniden DXF olarak kaydedildiğinde görüntü korunur.
 - Bir tablo satırlarını, sütunlarını, hücrelerini ve stilini korur ve bunlardan AutoCAD'in çizdiği gibi çizilir: her hücrenin yazısı kendi hizalamasıyla, bir hücredeki blok hücreye sığdırılarak. Yeniden DXF olarak kaydedildiğinde tablo korunur.
-- Bir çoklu kılavuz, kılavuz çizgilerini, yazısını ya da bloğunu ve stilini korur ve bunlardan AutoCAD'in çizdiği gibi çizilir: her kılavuz çizgi oku ve yatay bağlantısıyla (landing). Yeniden DXF olarak kaydedildiğinde çoklu kılavuz korunur.
+- Bir çoklu kılavuz, kılavuz çizgilerini, yazısını ya da bloğunu ve stilini korur ve bunlardan AutoCAD'in çizdiği gibi çizilir: her kılavuz çizgi, kendi oku ve yatay bağlantısıyla (landing). Yeniden DXF olarak kaydedildiğinde çoklu kılavuz korunur.
 
 ## Çizim editöründe açın [#editor]
 

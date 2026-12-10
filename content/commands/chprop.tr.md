@@ -6,7 +6,7 @@ figure: "Bir plakanın deliğinden geçen bir çizgide CHPROP: renk 1 ve çizgi 
 sourceHash: "1cba888e4b31"
 ---
 
-CHPROP, seçtiğiniz nesnelerin özelliklerini komut satırında değiştirir: Özellikler paletinin General satırları, istemler halinde sorulur. Nesneleri seçin ya da komuttan önce seçin, ardından değiştirilecek bir özellik seçin; her birinden sonra yeniden sorar, ta ki Enter komutu bitirene kadar. Her özelliğin istemi, kümenin değerini varsayılan olarak önerir; nesneler farklıysa <Message id="varies" /> görünür ve orada Enter her nesneye kendi değerini bırakır. Ayarladıklarınız komut biterken uygulanır, bu yüzden Esc her nesneyi olduğu gibi bırakır. Kilitli bir katmandaki nesneler sayılır ve dışarıda bırakılır, her biri için <Message id="objectOnLockedLayer" /> yazılır. Bütün çalışma, <Command id="U" /> komutunun geri aldığı tek bir adımdır.
+CHPROP, seçtiğiniz nesnelerin özelliklerini komut satırında değiştirir: Özellikler paletinin General satırları, istemler hâlinde sorulur. Nesneleri seçin ya da komuttan önce seçin, ardından değiştirilecek bir özellik seçin; her birinden sonra yeniden sorar, ta ki Enter komutu bitirene kadar. Her özelliğin istemi, kümenin değerini varsayılan olarak önerir; nesneler farklıysa <Message id="varies" /> görünür ve orada Enter her nesneye kendi değerini bırakır. Ayarladıklarınız komut biterken uygulanır, bu yüzden Esc her nesneyi olduğu gibi bırakır. Kilitli bir katmandaki nesneler sayılır ve dışarıda bırakılır, her biri için <Message id="objectOnLockedLayer" /> yazılır. Bütün çalışma, <Command id="U" /> komutunun geri aldığı tek bir adımdır.
 
 ## Options
 

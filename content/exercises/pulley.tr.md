@@ -17,7 +17,7 @@ Bu kasnağı, yarım kesitini ekseni etrafında döndürerek milimetre olarak mo
 
 ### Görünümü çevirin [#view]
 
-<Command id="-VIEW" /> ve <Keyword command="VIEW" id="SEiso" /> modele güneydoğudan ve yukarıdan bakar; <Command id="VSCURRENT" /> ve <Keyword command="VSCURRENT" id="Conceptual" /> yüzeyleri gölgelendirir, bu da tornalanmış bir parçayı en iyi gösterir.
+<Command id="-VIEW" /> ve <Keyword command="VIEW" id="SEiso" /> modele güneydoğudan ve yukarıdan bakar; <Command id="VSCURRENT" /> ve <Keyword command="VSCURRENT" id="Conceptual" /> yüzleri gölgelendirir, bu da tornalanmış bir parçayı en iyi gösterir.
 
 ### Döndürün [#revolve]
 

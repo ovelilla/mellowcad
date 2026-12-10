@@ -14,7 +14,7 @@ PLAN, bir UCS'nin XY düzlemine, X ekseni sağı gösterecek şekilde tam yukar�
 
 ### Current ucs
 
-Geçerli UCS'nin planı; varsayılan budur. <Command id="UCS" /> ile UCS Z etrafında 30 derece döndürüldükten sonra çizim, UCS'nin X ekseni sağı gösterecek şekilde saat yönünde 30 derece dönmüş görünür; eğimli bir yüzeye yerleştirilmiş bir UCS'den sonra ise o yüzeye tam karşıdan bakar.
+Geçerli UCS'nin planı; varsayılan budur. <Command id="UCS" /> ile UCS Z etrafında 30 derece döndürüldükten sonra çizim, UCS'nin X ekseni sağı gösterecek şekilde saat yönünde 30 derece dönmüş görünür; eğimli bir yüze yerleştirilmiş bir UCS'den sonra ise o yüze tam karşıdan bakar.
 
 ### Ucs
 

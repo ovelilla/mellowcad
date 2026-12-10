@@ -46,7 +46,7 @@ Project: AutoCAD'in izdüşüm seçeneği (None, Ucs, View) sunulmaz; her şey U
 
 ### AutoCAD'de EXTEND neden çalışmıyor, neden kenar yok diyor?
 
-Çünkü o ucun izleyeceği yolun üzerinde hiçbir şey yoktur. Bir çizgi, diğer ucu bir kenara ulaşacaksa <Message id="noEdgeInThatDirection" /> der, aksi halde çizgi ya da yay <Message id="pathDoesNotIntersectBoundingEdge" /> der; polyline ya da spline ise <Message id="objectDoesNotIntersectEdge" /> der. Diğer uca daha yakın seçin ya da Standard modunda <Keyword id="Edge" /> ve <Keyword id="Extend" /> seçeneklerini seçerek yoluna yetişmeyen bir sınırın uzatılmış gibi sayılmasını sağlayın. Çember, kapalı polyline, tam elips, yazı ya da tarama hiç uzatılamaz: <Message id="cannotExtendObject" />
+Çünkü o ucun izleyeceği yolun üzerinde hiçbir şey yoktur. Bir çizgi, diğer ucu bir kenara ulaşacaksa <Message id="noEdgeInThatDirection" /> der, aksi hâlde çizgi ya da yay <Message id="pathDoesNotIntersectBoundingEdge" /> der; polyline ya da spline ise <Message id="objectDoesNotIntersectEdge" /> der. Diğer uca daha yakın seçin ya da Standard modunda <Keyword id="Edge" /> ve <Keyword id="Extend" /> seçeneklerini seçerek yoluna yetişmeyen bir sınırın uzatılmış gibi sayılmasını sağlayın. Çember, kapalı polyline, tam elips, yazı ya da tarama hiç uzatılamaz: <Message id="cannotExtendObject" />
 
 ### Birden fazla çizgi aynı anda nasıl uzatılır?
 

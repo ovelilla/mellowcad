@@ -4,7 +4,7 @@ metaTitle: "AutoCAD COPY komutu (CO): kopyalama"
 description: "AutoCAD COPY (CO, CP) komutu: bir temel nokta, sonra yerleştirdiğiniz kadar kopya, Undo ve Exit ya da yer değiştirmeyle tek kopya. Ücretsiz deneyin."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"AutoCAD'de COPY kısayolu nedir?","answer":"CO ya da CP, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _COPY de."},{"question":"Aynı anda birden fazla kopya nasıl yapılır?","answer":"Yerleştirmeyi sürdürün: verdiğiniz her nokta, Enter tuşuna kadar, aynı temel noktadan bir kopya daha demektir. Satırlar, sütunlar halinde ya da bir merkez çevresinde kopyalar için ARRAY onları tek seferde yapar."},{"question":"Bir nesne belirli bir mesafeye nasıl kopyalanır?","answer":"Temel noktayı verin, ardından ikinci noktayı mesafe olarak yazın: dinamik giriş ilkinden sonraki noktayı ona göre okuduğundan 30,0 nesneyi X boyunca 30 öteye kopyalar. Ya da Ortho veya kutupsal izlemeyle imleci gidilecek yöne doğrultun ve yalnızca mesafeyi yazın."},{"question":"COPY'de neden Array seçeneği yok?","answer":"MellowCAD henüz sunmuyor. Eşit aralıklı bir kopya sırası için tek satırlı ARRAYRECT aynısını yapar ve onları düzenleyebileceğiniz tek bir çoğaltma olarak tutar."}]
+faq: [{"question":"AutoCAD'de COPY kısayolu nedir?","answer":"CO ya da CP, ardından Enter veya Space. Tam adı da çalışır, AutoCAD'in her dilinde _COPY de."},{"question":"Aynı anda birden fazla kopya nasıl yapılır?","answer":"Yerleştirmeyi sürdürün: verdiğiniz her nokta, Enter tuşuna kadar, aynı temel noktadan bir kopya daha demektir. Satırlar, sütunlar hâlinde ya da bir merkez çevresinde kopyalar için ARRAY onları tek seferde yapar."},{"question":"Bir nesne belirli bir mesafeye nasıl kopyalanır?","answer":"Temel noktayı verin, ardından ikinci noktayı mesafe olarak yazın: dinamik giriş ilkinden sonraki noktayı ona göre okuduğundan 30,0 nesneyi X boyunca 30 öteye kopyalar. Ya da Ortho veya kutupsal izlemeyle imleci gidilecek yöne doğrultun ve yalnızca mesafeyi yazın."},{"question":"COPY'de neden Array seçeneği yok?","answer":"MellowCAD henüz sunmuyor. Eşit aralıklı bir kopya sırası için tek satırlı ARRAYRECT aynısını yapar ve onları düzenleyebileceğiniz tek bir çoğaltma olarak tutar."}]
 ---
 
 COPY (kopyala), seçtiğiniz nesnelerin kopyalarını yerleştirir: nesneleri seçin, bir temel nokta verin, ardından her kopya için ikinci bir nokta. Kopyalama modu varsayılan olarak Multiple olan AutoCAD'de olduğu gibi, siz Enter tuşuna basana ya da Exit seçeneğini seçene kadar bir kopya daha sormayı sürdürür; her kopya aynı temel noktadan ölçülür. Kopyalar nesnelerin katmanını, rengini ve diğer bütün özelliklerini korur. Komuttan önce seçilen nesneler kopyalanacak olanlardır; bir kopyayı yerleştirirken küme imleci izler.
@@ -48,7 +48,7 @@ COPYMODE'un Single seçeneği (bir kez kopyala ve bitir) sunulmaz: COPY her zama
 
 ### Aynı anda birden fazla kopya nasıl yapılır?
 
-Yerleştirmeyi sürdürün: verdiğiniz her nokta, Enter tuşuna kadar, aynı temel noktadan bir kopya daha demektir. Satırlar, sütunlar halinde ya da bir merkez çevresinde kopyalar için [`ARRAY`](/docs/commands/array) onları tek seferde yapar.
+Yerleştirmeyi sürdürün: verdiğiniz her nokta, Enter tuşuna kadar, aynı temel noktadan bir kopya daha demektir. Satırlar, sütunlar hâlinde ya da bir merkez çevresinde kopyalar için [`ARRAY`](/docs/commands/array) onları tek seferde yapar.
 
 ### Bir nesne belirli bir mesafeye nasıl kopyalanır?
 

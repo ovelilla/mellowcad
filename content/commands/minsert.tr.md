@@ -2,11 +2,11 @@
 title: "AutoCAD MINSERT komutu"
 metaTitle: "AutoCAD MINSERT komutu: blok dizisi"
 description: "AutoCAD MINSERT bir bloğu tek nesne olarak satır ve sütunlara nasıl yerleştirir, ne sorar ve EXPLODE onu neden reddeder. Tarayıcıda ücretsiz deneyin."
-figure: "Blok yapılan bir koltuk, MINSERT ile beşerli üç sıra halinde diziliyor: tek bir nesne."
+figure: "Blok yapılan bir koltuk, MINSERT ile beşerli üç sıra hâlinde diziliyor: tek bir nesne."
 sourceHash: "d43a50bbc8fe"
 ---
 
-MINSERT, çizimde tanımlı bir bloğu satırlar ve sütunlar halinde defalarca, tek bir nesne olarak ekler. <Command id="-INSERT" /> komutunun sorduklarını sorar: bloğun adı (Enter önerileni, yani son eklenen bloğu alır), ekleme noktası, X ve Y ölçek faktörleri ve dönüş açısı; ardından satır sayısını ve sütun sayısını (Enter 1 alır), sonra da satırlar arası ve sütunlar arası uzaklığı. Yalnızca sayıların gerektirdiği uzaklıklar sorulur; bir satır ve bir sütun sıradan bir blok referansıdır. Öznitelikli bir blok değerlerini en sonda, bir kez sorar ve her kopya bunları gösterir.
+MINSERT, çizimde tanımlı bir bloğu satırlar ve sütunlar hâlinde defalarca, tek bir nesne olarak ekler. <Command id="-INSERT" /> komutunun sorduklarını sorar: bloğun adı (Enter önerileni, yani son eklenen bloğu alır), ekleme noktası, X ve Y ölçek faktörleri ve dönüş açısı; ardından satır sayısını ve sütun sayısını (Enter 1 alır), sonra da satırlar arası ve sütunlar arası uzaklığı. Yalnızca sayıların gerektirdiği uzaklıklar sorulur; bir satır ve bir sütun sıradan bir blok referansıdır. Öznitelikli bir blok değerlerini en sonda, bir kez sorar ve her kopya bunları gösterir.
 
 Satırlar bloğun Y ekseni, sütunlar X ekseni boyunca uzanır; ikisi de dönüş açısı kadar döndürülür. Uzaklıklar, ölçek ne olursa olsun çizim birimindedir ve negatif bir uzaklık kopyaları aşağıya ya da sola dizer. Satırlar arası uzaklık isteminde iki nokta, bunun yerine bir birim hücre belirler: genişliği sütunlar arası, yüksekliği satırlar arası uzaklıktır. Sonuç AutoCAD'in MInsert bloğudur: tek parça olarak taşınır, kopyalanır, döndürülür, ölçeklenir ve aynalanır; <Command id="LIST" /> satır ve sütunlarını da yazar; Özellikler paleti bunları, her biri yazılarak değiştirilebilen Sütunlar, Sütun aralığı, Satırlar ve Satır aralığı olarak gösterir. <Command id="EXPLODE" />, AutoCAD'deki gibi onu minsert edilmiş olarak sayar ve bütün bırakır. Bir DXF onu AutoCAD'in kendi nesnesi olarak açar ve kaydeder.
 

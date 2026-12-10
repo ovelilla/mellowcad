@@ -42,7 +42,7 @@ Enter gibi, çoğaltmayı oluşturur ve komutu bitirir.
 
 ### Yol boyunca çoğaltma neden yolu izlemiyor?
 
-Burada bir çoğaltma, yolu oluşturulduğu andaki haliyle korur: yolu sonradan taşırsanız ya da uzatırsanız çoğaltma olduğu gibi kalır; AutoCAD'in ilişkisel yol çoğaltması ise onu izlerdi. Yolu silmek de çoğaltmayı bırakır. Öğeler yolla birlikte dönmüyorsa <Keyword id="Align items" /> seçin ve <Keyword id="Yes" /> yanıtını verin.
+Burada bir çoğaltma, yolu oluşturulduğu andaki hâliyle korur: yolu sonradan taşırsanız ya da uzatırsanız çoğaltma olduğu gibi kalır; AutoCAD'in ilişkisel yol çoğaltması ise onu izlerdi. Yolu silmek de çoğaltmayı bırakır. Öğeler yolla birlikte dönmüyorsa <Keyword id="Align items" /> seçin ve <Keyword id="Yes" /> yanıtını verin.
 
 ### Yol boyunca çoğaltmanın yönü nasıl değiştirilir?
 

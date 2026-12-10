@@ -6,7 +6,7 @@ type: "practice"
 generated: "lib/docs/generate.test.ts"
 ---
 
-Bu kademeli mili yan görünüşte, milimetre olarak çizin: 150 uzunluğunda; 40, 60 ve 50 uzunluklarda 30, 40 ve 30 çaplar ve iki ucunda 2'ye 2 pah. Eksenin üstündeki yarıyı tek bir polyline olarak çizin, pahını kırın ve aynalayın; ardından mil boyunca enine görünen kenarları, ekseni ve uzunlukları. Çaplar burada verilenlerdir.
+Bu kademeli mili yan görünüşte, milimetre olarak çizin: 150 uzunluğunda; 40, 60 ve 50 uzunluğundaki kademelerde sırasıyla 30, 40 ve 30 çapında ve iki ucunda 2'ye 2 pah. Eksenin üstündeki yarıyı tek bir polyline olarak çizin, pahını kırın ve aynalayın; ardından milin enine görünen kenarlarını, ekseni ve uzunlukları. Çaplar burada verilenlerdir.
 
 - **Alıştırma:** Orta · Makine · 2D
 - **Komutlar:** [`PLINE`](/docs/commands/pline), [`CHAMFER`](/docs/commands/chamfer), [`MIRROR`](/docs/commands/mirror), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMCONTINUE`](/docs/commands/dimcontinue)
@@ -22,7 +22,7 @@ Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemle
 
 ### 1. Üst yarıyı çizin [#half]
 
-“Kalın çizgi” katmanında, `0,0` noktasından tek bir [`PLINE`](/docs/commands/pline): yukarı `0,15`, boyunca `40,0`, yukarı `0,5`, boyunca `60,0`, aşağı `0,-5`, boyunca `50,0` ve aşağı `0,-15`, eksene geri. Enter tuşu onu bitirir.
+“Kalın çizgi” katmanında, `0,0` noktasından tek bir [`PLINE`](/docs/commands/pline): yukarı `0,15`, sağa `40,0`, yukarı `0,5`, sağa `60,0`, aşağı `0,-5`, sağa `50,0` ve aşağı `0,-15`, eksene geri. Enter tuşu onu bitirir.
 
 <Session name="exercises/shaft/half" caption="1. Üst yarıyı çizin" />
 
@@ -40,7 +40,7 @@ Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemle
 
 ### 4. Kenarları çizin [#edges]
 
-[`LINE`](/docs/commands/line) ile mil boyunca enine görünen kenarlar, her biri alttan `0,30` yukarı: pahlarda `2,-15` ve `148,-15` noktalarından, kademe omuzlarında `40,-15` ve `100,-15` noktalarından.
+[`LINE`](/docs/commands/line) ile milin enine görünen kenarları, her biri alttan `0,30` yukarı: pahlarda `2,-15` ve `148,-15` noktalarından, kademe omuzlarında `40,-15` ve `100,-15` noktalarından.
 
 <Session name="exercises/shaft/edges" caption="4. Kenarları çizin" />
 
@@ -52,7 +52,7 @@ Motor her adımı çizer ve geçmişini sizin yazacağınız gibi yazar: istemle
 
 ### 6. Ölçülendirin [#dimensions]
 
-“Ölçüler” katmanında ilk uzunluk, 40, için [`DIMLINEAR`](/docs/commands/dimlinear), alta yerleştirilmiş. [`DIMCONTINUE`](/docs/commands/dimcontinue) onun ikinci ölçü bağlama çizgisinden devam eder: `#100,-20`, ardından `#150,-15`, # ile orijinden yazılarak; bitirmek için iki kez Enter. Son bir [`DIMLINEAR`](/docs/commands/dimlinear) toplam uzunluğu, 150, daha aşağıda verir.
+“Ölçüler” katmanında, ilk uzunluk olan 40 için alta yerleştirilen bir [`DIMLINEAR`](/docs/commands/dimlinear). [`DIMCONTINUE`](/docs/commands/dimcontinue) onun ikinci ölçü bağlama çizgisinden devam eder: `#100,-20`, ardından `#150,-15`, # ile orijinden yazılarak; bitirmek için iki kez Enter. Son bir [`DIMLINEAR`](/docs/commands/dimlinear) toplam uzunluğu, 150, daha aşağıda verir.
 
 <Session name="exercises/shaft/dimensions" caption="6. Ölçülendirin" />
 

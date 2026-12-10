@@ -1,15 +1,15 @@
 ---
 title: "AutoCAD SOLIDEDIT komutu"
 metaTitle: "AutoCAD SOLIDEDIT komutu: katı düzenleme"
-description: "AutoCAD SOLIDEDIT komutu 3D katının yüzeylerini nasıl düzenler: Extrude, Move, Rotate, Offset, Taper, Delete ve Copy. Tarayıcıda ücretsiz deneyin."
+description: "AutoCAD SOLIDEDIT komutu 3D katının yüzlerini nasıl düzenler: Extrude, Move, Rotate, Offset, Taper, Delete ve Copy. Tarayıcıda ücretsiz deneyin."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"AutoCAD'de 3D katı nasıl düzenlenir?","answer":"SOLIDEDIT'i çalıştırın, Face seçeneğini, sonra ne yapılacağını seçin: katıyı yükseltmek için bir yüzeye Extrude ya da Move, bir deliği doldurmak için Delete, bir yanı eğimlendirmek için Taper. Yüzeyleri seçin, Enter tuşuna basın ve seçeneğin istemlerini yanıtlayın. Hızlı bir itme ya da çekme için PRESSPULL da bir yüzeyi sürükler."},{"question":"3D katının bir yüzeyi nasıl extrude edilir?","answer":"SOLIDEDIT, Face, Extrude; yüzeyi seçip Enter tuşuna basın, sonra yüksekliği ve koniklik açısını verin: oturumdaki 15 ve 15 bir kutunun üstünde kesik piramit yükseltir."},{"question":"Katıdaki bir delik nasıl kaldırılır?","answer":"SOLIDEDIT, Face, Delete; deliğin duvarını seçip Enter tuşuna basın: delik dolar. Aynı yolla bir fillet ya da pah da kaldırılır."},{"question":"SOLIDEDIT ile PRESSPULL arasındaki fark nedir?","answer":"PRESSPULL tek bir yüzeyi sürükleyerek ya da bir mesafeyle, kendine dik olarak taşır. SOLIDEDIT bunu ve daha fazlasını yapar: yüzeylere koniklik verir, onları döndürür, öteler, siler ve kopyalar, birkaçını birden."}]
+faq: [{"question":"AutoCAD'de 3D katı nasıl düzenlenir?","answer":"SOLIDEDIT'i çalıştırın, Face seçeneğini, sonra ne yapılacağını seçin: katıyı yükseltmek için bir yüze Extrude ya da Move, bir deliği doldurmak için Delete, bir yanı eğimlendirmek için Taper. Yüzleri seçin, Enter tuşuna basın ve seçeneğin istemlerini yanıtlayın. Hızlı bir itme ya da çekme için PRESSPULL da bir yüzü sürükler."},{"question":"3D katının bir yüzü nasıl extrude edilir?","answer":"SOLIDEDIT, Face, Extrude; yüzü seçip Enter tuşuna basın, sonra yüksekliği ve koniklik açısını verin: oturumdaki 15 ve 15 bir kutunun üstünde kesik piramit yükseltir."},{"question":"Katıdaki bir delik nasıl kaldırılır?","answer":"SOLIDEDIT, Face, Delete; deliğin duvarını seçip Enter tuşuna basın: delik dolar. Aynı yolla bir fillet ya da pah da kaldırılır."},{"question":"SOLIDEDIT ile PRESSPULL arasındaki fark nedir?","answer":"PRESSPULL tek bir yüzü sürükleyerek ya da bir mesafeyle, kendine dik olarak taşır. SOLIDEDIT bunu ve daha fazlasını yapar: yüzlere koniklik verir, onları döndürür, öteler, siler ve kopyalar, birkaçını birden."}]
 ---
 
-SOLIDEDIT bir 3D katıyı yüzeyleri üzerinden düzenler. Önce her düzenlemenin denetlenip denetlenmediğini söyler, sonra neyin düzenleneceğini sorar: `Face`, ardından yüzey seçeneği, ardından yüzeyler, ardından seçeneğin istedikleri. Her düzenleme hemen yapılır ve yüzey seçenekleri yeniden sorulur, böylece tek çalıştırmada birkaç düzenleme yapılabilir; `eXit` ya da Enter önce yüzey seçeneklerinden, sonra komuttan çıkar. Bir yüzeyin komşuları onu izler: bir kutunun üstünü yukarı taşıyın, yan yüzeyleri ona ulaşacak kadar uzar.
+SOLIDEDIT bir 3D katıyı yüzleri üzerinden düzenler. Önce her düzenlemenin denetlenip denetlenmediğini söyler, sonra neyin düzenleneceğini sorar: `Face`, ardından yüz seçeneği, ardından yüzler, ardından seçeneğin istedikleri. Her düzenleme hemen yapılır ve yüz seçenekleri yeniden sorulur, böylece tek çalıştırmada birkaç düzenleme yapılabilir; `eXit` ya da Enter önce yüz seçeneklerinden, sonra komuttan çıkar. Bir yüzün komşuları onu izler: bir kutunun üstünü yukarı taşıyın, yan yüzleri ona ulaşacak kadar uzar.
 
-Katı katmanını ve özelliklerini korur ama onu oluşturan bilgiyi kaybeder: bir kutu artık kutu değildir. Tüm çalıştırma tek bir geri alma adımıdır; içindeki `Undo` düzenlemeleri tek tek geri alır. `Command:` isteminde Enter onu ilk sorudan yeniden çalıştırır. Katı düzenleme panelindeki yüzeyler düğmesi her yüzey seçeneğini doğrudan çalıştırır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+Katı katmanını ve özelliklerini korur ama onu oluşturan bilgiyi kaybeder: bir kutu artık kutu değildir. Tüm çalıştırma tek bir geri alma adımıdır; içindeki `Undo` düzenlemeleri tek tek geri alır. `Command:` isteminde Enter onu ilk sorudan yeniden çalıştırır. Katı düzenleme panelindeki yüzler düğmesi her yüz seçeneğini doğrudan çalıştırır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
 
 - **Komut:** `SOLIDEDIT`
 - **Panel:** [Düzenleme](/docs/commands#modify)
@@ -19,33 +19,33 @@ Katı katmanını ve özelliklerini korur ama onu oluşturan bilgiyi kaybeder: b
 
 Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCAD 2027'nin sırasıyla, aynı seçenek harfleriyle.
 
-<Session name="solidedit" caption="Bir kutunun üst yüzeyi SOLIDEDIT ile 15 derece koniklikle 15 yukarı extrude edildi: kutunun üstünde kesik piramit, güneydoğudan görünüm." />
+<Session name="solidedit" caption="Bir kutunun üst yüzü SOLIDEDIT ile 15 derece koniklikle 15 yukarı extrude edildi: kutunun üstünde kesik piramit, güneydoğudan görünüm." />
 
 ## Seçenekler [#options]
 
 ### `Face` (`F`) [#face]
 
-Yüzey seçenekleri. Her biri Enter'a kadar yüzey ister: bir tıklama ya da yazılan bir nokta, altındaki size en yakın yüzeyi ya da oradaki kenarın iki yüzeyini alır; zaten alınmış bir yüzey, arkasındakini verir. Bir yüzey alındıktan sonra `ALL` katısının bütün yüzeylerini alır; `Remove` bunun yerine yüzeyleri kümeden çıkarır, `Undo` da son seçimi geri alır. Boşluğa yapılan seçim `No solids detected.` der. Yalnızca tek bir katının yüzeyleri.
+Yüz seçenekleri. Her biri Enter'a kadar yüz ister: bir tıklama ya da yazılan bir nokta, altındaki size en yakın yüzü ya da oradaki kenarın iki yüzünü alır; zaten alınmış bir yüz, arkasındakini verir. Bir yüz alındıktan sonra `ALL` katısının bütün yüzlerini alır; `Remove` bunun yerine yüzleri kümeden çıkarır, `Undo` da son seçimi geri alır. Boşluğa yapılan seçim `No solids detected.` der. Yalnızca tek bir katının yüzleri.
 
 ### `Extrude` (`E`) [#extrude]
 
-Bir yükseklik ve bir koniklik açısı sorar: her yüzey bir prizmaya dönüşür; prizma katıya eklenir ya da negatif yükseklikte katıdan çıkarılır, pozitif bir açıyla yükseldikçe daralır. Yükseklikte Enter, temel katıların ya da [`EXTRUDE`](/docs/commands/extrude) komutunun en son kullandığı yüksekliği alır.
+Bir yükseklik ve bir koniklik açısı sorar: her yüz bir prizmaya dönüşür; prizma katıya eklenir ya da negatif yükseklikte katıdan çıkarılır, pozitif bir açıyla yükseldikçe daralır. Yükseklikte Enter, temel katıların ya da [`EXTRUDE`](/docs/commands/extrude) komutunun en son kullandığı yüksekliği alır.
 
 ### `Move` (`M`) [#move]
 
-Bir temel nokta ve ikinci bir nokta sorar: düz bir yüzey, bu ikisinin normali boyunca kat ettiği mesafe kadar taşınır, komşuları da onunla gelir. İkinci noktada Enter, temel noktayı yer değiştirme olarak alır.
+Bir temel nokta ve ikinci bir nokta sorar: düz bir yüz, bu ikisinin normali boyunca kat ettiği mesafe kadar taşınır, komşuları da onunla gelir. İkinci noktada Enter, temel noktayı yer değiştirme olarak alır.
 
 ### `Rotate` (`R`) [#rotate]
 
-Bir eksen sorar: iki noktayla, UCS'nin `Xaxis`, `Yaxis` ya da `Zaxis` ekseni boyunca ya da `View` ile ekrana dik; sonra bir açı: yüzey bu eksen etrafında sağ el kuralına göre döner.
+Bir eksen sorar: iki noktayla, UCS'nin `Xaxis`, `Yaxis` ya da `Zaxis` ekseni boyunca ya da `View` ile ekrana dik; sonra bir açı: yüz bu eksen etrafında sağ el kuralına göre döner.
 
 ### `Offset` (`O`) [#offset]
 
-Bir mesafe sorar: yüzey normali boyunca dışarı, negatif bir mesafeyle içeri taşınır, komşuları da onunla gelir; yuvarlak yüzeyler de kendi eksenleri etrafında. Katıyı saran kutunun en büyük kenarının yarısı kadar içeri yapılan bir öteleme reddedilir ve en fazla ne kadar gidilebileceği söylenir.
+Bir mesafe sorar: yüz normali boyunca dışarı, negatif bir mesafeyle içeri taşınır, komşuları da onunla gelir; yuvarlak yüzler de kendi eksenleri etrafında. Katıyı saran kutunun en büyük kenarının yarısı kadar içeri yapılan bir öteleme reddedilir ve en fazla ne kadar gidilebileceği söylenir.
 
 ### `Taper` (`T`) [#taper]
 
-Bir temel nokta, koniklik ekseni üzerinde bir nokta ve bir açı sorar: yüzey, temel noktadan geçen düzlemle buluştuğu yer etrafında eğilir; pozitif açı onu eksen boyunca içeri eğer.
+Bir temel nokta, koniklik ekseni üzerinde bir nokta ve bir açı sorar: yüz, temel noktadan geçen düzlemle buluştuğu yer etrafında eğilir; pozitif açı onu eksen boyunca içeri eğer.
 
 ### `Delete` (`D`) [#delete]
 
@@ -53,19 +53,19 @@ Bir deliğin duvarını kaldırarak deliği kapatır ya da bir fillet'in veya pa
 
 ### `Copy` (`C`) [#copy]
 
-Her düz yüzeyden, olduğu yerde ya da iki noktayla taşınmış olarak, geçerli katmanda ve geçerli özelliklerle bir bölge oluşturur.
+Her düz yüzden, olduğu yerde ya da iki noktayla taşınmış olarak, geçerli katmanda ve geçerli özelliklerle bir bölge oluşturur.
 
 ### `Undo` (`U`) [#undo]
 
-Yüzey seçeneklerinde bu çalıştırmanın son düzenlemesini geri alır; geri alınacak bir şey kalmadığında `Command has been completely undone.`.
+Yüz seçeneklerinde bu çalıştırmanın son düzenlemesini geri alır; geri alınacak bir şey kalmadığında `Command has been completely undone.`.
 
 ### `eXit` (`X`) [#exit]
 
-Yüzey seçeneklerinden ilk soruya döner; o sorudaki ise komuttan çıkar. Enter da aynısını yapar.
+Yüz seçeneklerinden ilk soruya döner; o sorudaki ise komuttan çıkar. Enter da aynısını yapar.
 
 ## Henüz yapmadıkları [#missing]
 
-Sunulan ama reddedilen `Edge` ve `Body`, yüzeylerin `coLor` ve `mAterial` seçenekleri; Extrude'un `Path` seçeneği, Rotate'in nesneyle eksen belirlemesi ve `Reference` açısı da aynı şekilde. Yüzey seçmek için Crossing, Fence ve CPolygon. Eğri bir yüzeyi taşımak, döndürmek, koniklik vermek ya da kopyalamak; başka komşular arasındaki eğri bir yüzeyi ötelemek; delik duvarı ya da şerit olmayan bir yüzeyi silmek; katının biçimini bir yüzeyin başka birini tüketeceği kadar değiştiren bir düzenleme. Koniklikle extrude edilmiş bir yüzeyin yanındaki düzenlemeler. Oluşturulamayacak kadar dışarı bir öteleme: AutoCAD bunu sessizce atlar, MellowCAD ise yapar. Mesafe ya da açı verirken önizleme.
+Sunulan ama reddedilen `Edge` ve `Body`, yüzlerin `coLor` ve `mAterial` seçenekleri; Extrude'un `Path` seçeneği, Rotate'in nesneyle eksen belirlemesi ve `Reference` açısı da aynı şekilde. Yüz seçmek için Crossing, Fence ve CPolygon. Eğri bir yüzü taşımak, döndürmek, koniklik vermek ya da kopyalamak; başka komşular arasındaki eğri bir yüzü ötelemek; delik duvarı ya da şerit olmayan bir yüzü silmek; katının biçimini bir yüzün başka birini tüketeceği kadar değiştiren bir düzenleme. Koniklikle extrude edilmiş bir yüzün yanındaki düzenlemeler. Oluşturulamayacak kadar dışarı bir öteleme: AutoCAD bunu sessizce atlar, MellowCAD ise yapar. Mesafe ya da açı verirken önizleme.
 
 [Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#solidedit--es-editsolido--pt-br-editarsolido--fr-editsolide--it-modifsolidi--de-volkörperbearb--ru-редтел--pl-edbryła--cs-objedit--hu-sztestszerkeszt)
 
@@ -73,11 +73,11 @@ Sunulan ama reddedilen `Edge` ve `Body`, yüzeylerin `coLor` ve `mAterial` seçe
 
 ### AutoCAD'de 3D katı nasıl düzenlenir?
 
-SOLIDEDIT'i çalıştırın, `Face` seçeneğini, sonra ne yapılacağını seçin: katıyı yükseltmek için bir yüzeye `Extrude` ya da `Move`, bir deliği doldurmak için `Delete`, bir yanı eğimlendirmek için `Taper`. Yüzeyleri seçin, Enter tuşuna basın ve seçeneğin istemlerini yanıtlayın. Hızlı bir itme ya da çekme için [`PRESSPULL`](/docs/commands/presspull) da bir yüzeyi sürükler.
+SOLIDEDIT'i çalıştırın, `Face` seçeneğini, sonra ne yapılacağını seçin: katıyı yükseltmek için bir yüze `Extrude` ya da `Move`, bir deliği doldurmak için `Delete`, bir yanı eğimlendirmek için `Taper`. Yüzleri seçin, Enter tuşuna basın ve seçeneğin istemlerini yanıtlayın. Hızlı bir itme ya da çekme için [`PRESSPULL`](/docs/commands/presspull) da bir yüzü sürükler.
 
-### 3D katının bir yüzeyi nasıl extrude edilir?
+### 3D katının bir yüzü nasıl extrude edilir?
 
-SOLIDEDIT, `Face`, `Extrude`; yüzeyi seçip Enter tuşuna basın, sonra yüksekliği ve koniklik açısını verin: oturumdaki `15` ve `15` bir kutunun üstünde kesik piramit yükseltir.
+SOLIDEDIT, `Face`, `Extrude`; yüzü seçip Enter tuşuna basın, sonra yüksekliği ve koniklik açısını verin: oturumdaki `15` ve `15` bir kutunun üstünde kesik piramit yükseltir.
 
 ### Katıdaki bir delik nasıl kaldırılır?
 
@@ -85,7 +85,7 @@ SOLIDEDIT, `Face`, `Delete`; deliğin duvarını seçip Enter tuşuna basın: de
 
 ### SOLIDEDIT ile PRESSPULL arasındaki fark nedir?
 
-[`PRESSPULL`](/docs/commands/presspull) tek bir yüzeyi sürükleyerek ya da bir mesafeyle, kendine dik olarak taşır. SOLIDEDIT bunu ve daha fazlasını yapar: yüzeylere koniklik verir, onları döndürür, öteler, siler ve kopyalar, birkaçını birden.
+[`PRESSPULL`](/docs/commands/presspull) tek bir yüzü sürükleyerek ya da bir mesafeyle, kendine dik olarak taşır. SOLIDEDIT bunu ve daha fazlasını yapar: yüzlere koniklik verir, onları döndürür, öteler, siler ve kopyalar, birkaçını birden.
 
 ## İlgili komutlar [#related]
 

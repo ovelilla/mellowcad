@@ -25,7 +25,7 @@ Milimetre olarak 10 kalınlığında bir bağlantı plakası modelleyin: köşel
 
 ### Görünümü çevirin [#view]
 
-<Command id="-VIEW" /> ve <Keyword command="VIEW" id="SEiso" /> modele güneydoğudan ve yukarıdan bakar; <Command id="VSCURRENT" /> ve <Keyword command="VSCURRENT" id="Hidden" />, yüzeylerin arkasında kalanı gizler. ViewCube da görünümü tek tıklamayla çevirir.
+<Command id="-VIEW" /> ve <Keyword command="VIEW" id="SEiso" /> modele güneydoğudan ve yukarıdan bakar; <Command id="VSCURRENT" /> ve <Keyword command="VSCURRENT" id="Hidden" />, yüzlerin arkasında kalanı gizler. ViewCube da görünümü tek tıklamayla çevirir.
 
 ### Yükseltin [#extrude]
 

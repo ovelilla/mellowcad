@@ -25,10 +25,10 @@ how it is written, and how far it has been reviewed. A `live` language without o
 | `zh-TW.md` | Traditional Chinese  | `global`         | `live` |
 | `vi.md`    | Vietnamese           | `global`         | `live` |
 | `id.md`    | Indonesian           | `global`         | `live` |
+| `tr.md`    | Turkish              | `global`         | `live` |
 
 **Next** (`docs/next-seo.md`, L8 and its §8): the language proposed there, through skill
-`add-language`; a language Autodesk does not ship (Turkish, Persian…) when the analytics ask for
-it.
+`add-language`; a language Autodesk does not ship (Persian, Thai…) when the analytics ask for it.
 
 A file covers both of its languages (`COMMAND_LANGUAGE`): the **interface language** — palettes,
 menus, tooltips, the landing — and, for a `localized` one, the **command language** copied from

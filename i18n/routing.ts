@@ -125,7 +125,7 @@ export const LOCALE_STATUS: Readonly<Record<AppLocale, "live" | "draft">> = {
   "zh-TW": "live",
   vi: "live",
   id: "live",
-  tr: "draft",
+  tr: "live",
 }
 
 export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(

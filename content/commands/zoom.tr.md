@@ -24,7 +24,7 @@ Bir önceki görünüme döner, 20 görünüme kadar geriye. Hiç kalmadığınd
 
 ### Scale
 
-Bir faktör: `2X` geçerli görünümün iki katı yakına, `0.5X` yarısı kadar yakına yakınlaştırır; X'siz `2` ise ZOOM All görünümünün iki katı ölçek verir. Kâğıt alanı faktörü olan `nXP`, `nX` olarak okunur: burada yalnızca model alanı vardır. İlk istemde yazılan bir faktör, seçeneği seçmeden aynısını yapar.
+Bir faktör: `2X` geçerli görünümü iki kat büyütür, `0.5X` yarıya küçültür; X'siz `2` ise ZOOM All görünümünün iki katı ölçek verir. Kâğıt alanı faktörü olan `nXP`, `nX` olarak okunur: burada yalnızca model alanı vardır. İlk istemde yazılan bir faktör, seçeneği seçmeden aynısını yapar.
 
 ### Window
 
