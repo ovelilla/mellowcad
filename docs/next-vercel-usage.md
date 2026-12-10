@@ -60,6 +60,7 @@ Traffic. La CLI no sirve: en Hobby sus métricas solo cubren 30 minutos.
 | 2/12 00:10 | el proyecto, 826K | — | el proyecto, 6,32 GB | ventana hasta el 1/12 a las 16:00, antes del push del 1/12 a las 23:37; Observability, 12 h: **0 lecturas de ISR**; CDN Requests 297K en 30 días |
 | 3/12 08:45 | el proyecto, 816K | — | el proyecto, 6,24 GB | ventana del 3/11 al 3/12 a las 00:00, tras el push del 1/12 a las 23:37; Observability: **0 lecturas de ISR**, sin datos; CDN Requests 321K en 30 días |
 | 4/12 22:50 | el proyecto, 780K | — | el proyecto, 5,96 GB | ventana del 4/11 al 4/12 a las 14:00, tras el push del 3/12 a las 08:46; Observability, 12 h: **0 lecturas de ISR**, sin datos; CDN Requests 341K en 30 días |
+| 10/12 23:03 | el proyecto, 647K | — | el proyecto, 4,95 GB | ventana del 10/11 al 10/12 a las 15:00, sin push desde el del 5/12 a las 01:12 y justo antes del del 10/12 a las 23:04; Observability, 12 h: **0 lecturas de ISR**, sin datos; CDN Requests 375K en 30 días |
 
 El 19/11 el panel de uso aún cerraba su ventana el 18/11 a las 16:00, así que el ritmo de después
 se leyó en Observability (últimas 12 h, todas ya con Cloudflare): **28K unidades de lectura de ISR
@@ -175,7 +176,16 @@ de Cloudflare, en verde a las 23:17, y producción sirve `fe6bf116`. El CI fall�
 un resultado: tres pruebas de `cad/geometry/pathSweeps.test.ts` pasadas de sus 90 s (137 s la que
 barría cuatro casos en una) y una de `cad/geometry/railSweeps.test.ts` al borde de sus 30 s, con
 la suite que creció con la 7d-11; repartidas por caso y con su tiempo en `9c198d0e`, pendiente de
-push con la revisión de dependencias del 4/12.
+push con la revisión de dependencias del 4/12. Ese push, de `fe6bf116` a `03d20955`, salió el 5/12 a
+las 01:12, con el CI, el despliegue y la purga en verde. El push del 10/12 a las 23:04, de
+`03d20955` a `188dbbfc`, con la palabra del dueño y tras la lectura del 10/12 (§3), llevó las
+entregas 7d-11 a 7d-13 de `docs/next-solids.md` y el turco y el tailandés, `live` en `/tr` y
+`/th`; el CI, en verde a las 23:27, y el despliegue y la purga de Cloudflare, a las 23:38: en
+producción `/tr`, `/th`, sus `/draw` y sus páginas de comandos responden 200, y el sitemap pasa de
+2.208 a 2.466 URL. **El build de Vercel tardó 33 min 35 s** (5.245 páginas, generadas con un solo
+worker), el doble que los tres anteriores (13 a 17 min): su límite es de 45 minutos, y pasarlo deja
+el despliegue sin hacer. Sin mirar aún qué lo dobló (dos idiomas son un 12 % más de páginas): antes
+del idioma siguiente.
 
 ## 5. La caché de Cloudflare delante de Vercel
 

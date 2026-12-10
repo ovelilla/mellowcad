@@ -546,6 +546,11 @@ el dueño dio a las sesiones el 6/11).
    DIMLINEAR en coreano, ROTATE en portugués, ARC e INSERT en español y cinco ejercicios en español:
    bearing-block, flange, gasket, isometric-block y l-bracket) hasta la cuota, en la undécima
    (`/es/docs/exercises/link`): 1.900 en la cola, rehecha del sitemap.
+   **10/12, 22:04 UTC (sesión del push del 10/12):** la tanda del día, 11 pedidas (siete ejercicios
+   en español: link, mounting-plate, plot-of-land, pulley, round-table, shaft y stairs; CIRCLE en
+   italiano, SCALE en polaco y chino simplificado, HATCH en polaco) hasta la cuota, en la duodécima
+   (`/zh-cn/docs/commands/hatch`): 1.889 en la cola, rehecha del sitemap de antes del push, aún sin
+   el turco ni el tailandés.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
