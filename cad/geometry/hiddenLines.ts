@@ -265,6 +265,92 @@ function signRoots(
   return out
 }
 
+/**
+ * {@link signRoots} of a level `f` that changes by at most `slope` a unit of
+ * `x` (a torus' level, which changes no faster than the point moves,
+ * whatever its radii): between two samples of one sign a dip through the
+ * surface can lie only where `|f(a)| + |f(b)| < slope (b − a)`, and in such
+ * a gap the level's least value is sought ({@link DIP_STEPS} golden-section
+ * steps); deeper than the tolerance, its two roots either side of it. A dip
+ * shallower than that grazes. Two dips in one gap (a ray across an apple's
+ * axis by its pole, where R is a hair) give the outer two roots: such dips
+ * lie under R²/2r. WHY: a ray through a thin stretch of a torus between two
+ * of its samples crossed nothing: a thin ring (its tube 0.004) in front of a
+ * box let 1.74 of its edges' 4.0 show through it, and a doughnut's far rim,
+ * seen 3.9e-6 rad off its plane, showed through its near rim, the ray
+ * 2.1e-6 inside it over 4e-3 between samples 0.017 apart (a second
+ * reading's finding). WHY not halving the gap until the bound rules it out:
+ * by a tangent ray (each of an outline's own) the level grows as the square
+ * of the distance from the tangent point, and the bound never does, up to
+ * 21,000 levels a ray: a pair of solids drawn in 46 s where 20 ms.
+ */
+function distanceRoots(
+  f: (x: number) => number,
+  a: number,
+  b: number,
+  n: number,
+  slope: number
+): number[] {
+  const out: number[] = []
+  const cross = (lo: number, hi: number, flo: number) => {
+    for (let k = 0; k < 60; k++) {
+      const m = (lo + hi) / 2
+      if (f(m) * flo > 0) lo = m
+      else hi = m
+    }
+    return (lo + hi) / 2
+  }
+  const xs = Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n)
+  const fs = xs.map(f)
+  for (let i = 0; i < n; i++) {
+    const [x0, x1, f0, f1] = [xs[i], xs[i + 1], fs[i], fs[i + 1]]
+    if (f0 === 0) {
+      out.push(x0)
+      continue
+    }
+    if (f1 === 0) continue
+    if (f0 * f1 < 0) {
+      out.push(cross(x0, x1, f0))
+      continue
+    }
+    if (Math.abs(f0) + Math.abs(f1) >= slope * (x1 - x0)) continue
+    // The least of `sign · f` over the gap, by golden section.
+    const sign = Math.sign(f0)
+    const g = (x: number) => sign * f(x)
+    let lo = x0
+    let hi = x1
+    let c = hi - (hi - lo) / GOLDEN
+    let d = lo + (hi - lo) / GOLDEN
+    let gc = g(c)
+    let gd = g(d)
+    for (let k = 0; k < DIP_STEPS; k++) {
+      if (gc < gd) {
+        hi = d
+        d = c
+        gd = gc
+        c = hi - (hi - lo) / GOLDEN
+        gc = g(c)
+      } else {
+        lo = c
+        c = d
+        gc = gd
+        d = lo + (hi - lo) / GOLDEN
+        gd = g(d)
+      }
+    }
+    const [m, gm] = gc < gd ? [c, gc] : [d, gd]
+    if (!(gm < -MODEL_TOLERANCE)) continue
+    out.push(cross(x0, m, f0), cross(m, x1, sign * gm))
+  }
+  if (fs[n] === 0) out.push(xs[n])
+  return out
+}
+
+/** Golden-section steps {@link distanceRoots} seeks a gap's dip in: its width by 0.618⁴⁰, 4e-9 of it. */
+const DIP_STEPS = 40
+
+const GOLDEN = (1 + Math.sqrt(5)) / 2
+
 /** A cosine under this is a surface seen edge-on: a ruling straight down the view. */
 const EDGE_ON = 1e-12
 
@@ -651,11 +737,12 @@ function rayHits(
       const a = Math.max(from, span[0])
       const b = Math.min(to, span[1])
       if (!(b > a)) return []
-      return signRoots(
+      return distanceRoots(
         (t) => surfaceLevel(s, add3(o, scale3(w, t))).value,
         a,
         b,
-        RAY_SAMPLES
+        RAY_SAMPLES,
+        length3(w)
       )
     }
     case "extrusion":

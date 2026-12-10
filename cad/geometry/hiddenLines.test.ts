@@ -11,7 +11,7 @@ import { brepBoolean } from "./solidBooleans"
 import { extrusionBrep, revolutionBrep } from "./sweeps"
 import { pointInSolid } from "./brepQueries"
 import { brepBox } from "./solids"
-import { ViewLine, viewLines } from "./hiddenLines"
+import { ViewLine, pointShown, viewLines } from "./hiddenLines"
 import graze from "./hiddenLines.graze.json"
 
 const X: Vec3 = { x: 1, y: 0, z: 0 }
@@ -405,6 +405,134 @@ describe("hidden lines of any solids", () => {
       { x: 364.211, y: 141.264, z: 83.264 }
     )
     expectNothingInFront([slant, near], X, "slant/box")
+  })
+
+  it("hide a doughnut's far rim seen a hair off its plane, a cylinder down its axis (a counterexample)", () => {
+    // The far rim's ray runs 2.1e-6 under its near rim over 4e-3, between
+    // two of the torus's ray samples 0.017 apart: drawn as if in front.
+    const torus: Brep = {
+      vertices: [],
+      edges: [],
+      faces: [
+        {
+          surface: {
+            kind: "torus",
+            center: { x: 0, y: 0, z: 0.40359027991291513 },
+            axis: { x: 0, y: 1, z: 0 },
+            xAxis: { x: 0, y: 0, z: -1 },
+            majorRadius: 0.40359027991291513,
+            minorRadius: 0.39,
+          },
+          loops: [],
+          domain: {
+            u: [0, 6.283185307179586],
+            v: [1.5707963267948966, 7.853981633974483],
+          },
+        },
+      ],
+    }
+    const bar: Brep = {
+      vertices: [
+        {
+          x: -0.23807708397387478,
+          y: -2.1272983643307497,
+          z: 0.40359027991291513,
+        },
+        {
+          x: -0.23807708397387478,
+          y: 2.1272983643307497,
+          z: 0.40359027991291513,
+        },
+      ],
+      edges: [
+        {
+          start: 0,
+          end: 0,
+          curve: {
+            kind: "circle",
+            center: { x: 0, y: -2.1272983643307497, z: 0.40359027991291513 },
+            normal: { x: 0, y: -1, z: 0 },
+            radius: 0.23807708397387478,
+          },
+        },
+        {
+          start: 1,
+          end: 1,
+          curve: {
+            kind: "circle",
+            center: { x: 0, y: 2.1272983643307497, z: 0.40359027991291513 },
+            normal: { x: 0, y: 1, z: 0 },
+            radius: 0.23807708397387478,
+          },
+        },
+      ],
+      faces: [
+        {
+          surface: {
+            kind: "cylinder",
+            origin: { x: 0, y: -2.1272983643307497, z: 0.40359027991291513 },
+            axis: { x: 0, y: 1, z: 0 },
+            xAxis: { x: -1, y: 0, z: 0 },
+            radius: 0.23807708397387478,
+            ratio: 1,
+          },
+          loops: [[{ edge: 0, reversed: true }], [{ edge: 1, reversed: true }]],
+        },
+        {
+          surface: {
+            kind: "plane",
+            origin: { x: 0, y: -2.1272983643307497, z: 0.40359027991291513 },
+            normal: { x: 0, y: -1, z: 0 },
+          },
+          loops: [[{ edge: 0, reversed: false }]],
+        },
+        {
+          surface: {
+            kind: "plane",
+            origin: { x: 0, y: 2.1272983643307497, z: 0.40359027991291513 },
+            normal: { x: 0, y: 1, z: 0 },
+          },
+          loops: [[{ edge: 1, reversed: false }]],
+        },
+      ],
+    }
+    expectNothingInFront(
+      [torus, bar],
+      {
+        x: 0.9999999999922099,
+        y: 3.947176142286945e-6,
+        z: -1.71350596850146e-293,
+      },
+      "revolve/cylinder"
+    )
+  })
+
+  it("hide what lies behind a thin ring (a second reading's finding)", () => {
+    // A ring whose tube is 0.004 crossed nothing between its ray's samples: of the
+    // points behind its near half, up to 372 of 955 showed through it.
+    const axis = normalize3({ x: 1, y: 0, z: 1 })!
+    const xAxis = { x: 0, y: 1, z: 0 }
+    const yAxis = {
+      x: axis.y * xAxis.z - axis.z * xAxis.y,
+      y: axis.z * xAxis.x - axis.x * xAxis.z,
+      z: axis.x * xAxis.y - axis.y * xAxis.x,
+    }
+    for (const r of [0.004, 0.001]) {
+      const ring = torusBrep({ x: 0, y: 0, z: 0 }, axis, xAxis, 1, r)
+      const back = box(-4, -2, -2, 1, 4, 4)
+      const shown = pointShown([ring, back], X)!
+      for (let k = 0; k < 400; k++) {
+        const t = (2 * Math.PI * k) / 400
+        const core = add3(
+          scale3(xAxis, Math.cos(t)),
+          scale3(yAxis, Math.sin(t))
+        )
+        if (core.x <= 0.05) continue
+        expect(shown({ x: -3, y: core.y, z: core.z }), `r ${r} at ${k}`).toBe(
+          false
+        )
+      }
+    }
   })
 
   it("hide a cylinder's far rim behind a 3° turn on its axis (a shrunk counterexample)", () => {
