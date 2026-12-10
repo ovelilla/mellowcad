@@ -1,0 +1,52 @@
+---
+title: "แบบฝึกหัด AutoCAD 2D: โต๊ะกลมและเก้าอี้"
+metaTitle: "แบบฝึกหัด AutoCAD: โต๊ะกลมกับเก้าอี้ 6 ตัว"
+description: "เขียนแบบโต๊ะกลมกับเก้าอี้ 6 ตัวใน AutoCAD: วาดเก้าอี้ตัวเดียว แล้วใช้อาร์เรย์แบบวงกลมรอบจุดศูนย์กลางโต๊ะ และบอกขนาด ทีละขั้น ฟรี ออนไลน์"
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+วาดโต๊ะกลมขนาด 120 กับเก้าอี้ 6 ตัว หน่วยเซนติเมตร: เก้าอี้แต่ละตัวมีที่นั่ง 44 × 40 มุมมนรัศมี 4 และพนักพิงลึก 8 ขอบหน้าของที่นั่งห่างจากขอบโต๊ะ 8 วาดเก้าอี้ตัวเดียวเหนือโต๊ะ แล้วให้อาร์เรย์แบบวงกลมวางทั้ง 6 ตัว สเกลเส้นบอกขนาดของภาพวาดตั้งไว้สำหรับหน่วยเซนติเมตร
+
+- **แบบฝึกหัด:** ระดับกลาง · สถาปัตยกรรม · 2D
+- **คำสั่ง:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **ในตัวแก้ไข:** [เปิดพร้อมภาพวาด](/th/draw?drawing=round-table) ที่บอกขนาดไว้ข้างพื้นที่ที่คุณวาด
+
+## ภาพวาด [#drawing]
+
+<Session name="exercises/round-table" caption="แปลนโต๊ะกลมขนาด 120 กับเก้าอี้ 6 ตัว บอกขนาดเป็นเซนติเมตร" />
+
+## ทีละขั้นตอน [#steps]
+
+เอนจินวาดแต่ละขั้นตอนและเขียนประวัติตามที่คุณจะพิมพ์: พร้อมท์ตามลำดับของ AutoCAD 2027 ด้วยตัวอักษรตัวเลือกเดียวกัน หลังจุดแรกของคำสั่ง จุดที่พิมพ์จะวัดจากจุดล่าสุด เหมือนที่การป้อนข้อมูลแบบไดนามิกวัด และประวัติจะเขียนด้วย @ ส่วน \# วัดจากจุดกำเนิด
+
+### 1. วาดโต๊ะ [#table]
+
+บนเลเยอร์ “เส้นขอบรูป” คำสั่ง [`CIRCLE`](/docs/commands/circle) (วงกลม) ที่ `0,0` `Diameter` `120`
+
+<Session name="exercises/round-table/table" caption="1. วาดโต๊ะ" />
+
+### 2. วาดเก้าอี้ [#chair]
+
+ที่นั่งเหนือโต๊ะ: คำสั่ง [`RECTANG`](/docs/commands/rectang) (สี่เหลี่ยม) ด้วย `Fillet` `4` จาก `-22,68` ไปอีก `44,40` จากนั้นพนักพิง โดยตั้งรัศมีมุมโค้งกลับเป็น `0` จาก `-22,108` ไปอีก `44,8` คำสั่ง [`RECTANG`](/docs/commands/rectang) จำรัศมีมุมโค้งไว้จนกว่าจะเปลี่ยน
+
+<Session name="exercises/round-table/chair" caption="2. วาดเก้าอี้" />
+
+### 3. อาร์เรย์เก้าอี้ [#array]
+
+คำสั่ง [`ARRAYPOLAR`](/docs/commands/arraypolar) (อาร์เรย์แบบวงกลม): เลือกที่นั่งและพนักพิง กด Enter ระบุจุดศูนย์กลางโต๊ะ `0,0` แล้ว `Items` `6` เก้าอี้แต่ละตัวหมุนตามตำแหน่งที่วาง ทั้ง 6 ตัวจึงหันเข้าหาโต๊ะ
+
+<Session name="exercises/round-table/array" caption="3. อาร์เรย์เก้าอี้" />
+
+### 4. บอกขนาด [#dimensions]
+
+บนเลเยอร์ “เส้นบอกขนาด” คำสั่ง [`DIMDIAMETER`](/docs/commands/dimdiameter) ที่โต๊ะ วางไว้ด้านใน และ [`DIMLINEAR`](/docs/commands/dimlinear) สำหรับความกว้างของเก้าอี้ตัวบน 44 และความลึกรวมพนักพิง 48
+
+<Session name="exercises/round-table/dimensions" caption="4. บอกขนาด" />
+
+## แบบฝึกหัดเพิ่มเติม [#more]
+
+- [แบบฝึกหัด AutoCAD 2D: แปลงที่ดิน](/docs/exercises/plot-of-land): ระดับกลาง · โยธา · 2D
+- [แบบฝึกหัด AutoCAD 2D: เพลาขั้น](/docs/exercises/shaft): ระดับกลาง · เครื่องกล · 2D
+- [แบบฝึกหัด AutoCAD 2D: ชิ้นงานขั้นบันไดแบบไอโซเมตริก](/docs/exercises/isometric-block): ระดับกลาง · เครื่องกล · ไอโซเมตริก
+- [แบบฝึกหัด AutoCAD](/docs/exercises)

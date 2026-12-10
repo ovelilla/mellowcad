@@ -1,0 +1,60 @@
+---
+title: "แบบฝึกหัด AutoCAD 3D: แผ่นยึด"
+metaTitle: "แบบฝึกหัด AutoCAD 3D เบื้องต้น: แผ่นยึด"
+description: "สร้างโมเดลแผ่นยึดใน AutoCAD 3D: รีเจียน การลบออกเพื่อทำรู และ Extrude ครั้งเดียวได้ทรงตัน เฉลยทีละขั้น ฝึก 3D ได้ฟรี ออนไลน์"
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+สร้างโมเดลแผ่นยึดหนา 10 หน่วยมิลลิเมตร: เส้นขอบรูป 100 × 60 มุมมนรัศมี 8 และรู 4 รูขนาด 10 ที่จุดศูนย์กลางห่างจากขอบ 15 เริ่มจากแผ่นแบนราบ เส้นขอบรูปและวงกลมกลายเป็นรีเจียน รูถูกลบออกขณะที่แผ่นยังแบนอยู่ และการ Extrude (อัดรีด) ครั้งเดียวเปลี่ยนแผ่นให้เป็นทรงตันพร้อมรู
+
+- **แบบฝึกหัด:** ระดับเริ่มต้น · เครื่องกล · ทรงตัน 3D
+- **คำสั่ง:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- **ในตัวแก้ไข:** [เปิดพร้อมภาพวาด](/th/draw?drawing=mounting-plate) ที่บอกขนาดไว้ข้างพื้นที่ที่คุณวาด
+
+## ภาพวาด [#drawing]
+
+<Session name="exercises/mounting-plate" caption="เส้นขอบรูปของแผ่นยึด 100 × 60 มีรู 4 รู พร้อมเส้นบอกขนาด" />
+
+<Session name="exercises/mounting-plate/model" caption="แผ่นยึดเป็นทรงตันหนา 10 มองจากทิศตะวันออกเฉียงใต้ โดยซ่อนเส้นที่ถูกบัง" />
+
+## ทีละขั้นตอน [#steps]
+
+เอนจินวาดแต่ละขั้นตอนและเขียนประวัติตามที่คุณจะพิมพ์: พร้อมท์ตามลำดับของ AutoCAD 2027 ด้วยตัวอักษรตัวเลือกเดียวกัน หลังจุดแรกของคำสั่ง จุดที่พิมพ์จะวัดจากจุดล่าสุด เหมือนที่การป้อนข้อมูลแบบไดนามิกวัด และประวัติจะเขียนด้วย @ ส่วน \# วัดจากจุดกำเนิด
+
+### 1. วาดเส้นร่าง [#profile]
+
+บนเลเยอร์ “เส้นขอบรูป” คำสั่ง [`RECTANG`](/docs/commands/rectang) (สี่เหลี่ยม) ด้วย `Fillet` `8` จาก `0,0` ถึง `100,60` แล้ววาดวงกลมที่ `15,15` ด้วย `Diameter` `10` และคำสั่ง [`COPY`](/docs/commands/copy) (คัดลอก) จากจุดศูนย์กลางไปที่ `70,0`, `70,30` และ `0,30`
+
+<Session name="exercises/mounting-plate/profile" caption="1. วาดเส้นร่าง" />
+
+### 2. สร้างรีเจียน [#region]
+
+คำสั่ง [`REGION`](/docs/commands/region) (รีเจียน) เปลี่ยนวัตถุปิดให้เป็นรีเจียน: เลือกเส้นขอบรูปและวงกลมทั้งสี่วง แล้วกด Enter ลูปปิด 5 ลูป ได้ 5 รีเจียน
+
+<Session name="exercises/mounting-plate/region" caption="2. สร้างรีเจียน" />
+
+### 3. ลบรูออก [#subtract]
+
+คำสั่ง [`SUBTRACT`](/docs/commands/subtract) (ลบออก): เลือกรีเจียนของแผ่นแล้วกด Enter จากนั้นเลือกรีเจียนของวงกลมทั้งสี่แล้วกด Enter เหลือรีเจียนเดียวที่มีรู 4 รู
+
+<Session name="exercises/mounting-plate/subtract" caption="3. ลบรูออก" />
+
+### 4. เปลี่ยนมุมมอง [#view]
+
+คำสั่ง `-VIEW` และ `SEIso` มองจากทิศตะวันออกเฉียงใต้และจากด้านบน คำสั่ง [`VSCURRENT`](/docs/commands/vscurrent) และ `Hidden` ซ่อนส่วนที่ถูกหน้าอื่นบัง ViewCube ก็เปลี่ยนมุมมองได้ด้วยการคลิกเช่นกัน
+
+<Session name="exercises/mounting-plate/view" caption="4. เปลี่ยนมุมมอง" />
+
+### 5. Extrude เป็นทรงตัน [#extrude]
+
+คำสั่ง [`EXTRUDE`](/docs/commands/extrude): เลือกรีเจียน กด Enter แล้วพิมพ์ความสูง `10` แผ่นกลายเป็นทรงตันพร้อมรูทั้งหมด คำสั่ง [`ZOOM`](/docs/commands/zoom) `Extents` จัดภาพให้พอดีกรอบ และสเกล 0.8x เว้นที่ว่างไว้รอบ ๆ
+
+<Session name="exercises/mounting-plate/extrude" caption="5. Extrude เป็นทรงตัน" />
+
+## แบบฝึกหัดเพิ่มเติม [#more]
+
+- [แบบฝึกหัด AutoCAD 2D: หน้าแปลน](/docs/exercises/flange): ระดับกลาง · เครื่องกล · 2D
+- [แบบฝึกหัด AutoCAD 2D: โต๊ะกลมและเก้าอี้](/docs/exercises/round-table): ระดับกลาง · สถาปัตยกรรม · 2D
+- [แบบฝึกหัด AutoCAD 2D: แปลงที่ดิน](/docs/exercises/plot-of-land): ระดับกลาง · โยธา · 2D
+- [แบบฝึกหัด AutoCAD](/docs/exercises)

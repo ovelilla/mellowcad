@@ -65,3 +65,14 @@ alone has one: Noto Sans TC (Google Fonts' `ofl/notosanstc/NotoSansTC[wght].ttf`
 Traditional Chinese `Og.tagline`, `Og.drawTitle` and `Hero.tagline`, the weight axis pinned at
 600, as WOFF: 5,176 bytes for 18 characters. Never Simplified Chinese's face: it draws a shared
 character in the mainland's form. `lib/og.test.ts` fails when that copy gains one the cut lacks.
+
+**The Thai cards' face** (`anuphan-thai-card-600.otf`): the pages take Anuphan's `thai` subset from
+`next/font` (docs/i18n/th.md), and the card a face of its own, written by
+`node scripts/fonts/thai-card.ts` from Anuphan's static 600 instance as Google Fonts serves it
+(`fonts.googleapis.com/css2?family=Anuphan:wght@600` names a TTF of 110,260 bytes, SHA-256
+`2146adafac4b70d7386086719f98c415aba6e57f1f252eaf7dc88e42a9235c81`; SIL OFL 1.1, no reserved name,
+`OFL-Anuphan.txt`): the Thai characters of `Og.tagline`, `Og.drawTitle` and `Hero.tagline`, and 30
+forms of its marks that only its GPOS would choose — a tone mark raised over an upper vowel, a mark
+moved off the stem of ป ฝ ฟ ฬ, nikhahit and a tone mark as one before ำ — under code points of the
+Combining Diacritical Marks Extended block (`lib/thai-card-marks.ts`), as Satori positions no
+marks. `lib/og.test.ts` fails when that copy gains a character the face lacks: run the script again.

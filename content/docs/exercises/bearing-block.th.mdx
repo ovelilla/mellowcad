@@ -1,0 +1,66 @@
+---
+title: "แบบฝึกหัด AutoCAD 3D: แท่นรองแบริ่ง"
+metaTitle: "แบบฝึกหัด AutoCAD 3D ขั้นสูง: แท่นรองแบริ่ง"
+description: "สร้างโมเดลแท่นรองแบริ่งใน AutoCAD 3D: Extrude รวม แล้วลบรูเพลาและรูโบลต์สองรูที่เป็นทรงกระบอกออก เฉลยทีละขั้น ฝึกทรงตัน 3D ได้ฟรี ออนไลน์"
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+สร้างโมเดลแท่นรองแบริ่งนี้ หน่วยมิลลิเมตร: ฐาน 100 × 60 มุมมนรัศมี 10 หนา 12 ส่วนนูนทรงกระบอกขนาด 40 สูง 40 ตั้งอยู่ตรงกลาง รูเพลาขนาด 20 ทะลุส่วนนูน และรูโบลต์สองรูขนาด 10 ทะลุฐาน ห่างกัน 76 ฐานและส่วนนูนสร้างด้วยการ Extrude (อัดรีด) จากเส้นขอบรูปแล้วรวมเป็นทรงตันเดียว ส่วนรูเพลาและรูโบลต์เป็นทรงกระบอกที่ลบออกจากทรงตันนั้น
+
+- **แบบฝึกหัด:** ระดับสูง · เครื่องกล · ทรงตัน 3D
+- **คำสั่ง:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **ในตัวแก้ไข:** [เปิดพร้อมภาพวาด](/th/draw?drawing=bearing-block) ที่บอกขนาดไว้ข้างพื้นที่ที่คุณวาด
+
+## ภาพวาด [#drawing]
+
+<Session name="exercises/bearing-block" caption="แปลนแท่นรองแบริ่ง 100 × 60 บอกขนาดส่วนนูน รูเพลา และรูโบลต์" />
+
+<Session name="exercises/bearing-block/model" caption="แท่นรองแบริ่งเป็นทรงตัน มองจากทิศตะวันออกเฉียงใต้ในรูปแบบการแสดงผลเชิงแนวคิด" />
+
+## ทีละขั้นตอน [#steps]
+
+เอนจินวาดแต่ละขั้นตอนและเขียนประวัติตามที่คุณจะพิมพ์: พร้อมท์ตามลำดับของ AutoCAD 2027 ด้วยตัวอักษรตัวเลือกเดียวกัน หลังจุดแรกของคำสั่ง จุดที่พิมพ์จะวัดจากจุดล่าสุด เหมือนที่การป้อนข้อมูลแบบไดนามิกวัด และประวัติจะเขียนด้วย @ ส่วน \# วัดจากจุดกำเนิด
+
+### 1. วาดแปลน [#plan]
+
+บนเลเยอร์ “เส้นขอบรูป” คำสั่ง [`RECTANG`](/docs/commands/rectang) (สี่เหลี่ยม) ด้วย `Fillet` `10` จาก `0,0` ถึง `100,60` และวงกลมที่จุดกึ่งกลาง `50,30` ด้วย `Diameter` `40`
+
+<Session name="exercises/bearing-block/plan" caption="1. วาดแปลน" />
+
+### 2. Extrude ฐานและส่วนนูน [#extrude]
+
+คำสั่ง [`EXTRUDE`](/docs/commands/extrude) เส้นขอบรูปสูง `12` แล้ววงกลมสูง `40`: ได้ทรงตันสองชิ้น
+
+<Session name="exercises/bearing-block/extrude" caption="2. Extrude ฐานและส่วนนูน" />
+
+### 3. รวมเข้าด้วยกัน [#union]
+
+คำสั่ง [`UNION`](/docs/commands/union) (รวม): เลือกทั้งสองชิ้นแล้วกด Enter ทั้งสองกลายเป็นทรงตันเดียว
+
+<Session name="exercises/bearing-block/union" caption="3. รวมเข้าด้วยกัน" />
+
+### 4. วาดทรงกระบอก [#holes]
+
+รูเพลาและรูโบลต์เป็นทรงกระบอกด้วยคำสั่ง [`CYLINDER`](/docs/commands/cylinder) (ทรงกระบอก): รูเพลาที่ `50,30` `Diameter` `20` สูง `40` และรูโบลต์ที่ `12,30` เส้นผ่านศูนย์กลาง `10` สูง `12` จากนั้นคำสั่ง [`COPY`](/docs/commands/copy) (คัดลอก) รูจาก `12,30` ไปอีก `76,0`
+
+<Session name="exercises/bearing-block/holes" caption="4. วาดทรงกระบอก" />
+
+### 5. ลบออก [#subtract]
+
+คำสั่ง [`SUBTRACT`](/docs/commands/subtract) (ลบออก): เลือกแท่นแล้วกด Enter จากนั้นเลือกทรงกระบอกทั้งสามแล้วกด Enter รูเพลาและรูโบลต์ทะลุผ่าน
+
+<Session name="exercises/bearing-block/subtract" caption="5. ลบออก" />
+
+### 6. เปลี่ยนมุมมอง [#view]
+
+คำสั่ง `-VIEW` และ `SEIso` คำสั่ง [`VSCURRENT`](/docs/commands/vscurrent) และ `Conceptual` จากนั้น [`ZOOM`](/docs/commands/zoom) `Extents` และ 0.8x เพื่อจัดภาพให้พอดีกรอบ
+
+<Session name="exercises/bearing-block/view" caption="6. เปลี่ยนมุมมอง" />
+
+## แบบฝึกหัดเพิ่มเติม [#more]
+
+- [แบบฝึกหัด AutoCAD 2D: ปะเก็น](/docs/exercises/gasket): ระดับเริ่มต้น · เครื่องกล · 2D
+- [แบบฝึกหัด AutoCAD 2D: ขายึดรูปตัว L](/docs/exercises/l-bracket): ระดับเริ่มต้น · เครื่องกล · 2D
+- [แบบฝึกหัด AutoCAD 2D: แปลนบันได](/docs/exercises/stairs): ระดับเริ่มต้น · สถาปัตยกรรม · 2D
+- [แบบฝึกหัด AutoCAD](/docs/exercises)

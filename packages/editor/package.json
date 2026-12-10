@@ -107,6 +107,10 @@
       "types": "./dist/locales/tr.d.ts",
       "default": "./dist/locales/tr.js"
     },
+    "./locales/th": {
+      "types": "./dist/locales/th.d.ts",
+      "default": "./dist/locales/th.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },

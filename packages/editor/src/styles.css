@@ -170,8 +170,12 @@
 
 /* Arabic (brief §8.2), unlayered so it outranks the utilities: tracking
    breaks the joins of a cursive script, and the script has no capitals and no
-   italics. What speaks the command language carries its own `lang`. */
-:where([data-mellowcad-editor], [data-mellowcad-editor] *):lang(ar) {
+   italics. What speaks the command language carries its own `lang`. Thai
+   (docs/i18n/th.md) the same: tracking parts its marks from their letters. */
+:where([data-mellowcad-editor], [data-mellowcad-editor] *):is(
+  :lang(ar),
+  :lang(th)
+) {
   letter-spacing: 0;
   text-transform: none;
   font-style: normal;
@@ -199,9 +203,10 @@
 }
 
 /* Readex Pro reaches 14 px above the baseline and 6 below at 12 px (lam-alef,
-   yeh, jeem): a 16 px line would clip it wherever the text truncates. The
-   command language's islands carry their own `lang` and keep 16. */
-[data-mellowcad-editor]:lang(ar),
-[data-mellowcad-editor] :is(.text-ui, .text-title):lang(ar) {
+   yeh, jeem): a 16 px line would clip it wherever the text truncates. Anuphan,
+   Thai's, 13.3 above and 4.5 below, a tone mark stacked over a vowel over ป.
+   The command language's islands carry their own `lang` and keep 16. */
+[data-mellowcad-editor]:is(:lang(ar), :lang(th)),
+[data-mellowcad-editor] :is(.text-ui, .text-title):is(:lang(ar), :lang(th)) {
   line-height: 1.25rem;
 }

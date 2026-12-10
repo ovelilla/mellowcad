@@ -1293,4 +1293,9 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   tailandés. Una cara propia, Anuphan (18,9 KB, la única que cabe en los 275 KiB; Noto Sans Thai,
   26,9 KB, no); el corte de palabras lo hacen los navegadores y, en la tarjeta, `Intl.Segmenter`;
   la tarjeta necesita sus marcas de tono altas aparte, porque Satori no apila marcas.
+  Borrador en `/th` el 10/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
+  los 12 ejercicios, por nueve agentes con un glosario de los cursos tailandeses (el libro de
+  AutoCAD de la Universidad Suranaree) y una pasada de coherencia; la cara Anuphan y la de la
+  tarjeta, con sus marcas colocadas. Falta la fase 6 (medir con el turco ya `live`, el recorte que
+  pida `/fr`, la segunda lectura, `live`).
 - 10 Medición: la primera, un mes después del push de 01–02.

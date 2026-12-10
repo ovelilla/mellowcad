@@ -16,6 +16,7 @@ import zhTW from "@/messages/zh-TW.json"
 import vi from "@/messages/vi.json"
 import id from "@/messages/id.json"
 import tr from "@/messages/tr.json"
+import th from "@/messages/th.json"
 import ptBR from "@/messages/pt-BR.json"
 
 import { DIAGRAMS, type FigureSpec } from "./figures"
@@ -42,6 +43,7 @@ const CATALOGS: Readonly<Record<AppLocale, Catalog>> = {
   vi,
   id,
   tr,
+  th,
 }
 
 /** The diagrams as a language's messages word them, keyed `name.locale`. */

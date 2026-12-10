@@ -20,7 +20,7 @@ function families(font: FontFamily): string[] {
  * Geist Mono) draws the latin runs and the digits, the script's face whatever
  * Inter has no glyph for. Both faces come before either fallback — a
  * fallback is a local Arial, which has Arabic of its own and would take those
- * letters before Readex Pro ever could. The script's fallback, sized to its
+ * letters before Readex Pro (or Anuphan, Thai's) ever could. The script's fallback, sized to its
  * face, goes first, so the text that waits for it does not jump on arrival.
  */
 export function scriptFontStack(
@@ -143,6 +143,7 @@ type LettersFaces = { readonly sans: FontFamily; readonly mono: FontFamily }
 /** The faces of the scripts Inter and Geist Mono lack, or draw too heavily. */
 type ScriptFaces = {
   readonly arabic: FontFamily
+  readonly thai: FontFamily
   readonly "latin-ext": LettersFaces
   readonly vietnamese: LettersFaces
 }

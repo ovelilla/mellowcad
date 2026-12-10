@@ -62,6 +62,10 @@ const ENGINE_LOCALES: Partial<Record<AppLocale, () => Promise<EngineLocale>>> =
     // either (docs/i18n/tr.md).
     tr: () =>
       import("@mellowcad/engine/locales/tr").then((module) => module.tr),
+    // WHY interface only: Arabic's reason, there is no Thai AutoCAD either
+    // (docs/i18n/th.md).
+    th: () =>
+      import("@mellowcad/engine/locales/th").then((module) => module.th),
   }
 
 export async function loadEngineLocale(

@@ -231,11 +231,15 @@ html:not(:lang(pl)) .font-mono:lang(pl) {
    them: a browser would break Hangul between any two syllables (keep-all).
    Chinese, Simplified and Traditional (docs/i18n/zh-CN.md, zh-TW.md), takes
    Japanese's, breaking between any two characters as Chinese does, but no
-   phrase rule: Chrome's `auto-phrase` segments Japanese only. */
+   phrase rule: Chrome's `auto-phrase` segments Japanese only. Thai
+   (docs/i18n/th.md) takes no tracking, which parts a mark from its letter,
+   and a taller line for the marks it stacks above and below; the browser
+   breaks it between words by its own dictionary. */
 :lang(ar),
 :lang(ja),
 :lang(ko),
-:lang(zh) {
+:lang(zh),
+:lang(th) {
   letter-spacing: 0;
   text-transform: none;
   font-style: normal;
@@ -259,8 +263,8 @@ html:lang(ko) {
 
 html:lang(ar) body,
 .text-lead:lang(ar),
-html:is(:lang(ja), :lang(ko), :lang(zh)) body,
-.text-lead:is(:lang(ja), :lang(ko), :lang(zh)) {
+html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
+.text-lead:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) {
   line-height: 1.8;
 }
 
@@ -271,7 +275,8 @@ html:is(:lang(ja), :lang(ko), :lang(zh)) body,
 :is(.text-display, .text-hero, .text-h2, .text-h3):is(
   :lang(ja),
   :lang(ko),
-  :lang(zh)
+  :lang(zh),
+  :lang(th)
 ) {
   line-height: 1.3;
 }

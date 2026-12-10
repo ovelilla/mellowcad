@@ -35,6 +35,7 @@
     "locales/zh-TW.ts",
     "locales/vi.ts",
     "locales/id.ts",
-    "locales/tr.ts"
+    "locales/tr.ts",
+    "locales/th.ts"
   ]
 }

@@ -19,6 +19,7 @@ import {
   MARK_VIEWBOX,
 } from "@/lib/brand"
 import { type AppLocale, DIRECTION, SCRIPT } from "@/i18n/routing"
+import { thaiCardText } from "@/lib/thai-card-marks"
 
 export const OG_SIZE = { width: 1200, height: 630 }
 
@@ -160,6 +161,16 @@ export const CJK_CARD_FONTS = {
 } as const
 
 /**
+ * The Thai cards' face: Anuphan 600 cut to their characters, with the forms
+ * of its marks Satori cannot choose under code points of their own
+ * (`lib/thai-card-marks.ts`, `scripts/fonts/thai-card.ts`).
+ */
+export const THAI_CARD_FONT = {
+  file: "anuphan-thai-card-600.otf",
+  family: "Anuphan Thai Card",
+} as const
+
+/**
  * How wide a word of a right-to-left script is set, shaped: its letters
  * joined, as Satori draws them.
  *
@@ -239,16 +250,19 @@ export async function ogImage({
   // of the same Inter 600 and Geist Mono 400 (assets/fonts/README.md), loaded
   // for that card alone.
   const vietnamese = script === "vietnamese"
-  const sans = cjk
-    ? `${SANS_FAMILY}, ${cjk.family}`
+  const thai = script === "thai"
+  const behind = cjk?.family ?? (thai ? THAI_CARD_FONT.family : undefined)
+  const sans = behind
+    ? `${SANS_FAMILY}, ${behind}`
     : vietnamese
       ? `${SANS_FAMILY}, Inter Vietnamese`
       : SANS_FAMILY
-  const monoFamily = cjk
-    ? `${MONO_FAMILY}, ${cjk.family}`
+  const monoFamily = behind
+    ? `${MONO_FAMILY}, ${behind}`
     : vietnamese
       ? `${MONO_FAMILY}, Geist Mono Vietnamese`
       : MONO_FAMILY
+  const cardText = thai ? thaiCardText : (text: string) => text
   const [
     { src, texts },
     model,
@@ -262,6 +276,7 @@ export async function ogImage({
     kanji,
     interVietnamese,
     monoVietnamese,
+    thaiFace,
   ] = await Promise.all([
     flange(),
     solid(),
@@ -277,9 +292,10 @@ export async function ogImage({
     cjk ? font(cjk.file) : undefined,
     vietnamese ? font("inter-vietnamese-600-normal.woff") : undefined,
     vietnamese ? font("geist-mono-vietnamese-400-normal.woff") : undefined,
+    thai ? font(THAI_CARD_FONT.file) : undefined,
   ])
   const face = arabic && parse(arrayBufferOf(arabic))
-  const sentences = cardSentences(title, locale)
+  const sentences = cardSentences(title, locale).map(cardText)
 
   return new ImageResponse(
     <div
@@ -357,15 +373,17 @@ export async function ogImage({
                 : {
                     fontFamily: monoFamily,
                     fontSize: cjk ? 18 : 20,
-                    // Kana and Hangul take no tracking (docs/i18n/ja.md).
-                    letterSpacing: cjk ? 0 : "0.14em",
+                    // Kana and Hangul take no tracking (docs/i18n/ja.md),
+                    // nor does Thai, whose marks it would part from their
+                    // letters (docs/i18n/th.md).
+                    letterSpacing: cjk || thai ? 0 : "0.14em",
                     textTransform: "uppercase",
                     color: "#94a3b8",
                   }
             }
           >
             <CardLine
-              text={eyebrow}
+              text={cardText(eyebrow)}
               width={face ? shapedWidth(face, 24) : undefined}
             />
           </span>
@@ -387,6 +405,13 @@ export async function ogImage({
               ...(cjk && {
                 fontSize: 60,
                 lineHeight: 1.3,
+                letterSpacing: 0,
+              }),
+              // Thai stacks its marks above and below the line: a tight
+              // line runs one line's tone marks into the last's vowels.
+              ...(thai && {
+                fontSize: 64,
+                lineHeight: 1.35,
                 letterSpacing: 0,
               }),
             }}
@@ -507,6 +532,16 @@ export async function ogImage({
           weight: 400,
           style: "normal",
         },
+        ...(thaiFace
+          ? [
+              {
+                name: THAI_CARD_FONT.family,
+                data: thaiFace,
+                weight: 600 as const,
+                style: "normal" as const,
+              },
+            ]
+          : []),
         ...(interVietnamese && monoVietnamese
           ? [
               {

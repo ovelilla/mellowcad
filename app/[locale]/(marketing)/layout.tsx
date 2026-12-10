@@ -1,4 +1,4 @@
-import { Geist_Mono, Inter, Readex_Pro } from "next/font/google"
+import { Anuphan, Geist_Mono, Inter, Readex_Pro } from "next/font/google"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -42,6 +42,11 @@ const fontMono = Geist_Mono({
 // would fetch it on every page of every language; its `unicode-range` and the
 // one page whose font stack names it keep it to Arabic.
 const fontArabic = Readex_Pro({ subsets: ["arabic"], preload: false })
+
+// Thai only, behind Inter, as Arabic's: Anuphan's thai subset, 18.9 KB for
+// every weight, the one Thai face that keeps /th inside its budget
+// (docs/i18n/th.md, "Script and font").
+const fontThai = Anuphan({ subsets: ["thai"], preload: false })
 
 // Polish's, Czech's, Hungarian's and Turkish's letters alone, cut from Inter's and
 // Geist Mono's Latin Extended files (assets/fonts/README.md), before them on those
@@ -155,6 +160,7 @@ export default async function MarketingLayout({
         sans: inter,
         mono: fontMono,
         arabic: fontArabic,
+        thai: fontThai,
         "latin-ext": { sans: fontLettersSans, mono: fontLettersMono },
         vietnamese: { sans: fontVietnameseSans, mono: fontVietnameseMono },
       })}

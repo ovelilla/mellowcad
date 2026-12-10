@@ -199,6 +199,17 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "thai",
+    sources: [
+      { file: "docs/i18n/th.md", quote: "there is no Thai AutoCAD" },
+      {
+        file: "docs/i18n/th.md",
+        quote:
+          "Thai users switch to the English layout with the grave key, in AutoCAD too",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

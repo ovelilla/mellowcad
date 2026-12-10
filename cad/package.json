@@ -108,6 +108,10 @@
       "types": "./dist/locales/tr.d.ts",
       "default": "./dist/locales/tr.js"
     },
+    "./locales/th": {
+      "types": "./dist/locales/th.d.ts",
+      "default": "./dist/locales/th.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

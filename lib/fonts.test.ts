@@ -5,6 +5,7 @@ import { scriptFontStack, scriptFontVariables } from "./fonts"
 const inter = { style: { fontFamily: "'Inter', 'Inter Fallback'" } }
 const mono = { style: { fontFamily: "'Geist Mono', 'Geist Mono Fallback'" } }
 const readex = { style: { fontFamily: "'Readex Pro', 'Readex Pro Fallback'" } }
+const anuphan = { style: { fontFamily: "'Anuphan', 'Anuphan Fallback'" } }
 const interLetters = { style: { fontFamily: "'Inter Letters'" } }
 const monoLetters = { style: { fontFamily: "'Geist Mono Letters'" } }
 const interVietnamese = { style: { fontFamily: "'Inter Vietnamese'" } }
@@ -23,6 +24,7 @@ describe("scriptFontVariables", () => {
     sans: inter,
     mono,
     arabic: readex,
+    thai: anuphan,
     "latin-ext": { sans: interLetters, mono: monoLetters },
     vietnamese: { sans: interVietnamese, mono: monoVietnamese },
   }
@@ -58,6 +60,17 @@ describe("scriptFontVariables", () => {
       "--font-mono":
         "'Geist Mono', 'Readex Pro', 'Readex Pro Fallback', 'Geist Mono Fallback'",
     })
+  })
+
+  it("names the Thai face only on a Thai page, behind Inter and Geist Mono", () => {
+    expect(scriptFontVariables("th", fonts)).toEqual({
+      "--font-sans": "'Inter', 'Anuphan', 'Anuphan Fallback', 'Inter Fallback'",
+      "--font-mono":
+        "'Geist Mono', 'Anuphan', 'Anuphan Fallback', 'Geist Mono Fallback'",
+    })
+    expect(JSON.stringify(scriptFontVariables("ar", fonts))).not.toContain(
+      "Anuphan"
+    )
   })
 
   it("puts the system's Japanese faces behind Inter and Geist Mono, downloading none", () => {
