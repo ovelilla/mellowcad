@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 import { parse } from "@formatjs/icu-messageformat-parser"
-import compile from "icu-minify/compile"
+import compile from "@eloqnt/icu-minify/compile"
 import { describe, expect, it } from "vitest"
 
 import {

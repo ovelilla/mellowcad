@@ -1,4 +1,4 @@
-import type { CompiledMessage } from "icu-minify/format"
+import type { CompiledMessage } from "@eloqnt/icu-minify/format"
 
 import type source from "./en.json"
 
@@ -32,7 +32,7 @@ export interface EditorCatalog {
 /**
  * A language the editor is handed (`<CadEditor editorLocale={es}>`). Any
  * message may be left out, and that message is English's. Every message is
- * compiled (`icu-minify/compile`).
+ * compiled (`@eloqnt/icu-minify/compile`).
  */
 export interface EditorLocale {
   /** BCP 47, what `Intl` receives (plurals, numbers), and the editor's `lang`. */

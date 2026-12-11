@@ -118,7 +118,7 @@ export const spanish: EditorLocale = {
 
 The keys are those of the English catalog, `@mellowcad/editor/locales/en`, which `EditorLocale`
 is typed from. A message with no arguments is a plain string; one with arguments is compiled at
-build time with `icu-minify/compile`, as the engine's are
+build time with `@eloqnt/icu-minify/compile`, as the engine's are
 ([Messages are compiled at build time](../../../cad/docs/languages.md#messages-are-compiled-at-build-time)).
 To reword the engine's words, use `extendLocale` from `@mellowcad/engine`.
 

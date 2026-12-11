@@ -20,7 +20,7 @@ Adding an entity type, a dimension kind, a property, a style table or a snap typ
 | `domain/`        | `geometry/`, `shared/` (`Document.ts` is an `Observable`)                             |
 | `scene/`         | `geometry/`                                                                           |
 | `serialization/` | `geometry/`, `domain/`                                                                |
-| `i18n/`          | nothing but `icu-minify/format` (formatter, keyword and name rules; no catalog shape) |
+| `i18n/`          | only `@eloqnt/icu-minify/format` (formatter, keyword, name rules; no catalog shape)   |
 | `locales/`       | `i18n/` (the catalogs: `en.json`, the generated `en.ts`, `EngineLocale`)              |
 | `application/`   | `geometry/`, `domain/`, `scene/`, `serialization/`, `shared/`, `i18n/`, `locales/`    |
 | `adapters/`      | everything (the only browser-aware layer)                                             |

@@ -13,7 +13,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
-import compile from "icu-minify/compile"
+import compile from "@eloqnt/icu-minify/compile"
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..")
 export const LOCALES_DIR = resolve(ROOT, "cad/locales")

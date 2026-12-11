@@ -24,7 +24,7 @@ export function mergeMessages<T>(base: T, override: DeepPartial<T>): T {
 /**
  * `base` with the host's own words laid over it, key by key: each message
  * given replaces the base's and everything else is kept. A message is a
- * compiled one (`icu-minify/compile`, in the host's build); a string without
+ * compiled one (`@eloqnt/icu-minify/compile`, in the host's build); a string without
  * arguments already is one.
  */
 export function extendEditorLocale(

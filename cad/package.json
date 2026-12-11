@@ -121,7 +121,7 @@
     "prepublishOnly": "npm run check:hosts"
   },
   "dependencies": {
-    "icu-minify": "^4.16.0"
+    "@eloqnt/icu-minify": "^4.16.1"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

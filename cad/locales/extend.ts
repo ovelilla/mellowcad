@@ -11,7 +11,7 @@ export interface LocaleOverrides {
 /**
  * `base` with the host's own words laid over it, key by key: each entry given
  * replaces the base's and everything else is kept. A message is a compiled one
- * (`icu-minify/compile`, in the host's build); a string without arguments
+ * (`@eloqnt/icu-minify/compile`, in the host's build); a string without arguments
  * already is one. A list of names is replaced whole.
  *
  * Giving `commands` to a language that has none (Arabic) gives it a command

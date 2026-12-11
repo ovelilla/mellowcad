@@ -65,7 +65,7 @@ no import.
 `extendLocale` lays your words over a language, key by key, and returns a new language:
 
 ```ts
-import compile from "icu-minify/compile" // at build time, never in the page's bundle
+import compile from "@eloqnt/icu-minify/compile" // at build time, never in the page's bundle
 import { extendLocale } from "@mellowcad/engine"
 import { es } from "@mellowcad/engine/locales/es"
 
@@ -140,10 +140,10 @@ word the engine says, and its type is the type of every other language.
 Messages are ICU MessageFormat, the syntax of next-intl and FormatJS:
 `{count, plural, one {…} other {…}}`, `{name}`, and a `<keywords>` tag. The engine ships only a
 formatter of under 1 KB, with no parser, so a catalog holds **compiled** messages, and your build
-compiles them with `icu-minify/compile`:
+compiles them with `@eloqnt/icu-minify/compile`:
 
 ```ts
-import compile from "icu-minify/compile" // in your build, never in the page's bundle
+import compile from "@eloqnt/icu-minify/compile" // in your build, never in the page's bundle
 import type { EngineLocale } from "@mellowcad/engine"
 
 const fr: EngineLocale = {

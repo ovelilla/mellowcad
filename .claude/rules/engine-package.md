@@ -156,4 +156,4 @@ license and the Autodesk trademark note.
   debugging Chrome in WSL cannot reach. A new one reads `Pending validation` until a run publishes
   through it, and the run again publishes only what npm lacks.
 - A runtime dependency of the engine goes in `cad/package.json`'s `dependencies` (today only
-  `icu-minify`), never only in the root's.
+  `@eloqnt/icu-minify`), never only in the root's.

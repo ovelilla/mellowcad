@@ -1,7 +1,7 @@
 import format, {
   type CompiledMessage,
   type FormatOptions,
-} from "icu-minify/format"
+} from "@eloqnt/icu-minify/format"
 import type { MessageValues } from "./types"
 
 /** A piece of a formatted message: text, or what a tag handler returned. */

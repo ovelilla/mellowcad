@@ -88,7 +88,7 @@ const withNextIntl = createNextIntlPlugin({
     // passes the wrong ones fails to compile.
     createMessagesDeclaration: "./messages/en.json",
     // ICU compiled at build time: the browser gets icu-minify's formatter
-    // (next-intl's copy, `@eloqnt/icu-minify`) instead of a message parser.
+    // (`@eloqnt/icu-minify`, the engine's too) instead of a message parser.
     messages: {
       path: "./messages",
       format: "json",

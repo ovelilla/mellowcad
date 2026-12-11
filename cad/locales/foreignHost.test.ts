@@ -1,4 +1,4 @@
-import compile from "icu-minify/compile"
+import compile from "@eloqnt/icu-minify/compile"
 import { describe, expect, it, onTestFinished } from "vitest"
 
 // A host outside the engine: only the public entry points, and the compiler

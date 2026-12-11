@@ -3337,7 +3337,7 @@ export type { EngineLocale }
  * language is the global one, as in an English AutoCAD; with it, every command
  * it does not name is reached by its global name alone (`ERASE`, never `E`),
  * while a missing keyword is its global word and any other missing message is
- * English's. Every message is compiled (`icu-minify/compile`) — `names` and
+ * English's. Every message is compiled (`@eloqnt/icu-minify/compile`) — `names` and
  * `keywords` are words, not messages. The shape follows `en.json`: changing
  * it is a breaking change of the engine.
  */
@@ -3493,7 +3493,7 @@ export { extendLocale }
 /**
  * `base` with the host's own words laid over it, key by key: each entry given
  * replaces the base's and everything else is kept. A message is a compiled one
- * (`icu-minify/compile`, in the host's build); a string without arguments
+ * (`@eloqnt/icu-minify/compile`, in the host's build); a string without arguments
  * already is one. A list of names is replaced whole.
  *
  * Giving `commands` to a language that has none (Arabic) gives it a command

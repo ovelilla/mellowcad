@@ -1,4 +1,4 @@
-export type { CompiledMessage } from "icu-minify/format"
+export type { CompiledMessage } from "@eloqnt/icu-minify/format"
 
 /** Values a message is formatted with. Technical numbers arrive pre-formatted. */
 export type MessageValues = Readonly<Record<string, string | number>>

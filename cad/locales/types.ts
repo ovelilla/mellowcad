@@ -122,7 +122,7 @@ export interface EngineCatalog {
  * language is the global one, as in an English AutoCAD; with it, every command
  * it does not name is reached by its global name alone (`ERASE`, never `E`),
  * while a missing keyword is its global word and any other missing message is
- * English's. Every message is compiled (`icu-minify/compile`) — `names` and
+ * English's. Every message is compiled (`@eloqnt/icu-minify/compile`) — `names` and
  * `keywords` are words, not messages. The shape follows `en.json`: changing
  * it is a breaking change of the engine.
  */

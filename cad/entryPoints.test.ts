@@ -77,7 +77,7 @@ const LAYERS: Record<string, string[]> = {
 
 /** The packages each layer's product code may import. */
 const PACKAGES: Record<string, RegExp> = {
-  i18n: /^icu-minify\/format$/,
+  i18n: /^@eloqnt\/icu-minify\/format$/,
 }
 
 describe("the engine's layers", () => {

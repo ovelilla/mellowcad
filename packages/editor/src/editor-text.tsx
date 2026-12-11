@@ -8,7 +8,7 @@ import {
   type ReactNode,
   type ReactElement,
 } from "react"
-import format, { type FormatOptions } from "icu-minify/format"
+import format, { type FormatOptions } from "@eloqnt/icu-minify/format"
 
 import { en } from "./locales/en"
 import { mergeMessages } from "./locales/extend"

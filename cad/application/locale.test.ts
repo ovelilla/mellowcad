@@ -1,4 +1,4 @@
-import compile from "icu-minify/compile"
+import compile from "@eloqnt/icu-minify/compile"
 import { describe, expect, it } from "vitest"
 
 import { createHarness } from "../../test/harness"
