@@ -12,7 +12,10 @@ magnet), then Extension or Parallel, then Nearest, then Center, Perpendicular or
 object the aperture crosses, however far (the centre from the rim: "the cursor must pass over the
 circumference"; at the centre itself none, running or forced, primitives/p407; a circle seen
 edge-on gives it from its image, osnapz/o07), and under an override any snap of the object picked — the crosshair stays on the
-pointer then, and the marker and the rubber band go to the point; Tab cycles through the snaps under
+pointer then, and the rubber band, its length and angle and a length typed with it; the marker and
+the pick go to the point (desktop line/d26-3, d27), Ortho bending the rubber band, the marker
+kept (d28-1), while an engaged polar path wins over such a snap, its tooltip and no marker
+(d28-3; an OTRACK guide by the same rule, **unverified**); Tab cycles through the snaps under
 the cursor; a snap is never bent by Ortho or Polar ("Ortho is ignored when you … specify an object
 snap"); Intersection and Apparent Intersection find where an engaged polar path crosses an object
 ("to find where a polar alignment path intersects another object"), and an OTRACK guide or an
@@ -146,9 +149,7 @@ cancels the command, `Base point: *Cancel*` (desktop filters/d05).
 Geometric Center and Osnap Settings… (neither built), and its icons; M2P / MTP, TT (the temporary
 tracking point), the temporary override keys (Shift+A,
 Shift+Q, Shift+E…: TEMPOVERRIDES), INT and APPINT on one object asking ` and ` for the second
-(p156, p211; here that pick finds nothing and is refused); under a snap found from afar (a Perpendicular
-marker on a line away from the crosshair) AutoCAD's rubber band runs to the crosshair (desktop
-line/d26-3), here to the snap the click will take, and a length typed then runs towards it
+(p156, p211; here that pick finds nothing and is refused)
 
 ### Point filters · `.X` `.Y` `.Z` `.XY` `.XZ` `.YZ`
 

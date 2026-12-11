@@ -69,8 +69,8 @@ bug that only shows once the UCS turns.
 
 **Only snapping and tracking may move the crosshair.** Constraints bend the _point_ a tool receives,
 never the cursor. `updateSnap` picks `snap.point` → `tracking.point` → raw screen — but a snap found
-through its object with its point beyond the release radius (the centre from the rim, a
-perpendicular foot) leaves the crosshair on the pointer.
+through its object past the release radius leaves the crosshair and the tool's moves on the
+pointer, its pick on the snap (`movingInput`).
 
 **The point carries a Z** (`ResolvedPoint.point`, `PointerInput.point` are `Vec3`), in the same
 order: a snap's is the object's there (`on(entity, point)`, `entityZAt`; OSNAPZ 1: the work

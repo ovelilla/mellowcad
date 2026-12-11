@@ -11139,7 +11139,7 @@ Specify next point or
   options: [U] Undo
   prompt| Specify first point:
 > override tangent
-  dyn: "Length"=""|193.65|mm* "Angle"=""|166|°
+  dyn: "Length"=""|171.72|mm* "Angle"=""|167|°
   canvas: "Tangent"
 > escape
   prompt: Command:

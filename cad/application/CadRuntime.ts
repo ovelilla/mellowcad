@@ -1670,10 +1670,7 @@ export class CadRuntime extends Observable {
       altKey: false,
     }
     this.updateSnap(resting.screen)
-    this.activeTool.onPointerMove?.(
-      this.buildPointerInput(resting),
-      this.toolContext
-    )
+    this.activeTool.onPointerMove?.(this.movingInput(resting), this.toolContext)
     if (this.dynamicInput.isOpen()) {
       this.dynamicInput.setPosition(resting.screen)
     }
@@ -4930,6 +4927,12 @@ export class CadRuntime extends Observable {
     }
     // A pick at `<Offset>` places the point it is on.
     this.endFrom()
+    // The preview followed the crosshair off a snap found from afar
+    // (`movingInput`); the pick takes the snap, so the tool is moved there
+    // first, for one placing what it last showed (a grip's second click).
+    if (this.currentSnap && !this.snapHoldsCrosshair(this.currentSnap)) {
+      this.activeTool.onPointerMove?.(input, this.toolContext)
+    }
     this.pointGiven = this.toolPointToWorld(input.point)
     if (this.measuresPoints()) return this.measurePoint(input.point)
     this.activeTool.onPointerDown?.(input, this.toolContext)
@@ -5770,7 +5773,7 @@ export class CadRuntime extends Observable {
       ctrlKey: false,
       altKey: false,
     }
-    const input = this.buildPointerInput(resting)
+    const input = this.movingInput(resting)
     this.activeTool.onPointerMove?.(input, this.toolContext)
     this.measureMove(input.point)
   }
@@ -7997,7 +8000,7 @@ export class CadRuntime extends Observable {
     // moving is read in the UCS, as the console's, which has no cursor.
     this.detectFace(e.screen)
     this.updateSnap(e.screen)
-    const input = this.buildPointerInput(e)
+    const input = this.movingInput(e)
     this.activeTool.onPointerMove?.(input, this.toolContext)
     this.measureMove(input.point)
     this.observeRollover()
@@ -8145,7 +8148,16 @@ export class CadRuntime extends Observable {
   private dispatchPointerUp(e: PointerEventData): void {
     this.pointerShift = e.shiftKey
     this.updateSnap(e.screen)
-    this.activeTool.onPointerUp?.(this.buildPointerInput(e), this.toolContext)
+    const input = this.buildPointerInput(e)
+    // As a pick (`pickAnswer`): a drag let go on a snap found from afar
+    // places there, not where its preview followed the crosshair; then the
+    // preview goes back to the crosshair.
+    const far = this.currentSnap && !this.snapHoldsCrosshair(this.currentSnap)
+    if (far) this.activeTool.onPointerMove?.(input, this.toolContext)
+    this.activeTool.onPointerUp?.(input, this.toolContext)
+    if (far) {
+      this.activeTool.onPointerMove?.(this.movingInput(e), this.toolContext)
+    }
     this.host.requestRender()
   }
 
@@ -8733,9 +8745,11 @@ export class CadRuntime extends Observable {
     return false
   }
 
-  private buildPointerInput(e: PointerEventData): PointerInput {
+  private buildPointerInput(
+    e: PointerEventData,
+    snap: SnapResult | null = this.currentSnap
+  ): PointerInput {
     const world = this.screenToWork(e.screen)
-    const snap = this.currentSnap
     const anchor = this.toolAnchor()
     const resolved = this.resolver.resolve(
       world,
@@ -8756,6 +8770,49 @@ export class CadRuntime extends Observable {
       ctrlKey: e.ctrlKey,
       altKey: e.altKey,
     })
+  }
+
+  /**
+   * The pointer as a tool's preview reads it: as a pick, but where a snap
+   * found from afar leaves the crosshair on the pointer, the crosshair's
+   * point with no snap. AutoCAD's rubber band, its length and angle and a
+   * length typed then follow the crosshair; only the pick takes the snap
+   * (desktop line/d26-3, a Perpendicular; d27, a Center from the rim).
+   */
+  private movingInput(e: PointerEventData): PointerInput {
+    const snap = this.currentSnap
+    return this.buildPointerInput(
+      e,
+      snap && !this.snapHoldsCrosshair(snap) ? null : snap
+    )
+  }
+
+  /**
+   * Whether the cursor, with no snap, lies on an engaged polar path or an
+   * object snap tracking guide from `anchor`.
+   */
+  private alignsWithoutSnap(cursor: Vec3, anchor: Vec2 | Vec3 | null): boolean {
+    if (anchor === null) return false
+    if (
+      this.resolver.resolve(cursor, null, anchor, this.pointerShift).tracking
+    ) {
+      return true
+    }
+    if (this.pointerShift) return false
+    const context = this.resolver.constraintContext(cursor, anchor, false)
+    return (
+      this.constraints.polarGuideRay(context) !== null ||
+      this.constraints.polarAlongZ(context) !== null
+    )
+  }
+
+  /**
+   * Whether the crosshair sits on `snap`'s point: the magnet only pulls it
+   * onto a point already under the aperture, never onto one found through
+   * its object (the centre from the rim, a perpendicular foot).
+   */
+  private snapHoldsCrosshair(snap: SnapResult): boolean {
+    return snap.screenDistance <= this.snapping.releaseTolerance
   }
 
   /**
@@ -9031,6 +9088,17 @@ export class CadRuntime extends Observable {
       ) {
         this.currentSnap = null
       }
+      // An engaged polar path, or a tracking guide, wins over a snap found
+      // from afar: AutoCAD shows the path and its tooltip, no marker
+      // (desktop line/d28-3, Polar over a Center from the rim).
+      if (
+        this.currentSnap &&
+        !this.currentSnap.transient &&
+        !this.snapHoldsCrosshair(this.currentSnap) &&
+        this.alignsWithoutSnap(cursor, anchor)
+      ) {
+        this.currentSnap = null
+      }
       this.snapMarker = this.markerOver(override, cursor)
 
       // Feed object snap tracking: acquire by hover, drop stale references.
@@ -9078,18 +9146,17 @@ export class CadRuntime extends Observable {
     // the Ortho axis for a tracking reference. While merely selecting (no point
     // prompt) it also follows the raw cursor.
     if (this.wantsPoint()) {
-      if (this.currentSnap) {
-        // A snap found through its object (the centre from
-        // the rim) leaves the crosshair on the pointer: the magnet only pulls
-        // it onto a point that is already under the aperture.
-        this.crosshairScreen =
-          this.currentSnap.screenDistance <= this.snapping.releaseTolerance
-            ? frame.viewport.worldToScreen(this.currentSnap.point)
-            : screen
+      if (this.currentSnap && this.snapHoldsCrosshair(this.currentSnap)) {
+        this.crosshairScreen = frame.viewport.worldToScreen(
+          this.currentSnap.point
+        )
       } else {
+        // No snap, or one found from afar, which leaves the crosshair where
+        // the tool's moves are (`movingInput`): a guide's point, the lattice's
+        // or the pointer.
         const resolved = this.resolver.resolve(
           cursor,
-          this.currentSnap,
+          null,
           this.toolAnchor(),
           this.pointerShift
         )

@@ -344,6 +344,123 @@ describe("snapping through the object under the cursor", () => {
     expect(at).toBeCloseToPoint(p(280, 203), 3)
   })
 
+  describe("a snap found from afar", () => {
+    const rim = () =>
+      createHarness({
+        entities: [circleOf(p(200, 200), 80, { id: "C1" })],
+        snap: true,
+      })
+    /** The rubber band's far end on the screen, the segment leaving `from`. */
+    const bandEnd = (cad: CadHarness, from: Vec2): Vec2 | null => {
+      const start = cad.toScreen(from)
+      const band = cad
+        .scene()
+        .primitives.find(
+          (s) =>
+            s.kind === "segment" &&
+            Math.abs(s.a.x - start.x) < 1e-6 &&
+            Math.abs(s.a.y - start.y) < 1e-6
+        )
+      return band?.kind === "segment" ? band.b : null
+    }
+
+    // desktop line/d27: the Center marker at the centre, the rubber band,
+    // its length and angle at the crosshair on the rim.
+    it("leaves the rubber band on the crosshair, the pick taking the snap", () => {
+      const cad = rim()
+      cad.command("LINE").click(p(0, 300)).moveTo(p(280, 203))
+
+      expect(cad.state().snap?.point).toBeCloseToPoint(p(200, 200))
+      expect(bandEnd(cad, p(0, 300))).toBeCloseToPoint(
+        cad.toScreen(p(280, 203))
+      )
+
+      cad.click(p(280, 203)).escape()
+      expect(cad.only<LineEntity>("line").end).toBeCloseToPoint(p(200, 200))
+    })
+
+    it("runs a length typed then towards the crosshair (line/d27)", () => {
+      const cad = rim()
+      cad.command("LINE").click(p(0, 300)).moveTo(p(280, 203))
+      cad.type("30").enter().escape()
+
+      const heading = V.normalize(V.sub(p(280, 203), p(0, 300)))
+      expect(cad.only<LineEntity>("line").end).toBeCloseToPoint(
+        V.add(p(0, 300), V.scale(heading, 30))
+      )
+    })
+
+    it("leaves it there under a Perpendicular override (line/d26-3)", () => {
+      const cad = createHarness({ entities: [REFERENCE] })
+      answer(cad, "LINE", "50,80", "_PER")
+      cad.moveTo(p(30, 1.5))
+
+      expect(cad.state().snap?.point).toBeCloseToPoint(p(50, 0))
+      expect(bandEnd(cad, p(50, 80))).toBeCloseToPoint(cad.toScreen(p(30, 1.5)))
+    })
+
+    it("places a grip at the snap, not where its preview stood", () => {
+      const cad = createHarness({
+        entities: [
+          circleOf(p(200, 200), 80, { id: "C1" }),
+          lineOf(p(0, 300), p(0, 400), { id: "L" }),
+        ],
+        snap: true,
+      })
+      cad.click(p(0, 350)).click(p(0, 300)).moveTo(p(280, 203))
+      cad.click(p(280, 203))
+
+      const line = cad.entities().find((e) => e.id === "L") as LineEntity
+      expect(line.start).toBeCloseToPoint(p(200, 200))
+    })
+
+    it("places a grip dragged there and let go at the snap", () => {
+      const cad = createHarness({
+        entities: [
+          circleOf(p(200, 200), 80, { id: "C1" }),
+          lineOf(p(0, 300), p(0, 400), { id: "L" }),
+        ],
+        snap: true,
+      })
+      cad.click(p(0, 350)).drag(p(0, 300), p(280, 203))
+
+      const line = cad.entities().find((e) => e.id === "L") as LineEntity
+      expect(line.start).toBeCloseToPoint(p(200, 200))
+    })
+
+    it("gives way to an engaged polar path (line/d28-3)", () => {
+      const cad = createHarness({
+        entities: [circleOf(p(200, 200), 80, { id: "C1" })],
+        snap: true,
+        polar: true,
+      })
+      cad.command("LINE").click(p(0, 281.78)).moveTo(p(186.11, 278.78))
+
+      expect(cad.state().snap).toBeNull()
+      expect(
+        cad
+          .scene()
+          .primitives.some(
+            (s) => s.kind === "label" && s.text.startsWith("Polar: ")
+          )
+      ).toBe(true)
+      cad.click(p(186.11, 278.78)).escape()
+      expect(cad.only<LineEntity>("line").end).toBeCloseToPoint(
+        p(186.11, 281.78)
+      )
+    })
+
+    it("draws the rubber band from a point picked there to the crosshair", () => {
+      const cad = rim()
+      cad.command("LINE").click(p(0, 300)).click(p(280, 203))
+
+      // Just picked, the pointer unmoved: from the centre to the rim.
+      expect(bandEnd(cad, p(200, 200))).toBeCloseToPoint(
+        cad.toScreen(p(280, 203))
+      )
+    })
+  })
+
   it("prefers a point under the cursor to Nearest, and Nearest to a far point", () => {
     const cad = createHarness({ entities: [REFERENCE], snap: true })
     cad.runtime.setSnapEnabled(SnapType.Nearest, true)
