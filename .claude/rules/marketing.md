@@ -28,7 +28,7 @@ paths:
 
 # Landing (`/`)
 
-> Verified against **next 16.5.1**, **next-intl 4.16.2**, **schema-dts 2.1.0**.
+> Verified against **next 16.5.1**, **next-intl 4.17.1**, **schema-dts 2.1.0**.
 
 The landing and the editor are two **root layouts** under the `[locale]` root param:
 `app/[locale]/(marketing)/layout.tsx` owns `<html>`, `marketing.css`, the header, the footer and the

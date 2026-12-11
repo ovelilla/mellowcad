@@ -121,7 +121,7 @@
     "prepublishOnly": "npm run check:hosts"
   },
   "dependencies": {
-    "icu-minify": "^4.15.3"
+    "icu-minify": "^4.16.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
