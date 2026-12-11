@@ -113,9 +113,8 @@ found there as a pick is (`_END of 99,1` is 100,0, p25; a deferred `_TAN to 10,0
 point, p24), and so is a number: the direct distance's point, or the box's length and angle
 (LINE, PLINE, 3DPOLY, SPLINE, ELLIPSE's axis, MOVE's and COPY's second point, UCS 3point's;
 RECTANG's and BOX's length and width, their corner) or LINE's offset along a tracking guide, never
-the bare point (`_PER to 27`, line/p215; the box's fields by the same rule, **unverified** on the
-desktop, as is whether its length runs towards the snap marker or the crosshair: here towards the
-point the tool reads). An override that finds nothing refuses the point — `No Endpoint found for specified
+the bare point (`_PER to 27`, line/p215; LINE's length field so, desktop line/d26-4, the other
+boxes by the same rule). An override that finds nothing refuses the point — `No Endpoint found for specified
 point.`, then the prompt's own refusal (`Invalid point.`, `Point or option keyword required.`) —
 and is gone (p36, p156, p211): Tangent, Extension, Parallel, Apparent Intersection and Nearest are
 named by nothing, `No found for specified point.`, as 2027 writes it (LINE-D11; Nearest es and en
@@ -147,7 +146,9 @@ cancels the command, `Base point: *Cancel*` (desktop filters/d05).
 Geometric Center and Osnap Settings… (neither built), and its icons; M2P / MTP, TT (the temporary
 tracking point), the temporary override keys (Shift+A,
 Shift+Q, Shift+E…: TEMPOVERRIDES), INT and APPINT on one object asking ` and ` for the second
-(p156, p211; here that pick finds nothing and is refused)
+(p156, p211; here that pick finds nothing and is refused); under a snap found from afar (a Perpendicular
+marker on a line away from the crosshair) AutoCAD's rubber band runs to the crosshair (desktop
+line/d26-3), here to the snap the click will take, and a length typed then runs towards it
 
 ### Point filters · `.X` `.Y` `.Z` `.XY` `.XZ` `.YZ`
 
