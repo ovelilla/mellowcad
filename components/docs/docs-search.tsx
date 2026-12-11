@@ -36,7 +36,7 @@ function results(items: SearchResultItem[]) {
 
 /**
  * WHY imported when the dialog opens: Fumadocs' static client and its search
- * engine are some 25 KB of Brotli more than a fetch, on every docs page.
+ * engine are some 34 KB of Brotli more than a fetch, on every docs page.
  */
 const loadStaticClient = () =>
   import("fumadocs-core/search/client/orama-static").then(

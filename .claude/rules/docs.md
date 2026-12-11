@@ -16,7 +16,7 @@ paths:
 
 # Docs (`/docs`)
 
-> Verified against **fumadocs-core 16.19.8**, **fumadocs-mdx 15.6.4**, **next 16.5.1**.
+> Verified against **fumadocs-core 16.20.1**, **fumadocs-mdx 15.6.6**, **next 16.5.1**.
 
 The docs live in the landing's root layout (its
 header, footer and `marketing.css`, which names `components/docs` in its `@source`); copy and
@@ -174,8 +174,8 @@ claims follow `i18n.md`.
 
 - Pages are `●`; the `.md` (`[locale]/docs-md`, reached through `markdownRewrites`, its canonical
   `Link` from `fileHeaders`), `llms.txt` and `llms-full.txt` are force-static. **The search is the browser's**: one index per
-  language (`[locale]/search-index.json`, 0.6–0.7 MB in Brotli), fetched when the dialog opens, its
-  client imported then too (25 KB). Never one index of every language: nubigest's of three passed
+  language (`[locale]/search-index.json`, 0.46–0.55 MB in Brotli), fetched when the dialog opens, its
+  client imported then too (34 KB). Never one index of every language: nubigest's of three passed
   Vercel's 20 MB for a static body and failed the deploy, and ours would be some 75 MB.
 - **A page stays under 1 MB of HTML**, payload included: Googlebot reads the first 2 MB and Bing
   advises under one. Measure a long page on a production build after changing how code or a

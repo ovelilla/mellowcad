@@ -17,7 +17,7 @@ export function generateStaticParams() {
  * (`DocsSearch`). WHY one per language, a static file: a function per query
  * spent invocations that can pause the site on Hobby, and one database of
  * every language, as the function kept, would be some 75 MB; a language's is
- * 0.6–0.7 MB in Brotli, fetched only by whoever searches.
+ * 0.46–0.55 MB in Brotli, fetched only by whoever searches.
  *
  * Each language searches "Build" too, which it does not serve: a result
  * leads to the English page, the only one there is (`servedIn`).
