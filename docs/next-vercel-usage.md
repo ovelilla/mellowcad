@@ -200,6 +200,7 @@ Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
 | `fe6bf116` | iad1, restaurada  |        3 |       27 |         48 | 890 (4.697; 190 ms/página)   | 1.027 |
 | `03d20955` | iad1, restaurada  |        7 |       45 |         46 | 626 (4.697; 133 ms/página)   |   775 |
 | `188dbbfc` | las1, **ninguna** |       68 |      298 |         98 | 1.470 (5.245; 280 ms/página) | 2.016 |
+| `fbaa6199` | iad1, **ninguna** |       18 |      115 |         49 | 502 (5.245; 96 ms/página)    |   717 |
 
 De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
 («Previous build caches not available»: instalar, compilar y TypeScript en frío).
@@ -221,9 +222,9 @@ parado (1,1 núcleos ocupados de 2). `experimental.cpus` en `next.config.ts` pid
 local, con 2 núcleos, la fase de páginas baja un 34–38 % (6,1 → 3,8 min; en cuatro ejecuciones
 alternadas con la máquina cargada, 7,1 → 4,7 y 9,2 → 5,8); un tercero no gana nada más y gasta
 0,7 GB más. La memoria de esa fase pasa de ~3,5 a ~4,5 GB, bajo el pico de 5,7 GB de la
-compilación, que no cambia, y bajo los 8 GB. Si la máquina de Vercel responde igual, el build del
-10/12 habría tardado unos 24–25 min en vez de 33,6. Sin comprobar hasta el próximo push: su log debe
-decir «using 2 workers».
+compilación, que no cambia, y bajo los 8 GB. En Vercel, comprobado con el push del 11/12
+(`fbaa6199`, abajo): su log dice «Collecting page data using 2 workers» y «Generating static pages
+using 2 workers».
 
 **Con next 16.5.1** (revisión de dependencias del 11/12/2026): `cpus` sigue decidiendo los
 workers (`getNumberOfWorkers` no cambia; su pool nuevo los arranca a demanda, y las páginas van en
@@ -232,6 +233,24 @@ dos lotes a la vez, así que arrancan los dos). Con 2 núcleos y `.next` vacío,
 de la fase de páginas, de 4,7 a 3,7 GB; la fase tarda lo mismo (3,5 min, 5.245 páginas). Los dos
 workers trabajan a la vez unos tres minutos y el último minuto y medio uno solo: los lotes son
 mitades fijas y la segunda pesa más, igual en 16.4.6.
+
+**El push del 11/12** a las 23:48, de `188dbbfc` a `fbaa6199`, con la palabra del dueño y tras la
+lectura del 11/12 (§3), llevó los dos workers, la revisión de dependencias del 11/12 (next 16.5.1),
+dos arreglos de LINE con las referencias a objetos y la lectura y el lote de Google del 11/12; el
+despliegue y la purga de Cloudflare, en verde a las 00:00 del 12/12, y en producción `/`, `/tr`,
+`/th/draw` y las páginas de comandos responden 200; el CI, en verde a las 00:11, en 23 min 28 s de
+sus 25. Su build (la fila `fbaa6199` de la tabla, leído con la API de eventos): iad1, de nuevo sin
+caché («Previous build caches not available», aunque el de `188dbbfc` subió la suya,
+580 MB, al acabar), `cpus: 2` en la configuración y 2 workers. 11 min 57 s frente a 33 min 35 s:
+instalar, 18 s frente a 68; compilar, 115 frente a 298; TypeScript, 49 frente a 98; las páginas,
+502 frente a 1.470, **96 ms por página frente a 280**. De esa diferencia, parte es la máquina (los
+dos sin caché, compilar en frío costó 115 s en iad1 y 298 en las1); lo que dan los workers se ve
+mejor frente a `03d20955`, en iad1 con 1 worker: 133 ms por página → 96, un 28 % menos (34–38 % en
+local), con next 16.5.1 en medio. Es el más rápido de los cinco builds de la tabla, aun sin caché.
+Por qué falta la caché dos veces seguidas no lo explica la documentación
+(vercel.com/docs/deployments/troubleshoot-a-build): la clave es el equipo, el proyecto, el preset,
+la carpeta raíz, Node, el gestor de paquetes y la rama, sin la región ni el lockfile, y la caché se
+guarda un mes, hasta 5 GB. Sin comprobar, y fuera del repo: los tiempos de arriba no la necesitan.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
