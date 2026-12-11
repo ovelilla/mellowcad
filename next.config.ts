@@ -1,3 +1,5 @@
+import { availableParallelism } from "node:os"
+
 import { createMDX } from "fumadocs-mdx/next"
 import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
@@ -28,6 +30,13 @@ const nextConfig: NextConfig = {
   // the landing. The Babel plugin, not the Rust port, which is experimental.
   reactCompiler: true,
   experimental: {
+    // WHY at least two workers: Next starts one fewer than the cores, and
+    // Hobby's build machine has two, so one worker rendered every page while
+    // the main process idled (1.1 of 2 cores busy). On two cores locally
+    // (11/12/2026) two cut that phase 34–38 % in alternated runs; three gained
+    // nothing more for 0.7 GB more. The build's 5.7 GB peak is the compile's
+    // either way, under the machine's 8 GB (`docs/next-vercel-usage.md` §4).
+    cpus: Math.max(2, availableParallelism() - 1),
     // Two root layouts ((marketing) and (app)) leave no common layout to
     // compose a not-found page from, so URLs outside `[locale]` get this one.
     globalNotFound: true,

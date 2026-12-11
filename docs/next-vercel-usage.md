@@ -183,9 +183,61 @@ entregas 7d-11 a 7d-13 de `docs/next-solids.md` y el turco y el tailandés, `liv
 `/th`; el CI, en verde a las 23:27, y el despliegue y la purga de Cloudflare, a las 23:38: en
 producción `/tr`, `/th`, sus `/draw` y sus páginas de comandos responden 200, y el sitemap pasa de
 2.208 a 2.466 URL. **El build de Vercel tardó 33 min 35 s** (5.245 páginas, generadas con un solo
-worker), el doble que los tres anteriores (13 a 17 min): su límite es de 45 minutos, y pasarlo deja
-el despliegue sin hacer. Sin mirar aún qué lo dobló (dos idiomas son un 12 % más de páginas): antes
-del idioma siguiente.
+worker), el doble que los tres anteriores (13 a 17 min). Lo que lo dobló, medido el 11/12/2026:
+
+**El límite** es de 45 minutos en Hobby, comprobado en la documentación de Vercel
+(vercel.com/docs/limits: «The maximum duration of the Build Step is 45 minutes. When the limit is
+reached, the Build Step will be interrupted and the Deployment will fail»); Pro tiene el mismo.
+Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
+(vercel.com/docs/builds/managing-builds).
+
+**Las fases en Vercel** (segundos, del log de cada despliegue, leído con la API de eventos):
+
+| Despliegue | Región, caché     | Instalar | Compilar | TypeScript | Páginas                      | Total |
+| ---------- | ----------------- | -------: | -------: | ---------: | ---------------------------- | ----: |
+| `203d1d98` | iad1, restaurada  |        3 |      183 |         21 | 724 (4.697; 154 ms/página)   |   984 |
+| `fe6bf116` | iad1, restaurada  |        3 |       27 |         48 | 890 (4.697; 190 ms/página)   | 1.027 |
+| `03d20955` | iad1, restaurada  |        7 |       45 |         46 | 626 (4.697; 133 ms/página)   |   775 |
+| `188dbbfc` | las1, **ninguna** |       68 |      298 |         98 | 1.470 (5.245; 280 ms/página) | 2.016 |
+
+De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
+(«Previous build caches not available»: instalar, compilar y TypeScript en frío).
+
+**El código no lo explica.** Con 2 núcleos y 1 worker, como la máquina de Vercel, y los dos commits
+alternados sobre su propia compilación, la generación de páginas costó lo mismo: 410 s de CPU de
+media en `03d20955` y 411 en `188dbbfc`, 87 frente a 78 ms por página. Por grupos de rutas, las
+páginas de la documentación, sus `.md`, los dibujos y las tarjetas mantienen su parte, y las
+figuras que dibuja el motor, la mitad de ese trabajo (sus 194 sesiones, ~5,7 s por idioma y se
+dibujan dos veces, en la página y en su `.md`), cuestan lo mismo en los dos commits. Lo que
+cambió es **la máquina**: el mismo trabajo, 133 ms por página en iad1 y 280 en las1, el doble, y
+TypeScript también (46 s frente a 98, aunque ahí cuenta la caché). Entre builds en iad1 con las
+mismas páginas ya variaba un 40 % (133 a 190 ms). Por qué este fue a las1 y sin caché no lo dice
+la documentación (la clave de la caché es el equipo, el proyecto, la rama, Node, el gestor de
+paquetes, el framework y la carpeta raíz, y ninguno cambió): sin comprobar, y fuera del repo.
+
+**El arreglo en el repo**: Next arranca un worker menos que núcleos, y con 2 vCPU dejaba uno
+parado (1,1 núcleos ocupados de 2). `experimental.cpus` en `next.config.ts` pide al menos dos. En
+local, con 2 núcleos, la fase de páginas baja un 34–38 % (6,1 → 3,8 min; en cuatro ejecuciones
+alternadas con la máquina cargada, 7,1 → 4,7 y 9,2 → 5,8); un tercero no gana nada más y gasta
+0,7 GB más. La memoria de esa fase pasa de ~3,5 a ~4,5 GB, bajo el pico de 5,7 GB de la
+compilación, que no cambia, y bajo los 8 GB. Si la máquina de Vercel responde igual, el build del
+10/12 habría tardado unos 24–25 min en vez de 33,6. Sin comprobar hasta el próximo push: su log debe
+decir «using 2 workers».
+
+**Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
+2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
+dibujos), unos 77 s con 1 worker y ~51 con 2. Con 1 worker caben unos 8 más; con 2, unos 17
+dejando 5 minutos de margen. **Las páginas de comando cuentan igual**: cada una son 38 páginas (19
+idiomas, HTML y `.md`), ~11 s con 1 worker y ~7 con 2, así que cien comandos más con página
+equivalen a unos 13 idiomas. El presupuesto vive en `.claude/rules/i18n.md` (Budgets); quien añada
+un idioma o un lote de páginas mira antes el tiempo del último build en el panel.
+
+**Si no basta** (fuera del repo, decisión del dueño): construir en GitHub Actions (repositorio
+público: 4 vCPU y 16 GB gratis) y desplegar lo construido con `vercel deploy --prebuilt`, que quita
+el límite de Vercel del medio, es lo que recomiendo antes que Pro (20 $ al mes por puesto, máquinas
+mayores pagadas por minuto, pero el mismo límite de 45 minutos). Dentro del repo queda otra palanca,
+sin hacer: el `.md` de una página vuelve a dibujar sus figuras solo para escribir su historial, unos
+110 s de CPU de los ~400 de la generación en local.
 
 ## 5. La caché de Cloudflare delante de Vercel
 
