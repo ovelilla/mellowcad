@@ -247,10 +247,22 @@ instalar, 18 s frente a 68; compilar, 115 frente a 298; TypeScript, 49 frente a 
 dos sin caché, compilar en frío costó 115 s en iad1 y 298 en las1); lo que dan los workers se ve
 mejor frente a `03d20955`, en iad1 con 1 worker: 133 ms por página → 96, un 28 % menos (34–38 % en
 local), con next 16.5.1 en medio. Es el más rápido de los cinco builds de la tabla, aun sin caché.
-Por qué falta la caché dos veces seguidas no lo explica la documentación
-(vercel.com/docs/deployments/troubleshoot-a-build): la clave es el equipo, el proyecto, el preset,
-la carpeta raíz, Node, el gestor de paquetes y la rama, sin la región ni el lockfile, y la caché se
-guarda un mes, hasta 5 GB. Sin comprobar, y fuera del repo: los tiempos de arriba no la necesitan.
+**Por qué falta la caché** (12/12/2026): **la región**, con todo lo que se puede leer sin desplegar.
+Cada despliegue trae en la API (`/v13/deployments/<id>`) un `buildCacheSummary`: los cinco de la
+tabla guardaron la suya (`saved: true`, de 0,5 a 1,5 GB de los 5 GB del límite), los tres primeros
+restauraron la de la rama (`hit`, `source: branch`, la del despliegue anterior, que el log nombra)
+y los dos últimos dan `miss`, aunque `188dbbfc` guardó la suya el día antes. Nada de la clave
+cambió: Node, 26.x por el `engines` de `package.json`, en los cinco; npm, la rama, el preset y la
+carpeta raíz, iguales; `vercel.json` solo cambió las rutas del 404 con `tr` y `th`. La versión de la
+CLI del builder (68.6 a 68.9) tampoco: la caché se restaura antes de que arranque. Lo que encaja con
+los cinco: la caché vive en la región del build que la guardó, y se busca solo la última de la rama.
+`188dbbfc`, en las1, no vio la de `03d20955` (iad1); `fbaa6199`, de vuelta en iad1, buscó la de
+`188dbbfc` (las1), y no la de `03d20955`, aún dentro de su mes. Un build fuera de iad1 cuesta así
+dos en frío. La documentación no habla de regiones (ni troubleshoot-a-build, ni limits, ni los
+changelogs de la caché), y Hobby no elige la región del build: nada que hacer en el repo, y con 2
+workers el build en frío cabe de sobra (12 min). Se confirma o se cae con el próximo build: si
+corre en iad1, su log debe decir «Restored build cache from previous deployment
+(dpl_7P7WkDFxoGGMaJ7j5XvSsMe27Mg5)» y su `buildCacheSummary`, `hit`.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
