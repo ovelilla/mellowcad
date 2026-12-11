@@ -552,6 +552,13 @@ export abstract class PlacementTool implements Tool {
         this.commitSecondPoint(commitCtx)
       },
       commitRaw: (commitCtx) => this.commitSecondPoint(commitCtx),
+      point: (_values, pointCtx) => {
+        if (this.state.phase !== "secondPoint") return null
+        const { base, current } = this.state
+        if (!pointCtx.dynamicInput.hasTypedText()) return null
+        if (!readsTypedPoint(base, pointCtx)) return null
+        return this.resolveSecond(base, current, pointCtx)
+      },
     }
     ctx.dynamicInput.open(session)
     ctx.dynamicInput.setLive("distance", 0)

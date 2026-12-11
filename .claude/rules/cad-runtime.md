@@ -219,10 +219,10 @@ runtime picks for the tool" feature.
   the snap). The `override` runs a single provider, ignoring the running set, and is cleared once
   a point is given or refused.
 - **An override that finds nothing refuses the point** (`overrideMissed`): `snapNotFound`, then
-  the prompt's own refusal, never the cursor's point. A point typed under one is found as a pick
-  there (`pickTyped`), never handed to the tool as typed. Only a Tangent or Perpendicular the tool
-  works out is let through (`defersSnap`, false by default: the raw pick drew circles touching
-  nothing, circle CTN-05). `snapsFromLastPoint()`: LASTPOINT is the snap's base, not Ortho's
+  the prompt's own refusal, never the cursor's point. A point or number typed under one is a pick
+  where it lands (`pickTyped`; a box's: `DynamicInputSession.point`, line/p215). Only a Tangent or
+  Perpendicular the tool works out is let through (`defersSnap`, false by default: the raw pick
+  drew stray circles, CTN-05). `snapsFromLastPoint()`: LASTPOINT is the snap's base, not Ortho's
   (circle/p343).
 - **FROM asks in the place of the tool** (`questionInstead`, no keywords); a point filter keeps
   its question, reworded (`filterPrompt`), in UCS coordinates. Both park the tool's box. A point

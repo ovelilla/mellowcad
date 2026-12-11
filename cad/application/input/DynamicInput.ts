@@ -116,6 +116,13 @@ export interface DynamicInputSession {
    * angles, which AutoCAD's console reads so (sweeps/p228, p230).
    */
   readonly coordinateAsNumber?: boolean
+  /**
+   * The point the typed values give, where the box's length and angle answer
+   * a point prompt (LINE's next point, MOVE's second), or null. Under an
+   * object snap override the runtime finds the snap there, as a pick, in
+   * place of {@link commit}: AutoCAD takes `_PER` then `27` so (line/p215).
+   */
+  point?(values: Record<string, number>, ctx: ToolContext): Vec3 | null
 }
 
 interface FieldState {

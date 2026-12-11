@@ -652,6 +652,9 @@ export class LineTool implements Tool {
     ctx: ToolContext
   ): void {
     this.state = { phase: "deferred", deferred, cursor: input.point }
+    // A deferred pick gives no point: LASTPOINT stays, and a length typed
+    // next runs from it, not from the pick (probe line/p215).
+    ctx.setLastPoint(ctx.lastPoint)
     const session: DynamicInputSession = {
       fields: [{ id: "point", kind: "coordinate" }],
       commit: () => {},
@@ -802,6 +805,7 @@ export class LineTool implements Tool {
         { id: "angle", prompt: "angle", kind: "angle" },
       ],
       commit: (values, commitCtx) => this.commitSegment(values, commitCtx),
+      point: (values, pointCtx) => this.segmentEnd(values, pointCtx),
       // Enter with a coordinate expression in the length field commits a whole
       // point (e.g. `@30,0`), so the numeric length/angle path is bypassed.
       commitRaw: (commitCtx) => this.commitCoordinate(commitCtx),
@@ -818,6 +822,7 @@ export class LineTool implements Tool {
       fields: [{ id: "distance", prompt: "trackingOffset", kind: "distance" }],
       commit: (values, commitCtx) =>
         this.commitOffsetStart(values.distance, commitCtx),
+      point: (values) => this.offsetStart(values.distance),
       // Still the first-point prompt: Enter is its Continue, guide or not.
       commitRaw: (commitCtx) =>
         this.state.phase === "tracking" &&
@@ -834,9 +839,16 @@ export class LineTool implements Tool {
    * along the guide direction, then opens the usual segment-length session.
    */
   private commitOffsetStart(distance: number, ctx: ToolContext): void {
-    if (this.state.phase !== "tracking") return
-    const start = add3(this.state.origin, scale3(this.state.dir, distance))
-    this.beginDrawing(start, ctx)
+    const start = this.offsetStart(distance)
+    if (start) this.beginDrawing(start, ctx)
+  }
+
+  /** The first point `distance` along the guide, or null off it. */
+  private offsetStart(distance: number): Vec3 | null {
+    if (this.state.phase !== "tracking" || !Number.isFinite(distance)) {
+      return null
+    }
+    return add3(this.state.origin, scale3(this.state.dir, distance))
   }
 
   /**
@@ -851,9 +863,18 @@ export class LineTool implements Tool {
     values: Record<string, number>,
     ctx: ToolContext
   ): void {
-    if (this.state.phase !== "drawing") return
+    const end = this.segmentEnd(values, ctx)
+    if (end) this.addSegment(end, null, ctx, "typed")
+  }
+
+  /** Where {@link commitSegment} puts the segment's end. */
+  private segmentEnd(
+    values: Record<string, number>,
+    ctx: ToolContext
+  ): Vec3 | null {
+    if (this.state.phase !== "drawing") return null
     const { distance, angle } = values
-    if (!Number.isFinite(distance)) return
+    if (!Number.isFinite(distance)) return null
 
     const { start, cursor } = this.state
     // No angle at all (the field reads `+Z` / `-Z`): the length runs along the
@@ -862,10 +883,10 @@ export class LineTool implements Tool {
     const heading = Number.isFinite(angle) ? angle : null
     // With no heading from the cursor (none on the drawing, or on the start)
     // a length runs along the UCS's X, as the runtime's direct distance does.
-    const end =
+    return (
       this.pointAt(start, cursor, distance, typedAngle ? heading : null, ctx) ??
       pointAtDistance(ctx, start, null, distance)
-    this.addSegment(end, null, ctx, "typed")
+    )
   }
 
   /**

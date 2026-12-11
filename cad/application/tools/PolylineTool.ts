@@ -885,6 +885,7 @@ export class PolylineTool implements Tool {
         { id: "angle", prompt: "angle", kind: "angle" },
       ],
       commit: (values, commitCtx) => this.commitSegment(values, commitCtx),
+      point: (values, pointCtx) => this.segmentEnd(values, pointCtx),
       commitRaw: (commitCtx) => this.commitRawEntry(commitCtx),
     }
     ctx.dynamicInput.open(session)
@@ -908,17 +909,27 @@ export class PolylineTool implements Tool {
       return
     }
 
+    const next = this.segmentEnd(values, ctx)
+    if (next) this.appendVertex(next, ctx)
+  }
+
+  /** Where {@link commitSegment} puts the next vertex. */
+  private segmentEnd(
+    values: Record<string, number>,
+    ctx: ToolContext
+  ): Vec3 | null {
+    if (this.state.phase !== "drawing" || this.nothingTyped(ctx)) return null
     const { distance, angle } = values
-    if (!Number.isFinite(distance)) return
+    if (!Number.isFinite(distance)) return null
     const last = this.lastVertex(this.state)
     // A length of 0 adds a vertex where it is, and a negative one runs back
     // (pline/p195); 0 needs no heading, which the cursor on the vertex lacks.
-    const next =
+    return (
       pointAlongCursor(ctx, last, this.state.cursor, {
         distance,
         angle: Number.isFinite(angle) ? angle : null,
       }) ?? (distance === 0 ? last : null)
-    if (next) this.appendVertex(next, ctx)
+    )
   }
 
   /** True when neither dimension field holds typed text. */

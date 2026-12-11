@@ -1009,6 +1009,8 @@ export class UcsTool implements Tool {
         const point = typed(commitCtx)
         if (point) answer(point, commitCtx)
       },
+      point: (_values, pointCtx) =>
+        pointCtx.dynamicInput.hasTypedText() ? typed(pointCtx) : null,
       commitRaw: (commitCtx) => {
         if (!commitCtx.dynamicInput.hasTypedText()) {
           return answer(null, commitCtx)

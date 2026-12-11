@@ -1,6 +1,6 @@
 import { describe, expect, it, onTestFinished, vi } from "vitest"
 import type { LineEntity } from "../../domain/entities"
-import type { Vec2 } from "../../geometry/Vec2"
+import { V, type Vec2 } from "../../geometry/Vec2"
 import { SnapType } from "./types"
 import { type CadHarness, createHarness } from "../../../test/harness"
 import { CadRuntime } from "../CadRuntime"
@@ -27,6 +27,13 @@ function answer(cad: CadHarness, ...texts: string[]): CadHarness {
     cad.runtime.submitCommandLine()
   }
   return cad
+}
+
+/** What answering `texts` writes to the history. */
+function written(cad: CadHarness, ...texts: string[]): string[] {
+  const from = cad.commandLog().length
+  answer(cad, ...texts)
+  return cad.commandLog().slice(from)
 }
 
 function drawnLines(cad: CadHarness): LineEntity[] {
@@ -535,6 +542,94 @@ describe("an object snap override typed with a point", () => {
     expect(drawn.start).toBeCloseToPoint(p(100, 0))
     expect(drawn.end).toBeCloseToPoint(p(50, 0))
     expect(cad.commandLog()).toContain("Specify first point: _END of 99,1")
+  })
+
+  // probe line/p215: `_PER to 27` finds the snap 27 along, or is refused.
+  describe("finds it where a typed distance ends", () => {
+    const towardsEnd = (cad: CadHarness) => cad.moveTo(p(200, 0))
+
+    it("at a lone point box, from LASTPOINT", () => {
+      const cad = createHarness({ entities: [REFERENCE] })
+      answer(cad, "ID", "90,0", "ID", "_END")
+      towardsEnd(cad)
+
+      expect(written(cad, "9").at(-1)).toMatch(/X = 100\.0+ +Y = 0\.0+/)
+    })
+
+    it("at PLINE's length", () => {
+      const cad = createHarness({ entities: [REFERENCE] })
+      answer(cad, "PLINE", "0,0", "_END")
+      towardsEnd(cad)
+      answer(cad, "99", "")
+
+      const pline = cad.entities().find((e) => e.type === "polyline")
+      expect(pline?.type === "polyline" && pline.vertices[1]).toEqual(
+        expect.objectContaining({ x: 100, y: 0 })
+      )
+    })
+
+    it("at MOVE's second point", () => {
+      const cad = createHarness({
+        entities: [REFERENCE, circleOf(p(0, 50), 5, { id: "C" })],
+      })
+      answer(cad, "MOVE", "L", "", "0,0", "_END")
+      towardsEnd(cad)
+      answer(cad, "99")
+
+      const moved = cad.entities().find((e) => e.id === "C")
+      expect(moved?.type === "circle" && moved.center).toEqual(
+        expect.objectContaining({ x: 100, y: 50 })
+      )
+    })
+
+    it("at RECTANG's other corner, typed in its box", () => {
+      const cad = createHarness({ entities: [REFERENCE] })
+      answer(cad, "RECTANG", "90,10", "_END")
+      towardsEnd(cad)
+      cad.type("9").enter()
+
+      const rectangle = cad.entities().find((e) => e.type === "polyline")
+      expect(rectangle?.type === "polyline" && rectangle.vertices).toEqual([
+        p(90, 10),
+        p(100, 10),
+        p(100, 0),
+        p(90, 0),
+      ])
+    })
+
+    it("at UCS 3point's X axis", () => {
+      const cad = createHarness({ entities: [lineOf(p(0, 0), p(100, 10))] })
+      answer(cad, "UCS", "3", "90,9", "_END")
+      cad.moveTo(p(200, 9))
+      answer(cad, "9", "90,20")
+
+      // 9 along lands at 99,9, whose endpoint is 100,10: the axis runs along
+      // the line, not level.
+      const { xAxis } = cad.runtime.document.getSettings().ucs
+      expect(xAxis).toBeCloseToPoint(V.normalize(p(10, 1)))
+    })
+
+    it("at LINE's offset along a tracking guide", () => {
+      vi.useFakeTimers()
+      onTestFinished(() => {
+        vi.useRealTimers()
+      })
+      const cad = createHarness({
+        entities: [lineOf(p(80, 60), p(120, 60))],
+        snap: true,
+      })
+      cad.command("LINE").moveTo(p(80, 60))
+      vi.advanceTimersByTime(500)
+      answer(cad, "_END")
+      cad.moveTo(p(80.5, 20))
+
+      // 25 down the guide from 80,60 is 80,35: no endpoint there.
+      cad.type("25").enter()
+      expect(cad.commandLog().slice(-2)).toEqual([
+        "No Endpoint found for specified point.",
+        "Invalid point.",
+      ])
+    })
   })
 
   it("defers a Tangent typed at LINE's first point", () => {

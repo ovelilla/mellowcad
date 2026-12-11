@@ -6300,12 +6300,16 @@ export class CadRuntime extends Observable {
     // length does along its bent cursor.
     const held = anchor === null ? null : this.resolver.heldAngle()
     this.dynamicInput.clearTexts()
-    this.placePoint(
-      held
-        ? this.alongHeld(base, held, distance)
-        : this.atDistance(base, distance, anchor),
-      true
-    )
+    const point = held
+      ? this.alongHeld(base, held, distance)
+      : this.atDistance(base, distance, anchor)
+    // Under an object snap override the point is found as a pick there, as a
+    // typed coordinate is: `_PER to 27` drops the foot onto what lies 27
+    // along, defers it at LINE's first point, or is refused with nothing
+    // there (probe line/p215); never the bare point 27 along.
+    const override = this.snapping.getOverride()
+    if (override !== null && override !== "none") this.pickTyped(point)
+    else this.placePoint(point, true)
     return true
   }
 
@@ -6377,7 +6381,16 @@ export class CadRuntime extends Observable {
         this.placePoint(point, true)
       }
     } else if (values && !this.commandLinePoint(session)) {
-      session.commit(values, this.toolContext)
+      const point =
+        override !== null && override !== "none"
+          ? (session.point?.(values, this.toolContext) ?? null)
+          : null
+      if (point === null) {
+        session.commit(values, this.toolContext)
+      } else {
+        this.dynamicInput.clearTexts()
+        this.pickTyped(this.frame.pointToFrame(this.toolPointToWorld(point)))
+      }
     } else if (this.directDistance(session, field)) {
       // Given as a pick there, which LASTPOINT and the tool take as any other.
     } else if (!session.commitRaw?.(this.toolContext)) {

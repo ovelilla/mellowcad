@@ -31,7 +31,8 @@ from LASTPOINT; a Tangent or Perpendicular override at the first point deferred 
 (over a circle or an arc, and a Perpendicular's line, the green Deferred Tangent or Deferred
 Perpendicular marker, the tangent or right-angle glyph trailing three dots, with its tooltip, es
 `Tangente diferida`, `Perpendicular diferida`, tables 85, 86 — CIRCLE's, desktop circle/d03; then
-asking for the next point): with a plain next point, the tangent from it or the foot of the
+asking for the next point, LASTPOINT left where it was, so a length typed next runs from it, not
+from the pick, line/p215): with a plain next point, the tangent from it or the foot of the
 perpendicular (on a line, a circle or an arc), with a second Tangent the line touching
 both circles — of the four, the one nearest the picks — and a Tangent with a Perpendicular to a line
 the line touching the one square to the other; each end at its own point's Z, with THICKNESS; one U

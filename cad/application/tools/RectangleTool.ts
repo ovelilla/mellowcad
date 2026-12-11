@@ -349,6 +349,8 @@ export class RectangleTool implements Tool {
       ],
       commit: (values, commitCtx) =>
         this.takeSides(values.length, values.width, commitCtx),
+      point: (values, pointCtx) =>
+        this.sidesCorner(values.length, values.width, pointCtx),
       commitRaw: (commitCtx) => this.commitTypedPoint(commitCtx),
       commandLinePoint: true,
     })
@@ -389,6 +391,26 @@ export class RectangleTool implements Tool {
     )
     ctx.setLastPoint(withZOf(ucsPointToWorld(ctx.ucs, corner), first))
     this.commit(this.toSize(first, along, across, ctx), ctx)
+  }
+
+  /** The corner {@link takeSides} gives, as a point, or null. */
+  private sidesCorner(
+    length: number,
+    width: number,
+    ctx: ToolContext
+  ): Vec3 | null {
+    if (this.state.phase !== "second") return null
+    const { first, cursor } = this.state
+    const reading = this.sidesTo(first, cursor, ctx)
+    const { u, v } = sides(this.rotation)
+    const corner = V.add(
+      worldPointToUcs(ctx.ucs, first),
+      V.add(
+        V.scale(u, sign(reading.x) * length),
+        V.scale(v, sign(reading.y) * width)
+      )
+    )
+    return withZOf(ucsPointToWorld(ctx.ucs, corner), first)
   }
 
   private modeQuestion(mode: Mode): { id: PromptId; enter: number } {

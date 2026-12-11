@@ -25,6 +25,12 @@ function answer(cad: CadHarness, ...texts: string[]): CadHarness {
   return cad
 }
 
+/**
+ * A cursor seen from 50,80 where line/p215's console has its own, down and to
+ * the left: its 27 from there landed at 28.2554,63.9946.
+ */
+const towardsConsoleCursor = p(50 - 21.7446 * 4, 80 - 16.0054 * 4)
+
 /** What answering `texts` writes to the history. */
 function written(cad: CadHarness, ...texts: string[]): string[] {
   const from = cad.commandLog().length
@@ -1174,6 +1180,44 @@ describe("LINE", () => {
       expect(drawn[1].end).toBeCloseToPoint(p(100, 80))
     })
   })
+  describe("an object snap override before a typed length", () => {
+    it("finds the snap where the length ends, as a pick there", () => {
+      // probe line/p215: `_PER to 27` from 50,80 lands on the end of the
+      // vertical line, whose foot from 50,80 is 28.2554,80.
+      const cad = createHarness({
+        entities: [
+          lineOf(p(0, 0), p(100, 0)),
+          lineOf(p(28.2554, 0), p(28.2554, 63.9946)),
+        ],
+      })
+      answer(cad, "LINE", "50,80", "_PER")
+      cad.moveTo(towardsConsoleCursor)
+      answer(cad, "27", "")
+
+      const drawn = lines(cad.entities())[2]
+      expect(drawn.start).toBeCloseToPoint(p(50, 80))
+      expect(drawn.end).toBeCloseToPoint(p(28.2554, 80), 3)
+    })
+
+    it("refuses the length when nothing is there to snap to", () => {
+      const cad = createHarness({ entities: [lineOf(p(0, 0), p(100, 0))] })
+      answer(cad, "LINE", "50,80", "_PER")
+      cad.moveTo(towardsConsoleCursor)
+
+      expect(written(cad, "27")).toEqual([
+        "Specify next point or [Undo]: _PER to 27",
+        "No Perpendicular found for specified point.",
+        "Point or option keyword required.",
+      ])
+      expect(cad.entityCount).toBe(1)
+      // Asked again, from the same point.
+      answer(cad, "60,60", "")
+      const drawn = lines(cad.entities())[1]
+      expect(drawn.start).toBeCloseToPoint(p(50, 80))
+      expect(drawn.end).toBeCloseToPoint(p(60, 60))
+    })
+  })
+
   describe("a Tangent or Perpendicular at the first point", () => {
     const twoCircles = () =>
       createHarness({
@@ -1230,6 +1274,19 @@ describe("LINE", () => {
       const drawn = lines(cad.entities())[1]
       expect(drawn.start).toBeCloseToPoint(p(60, 0))
       expect(drawn.end).toBeCloseToPoint(p(60, 80))
+    })
+
+    it("measures a length typed next from LASTPOINT, which the pick leaves", () => {
+      // probe line/p215: `_ID 50,80`, then `_PER to 30,0` and `27`, the
+      // console's cursor down and to the left: 27 from 50,80, then the foot.
+      const cad = createHarness({ entities: [lineOf(p(0, 0), p(100, 0))] })
+      answer(cad, "ID", "50,80", "LINE", "_PER", "30,0")
+      cad.moveTo(towardsConsoleCursor)
+      answer(cad, "27", "")
+
+      const drawn = lines(cad.entities())[1]
+      expect(drawn.start).toBeCloseToPoint(p(28.2553, 0), 3)
+      expect(drawn.end).toBeCloseToPoint(p(28.2553, 63.9947), 3)
     })
 
     it("takes the pick back with Undo", () => {

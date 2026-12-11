@@ -1,0 +1,54 @@
+_ZOOM
+_W
+-50,-50
+150,150
+_LINE
+0,0
+100,0
+
+_ID
+50,80
+_LINE
+_PER
+30,0
+27
+
+(princ (list (cdr (assoc 10 (entget (entlast)))) (cdr (assoc 11 (entget (entlast)))) (getvar "LASTPOINT")))
+_ID
+50,80
+_LINE
+50,80
+_PER
+27
+
+(princ (list (cdr (assoc 10 (entget (entlast)))) (cdr (assoc 11 (entget (entlast)))) (getvar "LASTPOINT")))
+_ID
+50,80
+_LINE
+_PER
+27
+60,60
+
+(princ (list (cdr (assoc 10 (entget (entlast)))) (cdr (assoc 11 (entget (entlast)))) (getvar "LASTPOINT")))
+_ERASE
+_ALL
+
+_LINE
+0,0
+100,0
+
+_ID
+50,80
+_LINE
+50,80
+_PER
+27
+60,60
+
+(princ (list (cdr (assoc 10 (entget (entlast)))) (cdr (assoc 11 (entget (entlast)))) (getvar "LASTPOINT")))
+_LINE
+50,16.0054
+_PER
+27
+
+(princ (list (cdr (assoc 10 (entget (entlast)))) (cdr (assoc 11 (entget (entlast)))) (getvar "LASTPOINT")))

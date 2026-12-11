@@ -880,6 +880,7 @@ export class SplineTool implements Tool {
         { id: "angle", prompt: "angle", kind: "angle" },
       ],
       commit: (values, commitCtx) => this.commitNext(values, commitCtx),
+      point: (values, pointCtx) => this.nextPoint(values, pointCtx),
       commitRaw: (commitCtx) => this.commitRawNext(commitCtx),
     }
     ctx.dynamicInput.open(session)
@@ -895,16 +896,26 @@ export class SplineTool implements Tool {
       if (!this.onEnter(ctx)) ctx.endCommand()
       return
     }
+    const next = this.nextPoint(values, ctx)
+    if (next) this.placePoint(next, ctx)
+  }
+
+  /** Where {@link commitNext} puts the next point. */
+  private nextPoint(
+    values: Record<string, number>,
+    ctx: ToolContext
+  ): Vec3 | null {
+    const state = this.state
+    if (!("points" in state) || this.nothingTyped(ctx)) return null
     const { distance, angle } = values
     // A negative length runs backwards along the cursor, as LINE's
     // (spline/p117); 0 gives the last point, which is asked again.
-    if (!Number.isFinite(distance)) return
+    if (!Number.isFinite(distance)) return null
     const base = anchorOf(state)
-    const next = pointAlongCursor(ctx, base, this.cursor ?? base, {
+    return pointAlongCursor(ctx, base, this.cursor ?? base, {
       distance,
       angle: Number.isFinite(angle) ? angle : null,
     })
-    if (next) this.placePoint(next, ctx)
   }
 
   private commitRawNext(ctx: ToolContext): boolean {

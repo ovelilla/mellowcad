@@ -853,6 +853,7 @@ export class EllipseTool implements Tool {
         { id: "angle", prompt: "angle", kind: "angle" },
       ],
       commit: (values, commitCtx) => this.commitAxis(values, commitCtx),
+      point: (values, pointCtx) => this.axisEnd(values, pointCtx),
       commitRaw: (commitCtx) => this.commitAxisRaw(commitCtx),
       commandLinePoint: true,
     })
@@ -879,16 +880,24 @@ export class EllipseTool implements Tool {
    * alone along the cursor (LINE's `commitSegment`).
    */
   private commitAxis(values: Record<string, number>, ctx: ToolContext): void {
-    if (this.state.phase !== "second") return
+    const point = this.axisEnd(values, ctx)
+    if (point !== null) this.placeAxisEnd(point, ctx)
+  }
+
+  /** Where {@link commitAxis} puts the axis' other end. */
+  private axisEnd(
+    values: Record<string, number>,
+    ctx: ToolContext
+  ): Vec3 | null {
+    if (this.state.phase !== "second") return null
     const { first, cursor } = this.state
     const { distance, angle } = values
-    if (!Number.isFinite(distance)) return
+    if (!Number.isFinite(distance)) return null
     const typedAngle = ctx.dynamicInput.getText("angle").trim() !== ""
-    const point = pointAlongCursor(ctx, first, cursor, {
+    return pointAlongCursor(ctx, first, cursor, {
       distance,
       angle: typedAngle && Number.isFinite(angle) ? angle : null,
     })
-    if (point !== null) this.placeAxisEnd(point, ctx)
   }
 
   /**

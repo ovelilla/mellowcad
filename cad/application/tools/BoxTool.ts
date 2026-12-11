@@ -824,6 +824,8 @@ export class BoxTool implements Tool {
       ],
       commit: (values, commitCtx) =>
         this.takeSides(values.length, values.width, commitCtx),
+      point: (values, pointCtx) =>
+        this.sidesCorner(values.length, values.width, pointCtx),
       commitRaw: (commitCtx) => this.commitTypedPoint(commitCtx),
       commandLinePoint: true,
     })
@@ -835,19 +837,26 @@ export class BoxTool implements Tool {
 
   /** The corner `length` by `width` from the first, in the cursor's quadrant. */
   private takeSides(length: number, width: number, ctx: ToolContext): void {
+    const corner = this.sidesCorner(length, width, ctx)
+    if (corner) this.takeCorner(corner, ctx)
+  }
+
+  /** The corner {@link takeSides} takes, or null. */
+  private sidesCorner(
+    length: number,
+    width: number,
+    ctx: ToolContext
+  ): Vec3 | null {
     const state = this.state
-    if (state.phase !== "other") return
+    if (state.phase !== "other") return null
     const from = worldPointToUcs(ctx.ucs, state.base)
     const to = worldPointToUcs(ctx.ucs, state.cursor)
     const sign = (value: number) => (value < 0 ? -1 : 1)
-    this.takeCorner(
-      ucsPointToWorld(ctx.ucs, {
-        x: from.x + sign(to.x - from.x) * length,
-        y: from.y + sign(to.y - from.y) * width,
-        z: from.z,
-      }),
-      ctx
-    )
+    return ucsPointToWorld(ctx.ucs, {
+      x: from.x + sign(to.x - from.x) * length,
+      y: from.y + sign(to.y - from.y) * width,
+      z: from.z,
+    })
   }
 
   /**

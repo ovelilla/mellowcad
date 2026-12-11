@@ -110,7 +110,12 @@ not `CEnter`), as AutoCAD 2023's console reads them. The history writes the over
 (`Specify first point: _END of 99,1`; probes line/p24, p25, p32, p33, p156; the menu's `_mid de`,
 desktop d22); INS's `of` is **unverified** (the probe hung). A point typed after an override is
 found there as a pick is (`_END of 99,1` is 100,0, p25; a deferred `_TAN to 10,0` at LINE's first
-point, p24). An override that finds nothing refuses the point — `No Endpoint found for specified
+point, p24), and so is a number: the direct distance's point, or the box's length and angle
+(LINE, PLINE, 3DPOLY, SPLINE, ELLIPSE's axis, MOVE's and COPY's second point, UCS 3point's;
+RECTANG's and BOX's length and width, their corner) or LINE's offset along a tracking guide, never
+the bare point (`_PER to 27`, line/p215; the box's fields by the same rule, **unverified** on the
+desktop, as is whether its length runs towards the snap marker or the crosshair: here towards the
+point the tool reads). An override that finds nothing refuses the point — `No Endpoint found for specified
 point.`, then the prompt's own refusal (`Invalid point.`, `Point or option keyword required.`) —
 and is gone (p36, p156, p211): Tangent, Extension, Parallel, Apparent Intersection and Nearest are
 named by nothing, `No found for specified point.`, as 2027 writes it (LINE-D11; Nearest es and en
