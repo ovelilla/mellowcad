@@ -1,16 +1,21 @@
 {
-  "lastReview": "2026-12-04",
+  "lastReview": "2026-12-11",
   "intervalDays": 7,
   "deferred": [
     {
       "name": "typescript",
       "version": "7.0.2",
-      "reason": "the `typescript` package stays on 6: typescript-eslint (under eslint-config-next) accepts <6.1.0, still so in 8.74.0 and its canary (studied 2026-12-04), and its tsgo backend itself wants classic 6.0 beside `@typescript/native`; Next's build, test/apiReport.ts (ts.transpileDeclaration and the checker) and @arethetypeswrong use the classic JS API, which 7 replaces with typescript/sync. TypeScript 7.1 is in meanwhile as `@typescript/native` (npm:typescript@7.1.1-rc, the owner's call on 2026-12-04, quarantine skipped by their word), the compiler of `npm run typecheck`: 1.7 s against 6.0.3's 17.3 s. Move it to 7.1's stable when it ships; move `typescript` itself when typescript-eslint admits 7"
+      "reason": "the `typescript` package stays on 6: typescript-eslint (under eslint-config-next) accepts <6.1.0, still so in 8.75.0 (studied 2026-12-11), and eslint-config-next 16.5.1 now declares the same range as its own peer; its tsgo backend itself wants classic 6.0 beside `@typescript/native`; Next's build, test/apiReport.ts (ts.transpileDeclaration and the checker) and @arethetypeswrong use the classic JS API, which 7 replaces with typescript/sync. TypeScript 7.1 is in meanwhile as `@typescript/native` (npm:typescript@7.1.1-rc, the owner's call on 2026-12-04, quarantine skipped by their word), the compiler of `npm run typecheck`: 1.7 s against 6.0.3's 17.3 s; 7.1 is still at that rc on 2026-12-11. Move it to 7.1's stable when it ships; move `typescript` itself when typescript-eslint admits 7"
     },
     {
       "name": "@babel/core",
-      "version": "8.1.4",
-      "reason": "under Babel 8 the React Compiler silently skips components with defaults in destructured parameters (react#37406, still open on 2026-12-04; no release from 8.1.1 to 8.1.4 touches it), and the editor build runs it through @rolldown/plugin-babel"
+      "version": "8.1.5",
+      "reason": "under Babel 8 the React Compiler silently skips components with defaults in destructured parameters (react#37406, still open on 2026-12-11), and the editor build runs it through @rolldown/plugin-babel. Tried on 8.1.5 with babel-plugin-react-compiler 1.0.0: `function A({ size = 16 })` comes out uncompiled, `function B({ size })` compiled; 8.1.5's parameter-default fix (#18730) is not it, and 8.1.6 and 8.1.7 (in the quarantine) name nothing of it. Wait for the issue's fix"
+    },
+    {
+      "name": "fumadocs-mdx",
+      "version": "16.0.1",
+      "reason": "a breaking major: collections are async by default (page.data.body and toc move behind `await page.data.load()`, or `async: false`), getText and the processed Markdown change, and schemas validate where the collection is imported; we already use the Macro API, so `defineDocs` and `applyMdxPreset` stay. 16.1.x is the one worth taking: about 45% less build time on a 300-page site (code tokens compiled to HTML) and pages compiled once on Turbopack, which bears on Vercel's 45-minute limit (docs/next-vercel-usage.md §4), but 16.1.1 also changes how code blocks reach MDX (`code` gets the block's HTML, set `rehypeCodeOptions.tokens: 'jsx'` to keep them), which our transformerTokenClasses and code-block.tsx are written against, and 16.1.1 and 16.1.2 are in the quarantine (published 2026-12-10 and 11). Study 16.1 next review: migrate, then compare the build's time and memory and a page's HTML weight"
     }
   ],
   "acceptedAdvisories": [],

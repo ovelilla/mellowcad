@@ -224,6 +224,14 @@ compilación, que no cambia, y bajo los 8 GB. Si la máquina de Vercel responde 
 10/12 habría tardado unos 24–25 min en vez de 33,6. Sin comprobar hasta el próximo push: su log debe
 decir «using 2 workers».
 
+**Con next 16.5.1** (revisión de dependencias del 11/12/2026): `cpus` sigue decidiendo los
+workers (`getNumberOfWorkers` no cambia; su pool nuevo los arranca a demanda, y las páginas van en
+dos lotes a la vez, así que arrancan los dos). Con 2 núcleos y `.next` vacío, alternando con
+16.4.6 en las mismas condiciones, la memoria baja: el pico de la compilación, de 5,8 a 4,6 GB, y el
+de la fase de páginas, de 4,7 a 3,7 GB; la fase tarda lo mismo (3,5 min, 5.245 páginas). Los dos
+workers trabajan a la vez unos tres minutos y el último minuto y medio uno solo: los lotes son
+mitades fijas y la segunda pesa más, igual en 16.4.6.
+
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
 dibujos), unos 77 s con 1 worker y ~51 con 2. Con 1 worker caben unos 8 más; con 2, unos 17

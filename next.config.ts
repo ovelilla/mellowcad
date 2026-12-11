@@ -34,8 +34,9 @@ const nextConfig: NextConfig = {
     // Hobby's build machine has two, so one worker rendered every page while
     // the main process idled (1.1 of 2 cores busy). On two cores locally
     // (11/12/2026) two cut that phase 34–38 % in alternated runs; three gained
-    // nothing more for 0.7 GB more. The build's 5.7 GB peak is the compile's
-    // either way, under the machine's 8 GB (`docs/next-vercel-usage.md` §4).
+    // nothing more for 0.7 GB more. The build's peak is the compile's either
+    // way (4.6 GB under next 16.5.1), under the machine's 8 GB
+    // (`docs/next-vercel-usage.md` §4).
     cpus: Math.max(2, availableParallelism() - 1),
     // Two root layouts ((marketing) and (app)) leave no common layout to
     // compose a not-found page from, so URLs outside `[locale]` get this one.
