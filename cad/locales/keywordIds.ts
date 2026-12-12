@@ -830,7 +830,11 @@ export const KEYWORD_IDS: Readonly<Record<string, readonly string[]>> = {
     "Guides",
     "Path",
     "Cross",
-    "Settings"
+    "Settings",
+    "COntinuity",
+    "Bulge",
+    "G0",
+    "G1"
   ],
   "PRESSPULL": [
     "Multiple"

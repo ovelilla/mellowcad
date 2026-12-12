@@ -2350,7 +2350,11 @@ export const de: EngineLocale = {
         "Guides": "Führungen",
         "Path": "Pfad",
         "Cross": "Querschnitte",
-        "Settings": "Einstellungen"
+        "Settings": "Einstellungen",
+        "COntinuity": "Kontinuität",
+        "Bulge": "Wölbungsgröße",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Mehrere"
@@ -3324,6 +3328,12 @@ export const de: EngineLocale = {
       "sweepTwistBankOr": "Drehwinkel eingeben oder Neigung für einen nicht-planaren Sweeping-Pfad zulassen",
       "loftSelectOr": "Querschnitte in Reihenfolge der Erhebung wählen oder",
       "loftOption": "Option eingeben",
+      "loftStartPoint": "Erhebungsstartpunkt definieren",
+      "loftEndPoint": "Erhebungsendpunkt bestimmen",
+      "loftStartContinuity": "Erhebungs-Anfangskontinuität eingeben",
+      "loftEndContinuity": "Erhebungs-Endkontinuität eingeben",
+      "loftStartBulge": "Anfängliche Wölbungsgröße der Erhebung eingeben",
+      "loftEndBulge": "Wölbungsgröße des Erhebungsendes eingeben",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -3461,6 +3471,8 @@ export const de: EngineLocale = {
       "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8676,6 +8688,8 @@ export const de: EngineLocale = {
       "loftInvalidType": "Der ausgewählte Querschnitt ist kein gültiger Typ.",
       "loftOpenOrClosed": "Sämtliche Querschnittkurven müssen entweder offen oder geschlossen sein.",
       "loftInvalid": "Die ausgewählten Objekte sind nicht gültig.",
+      "loftPointClosed": "Punkt darf nur mit geschlossenen Querschnitten verwendet werden.",
+      "loftNeedsCurve": "Mindestens ein Querschnitt muss eine Kurve sein.",
       "listLoftSections": [
         "     Querschnitte: ",
         [
@@ -9596,7 +9610,8 @@ export const de: EngineLocale = {
       },
       "LOFT": {
         "Join": "mehrere kurven VErbinden",
-        "Cross": "nur Querschnitte"
+        "Cross": "nur Querschnitte",
+        "Bulge": "Wölbungsgröße"
       },
       "SWEEP": {
         "Base": "Basispunkt"

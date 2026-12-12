@@ -1,5 +1,8 @@
-import { LoftOptions, loftBrep } from "../../geometry/lofts"
+import { LoftOptions, LoftTip, loftBrep } from "../../geometry/lofts"
 import type { LoftSection } from "../../geometry/lofts"
+import { Vec2 } from "../../geometry/Vec2"
+import { Vec3 } from "../../geometry/Vec3"
+import { parseCoordinate } from "../input/coordinateInput"
 import { Entity, EntityId } from "../../domain/entities"
 import { loftSectionOf } from "../../domain/loftSections"
 import { createSweptSolid } from "../../domain/sweptSolids"
@@ -25,10 +28,21 @@ import { withCurrentProperties } from "./currentProperties"
 import { ObjectSelector } from "./objectSelection"
 import { SweepSettings, sweepSettings } from "./sweepSettings"
 
+/** COntinuity and Bulge magnitude as each run starts (l35). */
+const DEFAULT_TIP: LoftTip = { continuity: "G1", bulge: 0.5 }
+
 type LoftState =
   | { readonly phase: "select" }
   | { readonly phase: "mode" }
   | { readonly phase: "option"; readonly ids: readonly EntityId[] }
+  /** POint's: the start point while none is in the set yet, else the end, which closes it. */
+  | { readonly phase: "point"; readonly end: boolean }
+  /** COntinuity's and Bulge magnitude's questions, the start's first. */
+  | {
+      readonly phase: "continuity" | "bulge"
+      readonly ids: readonly EntityId[]
+      readonly ends: readonly ("start" | "end")[]
+    }
   | {
       readonly phase: "erase"
       readonly made: Entity
@@ -56,7 +70,19 @@ type LoftState =
  * valid.` (l30, 33622), and ends. One undo step; the rail runs 3D Tools'
  * macro ({@link LoftTool.ribbonMacro}).
  *
- * WHY POint, Join multiple edges, Guides, Path, Settings and SUrface are
+ * POint (loft/l35–l40) asks `Specify loft start point:` while the set holds
+ * no section, else `Specify loft end point:`, whose answer closes the set;
+ * a point counts as a section (` 2 cross sections selected`), a start point
+ * refuses an open curve found after it (`Point may only be used with closed
+ * cross sections.`, above the count), and the option prompt then offers
+ * `COntinuity` (`Enter loft start continuity [G0/G1] <G1>:`, then the end's
+ * with an end point) and `Bulge magnitude` (`Enter loft start bulge
+ * magnitude <0.5000>:`, a distance, `Value must be positive.` below 0), each
+ * kept for the run only (l35, r1). An end point with no closed curve to
+ * reach says why after its answer, after the count and before the last line
+ * (l39, l40: AutoCAD's preview failing each time).
+ *
+ * WHY Join multiple edges, Guides, Path, Settings and SUrface are
  * offered and left unhandled: their words are AutoCAD's prompts', and the
  * options are refused as ones not built are (SWEEP's SUrface). Open
  * sections, which AutoCAD lofts into a surface, LOFTNORMALS 2 to 6 (Normal
@@ -69,6 +95,15 @@ export class LoftTool implements Tool {
   private state: LoftState = { phase: "select" }
   /** Whether the sections a find must match are closed: none yet, null. */
   private closedSet: boolean | null = null
+  /** POint's points, at the start and the end. */
+  private start: Vec3 | null = null
+  private end: Vec3 | null = null
+  /** COntinuity and Bulge magnitude, the run's only (l35, r1). */
+  private tips: { start: LoftTip; end: LoftTip } = {
+    start: DEFAULT_TIP,
+    end: DEFAULT_TIP,
+  }
+  private lastScreen: Vec2 | null = null
   private readonly selector = new ObjectSelector({
     done: (ctx) => this.closeSet(ctx),
     question: () => "loftSelectOr",
@@ -104,6 +139,9 @@ export class LoftTool implements Tool {
     ctx.setCursor("crosshair")
     this.state = { phase: "select" }
     this.closedSet = null
+    this.start = null
+    this.end = null
+    this.tips = { start: DEFAULT_TIP, end: DEFAULT_TIP }
     ctx.report(
       ctx.text.message("sweepDensity", {
         isolines: ctx.document.getSettings().isolines,
@@ -116,6 +154,9 @@ export class LoftTool implements Tool {
   onDeactivate(ctx: ToolContext): void {
     this.state = { phase: "select" }
     this.closedSet = null
+    this.start = null
+    this.end = null
+    this.tips = { start: DEFAULT_TIP, end: DEFAULT_TIP }
     this.selector.start()
     ctx.dynamicInput.close()
   }
@@ -128,6 +169,18 @@ export class LoftTool implements Tool {
         return { id: "closedProfilesMode", enter: "closedProfilesSolid" }
       case "option":
         return "loftOption"
+      case "point":
+        return this.state.end ? "loftEndPoint" : "loftStartPoint"
+      case "continuity":
+        return this.state.ends[0] === "start"
+          ? "loftStartContinuity"
+          : "loftEndContinuity"
+      case "bulge":
+        return {
+          id:
+            this.state.ends[0] === "start" ? "loftStartBulge" : "loftEndBulge",
+          enter: this.tips[this.state.ends[0]].bulge,
+        }
       case "erase":
         return "eraseDefiningObjects"
     }
@@ -135,6 +188,9 @@ export class LoftTool implements Tool {
 
   defaultOption(): string | null {
     if (this.state.phase === "option") return "Cross"
+    if (this.state.phase === "continuity") {
+      return this.tips[this.state.ends[0]].continuity
+    }
     if (this.state.phase === "erase") return this.settings.erase ? "Yes" : "No"
     return null
   }
@@ -143,6 +199,9 @@ export class LoftTool implements Tool {
     switch (this.state.phase) {
       case "select":
         return this.selector.takes()
+      case "point":
+      case "bulge":
+        return null
       default:
         return "keyword"
     }
@@ -167,8 +226,16 @@ export class LoftTool implements Tool {
           { id: "Path" },
           { id: "Cross" },
           { id: "Settings" },
+          ...(this.start || this.end
+            ? [{ id: "COntinuity" }, { id: "Bulge" }]
+            : []),
           { id: "MOde", hidden: true },
         ]
+      case "point":
+      case "bulge":
+        return []
+      case "continuity":
+        return [{ id: "G0" }, { id: "G1" }]
       case "erase":
         return [{ id: "Yes" }, { id: "No" }]
     }
@@ -183,14 +250,39 @@ export class LoftTool implements Tool {
           this.openKeywords(ctx)
           return "continue"
         }
+        if (id === "POint" && !this.selector.inMode()) {
+          const end = this.start !== null || ctx.selection.toArray().length > 0
+          this.state = { phase: "point", end }
+          this.openPoint(ctx)
+          return "continue"
+        }
         return this.selector.invokeOption(id, ctx) ? "continue" : "unhandled"
       case "mode":
         if (id !== "SOlid") return "unhandled"
         this.backToSelect(ctx)
         return "continue"
-      case "option":
+      case "option": {
+        const ends = this.ends()
+        if ((id === "COntinuity" || id === "Bulge") && ends.length > 0) {
+          this.state = {
+            phase: id === "Bulge" ? "bulge" : "continuity",
+            ids: state.ids,
+            ends,
+          }
+          if (id === "Bulge") this.openBulge(ctx)
+          else this.openKeywords(ctx)
+          return "continue"
+        }
         if (id !== "Cross") return "unhandled"
         return this.loft(state.ids, ctx) === "asked" ? "continue" : "end"
+      }
+      case "continuity":
+        if (id !== "G0" && id !== "G1") return "unhandled"
+        this.setTip(state.ends[0], { continuity: id }, ctx)
+        return "continue"
+      case "point":
+      case "bulge":
+        return "unhandled"
       case "erase":
         if (id !== "Yes" && id !== "No") return "unhandled"
         this.settings.erase = id === "Yes"
@@ -203,6 +295,17 @@ export class LoftTool implements Tool {
     const state = this.state
     switch (state.phase) {
       case "select":
+        // WHY a start point alone is counted: it is a section (l38, ` 1 cross
+        // sections selected` before the refusal), where an empty set says
+        // only the refusal.
+        if (
+          this.start &&
+          !this.selector.inMode() &&
+          ctx.selection.toArray().length === 0
+        ) {
+          this.closeSet(ctx)
+          return true
+        }
         return this.selector.onEnter(ctx)
       case "mode":
         this.backToSelect(ctx)
@@ -210,6 +313,13 @@ export class LoftTool implements Tool {
       case "option":
         if (this.loft(state.ids, ctx) !== "asked") ctx.endCommand()
         return true
+      case "point":
+        return true
+      case "continuity":
+        this.setTip(state.ends[0], {}, ctx)
+        return true
+      case "bulge":
+        return false
       case "erase":
         this.finish(state.made, this.settings.erase ? state.used : [], ctx)
         ctx.endCommand()
@@ -226,16 +336,21 @@ export class LoftTool implements Tool {
   }
 
   wantsSnap(): boolean {
+    if (this.state.phase === "point") return true
     return this.state.phase === "select" && this.selector.wantsSnap()
   }
 
   onPointerMove(input: PointerInput, ctx: ToolContext): void {
+    this.lastScreen = input.screen
     if (this.state.phase === "select") this.selector.onPointerMove(input, ctx)
     else ctx.dynamicInput.setPosition(input.screen)
   }
 
   onPointerDown(input: PointerInput, ctx: ToolContext): void {
     if (this.state.phase === "select") this.selector.onPointerDown(input, ctx)
+    else if (this.state.phase === "point" && input.button === 0) {
+      this.takePoint(input.point, ctx)
+    }
   }
 
   onPointerUp(input: PointerInput, ctx: ToolContext): void {
@@ -276,10 +391,11 @@ export class LoftTool implements Tool {
     this.closedSet = newest === undefined ? null : closedOf(newest)
   }
 
-  /** Why `entity` cannot join the set: no section at all, or open against closed ones; null when it can. */
+  /** Why `entity` cannot join the set: no section at all, open after a start point (l38) or against closed ones; null when it can. */
   private refusal(entity: Entity): MessageId | null {
     const section = loftSectionOf(entity)
     if (section === null) return "loftInvalidType"
+    if (this.start && section === "open") return "loftPointClosed"
     if (this.closedSet === null) return null
     return (section !== "open") === this.closedSet ? null : "loftOpenOrClosed"
   }
@@ -290,19 +406,140 @@ export class LoftTool implements Tool {
     ctx.requestRender()
   }
 
-  /** The set closed, in the order picked (l04: one section ends the command). */
+  /**
+   * The set closed, in the order picked, a point counting as a section (l04:
+   * one section ends the command). An end point with nothing closed to reach
+   * says why, before the count and after it (l39, l40).
+   */
   private closeSet(ctx: ToolContext): void {
     const ids = ctx.selection.toArray()
     ctx.selection.clear()
     this.closedSet = null
-    ctx.report(ctx.text.message("loftSelected", { count: ids.length }))
-    if (ids.length < 2) {
+    const trouble = this.pointTrouble(ids, ctx)
+    if (trouble && this.end) ctx.report(ctx.text.message(trouble), "error")
+    const count = ids.length + this.ends().length
+    ctx.report(ctx.text.message("loftSelected", { count }))
+    if (count < 2) {
       ctx.report(ctx.text.message("loftTwoProfiles"), "error")
       ctx.endCommand()
       return
     }
+    if (trouble) ctx.report(ctx.text.message(trouble), "error")
     this.state = { phase: "option", ids }
     this.openKeywords(ctx)
+  }
+
+  /** The points given, start first. */
+  private ends(): ("start" | "end")[] {
+    return [
+      ...(this.start ? ["start" as const] : []),
+      ...(this.end ? ["end" as const] : []),
+    ]
+  }
+
+  /** Why the points cannot be lofted to: no curve at all (l40), or open ones (l39). */
+  private pointTrouble(
+    ids: readonly EntityId[],
+    ctx: ToolContext
+  ): MessageId | null {
+    if (!this.start && !this.end) return null
+    const sections = ids.map((id) => {
+      const entity = ctx.document.get(id)
+      return entity ? loftSectionOf(entity) : null
+    })
+    if (sections.length === 0) return "loftNeedsCurve"
+    return sections.some((s) => s === "open") ? "loftPointClosed" : null
+  }
+
+  private takePoint(point: Vec3, ctx: ToolContext): void {
+    const state = this.state
+    if (state.phase !== "point") return
+    ctx.dynamicInput.close()
+    if (state.end) {
+      this.end = point
+      this.state = { phase: "select" }
+      this.closeSet(ctx)
+      return
+    }
+    this.start = point
+    this.backToSelect(ctx)
+  }
+
+  /** One of COntinuity's or Bulge magnitude's answers, then the end's or back to the options. */
+  private setTip(
+    which: "start" | "end",
+    change: Partial<LoftTip>,
+    ctx: ToolContext
+  ): void {
+    const state = this.state
+    if (state.phase !== "continuity" && state.phase !== "bulge") return
+    this.tips = { ...this.tips, [which]: { ...this.tips[which], ...change } }
+    const ends = state.ends.slice(1)
+    if (ends.length === 0) {
+      this.state = { phase: "option", ids: state.ids }
+      this.openKeywords(ctx)
+      return
+    }
+    this.state = { ...state, ends }
+    if (state.phase === "bulge") this.openBulge(ctx)
+    else this.openKeywords(ctx)
+  }
+
+  private openPoint(ctx: ToolContext): void {
+    const prompt =
+      this.state.phase === "point" && this.state.end
+        ? "loftEndPoint"
+        : "loftStartPoint"
+    ctx.dynamicInput.open({
+      fields: [{ id: "point", prompt, kind: "coordinate" }],
+      commit: () => {},
+      commitRaw: (commitCtx) => {
+        const text = commitCtx.dynamicInput.getText("point").trim()
+        // WHY Enter asks again: the point is not optional (AllowNone false, l35).
+        if (text === "") return true
+        const point = parseCoordinate(text, {
+          lastPoint: commitCtx.lastPoint,
+          relativeByDefault: false,
+          ucs: commitCtx.ucs,
+          elevation: commitCtx.elevation,
+        })
+        if (!point) return false
+        this.takePoint(point, commitCtx)
+        return true
+      },
+    })
+    ctx.dynamicInput.setPosition(this.lastScreen ?? { x: 0, y: 0 })
+    ctx.requestRender()
+  }
+
+  private openBulge(ctx: ToolContext): void {
+    const state = this.state
+    if (state.phase !== "bulge") return
+    const which = state.ends[0]
+    ctx.dynamicInput.open({
+      fields: [
+        {
+          id: "bulge",
+          prompt: which === "start" ? "loftStartBulge" : "loftEndBulge",
+          kind: "distance",
+        },
+      ],
+      commit: (values, commitCtx) => {
+        const bulge = values.bulge
+        if (!Number.isFinite(bulge)) return
+        if (bulge < 0) {
+          commitCtx.report(
+            commitCtx.text.message("valueMustBePositive"),
+            "error"
+          )
+          return
+        }
+        this.setTip(which, { bulge }, commitCtx)
+      },
+    })
+    ctx.dynamicInput.setDefault("bulge", this.tips[which].bulge)
+    ctx.dynamicInput.setPosition(this.lastScreen ?? { x: 0, y: 0 })
+    ctx.requestRender()
   }
 
   /**
@@ -314,7 +551,10 @@ export class LoftTool implements Tool {
     ctx: ToolContext
   ): "made" | "asked" | "failed" {
     const settings = ctx.document.getSettings()
+    const trouble = this.pointTrouble(ids, ctx)
+    if (trouble) ctx.report(ctx.text.message(trouble), "error")
     const sections: LoftSection[] = []
+    if (this.start) sections.push({ kind: "point", point: this.start })
     for (const id of ids) {
       const entity = ctx.document.get(id)
       const section = entity ? loftSectionOf(entity) : null
@@ -336,10 +576,13 @@ export class LoftTool implements Tool {
             noTwist: (param & 1) !== 0,
             alignDirection: (param & 2) !== 0,
             simplify: (param & 4) !== 0,
+            startTip: this.tips.start,
+            endTip: this.tips.end,
           }
         : null
+    if (this.end) sections.push({ kind: "point", point: this.end })
     const made =
-      options && sections.length === ids.length
+      options && !trouble && sections.length === ids.length + this.ends().length
         ? loftBrep(sections, options)
         : null
     if (!made?.brep) {
@@ -351,7 +594,7 @@ export class LoftTool implements Tool {
     const solid = withCurrentProperties(
       createSweptSolid(
         made.brep,
-        { kind: "loft", sections: ids.length },
+        { kind: "loft", sections: sections.length },
         ctx.document.getCurrentLayerId()
       ),
       ctx

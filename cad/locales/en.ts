@@ -2553,6 +2553,12 @@ export const en: EngineCatalog = {
       "sweepTwistBankOr": "Enter twist angle or allow banking for a non-planar sweep path",
       "loftSelectOr": "Select cross sections in lofting order or",
       "loftOption": "Enter an option",
+      "loftStartPoint": "Specify loft start point",
+      "loftEndPoint": "Specify loft end point",
+      "loftStartContinuity": "Enter loft start continuity",
+      "loftEndContinuity": "Enter loft end continuity",
+      "loftStartBulge": "Enter loft start bulge magnitude",
+      "loftEndBulge": "Enter loft end bulge magnitude",
       "presspullSelect": "Select object or bounded area",
       "presspullHeightOr": "Specify extrusion height or",
       "presspullOffsetOr": "Specify offset distance or",
@@ -2690,6 +2696,8 @@ export const en: EngineCatalog = {
       "sweepTwistBankOr": "tight"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -7884,6 +7892,8 @@ export const en: EngineCatalog = {
       "loftInvalidType": "Selected cross section is not a valid type.",
       "loftOpenOrClosed": "Cross-section curves must be all open or all closed.",
       "loftInvalid": "The selected entities are not valid.",
+      "loftPointClosed": "Point may only be used with closed cross sections.",
+      "loftNeedsCurve": "At least one cross section must be a curve.",
       "listLoftSections": [
         "   Cross sections: ",
         [
@@ -8801,7 +8811,8 @@ export const en: EngineCatalog = {
       },
       "LOFT": {
         "Join": "Join multiple edges",
-        "Cross": "Cross sections only"
+        "Cross": "Cross sections only",
+        "Bulge": "Bulge magnitude"
       },
       "SLICE": {
         "Object": "planar Object",

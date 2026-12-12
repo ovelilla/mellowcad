@@ -2414,7 +2414,11 @@ export const cs: EngineLocale = {
         "Guides": "Vodicí",
         "Path": "Trajektorie",
         "Cross": "Průřezy",
-        "Settings": "naStavení"
+        "Settings": "naStavení",
+        "COntinuity": "Spojitost",
+        "Bulge": "vyBoulení",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Násobně"
@@ -3387,6 +3391,12 @@ export const cs: EngineLocale = {
       "sweepTwistBankOr": "Zadejte úhel natočení nebo povolte náklon nerovinné trajektorie tažení",
       "loftSelectOr": "Vyberte průřezy v pořadí šablonování nebo",
       "loftOption": "Zadejte možnost",
+      "loftStartPoint": "Určete počáteční bod šablonování",
+      "loftEndPoint": "Určete koncový bod šablonování",
+      "loftStartContinuity": "Zadejte počáteční spojitost šablonování",
+      "loftEndContinuity": "Zadejte koncovou spojitost šablonování",
+      "loftStartBulge": "Zadejte velikost počátečního vyboulení při šablonování",
+      "loftEndBulge": "Zadejte velikost koncového vyboulení při šablonování",
       "presspullSelect": "Vyberte objekt nebo ohraničenou oblast",
       "presspullHeightOr": "Určete výšku vysunutí nebo",
       "presspullOffsetOr": "Určete vzdálenost ekvidistanty nebo",
@@ -3524,6 +3534,8 @@ export const cs: EngineLocale = {
       "sweepTwistBankOr": "tight"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8880,6 +8892,8 @@ export const cs: EngineLocale = {
       "loftInvalidType": "Vybraný průřez platného typu.",
       "loftOpenOrClosed": "Křivky průřezu musí být všechny otevřené nebo všechny zavřené.",
       "loftInvalid": "Vybrané entity nejsou platné.",
+      "loftPointClosed": "Bod lze použít pouze u zavřených průřezů.",
+      "loftNeedsCurve": "Nejméně jeden průřez musí být křivka.",
       "listLoftSections": [
         "          průřezy: ",
         [
@@ -9844,7 +9858,8 @@ export const cs: EngineLocale = {
       },
       "LOFT": {
         "Join": "SPojit více hran",
-        "Cross": "pouze Průřezy"
+        "Cross": "pouze Průřezy",
+        "Bulge": "velikost vyBoulení"
       },
       "SWEEP": {
         "Base": "Základní bod"

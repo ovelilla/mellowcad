@@ -2352,7 +2352,11 @@ export const it: EngineLocale = {
         "Guides": "Guide",
         "Path": "Traiettoria",
         "Cross": "trasVersali",
-        "Settings": "Impostazioni"
+        "Settings": "Impostazioni",
+        "COntinuity": "COntinuità",
+        "Bulge": "Curvatura",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Multiplo"
@@ -3325,6 +3329,12 @@ export const it: EngineLocale = {
       "sweepTwistBankOr": "Immettere angolo di torsione o consentire l'inclinazione per un percorso di sweep non piano",
       "loftSelectOr": "Selezionare sezioni trasversali in ordine di loft o",
       "loftOption": "Digitare un'opzione",
+      "loftStartPoint": "Specificare punto iniziale di loft",
+      "loftEndPoint": "Specificare punto finale loft",
+      "loftStartContinuity": "Immettere continuità iniziale loft",
+      "loftEndContinuity": "Digitare continuità finale loft",
+      "loftStartBulge": "Digitare ampiezza curvatura iniziale loft",
+      "loftEndBulge": "Immettere ampiezza curvatura finale loft",
       "presspullSelect": "Selezionare l'oggetto o l'area delimitata",
       "presspullHeightOr": "Specificare altezza di estrusione o",
       "presspullOffsetOr": "Specificare distanza di offset o",
@@ -3462,6 +3472,8 @@ export const it: EngineLocale = {
       "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8670,6 +8682,8 @@ export const it: EngineLocale = {
       "loftInvalidType": "Tipo di sezione trasversale selezionato non valido.",
       "loftOpenOrClosed": "Le curve sezione trasversale devono essere tutte aperte o tutte chiuse.",
       "loftInvalid": "Le entità selezionate non sono valide.",
+      "loftPointClosed": "Il punto può essere utilizzato solo con le sezioni trasversali chiuse.",
+      "loftNeedsCurve": "Almeno una sezione trasversale deve essere una curva.",
       "listLoftSections": [
         "Sezioni trasversali: ",
         [
@@ -9591,7 +9605,8 @@ export const it: EngineLocale = {
       },
       "LOFT": {
         "Join": "UNisci più spigoli",
-        "Cross": "solo sezioni trasVersali"
+        "Cross": "solo sezioni trasVersali",
+        "Bulge": "ampiezza Curvatura"
       },
       "SWEEP": {
         "Base": "punto Base"

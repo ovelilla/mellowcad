@@ -377,3 +377,166 @@ describe("the NURBS surface's derivatives", () => {
     )
   })
 })
+
+describe("a loft to a point (POint, loft/l35–l50)", () => {
+  const apex = (x: number, y: number, z: number): LoftSection => ({
+    kind: "point",
+    point: { x, y, z },
+  })
+  const sideNet = (sections: LoftSection[], options = SMOOTH) => {
+    const s = lofted(sections, options).faces[0].surface
+    if (s.kind !== "nurbs") throw new Error(`a ${s.kind}`)
+    return s.surface
+  }
+  const column = (net: ReturnType<typeof sideNet>) =>
+    net.points[0].map((p) => [p.x, p.y, p.z])
+
+  it("rounds the point by its bulge: the parabola leaving it flat (l42, l46, l64)", () => {
+    // The middle row a circle of a quarter of the radius at 0.5 (MPDUMP's
+    // 1.25 of 5); ACIS's MASSPROP is its fit's, 641.4406, 785.4129, 1151.8753.
+    const net = sideNet([apex(0, 0, 0), circle(0, 0, 20, 5)])
+    const middle = net.points[0][1]
+    expect(middle.x * 1.5).toBeCloseTo(1.25, 12)
+    expect(middle.z).toBeCloseTo(0, 12)
+    const volume = (bulge: number) =>
+      brepVolume(
+        lofted([apex(0, 0, 0), circle(0, 0, 20, 5)], {
+          ...SMOOTH,
+          startTip: { continuity: "G1", bulge },
+        })
+      )
+    // Its radius 5 (b v (1 − v) + v²) at the height 20 v².
+    const exact = (b: number) =>
+      1000 * Math.PI * ((b * b) / 4 + (2 * b * (1 - b)) / 5 + (1 - b) ** 2 / 6)
+    expect(volume(0.5)).toBeCloseTo(exact(0.5), 7)
+    expect(exact(0.5)).toBeCloseTo(641.4085, 4)
+    expect(volume(1)).toBeCloseTo(250 * Math.PI, 7)
+    expect(volume(2)).toBeCloseTo(exact(2), 7)
+  })
+
+  it("makes a cone of G0 or no bulge, and of Ruled (l41, l48: 523.5988)", () => {
+    for (const options of [
+      { ...SMOOTH, startTip: { continuity: "G0", bulge: 0.5 } } as const,
+      { ...SMOOTH, startTip: { continuity: "G1", bulge: 0 } } as const,
+      RULED,
+    ]) {
+      const brep = lofted([apex(0, 0, 0), circle(0, 0, 20, 5)], options)
+      expect(brep.faces.map((f) => f.surface.kind)).toEqual(["cone", "plane"])
+      expect(brepVolume(brep)).toBeCloseTo((Math.PI * 25 * 20) / 3, 9)
+    }
+    // Off the axis, straight but no cone (l47: 523.598776, Cavalieri's).
+    const oblique = lofted([apex(3, 1, 0), circle(0, 0, 20, 5)], {
+      ...SMOOTH,
+      startTip: { continuity: "G0", bulge: 0.5 },
+    })
+    expect(oblique.faces[0].surface.kind).toBe("nurbs")
+    expect(brepVolume(oblique)).toBeCloseTo((Math.PI * 25 * 20) / 3, 9)
+  })
+
+  it("leaves a polygon from the point by twice its bulge, a side's points projected (l43, l44: exact)", () => {
+    const square = polygon([-5, -5, 20], [5, -5, 20], [5, 5, 20], [-5, 5, 20])
+    const pyramid = lofted([apex(0, 0, 0), square])
+    expect(pyramid.faces.filter((f) => f.surface.kind === "nurbs").length).toBe(
+      4
+    )
+    expect(brepVolume(pyramid)).toBeCloseTo(1000, 9)
+    expect(
+      brepVolume(
+        lofted([apex(0, 0, 0), square], {
+          ...SMOOTH,
+          startTip: { continuity: "G0", bulge: 0.5 },
+        })
+      )
+    ).toBeCloseTo(2000 / 3, 9)
+    // The irregular quadrilateral of l44 over a point inside it: from the
+    // point, not a centre (560, ten times its area).
+    const quad = polygon([0, 0, 20], [12, 0, 20], [10, 6, 20], [0, 4, 20])
+    expect(brepVolume(lofted([apex(5, 2, 0), quad]))).toBeCloseTo(560, 9)
+  })
+
+  it("leaves an end point the same way, mirrored (l66)", () => {
+    const net = column(sideNet([circle(0, 0, 20, 5), apex(0, 0, 40)]))
+    // MPDUMP's l66: (5, 0, 20), (2.5, 0, 33.3333), (0.8333, 0, 40), (0, 0, 40).
+    const pt2 = [
+      [5, 0, 20],
+      [2.5, 0, 33.33333],
+      [0.83333, 0, 40],
+      [0, 0, 40],
+    ]
+    net.forEach((p, i) =>
+      p.forEach((x, k) => expect(x).toBeCloseTo(pt2[i][k], 4))
+    )
+  })
+
+  it("refuses a point beside more sections and one at each end (l37, l45, l65)", () => {
+    // ACIS's MASSPROP is no Hermite through its own columns there: l45's
+    // column through the start makes 4375.25 turned round, MASSPROP 4316.26.
+    expect(
+      loftBrep(
+        [apex(0, 0, 0), circle(0, 0, 10, 8), circle(0, 0, 30, 3)],
+        SMOOTH
+      ).refusal
+    ).toBe("pointed")
+    expect(
+      loftBrep(
+        [circle(0, 0, 0, 8), circle(0, 0, 20, 3), apex(0, 0, 40)],
+        SMOOTH
+      ).refusal
+    ).toBe("pointed")
+    expect(
+      loftBrep([apex(0, 0, 0), circle(0, 0, 20, 5), apex(0, 0, 40)], SMOOTH)
+        .refusal
+    ).toBe("pointed")
+  })
+
+  it("keeps the take-off in a plane square to a tilted section (l50)", () => {
+    const c = Math.cos(Math.PI / 6)
+    const s = Math.sin(Math.PI / 6)
+    const tilted: LoftSection = {
+      kind: "ellipse",
+      center: { x: 20 * s, y: 0, z: 20 * c },
+      majorAxis: { x: 5 * c, y: 0, z: -5 * s },
+      minorAxis: { x: 0, y: 5, z: 0 },
+    }
+    expect(brepVolume(lofted([apex(0, 0, 0), tilted]))).toBeCloseTo(641.4085, 3)
+  })
+
+  it("refuses a point not at an end, two points alone and a point in the section's plane (l40, l49)", () => {
+    expect(
+      loftBrep(
+        [circle(0, 0, 0, 5), apex(0, 0, 10), circle(0, 0, 20, 5)],
+        SMOOTH
+      ).refusal
+    ).toBe("unable")
+    expect(loftBrep([apex(0, 0, 0), apex(0, 0, 40)], SMOOTH).refusal).toBe(
+      "unable"
+    )
+    // AutoCAD makes a solid of no volume there.
+    expect(
+      loftBrep([apex(0, 0, 20), circle(0, 0, 20, 5)], SMOOTH).refusal
+    ).toBe("unable")
+  })
+
+  it("is a sound solid of the kernel: inside, meshed, in Hidden, cut", () => {
+    const brep = lofted([apex(0, 0, 0), circle(0, 0, 20, 5)])
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(pointInSolid(brep, { x: 0, y: 0, z: 10 }, 1e-6)).toBe("inside")
+    expect(pointInSolid(brep, { x: 4, y: 0, z: 2 }, 1e-6)).toBe("outside")
+    expect(meshArea(faceMesh(brep, brep.faces[0]))).toBeGreaterThan(0)
+    expect(viewLines([brep], { x: 0, y: -1, z: 0 })[0].length).toBeGreaterThan(
+      1
+    )
+    expect(brepIsolines(brep, 4).length).toBeGreaterThan(0)
+    const bar = roundBrep(
+      { x: 0, y: -10, z: 15 },
+      { x: 0, y: 1, z: 0 },
+      { x: 0, y: 0, z: 1 },
+      1,
+      1,
+      20,
+      1
+    )
+    const cut = brepBoolean("subtract", brep, bar)
+    expect(cut && brepIsClosed(cut)).toBe(true)
+  })
+})

@@ -2403,7 +2403,11 @@ export const pl: EngineLocale = {
         "Guides": "Prowadnice",
         "Path": "śCieżka",
         "Cross": "Tylko",
-        "Settings": "Ustawienia"
+        "Settings": "Ustawienia",
+        "COntinuity": "ciągłOść",
+        "Bulge": "Wypukłości",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Wiele"
@@ -3376,6 +3380,12 @@ export const pl: EngineLocale = {
       "sweepTwistBankOr": "Podaj kąt skrętu lub zezwalaj na brzegowanie dla ścieżki przeciągnięcia niepłaskiego",
       "loftSelectOr": "Wybierz przekroje poprzeczne w kolejności wyciągnięcia lub",
       "loftOption": "Wprowadź opcję",
+      "loftStartPoint": "Określ punkt początkowy wyciągnięcia",
+      "loftEndPoint": "Określ punkt końcowy wyciągnięcia",
+      "loftStartContinuity": "Podaj ciągłość początkową wyciągnięcia",
+      "loftEndContinuity": "Podaj ciągłość końcową wyciągnięcia",
+      "loftStartBulge": "Podaj wielkość wypukłości początkowej wyciągnięcia",
+      "loftEndBulge": "Podaj wielkość wypukłości końcowej wyciągnięcia",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -3513,6 +3523,8 @@ export const pl: EngineLocale = {
       "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8790,6 +8802,8 @@ export const pl: EngineLocale = {
       "loftInvalidType": "Nieprawidłowy typ wybranego przekroju poprzecznego.",
       "loftOpenOrClosed": "Krzywe przekroju poprzecznego muszą być wszystkie otwarte lub wszystkie zamknięte.",
       "loftInvalid": "Wybrano niewłaściwe elementy.",
+      "loftPointClosed": "Punkt może być użyty wyłącznie z zamkniętymi przekrojami poprzecznymi.",
+      "loftNeedsCurve": "Przynajmniej jeden przekrój poprzeczny musi być krzywą.",
       "listLoftSections": [
         "Przekroje poprzeczne: ",
         [
@@ -9719,7 +9733,8 @@ export const pl: EngineLocale = {
       },
       "LOFT": {
         "Join": "POŁącz wiele krawędzi",
-        "Cross": "Tylko przekroje poprzeczne"
+        "Cross": "Tylko przekroje poprzeczne",
+        "Bulge": "wielkość Wypukłości"
       },
       "SWEEP": {
         "Base": "punkt Bazowy"

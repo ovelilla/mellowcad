@@ -1629,6 +1629,10 @@ declare const source: {
         "Path": string
         "Cross": string
         "Settings": string
+        "COntinuity": string
+        "Bulge": string
+        "G0": string
+        "G1": string
       }
       "PRESSPULL": {
         "Multiple": string
@@ -2506,6 +2510,12 @@ declare const source: {
       "sweepTwistBankOr": string
       "loftSelectOr": string
       "loftOption": string
+      "loftStartPoint": string
+      "loftEndPoint": string
+      "loftStartContinuity": string
+      "loftEndContinuity": string
+      "loftStartBulge": string
+      "loftEndBulge": string
       "presspullSelect": string
       "presspullHeightOr": string
       "presspullOffsetOr": string
@@ -2637,6 +2647,8 @@ declare const source: {
       "sweepTwistBankOr": string
     }
     "answerForms": {
+      "loftStartPoint": string
+      "loftEndPoint": string
       "patternScaleVaries": string
       "patternAngleVaries": string
       "dimStyleRedefine": string
@@ -3407,6 +3419,8 @@ declare const source: {
       "loftInvalidType": string
       "loftOpenOrClosed": string
       "loftInvalid": string
+      "loftPointClosed": string
+      "loftNeedsCurve": string
       "listLoftSections": string
       "listLoftPath": string
       "listLoftGuides": string
@@ -3724,6 +3738,7 @@ declare const source: {
       "LOFT": {
         "Join": string
         "Cross": string
+        "Bulge": string
       }
       "SLICE": {
         "Object": string

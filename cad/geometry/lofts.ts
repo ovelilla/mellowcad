@@ -47,11 +47,28 @@ import { Builder } from "./sweeps"
  *   similar sections a cone or a cylinder (l01, l23, l25), coplanar sides a
  *   plane (l13).
  *
+ * - A point (POint) starts or ends the loft, before a closed section or
+ *   after one (loft/l35–l50): its row is the point repeated, its end no cap.
+ *   Straight (G0, a bulge of 0, l41, or Ruled, l48) it is a cone's or a
+ *   pyramid's apex; with G1, the default, the side leaves it flat, square to
+ *   the next section's normal: its tangent is the bulge magnitude times the
+ *   section point's offset from the section's centre for a circle or an
+ *   ellipse (l42, l46, l64: 0.5 makes the middle row a quarter of the
+ *   radius), and twice that times the section point projected on the
+ *   point's plane, from the point, for a polygon (l43, l44: exact, 1000 and
+ *   560; the irregular quadrilateral of l44 says the point, not a centre).
+ *   The two make the parabola through that tangent (l42, l66's end point
+ *   mirrored). A point beside more sections, or one at each end, is not
+ *   built (see {@link LoftRefusal}).
+ *
  * In this kernel the surface is a true NURBS: every section of a loft is
  * given the same rational form along its parameter (an ellipse's four
  * quarters from its start, a side's line), so the Hermite's points across
  * them are the sections' own control points combined, each column sharing
- * its weight.
+ * its weight. A circle's take-off at a point is the scaled copy of its row,
+ * so that holds there too. ACIS fits a circle lofted to a point (its curve
+ * strays up to 4.9e-4 from the circle in l42), and MASSPROP measures the fit:
+ * 641.4406 where the exact surface holds 641.4085.
  */
 
 /** A closed cross section: an ellipse (a circle's axes as long) run from `majorAxis` towards `minorAxis`, or a polygon's corners in order. */
@@ -63,6 +80,14 @@ export type LoftSection =
       readonly minorAxis: Vec3
     }
   | { readonly kind: "polygon"; readonly corners: readonly Vec3[] }
+  /** POint's: only first or last, beside a closed section. */
+  | { readonly kind: "point"; readonly point: Vec3 }
+
+/** How the loft leaves a point: LOFT's COntinuity and Bulge magnitude (G1 and 0.5 at first). */
+export interface LoftTip {
+  readonly continuity: "G0" | "G1"
+  readonly bulge: number
+}
 
 export interface LoftOptions {
   /** LOFTNORMALS 0 or 1. */
@@ -71,6 +96,9 @@ export interface LoftOptions {
   readonly noTwist: boolean
   readonly alignDirection: boolean
   readonly simplify: boolean
+  /** A point's take-off at the start or the end; G1 and 0.5 when left out. */
+  readonly startTip?: LoftTip
+  readonly endTip?: LoftTip
 }
 
 /**
@@ -78,10 +106,11 @@ export interface LoftOptions {
  * law no probe pinned (l03, l09, l10, l16–l18: a circle split at points one
  * of which no rule reproduces); smooth through three or more whose
  * corresponding points lie unequally far apart, spaced by a law no probe
- * pinned (l14: 0.63747 where their mean distance gives 0.63546); or no sound
- * solid.
+ * pinned (l14: 0.63747 where their mean distance gives 0.63546); a point
+ * with more than one section, by a surface no probe pinned (l37, l45, l65);
+ * or no sound solid.
  */
-export type LoftRefusal = "mixed" | "spacing" | "unable"
+export type LoftRefusal = "mixed" | "spacing" | "pointed" | "unable"
 
 export type LoftResult =
   | { readonly brep: Brep; readonly refusal?: undefined }
@@ -106,6 +135,14 @@ type Placed =
       readonly normal: Vec3
       readonly corners: readonly Vec3[]
     }
+  | {
+      readonly kind: "point"
+      readonly center: Vec3
+      /** The next section's, or the one before's at the end. */
+      readonly normal: Vec3
+    }
+
+type PlacedCurve = Exclude<Placed, { kind: "point" }>
 
 const SQRT1_2 = Math.SQRT1_2
 
@@ -113,7 +150,9 @@ const SQRT1_2 = Math.SQRT1_2
 const QUARTERS = [0, 0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1, 1]
 const QUARTER_WEIGHTS = [1, SQRT1_2, 1, SQRT1_2, 1, SQRT1_2, 1, SQRT1_2, 1]
 
-function ellipseNet(s: Extract<Placed, { kind: "ellipse" }>): Vec3[] {
+function ellipseNet(s: Placed): Vec3[] {
+  if (s.kind === "point") return QUARTER_WEIGHTS.map(() => s.center)
+  if (s.kind !== "ellipse") return []
   const { center: c, a, b } = s
   const at = (x: number, y: number) => add3(c, add3(scale3(a, x), scale3(b, y)))
   return [
@@ -148,7 +187,9 @@ function centroidOf(points: readonly Vec3[]): Vec3 {
 }
 
 /** A section's centre and the normal its own way round turns about; null where a polygon is not flat. */
-function frameOf(s: LoftSection): { center: Vec3; normal: Vec3 } | null {
+function frameOf(
+  s: Exclude<LoftSection, { kind: "point" }>
+): { center: Vec3; normal: Vec3 } | null {
   if (s.kind === "ellipse") {
     const normal = normalize3(cross3(s.majorAxis, s.minorAxis))
     return normal ? { center: s.center, normal } : null
@@ -169,21 +210,28 @@ function frameOf(s: LoftSection): { center: Vec3; normal: Vec3 } | null {
  * next section, the last from the one before —, or, where its plane holds
  * that way, as the one before faces; an ellipse started where its centre
  * sees the first's start, a polygon at the turn of its corners nearest the
- * last's (No twist).
+ * last's (No twist). A point takes the normal of the section beside it; the
+ * first curve is the one the others start from.
  */
 function placed(
   sections: readonly LoftSection[],
   options: LoftOptions
 ): Placed[] | null {
-  const frames = sections.map(frameOf)
+  const frames = sections.map((s) =>
+    s.kind === "point" ? { center: s.point, normal: null } : frameOf(s)
+  )
   if (frames.some((f) => f === null)) return null
-  const fs = frames as { center: Vec3; normal: Vec3 }[]
-  const out: Placed[] = []
+  const fs = frames as { center: Vec3; normal: Vec3 | null }[]
+  const out: (PlacedCurve | null)[] = []
+  let previous: PlacedCurve | null = null
   const last = sections.length - 1
   for (let k = 0; k < sections.length; k++) {
     const s = sections[k]
     const own = fs[k].normal
-    const previous = k === 0 ? null : out[k - 1]
+    if (s.kind === "point" || own === null) {
+      out.push(null)
+      continue
+    }
     // WHY the way it goes, not the last's normal: a section turned a
     // quarter or more from the last would run round backwards, the side
     // folded flat onto itself.
@@ -192,7 +240,7 @@ function placed(
         ? sub3(fs[k + 1].center, fs[k].center)
         : sub3(fs[k].center, fs[k - 1].center)
     const along = dot3(own, normalize3(goes) ?? { x: 0, y: 0, z: 0 })
-    let way =
+    let way: number =
       Math.abs(along) > 1e-9
         ? Math.sign(along)
         : previous
@@ -206,8 +254,8 @@ function placed(
     if (s.kind === "ellipse") {
       const minor = scale3(s.minorAxis, way)
       let theta = 0
-      if (previous && options.noTwist) {
-        const first = out[0]
+      const first = out.find((p) => p !== null)
+      if (first && options.noTwist) {
         const seam =
           first.kind === "ellipse"
             ? first.a
@@ -223,7 +271,7 @@ function placed(
       const sn = Math.sin(theta)
       const ma = length3(s.majorAxis)
       const mi = length3(s.minorAxis)
-      out.push({
+      previous = {
         kind: "ellipse",
         center: s.center,
         normal,
@@ -231,17 +279,19 @@ function placed(
         b: add3(scale3(s.majorAxis, -sn), scale3(minor, c)),
         major: ma >= mi ? s.majorAxis : scale3(minor, 1),
         ratio: Math.min(ma, mi) / Math.max(ma, mi),
-      })
+      }
+      out.push(previous)
       continue
     }
-    let corners =
+    let corners: Vec3[] =
       way > 0 ? [...s.corners] : [s.corners[0], ...s.corners.slice(1).reverse()]
     if (previous && previous.kind === "polygon" && options.noTwist) {
+      const before = previous
       const n = corners.length
       const apart = (shift: number) => {
         let sum = 0
         for (let i = 0; i < n; i++) {
-          sum += length3(sub3(corners[(i + shift) % n], previous.corners[i]))
+          sum += length3(sub3(corners[(i + shift) % n], before.corners[i]))
         }
         return sum
       }
@@ -257,9 +307,23 @@ function placed(
       }
       corners = corners.map((_, i) => corners[(i + best) % n])
     }
-    out.push({ kind: "polygon", center: fs[k].center, normal, corners })
+    previous = { kind: "polygon", center: fs[k].center, normal, corners }
+    out.push(previous)
   }
-  return out
+  const placedAll: Placed[] = []
+  for (let k = 0; k < out.length; k++) {
+    const p = out[k]
+    const beside = out[k === 0 ? 1 : k - 1]
+    if (p) placedAll.push(p)
+    else if (beside) {
+      placedAll.push({
+        kind: "point",
+        center: fs[k].center,
+        normal: beside.normal,
+      })
+    } else return null
+  }
+  return placedAll
 }
 
 /** Samples along a section the spacing of the next is read at. */
@@ -274,24 +338,31 @@ function chordParameters(sections: readonly Placed[]): number[] | null {
   for (let k = 1; k < sections.length; k++) {
     const a = sections[k - 1]
     const b = sections[k]
+    const curve = a.kind === "point" ? b : a
     const lengths: number[] = []
-    if (a.kind === "ellipse" && b.kind === "ellipse") {
+    if (curve.kind === "ellipse") {
       for (let i = 0; i < SPACING_SAMPLES; i++) {
         const t = (2 * Math.PI * i) / SPACING_SAMPLES
-        const at = (s: typeof a) =>
-          add3(
-            s.center,
-            add3(scale3(s.a, Math.cos(t)), scale3(s.b, Math.sin(t)))
-          )
+        const at = (s: Placed) =>
+          s.kind === "ellipse"
+            ? add3(
+                s.center,
+                add3(scale3(s.a, Math.cos(t)), scale3(s.b, Math.sin(t)))
+              )
+            : s.center
         lengths.push(length3(sub3(at(b), at(a))))
       }
-    } else if (a.kind === "polygon" && b.kind === "polygon") {
-      const n = a.corners.length
+    } else if (curve.kind === "polygon") {
+      const n = curve.corners.length
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n
-        lengths.push(length3(sub3(b.corners[i], a.corners[i])))
-        const mid = (s: typeof a) =>
-          scale3(add3(s.corners[i], s.corners[j]), 0.5)
+        const corner = (s: Placed) =>
+          s.kind === "polygon" ? s.corners[i] : s.center
+        const mid = (s: Placed) =>
+          s.kind === "polygon"
+            ? scale3(add3(s.corners[i], s.corners[j]), 0.5)
+            : s.center
+        lengths.push(length3(sub3(corner(b), corner(a))))
         lengths.push(length3(sub3(mid(b), mid(a))))
       }
     } else return null
@@ -330,25 +401,34 @@ function besselTangents(t: readonly number[]): number[][] {
 /**
  * The control net across the sections: for each column of the sections'
  * control points, the cubic B-spline of the Hermite through them, double
- * knots at the sections (as ACIS's seam edges have them, l05).
+ * knots at the sections (as ACIS's seam edges have them, l05). A point's
+ * take-off, in `tips` by section, replaces Bessel's there; with two
+ * sections the other end is the parabola's through it (l42).
  */
 function hermiteNet(
   rows: readonly (readonly Vec3[])[],
-  t: readonly number[]
+  t: readonly number[],
+  tips: ReadonlyMap<number, readonly Vec3[]>
 ): { knots: number[]; columns: Vec3[][] } {
   const n = rows.length
-  const tangents = besselTangents(t)
+  const tangents = n > 2 ? besselTangents(t) : null
   const knots = [t[0], t[0], t[0], t[0]]
   for (let k = 1; k < n - 1; k++) knots.push(t[k], t[k])
   knots.push(t[n - 1], t[n - 1], t[n - 1], t[n - 1])
   const columns = rows[0].map((_, i) => {
     const point = (k: number) => rows[k][i]
-    const tangent = (k: number) =>
-      tangents[k].reduce<Vec3>((s, w, j) => add3(s, scale3(rows[j][i], w)), {
-        x: 0,
-        y: 0,
-        z: 0,
-      })
+    const tangent = (k: number): Vec3 => {
+      const tip = tips.get(k)
+      if (tip) return tip[i]
+      if (!tangents) {
+        const other = tips.get(n - 1 - k)!
+        return sub3(scale3(sub3(point(1), point(0)), 2), other[i])
+      }
+      return tangents[k].reduce<Vec3>(
+        (s, w, j) => add3(s, scale3(rows[j][i], w)),
+        { x: 0, y: 0, z: 0 }
+      )
+    }
     const column: Vec3[] = [point(0)]
     for (let k = 0; k < n - 1; k++) {
       const h = t[k + 1] - t[k]
@@ -371,7 +451,8 @@ function acrossSurface(
     knots: readonly number[]
     weights?: readonly number[]
   },
-  t: readonly number[] | null
+  t: readonly number[] | null,
+  tips: ReadonlyMap<number, readonly Vec3[]> = new Map()
 ): NurbsSurface {
   const net =
     t === null
@@ -379,7 +460,7 @@ function acrossSurface(
           knots: [0, 0, 1, 1],
           columns: rows[0].map((_, i) => rows.map((r) => r[i])),
         }
-      : hermiteNet(rows, t)
+      : hermiteNet(rows, t, tips)
   const { weights } = along
   return {
     degreeU: along.degree,
@@ -461,7 +542,61 @@ function roundThrough(
   }
 }
 
+/**
+ * The cone a point on an ellipse's axis makes with it, joined straight
+ * (Simplify: l42's G0, l48's Ruled); else null, a NURBS (l47, off the axis:
+ * ACIS's own surface there, MPDUMP's ExternalSurface, of the same volume).
+ */
+function coneTo(
+  apex: Vec3,
+  e: Extract<Placed, { kind: "ellipse" }>
+): BrepSurface | null {
+  const a0 = length3(e.a)
+  const b0 = length3(e.b)
+  if (Math.abs(dot3(e.a, e.b)) > 1e-9 * a0 * b0) return null
+  const d = sub3(e.center, apex)
+  const h = dot3(d, e.normal)
+  if (Math.abs(h) <= MODEL_TOLERANCE) return null
+  if (length3(sub3(d, scale3(e.normal, h))) > MODEL_TOLERANCE) return null
+  return {
+    kind: "cone",
+    apex,
+    axis: scale3(e.normal, Math.sign(h)),
+    xAxis: scale3(e.a, 1 / a0),
+    slope: a0 / Math.abs(h),
+    ratio: b0 / a0,
+  }
+}
+
+/** A point's bulge magnitude where it leaves the side tangent (G1), else 0: G0 and a bulge of 0 are straight (l41). */
+function takeOff(tip: LoftTip | undefined): number {
+  const { continuity, bulge } = tip ?? { continuity: "G1", bulge: 0.5 }
+  return continuity === "G1" && bulge > 0 ? bulge : 0
+}
+
+/**
+ * A point's take-off for each control point of the section beside it, in
+ * the loft's parameter, leaving the point (`sign` 1) or reaching it (-1).
+ */
+function takeOffRow(
+  tip: Extract<Placed, { kind: "point" }>,
+  beside: PlacedCurve,
+  row: readonly Vec3[],
+  bulge: number,
+  sign: number
+): Vec3[] {
+  if (beside.kind === "ellipse") {
+    return row.map((p) => scale3(sub3(p, beside.center), sign * bulge))
+  }
+  const n = beside.normal
+  return row.map((p) => {
+    const flat = sub3(p, scale3(n, dot3(sub3(p, tip.center), n)))
+    return scale3(sub3(flat, tip.center), 2 * sign * bulge)
+  })
+}
+
 function sectionCurve(s: Placed): BrepCurve[] {
+  if (s.kind === "point") return [{ kind: "point" }]
   if (s.kind === "polygon") return s.corners.map(() => ({ kind: "line" }))
   return [
     s.ratio === 1
@@ -487,18 +622,38 @@ export function loftBrep(
   options: LoftOptions
 ): LoftResult {
   if (sections.length < 2) return { refusal: "unable" }
-  const kind = sections[0].kind
-  if (sections.some((s) => s.kind !== kind)) return { refusal: "mixed" }
+  const last = sections.length - 1
+  const curves = sections.filter((s) => s.kind !== "point")
+  // A point only ends the loft, and never with no curve to reach (l40).
+  if (
+    curves.length === 0 ||
+    sections.some((s, k) => s.kind === "point" && k !== 0 && k !== last)
+  ) {
+    return { refusal: "unable" }
+  }
+  // WHY a point beside one section only: past it ACIS's surface is not the
+  // Hermite its own columns give (l45: 4316.26 where the column through the
+  // start makes 4375.25 turned round, l65 −0.19 %, l37 −0.52 %).
+  if (curves.length < sections.length && sections.length > 2) {
+    return { refusal: "pointed" }
+  }
+  const kind = curves[0].kind
+  if (curves.some((s) => s.kind !== kind)) return { refusal: "mixed" }
   if (kind === "polygon") {
-    const n = (sections[0] as { corners: readonly Vec3[] }).corners.length
-    if (sections.some((s) => s.kind === "polygon" && s.corners.length !== n)) {
+    const n = (curves[0] as { corners: readonly Vec3[] }).corners.length
+    if (curves.some((s) => s.kind === "polygon" && s.corners.length !== n)) {
       return { refusal: "mixed" }
     }
   }
   const at = placed(sections, options)
   if (!at) return { refusal: "unable" }
-  const smooth = options.law === "smooth" && at.length > 2
-  let t = smooth ? chordParameters(at) : null
+  const smoothLaw = options.law === "smooth"
+  const startBulge =
+    smoothLaw && at[0].kind === "point" ? takeOff(options.startTip) : 0
+  const endBulge =
+    smoothLaw && at[last].kind === "point" ? takeOff(options.endTip) : 0
+  const smooth = smoothLaw && (at.length > 2 || startBulge > 0 || endBulge > 0)
+  let t = smooth ? (at.length > 2 ? chordParameters(at) : [0, 1]) : null
   if (smooth && !t) {
     // Simplify's cone or cylinder takes no spacing: sections that make one
     // are lofted whatever the law that spaces the rest.
@@ -514,20 +669,47 @@ export function loftBrep(
     ? [[0, at.length - 1]]
     : at.slice(1).map((_, k) => [k, k + 1])
   const b = new Builder()
-  // Each section that bounds a face: its vertices and its edges.
+  // Each section that bounds a face: its vertices and its edges; a point's
+  // one vertex, and in a round loft a point edge (as a cone's apex).
   const bounding = new Set(spans.flat())
   const vertices = new Map<number, number[]>()
   const edges = new Map<number, number[]>()
   for (const k of [...bounding].sort((x, y) => x - y)) {
     const s = at[k]
-    const starts = s.kind === "polygon" ? s.corners : [add3(s.center, s.a)]
+    const starts =
+      s.kind === "polygon"
+        ? s.corners
+        : s.kind === "point"
+          ? [s.center]
+          : [add3(s.center, s.a)]
     const vs = starts.map((p) => b.vertex(p))
     vertices.set(k, vs)
-    const curves = sectionCurve(s)
+    const sectionCurves =
+      s.kind === "point" && kind === "polygon" ? [] : sectionCurve(s)
     edges.set(
       k,
-      curves.map((curve, i) => b.edge(vs[i], vs[(i + 1) % vs.length], curve))
+      sectionCurves.map((curve, i) =>
+        b.edge(vs[i], vs[(i + 1) % vs.length], curve)
+      )
     )
+  }
+  // The take-offs a smooth loft's points give, by section, for a row beside it.
+  const tipsFor = (
+    rowOf: (s: Placed) => readonly Vec3[]
+  ): Map<number, Vec3[]> => {
+    const tips = new Map<number, Vec3[]>()
+    const add = (k: number, beside: number, bulge: number, sign: number) => {
+      const tip = at[k]
+      const curve = at[beside]
+      if (bulge > 0 && tip.kind === "point" && curve.kind !== "point") {
+        tips.set(k, takeOffRow(tip, curve, rowOf(curve), bulge, sign))
+      }
+    }
+    if (smooth) {
+      add(0, 1, startBulge, 1)
+      add(last, last - 1, endBulge, -1)
+    }
+    return tips
   }
   const sides: (() => void)[] = []
   for (const [k0, k1] of spans) {
@@ -535,99 +717,126 @@ export function loftBrep(
     const params = smooth ? t : null
     const bottom = edges.get(k0)!
     const top = edges.get(k1)!
-    if (run[0].kind === "ellipse") {
-      const ellipses = run as Extract<Placed, { kind: "ellipse" }>[]
+    if (kind === "ellipse") {
       const loops: BrepLoop[] = [
         [{ edge: bottom[0], reversed: false }],
-        [{ edge: top[0], reversed: true }],
+        [{ edge: top[0], reversed: run[run.length - 1].kind !== "point" }],
       ]
-      const round = options.simplify ? roundThrough(ellipses) : null
+      const ellipses = run.filter(
+        (s): s is Extract<Placed, { kind: "ellipse" }> => s.kind === "ellipse"
+      )
+      const tip = run.find((s) => s.kind === "point")
+      const round = !options.simplify
+        ? null
+        : !tip
+          ? roundThrough(ellipses)
+          : !params && ellipses.length === 1
+            ? coneTo(tip.center, ellipses[0])
+            : null
       if (round) {
         sides.push(() => b.face(round, loops))
         continue
       }
       const surface = acrossSurface(
-        ellipses.map(ellipseNet),
+        run.map(ellipseNet),
         {
           degree: 2,
           knots: QUARTERS,
           weights: QUARTER_WEIGHTS,
         },
-        params
+        params,
+        tipsFor(ellipseNet)
       )
       sides.push(() =>
-        b.face({ kind: "nurbs", surface }, loops, {
-          u: [0, 1],
-          v: params ? [0, 1] : [0, 1],
-        })
+        b.face({ kind: "nurbs", surface }, loops, { u: [0, 1], v: [0, 1] })
       )
       continue
     }
-    const polygons = run as Extract<Placed, { kind: "polygon" }>[]
-    const n = polygons[0].corners.length
-    const surfaces = polygons[0].corners.map((_, i) =>
+    const n = (curves[0] as { corners: readonly Vec3[] }).corners.length
+    const side = (s: Placed, i: number): Vec3[] =>
+      s.kind === "polygon"
+        ? [s.corners[i], s.corners[(i + 1) % n]]
+        : [s.center, s.center]
+    const surfaces = Array.from({ length: n }, (_, i) =>
       acrossSurface(
-        polygons.map((p) => [p.corners[i], p.corners[(i + 1) % n]]),
+        run.map((s) => side(s, i)),
         { degree: 1, knots: [0, 0, 1, 1] },
-        params
+        params,
+        tipsFor((s) => side(s, i))
       )
     )
     const lower = vertices.get(k0)!
     const upper = vertices.get(k1)!
+    const corner = (vs: readonly number[], i: number) => vs[i % vs.length]
     const rails = surfaces.map((surface, i) =>
       b.edge(
-        lower[i],
-        upper[i],
+        corner(lower, i),
+        corner(upper, i),
         params
           ? { kind: "spline", curve: nurbsIsoCurve(surface, "v", 0) }
           : { kind: "line" }
       )
     )
     surfaces.forEach((surface, i) => {
-      const loops: BrepLoop[] = [
-        [
-          { edge: bottom[i], reversed: false },
-          { edge: rails[(i + 1) % n], reversed: false },
-          { edge: top[i], reversed: true },
-          { edge: rails[i], reversed: true },
-        ],
+      // WHY a point edge of its own on each face at a point: the face's
+      // loop must still close round its parameters' square, not a triangle.
+      const apexEdge = (vs: readonly number[]) =>
+        b.edge(vs[0], vs[0], { kind: "point" })
+      const loop: BrepLoop = [
+        {
+          edge: bottom.length > 0 ? bottom[i] : apexEdge(lower),
+          reversed: false,
+        },
+        { edge: rails[(i + 1) % n], reversed: false },
+        { edge: top.length > 0 ? top[i] : apexEdge(upper), reversed: true },
+        { edge: rails[i], reversed: true },
       ]
       const net = surface.points.flat()
-      const du = sub3(net[surface.points[0].length], net[0])
-      const dv = sub3(surface.points[0][1], surface.points[0][0])
-      const normal = normalize3(cross3(du, dv))
+      const columns = surface.points
+      const quad = [
+        columns[0][0],
+        columns[1][0],
+        columns[1][columns[1].length - 1],
+        columns[0][columns[0].length - 1],
+      ]
+      const normal = newellNormal(quad)
       if (options.simplify && normal && onPlane(net, normal)) {
-        sides.push(() =>
-          b.face({ kind: "plane", origin: net[0], normal }, loops)
-        )
+        const origin = quad.reduce((s, p) => add3(s, scale3(p, 0.25)), {
+          x: 0,
+          y: 0,
+          z: 0,
+        })
+        sides.push(() => b.face({ kind: "plane", origin, normal }, [loop]))
         return
       }
       sides.push(() =>
-        b.face({ kind: "nurbs", surface }, loops, { u: [0, 1], v: [0, 1] })
+        b.face({ kind: "nurbs", surface }, [loop], { u: [0, 1], v: [0, 1] })
       )
     })
   }
   for (const side of sides) side()
   const first = at[0]
-  const last = at[at.length - 1]
-  const firstEdges = edges.get(0)!
-  const lastEdges = edges.get(at.length - 1)!
-  b.face(
-    {
-      kind: "plane",
-      origin: b.vertices[vertices.get(0)![0]],
-      normal: scale3(first.normal, -1),
-    },
-    [[...firstEdges].reverse().map((edge) => ({ edge, reversed: true }))]
-  )
-  b.face(
-    {
-      kind: "plane",
-      origin: b.vertices[vertices.get(at.length - 1)![0]],
-      normal: last.normal,
-    },
-    [lastEdges.map((edge) => ({ edge, reversed: false }))]
-  )
+  const end = at[last]
+  if (first.kind !== "point") {
+    b.face(
+      {
+        kind: "plane",
+        origin: b.vertices[vertices.get(0)![0]],
+        normal: scale3(first.normal, -1),
+      },
+      [[...edges.get(0)!].reverse().map((edge) => ({ edge, reversed: true }))]
+    )
+  }
+  if (end.kind !== "point") {
+    b.face(
+      {
+        kind: "plane",
+        origin: b.vertices[vertices.get(last)![0]],
+        normal: end.normal,
+      },
+      [edges.get(last)!.map((edge) => ({ edge, reversed: false }))]
+    )
+  }
   const brep = b.brep()
   // A side folded onto itself still closes, its volume a hair over 0: the
   // volume is weighed against the box the solid spans.

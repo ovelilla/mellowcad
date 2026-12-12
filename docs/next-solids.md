@@ -38,7 +38,8 @@ el tubo de s64 girado medido bien y construido girado exacto, las extrusiones de
 tangentes en su extremo común y las separadas menos de una centésima de la tolerancia exactas, la
 lámina entre ellas rehusada, el círculo racional extruido con un cilindro a un pelo (intersecciones
 y diferencias exactas, la unión que pide un escalón más estrecho que la tolerancia rehusada) y la
-barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026);
+barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026); la 7c-2, en parte
+(12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado;
 lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
@@ -391,6 +392,20 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      escritorio enseña (la vista previa en el prompt de opciones, los pinzamientos, la paleta).
      Todo eso dice hoy `The selected entities are not valid.`, la última línea de AutoCAD cuando
      no puede (l30).
+     **Hecha en parte** (12/12/2026): POint, con un punto y una sección cerrada en cualquiera de
+     los extremos, en los diez idiomas de órdenes (l35–l50): sus prompts, COntinuity y Bulge
+     magnitude, los mensajes de un punto sin curva cerrada, y el sólido exacto (G0: el cono o la
+     pirámide; G1: la parábola que sale plana del punto, con la mitad del bulge por el radio en un
+     círculo o una elipse y el bulge entero por el punto proyectado en un polígono). Para medir la
+     cara de un polígono que acaba en el punto, `faceRegions.ts` recorre ahora la fila del polo
+     también en una superficie no periódica. **Investigado y anotado sin construir** (la entrada
+     de LOFT en `docs/coverage/draw.md`, l51–l65): el emparejamiento (la ley de la superficie
+     lado–arco, exacta pero no NURBS, y las dos familias de reparto; lo que elige entre ellas, no),
+     el espaciado (seis leyes descartadas), Normal to (magnitud fijada, el otro extremo no), Draft
+     angles (la magnitud 0 es una optimización de ACIS), Close y Periodic (dependen del
+     espaciado), y el punto con dos o más secciones o en los dos extremos (ACIS no da ahí la
+     Hermite de sus propias columnas). Lo siguiente de la 7c-2: Join multiple edges, Guides, Path
+     y el cuadro Loft Settings.
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los

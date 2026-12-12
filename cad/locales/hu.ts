@@ -2353,7 +2353,11 @@ export const hu: EngineLocale = {
         "Guides": "Vezetők",
         "Path": "úTVonal",
         "Cross": "Keresztmetszetek",
-        "Settings": "Beállítások"
+        "Settings": "Beállítások",
+        "COntinuity": "FOlytonosság",
+        "Bulge": "kITüremkedés",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Több"
@@ -3327,6 +3331,12 @@ export const hu: EngineLocale = {
       "sweepTwistBankOr": "Adja meg az elfordulás szögét, vagy engedélyezze a nem síkbeli söprési útvonal dőlését",
       "loftSelectOr": "Válasszon keresztmetszeteket a pásztázási sorrendnek megfelelően, vagy",
       "loftOption": "Válasszon az opciók közül",
+      "loftStartPoint": "Adja meg a pásztázás kezdőpontját",
+      "loftEndPoint": "Adja meg a pásztázás végpontját",
+      "loftStartContinuity": "Adja meg a pásztázás kezdeti folytonosságát",
+      "loftEndContinuity": "Adja meg a pásztázás befejező folytonosságát",
+      "loftStartBulge": "Adja meg a pásztázás kezdeti kitüremkedésének nagyságát",
+      "loftEndBulge": "Adja meg a pásztázás befejező kitüremkedésének nagyságát",
       "presspullSelect": "Válasszon objektumot vagy körülhatárolt területet",
       "presspullHeightOr": "Adja meg a kihúzás magasságát vagy",
       "presspullOffsetOr": "Adja meg az eltolási távolságot vagy",
@@ -3464,6 +3474,8 @@ export const hu: EngineLocale = {
       "sweepAlign": "spaced"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8653,6 +8665,8 @@ export const hu: EngineLocale = {
       "loftInvalidType": "A kijelölt keresztmetszet nem érvényes típusú.",
       "loftOpenOrClosed": "A keresztmetszeti görbéknek vagy mind nyitottnak, vagy mind zártnak kell lenniük.",
       "loftInvalid": "A kiválasztott elemek nem érvényesek.",
+      "loftPointClosed": "Pont csak zárt keresztmetszetekkel használható.",
+      "loftNeedsCurve": "Legalább egy keresztmetszetnek görbének kell lennie.",
       "listLoftSections": [
         " Keresztmetszetek: ",
         [
@@ -9579,7 +9593,8 @@ export const hu: EngineLocale = {
       },
       "LOFT": {
         "Join": "több él EGyesítése",
-        "Cross": "csak Keresztmetszetek"
+        "Cross": "csak Keresztmetszetek",
+        "Bulge": "kITüremkedés nagysága"
       },
       "SWEEP": {
         "Base": "Bázispont"

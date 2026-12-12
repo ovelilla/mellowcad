@@ -804,6 +804,22 @@ function mapLoops(
               : null,
         }
       }
+      // WHY along the pinched row on an open surface too: two stretches
+      // meeting on it meet at its one point, so the loop runs along the row
+      // between their `u`s; left open, the loop's Green reference off that
+      // row lost a sixteenth of a pyramid's side (a loft's face at a point,
+      // POint, loft/l43, leaves it by one rail and comes back by another).
+      if (
+        endPinched &&
+        P === null &&
+        Math.abs(next.v - end.v) <= 1e-12 &&
+        Math.abs(next.u - end.u) > 1e-12
+      ) {
+        return {
+          du: 0,
+          pole: { kind: "pole", v: end.v, from: end.u, to: next.u },
+        }
+      }
       const du = P === null ? 0 : nearest(next.u, end.u, P) - next.u
       return { du, pole: null }
     }
@@ -822,7 +838,7 @@ function mapLoops(
       end = run.samples[run.samples.length - 1]
       endPinched = stretch.ends[1]
     }
-    if (first && end && endPinched && P !== null) {
+    if (first && end && endPinched) {
       // Closing through a pole: the loop's start, a whole number of turns on.
       const { pole } = join(first)
       if (pole) runs.push(pole)

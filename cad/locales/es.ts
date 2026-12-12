@@ -2344,7 +2344,11 @@ export const es: EngineLocale = {
         "Guides": "Guías",
         "Path": "Trayectoria",
         "Cross": "Secciones",
-        "Settings": "Parámetros"
+        "Settings": "Parámetros",
+        "COntinuity": "COntinuidad",
+        "Bulge": "Curvatura",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Múltiple"
@@ -3317,6 +3321,12 @@ export const es: EngineLocale = {
       "sweepTwistBankOr": "Indique ángulo de torsión o permita peralte para trayectoria de barrido no plana",
       "loftSelectOr": "Designe secciones transversales en orden de solevado o",
       "loftOption": "Indique una opción",
+      "loftStartPoint": "Precise punto inicial de solevación",
+      "loftEndPoint": "Precise punto final de solevación",
+      "loftStartContinuity": "Introduzca continuidad inicial de solevación",
+      "loftEndContinuity": "Introduzca continuidad final de solevación",
+      "loftStartBulge": "Introduzca magnitud de curvatura inicial de solevación",
+      "loftEndBulge": "Introduzca magnitud de curvatura final de solevación",
       "presspullSelect": "Seleccione un objeto o un área delimitada",
       "presspullHeightOr": "Precise altura de extrusión o",
       "presspullOffsetOr": "Especifique la distancia de desfase o",
@@ -3454,6 +3464,8 @@ export const es: EngineLocale = {
       "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8668,6 +8680,8 @@ export const es: EngineLocale = {
       "loftInvalidType": "La sección transversal seleccionada no es de un tipo válido.",
       "loftOpenOrClosed": "Las curvas de sección transversal deben ser todas abiertas o cerradas.",
       "loftInvalid": "Las entidades seleccionadas no son válidas.",
+      "loftPointClosed": "El punto sólo se puede utilizar con secciones transversales cerradas.",
+      "loftNeedsCurve": "Al menos una sección transversal debe ser una curva.",
       "listLoftSections": [
         "Secciones transversales: ",
         [
@@ -9594,7 +9608,8 @@ export const es: EngineLocale = {
       },
       "LOFT": {
         "Join": "Unir varias aristas",
-        "Cross": "sólo Secciones transversales"
+        "Cross": "sólo Secciones transversales",
+        "Bulge": "magnitud de Curvatura"
       },
       "SWEEP": {
         "Base": "PUntobase"

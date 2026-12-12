@@ -2396,7 +2396,11 @@ export const ru: EngineLocale = {
         "Guides": "Направляющие",
         "Path": "Траектория",
         "Cross": "Сечения",
-        "Settings": "ПАраметры"
+        "Settings": "ПАраметры",
+        "COntinuity": "НЕПрерывность",
+        "Bulge": "Величина",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Несколько"
@@ -3369,6 +3373,12 @@ export const ru: EngineLocale = {
       "sweepTwistBankOr": "Введите угол закручивания или разрешите перекос для неплоской траектории сдвига",
       "loftSelectOr": "Выберите поперечные сечения в порядке, требуемом для лофтинга, или",
       "loftOption": "Задайте параметр",
+      "loftStartPoint": "Начальная точка для лофта",
+      "loftEndPoint": "Конечная точка лофта",
+      "loftStartContinuity": "Введите начальную непрерывность для лофта",
+      "loftEndContinuity": "Введите конечную непрерывность для лофта",
+      "loftStartBulge": "Начальная величина прогиба для лофта",
+      "loftEndBulge": "Конечная величина прогиба для лофта",
       "presspullSelect": "Выберите объект или ограниченную область",
       "presspullHeightOr": "Задайте высоту выдавливания или",
       "presspullOffsetOr": "Укажите расстояние для смещения или",
@@ -3506,6 +3516,8 @@ export const ru: EngineLocale = {
       "sweepTwistBankOr": "tight"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -9249,6 +9261,8 @@ export const ru: EngineLocale = {
       "loftInvalidType": "Выбранное поперечное сечение недопустимого типа.",
       "loftOpenOrClosed": "Все кривые поперечных сечений должны быть или незамкнутыми или замкнутыми.",
       "loftInvalid": "Выбранные объекты недействительны.",
+      "loftPointClosed": "Точку нельзя использовать вместе с замкнутыми поперечными сечениями.",
+      "loftNeedsCurve": "Хотя бы одно поперечное сечение должно быть кривой.",
       "listLoftSections": [
         "Поперечные сечения: ",
         [
@@ -10230,7 +10244,8 @@ export const ru: EngineLocale = {
       },
       "LOFT": {
         "Join": "СОединить несколько кромок",
-        "Cross": "только поперечные Сечения"
+        "Cross": "только поперечные Сечения",
+        "Bulge": "Величина прогиба"
       },
       "SWEEP": {
         "Base": "Базовая точка"

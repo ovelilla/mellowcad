@@ -1524,7 +1524,11 @@
         "Guides": "Guides",
         "Path": "Path",
         "Cross": "Cross",
-        "Settings": "Settings"
+        "Settings": "Settings",
+        "COntinuity": "COntinuity",
+        "Bulge": "Bulge",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": { "Multiple": "Multiple" },
       "SLICE": {
@@ -2334,6 +2338,12 @@
       "sweepTwistBankOr": "Enter twist angle or allow banking for a non-planar sweep path",
       "loftSelectOr": "Select cross sections in lofting order or",
       "loftOption": "Enter an option",
+      "loftStartPoint": "Specify loft start point",
+      "loftEndPoint": "Specify loft end point",
+      "loftStartContinuity": "Enter loft start continuity",
+      "loftEndContinuity": "Enter loft end continuity",
+      "loftStartBulge": "Enter loft start bulge magnitude",
+      "loftEndBulge": "Enter loft end bulge magnitude",
       "presspullSelect": "Select object or bounded area",
       "presspullHeightOr": "Specify extrusion height or",
       "presspullOffsetOr": "Specify offset distance or",
@@ -2465,6 +2475,8 @@
       "sweepTwistBankOr": "tight"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -3233,6 +3245,8 @@
       "loftInvalidType": "Selected cross section is not a valid type.",
       "loftOpenOrClosed": "Cross-section curves must be all open or all closed.",
       "loftInvalid": "The selected entities are not valid.",
+      "loftPointClosed": "Point may only be used with closed cross sections.",
+      "loftNeedsCurve": "At least one cross section must be a curve.",
       "listLoftSections": "   Cross sections: {count}",
       "listLoftPath": "       Path curve: {count}",
       "listLoftGuides": "     Guide curves: {count}",
@@ -3476,7 +3490,11 @@
       "EXTRUDE": { "Taper": "Taper angle" },
       "REVOLVE": { "STart": "STart angle" },
       "SWEEP": { "Base": "Base point" },
-      "LOFT": { "Join": "Join multiple edges", "Cross": "Cross sections only" },
+      "LOFT": {
+        "Join": "Join multiple edges",
+        "Cross": "Cross sections only",
+        "Bulge": "Bulge magnitude"
+      },
       "SLICE": { "Object": "planar Object", "Both": "keep Both sides" },
       "SOLIDEDIT": {
         "Axis": "Axis by object"

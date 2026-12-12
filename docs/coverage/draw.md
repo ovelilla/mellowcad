@@ -2279,25 +2279,73 @@ variables, saved in the drawing (l28, l31): LOFTNORMALS (0–6, 1 at first), LOF
 `Cannot set LOFTMAG1 to that value.`, l34), LOFTPARAM (0–31, 7 at first: `Requires an integer between 0
 and 31.`).
 
+POint (loft/l35–l50, l64–l66, 12/12/2026), in every command language: `Specify loft start point:` while the
+set holds no section, else `Specify loft end point:`, which closes the set (no space before the
+answer; FOO `Invalid point.`). The point counts as a section (` 2 cross sections selected`, LIST's
+`Cross sections: 2`; a start point and nothing more, ` 1 cross sections selected` and `At least two
+profiles must be selected.`, l38); after a start point an open curve is filtered out with `Point may
+only be used with closed cross sections.` above the count (l38); an end point with only open curves,
+or with no section (two points), says that line or `At least one cross section must be a curve.`
+after its answer, after the count and before `The selected entities are not valid.` (l39, l40: the
+preview failing each time). With a point the option prompt is `Enter an option [Guides/Path/Cross
+sections only/Settings/COntinuity/Bulge magnitude] <Cross sections only>:`: COntinuity asks `Enter
+loft start continuity [G0/G1] <G1>:` (FOO `Invalid option keyword.`), then the end's with an end
+point; Bulge magnitude `Enter loft start bulge magnitude <0.5000>:`, a distance (two points, `Value
+must be positive.` below 0, 0 taken, `Requires numeric distance or two points.`); both back at the
+option prompt, each answer the next one's default, and both G1 and 0.5 again at the next LOFT (l35,
+r1). The solid, a point and one closed section, either end (exact; MASSPROP is ACIS's fit of a circle,
+5e-5 under: l42 641.4406 where the surface holds 641.4085): with G0, a bulge of 0 or Ruled (LOFTNORMALS
+0) straight, a cone where the point lies on a circle's or an ellipse's axis (l41, l48: 523.5988), a
+NURBS off it (l47, ACIS's ExternalSurface, the same volume), planes to a polygon (2000/3); with G1 the
+side leaves the point square to the section's normal, the parabola whose middle row is the point plus
+half the bulge times the section point's offset from its centre for a circle or an ellipse (l42, l46,
+l64, a tilted circle l50), and the bulge times the section point projected on the point's plane, from
+the point, for a polygon (l43: 1000, l44: an irregular quadrilateral over a point inside it, 560, ten
+times its area). DELOBJ erases the sections.
+
 **Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),
-a square and a pentagon (l10) —, which ACIS matches by splitting the one with fewer vertices at points
-one of which no rule reproduces (l09: three where the centre sees the corners, the fourth 7.92° off);
-three or more sections smooth whose corresponding points lie unequally far apart (circles off one
-axis of other sizes: l14, where ACIS spaces them 0.63747 and the mean distance gives 0.63546); a
-closed spline (l20: matched by its own parameter, its start seen from a centre within 0.001° of its
-points' mean, not pinned), a polyline with arcs, a 3D polyline off a plane (l27, lofted by AutoCAD), a
-region with holes; open sections, which AutoCAD lofts into a surface, SUrface (no surfaces here),
-POint (`Specify loft start point:`), Join multiple edges, Guides, Path; Settings and the Loft
-Settings dialog, LOFTNORMALS 2–6 (Normal to and the draft angles: the variables are kept, the loft
-refused) and LOFTPARAM's Close and Periodic, and LOFTPARAM without no twist or align direction (each
-**unverified**) — each saying AutoCAD's last line of a loft it cannot make, `The selected entities are
-not valid.` (l30, 33622), and ending; the preview of the solid AutoCAD shows at the option prompt and
-its grips (desktop, **unverified**); its isolines (ACIS's NurbSurface's, split as an extruded
-spline's, **unverified**); the palette's
-Surface rows; the second line AutoCAD says filtering an open curve out of closed ones when it is the
-oldest of the find, `Cannot create a solid from open cross sections.` (l32, l34; not l33, the line
-between the circles), not reproduced; French's default, which its console writes `<COUpes uniquement>` beside its list's
-`cOUpes uniquement` (l01), written here as the list's.
+a square and a pentagon (l10). Measured on 2027 (12/12/2026, l51–l58 and ~100 scratch probes like
+them, MPDUMP to a file): between a straight side and an arc each point is at the same fraction of
+the side's length and the arc's angle, joined straight with two sections (l03's volume, 1481.9385850,
+to 1e-9) — a surface no NURBS holds exactly, so it needs one of its own in the kernel; each section is
+read in its own frame (a corner's angle about the polygon's centroid, an angle about the circle's
+centre: a circle off the rectangle's centre matches the same, l58), whatever its radius, the height
+or the polygon's start; the circle's start (its OCS X; an ellipse's major axis) decides between two
+matchings. Either every corner at its own angle (the "seen" one), but a corner within 36° of the
+start corner's (a tenth of a turn: 20 × 6.49 matches it so, 20 × 6.5 not, l52, l53), placed between
+its neighbours by length (l09's 7.92°); or every corner spaced by the sides' lengths, the corner
+nearest the circle's start on the nearest of 100 steps of 3.6° from it (l51: 230.4°, 302.4°…). Which
+one is not pinned: with a 20 × 30 rectangle it alternates every 1–2° of the circle's start (l56: 2°
+spaced, l57: 3° seen), and with the start along X it changes between 20 × 22.5 and 20 × 22.8 (l54,
+l55); no measure tried (angular, positional, normalised, ruled area, on 100 samples) chooses as ACIS
+does, nor breaks its ties between the two nearest corners. Three or more sections smooth whose
+corresponding points lie unequally far apart (l14: 0.63747; the centres' distance gives 0.6484, the
+mean 0.63546, the mean of each column's chord parameter 0.6368, Piegl and Tiller's average over
+ACIS's own control net 0.6365, arc length 0.6433; three copies turned about an axis, l59, agree with
+all). A closed spline (l20: matched by its own parameter, its start seen from a centre within 0.001°
+of its points' mean, not pinned; with a circle, the same surface no NURBS holds), a polyline with
+arcs, a 3D polyline off a plane (l27, lofted by AutoCAD), a region with holes; open sections, which
+AutoCAD lofts into a surface, SUrface (no surfaces here). A point beside two or more sections, or a
+point at each end (l37, l45, l65): ACIS's MASSPROP is no Hermite through its own columns there (l45:
+its column through the start, Bessel's spaced by chord, turned round makes 4375.25, MASSPROP 4316.26;
+l65 0.19 %, l37 0.52 % off), so refused; a point in its section's plane, where AutoCAD makes a solid
+of no volume (l49), refused. Join multiple edges, Guides, Path; Settings and the Loft Settings
+dialog; LOFTNORMALS 2–6 (the variables kept, the loft refused): Normal to puts the tangent along the
+normal at twice the centres' distance (l60: 40 for 20, 41.7612 for 20.8806), and leaves the other end
+by a law not pinned (l60: −10.3078 along the axis where the parabola gives 0); Draft angles take
+LOFTANG1 and LOFTANG2 from the section's plane and LOFTMAG1 and LOFTMAG2 as the tangents' lengths
+(l62: 3 and 7 exactly), but a magnitude of 0, the default, is ACIS's estimated tangent factor, an
+optimisation of the loft's least radius of curvature (l61: 20.6155 coaxial, 20.0 off the axis);
+LOFTPARAM's Close and Periodic, through sections turned round an axis whose spacing is l14's law
+(l63), and LOFTPARAM without no twist or align direction (each **unverified**) — each saying AutoCAD's
+last line of a loft it cannot make, `The selected entities are not valid.` (l30, 33622), and ending;
+the preview of the solid AutoCAD shows once a loft can be made (the console adds it as the second
+section is found, l45's trace: picking or `_L` then finds the preview) and its grips (desktop,
+**unverified**); its isolines (ACIS's NurbSurface's, split as an extruded spline's, **unverified**);
+the palette's Surface rows; the second line AutoCAD says filtering an open curve out of closed ones
+when it is the oldest of the find, `Cannot create a solid from open cross sections.` (l32, l34; not
+l33, the line between the circles), not reproduced; French's default, which its console writes
+`<COUpes uniquement>` beside its list's `cOUpes uniquement` (l01), written here as the list's.
 
 ### `SWEEP` · es `BARRIDO` · pt-BR `VARREDURA` · fr `BALAYAGE` · it `SWEEP` · de `SWEEP` · ru `СДВИГ` · pl `SKOS` · cs `TAŽENÍ` · hu `SÖPÖR`
 

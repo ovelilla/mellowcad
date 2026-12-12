@@ -2355,7 +2355,11 @@ export const ptBR: EngineLocale = {
         "Guides": "Guias",
         "Path": "Caminho",
         "Cross": "Somente",
-        "Settings": "conFigurações"
+        "Settings": "conFigurações",
+        "COntinuity": "CONtinuidade",
+        "Bulge": "Magnitude",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Múltiplos"
@@ -3329,6 +3333,12 @@ export const ptBR: EngineLocale = {
       "sweepTwistBankOr": "Insira o ângulo de giro ou permita estabelecer para um caminho de varredura não plano",
       "loftSelectOr": "Selecione cortes transversais na ordem de elevação ou",
       "loftOption": "Insira uma opção",
+      "loftStartPoint": "Especifique o ponto inicial da elevação",
+      "loftEndPoint": "Especifique o ponto final da elevação",
+      "loftStartContinuity": "Insira a continuidade inicial da elevação",
+      "loftEndContinuity": "Insira a continuidade da extremidade da elevação",
+      "loftStartBulge": "Insira a magnitude da saliência inicial da elevação",
+      "loftEndBulge": "Insira a magnitude da saliência para o final da elevação",
       "presspullSelect": "Selecione o objeto ou área delimitada",
       "presspullHeightOr": "Especifique a altura da extrusão ou",
       "presspullOffsetOr": "Especifique a distância de deslocamento ou",
@@ -3466,6 +3476,8 @@ export const ptBR: EngineLocale = {
       "sweepTwistBankOr": "tight"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "dimStyleRedefine": "tight",
       "mredoCount": "tight",
       "presspullHeightOr": "tight",
@@ -8689,6 +8701,8 @@ export const ptBR: EngineLocale = {
       "loftInvalidType": "A seção transversal selecionada não é de um tipo válido.",
       "loftOpenOrClosed": "Curvas de seção transversal precisam estarem todas abertas ou todas fechadas.",
       "loftInvalid": "As entidades selecionadas não são válidas.",
+      "loftPointClosed": "O ponto somente pode ser usado com seções transversais fechadas.",
+      "loftNeedsCurve": "Ao menos uma seção transversal precisa ser uma curva.",
       "listLoftSections": [
         "Seções transversais: ",
         [
@@ -9612,7 +9626,8 @@ export const ptBR: EngineLocale = {
       },
       "LOFT": {
         "Join": "Unir múltiplas arestas",
-        "Cross": "Somente cortes transversais"
+        "Cross": "Somente cortes transversais",
+        "Bulge": "Magnitude de saliência"
       },
       "SWEEP": {
         "Base": "Ponto base"

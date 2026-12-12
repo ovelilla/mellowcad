@@ -90,9 +90,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * for by half a tolerance (2026-12-07), to 567 KB for a meeting's run graded
  * towards a touch beyond its end and each piece of its rule put back on its
  * chord (2026-12-08), to 568 KB for a meeting refused where it crosses
- * itself with no node (2026-12-09).
+ * itself with no node (2026-12-09), to 570 KB for LOFT's POint, its words
+ * in every command language and a face's loop run along a pinched row of
+ * an open surface (2026-12-12).
  */
-const ENGINE_MAX_GZIP_BYTES = 568 * KB
+const ENGINE_MAX_GZIP_BYTES = 570 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

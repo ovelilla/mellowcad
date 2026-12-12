@@ -2355,7 +2355,11 @@ export const fr: EngineLocale = {
         "Guides": "Guidages",
         "Path": "Chemin",
         "Cross": "cOUpes",
-        "Settings": "paramèTres"
+        "Settings": "paramèTres",
+        "COntinuity": "COntinuité",
+        "Bulge": "Magnitude",
+        "G0": "G0",
+        "G1": "G1"
       },
       "PRESSPULL": {
         "Multiple": "Multiple"
@@ -3328,6 +3332,12 @@ export const fr: EngineLocale = {
       "sweepTwistBankOr": "Entrez l'angle de basculement ou autorisez l'inclinaison pour une trajectoire de balayage non plane",
       "loftSelectOr": "Sélectionnez les coupes dans l'ordre de lissage ou",
       "loftOption": "Entrez une option",
+      "loftStartPoint": "Spécifiez le point de départ du lissage",
+      "loftEndPoint": "Spécifiez le point d'arrivée du lissage",
+      "loftStartContinuity": "Entrez la continuité de départ de lissage",
+      "loftEndContinuity": "Entrez la continuité de fin de lissage",
+      "loftStartBulge": "Entrez la magnitude de courbure de départ du lissage",
+      "loftEndBulge": "Entrez la magnitude de courbure de fin du lissage",
       "presspullSelect": "Sélectionnez un objet ou une zone délimitée",
       "presspullHeightOr": "Spécifiez la hauteur d'extrusion ou",
       "presspullOffsetOr": "Spécifiez la distance de décalage ou",
@@ -3465,6 +3475,8 @@ export const fr: EngineLocale = {
       "sweepTwistBankOr": "spaced"
     },
     "answerForms": {
+      "loftStartPoint": "tight",
+      "loftEndPoint": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8682,6 +8694,8 @@ export const fr: EngineLocale = {
       "loftInvalidType": "La coupe sélectionnée n'est pas d'un type correct.",
       "loftOpenOrClosed": "Toutes les courbes de coupe doivent être ouvertes ou fermées.",
       "loftInvalid": "Les entités sélectionnées ne sont pas correctes.",
+      "loftPointClosed": "Le point ne peut être utilisé qu'avec des coupes fermées.",
+      "loftNeedsCurve": "Une coupe au moins doit être une courbe.",
       "listLoftSections": [
         "           Coupes: ",
         [
@@ -9606,7 +9620,8 @@ export const fr: EngineLocale = {
       },
       "LOFT": {
         "Join": "Joindre plusieurs arêtes",
-        "Cross": "cOUpes uniquement"
+        "Cross": "cOUpes uniquement",
+        "Bulge": "Magnitude de courbure"
       },
       "SWEEP": {
         "Base": "point de Base"
