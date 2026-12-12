@@ -92,9 +92,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * chord (2026-12-08), to 568 KB for a meeting refused where it crosses
  * itself with no node (2026-12-09), to 570 KB for LOFT's POint, its words
  * in every command language and a face's loop run along a pinched row of
- * an open surface (2026-12-12).
+ * an open surface (2026-12-12), to 573 KB for FILLETEDGE's and CHAMFEREDGE's
+ * blends beside curved faces, the rolling ball's NurbSurface among them
+ * (2026-12-12).
  */
-const ENGINE_MAX_GZIP_BYTES = 570 * KB
+const ENGINE_MAX_GZIP_BYTES = 573 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

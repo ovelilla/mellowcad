@@ -130,6 +130,29 @@ describe("FILLETEDGE", () => {
     expect(volumes(cad)).toEqual([1000])
   })
 
+  it("rolls round where a boss meets a cylinder, as the console's probe (filletedge/f08)", () => {
+    const cad = createHarness()
+    answer(cad, "_CYLINDER", "-10,0,0", "5", "_A", "10,0,0")
+    answer(cad, "_CYLINDER", "0,0,0", "2", "8")
+    answer(cad, "_UNION", "_ALL", "")
+    answer(cad, "_-VPOINT", "-1.3,-2.2,1.6", "_ZOOM", "_E")
+    expect(written(cad, "_FILLETEDGE", "_R", "1", "2,0,5", "", "")).toEqual([
+      "FILLETEDGE",
+      "Radius = 1.00",
+      "Select an edge or [Chain/Loop/Radius]: _R",
+      "Enter fillet radius or [Expression] <1.00>: 1",
+      "Select an edge or [Chain/Loop/Radius]: 2,0,5",
+      "Select an edge or [Chain/Loop/Radius]:",
+      "1 edge(s) selected for fillet.",
+      "Press Enter to accept the fillet or [Radius]:",
+    ])
+    // MASSPROP's 1611.5223 (1611.5222663634634), ACIS's fit 1.1e-7 from it.
+    expect(brepVolume(solids(cad)[0].brep)).toBeCloseTo(1611.5222663634634, 3)
+    expect(
+      solids(cad)[0].brep.faces.filter((f) => f.surface.kind === "nurbs")
+    ).toHaveLength(1)
+  })
+
   it("refuses what is no edge, a radius of 0 or less, and takes an expression (f01)", () => {
     const cad = box()
     expect(written(cad, "FILLETEDGE", "FOO")).toEqual([

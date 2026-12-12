@@ -109,6 +109,41 @@ function basisAndDerivative(
   return { n, d }
 }
 
+/** The bases each knot vector was last asked for, by the parameter: at most {@link BASES_KEPT}. */
+const bases = new WeakMap<
+  readonly number[],
+  Map<number, { p: number; span: number; basis: { n: number[]; d: number[] } }>
+>()
+
+/** Bases kept per knot vector: a column's Gauss points along it, and more. */
+const BASES_KEPT = 1024
+
+/**
+ * The basis at `t` and its span, found once per parameter. WHY: Green's
+ * columns run along `v` at one `u`, each through the same Gauss points
+ * along `v`, so all but a few of a face's points ask for a basis found
+ * before: a fillet's MASSPROP (`rollingBall.ts`) spent most of its time
+ * finding them again.
+ */
+function basisAt(
+  knots: readonly number[],
+  p: number,
+  t: number
+): { span: number; basis: { n: number[]; d: number[] } } {
+  let kept = bases.get(knots)
+  if (!kept) {
+    kept = new Map()
+    bases.set(knots, kept)
+  }
+  const hit = kept.get(t)
+  if (hit && hit.p === p) return hit
+  const span = findSpan(knots, p, t)
+  const found = { p, span, basis: basisAndDerivative(knots, p, span, t) }
+  if (kept.size >= BASES_KEPT) kept.clear()
+  kept.set(t, found)
+  return found
+}
+
 /**
  * The surface's point at `(u, v)` and its first derivatives: from its
  * homogeneous form for a rational one (Piegl & Tiller §4.5), S = A / W, so
@@ -121,10 +156,8 @@ export function nurbsSurfaceFrame(
 ): { p: Vec3; du: Vec3; dv: Vec3 } {
   const p = s.degreeU
   const q = s.degreeV
-  const su = findSpan(s.knotsU, p, u)
-  const sv = findSpan(s.knotsV, q, v)
-  const bu = basisAndDerivative(s.knotsU, p, su, u)
-  const bv = basisAndDerivative(s.knotsV, q, sv, v)
+  const { span: su, basis: bu } = basisAt(s.knotsU, p, u)
+  const { span: sv, basis: bv } = basisAt(s.knotsV, q, v)
   let ax = 0
   let ay = 0
   let az = 0

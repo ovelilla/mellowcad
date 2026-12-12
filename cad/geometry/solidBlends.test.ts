@@ -5,18 +5,29 @@ import { eulerHolds } from "../../test/breps"
 
 import { Vec3, cross3, length3, scale3, sub3 } from "./Vec3"
 import { edgeTrace } from "./brepCurves"
+import { faceRegionMeasures } from "./faceRegions"
 import { brepMoments, solidInertia } from "./massProperties"
 import { PlanarCurve } from "./planarCurves"
 import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import {
   EdgeBlend,
+  edgeFaces,
   brepEdgesBlended,
   chamferBase,
   edgeLoops,
   tangentChain,
 } from "./solidBlends"
+import { brepSliced } from "./solidEdits"
 import { extrusionBrep } from "./sweeps"
-import { Brep, boxBrep, brepIsClosed, brepVolume, roundBrep } from "./solids"
+import {
+  Brep,
+  boxBrep,
+  brepIsClosed,
+  brepOpening,
+  brepVolume,
+  roundBrep,
+  sphereBrep,
+} from "./solids"
 
 const X: Vec3 = { x: 1, y: 0, z: 0 }
 const Y: Vec3 = { x: 0, y: 1, z: 0 }
@@ -117,6 +128,23 @@ describe("a fillet along a straight edge", () => {
     expect(1000 - brepVolume(out)).toBeCloseTo((1 - Math.PI / 4) * 4 * 10, 9)
   })
 
+  it("ends a fillet of another radius on the first one's cylinder, where they cross (f01)", () => {
+    const b = box(0, 0, 0, 10, 10, 10)
+    const first = blended(b, [edgeAt(b, { x: 5, y: 0, z: 10 })], fillet(2))
+    const out = blended(
+      first,
+      [edgeNear(first, { x: 10, y: 5, z: 10 })],
+      fillet(1)
+    )
+    // AutoCAD says 989.5235 (989.5234643568258), its fit's: the corner's section
+    // times the length left it, up to the first fillet, is 989.52340635.
+    expect(brepVolume(out)).toBeCloseTo(989.5234063486, 7)
+    expect(counts(out)).toEqual({ v: 12, e: 18, f: 8 })
+    // The meeting of the two cylinders, ACIS's NurbCurve3d.
+    expect(out.edges.filter((e) => e.curve.kind === "spline")).toHaveLength(1)
+    expect(brepOpening(out)).toBeLessThan(1e-12)
+  })
+
   it("wears a face away where the radius is as wide as it (f05)", () => {
     const b = box(0, 0, 0, 10, 10, 2)
     const out = blended(b, [edgeAt(b, { x: 5, y: 0, z: 2 })], fillet(2))
@@ -125,10 +153,21 @@ describe("a fillet along a straight edge", () => {
     expect(centroid(out).y).toBeCloseTo(5.2042, 4)
   })
 
-  it("refuses a radius wider than a face beside the edge", () => {
+  it("rolls the ball over the far edge of a face too narrow for it (f05)", () => {
     const b = box(0, 0, 0, 10, 10, 2)
+    const out = blended(b, [edgeAt(b, { x: 5, y: 0, z: 2 })], fillet(2.5))
+    expect(brepVolume(out)).toBeCloseTo(187.6814309750212, 9)
+    expect(counts(out)).toEqual({ v: 8, e: 12, f: 6 })
+    // MPDUMP's: through the bottom's front edge, tangent to the top.
+    const round = out.faces.find((f) => f.surface.kind === "cylinder")!
+    expect(round.surface).toMatchObject({ radius: 2.5 })
+    const { origin } = round.surface as { origin: Vec3 }
+    expect(origin.y).toBeCloseTo(Math.sqrt(6), 12)
+    expect(origin.z).toBeCloseTo(-0.5, 12)
+    // Too narrow on both sides, a thin fin: no ball fits.
+    const fin = box(0, 0, 0, 10, 1, 1)
     expect(() =>
-      brepEdgesBlended(b, [edgeAt(b, { x: 5, y: 0, z: 2 })], fillet(2.5))
+      brepEdgesBlended(fin, [edgeAt(fin, { x: 5, y: 0, z: 1 })], fillet(3))
     ).toThrow(SolidBooleanError)
   })
 
@@ -339,6 +378,272 @@ describe("a concave edge", () => {
       distance2: 3,
     })
     expect(brepVolume(bevel) - brepVolume(l)).toBeCloseTo(1.5 * 10, 9)
+  })
+})
+
+/** The edge passing nearest `p`, read on 256 points of each. */
+function edgeNear(b: Brep, p: Vec3): number {
+  let best = -1
+  let nearest = Infinity
+  b.edges.forEach((e, i) => {
+    const t = edgeTrace(b, e)
+    for (let k = 0; k <= 256; k++) {
+      const d = length3(sub3(t.point(t.t0 + ((t.t1 - t.t0) * k) / 256), p))
+      if (d < nearest) [nearest, best] = [d, i]
+    }
+  })
+  return best
+}
+
+const kinds = (b: Brep) => b.faces.map((f) => f.surface.kind).sort()
+
+describe("a fillet beside a curved face", () => {
+  it("rolls round a circle between faces about its axis in a torus (filletedge/f09)", () => {
+    const ball = brepBoolean(
+      "union",
+      sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 2, 2, 8, 1)
+    )!
+    const neck = blended(
+      ball,
+      [edgeNear(ball, { x: 2, y: 0, z: Math.sqrt(21) })],
+      fillet(1)
+    )
+    expect(brepVolume(neck)).toBeCloseTo(564.6752739282799, 9)
+    expect(counts(neck)).toEqual({ v: 3, e: 3, f: 4 })
+    const torus = neck.faces.find((f) => f.surface.kind === "torus")!.surface
+    expect(torus).toMatchObject({ majorRadius: 3, minorRadius: 1 })
+    expect((torus as { center: Vec3 }).center.z).toBeCloseTo(Math.sqrt(27), 12)
+
+    // A frustum's top meets a cylinder, its foot the ground: concave above,
+    // convex below.
+    let shaft = brepBoolean(
+      "union",
+      roundBrep({ x: 20, y: 0, z: 0 }, Z, X, 4, 4, 3, 0.5),
+      roundBrep({ x: 20, y: 0, z: 3 }, Z, X, 2, 2, 5, 1)
+    )!
+    shaft = blended(
+      shaft,
+      [edgeNear(shaft, { x: 22, y: 0, z: 3 })],
+      fillet(0.5)
+    )
+    shaft = blended(
+      shaft,
+      [edgeNear(shaft, { x: 24, y: 0, z: 0 })],
+      fillet(0.5)
+    )
+    expect(brepVolume(shaft)).toBeCloseTo(146.31360403084363, 9)
+    expect(counts(shaft)).toEqual({ v: 5, e: 5, f: 6 })
+  })
+
+  it("rolls along a groove's edge in a cylinder, its ends arcs in the faces across (f10)", () => {
+    // The console's groove ends in the box's faces; here it passes them,
+    // the same solid (the kernel refuses a cylinder's cap lying on a face
+    // its axis lies in).
+    const grooved = brepBoolean(
+      "subtract",
+      box(0, 0, 0, 10, 10, 5),
+      roundBrep({ x: -1, y: 5, z: 5 }, X, Y, 2, 2, 12, 1)
+    )!
+    const lip = blended(
+      grooved,
+      [edgeNear(grooved, { x: 5, y: 3, z: 5 })],
+      fillet(0.5)
+    )
+    expect(brepVolume(lip)).toBeCloseTo(436.7833789945585, 9)
+    expect(counts(lip)).toEqual({ v: 14, e: 21, f: 9 })
+
+    const ridged = brepBoolean(
+      "union",
+      box(20, 0, 0, 10, 10, 5),
+      roundBrep({ x: 20, y: 5, z: 5 }, X, Y, 2, 2, 10, 1)
+    )!
+    const foot = blended(
+      ridged,
+      [edgeNear(ridged, { x: 25, y: 3, z: 5 })],
+      fillet(0.5)
+    )
+    expect(brepVolume(foot)).toBeCloseTo(563.2166210054414, 9)
+    expect(counts(foot)).toEqual({ v: 14, e: 21, f: 9 })
+    const round = foot.faces.filter((f) => f.surface.kind === "cylinder")
+    expect(round.map((f) => f.surface)).toContainEqual(
+      expect.objectContaining({ radius: 0.5 })
+    )
+  })
+
+  it("rolls round a slanted cut's ellipse, a NurbSurface cut across at its start (f11)", () => {
+    const cut = brepSliced(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 10, 1), {
+      origin: { x: 0, y: 0, z: 6 },
+      normal: { x: -Math.SQRT1_2, y: 0, z: Math.SQRT1_2 },
+    }).back!
+    const out = blended(cut, [edgeNear(cut, { x: 3, y: 0, z: 9 })], fillet(0.5))
+    // ACIS's own fit: 2.8e-7 from it, which the area shares to the seventh digit.
+    expect(brepVolume(out)).toBeCloseTo(167.5493090494819, 6)
+    expect(kinds(out)).toEqual(["cylinder", "nurbs", "plane", "plane"])
+    expect(counts(out)).toEqual({ v: 3, e: 4, f: 4 })
+    const ring = out.faces.find((f) => f.surface.kind === "nurbs")!
+    const [seam] = ring.loops[0].filter(
+      (c, i, all) => all.findIndex((d) => d.edge === c.edge) !== i
+    )
+    expect(out.edges[seam.edge].curve.kind).toBe("circle")
+    expect(brepOpening(out)).toBeLessThan(1e-12)
+    expect(
+      faceRegionMeasures(out, ring, { x: 0, y: 0, z: 0 }, "area").area
+    ).toBeCloseTo(16.572678, 6)
+  })
+
+  it("rolls round where a boss meets a cylinder (f08)", () => {
+    const tee = brepBoolean(
+      "union",
+      roundBrep({ x: -10, y: 0, z: 0 }, X, Y, 5, 5, 20, 1),
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 2, 2, 8, 1)
+    )!
+    const out = blended(tee, [edgeNear(tee, { x: 2, y: 0, z: 5 })], fillet(1))
+    // AutoCAD 1611.5223 (1611.5222663634634); here 1611.52208, the same
+    // to 5e-9 with a hundredth of the fit: 1.1e-7 of it apart, ACIS's fit.
+    expect(brepVolume(out)).toBeCloseTo(1611.5222663634634, 3)
+    expect(kinds(out)).toEqual([
+      "cylinder",
+      "cylinder",
+      "nurbs",
+      "plane",
+      "plane",
+      "plane",
+    ])
+    expect(counts(out)).toEqual({ v: 5, e: 6, f: 6 })
+    expect(brepOpening(out)).toBeLessThan(1e-12)
+    const { centroid } = solidInertia(brepMoments(out))
+    expect(centroid.z).toBeCloseTo(0.16138859568060124, 5)
+  })
+
+  it("refuses an edge with ends between faces with no closed form", () => {
+    // A bar laid slanting along a box's top: where they meet, an ellipse's
+    // arc from side to side, whose ends would close in the faces across.
+    const axis = { x: Math.cos(0.1), y: 0, z: Math.sin(0.1) }
+    const bar = roundBrep(
+      { x: -1, y: 5, z: 5 - 6 * axis.z },
+      axis,
+      Y,
+      2,
+      2,
+      12,
+      1
+    )
+    const laid = brepBoolean("union", box(0, 0, 0, 10, 10, 5), bar)!
+    const at = laid.edges.findIndex(
+      (e) => e.curve.kind === "ellipse" && e.start !== e.end
+    )
+    expect(at).toBeGreaterThanOrEqual(0)
+    expect(() => brepEdgesBlended(laid, [at], fillet(0.5))).toThrow(
+      new SolidBooleanError("unsupported")
+    )
+    // An elliptical hole's rim: its wall's level is no distance, which the
+    // ball is placed by.
+    const drilled = brepBoolean(
+      "subtract",
+      box(-10, -10, 0, 20, 20, 10),
+      roundBrep({ x: 0, y: 0, z: -1 }, Z, X, 4, 2, 12, 1)
+    )!
+    expect(() =>
+      brepEdgesBlended(
+        drilled,
+        [edgeNear(drilled, { x: 4, y: 0, z: 10 })],
+        fillet(1)
+      )
+    ).toThrow(new SolidBooleanError("unsupported"))
+  })
+})
+
+/** A chamfer of 1 along the face `kind` (ACIS's base there) and 0.5 along the other. */
+function bevelled(b: Brep, at: Vec3, kind: string): Brep {
+  const edge = edgeNear(b, at)
+  const base = edgeFaces(b, edge).find((f) => b.faces[f].surface.kind === kind)
+  expect(base, `a ${kind} beside the edge`).toBeDefined()
+  return blended(b, [edge], {
+    kind: "chamfer",
+    base: base!,
+    distance1: 1,
+    distance2: 0.5,
+  })
+}
+
+describe("a chamfer beside a curved face", () => {
+  it("bevels a circle between faces about its axis into a cone, each distance a chord (chamferedge/c08)", () => {
+    const ball = brepBoolean(
+      "union",
+      sphereBrep({ x: 0, y: 0, z: 0 }, Z, X, 5),
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 2, 2, 8, 1)
+    )!
+    const neck = bevelled(ball, { x: 2, y: 0, z: Math.sqrt(21) }, "sphere")
+    expect(brepVolume(neck)).toBeCloseTo(566.763465144371, 8)
+    expect(kinds(neck)).toEqual(["cone", "cylinder", "plane", "sphere"])
+
+    let shaft = brepBoolean(
+      "union",
+      roundBrep({ x: 20, y: 0, z: 0 }, Z, X, 4, 4, 3, 0.5),
+      roundBrep({ x: 20, y: 0, z: 3 }, Z, X, 2, 2, 5, 1)
+    )!
+    shaft = bevelled(shaft, { x: 22, y: 0, z: 3 }, "cone")
+    shaft = bevelled(shaft, { x: 24, y: 0, z: 0 }, "plane")
+    expect(brepVolume(shaft)).toBeCloseTo(148.02876156708848, 9)
+  })
+
+  it("bevels a groove's lip and a ridge's foot into planes, the chord across the cylinder (c09)", () => {
+    const grooved = brepBoolean(
+      "subtract",
+      box(0, 0, 0, 10, 10, 5),
+      roundBrep({ x: -1, y: 5, z: 5 }, X, Y, 2, 2, 12, 1)
+    )!
+    const lip = bevelled(grooved, { x: 5, y: 3, z: 5 }, "plane")
+    expect(brepVolume(lip)).toBeCloseTo(434.74008461255994, 9)
+    // MPDUMP's 11.726039, √1.375: the arc's 0.5 would make it 11.718.
+    const flat = lip.faces.filter((f) => f.surface.kind === "plane")
+    expect(flat).toHaveLength(8)
+
+    const ridged = brepBoolean(
+      "union",
+      box(20, 0, 0, 10, 10, 5),
+      roundBrep({ x: 20, y: 5, z: 5 }, X, Y, 2, 2, 10, 1)
+    )!
+    const foot = bevelled(ridged, { x: 25, y: 3, z: 5 }, "plane")
+    expect(brepVolume(foot)).toBeCloseTo(565.2599153874401, 9)
+  })
+
+  it("bevels a slanted cut's ellipse and where a boss meets a cylinder with a ruled NurbSurface (c10, c11)", () => {
+    const cut = brepSliced(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 10, 1), {
+      origin: { x: 0, y: 0, z: 6 },
+      normal: { x: -Math.SQRT1_2, y: 0, z: Math.SQRT1_2 },
+    }).back!
+    const slant = bevelled(cut, { x: 3, y: 0, z: 9 }, "cylinder")
+    expect(brepVolume(slant)).toBeCloseTo(164.68877858532588, 5)
+    expect(kinds(slant)).toEqual(["cylinder", "nurbs", "plane", "plane"])
+    const ring = slant.faces.find((f) => f.surface.kind === "nurbs")!
+    const seam = ring.loops[0].find(
+      (c, i, all) => all.findIndex((d) => d.edge === c.edge) !== i
+    )!
+    expect(slant.edges[seam.edge].curve.kind).toBe("line")
+
+    const tee = brepBoolean(
+      "union",
+      roundBrep({ x: -10, y: 0, z: 0 }, X, Y, 5, 5, 20, 1),
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 2, 2, 8, 1)
+    )!
+    const edge = edgeNear(tee, { x: 2, y: 0, z: 5 })
+    const big = edgeFaces(tee, edge).find((f) => {
+      const s = tee.faces[f].surface
+      return s.kind === "cylinder" && s.radius === 5
+    })!
+    const bevel = blended(tee, [edge], {
+      kind: "chamfer",
+      base: big,
+      distance1: 1,
+      distance2: 0.5,
+    })
+    // Each face's area as MPDUMP's to the seventh digit (19.327205,
+    // 599.629026, 33.942227) and the volume by sections square to the edge
+    // 1613.16704 too; MASSPROP says 1613.1227.
+    expect(brepVolume(bevel)).toBeCloseTo(1613.1670371, 6)
+    expect(brepOpening(bevel)).toBeLessThan(1e-11)
   })
 })
 

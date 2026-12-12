@@ -2,12 +2,12 @@
 title: "Befehl ABRUNDKANTE (FILLETEDGE) in AutoCAD"
 description: "Wie ABRUNDKANTE (FILLETEDGE) in AutoCAD die Kanten eines 3D-Volumenkörpers abrundet: Kanten, Kette, Schleife, Radius, Pfeilgriff."
 figure: "Ein Quader aus Südosten gesehen: ABRUNDKANTE mit einem Radius von 8 rundet seine zwei senkrechten Kanten rechts ab."
-sourceHash: "403a055efb24"
+sourceHash: "61d9ceed6a86"
 ---
 
 ABRUNDKANTE (FILLETEDGE) rundet die Kanten eines 3D-Volumenkörpers ab. Der Befehl meldet den aktuellen Radius und fragt dann bis zur Eingabetaste nach Kanten: Ein Klick nimmt die Kante unter dem Cursor, die beim Überfahren hervorgehoben wird, und ein eingegebener Punkt nimmt die Kante, die durch ihn verläuft. Während Kanten gewählt werden, wird der Volumenkörper so gezeichnet, wie er wird, die Verrundungen an Ort und Stelle. Die Eingabetaste zählt die Kanten und bittet Sie, zur Annahme erneut die Eingabetaste zu drücken oder den Radius zu ändern; diese Eingabe erzeugt die Verrundungen. Nur Kanten eines Volumenkörpers: Die eines anderen ergeben <Message id="filletMultipleBodies" />, eine zweimal gewählte <Message id="edgeAlreadyPicked" />.
 
-Eine gerade Kante zwischen zwei ebenen Flächen wird zu einem Viertel eines Zylinders, die runde Kante eines Lochs oder eines Rands zu einem Viertel eines Torus; Verrundungen, die an einer Ecke zusammentreffen, werden verbunden, drei davon durch ein Stück einer Kugel. Der Radius wird in der Zeichnung gespeichert und beim nächsten Mal wieder angeboten. Der Volumenkörper behält seinen Layer und seine Eigenschaften, verliert aber, woraus er entstand: Ein Quader ist kein Quader mehr. Der ganze Befehl ist ein Rückgängig-Schritt. Das 3D von MellowCAD besteht nur aus Volumenkörpern und ist noch unvollständig.
+Eine gerade Kante zwischen zwei ebenen Flächen wird zu einem Viertel eines Zylinders, ebenso eine entlang einer gekrümmten Fläche, etwa eine Nutkante; die runde Kante eines Lochs, eines Rands, eines Halses auf einer Kugel oder eines Wellenabsatzes zu einem Stück eines Torus; und jede andere geschlossene Kante, etwa dort, wo ein Zapfen auf einen Zylinder trifft, zu dem Band, das eine an ihr entlangrollende Kugel hinterlässt. Verrundungen, die an einer Ecke zusammentreffen, werden verbunden, drei davon durch ein Stück einer Kugel; eine Verrundung, die auf einer früheren mit anderem Radius endet, endet dort, wo sich beide schneiden, und eine, die breiter ist als eine ebene Fläche daneben, rollt über die gegenüberliegende Kante dieser Fläche, wie die von AutoCAD. Der Radius wird in der Zeichnung gespeichert und beim nächsten Mal wieder angeboten. Der Volumenkörper behält seinen Layer und seine Eigenschaften, verliert aber, woraus er entstand: Ein Quader ist kein Quader mehr. Der ganze Befehl ist ein Rückgängig-Schritt. Das 3D von MellowCAD besteht nur aus Volumenkörpern und ist noch unvollständig.
 
 ## Options
 
@@ -25,7 +25,7 @@ Fragt nach dem Radius, eingegeben oder als Abstand zwischen zwei Punkten; 0 oder
 
 ## Missing
 
-Verrundungen mit zwei Radien, die zusammentreffen, und eine Verrundung, die an einer gekrümmten Fläche endet. Eine Verrundung, die breiter ist als eine Fläche daneben, die AutoCAD über die nächste Kante rollt: Hier schlägt sie mit einem Modellierungsfehler fehl. Eine gerade Kante neben einer gekrümmten Fläche, eine runde Kante abseits der Achse ihres Zylinders und jede Kante einer Kugel, eines Torus, eines Extrusionskörpers oder eines Rotationskörpers, die auf dieselbe Weise fehlschlagen. Einige Ecken, an denen Verrundungen an Kanten mit unterschiedlichen Neigungen zusammentreffen. Der Pfeilgriff an einer anderen Kante als der ersten und die Linie von ihm zum Cursor. <Command id="FILLET" />, das die Kante eines Volumenkörpers wählt, was AutoCAD ebenfalls erlaubt. Die Verrundung als Netz gezeichnet, während Sie wählen, und Flächen.
+Eine Verrundung einer runden Kante, die an einer gekrümmten Fläche endet. Eine Verrundung, die breiter ist als eine Fläche neben einer runden Kante oder einer Innenecke, die AutoCAD über die nächste Kante rollt: Hier schlägt sie mit einem Modellierungsfehler fehl. Eine Kante mit Enden zwischen gekrümmten Flächen, die sich mit keiner einfachen Fläche verrunden lässt, etwa dort, wo ein schräger Stab auf einem Quader liegt, die auf dieselbe Weise fehlschlägt. Einige Ecken, an denen Verrundungen an Kanten mit unterschiedlichen Neigungen zusammentreffen. Der Pfeilgriff an einer anderen Kante als der ersten und die Linie von ihm zum Cursor. <Command id="FILLET" />, das die Kante eines Volumenkörpers wählt, was AutoCAD ebenfalls erlaubt. Die Verrundung als Netz gezeichnet, während Sie wählen, und Flächen.
 
 ## Questions
 

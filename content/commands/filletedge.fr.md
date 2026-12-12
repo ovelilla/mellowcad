@@ -2,12 +2,12 @@
 title: "Commande ARETERACCORD (FILLETEDGE) dans AutoCAD"
 description: "Comment ARETERACCORD (FILLETEDGE) d'AutoCAD en français arrondit les arêtes d'un solide 3D : Chaîne, Boucle, Rayon et la poignée en flèche. Essayez-le en ligne."
 figure: "Une boîte vue du sud-est : ARETERACCORD avec un rayon de 8 arrondit ses deux arêtes verticales de droite."
-sourceHash: "403a055efb24"
+sourceHash: "61d9ceed6a86"
 ---
 
 ARETERACCORD (FILLETEDGE) arrondit les arêtes d'un solide 3D. Elle indique le rayon courant, puis demande des arêtes, jusqu'à Entrée : un clic prend l'arête sous le curseur, mise en surbrillance à son passage, et un point tapé prend l'arête qui passe par lui. À mesure que les arêtes sont prises, le solide se dessine tel qu'il sera, les raccords en place. Entrée compte les arêtes et vous demande d'appuyer de nouveau sur Entrée pour accepter, ou de changer le rayon ; ce second appui sur Entrée crée les raccords. Les arêtes d'un seul solide : celle d'un autre dit <Message id="filletMultipleBodies" />, une arête prise deux fois <Message id="edgeAlreadyPicked" />.
 
-Une arête droite entre deux faces planes devient un quart de cylindre, et l'arête ronde d'un trou ou d'un bord un quart de tore ; des raccords qui se rencontrent à un coin sont joints, trois d'entre eux par un morceau de sphère. Le rayon est enregistré dans le dessin et reproposé la fois suivante. Le solide garde son calque et ses propriétés, mais perd ce qui l'a créé : une boîte n'est plus une boîte. La commande entière est une seule étape d'annulation. La 3D de MellowCAD se limite aux solides, et reste partielle.
+Une arête droite entre deux faces planes devient un quart de cylindre, tout comme une arête le long d'une face courbe, telle la lèvre d'une rainure ; l'arête ronde d'un trou, d'un bord, d'un col sur une boule ou d'un épaulement d'arbre devient un morceau de tore ; et toute autre arête fermée, comme là où un bossage rencontre un cylindre, la bande que laisse une boule qui roule le long d'elle. Des raccords qui se rencontrent à un coin sont joints, trois d'entre eux par un morceau de sphère ; un raccord qui se termine sur un raccord antérieur d'un autre rayon s'arrête là où les deux se croisent, et un raccord plus large qu'une face plane voisine roule par-dessus l'arête opposée de cette face, comme celui d'AutoCAD. Le rayon est enregistré dans le dessin et reproposé la fois suivante. Le solide garde son calque et ses propriétés, mais perd ce qui l'a créé : une boîte n'est plus une boîte. La commande entière est une seule étape d'annulation. La 3D de MellowCAD se limite aux solides, et reste partielle.
 
 ## Options
 
@@ -25,7 +25,7 @@ Demande le rayon, tapé ou donné par la distance entre deux points ; 0 ou moin
 
 ## Missing
 
-Des raccords de deux rayons qui se rencontrent, et un raccord qui se termine sur une face courbe. Un raccord plus large qu'une face voisine, qu'AutoCAD fait rouler par-dessus l'arête suivante : ici, il échoue sur une erreur de modélisation. Une arête droite à côté d'une face courbe, une arête ronde hors de l'axe de son cylindre, et toute arête d'une sphère, d'un tore, d'une extrusion ou d'un solide de révolution, qui échouent de la même façon. Certains coins où des raccords se rencontrent sur des arêtes de pentes différentes. La poignée en flèche sur toute arête autre que la première, et la ligne qui va d'elle au curseur. <Command id="FILLET" /> sélectionnant l'arête d'un solide, ce qu'AutoCAD permet aussi. Le raccord dessiné en maillage pendant la sélection, et les surfaces.
+Un raccord d'arête ronde qui se termine sur une face courbe. Un raccord plus large qu'une face voisine d'une arête ronde ou d'un angle rentrant, qu'AutoCAD fait rouler par-dessus l'arête suivante : ici, il échoue sur une erreur de modélisation. Une arête à extrémités entre des faces courbes qu'aucune surface simple n'arrondit, comme là où une barre inclinée repose sur une boîte, qui échoue de la même façon. Certains coins où des raccords se rencontrent sur des arêtes de pentes différentes. La poignée en flèche sur toute arête autre que la première, et la ligne qui va d'elle au curseur. <Command id="FILLET" /> sélectionnant l'arête d'un solide, ce qu'AutoCAD permet aussi. Le raccord dessiné en maillage pendant la sélection, et les surfaces.
 
 ## Questions
 

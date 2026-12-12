@@ -2,12 +2,12 @@
 title: "Polecenie ZAOKRĄGLKRAW (FILLETEDGE) w AutoCADzie"
 description: "Jak zaokrąglić krawędzie bryły 3D w AutoCADzie poleceniem ZAOKRĄGLKRAW (FILLETEDGE): krawędzie, łańcuch, pętla, promień i uchwyt strzałkowy. Wypróbuj za darmo."
 figure: "Prostopadłościan widziany z południowego wschodu: ZAOKRĄGLKRAW z promieniem 8 zaokrągla jego dwie pionowe krawędzie po prawej."
-sourceHash: "403a055efb24"
+sourceHash: "61d9ceed6a86"
 ---
 
 Polecenie ZAOKRĄGLKRAW (FILLETEDGE) zaokrągla krawędzie bryły 3D. Podaje bieżący promień, a potem pyta o krawędzie, aż do Enter: kliknięcie bierze krawędź pod kursorem, podświetlaną, gdy kursor nad nią przechodzi, a wpisany punkt – krawędź, która przez niego przechodzi. W miarę wybierania krawędzi bryła jest rysowana tak, jak będzie wyglądać, z zaokrągleniami na miejscu. Enter liczy krawędzie i prosi o ponowne naciśnięcie Enter, aby przyjąć, albo o zmianę promienia; ten Enter tworzy zaokrąglenia. Tylko krawędzie jednej bryły: krawędź innej daje <Message id="filletMultipleBodies" />, a wybrana dwa razy <Message id="edgeAlreadyPicked" />.
 
-Prosta krawędź między dwiema płaskimi ścianami staje się ćwiartką walca, a okrągła krawędź otworu lub obrzeża – ćwiartką torusa; zaokrąglenia, które spotykają się w narożniku, są łączone, trzy z nich fragmentem kuli. Promień jest zapisywany w rysunku i proponowany ponownie następnym razem. Bryła zachowuje warstwę i właściwości, ale traci to, z czego powstała: prostopadłościan nie jest już prostopadłościanem. Całe polecenie to jeden krok cofania. 3D w MellowCAD to tylko bryły 3D, na razie częściowo.
+Prosta krawędź między dwiema płaskimi ścianami staje się ćwiartką walca, podobnie jak krawędź biegnąca wzdłuż zakrzywionej ściany, na przykład brzeg rowka; okrągła krawędź otworu, obrzeża, szyjki na kuli lub odsadzenia wału – fragmentem torusa; a każda inna zamknięta krawędź, na przykład tam, gdzie występ łączy się z walcem – pasem, który zostawia toczona wzdłuż niej kula. Zaokrąglenia, które spotykają się w narożniku, są łączone, trzy z nich fragmentem kuli; zaokrąglenie kończące się na wcześniejszym zaokrągleniu o innym promieniu kończy się tam, gdzie oba się przecinają, a zaokrąglenie szersze niż sąsiednia płaska ściana przetacza się przez przeciwległą krawędź tej ściany, tak jak w AutoCAD. Promień jest zapisywany w rysunku i proponowany ponownie następnym razem. Bryła zachowuje warstwę i właściwości, ale traci to, z czego powstała: prostopadłościan nie jest już prostopadłościanem. Całe polecenie to jeden krok cofania. 3D w MellowCAD to tylko bryły 3D, na razie częściowo.
 
 ## Options
 
@@ -25,7 +25,7 @@ Pyta o promień, wpisany albo jako odległość między dwoma punktami; 0 lub mn
 
 ## Missing
 
-Zaokrąglenia o dwóch promieniach, które się spotykają, i zaokrąglenie kończące się na zakrzywionej ścianie. Zaokrąglenie szersze niż sąsiednia ściana, które AutoCAD przetacza przez następną krawędź: tutaj kończy się błędem modelowania. Prosta krawędź obok zakrzywionej ściany, okrągła krawędź poza osią swojego walca i każda krawędź kuli, torusa, bryły wyciągniętej lub obrotowej, które kończą się tak samo. Niektóre narożniki, w których zaokrąglenia spotykają się na krawędziach o różnym nachyleniu. Uchwyt strzałkowy na krawędzi innej niż pierwsza i linia od niego do kursora. Wskazanie krawędzi bryły w poleceniu <Command id="FILLET" />, na co AutoCAD też pozwala. Zaokrąglenie rysowane jako siatka podczas wskazywania i powierzchnie.
+Zaokrąglenie okrągłej krawędzi kończące się na zakrzywionej ścianie. Zaokrąglenie szersze niż ściana sąsiadująca z okrągłą krawędzią lub narożnikiem wewnętrznym, które AutoCAD przetacza przez następną krawędź: tutaj kończy się błędem modelowania. Krawędź z końcami między zakrzywionymi ścianami, której nie zaokrągla żadna prosta powierzchnia, na przykład tam, gdzie ukośna belka leży na prostopadłościanie: kończy się tak samo. Niektóre narożniki, w których zaokrąglenia spotykają się na krawędziach o różnym nachyleniu. Uchwyt strzałkowy na krawędzi innej niż pierwsza i linia od niego do kursora. Wskazanie krawędzi bryły w poleceniu <Command id="FILLET" />, na co AutoCAD też pozwala. Zaokrąglenie rysowane jako siatka podczas wskazywania i powierzchnie.
 
 ## Questions
 

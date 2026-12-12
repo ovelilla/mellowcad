@@ -1,0 +1,55 @@
+_QAFLAGS
+2
+_SPHERE
+0,0,0
+5
+(setq a (entlast))
+_CYLINDER
+0,0,0
+2
+8
+(setq b (entlast))
+_UNION
+!a
+!b
+
+_CONE
+20,0,0
+4
+_T
+2
+3
+(setq c (entlast))
+_CYLINDER
+20,0,3
+2
+5
+(setq d (entlast))
+_UNION
+!c
+!d
+
+_-VPOINT
+-1.3,-2.2,1.6
+_ZOOM
+_E
+_FILLETEDGE
+_R
+1
+2,0,4.58257569495584
+
+
+_FILLETEDGE
+_R
+0.5
+22,0,3
+
+
+_FILLETEDGE
+_R
+0.5
+24,0,0
+
+
+MPDUMP
+-

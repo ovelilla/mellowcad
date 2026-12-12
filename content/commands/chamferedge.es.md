@@ -3,12 +3,12 @@ title: "Chaflán de aristas en AutoCAD 3D: ACHAFLANAARISTA (CHAMFEREDGE)"
 metaTitle: "Chaflán en AutoCAD 3D: comando ACHAFLANAARISTA"
 description: "Cómo funciona ACHAFLANAARISTA (CHAMFEREDGE) de AutoCAD en español: achaflanar las aristas de una cara de un sólido 3D, Bucle, Distancia1 y Distancia2. Pruébalo."
 figure: "Un prisma visto desde el sureste: ACHAFLANAARISTA con las dos distancias a 6 achaflana las dos aristas superiores de su esquina frontal, que se encuentran en una línea."
-sourceHash: "43b1908ad4b3"
+sourceHash: "9375f6e94944"
 ---
 
 ACHAFLANAARISTA (CHAMFEREDGE en inglés) achaflana las aristas de un sólido 3D. Dice las dos distancias actuales y después pide una arista y, tras la primera, otras de la misma cara, hasta Intro: un clic toma la arista bajo el cursor, y un punto escrito, la arista que pasa por él. Una arista que no comparte ninguna cara con las primeras dice <Message id="edgesOneFace" />, y una de otro sólido, <Message id="chamferMultipleBodies" />. A medida que tomas aristas, el sólido se dibuja como quedará. Después, Intro te pide que pulses Intro otra vez para aceptar, o que cambies las distancias de este chaflán; ese Intro lo crea.
 
-La primera distancia va a lo largo de la cara que comparten las aristas; con una arista sola, a lo largo de la cara que toma AutoCAD: la frontal, en la arista superior frontal de un prisma, y la superior, en el borde de un cilindro. Una arista recta entre dos caras planas se convierte en una franja plana, y la arista circular de un agujero o de un borde, en una franja de cono; los chaflanes que se encuentran en una esquina se unen en una línea. Las distancias se ofrecen de nuevo la próxima vez. El sólido conserva su capa y sus propiedades, pero pierde lo que lo creó: un prisma deja de ser un prisma. Todo el comando es un solo paso de deshacer. El 3D de MellowCAD es solo de sólidos y aún parcial.
+La primera distancia va a lo largo de la cara que comparten las aristas; con una arista sola, a lo largo de la cara que toma AutoCAD: la frontal, en la arista superior frontal de un prisma, y la superior, en el borde de un cilindro. Junto a una cara curva, cada distancia se mide en línea recta desde la arista. Una arista recta entre dos caras planas, o a lo largo de una curva, se convierte en una franja plana; la arista circular de un agujero, de un borde, del cuello de una bola o del hombro de un eje, en una franja de cono; cualquier otra arista cerrada, como donde un saliente se encuentra con un cilindro, en una banda de líneas rectas entre las caras. Los chaflanes que se encuentran en una esquina se unen en una línea. Las distancias se ofrecen de nuevo la próxima vez. El sólido conserva su capa y sus propiedades, pero pierde lo que lo creó: un prisma deja de ser un prisma. Todo el comando es un solo paso de deshacer. El 3D de MellowCAD es solo de sólidos y aún parcial.
 
 ## Options
 
@@ -22,7 +22,7 @@ Pide la primera distancia y después la segunda, cada una escrita o como la dist
 
 ## Missing
 
-Una esquina donde se encuentran tres aristas achaflanadas. Una arista recta junto a una cara curva, una arista circular fuera del eje de su cilindro y cualquier arista de una esfera, un toroide, una extrusión o un sólido de revolución: aquí fallan con un error de modelado. Los dos pinzamientos de flecha que AutoCAD muestra en la solicitud de aceptar, uno por distancia. <Command id="CHAMFER" /> designando la arista de un sólido, que AutoCAD también permite. El chaflán dibujado como malla mientras designas, y las superficies.
+Una esquina donde se encuentran tres aristas achaflanadas. Una arista con extremos entre caras curvas que ninguna superficie simple bisela, como donde una barra inclinada se apoya sobre un prisma: aquí falla con un error de modelado. Junto a una cara curva, una arista sola con dos distancias distintas puede tomar la primera a lo largo de la cara opuesta a la que toma AutoCAD. Los dos pinzamientos de flecha que AutoCAD muestra en la solicitud de aceptar, uno por distancia. <Command id="CHAMFER" /> designando la arista de un sólido, que AutoCAD también permite. El chaflán dibujado como malla mientras designas, y las superficies.
 
 ## Questions
 

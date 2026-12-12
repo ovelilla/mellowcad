@@ -1745,14 +1745,27 @@ FILLETEDGE command.` and the accept prompt again; Enter `Point or option keyword
 again; eXit and Escape go back with `Resuming…`, the radius kept; FILLETRAD3D takes it with the
 blend (d04-c). CHAMFEREDGE's accept prompt draws no arrow. Enter makes it, CHAMFERA and CHAMFERB
 left 1 where they were 0 (p234). The kernel's (`geometry/solidBlends.ts`): a straight edge between
-two planes becomes a cylinder or a plane, a circle between a plane and a cylinder about it a torus
-or a cone (a rim, a hole's edge, a boss's foot, f04, c03), the faces beside trimmed, an end closed
-in the face across by an arc, an ellipse or a line; a chain of tangent edges runs on through its
+two planes becomes a cylinder or a plane, filleted between planes and cylinders along it a cylinder
+(a groove's lip, a ridge's foot, f10) and chamfered a plane (c09), a circle between a plane and a
+cylinder about it a torus or a cone (a rim, a hole's edge, a boss's foot, f04, c03), between any
+faces turning about its axis (a plane, a cylinder, a cone, a sphere, a torus) a torus or a cone (a
+neck on a ball, a shaft's shoulder, f09, c08), any other closed edge the NurbSurface a rolling
+ball leaves or a ruled one, cut across at the edge's start by the ball's arc or a line, which its
+one loop runs both ways as ACIS's does (`geometry/rollingBall.ts`; f08's and c10's boss on a
+cylinder, f11's and c11's slanted cut of one), the faces beside trimmed, an end closed in the face
+across by an arc, an ellipse or a line; beside a curved face a chamfer's distance is the chord
+from the edge, in the plane square to it (c09: a groove's lip bevelled 1 by 0.5 is a plane
+1.1726039 wide, √1.375, the arc's would be 1.1718; c08's cones as MPDUMP's to the sixth digit); a chain of tangent edges runs on through its
 cross-sections, two corners' fillets meet in an ellipse (f03), three at a corner in a sphere (f06),
-a corner's chamfers in a line (c01); a radius as wide as a face takes it away (f05). Volumes and
+a corner's chamfers in a line (c01); a radius as wide as a face takes it away, and one wider rolls the ball over that face's far edge, a cylinder tangent to the other face through it (f05: 2.5 on a 2 thick plate, its origin 2.4495 in and 0.5 under, as MPDUMP's); a straight blend ending on a curved face ends where it crosses it, a spline (f01's second fillet on the first's cylinder, ACIS's NurbCurve3d). Volumes and
 topology as the console's: 991.4159 (f01), 970.9938 (f02), 991.7994 (f03), 778.9574, 1742.9779,
-2257.0221 (f04), 191.4159 (f05), 983.5988, 975.5870 (f06), 957 (c01), 985 (c02), 756.0766, 1721.4455
-(c03), 970 (p234). CHAMFEREDGE's first distance runs along the face the edges share, a lone edge's
+2257.0221 (f04), 191.4159, 187.6814 (f05), 983.5988, 975.5870 (f06), 564.6753, 146.3136 (f09), 436.7834,
+563.2166 (f10), 167.5493 (f11), 989.5234 (f01's second, the corner's section times the length left it to the first fillet; AutoCAD 989.5235, its fit's), 957 (c01), 985 (c02), 756.0766, 1721.4455 (c03), 566.7635,
+148.0288 (c08), 434.7401, 565.2599 (c09), 164.6888 (c11), 970 (p234); f08's 1611.5221 where
+MASSPROP says 1611.5223, and c10's 1613.1670 where it says 1613.1227: each face's area as MPDUMP's
+to the seventh digit (f08's fillet 18.914306, c10's chamfer 19.327205), f08's the same to 5e-9
+with a hundredth of the fit, c10's the same by sections square to the edge integrated apart, so
+ACIS's own measure of its fitted face (**unverified**). CHAMFEREDGE's first distance runs along the face the edges share, a lone edge's
 later face (c06: of a box's top front edge the front, of a cylinder's rim the top). The solid keeps
 its object and loses what made it (`History = None`). One undo step, `FILLETEDGE` / `CHAMFEREDGE`
 (f07); Enter repeats it (p200); transparently refused (p201); `'ZOOM` at its prompts zooms and
@@ -1763,16 +1776,20 @@ Solid Editing panel's Fillet Edge split button, echoed as acad.cuix's macro, `_F
 **Deviations:** a blend the kernel cannot make says `Modeling Operation Error:`, `Failed to
 perform blend.` and `Failure while filleting.` (es `Error en operación de modelado:`, pt-BR `Erro
 de operação de modelagem:`), CHAMFEREDGE with ACIS's `Error Code Number is 12069` between (c04),
-and ends: where a fillet is wider than a face beside it ACIS rolls the ball over the next edge
-(f05: 2.5 on a 2 thick plate, a cylinder through the far edge; f07), which this kernel refuses, so
-FILLETEDGE's code was never seen. A fillet's face draws ISOLINES' rulings a turn's step apart from
+and ends: a fillet wider than a face beside a round or concave edge, or than one whose far edge
+does not run along the edge, which ACIS may roll over the next edge as it does f05's and f07's
+(**unverified** there), is refused, so FILLETEDGE's code was never seen. A fillet's face draws ISOLINES' rulings a turn's step apart from
 its side (ISOLINES 8 on a quarter-round: one at its middle), where AutoCAD spreads
 ⌊ISOLINES × its turn⌋ of them evenly (desktop: two, at a third and two thirds).
 
-**Missing:** fillets of two radii meeting, or ending on a curved face (f01's second: ACIS's NURBS
-there), a fillet rolling over a face too narrow (f05), a corner of three edges of a chamfer, a
-straight edge beside a curved face, a circle not about its cylinder's axis, any edge of a sphere, a
-torus, an extrusion or a revolution, each refused as above (phase 7); a corner where two fillets'
+**Missing:** a round edge's blend ending on a curved face, a fillet rolling over a face too narrow
+but f05's (above), a corner of three edges of a chamfer, an
+edge with ends between faces no closed form blends (the ellipse's arc where a slanted bar lies on a
+box's top), each refused as above (phase 7); which face takes a lone edge's first distance beside
+a curved face, ACIS's following no rule found (neither its faces' order nor convexity: of c08's
+neck the sphere, its shoulder the cone, its foot the floor, c09's lip and ridge the box's top,
+c10's tee the thicker cylinder, c11's slant the cylinder), here the later face as of a box's and
+a cylinder's (c06), so unequal distances there may swap; a corner where two fillets'
 tangent lines meet the edge between at different points (non-square corners of unequal slopes);
 CHAMFEREDGE's grips, its two arrows at the accept prompt, one per distance (d04-g), and FILLETEDGE's
 grip on a later edge; the line from FILLETEDGE's arrow to the cursor while its grip asks; a number

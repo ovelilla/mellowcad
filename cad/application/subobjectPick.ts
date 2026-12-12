@@ -85,8 +85,14 @@ function edgeNear(
       trace.point(trace.t0 + ((trace.t1 - trace.t0) * i) / EDGE_SAMPLES)
     )
   }
-  // An edge seen end on is one point on the screen.
-  if (length3(sub3(points[EDGE_SAMPLES], points[0])) === 0 && !trace.angular) {
+  // An edge of no length is no edge to pick. A closed one comes back to
+  // its start: a spline's (where a boss meets a cylinder, filletedge/f08)
+  // was never taken.
+  if (
+    length3(sub3(points[EDGE_SAMPLES], points[0])) === 0 &&
+    !trace.angular &&
+    edge.start !== edge.end
+  ) {
     return null
   }
   let best: { point: Vec3; distance: number } | null = null

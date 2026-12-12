@@ -8,8 +8,22 @@ import {
   scale3,
   sub3,
 } from "./Vec3"
-import { edgeTrace } from "./brepCurves"
+import { EdgeTrace, edgeTrace } from "./brepCurves"
 import { faceNormal } from "./brepQueries"
+import { BSplineCurve, bsplinePoint, interpolateCubic } from "./nurbs"
+import { nurbsSurfaceDomain } from "./nurbsSurfaces"
+import { surfaceLevel } from "./surfaces"
+import {
+  Ball,
+  RolledLoop,
+  Section,
+  arcSection,
+  ballAt,
+  chordFoot,
+  lineSection,
+  rolledLoop,
+} from "./rollingBall"
+import { FIT } from "./surfaceMeetings"
 import { surfaceFrame } from "./faceDomains"
 import { surfaceParams } from "./faceRegions"
 import { loopArea } from "./planarRegions"
@@ -28,21 +42,25 @@ import {
   planarFace,
   unsigned0,
   unsignedDomain,
+  unsignedNurbs,
 } from "./solids"
 
 /**
- * FILLETEDGE's and CHAMFEREDGE's edits of a solid's edges, in the cases with
- * a closed form, as ACIS makes them (filletedge/f01–f06, chamferedge/c01–c06):
- * each edge taken gives way to a face of its own — a cylinder or a plane
- * along a straight edge between two planes, a torus or a cone round a
- * circle between a plane and a cylinder about it —, the faces either side
- * trimmed back to where it touches them, and its ends closed where they meet
- * a face across (an arc or a line in it), the next edge's face (the cross
- * section where a chain of tangent edges runs on, an ellipse where two
- * corners' fillets meet, f03) or, three fillets at a corner, a sphere (f06).
- * A face the edit wears down to nothing goes (f05: a radius as long as the
- * face is wide). Nothing here is a boolean: the topology is rebuilt round
- * the edges, so a face tangent to the next never needs a meeting found.
+ * FILLETEDGE's and CHAMFEREDGE's edits of a solid's edges, as ACIS makes
+ * them (filletedge/f01–f11, chamferedge/c01–c06): each edge taken gives way
+ * to a face of its own — a cylinder or a plane along a straight edge between
+ * planes or cylinders along it (f10), a torus or a cone round a circle
+ * between faces turning about its axis (a plane, a cylinder, a cone, a
+ * sphere, a torus: f04, f09) and, a fillet round any other closed edge, the
+ * NurbSurface a rolling ball leaves (`rollingBall.ts`, f08, f11) —, the
+ * faces either side trimmed back to where it touches them, and its ends
+ * closed where they meet a face across (an arc or a line in it), the next
+ * edge's face (the cross section where a chain of tangent edges runs on, an
+ * ellipse where two corners' fillets meet, f03) or, three fillets at a
+ * corner, a sphere (f06). A face the edit wears down to nothing goes (f05: a
+ * radius as long as the face is wide). Nothing here is a boolean: the
+ * topology is rebuilt round the edges, so a face tangent to the next never
+ * needs a meeting found.
  */
 
 /** A fillet of `radius`, or a chamfer `distance1` along the `base` face and `distance2` along the other. */
@@ -106,17 +124,26 @@ interface Strip {
   /** How far from the edge it touches A and B, across it. */
   readonly reachA: number
   readonly reachB: number
+  /** Whether the ball rolls round a closed edge with no closed form: {@link Strip.rolledLoop}. */
+  readonly general: boolean
   cut(at: Vec3): Cut
+  /**
+   * Of a closed edge between faces with no closed form, the ball rolled
+   * round it, its curves fitted within `fit`; null for any other edge, or
+   * where the ball cannot roll round.
+   */
+  rolledLoop(fit: number): RolledLoop | null
 }
 
 const key = (p: number, q: number) => (p < q ? `${p}:${q}` : `${q}:${p}`)
 
 /**
  * The solid with `edges` filleted or chamfered (FILLETEDGE, CHAMFEREDGE).
- * Throws `SolidBooleanError`: "unsupported" for an edge or a corner with no
- * closed form here (a curved face across an end, a spline, fillets of two
- * radii meeting), "failed" where the blend does not fit (a radius wider than
- * a face beside it, an edge whose faces are tangent).
+ * Throws `SolidBooleanError`: "unsupported" for an edge or a corner not made
+ * here (a curved face across an end, an edge with ends between faces with no
+ * closed form, a chamfer beside a curved face, fillets of two radii
+ * meeting), "failed" where the blend does not fit (a radius wider than a
+ * face beside it, an edge whose faces are tangent).
  */
 export function brepEdgesBlended(
   brep: Brep,
@@ -206,12 +233,37 @@ export function brepEdgesBlended(
         throw new SolidBooleanError("unsupported")
       }
       const across = brep.faces[g].surface
-      if (across.kind !== "plane") throw new SolidBooleanError("unsupported")
       const cut = s.cut(p)
       let qa: Vec3
       let qb: Vec3
       let curve: (from: Vec3, to: Vec3) => BrepCurve
-      if (s.round) {
+      if (across.kind !== "plane") {
+        // A straight blend ending on a curved face (f01's second fillet,
+        // on the first's cylinder): its section carried along the edge
+        // onto that face, where ACIS's NurbCurve closes it.
+        if (s.round) throw new SolidBooleanError("unsupported")
+        const t = cut.tangent
+        const section = sectionPoints(blend, cut)
+        // Each contact line's end where it meets the edge beside it; in
+        // between, the section's points carried along the edge from as far
+        // as the ends were.
+        const ends = [
+          lineMeetsEdge(vertices, work[ea], v, section(0), t, tolerance),
+          lineMeetsEdge(vertices, work[eb], v, section(1), t, tolerance),
+        ]
+        if (!ends[0] || !ends[1]) throw new SolidBooleanError("unsupported")
+        ;[qa, qb] = ends as [Vec3, Vec3]
+        const runA = dot3(sub3(qa, section(0)), t)
+        const runB = dot3(sub3(qb, section(1)), t)
+        const fitted = fittedOpen((k) => {
+          if (k === 0) return qa
+          if (k === 1) return qb
+          const from = add3(section(k), scale3(t, runA + (runB - runA) * k))
+          return alongOnto(across, from, t, tolerance)
+        }, FIT * tolerance)
+        if (!fitted) throw new SolidBooleanError("unsupported")
+        curve = () => ({ kind: "spline", curve: unsignedNurbs(fitted) })
+      } else if (s.round) {
         // A circle's end lies on a plane through its axis: the cross-section.
         const off = dot3(sub3(s.round.center, across.origin), across.normal)
         if (
@@ -226,10 +278,13 @@ export function brepEdgesBlended(
         curve = (from, to) => sectionCurve(blend, cut, from, to)
       } else {
         const t = cut.tangent
-        const n = across.normal
+        const n = (across as Extract<BrepSurface, { kind: "plane" }>).normal
         const run = dot3(n, t)
         if (Math.abs(run) < 1e-9) throw new SolidBooleanError("unsupported")
-        const level = dot3(across.origin, n)
+        const level = dot3(
+          (across as Extract<BrepSurface, { kind: "plane" }>).origin,
+          n
+        )
         const onPlane = (q: Vec3) =>
           add3(q, scale3(t, (level - dot3(n, q)) / run))
         qa = onPlane(cut.onA)
@@ -398,6 +453,14 @@ export function brepEdgesBlended(
     const make = (side: "a" | "b") => {
       const from = contact.get(contactKey(i, side, "start"))!
       const to = contact.get(contactKey(i, side, "end"))!
+      if (s.general) {
+        const loop = s.rolledLoop(FIT * tolerance)
+        if (!loop) throw new SolidBooleanError("unsupported")
+        return addEdge(from, to, {
+          kind: "spline",
+          curve: unsignedNurbs(side === "a" ? loop.onA : loop.onB),
+        })
+      }
       if (!s.round) {
         const run = dot3(
           sub3(vertices[to], vertices[from]),
@@ -445,6 +508,41 @@ export function brepEdgesBlended(
   const stripFaces: BrepFace[] = strips.map((s, i) => {
     const { a, b } = contactEdges[i]
     const closed = brep.edges[s.edge].start === brep.edges[s.edge].end
+    if (s.general) {
+      // ACIS's ring of a fillet round a closed edge: one face, cut across
+      // at the edge's start by the ball's arc there, which it runs both
+      // ways (filletedge/f08, f11: its loop [0, 1, 0, 2]).
+      const loop = s.rolledLoop(FIT * tolerance)!
+      const qa = work[a].start
+      const qb = work[b].start
+      const c0 = loop.first.center
+      const seam = addEdge(
+        qa,
+        qb,
+        c0 && blend.kind === "fillet"
+          ? circleArc(
+              c0,
+              vertices[qa],
+              vertices[qb],
+              cross3(sub3(vertices[qa], c0), sub3(vertices[qb], c0)),
+              blend.radius
+            )
+          : { kind: "line" }
+      )
+      const { u, v } = nurbsSurfaceDomain(loop.surface)
+      return {
+        surface: { kind: "nurbs", surface: loop.surface },
+        loops: [
+          [
+            { edge: a, reversed: true },
+            { edge: seam, reversed: false },
+            { edge: b, reversed: false },
+            { edge: seam, reversed: true },
+          ],
+        ],
+        domain: unsignedDomain({ u, v }),
+      }
+    }
     const loops = closed
       ? [[{ edge: a, reversed: true }], [{ edge: b, reversed: false }]]
       : [
@@ -542,8 +640,9 @@ function vertexStar(
 
 /**
  * How an edge is blended: its faces, whether its corner is convex, how far
- * across each face the blend reaches. A straight edge between two planes,
- * or a circle between a plane and a cylinder about its axis.
+ * across each face the blend reaches. A straight edge between planes or
+ * cylinders along it, a circle between faces turning about its axis, or,
+ * filleted, any closed edge.
  */
 function stripOf(
   brep: Brep,
@@ -561,44 +660,65 @@ function stripOf(
   const fa = brep.faces[a]
   const fb = brep.faces[b]
   let round: Round | null = null
+  let rolled = false
+  let general: EdgeTrace | null = null
   let tangentAt: (p: Vec3) => Vec3
   if (e.curve.kind === "line") {
-    if (fa.surface.kind !== "plane" || fb.surface.kind !== "plane") {
-      throw new SolidBooleanError("unsupported")
-    }
     const t = normalize3(sub3(brep.vertices[e.end], brep.vertices[e.start]))
     if (!t) throw new SolidBooleanError("failed")
+    // A plane or a cylinder along the edge: the cross-section is the same
+    // all along it, and the fillet a cylinder (filletedge/f10's groove).
+    const along = (s: BrepSurface) =>
+      s.kind === "plane" ||
+      (s.kind === "cylinder" &&
+        s.ratio === 1 &&
+        length3(cross3(s.axis, t)) <= 1e-9)
+    if (!along(fa.surface) || !along(fb.surface)) {
+      throw new SolidBooleanError("unsupported")
+    }
+    rolled = fa.surface.kind !== "plane" || fb.surface.kind !== "plane"
     tangentAt = () => t
   } else if (e.curve.kind === "circle") {
     const c = e.curve
-    const kinds = [fa.surface.kind, fb.surface.kind].sort().join()
-    if (kinds !== "cylinder,plane") throw new SolidBooleanError("unsupported")
-    const plane = (fa.surface.kind === "plane" ? fa : fb).surface as Extract<
-      BrepSurface,
-      { kind: "plane" }
-    >
-    const cyl = (fa.surface.kind === "cylinder" ? fa : fb).surface as Extract<
-      BrepSurface,
-      { kind: "cylinder" }
-    >
-    const off = sub3(c.center, cyl.origin)
-    if (
-      length3(cross3(plane.normal, c.normal)) > 1e-9 ||
-      length3(cross3(cyl.axis, c.normal)) > 1e-9 ||
-      length3(cross3(off, cyl.axis)) > MODEL_SLACK * Math.max(1, cyl.radius) ||
-      Math.abs(cyl.ratio - 1) > 1e-12 ||
-      Math.abs(cyl.radius - c.radius) > MODEL_SLACK * Math.max(1, c.radius)
-    ) {
+    if (!aboutAxis(fa.surface, c) || !aboutAxis(fb.surface, c)) {
+      throw new SolidBooleanError("unsupported")
+    }
+    if (fa.surface.kind === "plane" && fb.surface.kind === "plane") {
       throw new SolidBooleanError("unsupported")
     }
     round = { center: c.center, normal: c.normal }
     tangentAt = (p) =>
       normalize3(cross3(c.normal, sub3(p, c.center))) ?? c.normal
+    // Between a plane and a cylinder the cross-section is two lines, as
+    // between two planes; elsewhere a face across it curves, so the ball
+    // is placed against both surfaces themselves.
+    const flat = (s: BrepSurface) => s.kind === "plane" || s.kind === "cylinder"
+    rolled = !flat(fa.surface) || !flat(fb.surface)
+  } else if (e.start === e.end) {
+    // Any other closed edge: the ball rolled once round it, along where
+    // the surfaces' offsets meet (f08's boss on a cylinder, f11's slanted
+    // cut of one), or the chamfer's segment between its feet (c10, c11).
+    // WHY: the ball is placed by the surfaces' levels as distances, and an
+    // elliptical cylinder's or cone's is none (its gradient 1/ratio long
+    // across): the fillet came off its face by half its radius, unseen.
+    const distance = (x: BrepSurface) =>
+      (x.kind !== "cylinder" && x.kind !== "cone") || x.ratio === 1
+    if (
+      blend.kind === "fillet" &&
+      (!distance(fa.surface) || !distance(fb.surface))
+    ) {
+      throw new SolidBooleanError("unsupported")
+    }
+    const trace = edgeTrace(brep, e)
+    general = trace
+    rolled = true
+    tangentAt = (p) =>
+      normalize3(trace.derivative(paramNear(trace, p))) ?? { x: 1, y: 0, z: 0 }
   } else {
     throw new SolidBooleanError("unsupported")
   }
-  const directions = (p: Vec3) => {
-    const t = tangentAt(p)
+  const directions = (p: Vec3, along?: Vec3) => {
+    const t = along ?? tangentAt(p)
     const na = faceNormal(brep, fa, p)
     const nb = faceNormal(brep, fb, p)
     return {
@@ -619,9 +739,27 @@ function stripOf(
   let reachA: number
   let reachB: number
   let offset = 0
+  // A face too narrow for the ball, its far edge parallel to this one:
+  // ACIS rolls the ball over that edge (f05: 2.5 on a plate 2 thick, a
+  // cylinder through its far edge, the face gone).
+  let over: { side: "a" | "b"; width: number } | null = null
   if (blend.kind === "fillet") {
     reachA = reachB = blend.radius / Math.tan(theta / 2)
     offset = blend.radius / Math.sin(theta / 2)
+    if (!rolled && !round && convex && e.curve.kind === "line") {
+      const t = d0.t
+      const tolerance = sizeTolerance(brep)
+      for (const [side, face, dir] of [
+        ["a", fa, d0.da],
+        ["b", fb, d0.db],
+      ] as const) {
+        const width = farParallelEdge(brep, face, p0, t, dir, tolerance)
+        if (width !== null && reachA - width > tolerance) {
+          if (over) throw new SolidBooleanError("failed")
+          over = { side, width }
+        }
+      }
+    }
   } else if (blend.base === a) {
     reachA = blend.distance1
     reachB = blend.distance2
@@ -631,6 +769,50 @@ function stripOf(
   } else {
     throw new SolidBooleanError("unsupported")
   }
+  const ballThere = (at: Vec3, along?: Vec3): Ball | null => {
+    const d = directions(at, along)
+    const mid = normalize3(add3(d.da, d.db)) ?? d.da
+    const r = (blend as Extract<EdgeBlend, { kind: "fillet" }>).radius
+    return ballAt(
+      [
+        { surface: fa.surface, out: d.na },
+        { surface: fb.surface, out: d.nb },
+      ],
+      convex ? -r : r,
+      at,
+      d.t,
+      add3(at, scale3(mid, offset))
+    )
+  }
+  // A chamfer's feet beside a curved face: each its distance from the
+  // edge as a chord (chamferedge/c08, c09).
+  const feetThere = (at: Vec3, along?: Vec3): [Vec3, Vec3] | null => {
+    const d = directions(at, along)
+    const fa0 = chordFoot(
+      fa.surface,
+      at,
+      d.t,
+      reachA,
+      add3(at, scale3(d.da, reachA))
+    )
+    const fb0 = chordFoot(
+      fb.surface,
+      at,
+      d.t,
+      reachB,
+      add3(at, scale3(d.db, reachB))
+    )
+    return fa0 && fb0 ? [fa0, fb0] : null
+  }
+  const sectionThere = (at: Vec3, along?: Vec3): Section | null => {
+    if (blend.kind === "chamfer") {
+      const feet = feetThere(at, along)
+      return feet && lineSection(feet[0], feet[1])
+    }
+    const ball = ballThere(at, along)
+    return ball && arcSection(ball)
+  }
+  let loop: RolledLoop | null | undefined
   return {
     edge,
     a,
@@ -639,9 +821,71 @@ function stripOf(
     convex,
     reachA,
     reachB,
+    general: general !== null,
+    rolledLoop(fit) {
+      if (!general) return null
+      if (loop === undefined) {
+        const trace = general
+        const way = (t: number) => normalize3(trace.derivative(t)) ?? undefined
+        const edgeMid = trace.point((trace.t0 + trace.t1) / 2)
+        loop = rolledLoop(
+          trace,
+          (t) => sectionThere(trace.point(t), way(t)),
+          fit,
+          // Out of the solid: towards the edge it replaces on a convex
+          // corner, away from it on a concave one.
+          (p, n) => dot3(n, sub3(edgeMid, p)) * (convex ? 1 : -1) > 0
+        )
+      }
+      return loop
+    },
     cut(at) {
       const d = directions(at)
       const mid = normalize3(add3(d.da, d.db)) ?? d.da
+      if (rolled && blend.kind === "chamfer") {
+        const feet = feetThere(at)
+        if (!feet) throw new SolidBooleanError("failed")
+        return {
+          at,
+          tangent: d.t,
+          onA: feet[0],
+          onB: feet[1],
+          center: scale3(add3(feet[0], feet[1]), 0.5),
+        }
+      }
+      if (rolled) {
+        const ball = ballThere(at)
+        if (!ball) throw new SolidBooleanError("failed")
+        return {
+          at,
+          tangent: d.t,
+          onA: ball.feet[0],
+          onB: ball.feet[1],
+          center: ball.center,
+        }
+      }
+      if (over) {
+        // In the section, the ball r inside the wide face's plane and r
+        // from the narrow face's far edge.
+        const r = (blend as Extract<EdgeBlend, { kind: "fillet" }>).radius
+        const [wide, wideNormal, narrow] =
+          over.side === "b" ? [d.da, d.na, d.db] : [d.db, d.nb, d.da]
+        const far = add3(at, scale3(narrow, over.width))
+        const u = sub3(scale3(wideNormal, -r), scale3(narrow, over.width))
+        const b = dot3(wide, u)
+        const disc = b * b - dot3(u, u) + r * r
+        if (!(disc >= 0)) throw new SolidBooleanError("failed")
+        const x = -b + Math.sqrt(disc)
+        const foot = add3(at, scale3(wide, x))
+        const center = add3(foot, scale3(wideNormal, -r))
+        return {
+          at,
+          tangent: d.t,
+          onA: over.side === "b" ? foot : far,
+          onB: over.side === "b" ? far : foot,
+          center,
+        }
+      }
       return {
         at,
         tangent: d.t,
@@ -651,6 +895,100 @@ function stripOf(
       }
     },
   }
+}
+
+/**
+ * How far across a plane face its far edge lies from the edge through
+ * `p` along `t`, measured along `dir`: a straight edge of the face
+ * parallel to the edge, both its ends as far; null where it has none.
+ */
+function farParallelEdge(
+  brep: Brep,
+  face: BrepFace,
+  p: Vec3,
+  t: Vec3,
+  dir: Vec3,
+  tolerance: number
+): number | null {
+  if (face.surface.kind !== "plane") return null
+  let best: number | null = null
+  for (const loop of face.loops) {
+    for (const c of loop) {
+      const e = brep.edges[c.edge]
+      if (e.curve.kind !== "line") continue
+      const a = brep.vertices[e.start]
+      const b = brep.vertices[e.end]
+      const along = normalize3(sub3(b, a))
+      if (!along || length3(cross3(along, t)) > 1e-9) continue
+      const wa = dot3(sub3(a, p), dir)
+      const wb = dot3(sub3(b, p), dir)
+      if (Math.abs(wa - wb) > tolerance || !(wa > tolerance)) continue
+      if (best === null || wa < best) best = wa
+    }
+  }
+  return best
+}
+
+/**
+ * Whether a surface turns about the circle's axis, so a ball rolled round
+ * the circle meets it in a circle too: a plane square to it, a cylinder of
+ * the circle's radius, a cone, a sphere or a torus on it.
+ */
+function aboutAxis(
+  s: BrepSurface,
+  c: Extract<BrepCurve, { kind: "circle" }>
+): boolean {
+  const onAxis = (q: Vec3, size: number) =>
+    length3(cross3(sub3(q, c.center), c.normal)) <=
+    MODEL_SLACK * Math.max(1, size)
+  const along = (axis: Vec3) => length3(cross3(axis, c.normal)) <= 1e-9
+  switch (s.kind) {
+    case "plane":
+      return (
+        along(s.normal) &&
+        Math.abs(dot3(sub3(c.center, s.origin), s.normal)) <=
+          MODEL_SLACK * Math.max(1, c.radius)
+      )
+    case "cylinder":
+      return (
+        along(s.axis) &&
+        s.ratio === 1 &&
+        onAxis(s.origin, s.radius) &&
+        Math.abs(s.radius - c.radius) <= MODEL_SLACK * Math.max(1, c.radius)
+      )
+    case "cone":
+      return along(s.axis) && s.ratio === 1 && onAxis(s.apex, c.radius)
+    case "sphere":
+      return onAxis(s.center, s.radius)
+    case "torus":
+      return along(s.axis) && onAxis(s.center, s.majorRadius)
+    default:
+      return false
+  }
+}
+
+/** Samples of an edge searched for the parameter nearest a point. */
+const NEAR_SAMPLES = 64
+
+/** The parameter of the edge's point nearest `p`: the nearest of its samples, then Newton. */
+function paramNear(trace: EdgeTrace, p: Vec3): number {
+  const { t0, t1 } = trace
+  let t = t0
+  let best = Infinity
+  for (let k = 0; k <= NEAR_SAMPLES; k++) {
+    const s = t0 + ((t1 - t0) * k) / NEAR_SAMPLES
+    const d = length3(sub3(trace.point(s), p))
+    if (d < best) [best, t] = [d, s]
+  }
+  for (let i = 0; i < 30; i++) {
+    const d1 = trace.derivative(t)
+    const sq = dot3(d1, d1)
+    if (!(sq > 0)) break
+    const step = dot3(sub3(p, trace.point(t)), d1) / sq
+    t = Math.min(t1, Math.max(t0, t + step))
+    if (Math.abs(step) <= 1e-15 * Math.max(1, Math.abs(t))) break
+  }
+  return t
 }
 
 /** How far a stored point may stray from a curve or a surface it lies on, as the kernel stores them. */
@@ -668,10 +1006,38 @@ function onEdge(
   q: Vec3,
   tolerance: number
 ): Vec3 {
-  if (e.curve.kind !== "line") throw new SolidBooleanError("unsupported")
   const far = e.start === v ? e.end : e.start
   const p = vertices[v]
   const w = vertices[far]
+  if (e.curve.kind === "circle") {
+    // An arc: how far round it from `v`, as a share of the way to `far`.
+    const c = e.curve
+    const off = sub3(q, c.center)
+    if (
+      Math.abs(dot3(off, c.normal)) > tolerance * 10 ||
+      Math.abs(length3(off) - c.radius) > tolerance * 10
+    ) {
+      throw new SolidBooleanError("unsupported")
+    }
+    if (e.start === e.end) throw new SolidBooleanError("unsupported")
+    const angle = (x: Vec3) => {
+      const d = sub3(x, c.center)
+      const ref = sub3(vertices[e.start], c.center)
+      return Math.atan2(dot3(cross3(ref, d), c.normal), dot3(ref, d))
+    }
+    const turn = (x: Vec3) => {
+      const a = angle(x)
+      return a < -1e-12 ? a + 2 * Math.PI : a
+    }
+    const sweep = turn(vertices[e.end]) || 2 * Math.PI
+    const at = turn(q)
+    const fromV = (e.start === v ? at : sweep - at) * c.radius
+    const total = sweep * c.radius
+    if (fromV <= tolerance) throw new SolidBooleanError("failed")
+    if (fromV - total > tolerance) throw new SolidBooleanError("failed")
+    return Math.abs(fromV - total) <= tolerance ? w : q
+  }
+  if (e.curve.kind !== "line") throw new SolidBooleanError("unsupported")
   const d = sub3(w, p)
   const len = length3(d)
   const along = dot3(sub3(q, p), d) / (len * len)
@@ -681,6 +1047,163 @@ function onEdge(
   if (along * len <= tolerance) throw new SolidBooleanError("failed")
   if ((along - 1) * len > tolerance) throw new SolidBooleanError("failed")
   return Math.abs(along - 1) * len <= tolerance ? w : q
+}
+
+/**
+ * A straight blend's cross-section at `cut`, from its foot on A (0) to its
+ * foot on B (1): the fillet's arc round its centre, the chamfer's segment.
+ */
+function sectionPoints(blend: EdgeBlend, cut: Cut): (k: number) => Vec3 {
+  if (blend.kind === "chamfer") {
+    return (k) => add3(cut.onA, scale3(sub3(cut.onB, cut.onA), k))
+  }
+  const from = sub3(cut.onA, cut.center)
+  const to = sub3(cut.onB, cut.center)
+  const axis = normalize3(cross3(from, to)) ?? cut.tangent
+  const turn = Math.atan2(dot3(cross3(from, to), axis), dot3(from, to))
+  return (k) => {
+    const a = turn * k
+    const c = Math.cos(a)
+    const sn = Math.sin(a)
+    return add3(
+      cut.center,
+      add3(
+        add3(scale3(from, c), scale3(cross3(axis, from), sn)),
+        scale3(axis, dot3(axis, from) * (1 - c))
+      )
+    )
+  }
+}
+
+/**
+ * Where the line through `q` along `t` meets the edge from the vertex `v`:
+ * a line's crossing, a circle's root lying on its arc (the line may lie in
+ * the circle's plane, as a fillet's contact runs in the face the arc
+ * bounds); null where it misses.
+ */
+function lineMeetsEdge(
+  vertices: readonly Vec3[],
+  e: BrepEdge,
+  v: number,
+  q: Vec3,
+  t: Vec3,
+  tolerance: number
+): Vec3 | null {
+  const on = (x: Vec3) => {
+    try {
+      return onEdge(vertices, e, v, x, tolerance)
+    } catch {
+      return null
+    }
+  }
+  if (e.curve.kind === "line") {
+    const a = vertices[e.start]
+    const x = linesMeet(q, t, a, sub3(vertices[e.end], a))
+    return x && on(x)
+  }
+  if (e.curve.kind !== "circle") return null
+  const { center, normal, radius } = e.curve
+  const run = dot3(t, normal)
+  if (Math.abs(run) > 1e-9) {
+    const x = add3(q, scale3(t, dot3(sub3(center, q), normal) / run))
+    return on(x)
+  }
+  // |q + λt − c|² = r², the line in the circle's plane.
+  const w = sub3(q, center)
+  const b = dot3(w, t)
+  const disc = b * b - (dot3(w, w) - radius * radius)
+  if (disc < 0) return null
+  const roots = [-b - Math.sqrt(disc), -b + Math.sqrt(disc)].sort(
+    (x, y) => Math.abs(x) - Math.abs(y)
+  )
+  for (const l of roots) {
+    const x = on(add3(q, scale3(t, l)))
+    if (x) return x
+  }
+  return null
+}
+
+/** Newton steps that carry a point along a line onto a surface. */
+const ONTO_STEPS = 40
+
+/** The point where the line through `q` along `t` meets the surface nearest `q`, or null. */
+function alongOnto(
+  s: BrepSurface,
+  q: Vec3,
+  t: Vec3,
+  tolerance: number
+): Vec3 | null {
+  let x = q
+  for (let i = 0; i < ONTO_STEPS; i++) {
+    const l = surfaceLevel(s, x)
+    const run = dot3(l.gradient, t)
+    if (!(Math.abs(run) > 1e-9)) return null
+    const step = l.value / run
+    x = sub3(x, scale3(t, step))
+    if (Math.abs(step) <= 1e-3 * tolerance) {
+      return Math.abs(surfaceLevel(s, x).value) <= tolerance ? x : null
+    }
+  }
+  return null
+}
+
+/** Spans an open curve is first fitted with, and the most before it is refused. */
+const OPEN_SPANS = 8
+const MAX_OPEN_SPANS = 512
+
+/**
+ * The cubic through `at(k)` for `k` from 0 to 1, on that parameter, spans
+ * halved until each one's middle lies within `fit` of the curve's; its
+ * ends' derivatives read one-sided. Null where a point cannot be found or
+ * it needs more than {@link MAX_OPEN_SPANS} spans.
+ */
+function fittedOpen(
+  at: (k: number) => Vec3 | null,
+  fit: number
+): BSplineCurve | null {
+  const h = 1e-4
+  const nearEnds = [0, h, 2 * h, 1 - 2 * h, 1 - h, 1].map(at)
+  if (nearEnds.some((x) => !x)) return null
+  const [a0, a1, a2, b2, b1, b0] = nearEnds as Vec3[]
+  const slope = (x: Vec3, y: Vec3, z: Vec3, sign: number) =>
+    scale3(
+      add3(add3(scale3(x, -3), scale3(y, 4)), scale3(z, -1)),
+      sign / (2 * h)
+    )
+  const startWay = slope(a0, a1, a2, 1)
+  const endWay = slope(b0, b1, b2, -1)
+  let ks = Array.from({ length: OPEN_SPANS + 1 }, (_, i) => i / OPEN_SPANS)
+  let points: Vec3[] = []
+  for (const k of ks) {
+    const x = at(k)
+    if (!x) return null
+    points.push(x)
+  }
+  for (;;) {
+    const curve = interpolateCubic(points, ks, startWay, endWay)
+    const split: number[] = []
+    for (let i = 0; i + 1 < ks.length; i++) {
+      const m = (ks[i] + ks[i + 1]) / 2
+      const x = at(m)
+      if (!x) return null
+      if (length3(sub3(bsplinePoint(curve, m), x)) > fit) split.push(i)
+    }
+    if (split.length === 0) return curve
+    if (ks.length + split.length > MAX_OPEN_SPANS) return null
+    const nextKs: number[] = []
+    const nextPoints: Vec3[] = []
+    for (let i = 0; i < ks.length; i++) {
+      nextKs.push(ks[i])
+      nextPoints.push(points[i])
+      if (split.includes(i)) {
+        const m = (ks[i] + ks[i + 1]) / 2
+        nextKs.push(m)
+        nextPoints.push(at(m)!)
+      }
+    }
+    ks = nextKs
+    points = nextPoints
+  }
 }
 
 /** Where two lines meet, or the point between them where they pass nearest; null when parallel. */
@@ -1070,7 +1593,14 @@ function collapsed(brep: Brep, tolerance: number): Brep {
     }))
   }
   edges.forEach((e, i) => {
-    if (e.curve.kind !== "line" || e.start === e.end) return
+    // An arc worn to nothing too: a side edge cut back to its far end
+    // where a face across was worn away (a groove's lip).
+    if (
+      (e.curve.kind !== "line" && e.curve.kind !== "circle") ||
+      e.start === e.end
+    ) {
+      return
+    }
     const now = edges[i]
     if (length3(sub3(vertices[now.end], vertices[now.start])) <= tolerance) {
       gone.add(i)

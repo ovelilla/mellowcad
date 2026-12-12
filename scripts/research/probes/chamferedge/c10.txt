@@ -1,0 +1,34 @@
+_QAFLAGS
+2
+_CYLINDER
+-10,0,0
+5
+_A
+10,0,0
+(setq a (entlast))
+_CYLINDER
+0,0,0
+2
+8
+(setq b (entlast))
+_UNION
+!a
+!b
+
+_-VPOINT
+-1.3,-2.2,1.6
+_ZOOM
+_E
+_CHAMFEREDGE
+_D
+1
+0.5
+2,0,5
+
+
+MASSPROP
+_L
+
+_N
+MPDUMP
+-

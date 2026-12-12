@@ -39,8 +39,10 @@ tangentes en su extremo común y las separadas menos de una centésima de la tol
 lámina entre ellas rehusada, el círculo racional extruido con un cilindro a un pelo (intersecciones
 y diferencias exactas, la unión que pide un escalón más estrecho que la tolerancia rehusada) y la
 barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026); la 7c-2, en parte
-(12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado;
-lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+(12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado; la 7e,
+en gran parte (12/12/2026): FILLETEDGE y CHAMFEREDGE junto a caras curvas (la bola que rueda, una
+NurbSurface, y los casos de forma cerrada), los dos radios que se encuentran (f01) y la cara
+estrecha (f05); lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -1776,6 +1778,22 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
+     **En parte** (12/12/2026), contrastado con la consola (filletedge/f08–f11, chamferedge/
+     c08–c11): una arista recta entre planos y cilindros a lo largo de ella, un cilindro o un
+     plano; un círculo entre caras que giran sobre su eje (plano, cilindro, cono, esfera, toro), un
+     toro o un cono; cualquier otra arista cerrada, la NurbSurface que deja la bola (o reglada, el
+     chaflán), con la costura de ACIS (`cad/geometry/rollingBall.ts`); la distancia de un chaflán
+     junto a una cara curva es la cuerda desde la arista. La bola no es la superficie de barrido
+     de la 7b, como decía este plan: Green integra columnas a lo largo de `v`, que en un barrido es
+     el raíl entero, desde cada punto de las curvas de contacto, y MASSPROP de f08 se quedó sin
+     memoria; como NURBS con `v` a través, cada columna es un tramo (1,4 s f08; 0,4 s los demás).
+     El mismo día, f01 y f05: un empalme o un chaflán recto que acaba sobre una cara curva acaba
+     donde la corta (la curva de los dos cilindros de f01, 989.52340635 como la integral de su
+     sección; AutoCAD 989.5235, su ajuste), y un empalme más ancho que una cara plana junto a una
+     arista recta convexa pasa sobre su arista lejana (f05: 187.6814, exacto). Lo que falta, en la
+     entrada de FILLETEDGE de `modify.md`: el extremo de un círculo sobre una cara curva, la bola
+     sobre una cara estrecha junto a un círculo o un rincón, una arista con extremos entre caras
+     sin forma cerrada, y la cara base de ACIS en una arista suelta junto a una curva.
 
 ## 5. Riesgos
 

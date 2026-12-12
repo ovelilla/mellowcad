@@ -14,6 +14,7 @@ import {
   sweptDomain,
 } from "./railSweeps"
 import {
+  NurbsSurface,
   nurbsSurfaceBreaks,
   nurbsSurfaceDomain,
   nurbsSurfaceFrame,
@@ -256,6 +257,39 @@ export type Param =
       readonly rational: boolean
     }
 
+/** How much a rational NURBS's weights may change within a span, as a share, and Gauss's rule be exact on it whole. */
+const WEIGHT_SPREAD = 0.01
+
+/**
+ * Whether a NURBS's integrands along `along` are rational enough to want
+ * Gauss's rule in pieces: its weights change that way, by more than
+ * {@link WEIGHT_SPREAD} within some span, at more than the second degree.
+ * WHY: a fillet's NurbSurface (`rollingBall.ts`) is a conic across, each
+ * span one arc, and along it its weights change by thousandths from place
+ * to place; in four pieces each way, MASSPROP of a boss's fillet on a box
+ * took 4.2 s, whole 0.44 s, its volume the same to 1e-15.
+ */
+function needsPieces(s: NurbsSurface, along: "u" | "v"): boolean {
+  const w = s.weights
+  if (!w) return false
+  const degree = along === "u" ? s.degreeU : s.degreeV
+  const lines =
+    along === "u"
+      ? w[0].map((_, j) => w.map((row) => row[j]))
+      : w.map((row) => [...row])
+  const changes = lines.some((line) => line.some((x) => x !== line[0]))
+  if (!changes || degree <= 2) return false
+  return lines.some((line) => {
+    for (let i = 0; i + degree < line.length; i++) {
+      const span = line.slice(i, i + degree + 1)
+      if (Math.max(...span) / Math.min(...span) - 1 > WEIGHT_SPREAD) {
+        return true
+      }
+    }
+    return false
+  })
+}
+
 export function parameters(s: Curved): [Param, Param] {
   switch (s.kind) {
     case "cylinder":
@@ -275,13 +309,17 @@ export function parameters(s: Curved): [Param, Param] {
       // Rational only the way its weights change: a loft's columns each
       // share one (`lofts.ts`), so along `v` it is a polynomial, and the
       // exact rule there is the cheap one.
-      const w = s.surface.weights
-      const rationalU =
-        !!w && w[0].some((_, j) => w.some((row) => row[j] !== w[0][j]))
-      const rationalV = !!w && w.some((row) => row.some((x) => x !== row[0]))
       return [
-        { kind: "knots", breaks: breaks.u, rational: rationalU },
-        { kind: "knots", breaks: breaks.v, rational: rationalV },
+        {
+          kind: "knots",
+          breaks: breaks.u,
+          rational: needsPieces(s.surface, "u"),
+        },
+        {
+          kind: "knots",
+          breaks: breaks.v,
+          rational: needsPieces(s.surface, "v"),
+        },
       ]
     }
   }

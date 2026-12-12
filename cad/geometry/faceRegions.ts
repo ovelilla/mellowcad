@@ -25,7 +25,9 @@ import {
   withMotionMemo,
 } from "./railSweeps"
 import {
+  nurbsIsoCurve,
   nurbsSurfaceBreaks,
+  nurbsSurfaceDomain,
   nurbsSurfaceParams,
   nurbsSurfacePeriods,
 } from "./nurbsSurfaces"
@@ -2587,7 +2589,54 @@ function meetingSurface(
   // part of it) have no meeting there to find points on: the edge's own
   // curve is the measure.
   if (other && sameSurface(other, face.surface, MODEL_TOLERANCE)) return null
+  if (other && nurbsRow(brep, edge, other)) return null
   return other
+}
+
+/** Whether each edge was found to be a NURBS face's boundary row, by edge. */
+const boundaryRows = new WeakMap<BrepEdge, Map<BrepSurface, boolean>>()
+
+/**
+ * Whether the edge is a row of the NURBS across it, its first or its last
+ * along `v`: where a fillet or a chamfer meets the face it was cut back
+ * from (`rollingBall.ts`, whose contact curves are its net's outer rows).
+ * WHY: the face across measures that row exactly, so this face's curve is
+ * the edge's own; found again on the meeting of the two surfaces it was
+ * tens of seconds a MASSPROP (a chamfer, at an angle to the face), and none
+ * at all where the fillet touches the face tangent, which Newton cannot
+ * find a point of.
+ */
+function nurbsRow(brep: Brep, edge: number, across: BrepSurface): boolean {
+  const e = brep.edges[edge]
+  if (across.kind !== "nurbs" || e.curve.kind !== "spline") return false
+  // By the face across too: an edge between two NURBS is asked from both.
+  let rows = boundaryRows.get(e)
+  if (!rows) {
+    rows = new Map()
+    boundaryRows.set(e, rows)
+  }
+  let found = rows.get(across)
+  if (found === undefined) {
+    const curve = e.curve.curve
+    const s = across.surface
+    const { v } = nurbsSurfaceDomain(s)
+    found = v.some((at) => {
+      const row = nurbsIsoCurve(s, "u", at)
+      return (
+        !row.weights &&
+        !curve.weights &&
+        row.knots.length === curve.knots.length &&
+        row.knots.every((k, i) => k === curve.knots[i]) &&
+        row.controlPoints.every(
+          (q, i) =>
+            length3(sub3(q, curve.controlPoints[i])) <=
+            1e-12 * Math.max(1, length3(q))
+        )
+      )
+    })
+    rows.set(across, found)
+  }
+  return found
 }
 
 /** Each brep's plane edges measured on their meetings, from start to end, by edge. */
@@ -2633,6 +2682,7 @@ function planeMeetingNow(
   if (!across?.domain) return null
   const s = across.surface
   if (s.kind === "plane" || !marchedWithPlane(s, face.surface)) return null
+  if (nurbsRow(brep, edge, s)) return null
   const trace = endsOnVertices(brep, e, edgeTrace(brep, e))
   let last: UV | undefined
   return meetingNodes(

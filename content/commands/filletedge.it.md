@@ -2,12 +2,12 @@
 title: "Comando RACCORDASPIGOLO (FILLETEDGE) in AutoCAD"
 description: "Come funziona RACCORDASPIGOLO (FILLETEDGE) di AutoCAD in italiano: raccordare gli spigoli di un solido 3D con Raggio, Catena e Anello. Provalo nel browser."
 figure: "Un parallelepipedo visto da sud-est: RACCORDASPIGOLO con raggio 8 arrotonda i suoi due spigoli verticali a destra."
-sourceHash: "403a055efb24"
+sourceHash: "61d9ceed6a86"
 ---
 
 RACCORDASPIGOLO (FILLETEDGE in inglese) arrotonda gli spigoli di un solido 3D. Mostra il raggio corrente, poi chiede gli spigoli, fino a Invio: un clic sceglie lo spigolo sotto il cursore, illuminato al suo passaggio, e un punto digitato sceglie lo spigolo che passa per esso. Man mano che gli spigoli vengono scelti, il solido è disegnato come sarà, con i raccordi al loro posto. Invio conta gli spigoli e ti chiede di premere di nuovo Invio per accettare, oppure di cambiare il raggio; quel secondo Invio crea i raccordi. Spigoli di un solo solido: quello di un altro mostra <Message id="filletMultipleBodies" />, uno scelto due volte <Message id="edgeAlreadyPicked" />.
 
-Uno spigolo rettilineo tra due facce piane diventa un quarto di cilindro, e lo spigolo tondo di un foro o di un bordo un quarto di toro; i raccordi che si incontrano in uno spigolo sono uniti, tre di essi da un pezzo di sfera. Il raggio viene salvato nel disegno e riproposto la volta successiva. Il solido mantiene il suo layer e le sue proprietà ma perde ciò che l'ha creato: un parallelepipedo non è più un parallelepipedo. L'intero comando è un solo passo di annullamento. Il 3D di MellowCAD è fatto solo di solidi, ed è ancora parziale.
+Uno spigolo rettilineo tra due facce piane diventa un quarto di cilindro, così come uno lungo una faccia curva, come l'orlo di una scanalatura; lo spigolo tondo di un foro, di un bordo, di un collo su una sfera o dello spallamento di un albero diventa un pezzo di toro; e qualunque altro spigolo chiuso, come dove un mozzo incontra un cilindro, la fascia lasciata da una sfera che vi rotola lungo. I raccordi che si incontrano in uno spigolo sono uniti, tre di essi da un pezzo di sfera; un raccordo che termina su uno precedente di un altro raggio termina dove i due si intersecano, e uno più largo di una faccia piana accanto scorre oltre lo spigolo opposto di quella faccia, come quello di AutoCAD. Il raggio viene salvato nel disegno e riproposto la volta successiva. Il solido mantiene il suo layer e le sue proprietà ma perde ciò che l'ha creato: un parallelepipedo non è più un parallelepipedo. L'intero comando è un solo passo di annullamento. Il 3D di MellowCAD è fatto solo di solidi, ed è ancora parziale.
 
 ## Options
 
@@ -25,7 +25,7 @@ Chiede il raggio, digitato o come distanza tra due punti; 0 o meno mostra <Messa
 
 ## Missing
 
-I raccordi di due raggi che si incontrano, e un raccordo che termina su una faccia curva. Un raccordo più largo di una faccia accanto, che AutoCAD fa scorrere sullo spigolo successivo: qui fallisce con un errore di modellazione. Uno spigolo rettilineo accanto a una faccia curva, uno spigolo tondo fuori dall'asse del suo cilindro, e qualunque spigolo di una sfera, di un toro, di un'estrusione o di un solido di rivoluzione, che falliscono allo stesso modo. Alcuni spigoli in cui i raccordi si incontrano su spigoli con pendenze diverse. Il grip a freccia su qualunque spigolo tranne il primo, e la linea da esso al cursore. <Command id="FILLET" /> che seleziona lo spigolo di un solido, cosa che AutoCAD consente. Il raccordo disegnato come mesh mentre selezioni, e le superfici.
+Un raccordo di uno spigolo tondo che termina su una faccia curva. Un raccordo più largo di una faccia accanto a uno spigolo tondo o a un angolo interno, che AutoCAD fa scorrere sullo spigolo successivo: qui fallisce con un errore di modellazione. Uno spigolo con estremi tra facce curve che nessuna superficie semplice raccorda, come dove una barra inclinata poggia su un parallelepipedo, che fallisce allo stesso modo. Alcuni spigoli in cui i raccordi si incontrano su spigoli con pendenze diverse. Il grip a freccia su qualunque spigolo tranne il primo, e la linea da esso al cursore. <Command id="FILLET" /> che seleziona lo spigolo di un solido, cosa che AutoCAD consente. Il raccordo disegnato come mesh mentre selezioni, e le superfici.
 
 ## Questions
 

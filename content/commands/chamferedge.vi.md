@@ -3,12 +3,12 @@ title: "Lệnh CHAMFEREDGE (vát mép khối 3D) trong AutoCAD"
 metaTitle: "Lệnh CHAMFEREDGE: vát mép cạnh khối 3D trong CAD"
 description: "Lệnh CHAMFEREDGE trong AutoCAD vát cạnh của khối rắn 3D theo từng dòng nhắc: các cạnh của một mặt, Loop, Distance1 và Distance2. Dùng thử miễn phí."
 figure: "Một hình hộp nhìn từ hướng đông nam: CHAMFEREDGE với cả hai khoảng cách bằng 6 vát hai cạnh trên ở góc trước, gặp nhau theo một đường."
-sourceHash: "43b1908ad4b3"
+sourceHash: "9375f6e94944"
 ---
 
 CHAMFEREDGE vát các cạnh của một khối rắn 3D. Lệnh cho biết hai khoảng cách hiện hành, rồi hỏi một cạnh và, sau cạnh đầu tiên, các cạnh khác trên cùng một mặt, cho đến khi nhấn Enter: một cú nhấp lấy cạnh dưới con trỏ, một điểm gõ vào lấy cạnh đi qua điểm đó. Một cạnh không chung mặt nào với các cạnh đầu báo <Message id="edgesOneFace" />, một cạnh của khối rắn khác báo <Message id="chamferMultipleBodies" />. Khi các cạnh được chọn, khối rắn được vẽ như kết quả sẽ có. Sau đó Enter yêu cầu bạn nhấn Enter lần nữa để chấp nhận, hoặc đổi khoảng cách cho lần vát này; lần Enter đó tạo đường vát.
 
-Khoảng cách thứ nhất chạy dọc theo mặt mà các cạnh dùng chung; với một cạnh đơn lẻ, dọc theo mặt mà AutoCAD chọn: mặt trước, với cạnh trên phía trước của hình hộp, và mặt trên, với vành của hình trụ. Một cạnh thẳng giữa hai mặt phẳng trở thành một dải phẳng, cạnh tròn của một lỗ hoặc một vành trở thành một dải mặt nón, và các đường vát gặp nhau ở một góc được nối theo một đường. Các khoảng cách được đề xuất lại ở lần sau. Khối rắn giữ lớp và thuộc tính nhưng mất những gì đã tạo nên nó: một hình hộp không còn là hình hộp. Cả lệnh là một bước hoàn tác. 3D của MellowCAD chỉ có khối rắn, và vẫn còn một phần.
+Khoảng cách thứ nhất chạy dọc theo mặt mà các cạnh dùng chung; với một cạnh đơn lẻ, dọc theo mặt mà AutoCAD chọn: mặt trước, với cạnh trên phía trước của hình hộp, và mặt trên, với vành của hình trụ. Bên cạnh một mặt cong, mỗi khoảng cách được đo theo đường thẳng tính từ cạnh. Một cạnh thẳng giữa hai mặt phẳng, hoặc chạy dọc theo một mặt cong, trở thành một dải phẳng; cạnh tròn của một lỗ, một vành, một cổ trên quả cầu hoặc một vai trục trở thành một dải mặt nón; mọi cạnh kín khác, như nơi một vấu lồi gặp một hình trụ, trở thành một dải các đường thẳng nối giữa hai mặt. Các đường vát gặp nhau ở một góc được nối theo một đường. Các khoảng cách được đề xuất lại ở lần sau. Khối rắn giữ lớp và thuộc tính nhưng mất những gì đã tạo nên nó: một hình hộp không còn là hình hộp. Cả lệnh là một bước hoàn tác. 3D của MellowCAD chỉ có khối rắn, và vẫn còn một phần.
 
 ## Options
 
@@ -22,7 +22,7 @@ Hỏi khoảng cách thứ nhất, rồi khoảng cách thứ hai, mỗi khoản
 
 ## Missing
 
-Một góc nơi ba cạnh được vát gặp nhau. Một cạnh thẳng cạnh một mặt cong, một cạnh tròn lệch khỏi trục của hình trụ, và mọi cạnh của hình cầu, hình xuyến, khối đùn hoặc khối tròn xoay: ở đây chúng thất bại với lỗi dựng hình. Hai grip mũi tên mà AutoCAD hiện tại dòng nhắc chấp nhận, mỗi grip cho một khoảng cách. <Command id="CHAMFER" /> chọn cạnh của khối rắn, điều mà AutoCAD cũng cho phép. Đường vát vẽ dưới dạng mặt lưới trong khi chọn, và bề mặt.
+Một góc nơi ba cạnh được vát gặp nhau. Một cạnh có đầu mút nằm giữa các mặt cong mà không mặt đơn giản nào vát được, như nơi một thanh nghiêng nằm trên một hình hộp: ở đây nó thất bại với lỗi dựng hình. Bên cạnh một mặt cong, một cạnh đơn lẻ với hai khoảng cách khác nhau có thể đặt khoảng cách thứ nhất dọc theo mặt khác với mặt mà AutoCAD chọn. Hai grip mũi tên mà AutoCAD hiện tại dòng nhắc chấp nhận, mỗi grip cho một khoảng cách. <Command id="CHAMFER" /> chọn cạnh của khối rắn, điều mà AutoCAD cũng cho phép. Đường vát vẽ dưới dạng mặt lưới trong khi chọn, và bề mặt.
 
 ## Questions
 

@@ -3,12 +3,12 @@ title: "Perintah CHAMFEREDGE di AutoCAD"
 metaTitle: "Chamfer tepi solid 3D di AutoCAD: CHAMFEREDGE"
 description: "Cara CHAMFEREDGE di AutoCAD memangkas tepi solid 3D, prompt demi prompt: tepi-tepi satu sisi, Loop, Distance1 dan Distance2. Coba gratis di browser."
 figure: "Sebuah kotak dilihat dari tenggara: CHAMFEREDGE dengan kedua jarak 6 memangkas dua tepi atas di sudut depannya, yang bertemu dalam satu garis."
-sourceHash: "43b1908ad4b3"
+sourceHash: "9375f6e94944"
 ---
 
 CHAMFEREDGE memangkas tepi-tepi solid 3D dengan potongan miring. Perintah ini menyebutkan dua jarak yang aktif, lalu meminta sebuah tepi dan, setelah yang pertama, tepi-tepi lain pada sisi yang sama, sampai Enter: klik mengambil tepi di bawah kursor, titik yang diketik mengambil tepi yang melaluinya. Tepi yang tidak berbagi sisi dengan tepi-tepi pertama menampilkan <Message id="edgesOneFace" />, tepi dari solid lain <Message id="chamferMultipleBodies" />. Saat tepi-tepi diambil, solid digambar seperti hasil akhirnya. Enter lalu meminta Anda menekan Enter lagi untuk menerima, atau mengubah jarak untuk chamfer ini; Enter itu yang membuatnya.
 
-Jarak pertama berjalan sepanjang sisi yang dimiliki bersama oleh tepi-tepi itu; untuk tepi tunggal, sepanjang sisi yang diambil AutoCAD: sisi depan, untuk tepi depan atas sebuah kotak, dan sisi atas, untuk bibir tabung. Tepi lurus di antara dua sisi datar menjadi jalur datar, tepi bundar lubang atau bibir menjadi jalur kerucut, dan chamfer yang bertemu di satu sudut digabung dalam satu garis. Jarak-jarak itu ditawarkan lagi lain kali. Solid mempertahankan layer dan propertinya tetapi kehilangan asal pembuatannya: kotak bukan lagi kotak. Seluruh perintah adalah satu langkah undo. 3D di MellowCAD hanya berupa solid, dan masih parsial.
+Jarak pertama berjalan sepanjang sisi yang dimiliki bersama oleh tepi-tepi itu; untuk tepi tunggal, sepanjang sisi yang diambil AutoCAD: sisi depan, untuk tepi depan atas sebuah kotak, dan sisi atas, untuk bibir tabung. Di samping sisi lengkung, setiap jarak diukur dalam garis lurus dari tepi. Tepi lurus di antara dua sisi datar, atau di sepanjang sisi lengkung, menjadi jalur datar; tepi bundar lubang, bibir, leher pada bola, atau bahu poros menjadi jalur kerucut; tepi tertutup lainnya, seperti tempat tonjolan bertemu tabung, menjadi pita garis-garis lurus di antara kedua sisi. Chamfer yang bertemu di satu sudut digabung dalam satu garis. Jarak-jarak itu ditawarkan lagi lain kali. Solid mempertahankan layer dan propertinya tetapi kehilangan asal pembuatannya: kotak bukan lagi kotak. Seluruh perintah adalah satu langkah undo. 3D di MellowCAD hanya berupa solid, dan masih parsial.
 
 ## Options
 
@@ -22,7 +22,7 @@ Meminta jarak pertama, lalu jarak kedua, masing-masing diketik atau sebagai jara
 
 ## Missing
 
-Sudut tempat tiga tepi yang di-chamfer bertemu. Tepi lurus di samping sisi lengkung, tepi bundar yang tidak sesumbu dengan tabungnya, dan tepi mana pun dari bola, torus, ekstrusi atau solid hasil revolve: di sini semuanya gagal dengan galat pemodelan. Dua grip panah yang ditampilkan AutoCAD di prompt penerimaan, satu untuk setiap jarak. <Command id="CHAMFER" /> yang memilih tepi solid, yang juga diizinkan AutoCAD. Chamfer yang digambar sebagai mesh saat Anda memilih, dan permukaan.
+Sudut tempat tiga tepi yang di-chamfer bertemu. Tepi berujung di antara sisi-sisi lengkung yang tidak dapat dipangkas oleh permukaan sederhana mana pun, seperti tempat batang miring terletak di atas kotak: di sini gagal dengan galat pemodelan. Di samping sisi lengkung, tepi tunggal dengan dua jarak berbeda mungkin mengambil jarak pertama sepanjang sisi yang lain daripada yang diambil AutoCAD. Dua grip panah yang ditampilkan AutoCAD di prompt penerimaan, satu untuk setiap jarak. <Command id="CHAMFER" /> yang memilih tepi solid, yang juga diizinkan AutoCAD. Chamfer yang digambar sebagai mesh saat Anda memilih, dan permukaan.
 
 ## Questions
 
