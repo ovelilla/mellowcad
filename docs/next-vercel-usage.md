@@ -202,6 +202,7 @@ Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
 | `03d20955` | iad1, restaurada  |        7 |       45 |         46 | 626 (4.697; 133 ms/página)   |   775 |
 | `188dbbfc` | las1, **ninguna** |       68 |      298 |         98 | 1.470 (5.245; 280 ms/página) | 2.016 |
 | `fbaa6199` | iad1, **ninguna** |       18 |      115 |         49 | 502 (5.245; 96 ms/página)    |   717 |
+| `1b0463cf` | las1, restaurada  |       49 |      200 |         88 | 647 (5.245; 123 ms/página)   | 1.020 |
 
 De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
 («Previous build caches not available»: instalar, compilar y TypeScript en frío).
@@ -264,6 +265,23 @@ changelogs de la caché), y Hobby no elige la región del build: nada que hacer 
 workers el build en frío cabe de sobra (12 min). Se confirma o se cae con el próximo build: si
 corre en iad1, su log debe decir «Restored build cache from previous deployment
 (dpl_7P7WkDFxoGGMaJ7j5XvSsMe27Mg5)» y su `buildCacheSummary`, `hit`.
+
+**El push del 12/12** a las 13:43, de `fbaa6199` a `1b0463cf`, con la palabra del dueño y tras la
+lectura del 12/12 (§3), llevó esa lectura, la nota de la región y la entrega 7c-2 de
+`docs/next-solids.md` en parte (POint de LOFT); el CI, en verde a las 14:00 (17 min 28 s), y el
+despliegue y la purga de Cloudflare, a las 14:00: en producción `/`, `/tr`, `/th/draw` y `/es/draw`
+responden 200, y el MCP hace un loft a un punto (641.41, la cifra del núcleo). Su build (la fila
+`1b0463cf` de la tabla, leído con la API de eventos y `/v13/deployments`): **las1, no iad1**, así
+que la predicción no se pudo comprobar tal cual, pero lo que pasó la afina. Su log dice «Restored
+build cache from previous deployment (GRpindRigCRUm4LdotdM7FgTqHaU)», el despliegue de `188dbbfc`,
+el último construido en las1, y su `buildCacheSummary`, `hit` con `source: branch`: se saltó el de
+`fbaa6199`, el último de la rama, construido en iad1. **La caché vive en la región que la guardó y
+se busca la última de la rama en la región del build.** Con eso no cuadra aún `fbaa6199`: en iad1,
+debió encontrar la de `03d20955` (iad1, del 5/12) y dio `miss`; lo que la quitó (un plazo, el
+cambio de Next entre los dos, que el de hoy cruzó también sin perderla) queda sin saber. El build:
+las páginas a 123 ms cada una con 2 workers (96 en iad1 el 11/12, 280 en las1 con 1), compilar
+200 s con la caché, 17 min en total: las1 sigue siendo la máquina lenta, y el build cabe con 28
+minutos de margen.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los

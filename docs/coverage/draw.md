@@ -2329,7 +2329,11 @@ AutoCAD lofts into a surface, SUrface (no surfaces here). A point beside two or 
 point at each end (l37, l45, l65): ACIS's MASSPROP is no Hermite through its own columns there (l45:
 its column through the start, Bessel's spaced by chord, turned round makes 4375.25, MASSPROP 4316.26;
 l65 0.19 %, l37 0.52 % off), so refused; a point in its section's plane, where AutoCAD makes a solid
-of no volume (l49), refused. Join multiple edges, Guides, Path; Settings and the Loft Settings
+of no volume (l49), refused. Join multiple edges, which asks `Select edges that are to be joined
+into a single cross section:` and, in the console, refuses lines whatever their order, closed or
+open, picked one by one or in a window: `The selected edges do not meet end-to-end to form a single
+cross section`, the prompt again, Enter back at the sections' (l67, l68); what it joins (the help's
+edge subobjects, of a solid or a surface) **unverified** on the desktop. Guides, Path; Settings and the Loft Settings
 dialog; LOFTNORMALS 2–6 (the variables kept, the loft refused): Normal to puts the tangent along the
 normal at twice the centres' distance (l60: 40 for 20, 41.7612 for 20.8806), and leaves the other end
 by a law not pinned (l60: −10.3078 along the axis where the parabola gives 0); Draft angles take

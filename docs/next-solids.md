@@ -404,8 +404,10 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      el espaciado (seis leyes descartadas), Normal to (magnitud fijada, el otro extremo no), Draft
      angles (la magnitud 0 es una optimización de ACIS), Close y Periodic (dependen del
      espaciado), y el punto con dos o más secciones o en los dos extremos (ACIS no da ahí la
-     Hermite de sus propias columnas). Lo siguiente de la 7c-2: Join multiple edges, Guides, Path
-     y el cuadro Loft Settings.
+     Hermite de sus propias columnas), y Join multiple edges, que en la consola rehúsa las líneas
+     en cualquier orden (l67, l68): une aristas de sólidos o superficies, por comprobar en el
+     escritorio. Lo siguiente de la 7c-2: Join multiple edges en el escritorio, Guides, Path y el
+     cuadro Loft Settings.
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los
