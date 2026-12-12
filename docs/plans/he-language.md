@@ -27,9 +27,9 @@ deviations and review are docs/i18n/he.md.
 
 | Block | Commit | What |
 | --- | --- | --- |
-| Research and plan | `a0ce0f53` docs | The demand of twelve languages, the type, the face, Google's suggestions (98 Hebrew seeds) |
-| Draft (phases 1–5) | `b1e6e69c` feat(i18n) | Registered; the three catalogs, the "Use" pages, the 104 command notes and the 12 exercises (ten agents on one brief and glossary, one consistency pass); the face and the card; the differences page's section in every language; the latin faces cut to 400–700 |
-| Live (phase 6) | feat(i18n): Hebrew goes live | A model's second reading and its fixes, the browser pass, measured, `live` |
+| Research and plan | `a75bf6a1` docs | The demand of twelve languages, the type, the face, Google's suggestions (98 Hebrew seeds) |
+| Draft (phases 1–5) | `009a6124` feat(i18n) | Registered; the three catalogs, the "Use" pages, the 104 command notes and the 12 exercises (ten agents on one brief and glossary, one consistency pass); the face and the card; the differences page's section in every language; the latin faces cut to 400–700 |
+| Live (phase 6) | `49a5c292` feat(i18n), and the fix(site) after it | A model's second reading and its fixes, the browser pass, measured, `live` |
 
 ## What is left
 

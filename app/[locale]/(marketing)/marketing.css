@@ -355,7 +355,9 @@ html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
 }
 
 @media (hover: hover) {
-  .tip:hover > :is(span:not([role]), a > span) {
+  /* The cap, alone or inside its link: a selector inside :is() is matched
+     against the element itself, so `a > span` there never matched a cap. */
+  :is(.tip:hover, .tip:hover > a) > span:not([role]) {
     @apply border-fg-subtle;
   }
 }
