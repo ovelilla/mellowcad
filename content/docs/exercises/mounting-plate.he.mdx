@@ -1,0 +1,60 @@
+---
+title: "תרגיל אוטוקאד תלת מימד: פלטת הרכבה"
+metaTitle: "תרגיל אוטוקאד תלת מימד למתחילים: פלטה"
+description: "בנו פלטת הרכבה באוטוקאד תלת מימד: אזורים, חיסור של החורים ושליפה אחת יוצרים את הגוף המוצק, עם פתרון שלב אחר שלב. תרגלו תלת מימד בחינם אונליין."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+בנו פלטת הרכבה בעובי 10, במילימטרים: קו המתאר שלה 100 על 60 עם פינות ברדיוס 8, וארבעה חורים בקוטר 10 שמרכזיהם במרחק 15 מהשוליים. היא מתחילה שטוחה: קו המתאר והמעגלים הופכים לאזורים, החורים מחוסרים כשהפלטה עוד שטוחה, ושליפה אחת הופכת אותה לגוף מוצק עם החורים שלו.
+
+- **תרגיל:** מתחילים · מכונות · גוף מוצק בתלת מימד
+- **פקודות:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- **בעורך:** [פתיחה עם השרטוט שלו](/he/draw?drawing=mounting-plate), עם מידות, לצד המקום שבו תשרטטו את שלכם
+
+## השרטוט [#drawing]
+
+<Session name="exercises/mounting-plate" caption="קו המתאר של הפלטה, 100 על 60 עם ארבעה חורים, עם המידות." />
+
+<Session name="exercises/mounting-plate/model" caption="הפלטה כגוף מוצק בעובי 10, במבט מדרום-מזרח, בלי הקווים הנסתרים." />
+
+## צעד אחר צעד [#steps]
+
+המנוע משרטט כל צעד וכותב את ההיסטוריה שלו כפי שתקלידו אותה: ההנחיות בסדר של אוטוקאד 2027, עם אותן אותיות לאפשרויות. אחרי הנקודה הראשונה של פקודה, נקודה מוקלדת נמדדת מהנקודה האחרונה, כמו שהקלט הדינמי מודד אותה, וההיסטוריה כותבת אותה עם ⁨@⁩; ⁨\#⁩ מודד מראשית הצירים.
+
+### 1. שרטוט הפרופיל [#profile]
+
+בשכבה "קו מתאר", [`RECTANG`](/docs/commands/rectang) עם `Fillet` של `8`, מהנקודה `0,0` אל `100,60`. אחר כך מעגל שמרכזו `15,15` עם `Diameter` של `10`, והעתיקו אותו בעזרת [`COPY`](/docs/commands/copy) ממרכזו אל `70,0`, `70,30` ו-`0,30`.
+
+<Session name="exercises/mounting-plate/profile" caption="1. שרטוט הפרופיל" />
+
+### 2. יצירת אזורים [#region]
+
+הפקודה [`REGION`](/docs/commands/region) הופכת אובייקטים סגורים לאזורים: בחרו את קו המתאר ואת ארבעת המעגלים, ואחר כך ⁨Enter⁩. חמש לולאות, חמישה אזורים.
+
+<Session name="exercises/mounting-plate/region" caption="2. יצירת אזורים" />
+
+### 3. חיסור החורים [#subtract]
+
+[`SUBTRACT`](/docs/commands/subtract): בחרו את האזור של הפלטה והקישו ⁨Enter⁩, ואחר כך את האזורים של ארבעת המעגלים ו-⁨Enter⁩. נשאר אזור אחד, ובו ארבעה חורים.
+
+<Session name="exercises/mounting-plate/subtract" caption="3. חיסור החורים" />
+
+### 4. סיבוב התצוגה [#view]
+
+`-VIEW` ו-`SEIso` מציגות אותה מדרום-מזרח ומלמעלה; [`VSCURRENT`](/docs/commands/vscurrent) ו-`Hidden` מסתירות את מה שפאות מסתירות. גם ה-⁨ViewCube⁩ מסובב את התצוגה בלחיצה.
+
+<Session name="exercises/mounting-plate/view" caption="4. סיבוב התצוגה" />
+
+### 5. שליפה [#extrude]
+
+[`EXTRUDE`](/docs/commands/extrude): בחרו את האזור, הקישו ⁨Enter⁩ והקלידו את הגובה, `10`. הפלטה היא גוף מוצק, עם כל החורים. [`ZOOM`](/docs/commands/zoom) `Extents` ממסגרת אותה, וקנה מידה של ⁨0.8x⁩ משאיר מרווח סביבה.
+
+<Session name="exercises/mounting-plate/extrude" caption="5. שליפה" />
+
+## עוד תרגילים [#more]
+
+- [תרגיל אוטוקאד: אוגן](/docs/exercises/flange): ביניים · מכונות · 2D
+- [תרגיל אוטוקאד: שולחן עגול וכיסאות](/docs/exercises/round-table): ביניים · אדריכלות · 2D
+- [תרגיל אוטוקאד: מגרש](/docs/exercises/plot-of-land): ביניים · הנדסה אזרחית · 2D
+- [תרגילי אוטוקאד](/docs/exercises)

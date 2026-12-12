@@ -1,0 +1,66 @@
+---
+title: "תרגיל אוטוקאד תלת מימד: תושבת מיסב"
+metaTitle: "תרגיל אוטוקאד תלת מימד מתקדם: תושבת מיסב"
+description: "בנו תושבת מיסב באוטוקאד תלת מימד: שליפה, איחוד, ואחר כך חיסור של קדח ושני חורי ברגים כגלילים, עם פתרון שלב אחר שלב. תרגלו גופים מוצקים בחינם."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+בנו את תושבת המיסב הזאת, במילימטרים: בסיס 100 על 60 עם פינות ברדיוס 10, בעובי 12; במרכזו בליטה בקוטר 40 ובגובה 40; קדח בקוטר 20 דרך הבליטה ושני חורי ברגים בקוטר 10 דרך הבסיס, במרחק 76 זה מזה. הבסיס והבליטה נשלפים מקווי המתאר שלהם ומאוחדים לגוף מוצק אחד; הקדח והחורים הם גלילים שמחוסרים ממנו.
+
+- **תרגיל:** מתקדמים · מכונות · גוף מוצק בתלת מימד
+- **פקודות:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **בעורך:** [פתיחה עם השרטוט שלו](/he/draw?drawing=bearing-block), עם מידות, לצד המקום שבו תשרטטו את שלכם
+
+## השרטוט [#drawing]
+
+<Session name="exercises/bearing-block" caption="תושבת המיסב במבט על, 100 על 60, עם מידות הבליטה, הקדח והחורים." />
+
+<Session name="exercises/bearing-block/model" caption="תושבת המיסב כגוף מוצק, במבט מדרום-מזרח בסגנון התצוגה קונספטואלי." />
+
+## צעד אחר צעד [#steps]
+
+המנוע משרטט כל צעד וכותב את ההיסטוריה שלו כפי שתקלידו אותה: ההנחיות בסדר של אוטוקאד 2027, עם אותן אותיות לאפשרויות. אחרי הנקודה הראשונה של פקודה, נקודה מוקלדת נמדדת מהנקודה האחרונה, כמו שהקלט הדינמי מודד אותה, וההיסטוריה כותבת אותה עם ⁨@⁩; ⁨\#⁩ מודד מראשית הצירים.
+
+### 1. שרטוט מבט העל [#plan]
+
+בשכבה "קו מתאר", [`RECTANG`](/docs/commands/rectang) עם `Fillet` של `10`, מהנקודה `0,0` אל `100,60`, ומעגל במרכזו, `50,30`, עם `Diameter` של `40`.
+
+<Session name="exercises/bearing-block/plan" caption="1. שרטוט מבט העל" />
+
+### 2. שליפת הבסיס והבליטה [#extrude]
+
+בעזרת [`EXTRUDE`](/docs/commands/extrude) שלפו את קו המתאר לגובה `12`, ואחר כך את המעגל לגובה `40`: שני גופים מוצקים.
+
+<Session name="exercises/bearing-block/extrude" caption="2. שליפת הבסיס והבליטה" />
+
+### 3. איחוד [#union]
+
+[`UNION`](/docs/commands/union): בחרו את שניהם והקישו ⁨Enter⁩. עכשיו הם גוף מוצק אחד.
+
+<Session name="exercises/bearing-block/union" caption="3. איחוד" />
+
+### 4. שרטוט הגלילים [#holes]
+
+הקדח וחור בורג כגלילים, בעזרת [`CYLINDER`](/docs/commands/cylinder): הקדח בנקודה `50,30`, `Diameter` `20` וגובה `40`; חור בורג בנקודה `12,30`, קוטר `10` וגובה `12`. אחר כך העתיקו את החור בעזרת [`COPY`](/docs/commands/copy) מהנקודה `12,30`, ועוד `76,0` ממנה.
+
+<Session name="exercises/bearing-block/holes" caption="4. שרטוט הגלילים" />
+
+### 5. חיסור [#subtract]
+
+[`SUBTRACT`](/docs/commands/subtract): בחרו את התושבת והקישו ⁨Enter⁩, ואחר כך את שלושת הגלילים ו-⁨Enter⁩. הקדח והחורים עוברים לכל העובי.
+
+<Session name="exercises/bearing-block/subtract" caption="5. חיסור" />
+
+### 6. סיבוב התצוגה [#view]
+
+`-VIEW` ו-`SEIso`, [`VSCURRENT`](/docs/commands/vscurrent) ו-`Conceptual`, ואחר כך [`ZOOM`](/docs/commands/zoom) `Extents` ו-⁨0.8x⁩ כדי למסגר אותה.
+
+<Session name="exercises/bearing-block/view" caption="6. סיבוב התצוגה" />
+
+## עוד תרגילים [#more]
+
+- [תרגיל אוטוקאד: אטם](/docs/exercises/gasket): מתחילים · מכונות · 2D
+- [תרגיל אוטוקאד: תושבת בצורת ⁨L⁩](/docs/exercises/l-bracket): מתחילים · מכונות · 2D
+- [תרגיל אוטוקאד: מדרגות בתוכנית](/docs/exercises/stairs): מתחילים · אדריכלות · 2D
+- [תרגילי אוטוקאד](/docs/exercises)

@@ -5,6 +5,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server"
 import { engineText } from "@mellowcad/engine"
 import { COMMAND_GROUPS } from "@/content/commands"
 import { loadEngineLocale } from "@/i18n/engine"
+import { type AppLocale, DIRECTION } from "@/i18n/routing"
 import { localePath } from "@/i18n/navigation"
 import { sitePaths } from "@/i18n/site-paths"
 import { commandPagePath, commandPageIds } from "@/lib/docs/command-pages"
@@ -43,6 +44,16 @@ export async function CommandsSection() {
   const facts = productFacts(engine)
   const text = engineText(engine)
   const byGroup = commandsByGroup(engine)
+  // A cap's direction and language, only where they are not the page's: each
+  // is written once per command in the HTML and again in the payload, and on
+  // a left-to-right page in its own command language both are the page's
+  // (/fr's first load passed its budget: docs/i18n/he.md, "Going live").
+  // WHY no key at all where it would be undefined: the payload writes an
+  // undefined prop as "$undefined", once per cap.
+  const capAttributes = {
+    ...(DIRECTION[locale as AppLocale] === "rtl" && { dir: "ltr" }),
+    ...(text.commandTag !== locale && { lang: text.commandTag }),
+  }
   // A command with a page of its own links to it; read when the site is
   // built, as F1 reads them in the editor.
   const pages = new Set(commandPageIds(/*turbopackIgnore: true*/ process.cwd()))
@@ -122,8 +133,10 @@ export async function CommandsSection() {
                     })}`
                   const cap = (
                     // A key cap of the command language: left to right, or
-                    // -MTEXT reads MTEXT- in a right-to-left page.
-                    <span dir="ltr" lang={text.commandTag} className="key-cap">
+                    // -MTEXT reads MTEXT- in a right-to-left page. Styled by
+                    // its place in the item (`.tip`, marketing.css), as a
+                    // class on each cap weighed on every landing.
+                    <span {...capAttributes}>
                       <span>{command.key}</span>
                       {command.key !== command.name && (
                         <span>{command.name}</span>
@@ -131,12 +144,11 @@ export async function CommandsSection() {
                     </span>
                   )
                   return (
-                    <li key={command.name} className="tip group">
+                    <li key={command.name} className="tip">
                       {pages.has(command.id) ? (
                         <Link
                           href={localePath(locale, commandPagePath(command.id))}
                           prefetch={false}
-                          className="cap-link"
                         >
                           {cap}
                         </Link>

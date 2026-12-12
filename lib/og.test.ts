@@ -30,6 +30,17 @@ describe("visualPieces", () => {
     expect(visualPieces("في متصفحك،")).toEqual(["متصفحك،", " ", "في"])
   })
 
+  it("sets a Hebrew word as it reads, which Satori draws as given", () => {
+    expect(visualPieces("תוכנת שרטוט")).toEqual(["טוטרש", " ", "תנכות"])
+    expect(visualPieces(`הקלידו ${isolated("L")}.`)).toEqual([
+      ".",
+      "L",
+      " ",
+      "ודילקה",
+    ])
+    expect(visualPieces("שרטטו.")).toEqual([".וטטרש"])
+  })
+
   it("sets a latin run as it reads, its full stop at the line's left end", () => {
     expect(visualPieces(`اكتب ${isolated("L")}.`)).toEqual([
       ".",

@@ -171,10 +171,12 @@
 /* Arabic (brief §8.2), unlayered so it outranks the utilities: tracking
    breaks the joins of a cursive script, and the script has no capitals and no
    italics. What speaks the command language carries its own `lang`. Thai
-   (docs/i18n/th.md) the same: tracking parts its marks from their letters. */
+   (docs/i18n/th.md) the same: tracking parts its marks from their letters.
+   Hebrew (docs/i18n/he.md) has no capitals or italics either. */
 :where([data-mellowcad-editor], [data-mellowcad-editor] *):is(
   :lang(ar),
-  :lang(th)
+  :lang(th),
+  :lang(he)
 ) {
   letter-spacing: 0;
   text-transform: none;

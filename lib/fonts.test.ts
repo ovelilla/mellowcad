@@ -6,8 +6,13 @@ const inter = { style: { fontFamily: "'Inter', 'Inter Fallback'" } }
 const mono = { style: { fontFamily: "'Geist Mono', 'Geist Mono Fallback'" } }
 const readex = { style: { fontFamily: "'Readex Pro', 'Readex Pro Fallback'" } }
 const anuphan = { style: { fontFamily: "'Anuphan', 'Anuphan Fallback'" } }
+const notoHebrew = {
+  style: { fontFamily: "'Noto Sans Hebrew', 'Noto Sans Hebrew Fallback'" },
+}
 const interLetters = { style: { fontFamily: "'Inter Letters'" } }
 const monoLetters = { style: { fontFamily: "'Geist Mono Letters'" } }
+const interLatin = { style: { fontFamily: "'Inter Latin'" } }
+const monoLatin = { style: { fontFamily: "'Geist Mono Latin'" } }
 const interVietnamese = { style: { fontFamily: "'Inter Vietnamese'" } }
 const monoVietnamese = { style: { fontFamily: "'Geist Mono Vietnamese'" } }
 
@@ -23,8 +28,10 @@ describe("scriptFontVariables", () => {
   const fonts = {
     sans: inter,
     mono,
+    latin: { sans: interLatin, mono: monoLatin },
     arabic: readex,
     thai: anuphan,
+    hebrew: notoHebrew,
     "latin-ext": { sans: interLetters, mono: monoLetters },
     vietnamese: { sans: interVietnamese, mono: monoVietnamese },
   }
@@ -37,39 +44,68 @@ describe("scriptFontVariables", () => {
       scriptFontVariables("pl", fonts)
     )
     expect(scriptFontVariables("pl", fonts)).toEqual({
-      "--font-sans": "'Inter Letters', 'Inter', 'Inter Fallback'",
+      "--font-sans":
+        "'Inter Latin', 'Inter Letters', 'Inter', 'Inter Fallback'",
       "--font-mono":
-        "'Geist Mono Letters', 'Geist Mono', 'Geist Mono Fallback'",
+        "'Geist Mono Latin', 'Geist Mono Letters', 'Geist Mono', 'Geist Mono Fallback'",
     })
   })
 
   it("puts Vietnamese's own letters' faces before Inter and Geist Mono, never Polish's", () => {
     expect(scriptFontVariables("vi", fonts)).toEqual({
-      "--font-sans": "'Inter Vietnamese', 'Inter', 'Inter Fallback'",
+      "--font-sans":
+        "'Inter Latin', 'Inter Vietnamese', 'Inter', 'Inter Fallback'",
       "--font-mono":
-        "'Geist Mono Vietnamese', 'Geist Mono', 'Geist Mono Fallback'",
+        "'Geist Mono Latin', 'Geist Mono Vietnamese', 'Geist Mono', 'Geist Mono Fallback'",
     })
   })
 
+  it("puts Inter's and Geist Mono's latin faces first on every page, Google's whole families behind them", () => {
+    expect(scriptFontVariables("en", fonts)).toEqual({
+      "--font-sans": "'Inter Latin', 'Inter', 'Inter Fallback'",
+      "--font-mono": "'Geist Mono Latin', 'Geist Mono', 'Geist Mono Fallback'",
+    })
+    expect(scriptFontVariables("ru", fonts)).toEqual(
+      scriptFontVariables("en", fonts)
+    )
+  })
+
   it("names the Arabic face only on an Arabic page", () => {
-    expect(scriptFontVariables("en", fonts)).toBeUndefined()
-    expect(scriptFontVariables("es", fonts)).toBeUndefined()
+    expect(scriptFontVariables("en", fonts)).toEqual(
+      scriptFontVariables("es", fonts)
+    )
+    expect(JSON.stringify(scriptFontVariables("en", fonts))).not.toContain(
+      "Readex"
+    )
     expect(scriptFontVariables("ar", fonts)).toEqual({
       "--font-sans":
-        "'Inter', 'Readex Pro', 'Readex Pro Fallback', 'Inter Fallback'",
+        "'Inter Latin', 'Inter', 'Readex Pro', 'Readex Pro Fallback', 'Inter Fallback'",
       "--font-mono":
-        "'Geist Mono', 'Readex Pro', 'Readex Pro Fallback', 'Geist Mono Fallback'",
+        "'Geist Mono Latin', 'Geist Mono', 'Readex Pro', 'Readex Pro Fallback', 'Geist Mono Fallback'",
     })
   })
 
   it("names the Thai face only on a Thai page, behind Inter and Geist Mono", () => {
     expect(scriptFontVariables("th", fonts)).toEqual({
-      "--font-sans": "'Inter', 'Anuphan', 'Anuphan Fallback', 'Inter Fallback'",
+      "--font-sans":
+        "'Inter Latin', 'Inter', 'Anuphan', 'Anuphan Fallback', 'Inter Fallback'",
       "--font-mono":
-        "'Geist Mono', 'Anuphan', 'Anuphan Fallback', 'Geist Mono Fallback'",
+        "'Geist Mono Latin', 'Geist Mono', 'Anuphan', 'Anuphan Fallback', 'Geist Mono Fallback'",
     })
     expect(JSON.stringify(scriptFontVariables("ar", fonts))).not.toContain(
       "Anuphan"
+    )
+  })
+
+  it("names the Hebrew face only on a Hebrew page, behind Inter and Geist Mono", () => {
+    expect(scriptFontVariables("he", fonts)).toEqual({
+      "--font-sans":
+        "'Inter Latin', 'Inter', 'Noto Sans Hebrew', 'Noto Sans Hebrew Fallback', 'Inter Fallback'",
+      "--font-mono":
+        "'Geist Mono Latin', 'Geist Mono', 'Noto Sans Hebrew', 'Noto Sans Hebrew Fallback', 'Geist Mono Fallback'",
+    })
+    expect(JSON.stringify(scriptFontVariables("ar", fonts))).not.toContain(
+      "Hebrew"
     )
   })
 
@@ -77,8 +113,8 @@ describe("scriptFontVariables", () => {
     const japanese =
       '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans CJK JP", "Noto Sans JP"'
     expect(scriptFontVariables("ja", fonts)).toEqual({
-      "--font-sans": `'Inter', ${japanese}, 'Inter Fallback'`,
-      "--font-mono": `'Geist Mono', ${japanese}, 'Geist Mono Fallback'`,
+      "--font-sans": `'Inter Latin', 'Inter', ${japanese}, 'Inter Fallback'`,
+      "--font-mono": `'Geist Mono Latin', 'Geist Mono', ${japanese}, 'Geist Mono Fallback'`,
     })
   })
 
@@ -86,8 +122,8 @@ describe("scriptFontVariables", () => {
     const korean =
       '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR"'
     expect(scriptFontVariables("ko", fonts)).toEqual({
-      "--font-sans": `'Inter', ${korean}, 'Inter Fallback'`,
-      "--font-mono": `'Geist Mono', ${korean}, 'Geist Mono Fallback'`,
+      "--font-sans": `'Inter Latin', 'Inter', ${korean}, 'Inter Fallback'`,
+      "--font-mono": `'Geist Mono Latin', 'Geist Mono', ${korean}, 'Geist Mono Fallback'`,
     })
   })
 
@@ -95,8 +131,8 @@ describe("scriptFontVariables", () => {
     const chinese =
       '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC"'
     expect(scriptFontVariables("zh-CN", fonts)).toEqual({
-      "--font-sans": `'Inter', ${chinese}, 'Inter Fallback'`,
-      "--font-mono": `'Geist Mono', ${chinese}, 'Geist Mono Fallback'`,
+      "--font-sans": `'Inter Latin', 'Inter', ${chinese}, 'Inter Fallback'`,
+      "--font-mono": `'Geist Mono Latin', 'Geist Mono', ${chinese}, 'Geist Mono Fallback'`,
     })
   })
 
@@ -104,8 +140,8 @@ describe("scriptFontVariables", () => {
     const chinese =
       '"PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", "Noto Sans TC"'
     expect(scriptFontVariables("zh-TW", fonts)).toEqual({
-      "--font-sans": `'Inter', ${chinese}, 'Inter Fallback'`,
-      "--font-mono": `'Geist Mono', ${chinese}, 'Geist Mono Fallback'`,
+      "--font-sans": `'Inter Latin', 'Inter', ${chinese}, 'Inter Fallback'`,
+      "--font-mono": `'Geist Mono Latin', 'Geist Mono', ${chinese}, 'Geist Mono Fallback'`,
     })
   })
 })

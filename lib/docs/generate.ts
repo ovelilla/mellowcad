@@ -338,6 +338,7 @@ const LABEL_END: Record<AppLocale, string> = {
   id: ":",
   tr: ":",
   th: ":",
+  he: ":",
 }
 
 /** A list item's bold label, ended as its language ends one. */
@@ -382,6 +383,10 @@ const QUOTES: Record<AppLocale, readonly [string, string]> = {
   tr: ["\u201c", "\u201d"],
   // Thai quotes in curly double quotes too (docs/i18n/th.md).
   th: ["\u201c", "\u201d"],
+  // Hebrew quotes in straight double quotes, as Microsoft's Hebrew style and
+  // Israeli typing do: a curly pair reads backwards in a right-to-left line
+  // (docs/i18n/he.md, "Register").
+  he: ['"', '"'],
 }
 
 /**

@@ -234,8 +234,11 @@ html:not(:lang(pl)) .font-mono:lang(pl) {
    phrase rule: Chrome's `auto-phrase` segments Japanese only. Thai
    (docs/i18n/th.md) takes no tracking, which parts a mark from its letter,
    and a taller line for the marks it stacks above and below; the browser
-   breaks it between words by its own dictionary. */
+   breaks it between words by its own dictionary. Hebrew (docs/i18n/he.md)
+   has no capitals and no italic of its own, and is not tracked; its letters
+   sit inside latin's height, so its lines keep latin's. */
 :lang(ar),
+:lang(he),
 :lang(ja),
 :lang(ko),
 :lang(zh),
@@ -298,12 +301,16 @@ html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
 
 /* Geist Mono has no Arabic but does have a space, 0.6em wide: an Arabic
    label in a mono utility took its letters from Readex Pro and its spaces
-   from the mono. Arabic text takes the sans stack; the values of an LTR
+   from the mono. Arabic text takes the sans stack, and Hebrew's, which Geist
+   Mono lacks too; the values of an LTR
    island stay mono, unless a label in one reads in its own direction
    (`dir="auto"`). Attributes, not `:dir()`: Lightning CSS lowers `:dir(rtl)`
    to a list of `:lang()`, which would match inside the islands too. */
-:is(.label-mono, .data-mono):lang(ar):not([dir="ltr"], [dir="ltr"] *),
-:is(.label-mono, .data-mono) [dir="auto"]:lang(ar) {
+:is(.label-mono, .data-mono):is(:lang(ar), :lang(he)):not(
+    [dir="ltr"],
+    [dir="ltr"] *
+  ),
+:is(.label-mono, .data-mono) [dir="auto"]:is(:lang(ar), :lang(he)) {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -328,12 +335,15 @@ html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
   );
 }
 
-/* A command's key cap on the commands board. WHY a utility of its own: the
-   board has one per command, written in the HTML and again in the payload, and
-   its 190-character class list was some 500 of every landing's Brotli bytes
-   (docs/i18n/ja.md, "Going live"). */
-@utility key-cap {
-  @apply inline-flex h-7 items-center gap-2 rounded border border-border bg-bg-raised px-2 font-mono text-xs shadow-[0_1px_0_var(--border)] transition-colors duration-150 group-hover:border-fg-subtle;
+/* A command's key cap on the commands board, by its place in the board's item
+   (`.tip`), alone or inside the link to its page. WHY no class: the board has
+   one cap per command, written in the HTML and again in the payload; its
+   190-character class list was some 500 of every landing's Brotli bytes
+   (docs/i18n/ja.md, "Going live"), one utility's name still some 200, and the
+   link's and the item's classes as many again (docs/i18n/he.md, "Going
+   live"). */
+:is(.tip, .tip > a) > span:not([role]) {
+  @apply inline-flex h-7 items-center gap-2 rounded border border-border bg-bg-raised px-2 font-mono text-xs shadow-[0_1px_0_var(--border)] transition-colors duration-150;
   /* The key, then the name where it differs: by place, as a class on each
      was some 300 more of those bytes (docs/i18n/th.md, "Going live"). */
   & > :first-child {
@@ -344,10 +354,20 @@ html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
   }
 }
 
-/* A command's cap as a link to its page, on the commands board and in the
-   solids section, and a key or a command's name set as a key: one utility each
-   for the same reason as `key-cap`, one class list per cap in the HTML and the
-   payload (docs/i18n/th.md, "Going live"). */
+@media (hover: hover) {
+  .tip:hover > :is(span:not([role]), a > span) {
+    @apply border-fg-subtle;
+  }
+}
+
+.tip > a {
+  @apply cap-link;
+}
+
+/* A command's cap as a link to its page, on the commands board (by place,
+   above) and in the solids section, and a key or a command's name set as a
+   key: one utility each for the same reason, one class list per cap in the
+   HTML and the payload (docs/i18n/th.md, "Going live"). */
 @utility cap-link {
   @apply rounded decoration-fg-subtle underline-offset-4;
   & span {

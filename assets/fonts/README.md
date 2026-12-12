@@ -5,6 +5,29 @@ Arabic): Satori's shaper fails on the Arabic subset alone as soon as a word meet
 the subset lacks (`lib/og.tsx`). All three are under the SIL Open Font License 1.1 — see the
 `OFL-*.txt` files.
 
+**Inter's and Geist Mono's latin faces** (`inter-latin-wght.woff2`, `geist-mono-latin-wght.woff2`)
+are the ones every page draws latin text with, declared by `next/font/local` in the root layouts
+and `app/global-not-found.tsx`, preloaded, first in every page's stack (`lib/fonts.ts`): Google
+Fonts' latin files of the same families as its CSS names them on 12/12/2026
+(`fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2`, 48,368 bytes, SHA-256
+`7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90`;
+`fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2`, 23,128 bytes, SHA-256
+`684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc`) with the weight axis cut to
+400–700, every glyph and layout feature kept (`subset-font` 2.9.0: `keepAllGlyphs`,
+`variationAxes: { wght: { min: 400, max: 700 } }`): 34,400 and 15,972 bytes, 21,124 less on every
+first load. WHY: the site sets 400 to 700 only, and Google serves the whole 100–900 axis whatever
+range is asked for. Google's families stay declared behind them, unpreloaded, for the scripts they
+also draw (Cyrillic); their latin files are never fetched. A new weight outside 400–700 needs a
+new cut.
+
+**The Hebrew cards' face** (`noto-sans-hebrew-600.ttf`): the pages take Noto Sans Hebrew's
+`hebrew` subset from `next/font` (docs/i18n/he.md), and the card, as Arabic's, Google Fonts' whole
+static 600 cut, latin and Hebrew (`fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@600`
+names a TTF of 46,676 bytes, SHA-256
+`86629ce5763ce1eb70419049003fd864b4a15f7ac5f77267da513c6e3f16036a`; SIL OFL 1.1, no reserved
+name, `OFL-NotoSansHebrew.txt`), uncut: Hebrew joins no letters, but a whole face keeps the card's
+copy free to change.
+
 **Polish's, Czech's, Hungarian's and Turkish's letters** (Polish Ą ą Ć ć Ę ę Ł ł Ń ń Ś ś Ź ź Ż ż,
 Czech Č č Ď ď Ě ě Ň ň Ř ř Š š Ť ť Ů ů Ž ž, Hungarian Ő ő Ű ű, Turkish Ğ ğ İ Ş ş, all of Latin
 Extended-A; Turkish's ı is in Inter's latin subset) are the one exception to "not the files `next/font`

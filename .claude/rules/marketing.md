@@ -186,9 +186,10 @@ reports, for the same promise.
   `/opengraph-image`, `/og` and `/og/draw` redirect to the cards.
 - **A right-to-left card works around three faults of Satori** (`lib/og.tsx`, each with its `WHY`):
   it sets a line's words left to right, so `visualPieces` (bidi-js) hands them over in visual order,
-  one sentence per line; it sizes an Arabic word as its isolated letters, so opentype.js gives each
-  its shaped width; it answers a contextual form with the last face loaded, so Readex Pro loads
-  last — the whole static TTF (`assets/fonts`), as the Arabic subset alone makes the shaper throw.
+  one sentence per line, and a Hebrew word's letters too, as it reverses only the Arabic it
+  shapes; it sizes an Arabic word as its isolated letters, so opentype.js gives each its shaped
+  width; it answers a contextual form with the last face loaded, so the right-to-left face loads
+  last — a whole static TTF (`RTL_CARD_FONTS`), as the Arabic subset alone makes the shaper throw.
   Retire them when Satori reorders on its own, and look at the card: a passing build can still draw
   the words backwards.
 - Structured data is one `@graph` per page (`lib/structured-data.ts`), typed with `schema-dts`,

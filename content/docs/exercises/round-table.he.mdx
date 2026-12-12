@@ -1,0 +1,52 @@
+---
+title: "תרגיל אוטוקאד: שולחן עגול וכיסאות"
+metaTitle: "תרגיל אוטוקאד: שולחן עגול ושישה כיסאות"
+description: "שרטטו שולחן עגול עם שישה כיסאות באוטוקאד: כיסא אחד, ואחר כך מערך קוטבי סביב מרכז השולחן, והמידות, שלב אחר שלב. בחינם אונליין."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+שרטטו שולחן עגול בקוטר 120 עם שישה כיסאות, בסנטימטרים: לכל כיסא מושב 44 על 40 עם פינות מעוגלות ברדיוס 4 ומשענת בעומק 8, והחזית שלו במרחק 8 משפת השולחן. שרטטו כיסא אחד מעל השולחן, ומערך קוטבי ימקם את כל השישה. קנה המידה של המידות בשרטוט מוגדר לסנטימטרים.
+
+- **תרגיל:** ביניים · אדריכלות · 2D
+- **פקודות:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **בעורך:** [פתיחה עם השרטוט שלו](/he/draw?drawing=round-table), עם מידות, לצד המקום שבו תשרטטו את שלכם
+
+## השרטוט [#drawing]
+
+<Session name="exercises/round-table" caption="שולחן עגול בקוטר 120 עם שישה כיסאות, במבט על, עם מידות בסנטימטרים." />
+
+## צעד אחר צעד [#steps]
+
+המנוע משרטט כל צעד וכותב את ההיסטוריה שלו כפי שתקלידו אותה: ההנחיות בסדר של אוטוקאד 2027, עם אותן אותיות לאפשרויות. אחרי הנקודה הראשונה של פקודה, נקודה מוקלדת נמדדת מהנקודה האחרונה, כמו שהקלט הדינמי מודד אותה, וההיסטוריה כותבת אותה עם ⁨@⁩; ⁨\#⁩ מודד מראשית הצירים.
+
+### 1. שרטוט השולחן [#table]
+
+בשכבה "קו מתאר", [`CIRCLE`](/docs/commands/circle) בנקודה `0,0`, `Diameter` `120`.
+
+<Session name="exercises/round-table/table" caption="1. שרטוט השולחן" />
+
+### 2. שרטוט כיסא [#chair]
+
+המושב, מעל השולחן: [`RECTANG`](/docs/commands/rectang) עם `Fillet` של `4`, מהנקודה `-22,68`, ועוד `44,40` ממנה. אחר כך המשענת, כשעיגול הפינה מוחזר ל-`0`, מהנקודה `-22,108`, ועוד `44,8` ממנה. [`RECTANG`](/docs/commands/rectang) שומרת את רדיוס עיגול הפינה עד שמשנים אותו.
+
+<Session name="exercises/round-table/chair" caption="2. שרטוט כיסא" />
+
+### 3. מערך הכיסאות [#array]
+
+[`ARRAYPOLAR`](/docs/commands/arraypolar): בחרו את המושב ואת המשענת, הקישו ⁨Enter⁩, תנו את מרכז השולחן, `0,0`, ואחר כך `Items`, `6`. כל כיסא מסתובב כשהוא ממוקם, כך שכל השישה פונים אל השולחן.
+
+<Session name="exercises/round-table/array" caption="3. מערך הכיסאות" />
+
+### 4. מתן מידות [#dimensions]
+
+בשכבה "מידות", [`DIMDIAMETER`](/docs/commands/dimdiameter) על השולחן, ממוקמת בפנים, ו-[`DIMLINEAR`](/docs/commands/dimlinear) לרוחב הכיסא העליון, 44, ולעומק שלו עם המשענת, 48.
+
+<Session name="exercises/round-table/dimensions" caption="4. מתן מידות" />
+
+## עוד תרגילים [#more]
+
+- [תרגיל אוטוקאד: מגרש](/docs/exercises/plot-of-land): ביניים · הנדסה אזרחית · 2D
+- [תרגיל אוטוקאד: גל מדורג](/docs/exercises/shaft): ביניים · מכונות · 2D
+- [תרגיל אוטוקאד איזומטרי: גוש מדורג](/docs/exercises/isometric-block): ביניים · מכונות · איזומטרי
+- [תרגילי אוטוקאד](/docs/exercises)

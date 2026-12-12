@@ -112,6 +112,10 @@
       "types": "./dist/locales/th.d.ts",
       "default": "./dist/locales/th.js"
     },
+    "./locales/he": {
+      "types": "./dist/locales/he.d.ts",
+      "default": "./dist/locales/he.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

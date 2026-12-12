@@ -3869,6 +3869,13 @@ export { th }
 export declare const th: EngineLocale;
 ```
 
+## ./locales/he
+
+```ts
+export { he }
+export declare const he: EngineLocale;
+```
+
 ## Reached, not exported
 
 What the exports' types name. A host cannot import these names, but their shape is API.

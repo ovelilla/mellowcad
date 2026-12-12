@@ -1,4 +1,10 @@
-import { Anuphan, Geist_Mono, Inter, Readex_Pro } from "next/font/google"
+import {
+  Anuphan,
+  Geist_Mono,
+  Inter,
+  Noto_Sans_Hebrew,
+  Readex_Pro,
+} from "next/font/google"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -28,14 +34,41 @@ export function generateStaticParams() {
 // Inter's `opsz` axis (the Display cut at headline sizes) costs ~25 KB more
 // woff2, which the first-load budget cannot spare next to the framework
 // runtime; the headlines' tracking is tightened to make up for it instead.
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
+const inter = Inter({ subsets: ["latin"], preload: false })
+
+const fontMono = Geist_Mono({ subsets: ["latin"], preload: false })
+
+// Inter's and Geist Mono's latin faces, ours: Google Fonts' latin files with
+// their weight axis cut to 400–700, every glyph and feature kept
+// (assets/fonts/README.md), 21 KB less on every first load. WHY not Google's:
+// it serves the whole axis whatever range is asked for, and the site sets 400
+// to 700 only. Preloaded, and first in every page's stack (lib/fonts.ts), so
+// Google's latin files, declared behind them for the other scripts, are never
+// fetched. The range is Google's latin subset's, a literal for next/font.
+const fontLatinSans = localFont({
+  src: "../../../assets/fonts/inter-latin-wght.woff2",
+  weight: "400 700",
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const fontLatinMono = localFont({
+  src: "../../../assets/fonts/geist-mono-latin-wght.woff2",
+  weight: "400 700",
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+    },
+  ],
 })
 
 // Arabic only, behind Inter (lib/fonts.ts). Not preloaded: a preload here
@@ -47,6 +80,10 @@ const fontArabic = Readex_Pro({ subsets: ["arabic"], preload: false })
 // every weight, the one Thai face that keeps /th inside its budget
 // (docs/i18n/th.md, "Script and font").
 const fontThai = Anuphan({ subsets: ["thai"], preload: false })
+
+// Hebrew only, behind Inter, as Arabic's and Thai's: Noto Sans Hebrew's hebrew
+// subset, 12.3 KB for every weight (docs/i18n/he.md, "Script and font").
+const fontHebrew = Noto_Sans_Hebrew({ subsets: ["hebrew"], preload: false })
 
 // Polish's, Czech's, Hungarian's and Turkish's letters alone, cut from Inter's and
 // Geist Mono's Latin Extended files (assets/fonts/README.md), before them on those
@@ -155,12 +192,13 @@ export default async function MarketingLayout({
     <html
       lang={locale}
       dir={DIRECTION[locale]}
-      className={`${inter.variable} ${fontMono.variable}`}
       style={scriptFontVariables(locale, {
         sans: inter,
         mono: fontMono,
+        latin: { sans: fontLatinSans, mono: fontLatinMono },
         arabic: fontArabic,
         thai: fontThai,
+        hebrew: fontHebrew,
         "latin-ext": { sans: fontLettersSans, mono: fontLettersMono },
         vietnamese: { sans: fontVietnameseSans, mono: fontVietnameseMono },
       })}

@@ -1327,4 +1327,12 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   urdu y el filipino buscan en inglés o en letra latina. `global`, como el árabe y el tailandés:
   sin AutoCAD ni ayuda en hebreo; de derecha a izquierda, como el árabe; una cara propia, Noto Sans
   Hebrew (12,3 KB), y `/he` quedaría hacia 268 KB, dentro de sus 275 KiB.
+  Borrador en `/he` el 12/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
+  los 12 ejercicios, por diez agentes con un brief y un glosario de los cursos israelíes
+  (Architectov, un cuaderno de ingeniería civil, la Academia de la Lengua Hebrea, el estilo de
+  Microsoft) y una pasada de coherencia; la tarjeta, con cada palabra hebrea en orden visual, pues
+  Satori solo invierte el árabe. El recorte de `/fr`, que ya pasaba 400 bytes de sus 250 KiB desde
+  next 16.5.1 (11/12): las caras latinas de Inter y Geist Mono, nuestras, con el eje de peso
+  recortado a 400–700 (−20,7 KB en cada portada; `/fr` 235.600), tras ver que quitar clases del
+  tablero de órdenes daba unos 140 bytes, el ruido de una compilación.
 - 10 Medición: la primera, un mes después del push de 01–02.

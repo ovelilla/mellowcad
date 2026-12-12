@@ -82,6 +82,9 @@ const bidi = bidiFactory()
 /** A letter of a right-to-left script (Hebrew, Arabic and their blocks). */
 const RTL_LETTER = /[\p{Script=Arabic}\p{Script=Hebrew}]/u
 
+/** A letter Satori shapes, and so reverses itself. */
+const ARABIC_LETTER = /\p{Script=Arabic}/u
+
 /**
  * A line of right-to-left text cut into the pieces Satori must be handed, left
  * to right as they appear.
@@ -91,9 +94,11 @@ const RTL_LETTER = /[\p{Script=Arabic}\p{Script=Hebrew}]/u
  * logical order, left to right — every line of more than one word comes out
  * backwards (vercel/satori#745, vercel/next.js#92111, both still open). So the
  * Unicode Bidirectional Algorithm (bidi-js) orders the line here: each word
- * with a right-to-left letter goes in its logical order, which Satori reverses
- * itself, and anything else — latin words, digits, a stray full stop — as it
- * reads on screen, mirrored where the algorithm mirrors it. The line breaks
+ * with an Arabic letter goes in its logical order, which Satori reverses
+ * itself as it shapes it, and anything else — a Hebrew word, which needs no
+ * shaping and is drawn as given (docs/i18n/he.md), latin words, digits, a
+ * stray full stop — as it reads on screen, mirrored where the algorithm
+ * mirrors it. The line breaks
  * are the message's (one sentence per line), never Satori's, which would wrap
  * the unordered text. Retire this once Satori reorders on its own.
  */
@@ -119,7 +124,7 @@ export function visualPieces(line: string): string[] {
       const rtl = levels.levels[piece[0]] % 2 === 1
       const logical = [...piece].sort((a, b) => a - b)
       const text = logical.map((index) => line[index]).join("")
-      if (!rtl || RTL_LETTER.test(text)) return text
+      if (!rtl || ARABIC_LETTER.test(text)) return text
       return piece
         .map((index) => bidi.getMirroredCharacter(line[index]) ?? line[index])
         .join("")
@@ -128,8 +133,16 @@ export function visualPieces(line: string): string[] {
     .filter((text) => text !== "")
 }
 
-/** The card's Arabic text: its latin runs in Inter, as on the page. */
-const ARABIC_FAMILY = "Inter, Readex Pro"
+/**
+ * A right-to-left card's face, whole and static, latin included: Satori's
+ * shaper fails on Readex Pro's Arabic subset as soon as a word meets a
+ * character the subset lacks. Hebrew joins no letters, but takes its face the
+ * same way, so both cards stay one path (docs/i18n/he.md, "Script and font").
+ */
+export const RTL_CARD_FONTS = {
+  arabic: { file: "readex-pro-600.ttf", family: "Readex Pro" },
+  hebrew: { file: "noto-sans-hebrew-600.ttf", family: "Noto Sans Hebrew" },
+} as const
 
 /**
  * Inter and Geist Mono, each with its Cyrillic subset and the Polish, Czech, Hungarian and
@@ -242,6 +255,12 @@ export async function ogImage({
 }) {
   const rtl = DIRECTION[locale as AppLocale] === "rtl"
   const script = SCRIPT[locale as AppLocale]
+  const rtlFont =
+    script in RTL_CARD_FONTS
+      ? RTL_CARD_FONTS[script as keyof typeof RTL_CARD_FONTS]
+      : undefined
+  // The card's right-to-left text: its latin runs in Inter, as on the page.
+  const rtlFamily = rtlFont && `Inter, ${rtlFont.family}`
   const cjk =
     script in CJK_CARD_FONTS
       ? CJK_CARD_FONTS[script as keyof typeof CJK_CARD_FONTS]
@@ -272,7 +291,7 @@ export async function ogImage({
     mono,
     monoCyrillic,
     monoLetters,
-    arabic,
+    rtlFace,
     kanji,
     interVietnamese,
     monoVietnamese,
@@ -286,15 +305,13 @@ export async function ogImage({
     font("geist-mono-latin-400-normal.woff"),
     font("geist-mono-cyrillic-400-normal.woff"),
     font("geist-mono-letters-400-normal.woff"),
-    // A whole face, latin included: Satori's shaper fails on Readex Pro's
-    // Arabic subset as soon as a word meets a character the subset lacks.
-    rtl ? font("readex-pro-600.ttf") : undefined,
+    rtlFont ? font(rtlFont.file) : undefined,
     cjk ? font(cjk.file) : undefined,
     vietnamese ? font("inter-vietnamese-600-normal.woff") : undefined,
     vietnamese ? font("geist-mono-vietnamese-400-normal.woff") : undefined,
     thai ? font(THAI_CARD_FONT.file) : undefined,
   ])
-  const face = arabic && parse(arrayBufferOf(arabic))
+  const face = rtlFace && parse(arrayBufferOf(rtlFace))
   const sentences = cardSentences(title, locale).map(cardText)
 
   return new ImageResponse(
@@ -363,10 +380,11 @@ export async function ogImage({
           <span
             style={
               rtl
-                ? // No tracking and no capitals in a cursive script (§8.2).
+                ? // No tracking, which breaks Arabic's joins, and no capitals,
+                  // which neither Arabic nor Hebrew has (§8.2).
                   {
                     display: "flex",
-                    fontFamily: ARABIC_FAMILY,
+                    fontFamily: rtlFamily,
                     fontSize: 24,
                     color: "#94a3b8",
                   }
@@ -396,7 +414,7 @@ export async function ogImage({
               letterSpacing: "-0.035em",
               ...(rtl && {
                 alignItems: "flex-end",
-                fontFamily: ARABIC_FAMILY,
+                fontFamily: rtlFamily,
                 lineHeight: 1.3,
                 letterSpacing: 0,
               }),
@@ -563,11 +581,11 @@ export async function ogImage({
         // resolver for a face for `undefined`, which answers with the last
         // face loaded. Any face but the one the word is set in reads a glyph
         // of nothing and throws.
-        ...(arabic
+        ...(rtlFace && rtlFont
           ? [
               {
-                name: "Readex Pro",
-                data: arabic,
+                name: rtlFont.family,
+                data: rtlFace,
                 weight: 600 as const,
                 style: "normal" as const,
               },

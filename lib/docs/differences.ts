@@ -210,6 +210,17 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "hebrew",
+    sources: [
+      { file: "docs/i18n/he.md", quote: "there is no Hebrew AutoCAD" },
+      {
+        file: "docs/i18n/he.md",
+        quote:
+          "Israeli users switch to the English layout with Alt+Shift, in AutoCAD too",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

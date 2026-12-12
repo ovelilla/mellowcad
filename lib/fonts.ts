@@ -20,7 +20,7 @@ function families(font: FontFamily): string[] {
  * Geist Mono) draws the latin runs and the digits, the script's face whatever
  * Inter has no glyph for. Both faces come before either fallback — a
  * fallback is a local Arial, which has Arabic of its own and would take those
- * letters before Readex Pro (or Anuphan, Thai's) ever could. The script's fallback, sized to its
+ * letters before Readex Pro (or Anuphan, Thai's, or Noto Sans Hebrew) ever could. The script's fallback, sized to its
  * face, goes first, so the text that waits for it does not jump on arrival.
  */
 export function scriptFontStack(
@@ -140,45 +140,76 @@ export function systemFontStack(
 /** A face of a few letters for each of Inter and Geist Mono. */
 type LettersFaces = { readonly sans: FontFamily; readonly mono: FontFamily }
 
+type BaseFaces = {
+  readonly sans: FontFamily
+  readonly mono: FontFamily
+  /**
+   * Inter's and Geist Mono's latin faces, ours: the weight axis cut to the
+   * site's 400–700 (assets/fonts/README.md). First in every stack, so the
+   * latin files of Google's families, declared behind them for the other
+   * scripts they draw (Cyrillic), are never fetched.
+   */
+  readonly latin: LettersFaces
+}
+
+/** A page's font variables where its script needs no other face. */
+export function latinFontVariables(fonts: BaseFaces): CSSProperties {
+  return {
+    "--font-sans": lettersFontStack(fonts.sans, fonts.latin.sans),
+    "--font-mono": lettersFontStack(fonts.mono, fonts.latin.mono),
+  } as CSSProperties
+}
+
 /** The faces of the scripts Inter and Geist Mono lack, or draw too heavily. */
 type ScriptFaces = {
   readonly arabic: FontFamily
   readonly thai: FontFamily
+  readonly hebrew: FontFamily
   readonly "latin-ext": LettersFaces
   readonly vietnamese: LettersFaces
 }
 
 /**
- * The font variables a page in `locale` overrides on `<html>`, if its script
- * needs a face Inter lacks. Only that page names the face, so `/` and `/es`
- * never download it.
+ * The font variables of a page in `locale`, on `<html>`: the latin faces
+ * first, then the page's stack, with a face Inter lacks where its script
+ * needs one. Only that page names it, so `/` and `/es` never download it.
  */
 export function scriptFontVariables(
   locale: AppLocale,
-  fonts: { sans: FontFamily; mono: FontFamily } & Pick<
-    ScriptFaces,
-    ScriptNeedingFace
-  >
-): CSSProperties | undefined {
+  fonts: BaseFaces & Pick<ScriptFaces, ScriptNeedingFace>
+): CSSProperties {
+  const [sans, mono] = scriptStacks(locale, fonts)
+  return {
+    "--font-sans": [...families(fonts.latin.sans).slice(0, 1), sans].join(", "),
+    "--font-mono": [...families(fonts.latin.mono).slice(0, 1), mono].join(", "),
+  } as CSSProperties
+}
+
+function scriptStacks(
+  locale: AppLocale,
+  fonts: BaseFaces & Pick<ScriptFaces, ScriptNeedingFace>
+): [string, string] {
   const script = SCRIPT[locale]
-  if (isInterScript(script)) return undefined
+  if (isInterScript(script)) {
+    return [families(fonts.sans).join(", "), families(fonts.mono).join(", ")]
+  }
   if (isSystemFaceScript(script)) {
-    return {
-      "--font-sans": systemFontStack(fonts.sans, SYSTEM_FACES[script]),
-      "--font-mono": systemFontStack(fonts.mono, SYSTEM_FACES[script]),
-    } as CSSProperties
+    return [
+      systemFontStack(fonts.sans, SYSTEM_FACES[script]),
+      systemFontStack(fonts.mono, SYSTEM_FACES[script]),
+    ]
   }
   if (script === "latin-ext" || script === "vietnamese") {
     const letters = fonts[script]
-    return {
-      "--font-sans": lettersFontStack(fonts.sans, letters.sans),
-      "--font-mono": lettersFontStack(fonts.mono, letters.mono),
-    } as CSSProperties
+    return [
+      lettersFontStack(fonts.sans, letters.sans),
+      lettersFontStack(fonts.mono, letters.mono),
+    ]
   }
-  return {
-    "--font-sans": scriptFontStack(fonts.sans, fonts[script]),
-    "--font-mono": scriptFontStack(fonts.mono, fonts[script]),
-  } as CSSProperties
+  return [
+    scriptFontStack(fonts.sans, fonts[script]),
+    scriptFontStack(fonts.mono, fonts[script]),
+  ]
 }
 
 function isSystemFaceScript(
