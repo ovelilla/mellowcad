@@ -1313,4 +1313,18 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   órdenes (una clase por orden, ahora una utilidad o una regla de la lista) lo dejan a 726; `/th`
   274.378, 7.222 bajo sus 275 KiB. Sus URL entran al final de la cola de §7 cuando el dueño
   publique; sin revisión nativa todavía (`docs/i18n/th.md`).
+- L8, hebreo: el dueño pidió el 12/12/2026 el siguiente idioma por demanda, midiendo al menos el
+  rumano, el griego, el hebreo, el hindi, el malayo y el sueco y cualquiera con señales en Search
+  Console (fuera, el persa, que espera su decisión sobre Irán, y el ucraniano y el neerlandés,
+  medidos el 9/12). Medido el 12/12 con el método de la auditoría (`docs/plans/he-language.md`; los
+  datos en `~/seo-data/raw-2026-12-12/`), doce idiomas y 309 semillas: el hebreo, 177 sugerencias
+  en hebreo (6,1 por semilla; el tailandés, 5,3) para todas las intenciones, y una sexta parte de
+  las búsquedas de AutoCAD de Israel se teclea en hebreo («אוטוקאד», 11 frente a 64 de «autocad»),
+  donde los modificadores propios de Grecia, Rumanía, Suecia y Malasia no pasan de 0,2; y es el
+  único con una consulta en su idioma en Search Console, «רשימת פקודות אוטוקאד» (27 impresiones,
+  posición 74). El griego, segundo (140); el rumano, el que más sugerencias de órdenes tiene (14),
+  sin nada en Trends; el sueco, el malayo y el búlgaro, dibujo genérico; el hindi, el bengalí, el
+  urdu y el filipino buscan en inglés o en letra latina. `global`, como el árabe y el tailandés:
+  sin AutoCAD ni ayuda en hebreo; de derecha a izquierda, como el árabe; una cara propia, Noto Sans
+  Hebrew (12,3 KB), y `/he` quedaría hacia 268 KB, dentro de sus 275 KiB.
 - 10 Medición: la primera, un mes después del push de 01–02.
