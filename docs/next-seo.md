@@ -1339,4 +1339,17 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   otros por «hasta donde los encuentran»; Revolve «הסבה», «conversión», por «סיבוב»), el navegador y
   la medida: `/fr` 235.543 (20.457 bajo sus 250 KiB), `/he` 247.233. Sus URL entran al final de la
   cola de §7 cuando el dueño publique; sin revisión nativa todavía (`docs/i18n/he.md`).
+- L8, griego: el dueño pidió el 12/12/2026 el siguiente idioma por demanda, el griego, segundo en
+  la medida de ese día (no se miden otra vez los doce). Las semillas de sus títulos, como las del
+  hebreo: 73 más para Grecia y Chipre (`seeds-el-2.json`, `autocomplete-el-2.jsonl`,
+  `in-language-el-2.json` en `~/seo-data/raw-2026-12-12/lang-demand/`); con las 29 de la primera
+  tanda, 351 sugerencias en griego en Grecia, 27 de órdenes («εντολή offset autocad», «βασικές
+  εντολές autocad»), 44 de DXF («πώς ανοίγω αρχείο dxf»), 17 de ejercicios («ασκήσεις autocad
+  2d»), las coordenadas («πολικές συντεταγμένες autocad») y la planta («σχεδίαση κάτοψης online»);
+  ninguna consulta griega en Search Console (Grecia 346 impresiones, Chipre 59). `global`, como el
+  árabe y el hebreo: ni `el-GR` entre las 14 culturas de AutoCAD 2027 ni carpeta `GRE` en su ayuda
+  (404 en 2025, 2026 y 2027). Inter tiene griego y Geist Mono no: la cara, el subconjunto griego de
+  Inter recortado a 400–700 como las latinas (12.468 bytes, donde el de Google pesa 18.908), delante
+  de Inter y Geist Mono solo en las páginas griegas; `/el` quedaría hacia 250 KB, dentro de sus 275
+  KiB (`docs/plans/el-language.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.
