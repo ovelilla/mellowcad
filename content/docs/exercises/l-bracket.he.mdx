@@ -6,7 +6,7 @@ type: "practice"
 generated: "lib/docs/generate.test.ts"
 ---
 
-שרטטו את התושבת הזאת, במילימטרים: באורך 100, בסיס בגובה 20 וזרוע אנכית ברוחב 30 ובגובה 80, הפינה הפנימית מעוגלת ברדיוס 10, חור בקוטר 8 בבסיס וחור בקוטר 10 בזרוע, כל אחד במרכז הרגל שלו. קו המתאר הוא רצף אחד של [`LINE`](/docs/commands/line), וכל נקודה מוקלדת כמרחק שלה מהנקודה הקודמת, וכל המידות שלו מתחילות בפינה השמאלית התחתונה.
+שרטטו את התושבת הזאת, במילימטרים: באורך 100, בסיס בגובה 20 וזרוע אנכית ברוחב 30 ובגובה 80, הפינה הפנימית מעוגלת ברדיוס 10, חור בקוטר 8 בבסיס וחור בקוטר 10 בזרוע, כל אחד במרכז הרגל שלו. קו המתאר הוא רצף אחד של [`LINE`](/docs/commands/line), שבו כל נקודה מוקלדת כמרחק שלה מהנקודה הקודמת, וכל המידות מתחילות בפינה השמאלית התחתונה.
 
 - **תרגיל:** מתחילים · מכונות · 2D
 - **פקודות:** [`LINE`](/docs/commands/line), [`FILLET`](/docs/commands/fillet), [`CIRCLE`](/docs/commands/circle), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMBASELINE`](/docs/commands/dimbaseline), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
@@ -28,7 +28,7 @@ generated: "lib/docs/generate.test.ts"
 
 ### 2. עיגול הפינה הפנימית [#fillet]
 
-[`FILLET`](/docs/commands/fillet): בחרו באפשרות `Radius`, הקלידו `10`, ואחר כך בחרו את שני הקווים שנפגשים בפינה הפנימית, ראש הבסיס וצד הזרוע.
+[`FILLET`](/docs/commands/fillet): בחרו באפשרות `Radius`, הקלידו `10`, ואחר כך בחרו את שני הקווים שנפגשים בפינה הפנימית, הצד העליון של הבסיס והצד של הזרוע.
 
 <Session name="exercises/l-bracket/fillet" caption="2. עיגול הפינה הפנימית" />
 
@@ -40,7 +40,7 @@ generated: "lib/docs/generate.test.ts"
 
 ### 4. מתן מידות [#dimensions]
 
-בשכבה "מידות", [`DIMLINEAR`](/docs/commands/dimlinear) מהנקודה `0,0` אל החור שבבסיס, `80,10`, מתחת לתושבת: 80. הפקודה [`DIMBASELINE`](/docs/commands/dimbaseline) ממשיכה מאותו קו עזר למידה ראשון: הקלידו את הקצה הימני, `#100,0`, כאשר `#` מודד מהראשית, ואחר כך ⁨Enter⁩ פעמיים כדי לסיים. כך גם במעלה הצד השמאלי, אל החור העליון ואחר כך אל הראש, `#0,80`. [`DIMRADIUS`](/docs/commands/dimradius) על עיגול הפינה ו-[`DIMDIAMETER`](/docs/commands/dimdiameter) על כל חור משלימות את השרטוט.
+בשכבה "מידות", [`DIMLINEAR`](/docs/commands/dimlinear) מהנקודה `0,0` אל החור שבבסיס, `80,10`, מתחת לתושבת: 80. הפקודה [`DIMBASELINE`](/docs/commands/dimbaseline) ממשיכה מאותו קו עזר למידה ראשון: הקלידו את הקצה הימני, `#100,0`, כאשר `#` מודד מהראשית, ואחר כך ⁨Enter⁩ פעמיים כדי לסיים. כך גם במעלה הצד השמאלי, אל החור העליון ואחר כך אל הקצה העליון, `#0,80`. [`DIMRADIUS`](/docs/commands/dimradius) על עיגול הפינה ו-[`DIMDIAMETER`](/docs/commands/dimdiameter) על כל חור משלימות את השרטוט.
 
 <Session name="exercises/l-bracket/dimensions" caption="4. מתן מידות" />
 

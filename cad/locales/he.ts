@@ -777,7 +777,7 @@ export const he: EngineLocale = {
         "textRotation": "סיבוב טקסט",
         "dimScaleOverall": "קנה מידה כללי של המידה",
         "decimalSeparator": "מפריד עשרוני",
-        "suppressTrailingZeros": "השמטת אפסים נגררים",
+        "suppressTrailingZeros": "השמטת אפסים בסוף",
         "precision": "דיוק",
         "perimeter": "היקף",
         "arrow": "חץ",
@@ -840,7 +840,7 @@ export const he: EngineLocale = {
         "splineWithNoArrow": "עקום חלק ללא חץ",
         "lineWithArrow": "קו עם חץ",
         "splineWithArrow": "עקום חלק עם חץ",
-        "closedFilled": "סגור ממולא",
+        "closedFilled": "סגור ומלא",
         "centered": "ממורכז",
         "above": "מעל"
       },

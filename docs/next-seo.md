@@ -1334,5 +1334,9 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   Satori solo invierte el árabe. El recorte de `/fr`, que ya pasaba 400 bytes de sus 250 KiB desde
   next 16.5.1 (11/12): las caras latinas de Inter y Geist Mono, nuestras, con el eje de peso
   recortado a 400–700 (−20,7 KB en cada portada; `/fr` 235.600), tras ver que quitar clases del
-  tablero de órdenes daba unos 140 bytes, el ruido de una compilación.
+  tablero de órdenes daba unos 140 bytes, el ruido de una compilación. `live` el 12/12 (fase 6):
+  una segunda lectura por un modelo, con sus correcciones (TRIM y EXTEND «hasta los extremos» de
+  otros por «hasta donde los encuentran»; Revolve «הסבה», «conversión», por «סיבוב»), el navegador y
+  la medida: `/fr` 235.543 (20.457 bajo sus 250 KiB), `/he` 247.233. Sus URL entran al final de la
+  cola de §7 cuando el dueño publique; sin revisión nativa todavía (`docs/i18n/he.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.

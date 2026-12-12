@@ -27,6 +27,7 @@ how it is written, and how far it has been reviewed. A `live` language without o
 | `id.md`    | Indonesian           | `global`         | `live` |
 | `tr.md`    | Turkish              | `global`         | `live` |
 | `th.md`    | Thai                 | `global`         | `live` |
+| `he.md`    | Hebrew               | `global`         | `live` |
 
 **Next** (`docs/next-seo.md`, L8 and its §8): the language proposed there, through skill
 `add-language`; a language Autodesk does not ship (Persian…) when the analytics ask for it.

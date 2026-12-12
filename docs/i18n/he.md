@@ -1,7 +1,7 @@
 # Hebrew (`he`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 12/12/2026.
-> **Review:** none yet; nobody who reads Hebrew has read it.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 12/12/2026.
+> **Review:** a model's second reading (12/12/2026); none by a native speaker yet.
 
 `/he/draw` is English AutoCAD with its interface in Hebrew, right to left: palettes, menus,
 tooltips, the status bar and the language menu speak Hebrew; the command line, the dynamic input,
@@ -79,7 +79,7 @@ sources above, 12/12/2026.
 |  | Explode, Join, Break, Erase; Match Properties | פירוק, חיבור, שבירה, מחיקה (C); העתקת מאפיינים (C) |
 |  | Array (Rectangular, Polar, Path) | מערך (C): מלבני (C), קוטבי (C), לאורך מסלול (C) |
 | 3D | Box, Cylinder, Cone, Sphere, Torus, Wedge, Pyramid | תיבה, גליל, חרוט, כדור (M); טורוס (M) †; טריז, פירמידה (M) |
-|  | Extrude, Revolve, Sweep, Loft, Presspull | kept in latin, as the courses keep the 3D commands † |
+|  | Extrude, Revolve, Sweep, Loft, Presspull | kept in latin, as the courses keep the 3D commands †; glossed in prose «שליפה» (L †: the word for an extrusion in Israeli CAD talk, no AutoCAD course seen using it), «סיבוב» (M, the Academy's «גוף סיבוב»; never «הסבה», a conversion), «דחיפה ומשיכה» (L) |
 |  | Union, Subtract, Intersect; Section; Slice; a solid | איחוד, חיסור (M), never «חיבור» (Join's); חיתוך משותף (M); חתך (M); חיתוך גוף (L) †; גוף מוצק (C) |
 |  | Visual style: Wireframe, Hidden, Realistic, Conceptual, Shaded | סגנון תצוגה (L): מסגרת קווים (L) †; קווים נסתרים (M); מציאותי (L); קונספטואלי (C); מוצלל (M) |
 | Properties | Color, Layer, Linetype, Lineweight, ByLayer, ByBlock | צבע, שכבה (never «לייר»), סוג קו, עובי קו (C); ByLayer and ByBlock kept, as AutoCAD shows them † |
@@ -188,3 +188,30 @@ under. Each live language adds some 100 more.
   `/pl` 251,485, `/cs` 251,402, `/hu` 251,680, `/ja` 235,382, `/ko` 235,164, `/zh-cn` 234,600,
   `/zh-tw` 234,737, `/vi` 253,176, `/id` 234,266, `/tr` 250,770, `/th` 254,646; `/he` 247,323,
   with Noto Sans Hebrew's 12.3 KB.
+- **Hebrew live** (its link in every landing's three lists, hreflang, the sitemap): `/fr` 235,543,
+  20,457 under its 250 KiB; `/he` 247,233, 34,367 under the 275 KiB of a page with a script's font;
+  `/ar` 258,302, `/ru` 268,426, `/th` 254,643. «עברית» in another page's language links fetches no
+  face: `/he` and `/he/draw` fetch Noto Sans Hebrew, and no other page does.
+- **The browser** (Chrome): the landing at 360 px, nothing wider than the screen (the hero's
+  command lines clip inside their own box, as Arabic's and French's); the editor at 1280×720,
+  mirrored, every ribbon tab with nothing cut, the canvas, command line and ViewCube's box left to
+  right; a command's page with its title, breadcrumbs and contents right to left; the share card
+  with every word reading right to left.
+
+## Review
+
+Nobody who reads Hebrew has reviewed it; a model read it a second time on 12/12/2026, an agent that
+had not seen the plan, over the site's catalog, the ribbon, status bar, palettes and dialogs, the
+engine's names, four "Use" pages, fifteen command notes and three exercises. It fixed what changed
+the meaning — TRIM and EXTEND's objects extended «to the ends» of others for «to where they meet
+them», «some of the objects are locked» for «one or more», an aligned dimension «parallel to the
+points» for «parallel to the line between them», a solid «without an undo history» for «without a
+construction history», HATCH's objects on a layer that is off «not seen» for «not counted», «Can I
+open a DWG?» asked of the future, a TRIM in the flange exercise worded as «cutting» — and some
+eighty literal turns; then «הסבה» for Revolve, which reads «conversion», became «סיבוב», and every
+«תלת ממד» the searches' «תלת מימד». A native reviewer should look first at: the † terms, above all
+«העתקה מקבילה» (Offset), «שיפוע פינה» (Chamfer), «שליפה» (Extrude, in prose), «הטיה» (Taper, which
+Sweep's Bank shares) and «תכונה» (a block's attribute, which courses may call «אטריביוט»);
+«הפעלה» for a session, which may read as a command's run; the exercises' trade words («חריץ שגם»,
+«קדח», «מעגל חלוקה», «שלח», «מהלך מדרגות»); and the hyphen joining a prefix to a latin run
+(«ב-⁨AutoCAD⁩»), where Israeli typing also writes the maqaf.
