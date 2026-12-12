@@ -15,6 +15,7 @@ const interLatin = { style: { fontFamily: "'Inter Latin'" } }
 const monoLatin = { style: { fontFamily: "'Geist Mono Latin'" } }
 const interVietnamese = { style: { fontFamily: "'Inter Vietnamese'" } }
 const monoVietnamese = { style: { fontFamily: "'Geist Mono Vietnamese'" } }
+const interGreek = { style: { fontFamily: "'Inter Greek'" } }
 
 describe("scriptFontStack", () => {
   it("puts the script's face behind the page's, before both fallbacks", () => {
@@ -34,6 +35,7 @@ describe("scriptFontVariables", () => {
     hebrew: notoHebrew,
     "latin-ext": { sans: interLetters, mono: monoLetters },
     vietnamese: { sans: interVietnamese, mono: monoVietnamese },
+    greek: interGreek,
   }
 
   it("puts the letters' faces before Inter and Geist Mono on a Polish, Czech or Hungarian page", () => {
@@ -57,6 +59,14 @@ describe("scriptFontVariables", () => {
         "'Inter Latin', 'Inter Vietnamese', 'Inter', 'Inter Fallback'",
       "--font-mono":
         "'Geist Mono Latin', 'Geist Mono Vietnamese', 'Geist Mono', 'Geist Mono Fallback'",
+    })
+  })
+
+  it("puts Inter's Greek before Inter and Geist Mono on a Greek page, as Geist Mono has none", () => {
+    expect(scriptFontVariables("el", fonts)).toEqual({
+      "--font-sans": "'Inter Latin', 'Inter Greek', 'Inter', 'Inter Fallback'",
+      "--font-mono":
+        "'Geist Mono Latin', 'Inter Greek', 'Geist Mono', 'Geist Mono Fallback'",
     })
   })
 

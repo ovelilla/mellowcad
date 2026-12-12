@@ -26,6 +26,7 @@ export default defineConfig({
     "locales/tr": "src/locales/tr.ts",
     "locales/th": "src/locales/th.ts",
     "locales/he": "src/locales/he.ts",
+    "locales/el": "src/locales/el.ts",
   },
   format: "esm",
   platform: "neutral",

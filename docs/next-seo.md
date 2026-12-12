@@ -1352,4 +1352,9 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   Inter recortado a 400–700 como las latinas (12.468 bytes, donde el de Google pesa 18.908), delante
   de Inter y Geist Mono solo en las páginas griegas; `/el` quedaría hacia 250 KB, dentro de sus 275
   KiB (`docs/plans/el-language.md`).
+  Borrador en `/el` el 12/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
+  los 12 ejercicios, por once agentes con un brief y un glosario de los cursos griegos (los apuntes
+  de ΑΠΘ, ΕΜΠ, ΠΑΔΑ y la Universidad de Tesalia, un manual de AutoCAD de un TEI, los libros de
+  dibujo de la ΕΠΑΛ, el estilo de Microsoft) y cuatro pasadas de coherencia contra los catálogos;
+  la cara griega y la de la tarjeta, cuyo antetítulo pasa a mayúsculas sin tilde.
 - 10 Medición: la primera, un mes después del push de 01–02.

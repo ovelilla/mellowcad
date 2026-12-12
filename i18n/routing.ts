@@ -36,6 +36,7 @@ export const routing = defineRouting({
     "tr",
     "th",
     "he",
+    "el",
   ],
   defaultLocale: "en",
   localePrefix: { mode: "as-needed", prefixes: PREFIXES },
@@ -104,6 +105,7 @@ export const DIRECTION: Readonly<Record<AppLocale, "ltr" | "rtl">> = {
   tr: "ltr",
   th: "ltr",
   he: "rtl",
+  el: "ltr",
 }
 
 /**
@@ -132,6 +134,7 @@ export const LOCALE_STATUS: Readonly<Record<AppLocale, "live" | "draft">> = {
   tr: "live",
   th: "live",
   he: "live",
+  el: "draft",
 }
 
 export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
@@ -143,9 +146,9 @@ export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
  * AutoCAD's, copied whole into the engine's catalog — a user of that AutoCAD
  * types its names, so a language that has one never goes live without it.
  * `global`: the global commands, for English, for a language Autodesk does
- * not ship (Arabic, Vietnamese, Indonesian, Turkish, Thai and Hebrew:
- * docs/i18n/ar.md, docs/i18n/vi.md, docs/i18n/id.md, docs/i18n/tr.md,
- * docs/i18n/th.md, docs/i18n/he.md), and
+ * not ship (Arabic, Vietnamese, Indonesian, Turkish, Thai, Hebrew and
+ * Greek: docs/i18n/ar.md, docs/i18n/vi.md, docs/i18n/id.md, docs/i18n/tr.md,
+ * docs/i18n/th.md, docs/i18n/he.md, docs/i18n/el.md), and
  * for one whose AutoCAD keeps the
  * global names, aliases and keyword letters and words only its prompts
  * (Japanese, Korean and Chinese, until their prompts are copied:
@@ -176,6 +179,7 @@ export const COMMAND_LANGUAGE: Readonly<
   tr: "global",
   th: "global",
   he: "global",
+  el: "global",
 }
 
 /**
@@ -191,7 +195,11 @@ export const COMMAND_LANGUAGE: Readonly<
  * `latin-ext` holds ă đ ĩ ũ too and is checked first (docs/i18n/vi.md,
  * "Script and font"). `thai` and `hebrew` take a web face of their own, as
  * `arabic` does: one small file, where CJK's would be dozens (docs/i18n/th.md,
- * docs/i18n/he.md, "Script and font"). `japanese`, `korean`,
+ * docs/i18n/he.md, "Script and font"). `greek` is Inter's, but not Geist
+ * Mono's: Inter's Greek cut to the site's weights, ours, goes before both on
+ * its pages, so a Greek letter in a monospace run is Inter's too and Google's
+ * whole-axis file is never fetched (docs/i18n/el.md, "Script and font").
+ * `japanese`, `korean`,
  * `simplified-chinese` and `traditional-chinese` take the system's faces,
  * never a web font
  * (docs/i18n/ja.md, "Script and font").
@@ -210,6 +218,7 @@ export const SCRIPT: Readonly<
     | "vietnamese"
     | "thai"
     | "hebrew"
+    | "greek"
   >
 > = {
   en: "latin",
@@ -232,6 +241,7 @@ export const SCRIPT: Readonly<
   tr: "latin-ext",
   th: "thai",
   he: "hebrew",
+  el: "greek",
 }
 
 /**
@@ -283,6 +293,7 @@ export const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
   tr: "Türkçe",
   th: "ไทย",
   he: "עברית",
+  el: "Ελληνικά",
 }
 
 /** Open Graph wants language and territory. */
@@ -307,4 +318,5 @@ export const OG_LOCALE: Readonly<Record<AppLocale, string>> = {
   tr: "tr_TR",
   th: "th_TH",
   he: "he_IL",
+  el: "el_GR",
 }

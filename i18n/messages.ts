@@ -35,6 +35,7 @@ const catalogs: Record<AppLocale, () => Promise<{ default: object }>> = {
   tr: () => import("@/messages/tr.json"),
   th: () => import("@/messages/th.json"),
   he: () => import("@/messages/he.json"),
+  el: () => import("@/messages/el.json"),
 }
 
 export function mergeMessages(base: Tree, override: Tree): Tree {

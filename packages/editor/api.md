@@ -456,6 +456,13 @@ export { he }
 export declare const he: EditorLocale;
 ```
 
+## ./locales/el
+
+```ts
+export { el }
+export declare const el: EditorLocale;
+```
+
 ## ./styles.css
 
 Scoped to `[data-mellowcad-editor]`: its rules match the editor's root and what is inside it, or an element by one of its classes.

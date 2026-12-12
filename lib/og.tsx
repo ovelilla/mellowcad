@@ -269,19 +269,32 @@ export async function ogImage({
   // of the same Inter 600 and Geist Mono 400 (assets/fonts/README.md), loaded
   // for that card alone.
   const vietnamese = script === "vietnamese"
+  // A Greek card's letters: Fontsource's Greek subset of the same Inter 600
+  // (assets/fonts/README.md). Geist Mono has none, so its runs take it too.
+  const greek = script === "greek"
   const thai = script === "thai"
   const behind = cjk?.family ?? (thai ? THAI_CARD_FONT.family : undefined)
   const sans = behind
     ? `${SANS_FAMILY}, ${behind}`
     : vietnamese
       ? `${SANS_FAMILY}, Inter Vietnamese`
-      : SANS_FAMILY
+      : greek
+        ? `${SANS_FAMILY}, Inter Greek`
+        : SANS_FAMILY
   const monoFamily = behind
     ? `${MONO_FAMILY}, ${behind}`
     : vietnamese
       ? `${MONO_FAMILY}, Geist Mono Vietnamese`
-      : MONO_FAMILY
+      : greek
+        ? `${MONO_FAMILY}, Inter Greek`
+        : MONO_FAMILY
   const cardText = thai ? thaiCardText : (text: string) => text
+  // WHY in capitals here: Satori's `uppercase` knows no language and keeps the
+  // tonos («ΔΩΡΕΆΝ»), which Greek capitals drop; ICU's Greek casing drops it
+  // (docs/i18n/el.md, "Register").
+  const eyebrowText = greek
+    ? eyebrow.toLocaleUpperCase("el")
+    : cardText(eyebrow)
   const [
     { src, texts },
     model,
@@ -296,6 +309,7 @@ export async function ogImage({
     interVietnamese,
     monoVietnamese,
     thaiFace,
+    interGreek,
   ] = await Promise.all([
     flange(),
     solid(),
@@ -310,6 +324,7 @@ export async function ogImage({
     vietnamese ? font("inter-vietnamese-600-normal.woff") : undefined,
     vietnamese ? font("geist-mono-vietnamese-400-normal.woff") : undefined,
     thai ? font(THAI_CARD_FONT.file) : undefined,
+    greek ? font("inter-greek-600-normal.woff") : undefined,
   ])
   const face = rtlFace && parse(arrayBufferOf(rtlFace))
   const sentences = cardSentences(title, locale).map(cardText)
@@ -401,7 +416,7 @@ export async function ogImage({
             }
           >
             <CardLine
-              text={cardText(eyebrow)}
+              text={eyebrowText}
               width={face ? shapedWidth(face, 24) : undefined}
             />
           </span>
@@ -572,6 +587,16 @@ export async function ogImage({
                 name: "Geist Mono Vietnamese",
                 data: monoVietnamese,
                 weight: 400 as const,
+                style: "normal" as const,
+              },
+            ]
+          : []),
+        ...(interGreek
+          ? [
+              {
+                name: "Inter Greek",
+                data: interGreek,
+                weight: 600 as const,
                 style: "normal" as const,
               },
             ]

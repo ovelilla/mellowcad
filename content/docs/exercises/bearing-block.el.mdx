@@ -1,0 +1,66 @@
+---
+title: "Άσκηση AutoCAD 3D: έδρανο στήριξης"
+metaTitle: "Άσκηση AutoCAD 3D για προχωρημένους: έδρανο"
+description: "Μοντελοποιήστε ένα έδρανο στήριξης στο AutoCAD 3D: εξώθηση, ένωση και αφαίρεση μιας οπής και δύο οπών κοχλιών ως κυλίνδρων, βήμα βήμα. Στερεά 3D δωρεάν online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Μοντελοποιήστε αυτό το έδρανο στήριξης, σε χιλιοστά: βάση 100 επί 60 με γωνίες ακτίνας 10, πάχους 12, μια κυλινδρική προεξοχή διαμέτρου 40 και ύψους 40 στη μέση, μια κεντρική οπή 20 που διαπερνά την προεξοχή και δύο οπές κοχλιών 10 που διαπερνούν τη βάση, σε απόσταση 76 μεταξύ τους. Η βάση και η προεξοχή γίνονται με εξώθηση των περιγραμμάτων τους και ενώνονται σε ένα στερεό, ενώ η κεντρική οπή και οι οπές είναι κύλινδροι που αφαιρούνται από αυτό.
+
+- **Άσκηση:** Προχωρημένο · Μηχανολογικό · Στερεό 3D
+- **Εντολές:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **Στον επεξεργαστή:** [Ανοίξτε την με το σχέδιό της](/el/draw?drawing=bearing-block), με διαστάσεις, δίπλα στον χώρο όπου σχεδιάζετε το δικό σας
+
+## Το σχέδιο [#drawing]
+
+<Session name="exercises/bearing-block" caption="Το έδρανο σε κάτοψη, 100 επί 60, με τις διαστάσεις της προεξοχής, της κεντρικής οπής και των οπών." />
+
+<Session name="exercises/bearing-block/model" caption="Το έδρανο ως στερεό, από τα νοτιοανατολικά, στο οπτικό στυλ «Εννοιολογικό»." />
+
+## Βήμα βήμα [#steps]
+
+Η μηχανή σχεδιάζει κάθε βήμα και γράφει το ιστορικό του όπως θα το πληκτρολογούσατε: τις προτροπές με τη σειρά του AutoCAD 2027, με τα ίδια γράμματα επιλογών. Μετά το πρώτο σημείο μιας εντολής, ένα πληκτρολογημένο σημείο μετριέται από το τελευταίο, όπως το μετρά η δυναμική εισαγωγή, και το ιστορικό το γράφει με @. Το \# μετρά από την αρχή των αξόνων.
+
+### 1. Σχεδιάστε την κάτοψη [#plan]
+
+Στη στρώση «Ορατές ακμές», η [`RECTANG`](/docs/commands/rectang) με `Fillet` `10`, από το `0,0` ως το `100,60`, και ένας κύκλος στο κέντρο του, `50,30`, με `Diameter` `40`.
+
+<Session name="exercises/bearing-block/plan" caption="1. Σχεδιάστε την κάτοψη" />
+
+### 2. Κάντε εξώθηση της βάσης και της προεξοχής [#extrude]
+
+Με την [`EXTRUDE`](/docs/commands/extrude) (εξώθηση), το περίγραμμα σε ύψος `12` και μετά ο κύκλος σε ύψος `40`: δύο στερεά.
+
+<Session name="exercises/bearing-block/extrude" caption="2. Κάντε εξώθηση της βάσης και της προεξοχής" />
+
+### 3. Ενώστε τα [#union]
+
+Η [`UNION`](/docs/commands/union): επιλέξτε και τα δύο και πατήστε Enter. Γίνονται ένα στερεό.
+
+<Session name="exercises/bearing-block/union" caption="3. Ενώστε τα" />
+
+### 4. Σχεδιάστε τους κυλίνδρους [#holes]
+
+Η κεντρική οπή και μια οπή κοχλία ως κύλινδροι, με την [`CYLINDER`](/docs/commands/cylinder): η κεντρική οπή στο `50,30`, `Diameter` `20` και ύψος `40`, και μια οπή κοχλία στο `12,30`, διάμετρος `10` και ύψος `12`. Μετά αντιγράψτε την οπή με την [`COPY`](/docs/commands/copy) από το `12,30` στο `76,0` πιο πέρα.
+
+<Session name="exercises/bearing-block/holes" caption="4. Σχεδιάστε τους κυλίνδρους" />
+
+### 5. Αφαιρέστε τους [#subtract]
+
+Η [`SUBTRACT`](/docs/commands/subtract): επιλέξτε το έδρανο και πατήστε Enter, και μετά τους τρεις κυλίνδρους και Enter. Η κεντρική οπή και οι οπές διαπερνούν το στερεό.
+
+<Session name="exercises/bearing-block/subtract" caption="5. Αφαιρέστε τους" />
+
+### 6. Περιστρέψτε την προβολή [#view]
+
+Η `-VIEW` με `SEIso`, η [`VSCURRENT`](/docs/commands/vscurrent) με `Conceptual`, και μετά η [`ZOOM`](/docs/commands/zoom) `Extents` και 0.8x για να το πλαισιώσετε.
+
+<Session name="exercises/bearing-block/view" caption="6. Περιστρέψτε την προβολή" />
+
+## Περισσότερες ασκήσεις [#more]
+
+- [Άσκηση AutoCAD: παρέμβυσμα](/docs/exercises/gasket): Αρχάριο · Μηχανολογικό · 2D
+- [Άσκηση AutoCAD: γωνιακό στήριγμα](/docs/exercises/l-bracket): Αρχάριο · Μηχανολογικό · 2D
+- [Άσκηση AutoCAD: σκάλα σε κάτοψη](/docs/exercises/stairs): Αρχάριο · Αρχιτεκτονικό · 2D
+- [Ασκήσεις AutoCAD](/docs/exercises)

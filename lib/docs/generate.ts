@@ -339,6 +339,7 @@ const LABEL_END: Record<AppLocale, string> = {
   tr: ":",
   th: ":",
   he: ":",
+  el: ":",
 }
 
 /** A list item's bold label, ended as its language ends one. */
@@ -387,6 +388,8 @@ const QUOTES: Record<AppLocale, readonly [string, string]> = {
   // Israeli typing do: a curly pair reads backwards in a right-to-left line
   // (docs/i18n/he.md, "Register").
   he: ['"', '"'],
+  // Greek quotes with guillemets, unspaced: «…» (docs/i18n/el.md).
+  el: ["\u00ab", "\u00bb"],
 }
 
 /**

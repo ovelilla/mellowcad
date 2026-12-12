@@ -36,7 +36,7 @@ export function scriptFontStack(
  * The page's font with a face of a few letters before it: that face's
  * `unicode-range` holds only them, so a Polish, Czech, Hungarian, Turkish
  * or Vietnamese letter finds it first and Inter's whole Latin Extended file
- * (85 KB) is never fetched, while every
+ * (85 KB) is never fetched, nor Google's Greek file for a Greek letter, while every
  * other character falls through to Inter. No fallback of its own: Inter's
  * follows.
  */
@@ -167,6 +167,12 @@ type ScriptFaces = {
   readonly hebrew: FontFamily
   readonly "latin-ext": LettersFaces
   readonly vietnamese: LettersFaces
+  /**
+   * Inter's Greek, ours, cut to 400–700: before Geist Mono too, which has no
+   * Greek, so a Greek letter in a monospace run is Inter's rather than a
+   * local Arial's (docs/i18n/el.md, "Script and font").
+   */
+  readonly greek: FontFamily
 }
 
 /**
@@ -197,6 +203,12 @@ function scriptStacks(
     return [
       systemFontStack(fonts.sans, SYSTEM_FACES[script]),
       systemFontStack(fonts.mono, SYSTEM_FACES[script]),
+    ]
+  }
+  if (script === "greek") {
+    return [
+      lettersFontStack(fonts.sans, fonts.greek),
+      lettersFontStack(fonts.mono, fonts.greek),
     ]
   }
   if (script === "latin-ext" || script === "vietnamese") {

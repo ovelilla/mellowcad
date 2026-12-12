@@ -57,6 +57,16 @@ their `unicode-range`. WHY a face of their own: Inter's Latin Extended face also
 Polish's letters face, each language's page would fetch the other's (docs/i18n/vi.md, "Script and
 font").
 
+**Greek's letters** (`inter-greek-wght.woff2`) are the face both root layouts declare by
+`next/font/local` before Inter and Geist Mono on a Greek page (`lib/fonts.ts`; Geist Mono has no
+Greek): Google Fonts' greek subset of Inter as its CSS names it on 12/12/2026
+(`fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2`, 18,908 bytes,
+SHA-256 `3200c2fa36ae1ea9bf3090889e9c3fb97cab4422df551400eb46c2dca3c93ae3`) with its weight axis
+cut to 400–700 as the latin faces are, every glyph and feature kept (`subset-font` 2.9.0): 12,468
+bytes, with Google's `unicode-range` (U+0370–03FF but its unassigned points). `inter-greek-600-normal.woff`
+is the card's: Fontsource's static Greek subset of the same Inter (`@fontsource/inter@5.2.8`,
+10,032 bytes), loaded for a Greek card only (docs/i18n/el.md, "Script and font").
+
 **The Japanese cards' kana and kanji** (`noto-sans-jp-card-600.woff`): Satori draws no system face,
 and the pages take the system's Japanese one (docs/i18n/ja.md), so the card alone has a Japanese
 face: Noto Sans JP (Google Fonts' `ofl/notosansjp/NotoSansJP[wght].ttf`, SIL OFL 1.1,

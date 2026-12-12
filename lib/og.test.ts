@@ -3,6 +3,7 @@ import { join } from "node:path"
 import { parse } from "opentype.js"
 import { describe, expect, it } from "vitest"
 
+import el from "@/messages/el.json"
 import ja from "@/messages/ja.json"
 import ko from "@/messages/ko.json"
 import th from "@/messages/th.json"
@@ -140,6 +141,24 @@ describe("thaiCardText", () => {
       expect(word.segment.codePointAt(0)).not.toBe(0x1ab0)
       expect([...word.segment][0]).not.toMatch(/[\u1ab0-\u1acf]/u)
     }
+  })
+})
+
+describe("the Greek card's face", () => {
+  it("has every Greek letter its cards set, in capitals too", async () => {
+    const data = await readFile(
+      join("assets/fonts", "inter-greek-600-normal.woff")
+    )
+    const face = parse(
+      data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)
+    )
+    const card = [el.Og.tagline, el.Og.drawTitle, el.Hero.tagline].join("")
+    const missing = [...new Set(card + card.toLocaleUpperCase("el"))].filter(
+      (character) =>
+        /\p{Script=Greek}/u.test(character) &&
+        face.charToGlyphIndex(character) === 0
+    )
+    expect(missing).toEqual([])
   })
 })
 

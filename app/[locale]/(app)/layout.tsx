@@ -184,6 +184,26 @@ const fontVietnameseMono = localFont({
   ],
 })
 
+// Greek's letters, before Inter and Geist Mono on its pages only (lib/fonts.ts):
+// Google Fonts' greek subset of Inter with its weight axis cut to the site's
+// 400–700, 12.5 KB where Google serves 18.9 KB whatever range is asked for
+// (assets/fonts/README.md). Geist Mono has no Greek, so a Greek letter in a
+// monospace run takes it too. The range is Google's greek subset's, a literal
+// for next/font.
+const fontGreek = localFont({
+  src: "../../../assets/fonts/inter-greek-wght.woff2",
+  weight: "400 700",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF",
+    },
+  ],
+})
+
 export default async function AppLayout({
   children,
 }: Readonly<{
@@ -204,6 +224,7 @@ export default async function AppLayout({
         hebrew: fontHebrew,
         "latin-ext": { sans: fontLettersSans, mono: fontLettersMono },
         vietnamese: { sans: fontVietnameseSans, mono: fontVietnameseMono },
+        greek: fontGreek,
       })}
     >
       <head>

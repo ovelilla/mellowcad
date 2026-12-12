@@ -221,6 +221,17 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "greek",
+    sources: [
+      { file: "docs/i18n/el.md", quote: "there is no Greek AutoCAD" },
+      {
+        file: "docs/i18n/el.md",
+        quote:
+          "Greek users switch to the English layout with Alt+Shift, in AutoCAD too",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

@@ -189,10 +189,13 @@
    load). Arabic's name needs no rule: its face exists only on its pages.
    «Čeština», in the language links, the same: its Č is in Inter's Latin
    Extended file (85 KB); Czech's EKVID, in the commands sentence, has none.
-   «Tiếng Việt» too: its ế and ệ are in Inter's Vietnamese file. */
+   «Tiếng Việt» too: its ế and ệ are in Inter's Vietnamese file. And
+   «Ελληνικά»: Google's Inter declares its Greek by unicode-range on every
+   page, 18.9 KB, where only a Greek page names Greek's own cut face. */
 html:not(:lang(ru)) :lang(ru),
 html:not(:lang(cs)) a:lang(cs),
-html:not(:lang(vi)) a:lang(vi) {
+html:not(:lang(vi)) a:lang(vi),
+html:not(:lang(el)) a:lang(el) {
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -311,6 +314,14 @@ html:is(:lang(ja), :lang(ko), :lang(zh), :lang(th)) body,
     [dir="ltr"] *
   ),
 :is(.label-mono, .data-mono) [dir="auto"]:is(:lang(ar), :lang(he)) {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Greek's too, which Geist Mono lacks: a Greek label took Inter's Greek
+   letters and the mono's spaces and digits. Its islands are the ones inside
+   `body`, as `<html>` is `dir="ltr"` itself. */
+:is(.label-mono, .data-mono):lang(el):not(body [dir="ltr"], body [dir="ltr"] *),
+:is(.label-mono, .data-mono) [dir="auto"]:lang(el) {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
