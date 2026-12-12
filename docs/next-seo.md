@@ -1356,5 +1356,12 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   los 12 ejercicios, por once agentes con un brief y un glosario de los cursos griegos (los apuntes
   de ΑΠΘ, ΕΜΠ, ΠΑΔΑ y la Universidad de Tesalia, un manual de AutoCAD de un TEI, los libros de
   dibujo de la ΕΠΑΛ, el estilo de Microsoft) y cuatro pasadas de coherencia contra los catálogos;
-  la cara griega y la de la tarjeta, cuyo antetítulo pasa a mayúsculas sin tilde.
+  la cara griega y la de la tarjeta, cuyo antetítulo pasa a mayúsculas sin tilde. `live` el 12/12
+  (fase 6): una segunda lectura por un modelo, con sus correcciones (los sólidos 3D «ακόμη μερικά»,
+  «unos cuantos más», por «con soporte aún parcial» en una veintena de páginas; el Fence de TRIM y
+  EXTEND; la justificación del texto), el navegador (la portada a 360 px, las pestañas de la cinta a
+  1280, las paletas, la tecla muerta del acento en la línea de comandos) y la medida antes y
+  después: `/el` 249.353, 32.247 bajo sus 275 KiB; `/fr` 235.717, 20.283 bajo sus 250 KiB; ninguna
+  otra portada baja la cara griega. Sus URL entran al final de la cola de §7 cuando el dueño
+  publique; sin revisión nativa todavía (`docs/i18n/el.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.

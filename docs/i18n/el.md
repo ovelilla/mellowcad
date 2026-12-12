@@ -1,7 +1,7 @@
 # Greek (`el`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 12/12/2026.
-> **Review:** none yet.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 12/12/2026.
+> **Review:** a model's second reading (12/12/2026); none by a native speaker yet.
 
 `/el/draw` is English AutoCAD with its interface in Greek: palettes, menus, tooltips, the status bar
 and the language menu speak Greek; the command line, the dynamic input, what is drawn on the canvas
@@ -160,3 +160,57 @@ landing would fetch Google's Greek file through Inter's family. The share card: 
 Greek runs some 20–30 % longer than English, and its technical nouns are long («Διαστασιολόγηση»,
 «Στρογγύλευση»): the ribbon's labels take the glossary's short forms («Παράλληλη» for Offset's
 button) and are checked at 1280 px in the browser.
+
+## Input
+
+The Greek layout types Greek letters, and its accent key (΄, ¨) is a dead key. Checked in Chrome on
+the production build (12/12/2026): «ΛΙΝΕ» typed on the drawing answers `Unknown command`, as
+AutoCAD does; in the command line, Windows' way (a `keydown` of `Dead`, then «ά») and Linux's (a
+composition, then «έ») both leave the composed letter.
+
+## Going live
+
+Measured on production builds (`vercel build`, offline; every page `○` or `●` but `/mcp`), each
+landing's first load as Brotli q11 of every response until the network is idle, re-fetched from
+the served output.
+
+- **Before**, Greek still a draft (`0783d1b0`): `/` 233,349, `/es` 234,844, `/ar` 258,235,
+  `/pt-br` 234,965, `/fr` 235,649, `/it` 234,938, `/de` 235,120, `/ru` 268,420, `/pl` 251,500,
+  `/cs` 251,386, `/hu` 251,691, `/ja` 235,379, `/ko` 235,209, `/zh-cn` 234,514, `/zh-tw` 234,718,
+  `/vi` 253,104, `/id` 234,287, `/tr` 250,883, `/th` 254,575, `/he` 247,206.
+- **Greek live** (its link in every landing's three lists, hreflang, the sitemap, the stylesheets'
+  Greek rules): `/` 233,453, `/es` 234,881, `/ar` 258,424, `/pt-br` 235,194, `/fr` 235,717 (20,283
+  under its 250 KiB), `/it` 235,030, `/de` 235,267, `/ru` 268,504, `/pl` 251,600, `/cs` 251,525,
+  `/hu` 251,802, `/ja` 235,492, `/ko` 235,246, `/zh-cn` 234,655, `/zh-tw` 234,803, `/vi` 253,268,
+  `/id` 234,422, `/tr` 250,850, `/th` 254,740, `/he` 247,475; **`/el` 249,353**, 32,247 under the
+  275 KiB of a page with a script's font, 6,647 under even a latin page's 250. Every landing moved
+  by −33 to +269 bytes, within a build's noise and a language's link.
+- **The fonts** (Chrome): `/el` and `/el/draw` fetch the two latin faces and the Greek cut
+  (12,468), nothing else; `/` fetches the two latin faces, and its «Ελληνικά» is drawn in the
+  system's face.
+- **The browser** (Chrome): the landing at 360 px, nothing wider than the screen; the editor at
+  1280×720, every ribbon tab, the Layer Properties Manager, Properties and Drawing Units with
+  nothing cut, the palettes' titles in capitals without the tonos («ΔΙΑΧΕΙΡΙΣΗ ΙΔΙΟΤΗΤΩΝ
+  ΣΤΡΩΣΕΩΝ»), the landing's labels too («ΕΝΤΟΛΕΣ»); at 1280 px the Home tab folds Properties,
+  Utilities and Clipboard to buttons whose titles are cut («Βοηθητ…»), as German's, Russian's and
+  Spanish's are. The share card with its eyebrow in capitals without the tonos.
+
+## Review
+
+Nobody who reads Greek has reviewed it; a model read it a second time on 12/12/2026, three agents
+that had not seen the plan, over the three catalogs, the "Use" pages, the twelve exercises and the
+twenty most visited command notes. They fixed what changed the meaning — 3D solids «ακόμη μερικά»,
+which reads "a few more", for «ακόμη μερική υποστήριξη», "still partial", in some twenty pages; a
+symmetric part «drawn by half» for «draw half and mirror it»; RECTANG's Area «computed together
+with the corners» for «allowing for the filleted or chamfered corners»; TRIM's and EXTEND's Fence
+«every object that crosses» for «every object the fence crosses»; a polar array's Direction
+«Διεύθυνση» (a line's direction) for «Κατεύθυνση» (its sense); the text justification «Μέση
+κέντρο», not Greek; holes given as «οπές 14» for «Ø14»; «μεταφόρτωση», which means both upload and
+download, for «ανέβασμα» — and patterns across the notes: the article's final ν before a latin
+command name by the school rule, «σχετικά ως προς» for relative coordinates, a system variable
+feminine through «η μεταβλητή». A native reviewer should look first at: the † terms, above all
+«Στρώση» (Layer, where courses also say «layer», «διαφάνεια» or «επίπεδο»), «Περικοπή» (Trim, the
+courses' other word «ψαλίδισμα»), «Παράλληλη αντιγραφή» (Offset), «Εξώθηση» (Extrude), «Σύνδεση
+διατομών» (Loft), «Αλληλοτομία» (Intersect) and «Κορδέλα» (the ribbon); «συνεδρία» for a session;
+the exercises' trade words («σφηνόδρομος», «πλήμνη», «ρίχτι», «πάτημα»); and Kallipos' AutoCAD
+chapter (Σαραφίδης, 2023), which could not be read.
