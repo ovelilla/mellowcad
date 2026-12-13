@@ -28,9 +28,9 @@ docs/i18n/ro.md.
 
 | Block | Commit | What |
 | --- | --- | --- |
-| Research and plan | `e984b59c` docs | The choice, measured; the type, the letters, the search texts |
-| Draft (phases 1–5) | `59f69ae9` feat(i18n) | Registered; the three catalogs, the "Use" pages, the 104 command notes and the 12 exercises (twelve agents on one brief and glossary, two consistency passes against the catalogs); the letters' face and the card; the cedilla test; the differences page's section in every language |
-| Live (phase 6) | feat(i18n) | A model's second reading and its fixes, the browser pass, every landing measured before and after, `live` |
+| Research and plan | `6ceeb2d4` docs | The choice, measured; the type, the letters, the search texts |
+| Draft (phases 1–5) | `9d459c5e` feat(i18n) | Registered; the three catalogs, the "Use" pages, the 104 command notes and the 12 exercises (twelve agents on one brief and glossary, two consistency passes against the catalogs); the letters' face and the card; the cedilla test; the differences page's section in every language |
+| Live (phase 6) | `76014c73` feat(i18n) | A model's second reading and its fixes, the browser pass, every landing measured before and after, `live` |
 
 ## What is left
 
