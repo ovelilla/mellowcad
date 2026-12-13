@@ -3,12 +3,12 @@ title: "Comanda FILLETEDGE în AutoCAD: racordarea muchiilor"
 metaTitle: "FILLETEDGE în AutoCAD: racordarea muchiilor 3D"
 description: "Cum racordează comanda FILLETEDGE din AutoCAD muchiile unui solid 3D: muchiile, Chain, Loop, Radius și manipulatorul săgeată. Încercați-o gratuit în browser."
 figure: "Un paralelipiped văzut dinspre sud-est: FILLETEDGE cu raza 8 racordează cele două muchii verticale din dreapta."
-sourceHash: "61d9ceed6a86"
+sourceHash: "cfffe85dda85"
 ---
 
 Comanda FILLETEDGE (racordarea muchiilor) rotunjește muchiile unui solid 3D. Spune raza curentă, apoi cere muchii, până la Enter: un clic ia muchia de sub cursor, evidențiată când treceți peste ea, iar un punct tastat ia muchia desenată prin el. Pe măsură ce muchiile sunt luate, solidul este desenat cum va fi, cu racordările la locul lor. Enter numără muchiile și vă cere să apăsați din nou Enter ca să acceptați sau să schimbați raza; acel Enter creează racordările. Doar muchiile unui singur solid: cea a altui solid primește <Message id="filletMultipleBodies" />, una luată de două ori <Message id="edgeAlreadyPicked" />.
 
-O muchie dreaptă între două fețe plane devine un sfert de cilindru, la fel ca una de-a lungul unei fețe curbe, cum este buza unui canal; muchia rotundă a unei găuri, o margine circulară, un gât pe o sferă sau umărul unui arbore devine o bucată de tor; iar orice altă muchie închisă, cum este cea în care un bosaj întâlnește un cilindru, devine banda pe care o lasă o bilă rostogolită de-a lungul ei. Racordările care se întâlnesc într-un colț sunt unite, trei dintre ele printr-o bucată de sferă; o racordare care se termină pe una anterioară de altă rază se termină acolo unde cele două se intersectează, iar una mai lată decât o față plană alăturată se rostogolește peste muchia îndepărtată a acelei fețe, ca în AutoCAD. Raza se salvează în desen și este propusă din nou data viitoare. Solidul își păstrează stratul și proprietățile, dar pierde ce l-a creat: un paralelipiped nu mai este paralelipiped. Toată comanda este un singur pas de anulare. Partea 3D a MellowCAD are doar solide 3D și este încă parțială.
+O muchie dreaptă între două fețe plane devine un sfert de cilindru, la fel ca una de-a lungul unei fețe curbe, cum este buza unui canal; muchia rotundă a unei găuri, o margine circulară, un gât pe o sferă sau umărul unui arbore devine o bucată de tor; iar orice altă muchie, cum este cea în care un bosaj întâlnește un cilindru sau o bară înclinată se sprijină pe un paralelipiped, devine banda pe care o lasă o bilă rostogolită de-a lungul ei. Racordările care se întâlnesc într-un colț sunt unite, trei dintre ele printr-o bucată de sferă; o racordare care se termină pe o față curbă, cum este o racordare anterioară de altă rază sau o crestătură de-a curmezișul unei margini, se termină acolo unde cele două se intersectează, iar una mai lată decât o față alăturată se rostogolește peste muchia îndepărtată a acelei fețe, ca în AutoCAD. Raza se salvează în desen și este propusă din nou data viitoare. Solidul își păstrează stratul și proprietățile, dar pierde ce l-a creat: un paralelipiped nu mai este paralelipiped. Toată comanda este un singur pas de anulare. Partea 3D a MellowCAD are doar solide 3D și este încă parțială.
 
 ## Options
 
@@ -26,7 +26,7 @@ Cere raza, tastată sau ca distanța dintre două puncte; 0 sau mai puțin prime
 
 ## Missing
 
-Racordarea unei muchii rotunde care se termină pe o față curbă. O racordare mai lată decât o față alăturată unei muchii rotunde sau unui colț interior, pe care AutoCAD o rostogolește peste muchia următoare: aici eșuează cu o eroare de modelare. O muchie cu capete între fețe curbe pe care nicio suprafață simplă nu o rotunjește, cum este cea în care o bară înclinată se sprijină pe un paralelipiped, care eșuează la fel. Unele colțuri în care racordările se întâlnesc pe muchii cu înclinări diferite. Manipulatorul săgeată pe orice muchie în afară de prima și linia de la el până la cursor. <Command id="FILLET" /> alegând muchia unui solid, ceea ce AutoCAD permite și el. Racordarea desenată ca plasă în timp ce alegeți, și suprafețele.
+O racordare mai lată decât o față alăturată unei margini tăiate scurt, pe care AutoCAD o rostogolește peste muchia următoare: aici eșuează cu o eroare de modelare. Unele colțuri în care racordările se întâlnesc pe muchii cu înclinări diferite. Manipulatorul săgeată pe orice muchie în afară de prima și linia de la el până la cursor. <Command id="FILLET" /> alegând muchia unui solid, ceea ce AutoCAD permite și el. Racordarea desenată ca plasă în timp ce alegeți, și suprafețele.
 
 ## Questions
 
