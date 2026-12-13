@@ -180,6 +180,10 @@ resource, 98 by the row's place, 88 ours (10 of them `Keys`, the same as English
 The ViewCube's faces are written in sentence case on the Russian cube (`Сверху`), where German's
 and English's are capitals: copied as drawn.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Параметры лофта»: every label acadres
+33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two messages
+9018 and 9020.
+
 ## The command language, how it was set
 
 - **The console**, the 426 probes `console-pair.mjs --lang ru --select` picked that run in ru-RU,

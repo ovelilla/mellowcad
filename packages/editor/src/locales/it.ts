@@ -1377,6 +1377,32 @@ export const it: EditorLocale = {
       "invalid": "Input non valido.",
       "ok": "OK",
       "cancel": "Annulla"
+    },
+    "LoftSettings": {
+      "title": "Impostazioni loft",
+      "surfaceControl": "Controllo superficie sulle sezioni trasversali",
+      "ruled": "Rigata",
+      "smoothFit": "Levigata adattata",
+      "startContinuity": "Continuità iniziale:",
+      "startBulge": "Ampiezza curvatura iniziale:",
+      "endContinuity": "Continuità finale:",
+      "endBulge": "Ampiezza curvatura finale:",
+      "normalTo": "Normale a:",
+      "normalStart": "Sezione trasversale iniziale",
+      "normalEnd": "Sezione trasversale finale",
+      "normalBoth": "Sezioni trasversali iniziale e finale",
+      "normalAll": "Tutte le sezioni trasversali",
+      "draftAngles": "Angoli di sformo",
+      "startAngle": "Angolo iniziale:",
+      "startMagnitude": "Ampiezza iniziale:",
+      "endAngle": "Angolo finale:",
+      "endMagnitude": "Ampiezza finale:",
+      "close": "Chiudi superficie o solido",
+      "periodic": "Periodico (estremità levigate)",
+      "invalidAngle": "Angolo di sformo non valido: immettere un nuovo valore.",
+      "invalidMagnitude": "Ampiezza non valida: immettere un nuovo valore.",
+      "ok": "OK",
+      "cancel": "Annulla"
     }
   }
 }

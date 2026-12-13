@@ -1373,6 +1373,32 @@ export const de: EditorLocale = {
       "invalid": "Ungültige Eingabe.",
       "ok": "OK",
       "cancel": "Abbrechen"
+    },
+    "LoftSettings": {
+      "title": "Erhebungseinstellungen",
+      "surfaceControl": "Flächenkontrolle an Querschnitten",
+      "ruled": "Geregelt",
+      "smoothFit": "Glatt anpassen",
+      "startContinuity": "Startkontinuität:",
+      "startBulge": "Start-Wölbungsgröße:",
+      "endContinuity": "End-Kontinuität:",
+      "endBulge": "End-Wölbungsgröße:",
+      "normalTo": "Angleichen an:",
+      "normalStart": "Querschnittanfang",
+      "normalEnd": "Querschnittende",
+      "normalBoth": "Anfang und Ende der Querschnitte",
+      "normalAll": "Alle Querschnitte",
+      "draftAngles": "Verjüngungswinkel",
+      "startAngle": "Startwinkel:",
+      "startMagnitude": "Startgröße:",
+      "endAngle": "Endwinkel:",
+      "endMagnitude": "Endgröße:",
+      "close": "Fläche oder Volumenkörper schließen",
+      "periodic": "Periodisch (glatte Enden)",
+      "invalidAngle": "Ungültiger Zeichnungswinkel, geben Sie bitte einen neuen Winkel ein.",
+      "invalidMagnitude": "Ungültige Größe, geben Sie bitte einen gültigen Wert ein.",
+      "ok": "OK",
+      "cancel": "Abbrechen"
     }
   }
 }

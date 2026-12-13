@@ -64,6 +64,11 @@ the AutoCAD modules of Polmed, Unkris, Untar, Unila and PNB, and Indonesian Auto
 AutoCAD's own dialogs that MellowCAD does not have keep their English names in prose (Drafting
 Settings, Block Definition, Enhanced Attribute Editor), as the modules write them.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «Pengaturan Loft», «Bergaris lurus», «Pas halus», «Normal terhadap:», «Sudut draf», «Tutup
+permukaan atau solid».
+
 ## Register
 
 Formal but plain, as the modules and Indonesian Windows write it: imperatives without a pronoun

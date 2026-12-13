@@ -13,6 +13,7 @@ import { arbitraryAxis, worldToAxes } from "../geometry/ocs"
 import { withElevation, withNormal } from "../domain/elevation"
 import type { Entity } from "../domain/entities"
 import { es } from "../locales/es"
+import { loftSettingsEnabled } from "./EngineState"
 
 function answer(cad: CadHarness, ...texts: string[]): CadHarness {
   for (const text of texts) {
@@ -690,5 +691,183 @@ describe("LOFT Guides", () => {
     expect(written(cad, "U").at(0)).toBe(
       "Designe perfiles guía o [Unir varias aristas]:U"
     )
+  })
+})
+
+describe("LOFT's Loft Settings dialog", () => {
+  const dialog = (cad: CadHarness) => cad.runtime.getState().loftSettingsDialog
+
+  function threeCircles(cad: CadHarness): CadHarness {
+    return answer(
+      cad,
+      "CIRCLE",
+      "0,0,0",
+      "10",
+      "CIRCLE",
+      "0,0,20",
+      "5",
+      "CIRCLE",
+      "0,0,40",
+      "10"
+    )
+  }
+
+  it("opens on the drawing's variables, and Cancel asks the options again (desktop loft/d01)", () => {
+    const cad = console()
+    answer(cad, "LOFTNORMALS", "3", "CIRCLE", "0,0,0", "5")
+    answer(cad, "CIRCLE", "0,0,20", "10")
+    expect(written(cad, "LOFT", "_ALL", "", "_S").slice(-1)).toEqual([
+      `${OPTION} _S`,
+    ])
+    expect(dialog(cad)).toEqual({
+      settings: {
+        surface: "normal",
+        normalTo: "end",
+        startAngle: 90,
+        endAngle: 90,
+        startMagnitude: 0,
+        endMagnitude: 0,
+        startContinuity: "G0",
+        endContinuity: "G0",
+        startBulge: 0,
+        endBulge: 0,
+        close: false,
+        periodic: false,
+      },
+      canClose: false,
+      tips: { start: false, end: false },
+      anglePrecision: 0,
+    })
+    expect(cad.runtime.getState().commandLine.question).toBeNull()
+    cad.runtime.answerLoftSettings(null)
+    expect(dialog(cad)).toBeNull()
+    expect(
+      cad.runtime
+        .getState()
+        .commandLine.question?.map((span) => span.text)
+        .join("")
+    ).toBe(OPTION)
+    // Cross sections only then lofts by the variables: Normal to the end is
+    // not built.
+    expect(written(cad, "").at(-1)).toBe("The selected entities are not valid.")
+  })
+
+  it("lofts with its OK and ends, writing no variable, in one step (d01)", () => {
+    const cad = threeCircles(console())
+    answer(cad, "LOFT", "_ALL", "", "_S")
+    const shown = dialog(cad)!
+    expect(shown.canClose).toBe(true)
+    expect(shown.settings.surface).toBe("smooth")
+    cad.runtime.answerLoftSettings({ ...shown.settings, surface: "ruled" })
+    expect(dialog(cad)).toBeNull()
+    expect(cad.runtime.getState().activeToolId).not.toBe("loft")
+    // l23's two cones, Ruled, while LOFTNORMALS stays Smooth Fit.
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(7330.3829, 4)
+    expect(cad.runtime.document.getSettings().loftNormals).toBe(1)
+    expect(cad.entities()).toHaveLength(1)
+    answer(cad, "U")
+    expect(cad.entities()).toHaveLength(3)
+  })
+
+  it("says the last line for what the kernel does not build, as the variables do", () => {
+    for (const choice of [
+      { surface: "normal" as const, normalTo: "start" as const },
+      { surface: "draft" as const, startAngle: 30, startMagnitude: 1 },
+      { surface: "smooth" as const, close: true, periodic: true },
+    ]) {
+      const cad = threeCircles(console())
+      answer(cad, "LOFT", "_ALL", "", "_S")
+      const from = cad.commandLog().length
+      cad.runtime.answerLoftSettings({ ...dialog(cad)!.settings, ...choice })
+      expect(cad.commandLog().slice(from)).toEqual([
+        "The selected entities are not valid.",
+      ])
+      expect(solids(cad)).toHaveLength(0)
+      expect(cad.runtime.getState().activeToolId).not.toBe("loft")
+      const settings = cad.runtime.document.getSettings()
+      expect([settings.loftNormals, settings.loftParam]).toEqual([1, 7])
+    }
+  })
+
+  it("sets a point's continuity and bulge, which open on the run's (l35, l41)", () => {
+    const cad = console()
+    answer(cad, "CIRCLE", "0,0,20", "5", "LOFT", "_PO", "0,0,0", "_L", "")
+    answer(cad, "_S")
+    const shown = dialog(cad)!
+    expect(shown.tips).toEqual({ start: true, end: false })
+    expect(shown.settings.startContinuity).toBe("G1")
+    expect(shown.settings.startBulge).toBe(0.5)
+    cad.runtime.answerLoftSettings({
+      ...shown.settings,
+      startContinuity: "G0",
+    })
+    // G0: the cone from the point.
+    expect(brepVolume(last(cad).brep)).toBeCloseTo((Math.PI * 25 * 20) / 3, 6)
+  })
+
+  it("refuses G2 at a point, which the kernel does not build", () => {
+    const cad = console()
+    answer(cad, "CIRCLE", "0,0,20", "5", "LOFT", "_PO", "0,0,0", "_L", "", "_S")
+    cad.runtime.answerLoftSettings({
+      ...dialog(cad)!.settings,
+      startContinuity: "G2",
+    })
+    expect(cad.commandLog().at(-1)).toBe("The selected entities are not valid.")
+  })
+
+  it("lofts a point with G2 left in the list under Ruled, which reads no continuity", () => {
+    const cad = console()
+    answer(cad, "CIRCLE", "0,0,20", "5", "LOFT", "_PO", "0,0,0", "_L", "", "_S")
+    cad.runtime.answerLoftSettings({
+      ...dialog(cad)!.settings,
+      surface: "ruled",
+      startContinuity: "G2",
+    })
+    expect(brepVolume(last(cad).brep)).toBeCloseTo((Math.PI * 25 * 20) / 3, 6)
+  })
+
+  it("enables each control as the desktop's dialog does (d01)", () => {
+    const shown = {
+      settings: {
+        surface: "smooth" as const,
+        normalTo: "all" as const,
+        startAngle: 90,
+        endAngle: 90,
+        startMagnitude: 0,
+        endMagnitude: 0,
+        startContinuity: "G0" as const,
+        endContinuity: "G0" as const,
+        startBulge: 0,
+        endBulge: 0,
+        close: false,
+        periodic: false,
+      },
+      canClose: false,
+      tips: { start: false, end: false },
+      anglePrecision: 0,
+    }
+    // Two circles: Smooth Fit's lists and Close greyed.
+    expect(loftSettingsEnabled(shown, shown.settings)).toEqual({
+      normalTo: false,
+      draft: false,
+      startTip: false,
+      endTip: false,
+      endsShaped: true,
+      close: false,
+      periodic: false,
+    })
+    const three = { ...shown, canClose: true }
+    const closed = { ...shown.settings, close: true }
+    expect(loftSettingsEnabled(three, closed)).toMatchObject({
+      endsShaped: false,
+      close: true,
+      periodic: true,
+    })
+    expect(
+      loftSettingsEnabled(three, { ...closed, surface: "ruled" })
+    ).toMatchObject({ close: true, periodic: false })
+    expect(
+      loftSettingsEnabled(three, { ...shown.settings, surface: "draft" })
+    ).toMatchObject({ draft: true, close: false })
   })
 })

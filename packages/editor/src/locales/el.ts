@@ -1399,6 +1399,32 @@ export const el: EditorLocale = {
       "invalid": "Μη έγκυρη τιμή.",
       "ok": "OK",
       "cancel": "Άκυρο"
+    },
+    "LoftSettings": {
+      "title": "Ρυθμίσεις σύνδεσης διατομών",
+      "surfaceControl": "Έλεγχος επιφάνειας στις διατομές",
+      "ruled": "Ευθειογενής",
+      "smoothFit": "Ομαλή προσαρμογή",
+      "startContinuity": "Συνέχεια αρχής:",
+      "startBulge": "Μέγεθος διόγκωσης αρχής:",
+      "endContinuity": "Συνέχεια τέλους:",
+      "endBulge": "Μέγεθος διόγκωσης τέλους:",
+      "normalTo": "Κάθετα σε:",
+      "normalStart": "Αρχική διατομή",
+      "normalEnd": "Τελική διατομή",
+      "normalBoth": "Αρχική και τελική διατομή",
+      "normalAll": "Όλες οι διατομές",
+      "draftAngles": "Γωνίες κλίσης",
+      "startAngle": "Γωνία αρχής:",
+      "startMagnitude": "Μέγεθος αρχής:",
+      "endAngle": "Γωνία τέλους:",
+      "endMagnitude": "Μέγεθος τέλους:",
+      "close": "Κλείσιμο επιφάνειας ή στερεού",
+      "periodic": "Περιοδική (ομαλά άκρα)",
+      "invalidAngle": "Μη έγκυρη γωνία κλίσης. Εισαγάγετε νέα γωνία.",
+      "invalidMagnitude": "Μη έγκυρο μέγεθος. Εισαγάγετε έγκυρη τιμή.",
+      "ok": "OK",
+      "cancel": "Άκυρο"
     }
   }
 }

@@ -1366,6 +1366,32 @@ export const id: EditorLocale = {
       "invalid": "Input tidak valid.",
       "ok": "OK",
       "cancel": "Batal"
+    },
+    "LoftSettings": {
+      "title": "Pengaturan Loft",
+      "surfaceControl": "Kontrol permukaan di penampang",
+      "ruled": "Bergaris lurus",
+      "smoothFit": "Pas halus",
+      "startContinuity": "Kontinuitas awal:",
+      "startBulge": "Besaran tonjolan awal:",
+      "endContinuity": "Kontinuitas akhir:",
+      "endBulge": "Besaran tonjolan akhir:",
+      "normalTo": "Normal terhadap:",
+      "normalStart": "Penampang awal",
+      "normalEnd": "Penampang akhir",
+      "normalBoth": "Penampang awal dan akhir",
+      "normalAll": "Semua penampang",
+      "draftAngles": "Sudut draf",
+      "startAngle": "Sudut awal:",
+      "startMagnitude": "Besaran awal:",
+      "endAngle": "Sudut akhir:",
+      "endMagnitude": "Besaran akhir:",
+      "close": "Tutup permukaan atau solid",
+      "periodic": "Periodik (ujung halus)",
+      "invalidAngle": "Sudut draf tidak valid. Masukkan sudut baru.",
+      "invalidMagnitude": "Besaran tidak valid. Masukkan nilai yang valid.",
+      "ok": "OK",
+      "cancel": "Batal"
     }
   }
 }

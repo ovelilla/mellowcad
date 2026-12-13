@@ -158,6 +158,10 @@ the 5,124 probes run in `es-ES` with their English twins (`research/console/es.m
 | Docs | Docs; Documentation; Build with MellowCAD; API reference; Not published yet | Documentación; Construir con MellowCAD; Referencia de la API; Aún no publicado | the site's own words, no AutoCAD term; «Build» is written in English only (`.claude/rules/docs.md`) | — |
 | Search | Free online CAD, 2D and 3D, no sign-up, AutoCAD commands, aliases | CAD online gratis, 2D y 3D, sin descargas ni registro, comandos de AutoCAD en español, alias | Spanish Google autocomplete and ranking titles, 27/09/2026; the visibility audit, 05/11/2026 (see Search texts, below) | yes |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Parámetros de solevación»: every label
+acadres 33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two
+messages 9018 and 9020.
+
 ## Register
 
 - **Landing:** tú, short sentences, the English tone («Escribe L. Pulsa Intro. Dibuja.»).

@@ -163,6 +163,10 @@ ours, as Spanish's are (`es.md`). The language is Brazil's, and `LANGUAGE_NAMES`
 | Open source, Docs | Open source; Docs; Build with MellowCAD | Código aberto; Documentação; Construir com o MellowCAD | the site's own words, no AutoCAD term | — |
 | Search | Free online CAD, 2D and 3D, no sign-up, AutoCAD commands, aliases | CAD online grátis, 2D e 3D, sem cadastro, comandos do AutoCAD em português, atalhos (the description) / aliases (Autodesk's word, the body) | Search texts, below | yes |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Configurações de Elevar»: every label
+acadres 33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two
+messages 9018 and 9020.
+
 ## Register
 
 - **Landing:** «você», short sentences, the imperative («Digite L. Pressione Enter. Desenhe.»);

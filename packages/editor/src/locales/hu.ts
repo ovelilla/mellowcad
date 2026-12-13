@@ -1377,6 +1377,32 @@ export const hu: EditorLocale = {
       "invalid": "Érvénytelen bevitel.",
       "ok": "OK",
       "cancel": "Mégse"
+    },
+    "LoftSettings": {
+      "title": "Pásztázási beállítások",
+      "surfaceControl": "Felületvezérlés a keresztmetszeteknél",
+      "ruled": "Szabályos",
+      "smoothFit": "Simított illesztés",
+      "startContinuity": "Induló folytonosság:",
+      "startBulge": "Kezdő kitüremkedés nagysága:",
+      "endContinuity": "Végződési folytonosság:",
+      "endBulge": "Záró kitüremkedés nagysága:",
+      "normalTo": "Merőleges a következőre:",
+      "normalStart": "Kezdő keresztmetszet",
+      "normalEnd": "Befejező keresztmetszet",
+      "normalBoth": "Kezdő és befejező keresztmetszet",
+      "normalAll": "Összes keresztmetszet",
+      "draftAngles": "Ékszögek",
+      "startAngle": "Kezdőszög:",
+      "startMagnitude": "Induló nagyság:",
+      "endAngle": "Végszög:",
+      "endMagnitude": "Befejező méret:",
+      "close": "Felület vagy szilárdtest bezárása",
+      "periodic": "Periodikus (simított végek)",
+      "invalidAngle": "Érvénytelen ékszög, kérjük adjon meg egy új ékszög-értéket.",
+      "invalidMagnitude": "Érvénytelen nagyság, kérjük adjon meg érvényes értéket.",
+      "ok": "OK",
+      "cancel": "Mégse"
     }
   }
 }

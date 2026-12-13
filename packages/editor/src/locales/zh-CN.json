@@ -1227,5 +1227,31 @@
     "invalid": "输入无效。",
     "ok": "确定",
     "cancel": "取消"
+  },
+  "LoftSettings": {
+    "title": "放样设置",
+    "surfaceControl": "横截面上的曲面控制",
+    "ruled": "直纹",
+    "smoothFit": "平滑拟合",
+    "startContinuity": "起点连续性:",
+    "startBulge": "起点凸度幅值:",
+    "endContinuity": "端点连续性:",
+    "endBulge": "端点凸度幅值:",
+    "normalTo": "法线指向:",
+    "normalStart": "起点横截面",
+    "normalEnd": "端点横截面",
+    "normalBoth": "起点和端点横截面",
+    "normalAll": "所有横截面",
+    "draftAngles": "拔模斜度",
+    "startAngle": "起点角度:",
+    "startMagnitude": "起点幅值:",
+    "endAngle": "端点角度:",
+    "endMagnitude": "端点幅值:",
+    "close": "闭合曲面或实体",
+    "periodic": "周期（平滑端点）",
+    "invalidAngle": "拔模斜度无效，请输入新角度。",
+    "invalidMagnitude": "幅值无效，请输入有效值。",
+    "ok": "确定",
+    "cancel": "取消"
   }
 }

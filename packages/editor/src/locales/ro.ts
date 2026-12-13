@@ -1415,6 +1415,32 @@ export const ro: EditorLocale = {
       "invalid": "Valoare nevalidă.",
       "ok": "OK",
       "cancel": "Anulați"
+    },
+    "LoftSettings": {
+      "title": "Setări trecere prin secțiuni",
+      "surfaceControl": "Control suprafață la secțiunile transversale",
+      "ruled": "Riglată",
+      "smoothFit": "Ajustare netedă",
+      "startContinuity": "Continuitate la început:",
+      "startBulge": "Mărime bombare la început:",
+      "endContinuity": "Continuitate la sfârșit:",
+      "endBulge": "Mărime bombare la sfârșit:",
+      "normalTo": "Normală la:",
+      "normalStart": "Secțiunea transversală de început",
+      "normalEnd": "Secțiunea transversală de sfârșit",
+      "normalBoth": "Secțiunile transversale de început și de sfârșit",
+      "normalAll": "Toate secțiunile transversale",
+      "draftAngles": "Unghiuri de înclinare",
+      "startAngle": "Unghi la început:",
+      "startMagnitude": "Mărime la început:",
+      "endAngle": "Unghi la sfârșit:",
+      "endMagnitude": "Mărime la sfârșit:",
+      "close": "Închidere suprafață sau solid",
+      "periodic": "Periodică (capete netede)",
+      "invalidAngle": "Unghi de înclinare nevalid. Introduceți un unghi nou.",
+      "invalidMagnitude": "Mărime nevalidă. Introduceți o valoare validă.",
+      "ok": "OK",
+      "cancel": "Anulați"
     }
   }
 }

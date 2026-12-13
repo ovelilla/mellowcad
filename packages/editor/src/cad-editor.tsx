@@ -58,6 +58,7 @@ import { Ribbon } from "./ribbon"
 import { StatusBar, type StatusBarProps } from "./status-bar"
 import { UnitsDialog } from "./units-dialog"
 import { PointStyleDialog } from "./point-style-dialog"
+import { LoftSettingsDialog } from "./loft-settings-dialog"
 import { TextStyleDialog } from "./text-style-dialog"
 import { DimStyleDialog } from "./dim-style-dialog"
 import { SaveAsDialog } from "./save-as-dialog"
@@ -420,6 +421,7 @@ function Workspace({
                     <SelectionCyclingList engine={engine} state={state} />
                     <UnitsDialog engine={engine} state={state} />
                     <PointStyleDialog engine={engine} state={state} />
+                    <LoftSettingsDialog engine={engine} state={state} />
                     <TextStyleDialog engine={engine} state={state} />
                     <DimStyleDialog engine={engine} state={state} />
                     <SaveAsDialog engine={engine} state={state} />

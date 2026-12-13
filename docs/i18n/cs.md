@@ -179,6 +179,10 @@ Polish, 79 by the row's place, 84 ours (11 of them key names and file types).
 | Layers | On, Off, Locked, Unlocked; columns On, Lock | Zapnuto, Vypnuto, Uzamknuto, Odemknuto; Zap, Zamknout | AcVMToolsRes 4117/4118, ax26res; AcLayer | partial |
 | Editor | Snap X, polar snap distance, selection cycling settings, command history | Krok X †, Vzdálenost polárního kroku †, Nastavení přepínání výběrů †, Historie příkazů † | ours, from the Drafting Settings' words | — |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Nastavení šablonování»: every label acadres
+33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two messages
+9018 and 9020.
+
 ## The command language, how it was set
 
 - **The console**, the 433 probes `console-pair.mjs --lang cs --select` picked that run in cs-CZ,

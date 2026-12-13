@@ -178,6 +178,10 @@ rest ours, below. Changed from the proposal: `Gedreht` for a rotated dimension (
 | Objects | Plural entity names; the 2D solid | Linie/Linien, Bogen/Bögen…; Körper | the tables' singulars, plurals ours; `Körper` the Properties palette's (names/d06) | the solid |
 | ViewCube | The cube's faces, the compass, the UCS menu | OBEN, UNTEN, VORNE, HINTEN, LINKS, RECHTS; N, O, S, W; `WKS`, `Neues BKS`, `Unbenannt` | the desktop (names/d05) | yes |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Erhebungseinstellungen»: every label
+acadres 33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two
+messages 9018 and 9020.
+
 ## The command language, how it was set
 
 - **The console**, the 425 of the 446 probes `console-pair.mjs --lang de --select` picked that

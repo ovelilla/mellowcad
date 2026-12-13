@@ -247,6 +247,12 @@ spline method's 擬合 (ax26res 915, not the dimension fit's 佈滿 or 填入), 
 acadres 4221 and colorRes 16 show it. `*VARIES*` is not an `interface` key (ax26res 782 says
 *各種*).
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «斷面混成設定»: its labels the help's page of it
+(GUID-92875EB0-38F4-47CA-A6BD-2F48BCB255FE), since the update's acadres 33662 is not on this disk,
+with a field's colon as the language's other dialogs write it; Normal to's list acadres 33771–33774;
+its two messages 9018 and 9020. «斷面處的曲面控制» (Surface control at cross sections, which the help leaves
+out) is ours (†).
+
 ## Register
 
 - **The CHT help's 書面語**: impersonal, plain and dry, short sentences; 可以 and 請 where natural,

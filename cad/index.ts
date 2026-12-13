@@ -79,6 +79,12 @@ export type {
   SaveAsChoice,
   SaveFileType,
   DxfSaveSettings,
+  LoftSurfaceControl,
+  LoftNormalTo,
+  LoftContinuity,
+  LoftSettings,
+  LoftSettingsDialog,
+  LoftSettingsEnabled,
 } from "./application/EngineState"
 export type {
   BlockInsertUi,
@@ -87,7 +93,12 @@ export type {
   BlocksView,
 } from "./application/blockInsertOptions"
 export { BLOCKS_VIEWS } from "./application/blockInsertOptions"
-export { PALETTES, SAVE_FILE_TYPES } from "./application/EngineState"
+export {
+  PALETTES,
+  SAVE_FILE_TYPES,
+  LOFT_NORMALS_TO,
+  loftSettingsEnabled,
+} from "./application/EngineState"
 export { saveFileName } from "./application/runtimeFiles"
 export type {
   CommandLineEntry,

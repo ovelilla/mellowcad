@@ -1227,5 +1227,31 @@
     "invalid": "잘못된 입력 값입니다.",
     "ok": "확인",
     "cancel": "취소"
+  },
+  "LoftSettings": {
+    "title": "로프트 설정",
+    "surfaceControl": "횡단면에서 표면 조절",
+    "ruled": "직선보간",
+    "smoothFit": "부드럽게 맞춤",
+    "startContinuity": "시작 연속성:",
+    "startBulge": "시작 돌출 크기:",
+    "endContinuity": "끝 연속성:",
+    "endBulge": "끝 돌출 크기:",
+    "normalTo": "다음 항목에 수직:",
+    "normalStart": "시작 횡단",
+    "normalEnd": "끝 횡단",
+    "normalBoth": "시작 및 끝 횡단",
+    "normalAll": "모든 횡단",
+    "draftAngles": "기울기 각도",
+    "startAngle": "시작 각도:",
+    "startMagnitude": "시작 크기:",
+    "endAngle": "끝 각도:",
+    "endMagnitude": "끝 크기:",
+    "close": "표면 또는 솔리드 닫기",
+    "periodic": "주기적(부드러운 끝)",
+    "invalidAngle": "유효하지 않은 기울기 각도입니다. 새 각도를 입력하십시오.",
+    "invalidMagnitude": "유효하지 않은 크기입니다. 유효한 값을 입력하십시오.",
+    "ok": "확인",
+    "cancel": "취소"
   }
 }

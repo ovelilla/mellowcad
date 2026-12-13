@@ -91,6 +91,10 @@ editor's catalog: 94 of 267 by id, 77 by place, 96 ours.
 | Properties palette | Style (a text's row, in its Text category) | Style | P ax26res 39 | no |
 | Descriptions | The tools' descriptions | «Rétablit la dernière action annulée»… | ours, in the style of acadres 16161 «Annule la dernière action» | — |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Paramètres de lissage»: every label acadres
+33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two messages
+9018 and 9020.
+
 ## Register
 
 - **Landing:** «vous», short sentences, the imperative («Tapez L. Appuyez sur Entrée.

@@ -41,7 +41,9 @@ y diferencias exactas, la unión que pide un escalón más estrecho que la toler
 barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026); la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
-una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado); la 7e,
+una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
+13/12/2026 por la noche el cuadro Loft Settings (Join multiple edges, investigado: da una
+superficie, no se construye); la 7e,
 en gran parte (12/12/2026): FILLETEDGE y CHAMFEREDGE junto a caras curvas (la bola que rueda, una
 NurbSurface, y los casos de forma cerrada), los dos radios que se encuentran (f01) y la cara
 estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, la bola sobre una
@@ -436,8 +438,19 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      l138), pero R escala un círculo por 3v² − 2v³ en el plano de la guía y por una ley sin fijar a
      través (l137), y un polígono se dobla en cada esquina (l141); varias guías se mezclan en la
      forma de Gordon con trozos de Hermite cúbicos, C1 y locales, de pendientes sin fijar (l140).
-     Lo siguiente de la 7c-2: esas leyes, Join multiple edges en el escritorio y el cuadro Loft
-     Settings.
+     **El cuadro Loft Settings, hecho** (13/12/2026, escritorio d01 y l153): Settings lo abre en
+     el editor, en los 22 idiomas (los rótulos de acadres 33662, 33771–33774, 9018 y 9020 en los
+     diez de AutoCAD; los de la ayuda en japonés, coreano y chino, el diálogo no estando en
+     disco; nuestros, †, en los otros ocho), sobre LOFTNORMALS, LOFTANG1/2, LOFTMAG1/2 y
+     LOFTPARAM; su OK hace el loft con lo que tiene y acaba **sin escribir ninguna variable**
+     (Normal to la primera dio el 5069.8203 de LOFTNORMALS 2 con LOFTNORMALS en 1; los ángulos
+     30 y 60 con magnitudes 1 y 2, el 3813.5219 de la consola sin tocar LOFTANG1 ni LOFTMAG1), su
+     Cancel vuelve a las opciones; lo que el núcleo no construye (Normal to, Draft angles, Close,
+     G2 en un punto) dice la última línea, como las variables. **Join multiple edges, investigado
+     y no construido** (l149–l152): une aristas de un sólido elegidas en SUbobject (Ctrl en el
+     escritorio) y el loft por ellas es siempre una LOFTEDSURFACE, nunca un sólido, aun en MOde
+     SOlid; aquí no hay superficies. Lo siguiente de la 7c-2: las leyes de Guides y del
+     emparejamiento.
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los

@@ -100,6 +100,10 @@ sources above, 12/12/2026.
 AutoCAD's own dialogs that MellowCAD does not have keep their English names in prose, as the
 courses write them: whoever reads them has the English AutoCAD.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «הגדרות Loft», «ישרה», «התאמה חלקה», «ניצב אל:», «זוויות שיפוע», «סגירת המשטח או הגוף».
+
 ## Register
 
 As Microsoft's Hebrew style asks since 2022, and so that no reader is addressed as one gender: a

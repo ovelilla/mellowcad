@@ -1227,5 +1227,31 @@
     "invalid": "無效的輸入。",
     "ok": "確定",
     "cancel": "取消"
+  },
+  "LoftSettings": {
+    "title": "斷面混成設定",
+    "surfaceControl": "斷面處的曲面控制",
+    "ruled": "直紋面",
+    "smoothFit": "平滑擬合",
+    "startContinuity": "起始連續性:",
+    "startBulge": "起始凸度:",
+    "endContinuity": "結束連續性:",
+    "endBulge": "結束凸度:",
+    "normalTo": "法線指向:",
+    "normalStart": "起始斷面",
+    "normalEnd": "結束斷面",
+    "normalBoth": "起始與結束斷面",
+    "normalAll": "所有斷面",
+    "draftAngles": "拔模角度",
+    "startAngle": "起始角度:",
+    "startMagnitude": "起始大小:",
+    "endAngle": "結束角度:",
+    "endMagnitude": "結束大小:",
+    "close": "封閉曲面或實體",
+    "periodic": "週期性 (平滑端點)",
+    "invalidAngle": "拔模角度無效，請輸入新角度。",
+    "invalidMagnitude": "無效的大小，請輸入有效值。",
+    "ok": "確定",
+    "cancel": "取消"
   }
 }

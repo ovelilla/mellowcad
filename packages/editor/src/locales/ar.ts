@@ -1402,6 +1402,32 @@ export const ar: EditorLocale = {
       "invalid": "إدخال غير صالح.",
       "ok": "موافق",
       "cancel": "إلغاء"
+    },
+    "LoftSettings": {
+      "title": "إعدادات الانتقال بين المقاطع",
+      "surfaceControl": "التحكم في السطح عند المقاطع العرضية",
+      "ruled": "مسطّر",
+      "smoothFit": "ملاءمة ناعمة",
+      "startContinuity": "استمرارية البداية:",
+      "startBulge": "مقدار انتفاخ البداية:",
+      "endContinuity": "استمرارية النهاية:",
+      "endBulge": "مقدار انتفاخ النهاية:",
+      "normalTo": "عمودي على:",
+      "normalStart": "المقطع العرضي الأول",
+      "normalEnd": "المقطع العرضي الأخير",
+      "normalBoth": "المقطعان العرضيان الأول والأخير",
+      "normalAll": "كل المقاطع العرضية",
+      "draftAngles": "زوايا السحب",
+      "startAngle": "زاوية البداية:",
+      "startMagnitude": "مقدار البداية:",
+      "endAngle": "زاوية النهاية:",
+      "endMagnitude": "مقدار النهاية:",
+      "close": "إغلاق السطح أو المجسم",
+      "periodic": "دوري (نهايات ناعمة)",
+      "invalidAngle": "زاوية سحب غير صالحة، أدخل زاوية جديدة.",
+      "invalidMagnitude": "مقدار غير صالح، أدخل قيمة صالحة.",
+      "ok": "موافق",
+      "cancel": "إلغاء"
     }
   }
 }

@@ -4,6 +4,10 @@
 #   items <ctrl>            a combo box's entries (CB_GETLBTEXT), e.g. Files of type, 13002
 #   select <ctrl> <index>   picks an entry and tells the dialog (CBN_SELCHANGE)
 #   settext <ctrl> <text>   writes a field (WM_SETTEXT, then EN_CHANGE)
+#   enter <ctrl> <text>     writes a field as typed and left: WM_SETTEXT, then EN_SETFOCUS,
+#                           EN_CHANGE and EN_KILLFOCUS, posted (a dialog that reads its fields as
+#                           they lose focus, LOFT's Loft Settings, takes nothing from settext; a
+#                           refusal it opens then is a box of its own: wins.ps1, post.ps1)
 #   click <ctrl>            BM_CLICK on a button, posted (OK 1, Cancel 2)
 #   check|uncheck <ctrl>    a check box set, the dialog told (BN_CLICKED)
 #   state <ctrl>            a check box's state and whether it is enabled
@@ -63,6 +67,10 @@ switch ($op) {
   }
   "select" { [D]::SendMessage($c, 0x14E, [IntPtr][int]$arg, [IntPtr]::Zero) | Out-Null; & $notify 1 }
   "settext" { [D]::SendMessage($c, 0x0C, [IntPtr]::Zero, $arg) | Out-Null; & $notify 0x300 }
+  "enter" {
+    [D]::SendMessage($c, 0x0C, [IntPtr]::Zero, $arg) | Out-Null
+    foreach ($code in 0x100, 0x300, 0x200) { [D]::PostMessage($parent, 0x111, [IntPtr](($code -shl 16) -bor $id), $c) | Out-Null }
+  }
   "click" { [D]::PostMessage($c, 0xF5, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null }
   "check" { [D]::SendMessage($c, 0xF1, [IntPtr]1, [IntPtr]::Zero) | Out-Null; & $notify 0 }
   "uncheck" { [D]::SendMessage($c, 0xF1, [IntPtr]0, [IntPtr]::Zero) | Out-Null; & $notify 0 }

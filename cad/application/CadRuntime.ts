@@ -171,6 +171,7 @@ import { PasteTool } from "./tools/PasteTool"
 import { SystemVariableTool } from "./tools/SystemVariableTool"
 import { UnitsTool } from "./tools/UnitsTool"
 import { PointStyleTool } from "./tools/PointStyleTool"
+import { LoftTool } from "./tools/LoftTool"
 import { StyleDialogTool } from "./tools/StyleDialogTool"
 import { SaveAsTool } from "./tools/SaveAsTool"
 import { formatVariable, systemVariableNamed } from "./systemVariables"
@@ -230,6 +231,7 @@ import {
   DynamicInputUi,
   EngineState,
   SaveAsChoice,
+  LoftSettings,
   SaveAsDialog,
   ObjectType,
   RolloverUi,
@@ -6506,6 +6508,24 @@ export class CadRuntime extends Observable {
   }
 
   /**
+   * The Loft Settings dialog's answer: OK with what it holds lofts and ends
+   * LOFT, Cancel (null) asks LOFT's options again.
+   */
+  answerLoftSettings(choice: LoftSettings | null): void {
+    const tool = this.activeTool
+    if (!(tool instanceof LoftTool)) return
+    const outcome = tool.answerSettings(choice, this.toolContext)
+    if (outcome === "unhandled") return
+    if (outcome === "end") {
+      this.resetTracking()
+      this.returnToNeutralTool()
+    }
+    this.invalidateState()
+    this.host.requestRender()
+    this.host.focusSurface()
+  }
+
+  /**
    * The Unsaved Changes dialog's answer: Yes keeps the text as Ctrl+Enter
    * does, No is the Escape it held back (nothing is made), Cancel goes back
    * to the editor as it was (desktop text/d05-5). Its `Always perform my
@@ -9420,6 +9440,10 @@ export class CadRuntime extends Observable {
       unitsDialog: this.unitsDialog,
       pointStyleDialog: this.pointStyleDialog,
       saveAsDialog: this.saveAsDialog,
+      loftSettingsDialog:
+        this.activeTool instanceof LoftTool
+          ? this.activeTool.settingsDialog(this.toolContext)
+          : null,
       lockedObjectsDialog: this.lockedObjectsDialog,
       unsavedTextDialog: this.unsavedTextDialog,
       textStyleChangeDialog: this.textStyleChange !== null,

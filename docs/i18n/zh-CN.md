@@ -252,6 +252,12 @@ took, not the Aec 顶部/底部). Colour 4 is 青 (colorRes 107, acui26res 17, a
 `ByLayer` as acadres 4221, colorRes 16 and the Properties toolbar show it (AecBaseRes' 随图层 is
 Architecture's). `*VARIES*` is not an `interface` key (ax26res 782 says *多种*).
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «放样设置»: its labels the help's page of it
+(GUID-92875EB0-38F4-47CA-A6BD-2F48BCB255FE), since the update's acadres 33662 is not on this disk,
+with a field's colon as the language's other dialogs write it; Normal to's list acadres 33771–33774;
+its two messages 9018 and 9020. «横截面上的曲面控制» (Surface control at cross sections, which the help
+leaves out) is ours (†).
+
 ## Register
 
 - **The help's 书面语**: impersonal, plain and dry, short sentences; 可以 and 请 where natural, 您

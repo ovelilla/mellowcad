@@ -1371,6 +1371,32 @@ export const tr: EditorLocale = {
       "invalid": "Geçersiz giriş.",
       "ok": "Tamam",
       "cancel": "İptal"
+    },
+    "LoftSettings": {
+      "title": "Loft ayarları",
+      "surfaceControl": "Kesitlerde yüzey denetimi",
+      "ruled": "Regle",
+      "smoothFit": "Yumuşak uydurma",
+      "startContinuity": "Başlangıç sürekliliği:",
+      "startBulge": "Başlangıç şişkinlik büyüklüğü:",
+      "endContinuity": "Bitiş sürekliliği:",
+      "endBulge": "Bitiş şişkinlik büyüklüğü:",
+      "normalTo": "Şuna dik:",
+      "normalStart": "Başlangıç kesiti",
+      "normalEnd": "Bitiş kesiti",
+      "normalBoth": "Başlangıç ve bitiş kesitleri",
+      "normalAll": "Tüm kesitler",
+      "draftAngles": "Kalıp çekme açıları",
+      "startAngle": "Başlangıç açısı:",
+      "startMagnitude": "Başlangıç büyüklüğü:",
+      "endAngle": "Bitiş açısı:",
+      "endMagnitude": "Bitiş büyüklüğü:",
+      "close": "Yüzeyi veya katıyı kapat",
+      "periodic": "Periyodik (yumuşak uçlar)",
+      "invalidAngle": "Geçersiz kalıp çekme açısı, yeni bir açı girin.",
+      "invalidMagnitude": "Geçersiz büyüklük, geçerli bir değer girin.",
+      "ok": "Tamam",
+      "cancel": "İptal"
     }
   }
 }

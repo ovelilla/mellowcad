@@ -1376,6 +1376,32 @@ export const pl: EditorLocale = {
       "invalid": "Niewłaściwe dane wejściowe.",
       "ok": "OK",
       "cancel": "Anuluj"
+    },
+    "LoftSettings": {
+      "title": "Ustawienia wyciągania złożonego",
+      "surfaceControl": "Sterowanie powierzchnią na przecięciach przekroju poprzecznego",
+      "ruled": "Powierzchnia prostokreślna",
+      "smoothFit": "Pasowanie gładkie",
+      "startContinuity": "Ciągłość początkowa:",
+      "startBulge": "Początkowa wielkość wypukłości:",
+      "endContinuity": "Ciągłość końcowa:",
+      "endBulge": "Końcowa wielkość wypukłości:",
+      "normalTo": "Normalna do:",
+      "normalStart": "Rozpocznij przekrój poprzeczny",
+      "normalEnd": "Zakończ przekrój poprzeczny",
+      "normalBoth": "Rozpocznij i zakończ przekroje poprzeczne",
+      "normalAll": "Wszystkie przekroje poprzeczne",
+      "draftAngles": "Kąty zbieżności",
+      "startAngle": "Kąt początkowy:",
+      "startMagnitude": "Wielkość początkowa:",
+      "endAngle": "Kąt końcowy:",
+      "endMagnitude": "Wielkość końcowa:",
+      "close": "Zamknij powierzchnię lub bryłę",
+      "periodic": "Okresowy (gładkie końce)",
+      "invalidAngle": "Nieprawidłowy kąt zbieżności. Podaj poprawną wartość.",
+      "invalidMagnitude": "Nieprawidłowa wielkość. Podaj poprawną wartość.",
+      "ok": "OK",
+      "cancel": "Anuluj"
     }
   }
 }

@@ -1366,6 +1366,32 @@ export const th: EditorLocale = {
       "invalid": "ข้อมูลที่ป้อนไม่ถูกต้อง",
       "ok": "ตกลง",
       "cancel": "ยกเลิก"
+    },
+    "LoftSettings": {
+      "title": "การตั้งค่า Loft",
+      "surfaceControl": "การควบคุมพื้นผิวที่หน้าตัด",
+      "ruled": "แบบเส้นตรง",
+      "smoothFit": "พอดีแบบเรียบ",
+      "startContinuity": "ความต่อเนื่องเริ่มต้น:",
+      "startBulge": "ขนาดการโป่งเริ่มต้น:",
+      "endContinuity": "ความต่อเนื่องสิ้นสุด:",
+      "endBulge": "ขนาดการโป่งสิ้นสุด:",
+      "normalTo": "ตั้งฉากกับ:",
+      "normalStart": "หน้าตัดเริ่มต้น",
+      "normalEnd": "หน้าตัดสิ้นสุด",
+      "normalBoth": "หน้าตัดเริ่มต้นและสิ้นสุด",
+      "normalAll": "หน้าตัดทั้งหมด",
+      "draftAngles": "มุมเอียง",
+      "startAngle": "มุมเริ่มต้น:",
+      "startMagnitude": "ขนาดเริ่มต้น:",
+      "endAngle": "มุมสิ้นสุด:",
+      "endMagnitude": "ขนาดสิ้นสุด:",
+      "close": "ปิดพื้นผิวหรือทรงตัน",
+      "periodic": "เป็นคาบ (ปลายเรียบ)",
+      "invalidAngle": "มุมเอียงไม่ถูกต้อง โปรดป้อนมุมใหม่",
+      "invalidMagnitude": "ขนาดไม่ถูกต้อง โปรดป้อนค่าที่ถูกต้อง",
+      "ok": "ตกลง",
+      "cancel": "ยกเลิก"
     }
   }
 }

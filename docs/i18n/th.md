@@ -73,6 +73,11 @@ sources above, 9–10/12/2026.
 AutoCAD's own dialogs that MellowCAD does not have keep their English names in prose, as the
 courses write them: whoever reads them has the English AutoCAD.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «การตั้งค่า Loft», «แบบเส้นตรง», «พอดีแบบเรียบ», «ตั้งฉากกับ:», «มุมเอียง»,
+«ปิดพื้นผิวหรือทรงตัน».
+
 ## Register
 
 Polite and plain, as Thai Windows and the courses write it: labels and steps as bare verbs without

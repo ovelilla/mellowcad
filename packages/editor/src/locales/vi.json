@@ -1227,5 +1227,31 @@
     "invalid": "Dữ liệu nhập không hợp lệ.",
     "ok": "OK",
     "cancel": "Hủy"
+  },
+  "LoftSettings": {
+    "title": "Thiết lập Loft",
+    "surfaceControl": "Điều khiển bề mặt tại các mặt cắt",
+    "ruled": "Kẻ thẳng",
+    "smoothFit": "Khớp trơn",
+    "startContinuity": "Độ liên tục đầu:",
+    "startBulge": "Độ phồng đầu:",
+    "endContinuity": "Độ liên tục cuối:",
+    "endBulge": "Độ phồng cuối:",
+    "normalTo": "Vuông góc với:",
+    "normalStart": "Mặt cắt đầu",
+    "normalEnd": "Mặt cắt cuối",
+    "normalBoth": "Mặt cắt đầu và cuối",
+    "normalAll": "Mọi mặt cắt",
+    "draftAngles": "Góc thoát khuôn",
+    "startAngle": "Góc đầu:",
+    "startMagnitude": "Độ lớn đầu:",
+    "endAngle": "Góc cuối:",
+    "endMagnitude": "Độ lớn cuối:",
+    "close": "Đóng bề mặt hoặc khối rắn",
+    "periodic": "Tuần hoàn (đầu trơn)",
+    "invalidAngle": "Góc thoát khuôn không hợp lệ, hãy nhập góc mới.",
+    "invalidMagnitude": "Độ lớn không hợp lệ, hãy nhập giá trị hợp lệ.",
+    "ok": "OK",
+    "cancel": "Hủy"
   }
 }

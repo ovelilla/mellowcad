@@ -187,6 +187,10 @@ more are key names and file types).
 | Layers | Lock, Locked, Unlocked | Zárolás, Zárolt, Felszabadított | AcLayer `Lock`, ax26res 921, 1002 | partial |
 | Editor | Snap X, the command line's placeholder, the Blocks palette, the layer dialogs | Raszter X †, Írjon be egy parancsot (VONAL, ME, M…) †, … | ours, from the neighbouring words | — |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Pásztázási beállítások»: every label
+acadres 33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two
+messages 9018 and 9020.
+
 ## The command language, how it was set
 
 - **The console**, the 454 probes `console-pair.mjs --lang hu --select` picked, run in hu-HU on

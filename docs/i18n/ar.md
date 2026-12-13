@@ -240,6 +240,11 @@ marks a choice between competing terms that a native review should settle first 
 |  | Sweeps, lofts, meshes, rendering (what 3D still lacks) | المسح على مسار، الانتقال بين المقاطع، الشبكات، الإظهار (L, as the FAQ's 3D answer) |
 |  | Overall scale (a dimension style's) | المقياس العام لنمط البُعد (L, as the Dimension styles row) |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «إعدادات الانتقال بين المقاطع», «مسطّر», «ملاءمة ناعمة», «عمودي على:», «زوايا السحب», «إغلاق السطح
+أو المجسم».
+
 ## Register
 
 - **Arabic:** Modern Standard Arabic, neutral across the region. The landing speaks to the reader

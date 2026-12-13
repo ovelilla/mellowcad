@@ -18,6 +18,7 @@ import {
   ObjectType,
   PaletteId,
   SaveAsChoice,
+  LoftSettings,
   SelectionScope,
   ShortcutMenuAction,
   StyleDialog,
@@ -946,6 +947,15 @@ export class CadEngine {
   /** Shows or hides the Point Style dialog; closing it ends PTYPE. */
   setPointStyleDialog(open: boolean): void {
     this.runtime.setPointStyleDialog(open)
+  }
+
+  /**
+   * The Loft Settings dialog's answer: OK with what it holds (LOFT lofts
+   * with it and ends, no variable written), or null for Cancel (LOFT asks
+   * its options again).
+   */
+  answerLoftSettings(choice: LoftSettings | null): void {
+    this.runtime.answerLoftSettings(choice)
   }
 
   /** The Point Style dialog's OK: PDMODE and PDSIZE, one step. */

@@ -1377,6 +1377,32 @@ export const ptBR: EditorLocale = {
       "invalid": "Entrada não válida.",
       "ok": "OK",
       "cancel": "Cancelar"
+    },
+    "LoftSettings": {
+      "title": "Configurações de Elevar",
+      "surfaceControl": "Controle de superfície em seções transversais",
+      "ruled": "Regrado",
+      "smoothFit": "Ajuste suave",
+      "startContinuity": "Iniciar continuidade:",
+      "startBulge": "Iniciar a magnitude da saliência:",
+      "endContinuity": "Finalizar continuidade:",
+      "endBulge": "Finalizar magnitude da saliência:",
+      "normalTo": "Normal para:",
+      "normalStart": "Seção transversal inicial",
+      "normalEnd": "Seção transversal final",
+      "normalBoth": "Seções transversais inicial e final",
+      "normalAll": "Todas as seções transversais",
+      "draftAngles": "Ângulos de inclinação",
+      "startAngle": "Ângulo inicial:",
+      "startMagnitude": "Magnitude inicial:",
+      "endAngle": "Ângulo final:",
+      "endMagnitude": "Magnitude final:",
+      "close": "Fechar superfície ou sólido",
+      "periodic": "Periódico (extremidades suaves)",
+      "invalidAngle": "Ângulo de inclinação inválido, insira um novo ângulo.",
+      "invalidMagnitude": "Magnitude inválida, insira um valor válido.",
+      "ok": "OK",
+      "cancel": "Cancelar"
     }
   }
 }

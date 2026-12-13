@@ -145,6 +145,12 @@ Style's 点の表示イメージ; the dashed command-line tools'
 回転寸法, `setvar` 変数設定, `atLeast` 最小, `uniform` 均一, `controlPointX` 制御点 X. Dialog labels keep
 AutoCAD's half-width colon (`ファイル名:`).
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «ロフトの設定»: its labels the help's page of it
+(GUID-92875EB0-38F4-47CA-A6BD-2F48BCB255FE), since the update's acadres 33662 is not on this disk,
+with a field's colon as the language's other dialogs write it; Normal to's list acadres 33771–33774;
+its two messages 9018 and 9020. «断面でのサーフェス コントロール» (Surface control at cross sections, which the
+help leaves out) is ours (†).
+
 ## The site's words
 
 The site, the "Use" pages, the 101 command notes and the 12 exercises were written from the

@@ -180,6 +180,98 @@ export interface SaveAsChoice {
 }
 
 /**
+ * Loft Settings' Surface control at cross sections, as LOFTNORMALS numbers
+ * it: Ruled (0), Smooth Fit (1), Normal to (2 to 5) and Draft angles (6).
+ */
+export type LoftSurfaceControl = "ruled" | "smooth" | "normal" | "draft"
+
+/** Normal to's list, in its order: LOFTNORMALS 2 to 5. */
+export const LOFT_NORMALS_TO: readonly ["start", "end", "both", "all"] = [
+  "start",
+  "end",
+  "both",
+  "all",
+]
+
+export type LoftNormalTo = (typeof LOFT_NORMALS_TO)[number]
+
+/** The continuity lists' entries. */
+export type LoftContinuity = "G0" | "G1" | "G2"
+
+/** What the Loft Settings dialog holds, and what its OK lofts with. */
+export interface LoftSettings {
+  readonly surface: LoftSurfaceControl
+  readonly normalTo: LoftNormalTo
+  /** The draft angles, in degrees, and their magnitudes. */
+  readonly startAngle: number
+  readonly endAngle: number
+  readonly startMagnitude: number
+  readonly endMagnitude: number
+  /** Smooth Fit's continuity and bulge magnitude at each end. */
+  readonly startContinuity: LoftContinuity
+  readonly endContinuity: LoftContinuity
+  readonly startBulge: number
+  readonly endBulge: number
+  /** Close surface or solid, and Periodic (smooth ends) under it. */
+  readonly close: boolean
+  readonly periodic: boolean
+}
+
+/**
+ * LOFT's Loft Settings dialog (its Settings option), with what it opens on:
+ * the drawing's LOFTNORMALS, LOFTANG1 and LOFTANG2, LOFTMAG1 and LOFTMAG2 and
+ * LOFTPARAM, and the run's continuity and bulge (desktop loft/d01). The host
+ * draws it and answers with `answerLoftSettings`.
+ */
+export interface LoftSettingsDialog {
+  readonly settings: LoftSettings
+  /** Whether Close surface or solid can be checked: three or more sections. */
+  readonly canClose: boolean
+  /** The ends whose continuity and bulge can be set: those at a point. */
+  readonly tips: { readonly start: boolean; readonly end: boolean }
+  /** AUPREC: the places an angle field shows. */
+  readonly anglePrecision: number
+}
+
+/** Which of the Loft Settings dialog's controls take input, by what it holds. */
+export interface LoftSettingsEnabled {
+  readonly normalTo: boolean
+  readonly draft: boolean
+  readonly startTip: boolean
+  readonly endTip: boolean
+  /** Normal to's and Draft angles' own buttons. */
+  readonly endsShaped: boolean
+  readonly close: boolean
+  readonly periodic: boolean
+}
+
+/**
+ * The Loft Settings dialog's rules (desktop loft/d01): each choice's fields
+ * take input only while it is chosen, the continuity lists only at an end
+ * at a point; Close only with three or more sections, under Ruled or Smooth
+ * Fit, and while it is checked Normal to and Draft angles cannot be chosen;
+ * Periodic only under Close with Smooth Fit.
+ */
+export function loftSettingsEnabled(
+  dialog: LoftSettingsDialog,
+  settings: LoftSettings
+): LoftSettingsEnabled {
+  const smooth = settings.surface === "smooth"
+  const close =
+    dialog.canClose &&
+    (settings.surface === "ruled" || settings.surface === "smooth")
+  return {
+    normalTo: settings.surface === "normal",
+    draft: settings.surface === "draft",
+    startTip: smooth && dialog.tips.start,
+    endTip: smooth && dialog.tips.end,
+    endsShaped: !(close && settings.close),
+    close,
+    periodic: close && settings.close && smooth,
+  }
+}
+
+/**
  * The palettes, each a window of its own: Properties, the Layer Properties
  * Manager and Blocks.
  */
@@ -885,6 +977,11 @@ export interface EngineState {
    * with `saveAs` or closes it with `setSaveAsDialog(false)`.
    */
   readonly saveAsDialog: SaveAsDialog | null
+  /**
+   * LOFT's Loft Settings dialog while it shows, or null. Its OK lofts with
+   * what it holds and ends LOFT; its Cancel goes back to LOFT's options.
+   */
+  readonly loftSettingsDialog: LoftSettingsDialog | null
   /**
    * The task dialog `Properties - Locked objects`, with how many objects on a
    * locked layer an edit left out of the selection, or null while it is not

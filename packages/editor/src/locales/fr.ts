@@ -1373,6 +1373,32 @@ export const fr: EditorLocale = {
       "invalid": "Entrée incorrecte.",
       "ok": "OK",
       "cancel": "Annuler"
+    },
+    "LoftSettings": {
+      "title": "Paramètres de lissage",
+      "surfaceControl": "Contrôle de la surface au niveau des coupes",
+      "ruled": "Réglée",
+      "smoothFit": "Lissée/ajustée",
+      "startContinuity": "Continuité de départ:",
+      "startBulge": "Magnitude de courbure de départ:",
+      "endContinuity": "Continuité de fin:",
+      "endBulge": "Magnitude de courbure de fin:",
+      "normalTo": "Normal par rapport à:",
+      "normalStart": "Coupe de départ",
+      "normalEnd": "Coupe de fin",
+      "normalBoth": "Coupes de départ et de fin",
+      "normalAll": "Toutes les coupes",
+      "draftAngles": "Angles de dépouille",
+      "startAngle": "Angle de départ:",
+      "startMagnitude": "Magnitude de départ:",
+      "endAngle": "Angle de fin:",
+      "endMagnitude": "Magnitude de fin:",
+      "close": "Fermer la surface ou le solide",
+      "periodic": "Périodique (extrémités lisses)",
+      "invalidAngle": "Angle de dépouille incorrect, veuillez entrer un nouvel angle.",
+      "invalidMagnitude": "Magnitude incorrecte, veuillez entrer une valeur correcte.",
+      "ok": "OK",
+      "cancel": "Annuler"
     }
   }
 }

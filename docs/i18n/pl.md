@@ -182,6 +182,10 @@ Punkt»), the ViewCube's faces from the desktop, 34 ours. The editor: by id from
 `Layers.unlocked` is «Odblokowana», where Autodesk's «Odblokowane» does not agree with
 «Zablokowana», «Włączona», «Wyłączona» beside it.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Ustawienia wyciągania złożonego»: every
+label acadres 33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its
+two messages 9018 and 9020.
+
 ## The command language, how it was set
 
 - **The console**, the 434 probes `console-pair.mjs --lang pl --select` picked that run in pl-PL,

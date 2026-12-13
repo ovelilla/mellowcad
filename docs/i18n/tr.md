@@ -98,6 +98,11 @@ numbers are the courses above.
 AutoCAD's own dialogs that MellowCAD does not have keep their English names in prose (Drafting
 Settings, Enhanced Attribute Editor), as the courses write them.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «Loft ayarları», «Regle», «Yumuşak uydurma», «Şuna dik:», «Kalıp çekme açıları», «Yüzeyi veya
+katıyı kapat».
+
 ## Register
 
 Formal, as Turkish Windows and the MEGEP modules write it: the plural imperative without a pronoun

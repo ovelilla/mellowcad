@@ -130,6 +130,11 @@ Join where «reuniune» is Union; «anulare» Undo where the button «Anulați»
 Office's Go To; «comandă rapidă» a keyboard shortcut and, in the architecture book, an alias. Each
 is given to one concept above, and the others take another word.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «Setări trecere prin secțiuni», «Riglată», «Ajustare netedă», «Normală la:», «Unghiuri de
+înclinare», «Închidere suprafață sau solid».
+
 ## Register
 
 As Microsoft's Romanian style: sentence case, never English title case («Text multilinie», not

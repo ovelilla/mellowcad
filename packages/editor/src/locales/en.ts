@@ -1377,6 +1377,32 @@ export const en: EditorCatalog = {
       "invalid": "Invalid input.",
       "ok": "OK",
       "cancel": "Cancel"
+    },
+    "LoftSettings": {
+      "title": "Loft Settings",
+      "surfaceControl": "Surface control at cross sections",
+      "ruled": "Ruled",
+      "smoothFit": "Smooth Fit",
+      "startContinuity": "Start continuity:",
+      "startBulge": "Start bulge magnitude:",
+      "endContinuity": "End continuity:",
+      "endBulge": "End bulge magnitude:",
+      "normalTo": "Normal to:",
+      "normalStart": "Start cross section",
+      "normalEnd": "End cross section",
+      "normalBoth": "Start and End cross sections",
+      "normalAll": "All cross sections",
+      "draftAngles": "Draft angles",
+      "startAngle": "Start angle:",
+      "startMagnitude": "Start magnitude:",
+      "endAngle": "End angle:",
+      "endMagnitude": "End magnitude:",
+      "close": "Close surface or solid",
+      "periodic": "Periodic (smooth ends)",
+      "invalidAngle": "Invalid draft angle, please enter a new angle.",
+      "invalidMagnitude": "Invalid magnitude, please enter a valid value.",
+      "ok": "OK",
+      "cancel": "Cancel"
     }
   }
 }

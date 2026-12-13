@@ -1229,5 +1229,31 @@ declare const source: {
     "ok": string
     "cancel": string
   }
+  "LoftSettings": {
+    "title": string
+    "surfaceControl": string
+    "ruled": string
+    "smoothFit": string
+    "startContinuity": string
+    "startBulge": string
+    "endContinuity": string
+    "endBulge": string
+    "normalTo": string
+    "normalStart": string
+    "normalEnd": string
+    "normalBoth": string
+    "normalAll": string
+    "draftAngles": string
+    "startAngle": string
+    "startMagnitude": string
+    "endAngle": string
+    "endMagnitude": string
+    "close": string
+    "periodic": string
+    "invalidAngle": string
+    "invalidMagnitude": string
+    "ok": string
+    "cancel": string
+  }
 }
 export default source

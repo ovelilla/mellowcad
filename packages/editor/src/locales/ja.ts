@@ -1373,6 +1373,32 @@ export const ja: EditorLocale = {
       "invalid": "無効な入力です。",
       "ok": "OK",
       "cancel": "キャンセル"
+    },
+    "LoftSettings": {
+      "title": "ロフトの設定",
+      "surfaceControl": "断面でのサーフェス コントロール",
+      "ruled": "ルールド",
+      "smoothFit": "スムーズ フィット",
+      "startContinuity": "始点の連続性:",
+      "startBulge": "始点のふくらみの大きさ:",
+      "endContinuity": "終点の連続性:",
+      "endBulge": "終点のふくらみの大きさ:",
+      "normalTo": "法線の作成先:",
+      "normalStart": "開始断面",
+      "normalEnd": "終了断面",
+      "normalBoth": "開始断面および終了断面",
+      "normalAll": "すべての断面",
+      "draftAngles": "勾配角度",
+      "startAngle": "開始角度:",
+      "startMagnitude": "開始の大きさ:",
+      "endAngle": "終了角度:",
+      "endMagnitude": "終了の大きさ:",
+      "close": "サーフェスまたはソリッドを閉じる",
+      "periodic": "周期的(スムーズ端点)",
+      "invalidAngle": "勾配角度が無効です。新しい角度を入力してください。",
+      "invalidMagnitude": "大きさが無効です。有効な角度を入力してください。",
+      "ok": "OK",
+      "cancel": "キャンセル"
     }
   }
 }

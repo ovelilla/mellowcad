@@ -103,6 +103,11 @@ intersection, a section, a Boolean intersect and, in workshop talk, a cut; «π�
 and an array; «μετατόπιση» an offset, a displacement and a pan; «πίνακας» a panel, a table and a
 matrix. Each is given to one concept above, and the others take another word.
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026) is ours (†) throughout, with no AutoCAD in
+the language: English's labels (acadres 33662, 33771–33774, 9018, 9020) worded with the terms above
+— «Ρυθμίσεις σύνδεσης διατομών», «Ευθειογενής», «Ομαλή προσαρμογή», «Κάθετα σε:», «Γωνίες κλίσης»,
+«Κλείσιμο επιφάνειας ή στερεού».
+
 ## Register
 
 As Microsoft's Greek style: a label, a button, a menu item or a tab is a noun in sentence case

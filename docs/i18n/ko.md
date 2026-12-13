@@ -220,6 +220,12 @@ compass 북 동 남 서 (unitsRes 501, as Japanese; the single pairing is the un
 4 is 하늘색 (colorRes, acui26res, acadres 4507) over AcOpmExtRes' 청록색; ByLayer stays `ByLayer` as
 acadres 4221 and the Properties toolbar show it (colorRes' button says 도면층별).
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «로프트 설정»: its labels the help's page of it
+(GUID-92875EB0-38F4-47CA-A6BD-2F48BCB255FE), since the update's acadres 33662 is not on this disk,
+with a field's colon as the language's other dialogs write it; Normal to's list acadres 33771–33774;
+its two messages 9018 and 9020. «횡단면에서 표면 조절» (Surface control at cross sections, which the help
+leaves out) is ours (†).
+
 ## The site's words
 
 The site, the "Use" pages, the 103 command notes and the 12 exercises were written from the

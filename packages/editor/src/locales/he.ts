@@ -1388,6 +1388,32 @@ export const he: EditorLocale = {
       "invalid": "קלט לא חוקי.",
       "ok": "אישור",
       "cancel": "ביטול"
+    },
+    "LoftSettings": {
+      "title": "הגדרות Loft",
+      "surfaceControl": "בקרת משטח בחתכי הרוחב",
+      "ruled": "ישרה",
+      "smoothFit": "התאמה חלקה",
+      "startContinuity": "רציפות התחלה:",
+      "startBulge": "גודל בליטת התחלה:",
+      "endContinuity": "רציפות סיום:",
+      "endBulge": "גודל בליטת סיום:",
+      "normalTo": "ניצב אל:",
+      "normalStart": "חתך הרוחב הראשון",
+      "normalEnd": "חתך הרוחב האחרון",
+      "normalBoth": "חתכי הרוחב הראשון והאחרון",
+      "normalAll": "כל חתכי הרוחב",
+      "draftAngles": "זוויות שיפוע",
+      "startAngle": "זווית התחלה:",
+      "startMagnitude": "גודל התחלה:",
+      "endAngle": "זווית סיום:",
+      "endMagnitude": "גודל סיום:",
+      "close": "סגירת המשטח או הגוף",
+      "periodic": "מחזורי (קצוות חלקים)",
+      "invalidAngle": "זווית שיפוע לא חוקית. הזן זווית חדשה.",
+      "invalidMagnitude": "גודל לא חוקי. הזן ערך חוקי.",
+      "ok": "אישור",
+      "cancel": "ביטול"
     }
   }
 }

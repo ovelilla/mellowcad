@@ -2358,6 +2358,26 @@ the sections as if no guide were given, saying no code even for one short of a s
 cylinder straight up; l144: the cone between unequal circles; l148). LIST's `Guide curves: n` (l128); DELOBJ 2 and 3 erase the guides too, 1 keeps
 them (l129, l130, l146).
 
+Settings (desktop loft/d01, 13/12/2026) shows the Loft Settings dialog, as the desktop's does (the
+console asks the options again, l153), in every language: Surface control at cross sections —
+Ruled, Smooth Fit with each end's continuity (G0, G1, G2) and bulge magnitude, Normal to with its
+list (Start cross section, End cross section, Start and End cross sections, All cross sections),
+Draft angles with each end's angle and magnitude — and Close surface or solid with Periodic
+(smooth ends) under it (acadres 33662, 33771–33774). It opens on LOFTNORMALS (3: Normal to, End
+cross section; off Normal to the list shows All cross sections), LOFTANG1 and LOFTANG2, LOFTMAG1
+and LOFTMAG2, LOFTPARAM's Close and Periodic; each choice's fields take input only while it is
+chosen; Smooth Fit's lists and bulges are greyed at G0 and 0 with no point (with POint's end,
+the run's: **unverified**); Close only with three or more sections and under Ruled or Smooth Fit,
+Periodic only under Close with Smooth Fit, ticked as Close is. An angle field negative or no
+number says `Invalid draft angle, please enter a new angle.` (9020) as it loses focus, a
+magnitude `Invalid magnitude, please enter a valid value.` (9018); an angle past a turn is brought
+into it (400 shows 40) and shown at AUPREC (0.5 shows 1). OK lofts through the sections with what
+it holds and ends LOFT, DELOBJ as ever, **writing no variable**: Normal to the start made
+LOFTNORMALS 2's 5069.8203 with LOFTNORMALS still 1, draft angles 30 and 60 with magnitudes 1 and 2
+the console's 3813.5219 with LOFTANG1 and LOFTMAG1 untouched, and the next dialog opens on the
+variables again. Cancel and Escape ask the options again. What the kernel does not build — Normal
+to, Draft angles, Close, G2 at a point — says the last line, as the variables do.
+
 **Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),
 a square and a pentagon (l10). Measured on 2027 (12/12/2026, l51–l58 and ~100 scratch probes like
 them, MPDUMP to a file): between a straight side and an arc each point is at the same fraction of
@@ -2387,8 +2407,15 @@ l65 0.19 %, l37 0.52 % off), so refused; a point in its section's plane, where A
 of no volume (l49), refused. Join multiple edges, which asks `Select edges that are to be joined
 into a single cross section:` and, in the console, refuses lines whatever their order, closed or
 open, picked one by one or in a window: `The selected edges do not meet end-to-end to form a single
-cross section`, the prompt again, Enter back at the sections' (l67, l68); what it joins (the help's
-edge subobjects, of a solid or a surface) **unverified** on the desktop. Along a path (l69–l112):
+cross section`, the prompt again, Enter back at the sections' (l67, l68); a solid picked whole is
+`Selected cross section is not a valid type.` at its Enter (l149). It joins the edges of a solid
+picked in SUbobject (the console's typed `_SU`, as Ctrl's pick on the desktop), each `1 found, n
+total` (l150), and the loft through them is a LOFTEDSURFACE, never a solid, even in MOde SOlid
+and from a cylinder's one closed edge (l150, l152): an associative procedural surface tied to the
+edges, whose option prompt offers COntinuity and Bulge magnitude (the continuity with the solid's
+faces). There are no surfaces here, so Join stays refused; so are edges picked in SUbobject at the
+sections' prompt (l151: `Cannot loft an object of this type.` and the last line run into `1
+found`, `1 was filtered out`), and Join at Guides' prompt (not probed). Along a path (l69–l112):
 a polyline of several segments, whose stations ACIS reads on a fit of its own (l101: Brep.GetVolume
 2635.2059, MASSPROP 2635.1580; neither the vertices' parameter, the length nor the chords), and a
 spline-fit polyline; a path out of a plane (l99: ellipses at a 3D spline's ends, 2621.7698 where the
@@ -2415,7 +2442,7 @@ local (a guide's weight nothing past its neighbours), whose slopes no rule tried
 a spline-fit one; POint or Close with a guide (not probed); Join multiple edges at this prompt
 (**unverified**, as the sections'); the preview, which the desktop keeps without the guides while
 it asks and turns into the guided one, the guide highlighted, once one is picked (13/12/2026).
-Settings and the Loft Settings dialog; LOFTNORMALS 2–6 (the variables kept, the loft refused): Normal to puts the tangent along the
+LOFTNORMALS 2–6, or the dialog's Normal to and Draft angles (the loft refused): Normal to puts the tangent along the
 normal at twice the centres' distance (l60: 40 for 20, 41.7612 for 20.8806), and leaves the other end
 by a law not pinned (l60: −10.3078 along the axis where the parabola gives 0); Draft angles take
 LOFTANG1 and LOFTANG2 from the section's plane and LOFTMAG1 and LOFTMAG2 as the tangents' lengths
@@ -2425,8 +2452,9 @@ LOFTPARAM's Close and Periodic, through sections turned round an axis whose spac
 (l63), and LOFTPARAM without no twist or align direction (each **unverified**) — each saying AutoCAD's
 last line of a loft it cannot make, `The selected entities are not valid.` (l30, 33622), and ending;
 the preview of the solid AutoCAD shows once a loft can be made (the console adds it as the second
-section is found, l45's trace: picking or `_L` then finds the preview) and its grips (desktop,
-**unverified**); its isolines (ACIS's NurbSurface's, split as an extruded spline's, **unverified**);
+section is found, l45's trace: picking or `_L` then finds the preview), what it shows while the
+Loft Settings dialog is open, and its grips (desktop, **unverified**); the dialog's Help (no page
+answers it here); its isolines (ACIS's NurbSurface's, split as an extruded spline's, **unverified**);
 the palette's Surface rows; the second line AutoCAD says filtering an open curve out of closed ones
 when it is the oldest of the find, `Cannot create a solid from open cross sections.` (l32, l34; not
 l33, the line between the circles), not reproduced; French's default, which its console writes

@@ -178,6 +178,10 @@ leaves the Layer Properties Manager's On and Off in English (`N AcLayer On`), an
 | ViewCube | The cube's faces | ALTO, BASSO, FRONTE, RETRO, SINISTRA, DESTRA | the desktop (names/d01); not AcVMToolsRes 632's `Indietro` | yes |
 | Editor | The layer dialogs, the ViewCube's rotate arrows, the status bar's snap and polar settings, the command line's placeholder | «Layer - Non eliminato», «Ruota in senso orario», «Snap polare», «Digitare un comando (LINEA, TA, CP…)» | ours, in Autodesk's impersonal style (AcTaskDialogs is BAML, not read) | — |
 
+The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Impostazioni loft»: every label acadres
+33662's, the `&` of its access key dropped; Normal to's list acadres 33771–33774; its two messages
+9018 and 9020.
+
 ## The command language, how it was set
 
 - **The console**, 420 of the 440 probes `console-pair.mjs --lang it --select` picked (the other

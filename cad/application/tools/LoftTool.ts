@@ -19,6 +19,11 @@ import type { PromptId } from "../../locales/types"
 import type { MessageId } from "../EngineText"
 import { ScenePrimitive } from "../../scene/types"
 import {
+  LOFT_NORMALS_TO,
+  LoftSettings,
+  LoftSettingsDialog,
+} from "../EngineState"
+import {
   CommandOption,
   CommandOptionOutcome,
   HeldVariables,
@@ -53,6 +58,8 @@ type LoftState =
   | { readonly phase: "path"; readonly ids: readonly EntityId[] }
   /** Guides' `Select guide profiles or [Join multiple edges]:`, the sections kept. */
   | { readonly phase: "guides"; readonly ids: readonly EntityId[] }
+  /** Settings' Loft Settings dialog showing, the sections kept: no prompt until it closes. */
+  | { readonly phase: "settings"; readonly ids: readonly EntityId[] }
   /** POint's: the start point while none is in the set yet, else the end, which closes it. */
   | { readonly phase: "point"; readonly end: boolean }
   /** COntinuity's and Bulge magnitude's questions, the start's first. */
@@ -125,9 +132,15 @@ type LoftState =
  * ruled loft through the sections alone, saying no code (l142, l144, l148). LIST counts the guides;
  * DELOBJ 2 and 3 erase them too, 1 keeps them (l129, l130, l146).
  *
- * WHY Join multiple edges, Settings and SUrface are
- * offered and left unhandled: their words are AutoCAD's prompts', and the
- * options are refused as ones not built are (SWEEP's SUrface). Sections of
+ * Settings shows the Loft Settings dialog, the host's to draw
+ * ({@link settingsDialog}), as the desktop's does (d01; the console's
+ * asks the options again, l153): its OK lofts with what it holds and ends,
+ * writing no variable, its Cancel asks the options again.
+ *
+ * WHY Join multiple edges and SUrface are offered and left unhandled: their
+ * words are AutoCAD's prompts', and the options are refused as ones not
+ * built are (SWEEP's SUrface); edges joined loft into a surface, never a
+ * solid (l150, l152), and there are no surfaces here. Sections of
  * different shapes along a guide, or several guides, AutoCAD lofts by laws
  * no probe pinned (l137–l141): each says the last line at Enter. Open
  * sections, which AutoCAD lofts into a surface, LOFTNORMALS 2 to 6 (Normal
@@ -148,6 +161,8 @@ export class LoftTool implements Tool {
     start: DEFAULT_TIP,
     end: DEFAULT_TIP,
   }
+  /** The Loft Settings dialog's OK, which this loft takes in the variables' place. */
+  private chosen: LoftSettings | null = null
   private lastScreen: Vec2 | null = null
   private readonly pathPick = new ObjectSelector({
     takes: () => "sweepPath",
@@ -213,6 +228,7 @@ export class LoftTool implements Tool {
     this.start = null
     this.end = null
     this.tips = { start: DEFAULT_TIP, end: DEFAULT_TIP }
+    this.chosen = null
     ctx.report(
       ctx.text.message("sweepDensity", {
         isolines: ctx.document.getSettings().isolines,
@@ -228,11 +244,12 @@ export class LoftTool implements Tool {
     this.start = null
     this.end = null
     this.tips = { start: DEFAULT_TIP, end: DEFAULT_TIP }
+    this.chosen = null
     this.selector.start()
     ctx.dynamicInput.close()
   }
 
-  question(): PromptId | ToolQuestion {
+  question(): PromptId | ToolQuestion | null {
     switch (this.state.phase) {
       case "select":
         return this.selector.question()
@@ -244,6 +261,8 @@ export class LoftTool implements Tool {
         return this.pathPick.question()
       case "guides":
         return this.guidePick.question()
+      case "settings":
+        return null
       case "point":
         return this.state.end ? "loftEndPoint" : "loftStartPoint"
       case "continuity":
@@ -278,6 +297,7 @@ export class LoftTool implements Tool {
         return this.pathPick.takes()
       case "guides":
         return this.guidePick.takes()
+      case "settings":
       case "point":
       case "bulge":
         return null
@@ -316,6 +336,7 @@ export class LoftTool implements Tool {
         return this.guidePick.inMode()
           ? this.guidePick.commandOptions()
           : [{ id: "Join" }, ...this.guidePick.commandOptions()]
+      case "settings":
       case "point":
       case "bulge":
         return []
@@ -366,6 +387,12 @@ export class LoftTool implements Tool {
           this.askGuides(state.ids, ctx)
           return "continue"
         }
+        if (id === "Settings") {
+          this.state = { phase: "settings", ids: state.ids }
+          ctx.dynamicInput.close()
+          ctx.requestRender()
+          return "continue"
+        }
         if (id !== "Cross") return "unhandled"
         return this.loft(state.ids, ctx) === "asked" ? "continue" : "end"
       }
@@ -377,6 +404,7 @@ export class LoftTool implements Tool {
         if (id !== "G0" && id !== "G1") return "unhandled"
         this.setTip(state.ends[0], { continuity: id }, ctx)
         return "continue"
+      case "settings":
       case "point":
       case "bulge":
         return "unhandled"
@@ -417,6 +445,7 @@ export class LoftTool implements Tool {
       case "guides":
         // With none, Enter ends LOFT, nothing made (l117).
         return this.guidePick.onEnter(ctx)
+      case "settings":
       case "point":
         return true
       case "continuity":
@@ -820,7 +849,7 @@ export class LoftTool implements Tool {
     pathObject: Entity | null = null,
     guides: readonly Entity[] = []
   ): "made" | "asked" | "failed" {
-    const settings = ctx.document.getSettings()
+    const { normals, param, tips } = this.law(ctx)
     const trouble = this.pointTrouble(ids, ctx)
     if (trouble) ctx.report(ctx.text.message(trouble), "error")
     const sections: LoftSection[] = []
@@ -832,27 +861,21 @@ export class LoftTool implements Tool {
         sections.push(section)
       }
     }
-    const param = settings.loftParam
     // WHY LOFTNORMALS' Ruled along a path too: the path rules it (l90), where
     // Normal to and the draft angles change the solid (l106, not built).
     const path: LoftPath | "later" | "type" | null = pathObject
       ? loftPathOf(pathObject)
       : null
-    const law =
-      settings.loftNormals === 0
-        ? "ruled"
-        : settings.loftNormals === 1
-          ? "smooth"
-          : null
+    const law = normals === 0 ? "ruled" : normals === 1 ? "smooth" : null
     const options: LoftOptions | null =
-      law && (param & 8) === 0
+      law && (param & 8) === 0 && tips
         ? {
             law,
             noTwist: (param & 1) !== 0,
             alignDirection: (param & 2) !== 0,
             simplify: (param & 4) !== 0,
-            startTip: this.tips.start,
-            endTip: this.tips.end,
+            startTip: tips.start,
+            endTip: tips.end,
           }
         : null
     if (this.end) sections.push({ kind: "point", point: this.end })
@@ -932,6 +955,130 @@ export class LoftTool implements Tool {
     }
     this.finish(solid, used, ctx)
     return "made"
+  }
+
+  /**
+   * LOFTNORMALS, LOFTPARAM and the ends' continuity and bulge this loft
+   * takes: the Loft Settings dialog's OK, which writes no variable (desktop
+   * loft/d01: Normal to the start made LOFTNORMALS 2's 5069.8203 with
+   * LOFTNORMALS still 1; draft angles 30 and 60, magnitudes 1 and 2, the
+   * console's 3813.5219 with LOFTANG1 and LOFTMAG1 untouched), else the
+   * drawing's and COntinuity's and Bulge magnitude's. Tips null where an end
+   * asks G2, which the kernel does not build.
+   */
+  private law(ctx: ToolContext): {
+    normals: number
+    param: number
+    tips: { start: LoftTip; end: LoftTip } | null
+  } {
+    const settings = ctx.document.getSettings()
+    const chosen = this.chosen
+    if (!chosen) {
+      return {
+        normals: settings.loftNormals,
+        param: settings.loftParam,
+        tips: this.tips,
+      }
+    }
+    const normals =
+      chosen.surface === "ruled"
+        ? 0
+        : chosen.surface === "smooth"
+          ? 1
+          : chosen.surface === "draft"
+            ? 6
+            : 2 + LOFT_NORMALS_TO.indexOf(chosen.normalTo)
+    const param =
+      (settings.loftParam & ~24) |
+      (chosen.close ? 8 : 0) |
+      (chosen.close && chosen.periodic ? 16 : 0)
+    const tip = (
+      at: boolean,
+      continuity: LoftSettings["startContinuity"],
+      bulge: number,
+      run: LoftTip
+    ): LoftTip | null =>
+      !at
+        ? run
+        : // WHY G2 refused under Smooth Fit only: the other laws read no tip.
+          continuity === "G2" && chosen.surface === "smooth"
+          ? null
+          : { continuity: continuity === "G2" ? "G1" : continuity, bulge }
+    const start = tip(
+      this.start !== null,
+      chosen.startContinuity,
+      chosen.startBulge,
+      this.tips.start
+    )
+    const end = tip(
+      this.end !== null,
+      chosen.endContinuity,
+      chosen.endBulge,
+      this.tips.end
+    )
+    return { normals, param, tips: start && end ? { start, end } : null }
+  }
+
+  /**
+   * The Loft Settings dialog while Settings shows it: what it opens on, the
+   * drawing's variables and the run's continuity and bulge where an end is a
+   * point (G0 and 0 shown where none is, desktop loft/d01), null otherwise.
+   */
+  settingsDialog(ctx: ToolContext): LoftSettingsDialog | null {
+    const state = this.state
+    if (state.phase !== "settings") return null
+    const settings = ctx.document.getSettings()
+    const normals = settings.loftNormals
+    const degrees = (radians: number) => (radians * 180) / Math.PI
+    return {
+      settings: {
+        surface:
+          normals === 0
+            ? "ruled"
+            : normals === 1
+              ? "smooth"
+              : normals === 6
+                ? "draft"
+                : "normal",
+        // WHY All cross sections off Normal to: the list shows it so (d01).
+        normalTo:
+          normals >= 2 && normals <= 5 ? LOFT_NORMALS_TO[normals - 2] : "all",
+        startAngle: degrees(settings.loftAngle1),
+        endAngle: degrees(settings.loftAngle2),
+        startMagnitude: settings.loftMagnitude1,
+        endMagnitude: settings.loftMagnitude2,
+        startContinuity: this.start ? this.tips.start.continuity : "G0",
+        endContinuity: this.end ? this.tips.end.continuity : "G0",
+        startBulge: this.start ? this.tips.start.bulge : 0,
+        endBulge: this.end ? this.tips.end.bulge : 0,
+        close: (settings.loftParam & 8) !== 0,
+        periodic: (settings.loftParam & 16) !== 0,
+      },
+      // WHY a point counts: it is a section (l38); with one, unverified.
+      canClose: state.ids.length + this.ends().length >= 3,
+      tips: { start: this.start !== null, end: this.end !== null },
+      anglePrecision: settings.anglePrecision,
+    }
+  }
+
+  /**
+   * The Loft Settings dialog's answer: OK (`choice`) lofts through the
+   * sections with it and ends LOFT, as the desktop's does (d01: the sections
+   * erased by DELOBJ, `Command:` next); Cancel (null) asks the options again.
+   */
+  answerSettings(
+    choice: LoftSettings | null,
+    ctx: ToolContext
+  ): CommandOptionOutcome {
+    const state = this.state
+    if (state.phase !== "settings") return "unhandled"
+    if (choice === null) {
+      this.state = { phase: "option", ids: state.ids }
+      this.openKeywords(ctx)
+      return "continue"
+    }
+    this.chosen = choice
+    return this.loft(state.ids, ctx) === "asked" ? "continue" : "end"
   }
 
   private finish(

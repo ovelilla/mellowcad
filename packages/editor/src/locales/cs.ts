@@ -1377,6 +1377,32 @@ export const cs: EditorLocale = {
       "invalid": "Neplatné zadání.",
       "ok": "OK",
       "cancel": "Storno"
+    },
+    "LoftSettings": {
+      "title": "Nastavení šablonování",
+      "surfaceControl": "Ovládání povrchu v průřezech",
+      "ruled": "Přímkové",
+      "smoothFit": "Vyhladit",
+      "startContinuity": "Počáteční spojitost:",
+      "startBulge": "Velikost počátečního vyboulení:",
+      "endContinuity": "Koncová spojitost:",
+      "endBulge": "Velikost koncového vyboulení:",
+      "normalTo": "Kolmo k:",
+      "normalStart": "Počáteční průřez",
+      "normalEnd": "Koncový průřez",
+      "normalBoth": "Počáteční a koncový průřez",
+      "normalAll": "Všechny průřezy",
+      "draftAngles": "Kreslicí úhly",
+      "startAngle": "Počáteční úhel:",
+      "startMagnitude": "Počáteční velikost:",
+      "endAngle": "Koncový úhel:",
+      "endMagnitude": "Koncová velikost:",
+      "close": "Zavřít povrch nebo těleso",
+      "periodic": "Periodické (hladké konce)",
+      "invalidAngle": "Neplatný úhel zkosení, zadejte nový úhel.",
+      "invalidMagnitude": "Neplatná velikost, zadejte platnou hodnotu.",
+      "ok": "OK",
+      "cancel": "Storno"
     }
   }
 }
