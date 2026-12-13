@@ -204,6 +204,7 @@ Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
 | `188dbbfc` | las1, **ninguna** |       68 |      298 |         98 | 1.470 (5.245; 280 ms/página) | 2.016 |
 | `fbaa6199` | iad1, **ninguna** |       18 |      115 |         49 | 502 (5.245; 96 ms/página)    |   717 |
 | `1b0463cf` | las1, restaurada  |       49 |      200 |         88 | 647 (5.245; 123 ms/página)   | 1.020 |
+| `7bf5fc3c` | iad1, restaurada  |        4 |      138 |         58 | 694 (5.793; 120 ms/página)   |   934 |
 
 De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
 («Previous build caches not available»: instalar, compilar y TypeScript en frío).
@@ -283,6 +284,22 @@ cambio de Next entre los dos, que el de hoy cruzó también sin perderla) queda 
 las páginas a 123 ms cada una con 2 workers (96 en iad1 el 11/12, 280 en las1 con 1), compilar
 200 s con la caché, 17 min en total: las1 sigue siendo la máquina lenta, y el build cabe con 28
 minutos de margen.
+
+**El push del 13/12** a las 12:33, de `1b0463cf` a `7bf5fc3c`, con la palabra del dueño y tras la
+lectura del 13/12 (§3), llevó el hebreo y el griego, `live` en `/he` y `/el`, lo que quedaba de la
+entrega 7e de `docs/next-solids.md` y esa lectura; antes, el tiempo del último build (`1b0463cf`,
+17 min) contra el presupuesto de `.claude/rules/i18n.md`: las ~550 páginas de los dos idiomas,
+unos dos minutos más. El despliegue, a las 12:48, y la purga de Cloudflare, a las 12:49, en verde;
+el CI, a las 12:53 (20 min 5 s de sus 25). En producción `/he`, `/el`, sus `/draw` y las páginas de
+FILLETEDGE responden 200, el sitemap pasa de 2.466 a 2.724 URL y el MCP redondea el disco de f13 a
+122.68, la cifra de AutoCAD. **Su build confirma la región** (la fila `7bf5fc3c` de la tabla): en
+iad1, su log dice «Restored build cache from previous deployment
+(7P7WkDFxoGGMaJ7j5XvSsMe27Mg5)», el de `fbaa6199`, el último construido en iad1, saltándose el de
+`1b0463cf` (las1), el último de la rama; su `buildCacheSummary`, `hit` con `source: branch`, y
+guardó la suya (524 MB). La caché vive en la región que la guardó y se busca la última de la rama
+en esa región. Lo que dejó sin caché a `fbaa6199` en iad1, que debió encontrar la de `03d20955`,
+sigue sin saberse: no se ha repetido. El build, 15 min 34 s: 5.793 páginas en 11,6 min con 2
+workers, 120 ms por página, el ritmo de iad1 con la caché; compilar, 138 s.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
