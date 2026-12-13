@@ -3,12 +3,12 @@ title: "Lệnh FILLETEDGE (bo cạnh khối 3D) trong AutoCAD"
 metaTitle: "Lệnh FILLETEDGE: bo góc cạnh khối 3D trong CAD"
 description: "Cách lệnh FILLETEDGE bo tròn các cạnh của khối rắn 3D, từng dòng nhắc: các cạnh, Chain, Loop, Radius và grip mũi tên. Dùng thử miễn phí trên trình duyệt."
 figure: "Một hình hộp nhìn từ hướng đông nam: FILLETEDGE với bán kính 8 bo tròn hai cạnh đứng bên phải."
-sourceHash: "61d9ceed6a86"
+sourceHash: "cfffe85dda85"
 ---
 
 Lệnh FILLETEDGE (bo cạnh) bo tròn các cạnh của một khối rắn 3D. Lệnh cho biết bán kính hiện hành, rồi hỏi các cạnh, cho đến Enter: một cú nhấp lấy cạnh dưới con trỏ, được tô sáng khi con trỏ đi qua, và một điểm được gõ lấy cạnh đi qua điểm đó. Khi các cạnh được lấy, khối rắn được vẽ như sau khi bo, các phần bo ở đúng chỗ. Enter đếm các cạnh và yêu cầu nhấn Enter lần nữa để chấp nhận, hoặc đổi bán kính; lần Enter đó tạo các phần bo. Chỉ các cạnh của một khối rắn: cạnh của khối khác báo <Message id="filletMultipleBodies" />, cạnh được lấy hai lần báo <Message id="edgeAlreadyPicked" />.
 
-Một cạnh thẳng giữa hai mặt phẳng trở thành một phần tư hình trụ, một cạnh chạy dọc theo một mặt cong cũng vậy, như mép của một rãnh; cạnh tròn của một lỗ, một vành, một cổ trên quả cầu hoặc một vai trục trở thành một mảnh hình xuyến; và mọi cạnh kín khác, như nơi một vấu lồi gặp một hình trụ, trở thành dải mà một quả cầu lăn dọc theo nó để lại. Các phần bo gặp nhau tại một góc được nối lại, ba phần bo thì bằng một mảnh hình cầu; một phần bo kết thúc trên một phần bo trước đó có bán kính khác thì dừng tại nơi hai phần bo cắt nhau, và một phần bo rộng hơn một mặt phẳng bên cạnh thì lăn qua cạnh phía bên kia của mặt đó, như trong AutoCAD. Bán kính được lưu trong bản vẽ và đề xuất lại lần sau. Khối rắn giữ lớp và thuộc tính của nó nhưng mất thông tin tạo ra nó: hình hộp không còn là hình hộp. Toàn bộ lệnh là một bước hoàn tác. Phần 3D của MellowCAD chỉ có khối rắn, và vẫn chưa đầy đủ.
+Một cạnh thẳng giữa hai mặt phẳng trở thành một phần tư hình trụ, một cạnh chạy dọc theo một mặt cong cũng vậy, như mép của một rãnh; cạnh tròn của một lỗ, một vành, một cổ trên quả cầu hoặc một vai trục trở thành một mảnh hình xuyến; và mọi cạnh khác, như nơi một vấu lồi gặp một hình trụ hoặc một thanh nghiêng nằm trên một hình hộp, trở thành dải mà một quả cầu lăn dọc theo nó để lại. Các phần bo gặp nhau tại một góc được nối lại, ba phần bo thì bằng một mảnh hình cầu; một phần bo kết thúc trên một mặt cong, như một phần bo trước đó có bán kính khác hoặc một vết khía cắt ngang một vành, thì dừng tại nơi hai bên cắt nhau, và một phần bo rộng hơn một mặt bên cạnh thì lăn qua cạnh phía bên kia của mặt đó, như trong AutoCAD. Bán kính được lưu trong bản vẽ và đề xuất lại lần sau. Khối rắn giữ lớp và thuộc tính của nó nhưng mất thông tin tạo ra nó: hình hộp không còn là hình hộp. Toàn bộ lệnh là một bước hoàn tác. Phần 3D của MellowCAD chỉ có khối rắn, và vẫn chưa đầy đủ.
 
 ## Options
 
@@ -26,7 +26,7 @@ Hỏi bán kính, gõ vào hoặc là khoảng cách giữa hai điểm; 0 hoặ
 
 ## Missing
 
-Phần bo của một cạnh tròn kết thúc trên một mặt cong. Phần bo rộng hơn một mặt bên cạnh một cạnh tròn hoặc một góc trong, mà AutoCAD lăn qua cạnh tiếp theo: ở đây nó thất bại với lỗi dựng hình. Một cạnh có đầu mút nằm giữa các mặt cong mà không mặt đơn giản nào bo tròn được, như nơi một thanh nghiêng nằm trên một hình hộp, cũng thất bại như vậy. Một số góc nơi các phần bo gặp nhau trên các cạnh có độ dốc khác nhau. Grip mũi tên trên cạnh nào ngoài cạnh thứ nhất, và đường từ grip đến con trỏ. <Command id="FILLET" /> chọn cạnh của khối rắn, điều AutoCAD cũng cho phép. Phần bo vẽ dạng mặt lưới khi bạn chọn, và bề mặt.
+Phần bo rộng hơn một mặt bên cạnh một vành bị cắt cụt, mà AutoCAD lăn qua cạnh tiếp theo: ở đây nó thất bại với lỗi dựng hình. Một số góc nơi các phần bo gặp nhau trên các cạnh có độ dốc khác nhau. Grip mũi tên trên cạnh nào ngoài cạnh thứ nhất, và đường từ grip đến con trỏ. <Command id="FILLET" /> chọn cạnh của khối rắn, điều AutoCAD cũng cho phép. Phần bo vẽ dạng mặt lưới khi bạn chọn, và bề mặt.
 
 ## Questions
 

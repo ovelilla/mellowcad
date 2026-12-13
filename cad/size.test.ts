@@ -94,9 +94,12 @@ const ISLAND_MAX_BYTES = 1 * KB
  * in every command language and a face's loop run along a pinched row of
  * an open surface (2026-12-12), to 573 KB for FILLETEDGE's and CHAMFEREDGE's
  * blends beside curved faces, the rolling ball's NurbSurface among them
- * (2026-12-12).
+ * (2026-12-12), to 576 KB for their ends on a face across off a circle's
+ * axis, the ball over a narrow face beside a circle or in a corner, its run
+ * along an open edge past its ends and a contact checked clear of its
+ * face's other edges (2026-12-13).
  */
-const ENGINE_MAX_GZIP_BYTES = 573 * KB
+const ENGINE_MAX_GZIP_BYTES = 576 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

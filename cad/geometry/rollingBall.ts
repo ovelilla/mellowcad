@@ -17,13 +17,13 @@ import { surfaceLevel } from "./surfaces"
 /**
  * The ball FILLETEDGE rolls between two faces where no closed form gives
  * the fillet (filletedge/f08's boss on a cylinder, f11's slanted cut of
- * one): its centre keeps the radius from both surfaces, so it runs along
- * where their offsets meet, touching each along a curve, and the fillet is
- * the tube it sweeps between them. Made, as ACIS makes it, a NurbSurface:
- * across, the ball's arc between its feet, a rational quadratic exact at
- * each place it was put; along, a cubic through those places, on the
- * edge's own parameter, put more thickly until it lies within the fit of
- * the tube everywhere between. CHAMFEREDGE's band there is the same net
+ * one, f14's slanted bar on a box): its centre keeps the radius from both
+ * surfaces, so it runs along where their offsets meet, touching each along
+ * a curve, and the fillet is the tube it sweeps between them. Made, as
+ * ACIS makes it, a NurbSurface: across, the ball's arc between its feet, a
+ * rational quadratic exact at each place it was put; along, a cubic through
+ * those places, on the edge's own parameter, put more thickly until it lies
+ * within the fit of the tube everywhere between. CHAMFEREDGE's band there is the same net
  * with a segment across, between the points of each face whose chord from
  * the edge is its distance, in the plane square to the edge (chamferedge/
  * c10, c11: a ruled NurbSurface).
@@ -168,6 +168,17 @@ export interface Section {
   readonly center?: Vec3
 }
 
+/** The section's point at `v`, from its foot on A (0) to its foot on B (1). */
+export function sectionPoint(s: Section, v: number): Vec3 {
+  const a = (1 - v) * (1 - v)
+  const c = 2 * v * (1 - v) * s.weight
+  const b = v * v
+  return scale3(
+    add3(add3(scale3(s.a, a), scale3(s.corner, c)), scale3(s.b, b)),
+    1 / (a + c + b)
+  )
+}
+
 /** A ball's arc between its feet, or null where it turns half a turn. */
 export function arcSection(ball: Ball): Section | null {
   const { center, feet } = ball
@@ -229,14 +240,17 @@ const ROWS: readonly Row[] = [
  * edge's `t`: the NurbSurface through its sections (above), within `fit` of
  * their feet and middle halfway between any two places; `outwards(p, n)`
  * says whether `n` at the blend's point `p` points out of the solid, and the
- * surface is run so `∂u × ∂v` does. Null where a section cannot be found or
- * it needs more than {@link MAX_ROLL_POINTS} places.
+ * surface is run so `∂u × ∂v` does. Not `closed`, the blend along `t0` to
+ * `t1` alone (an edge's run, past its ends, filletedge/f14). Null where a
+ * section cannot be found or it needs more than {@link MAX_ROLL_POINTS}
+ * places.
  */
 export function rolledLoop(
-  trace: EdgeTrace,
+  trace: Pick<EdgeTrace, "t0" | "t1">,
   at: (t: number) => Section | null,
   fit: number,
-  outwards: (p: Vec3, n: Vec3) => boolean
+  outwards: (p: Vec3, n: Vec3) => boolean,
+  closed = true
 ): RolledLoop | null {
   const { t0, t1 } = trace
   const ts: number[] = []
@@ -248,6 +262,9 @@ export function rolledLoop(
     ts.push(t)
     places.push(x)
   }
+  // Open, the last place is the run's end, not its start again.
+  const last = closed ? places[0] : at(t1)
+  if (!last) return null
   // Each row's derivative along the edge at its ends, one-sided, of the
   // second order: the edge need not run as fast at its end as at its start.
   const h = END_STEP * (t1 - t0)
@@ -267,12 +284,12 @@ export function rolledLoop(
         w: (-3 * a.w + 4 * b.w - c.w) * k,
       }
     }
-    return { start: d(e0, e1, e2, 1), end: d(e0, f1, f2, -1) }
+    return { start: d(e0, e1, e2, 1), end: d(last, f1, f2, -1) }
   }
   for (;;) {
     const params = [...ts, t1]
     const curves = ROWS.map((row) => {
-      const data = [...places, places[0]].map(row)
+      const data = [...places, last].map(row)
       const { start, end } = slope(row)
       const point = interpolateCubic(
         data.map((x) => x.p),
@@ -363,7 +380,7 @@ function netOf(
 /** Whether `∂u × ∂v` points out of the solid, read halfway along and across. */
 function facesOut(
   s: NurbsSurface,
-  trace: EdgeTrace,
+  trace: Pick<EdgeTrace, "t0" | "t1">,
   outwards: (p: Vec3, n: Vec3) => boolean
 ): boolean {
   const u = (trace.t0 + trace.t1) / 2

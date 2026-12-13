@@ -3,12 +3,12 @@ title: "AutoCAD FILLETEDGE komutu"
 metaTitle: "AutoCAD FILLETEDGE komutu: katı kenarı"
 description: "AutoCAD FILLETEDGE bir 3D katının kenarlarını adım adım nasıl yuvarlatır: kenarlar, Chain, Loop, Radius ve ok tutamacı. Tarayıcıda ücretsiz deneyin."
 figure: "Güneydoğudan görülen bir kutu: 8 yarıçaplı FILLETEDGE, sağdaki iki dik kenarını yuvarlatıyor."
-sourceHash: "61d9ceed6a86"
+sourceHash: "cfffe85dda85"
 ---
 
 FILLETEDGE (kenarı fillet) bir 3D katının kenarlarını yuvarlatır. Geçerli yarıçapı bildirir, ardından Enter tuşuna basılana kadar kenar ister: bir tıklama imlecin altındaki kenarı alır (kenar, imleç üzerinden geçerken vurgulanır), yazılan bir nokta da içinden geçen kenarı alır. Kenarlar alındıkça katı, yuvarlatmalar yerinde olmak üzere sonuçta olacağı gibi çizilir. Enter kenarları sayar ve kabul etmek için yeniden Enter tuşuna basmanızı ya da yarıçapı değiştirmenizi ister; bu Enter yuvarlatmaları oluşturur. Yalnızca tek bir katının kenarları alınır: başka bir katınınki <Message id="filletMultipleBodies" />, iki kez alınan bir kenar <Message id="edgeAlreadyPicked" /> iletisini verir.
 
-İki düz yüz arasındaki düz bir kenar çeyrek silindire dönüşür, eğri bir yüz boyunca uzanan bir kenar da, örneğin bir oluğun üst kenarı; bir deliğin, bir ağzın, bir küre üzerindeki boynun ya da bir mil omzunun yuvarlak kenarı bir simit parçasına; başka her kapalı kenar da, örneğin bir çıkıntının bir silindirle buluştuğu yer, boyunca yuvarlanan bir bilyenin bıraktığı banda. Bir köşede buluşan yuvarlatmalar birleştirilir, üç tanesi bir küre parçasıyla; farklı yarıçaplı önceki bir yuvarlatmanın üzerinde biten bir yuvarlatma ikisinin kesiştiği yerde biter, yanındaki düz bir yüzden daha geniş olan ise AutoCAD'deki gibi o yüzün karşı kenarının üzerinden yuvarlanır. Yarıçap çizime kaydedilir ve bir dahaki sefere yeniden sunulur. Katı katmanını ve özelliklerini korur, ancak onu oluşturan bilgiyi kaybeder: bir kutu artık kutu değildir. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+İki düz yüz arasındaki düz bir kenar çeyrek silindire dönüşür, eğri bir yüz boyunca uzanan bir kenar da, örneğin bir oluğun üst kenarı; bir deliğin, bir ağzın, bir küre üzerindeki boynun ya da bir mil omzunun yuvarlak kenarı bir simit parçasına; başka her kenar da, örneğin bir çıkıntının bir silindirle buluştuğu ya da eğik bir çubuğun bir kutunun üzerinde durduğu yer, boyunca yuvarlanan bir bilyenin bıraktığı banda. Bir köşede buluşan yuvarlatmalar birleştirilir, üç tanesi bir küre parçasıyla; eğri bir yüzün, örneğin farklı yarıçaplı önceki bir yuvarlatmanın ya da bir ağzı enine kesen bir çentiğin üzerinde biten bir yuvarlatma ikisinin kesiştiği yerde biter, yanındaki bir yüzden daha geniş olan ise AutoCAD'deki gibi o yüzün karşı kenarının üzerinden yuvarlanır. Yarıçap çizime kaydedilir ve bir dahaki sefere yeniden sunulur. Katı katmanını ve özelliklerini korur, ancak onu oluşturan bilgiyi kaybeder: bir kutu artık kutu değildir. Komutun tamamı tek bir geri alma adımıdır. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
 
 ## Options
 
@@ -26,7 +26,7 @@ Yarıçapı yazılarak ya da iki nokta arasındaki uzaklık olarak ister; 0 ya d
 
 ## Missing
 
-Eğri bir yüz üzerinde biten yuvarlak bir kenar yuvarlatması. Yuvarlak bir kenarın ya da bir iç köşenin yanındaki bir yüzden daha geniş olan ve AutoCAD'in bir sonraki kenarın üzerinden yuvarladığı bir yuvarlatma: burada bir modelleme hatasıyla başarısız olur. Uçları eğri yüzler arasında olan ve hiçbir basit yüzeyin yuvarlatamadığı bir kenar, örneğin eğik bir çubuğun bir kutunun üzerinde durduğu yer de aynı şekilde başarısız olur. Yuvarlatmaların farklı eğimdeki kenarlarda buluştuğu bazı köşeler. İlk kenar dışındaki kenarlarda ok tutamacı ve ondan imlece uzanan çizgi. AutoCAD'in buna da izin verdiği, <Command id="FILLET" /> ile bir katının kenarının seçilmesi. Seçim sırasında yuvarlatmanın mesh olarak çizilmesi ve yüzey nesneleri (surface).
+Kesik bir ağzın yanındaki bir yüzden daha geniş olan ve AutoCAD'in bir sonraki kenarın üzerinden yuvarladığı bir yuvarlatma: burada bir modelleme hatasıyla başarısız olur. Yuvarlatmaların farklı eğimdeki kenarlarda buluştuğu bazı köşeler. İlk kenar dışındaki kenarlarda ok tutamacı ve ondan imlece uzanan çizgi. AutoCAD'in buna da izin verdiği, <Command id="FILLET" /> ile bir katının kenarının seçilmesi. Seçim sırasında yuvarlatmanın mesh olarak çizilmesi ve yüzey nesneleri (surface).
 
 ## Questions
 

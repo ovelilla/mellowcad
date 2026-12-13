@@ -3,12 +3,12 @@ title: "AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancs"
 metaTitle: "Élek lekerekítése: ÉLLEKEREKÍT (FILLETEDGE)"
 description: "3D szilárdtest éleinek lekerekítése az AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancsával: élek, Lánc, Hurok, Sugár és a nyíl alakú fogó. Próbálja ki ingyen, online."
 figure: "Délkeletről nézett téglatest: az ÉLLEKEREKÍT 8-as sugárral lekerekíti a jobb oldali két függőleges élét."
-sourceHash: "61d9ceed6a86"
+sourceHash: "cfffe85dda85"
 ---
 
 Az ÉLLEKEREKÍT (FILLETEDGE) parancs egy 3D szilárdtest éleit kerekíti le. Kiírja az aktuális sugarat, majd éleket kér az Enter billentyűig: a kattintás a kurzor alatti élt választja ki, amely kiemelve jelenik meg, amikor a kurzor áthalad rajta, a beírt pont pedig azt az élt, amelyen átmegy. Az élek kiválasztása közben a szilárdtest úgy jelenik meg, ahogy majd lesz, a lekerekítésekkel együtt. Az Enter megszámolja az éleket, és kéri, hogy az elfogadáshoz nyomja meg ismét az Enter billentyűt, vagy módosítsa a sugarat; ez az Enter hozza létre a lekerekítéseket. Csak egyetlen szilárdtest élei választhatók: egy másikéra a válasz <Message id="filletMultipleBodies" />, a kétszer kiválasztott élre <Message id="edgeAlreadyPicked" />.
 
-Két sík lap közötti egyenes élből negyedhenger lesz, akárcsak egy ívelt lap menti élből, például egy horony széléből; egy furat, perem, gömbön ülő nyak vagy tengelyváll kör alakú éléből tóruszdarab; bármely más zárt élből pedig, például ahol egy csonk egy hengerhez csatlakozik, az a sáv, amelyet egy rajta végiggördülő golyó hagy. A sarokban találkozó lekerekítések összekapcsolódnak, hármuk egy gömbdarabbal; egy korábbi, eltérő sugarú lekerekítésen végződő lekerekítés ott ér véget, ahol a kettő metszi egymást, a mellette lévő sík lapnál szélesebb pedig átgördül a lap túlsó élén, ahogy az AutoCAD-ben is. A sugár a rajzban mentődik, és legközelebb ismét felkínálja. A szilárdtest megtartja a fóliáját és a tulajdonságait, de elveszíti, amiből létrejött: a téglatest többé nem téglatest. A teljes parancs egyetlen visszavonási lépés. A MellowCAD-ben a 3D egyelőre csak szilárdtesteket jelent, és csak részben érhető el.
+Két sík lap közötti egyenes élből negyedhenger lesz, akárcsak egy ívelt lap menti élből, például egy horony széléből; egy furat, perem, gömbön ülő nyak vagy tengelyváll kör alakú éléből tóruszdarab; bármely más élből pedig, például ahol egy csonk egy hengerhez csatlakozik vagy egy ferde rúd fekszik egy téglatesten, az a sáv, amelyet egy rajta végiggördülő golyó hagy. A sarokban találkozó lekerekítések összekapcsolódnak, hármuk egy gömbdarabbal; egy ívelt lapon, például egy korábbi, eltérő sugarú lekerekítésen vagy egy peremen keresztben futó bevágáson végződő lekerekítés ott ér véget, ahol a kettő metszi egymást, a mellette lévő lapnál szélesebb pedig átgördül a lap túlsó élén, ahogy az AutoCAD-ben is. A sugár a rajzban mentődik, és legközelebb ismét felkínálja. A szilárdtest megtartja a fóliáját és a tulajdonságait, de elveszíti, amiből létrejött: a téglatest többé nem téglatest. A teljes parancs egyetlen visszavonási lépés. A MellowCAD-ben a 3D egyelőre csak szilárdtesteket jelent, és csak részben érhető el.
 
 ## Options
 
@@ -26,7 +26,7 @@ A sugarat kéri, beírva vagy két pont távolságaként; 0 vagy kisebb érték 
 
 ## Missing
 
-Kör alakú él ívelt lapon végződő lekerekítése. Egy kör alakú él vagy egy belső sarok melletti lapnál szélesebb lekerekítés, amelyet az AutoCAD átgördít a következő élen: itt modellezési hibával meghiúsul. Ívelt lapok között húzódó, végpontokkal rendelkező él, amelyet egyetlen egyszerű felület sem kerekít le, például ahol egy ferde rúd fekszik egy téglatesten: ez ugyanígy meghiúsul. Néhány sarok, ahol a lekerekítések eltérő dőlésű éleken találkoznak. A nyíl alakú fogó az elsőn kívül bármely más élen, és a tőle a kurzorig húzódó vonal. A szilárdtest élének kiválasztása a <Command id="FILLET" /> paranccsal, amit az AutoCAD szintén lehetővé tesz. A lekerekítés hálóként való megjelenítése kiválasztás közben, és a felületek.
+Egy ívre rövidített perem melletti lapnál szélesebb lekerekítés, amelyet az AutoCAD átgördít a következő élen: itt modellezési hibával meghiúsul. Néhány sarok, ahol a lekerekítések eltérő dőlésű éleken találkoznak. A nyíl alakú fogó az elsőn kívül bármely más élen, és a tőle a kurzorig húzódó vonal. A szilárdtest élének kiválasztása a <Command id="FILLET" /> paranccsal, amit az AutoCAD szintén lehetővé tesz. A lekerekítés hálóként való megjelenítése kiválasztás közben, és a felületek.
 
 ## Questions
 

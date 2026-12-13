@@ -1691,7 +1691,7 @@ pick (**unverified**).
 
 ### `CHAMFEREDGE` · es `ACHAFLANAARISTA` · pt-BR `CHANFRARARESTA` · fr `ARETECHANFREIN` · it `CIMASPIGOLO` · de `GEFASTEKANTE` · ru `ФАСКАКРОМКИ` · pl `FAZOWKRAW` · cs `ZKOSHRANU` · hu `ÉLLETÖR`
 
-**Implemented** (filletedge/f01–f07, chamferedge/c01–c07, solid-edits/p200–p239, p265, p266, en, es
+**Implemented** (filletedge/f01–f16, chamferedge/c01–c14, solid-edits/p200–p239, p265, p266, en, es
 and pt-BR; desktop solid-edits/d04, d06): FILLETEDGE says `Radius = 1.0000` (es `Radio =`, pt-BR
 `Raio =`), FILLETRAD3D, saved in the drawing (an OPEN keeps it, p225; file version 49), and asks
 `Select an edge or [Chain/Loop/Radius]:` until Enter (es `Designe una arista o
@@ -1749,23 +1749,39 @@ two planes becomes a cylinder or a plane, filleted between planes and cylinders 
 (a groove's lip, a ridge's foot, f10) and chamfered a plane (c09), a circle between a plane and a
 cylinder about it a torus or a cone (a rim, a hole's edge, a boss's foot, f04, c03), between any
 faces turning about its axis (a plane, a cylinder, a cone, a sphere, a torus) a torus or a cone (a
-neck on a ball, a shaft's shoulder, f09, c08), any other closed edge the NurbSurface a rolling
-ball leaves or a ruled one, cut across at the edge's start by the ball's arc or a line, which its
-one loop runs both ways as ACIS's does (`geometry/rollingBall.ts`; f08's and c10's boss on a
-cylinder, f11's and c11's slanted cut of one), the faces beside trimmed, an end closed in the face
-across by an arc, an ellipse or a line; beside a curved face a chamfer's distance is the chord
+neck on a ball, a shaft's shoulder, f09, c08), any other edge the NurbSurface a rolling
+ball leaves or a ruled one (`geometry/rollingBall.ts`): round a closed one cut across at its start
+by the ball's arc or a line, which its one loop runs both ways as ACIS's does (f08's and c10's boss
+on a cylinder, f11's and c11's slanted cut of one), along an open one rolled on past its ends and
+cut off where it crosses the faces across, ACIS's NurbCurve3d (f14's and c13's bar rising out of a
+box's side, f15's and c14's laid along one, f16's slanted groove), its contact curves fitted where
+ACIS's are ellipses beside a plane (f14); the faces beside trimmed, an end closed in the face
+across by an arc, an ellipse or a line, a face across a concave blend grown over its end (f14: the
+box's side up the bar to the fillet, the bar's arc there with it); beside a curved face a chamfer's distance is the chord
 from the edge, in the plane square to it (c09: a groove's lip bevelled 1 by 0.5 is a plane
 1.1726039 wide, √1.375, the arc's would be 1.1718; c08's cones as MPDUMP's to the sixth digit); a chain of tangent edges runs on through its
 cross-sections, two corners' fillets meet in an ellipse (f03), three at a corner in a sphere (f06),
-a corner's chamfers in a line (c01); a radius as wide as a face takes it away, and one wider rolls the ball over that face's far edge, a cylinder tangent to the other face through it (f05: 2.5 on a 2 thick plate, its origin 2.4495 in and 0.5 under, as MPDUMP's); a straight blend ending on a curved face ends where it crosses it, a spline (f01's second fillet on the first's cylinder, ACIS's NurbCurve3d). Volumes and
+a corner's chamfers in a line (c01); a radius as wide as a face takes it away, and one wider
+rolls the ball over that face's far edge where it runs beside the edge, parallel or round the same
+axis, a cylinder or a torus tangent to the other face through it, outside the solid in a corner
+(f05: 2.5 on a 2 thick plate, its origin 2.4495 in and 0.5 under, as MPDUMP's; f13: 2.5 on a disk 2
+thick a torus of 2.5505 through its bottom rim, 2 on a step's foot under a riser 1 high a cylinder
+through the riser's top edge 2 above the floor, the riser gone, a boss's foot the same, a torus); a
+straight blend ending on a curved face ends where it crosses it, a spline (f01's second fillet on
+the first's cylinder, ACIS's NurbCurve3d), and a circle's ending on a face off its axis where its
+torus or cone crosses it (f12, c12: a notch down a post, a groove over it, a cut 3 from its axis;
+ACIS's NurbCurve3d, a hyperbola's exact one where a cone meets a plane, fitted here). Volumes and
 topology as the console's: 991.4159 (f01), 970.9938 (f02), 991.7994 (f03), 778.9574, 1742.9779,
 2257.0221 (f04), 191.4159, 187.6814 (f05), 983.5988, 975.5870 (f06), 564.6753, 146.3136 (f09), 436.7834,
 563.2166 (f10), 167.5493 (f11), 989.5234 (f01's second, the corner's section times the length left it to the first fillet; AutoCAD 989.5235, its fit's), 957 (c01), 985 (c02), 756.0766, 1721.4455 (c03), 566.7635,
-148.0288 (c08), 434.7401, 565.2599 (c09), 164.6888 (c11), 970 (p234); f08's 1611.5221 where
-MASSPROP says 1611.5223, and c10's 1613.1670 where it says 1613.1227: each face's area as MPDUMP's
-to the seventh digit (f08's fillet 18.914306, c10's chamfer 19.327205), f08's the same to 5e-9
-with a hundredth of the fit, c10's the same by sections square to the edge integrated apart, so
-ACIS's own measure of its fitted face (**unverified**). CHAMFEREDGE's first distance runs along the face the edges share, a lone edge's
+148.0288 (c08), 434.7401, 565.2599 (c09), 164.6888 (c11), 970 (p234), 122.6780, 132.5215,
+245.0368, 839.0612 (f13), 662.9818 (c12's cut), 1053.7392 (c13), 588.9442 (c14); beside a fitted
+face as AutoCAD's B-rep measures it, AcBr's `Brep.GetVolume`, which MPDUMP prints beside MASSPROP's,
+to 5e-8: 1611.5221 (f08), 1613.1670 (c10), 989.5234 (f01's second), 722.3163, 749.3399, 668.9609
+(f12), 715.1651, 744.0110 (c12), 1052.9221 (f14), 588.1697 (f15), 923.8465, 924.7973 (f16), each
+face's area as MPDUMP's to the seventh digit. MASSPROP there says ACIS's own measure, which strays
+from the B-rep's: 1611.5223, 1613.1227, 989.5235, 722.3134, 749.3442, 668.9716, 715.1676,
+744.0162, the others the same to the fourth decimal (below). CHAMFEREDGE's first distance runs along the face the edges share, a lone edge's
 later face (c06: of a box's top front edge the front, of a cylinder's rim the top). The solid keeps
 its object and loses what made it (`History = None`). One undo step, `FILLETEDGE` / `CHAMFEREDGE`
 (f07); Enter repeats it (p200); transparently refused (p201); `'ZOOM` at its prompts zooms and
@@ -1776,16 +1792,22 @@ Solid Editing panel's Fillet Edge split button, echoed as acad.cuix's macro, `_F
 **Deviations:** a blend the kernel cannot make says `Modeling Operation Error:`, `Failed to
 perform blend.` and `Failure while filleting.` (es `Error en operación de modelado:`, pt-BR `Erro
 de operação de modelagem:`), CHAMFEREDGE with ACIS's `Error Code Number is 12069` between (c04),
-and ends: a fillet wider than a face beside a round or concave edge, or than one whose far edge
-does not run along the edge, which ACIS may roll over the next edge as it does f05's and f07's
-(**unverified** there), is refused, so FILLETEDGE's code was never seen. A fillet's face draws ISOLINES' rulings a turn's step apart from
+and ends: a fillet wider than a face beside an arc short of a whole circle, or than one whose far
+edge does not run the edge's whole length beside it, which ACIS may roll over the next edge as it does f05's, f07's
+and f13's (**unverified** there), or than the face beyond the far edge leaves room for (a slot's
+floor under its ceiling), and a fillet whose contact on a flat face reaches another of its edges (a
+slot a fillet's width from a rim), which ACIS would cut by it, are refused, so FILLETEDGE's code
+was never seen. MASSPROP of a
+solid with a fitted blend (a rolling ball's, or a torus or a cone cut off by a spline) says the
+B-rep's volume, as AcBr measures AutoCAD's own, where AutoCAD's MASSPROP says ACIS's measure of it,
+apart from the fifth digit (f12: 668.9609 here, 668.9716 there; figures above): its integration's
+tolerance is ACIS's, not reproduced. A fillet's face draws ISOLINES' rulings a turn's step apart from
 its side (ISOLINES 8 on a quarter-round: one at its middle), where AutoCAD spreads
 ⌊ISOLINES × its turn⌋ of them evenly (desktop: two, at a third and two thirds).
 
-**Missing:** a round edge's blend ending on a curved face, a fillet rolling over a face too narrow
-but f05's (above), a corner of three edges of a chamfer, an
-edge with ends between faces no closed form blends (the ellipse's arc where a slanted bar lies on a
-box's top), each refused as above (phase 7); which face takes a lone edge's first distance beside
+**Missing:** a fillet rolling over a face too narrow beside an arc, or whose far edge does not run
+along the edge, and a corner of three edges of a chamfer, each refused as above (phase 7); which
+face takes a lone edge's first distance beside
 a curved face, ACIS's following no rule found (neither its faces' order nor convexity: of c08's
 neck the sphere, its shoulder the cone, its foot the floor, c09's lip and ridge the box's top,
 c10's tee the thicker cylinder, c11's slant the cylinder), here the later face as of a box's and

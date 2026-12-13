@@ -42,7 +42,9 @@ barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026);
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado; la 7e,
 en gran parte (12/12/2026): FILLETEDGE y CHAMFEREDGE junto a caras curvas (la bola que rueda, una
 NurbSurface, y los casos de forma cerrada), los dos radios que se encuentran (f01) y la cara
-estrecha (f05); lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, la bola sobre una
+cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
+c12–c14); lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -1790,10 +1792,22 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      El mismo día, f01 y f05: un empalme o un chaflán recto que acaba sobre una cara curva acaba
      donde la corta (la curva de los dos cilindros de f01, 989.52340635 como la integral de su
      sección; AutoCAD 989.5235, su ajuste), y un empalme más ancho que una cara plana junto a una
-     arista recta convexa pasa sobre su arista lejana (f05: 187.6814, exacto). Lo que falta, en la
-     entrada de FILLETEDGE de `modify.md`: el extremo de un círculo sobre una cara curva, la bola
-     sobre una cara estrecha junto a un círculo o un rincón, una arista con extremos entre caras
-     sin forma cerrada, y la cara base de ACIS en una arista suelta junto a una curva.
+     arista recta convexa pasa sobre su arista lejana (f05: 187.6814, exacto).
+     **El 13/12/2026**, contrastado con la consola (filletedge/f12–f16, chamferedge/c12–c14), las
+     tres piezas que quedaban: el extremo de un empalme o un chaflán de un círculo sobre una cara
+     que no pasa por su eje (una muesca, una ranura, un corte plano: la sección girada sobre el eje
+     hasta la cara, la NurbCurve de ACIS); la bola sobre una cara estrecha junto a un círculo (un
+     toro por el otro canto) y en un rincón (la bola por fuera, por el canto superior del escalón o
+     del saliente), que antes daban cifras erróneas sin aviso; y la arista abierta sin forma
+     cerrada (la barra inclinada sobre una caja, apoyada o hundida), la red rodada más allá de sus
+     extremos y cortada donde cruza las caras de enfrente, que en una arista cóncava crecen sobre
+     su extremo. Con ello, la duda de MASSPROP: el volcado trae, junto al de MASSPROP, el volumen
+     de `Brep.GetVolume()` de AcBr, y ese es el nuestro a 5e-8 en todos (f01, f08, c10, f12–f16,
+     c12–c14); MASSPROP da la medida de ACIS, que se aparta hasta 1e-2 (f12), anotado como
+     desviación. Lo que falta, en la entrada de FILLETEDGE de `modify.md`: la bola sobre una cara
+     estrecha junto a un arco (no un círculo entero) o cuyo canto lejano no corre junto a la
+     arista, la esquina de tres chaflanes y la cara base de ACIS en una arista suelta junto a una
+     curva.
 
 ## 5. Riesgos
 
