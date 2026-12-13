@@ -1709,6 +1709,7 @@
     "promptKeywords": {
       "loftOption": { "MOde": "TRyb" },
       "extrudePathOr": { "Taper": "kąT" },
+      "loftGuideProfiles": { "Join": "Dołącz" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "wSKaż",
         "Undo": "Cofnij"
@@ -2473,6 +2474,7 @@
       "loftStartBulge": "Podaj wielkość wypukłości początkowej wyciągnięcia",
       "loftEndBulge": "Podaj wielkość wypukłości końcowej wyciągnięcia",
       "loftPathProfile": "Wybierz profil ścieżki",
+      "loftGuideProfiles": "Wybierz profile prowadzące lub",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -2607,6 +2609,7 @@
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -3381,6 +3384,8 @@
       "loftNeedsCurve": "Przynajmniej jeden przekrój poprzeczny musi być krzywą.",
       "loftSectionAsPath": "Nie można wybrać profilu przekroju poprzecznego jako profilu ścieżki.",
       "loftPathType": "Nieprawidłowy typ wybranej krzywej definiującej.",
+      "loftGuideType": "Nieprawidłowy typ wybranej krzywej prowadzącej.",
+      "loftSectionAsGuide": "Nie można wybrać profilu przekroju poprzecznego jako profilu prowadzącego.",
       "listLoftSections": "Przekroje poprzeczne: {count}",
       "listLoftPath": "  Krzywa definiująca: {count}",
       "listLoftGuides": "   Krzywe prowadzące: {count}",
@@ -3713,6 +3718,7 @@
     },
     "promptKeywordLabels": {
       "extrudePathOr": { "Taper": "kąT zwężania" },
+      "loftGuideProfiles": { "Join": "Połącz wiele krawędzi" },
       "specifyMovePointOr": { "Base point": "Baza", "eXit": "Zakończ" },
       "ucsFaceFlip": { "Xflip": "odwróćX", "Yflip": "odwróćY" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Cofnij" },

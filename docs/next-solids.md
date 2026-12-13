@@ -40,8 +40,8 @@ lámina entre ellas rehusada, el círculo racional extruido con un cilindro a un
 y diferencias exactas, la unión que pide un escalón más estrecho que la tolerancia rehusada) y la
 barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026); la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
-13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano), con Guides
-investigado y anotado; la 7e,
+13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
+una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado); la 7e,
 en gran parte (12/12/2026): FILLETEDGE y CHAMFEREDGE junto a caras curvas (la bola que rueda, una
 NurbSurface, y los casos de forma cerrada), los dos radios que se encuentran (f01) y la cara
 estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, la bola sobre una
@@ -425,10 +425,19 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      Booleanas, SLICE, malla, Hidden, isolíneas y fichero (versión 71) la leen como a un barrido
      (l110–l112). Rehusado y anotado: la polilínea de varios tramos (l101, ACIS ajusta su propio
      recorrido), el recorrido fuera de un plano (l99: ni el marco de rotación mínima ni el de
-     Frenet), LOFTNORMALS 2–6 con él (l106). **Guides, investigado y anotado** (l113–l117): sus
-     prompts y mensajes; una guía lleva cada sección a lo largo de ella sin cambiarla (l113), cuatro
-     la doblan por una ley sin fijar (l114). Lo siguiente de la 7c-2: Guides, Join multiple edges en
-     el escritorio y el cuadro Loft Settings.
+     Frenet), LOFTNORMALS 2–6 con él (l106). **Guides, hecho en parte** (13/12/2026, l113–l147):
+     sus prompts y mensajes en los diez idiomas (el Join de su prompt es otra palabra que el de las
+     secciones en seis), los códigos de ACIS de una guía que no sirve al encontrarla y al cerrar, y
+     el sólido de una guía por secciones que son una forma trasladada: la primera llevada a lo
+     largo de la guía sin girar, exacto contra Brep.GetVolume y GetSurfaceArea a 1e-8 (l118–l123,
+     l145, l147), en el barrido general del núcleo con un marco fijo (versión 72); con Ruled la guía
+     no cuenta (l142, l144). Medido y anotado sin construir: con secciones distintas la guía sigue
+     llevando cada nivel, S = G(v) + R(u, v) con R independiente de la forma de la guía (l137,
+     l138), pero R escala un círculo por 3v² − 2v³ en el plano de la guía y por una ley sin fijar a
+     través (l137), y un polígono se dobla en cada esquina (l141); varias guías se mezclan en la
+     forma de Gordon con trozos de Hermite cúbicos, C1 y locales, de pendientes sin fijar (l140).
+     Lo siguiente de la 7c-2: esas leyes, Join multiple edges en el escritorio y el cuadro Loft
+     Settings.
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los

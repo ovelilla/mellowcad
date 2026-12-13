@@ -2471,6 +2471,9 @@ export const hu: EngineLocale = {
       "extrudePathOr": {
         "Taper": "sZűkítési"
       },
+      "loftGuideProfiles": {
+        "Join": "Egyesítés"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "kiJelölés",
         "Undo": "Vissza"
@@ -3338,6 +3341,7 @@ export const hu: EngineLocale = {
       "loftStartBulge": "Adja meg a pásztázás kezdeti kitüremkedésének nagyságát",
       "loftEndBulge": "Adja meg a pásztázás befejező kitüremkedésének nagyságát",
       "loftPathProfile": "Jelöljön ki útvonalprofilt",
+      "loftGuideProfiles": "Válasszon vezérprofilokat, vagy",
       "presspullSelect": "Válasszon objektumot vagy körülhatárolt területet",
       "presspullHeightOr": "Adja meg a kihúzás magasságát vagy",
       "presspullOffsetOr": "Adja meg az eltolási távolságot vagy",
@@ -3478,6 +3482,7 @@ export const hu: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8671,6 +8676,8 @@ export const hu: EngineLocale = {
       "loftNeedsCurve": "Legalább egy keresztmetszetnek görbének kell lennie.",
       "loftSectionAsPath": "Keresztmetszeti profilt nem lehet útvonalprofilnak választani.",
       "loftPathType": "A kijelölt útvonalgörbe nem érvényes típusú.",
+      "loftGuideType": "A kijelölt vezérgörbe nem érvényes típusú.",
+      "loftSectionAsGuide": "Keresztmetszeti profilt nem lehet vezérprofilnak választani.",
       "listLoftSections": [
         " Keresztmetszetek: ",
         [
@@ -9607,6 +9614,9 @@ export const hu: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "sZűkítési szög"
+      },
+      "loftGuideProfiles": {
+        "Join": "több él Egyesítése"
       },
       "specifyMovePointOr": {
         "Base point": "Bázispont",

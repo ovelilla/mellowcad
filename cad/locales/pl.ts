@@ -2521,6 +2521,9 @@ export const pl: EngineLocale = {
       "extrudePathOr": {
         "Taper": "kąT"
       },
+      "loftGuideProfiles": {
+        "Join": "Dołącz"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "wSKaż",
         "Undo": "Cofnij"
@@ -3387,6 +3390,7 @@ export const pl: EngineLocale = {
       "loftStartBulge": "Podaj wielkość wypukłości początkowej wyciągnięcia",
       "loftEndBulge": "Podaj wielkość wypukłości końcowej wyciągnięcia",
       "loftPathProfile": "Wybierz profil ścieżki",
+      "loftGuideProfiles": "Wybierz profile prowadzące lub",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -3527,6 +3531,7 @@ export const pl: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8808,6 +8813,8 @@ export const pl: EngineLocale = {
       "loftNeedsCurve": "Przynajmniej jeden przekrój poprzeczny musi być krzywą.",
       "loftSectionAsPath": "Nie można wybrać profilu przekroju poprzecznego jako profilu ścieżki.",
       "loftPathType": "Nieprawidłowy typ wybranej krzywej definiującej.",
+      "loftGuideType": "Nieprawidłowy typ wybranej krzywej prowadzącej.",
+      "loftSectionAsGuide": "Nie można wybrać profilu przekroju poprzecznego jako profilu prowadzącego.",
       "listLoftSections": [
         "Przekroje poprzeczne: ",
         [
@@ -9747,6 +9754,9 @@ export const pl: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "kąT zwężania"
+      },
+      "loftGuideProfiles": {
+        "Join": "Połącz wiele krawędzi"
       },
       "specifyMovePointOr": {
         "Base point": "Baza",

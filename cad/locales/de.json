@@ -1712,6 +1712,7 @@
     "promptKeywords": {
       "loftOption": { "MOde": "MOdus" },
       "extrudePathOr": { "Taper": "verJüngung" },
+      "loftGuideProfiles": { "Join": "Verbinden" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "AUSwählen",
         "Undo": "Zurück"
@@ -2474,6 +2475,7 @@
       "loftStartBulge": "Anfängliche Wölbungsgröße der Erhebung eingeben",
       "loftEndBulge": "Wölbungsgröße des Erhebungsendes eingeben",
       "loftPathProfile": "Pfadprofil wählen",
+      "loftGuideProfiles": "Führungsprofile wählen oder",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -2608,6 +2610,7 @@
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -3404,6 +3407,8 @@
       "loftNeedsCurve": "Mindestens ein Querschnitt muss eine Kurve sein.",
       "loftSectionAsPath": "Querschnittprofil darf nicht als Pfadprofil ausgewählt werden.",
       "loftPathType": "Ausgewählte Grundlinie ist kein gültiger Typ.",
+      "loftGuideType": "Ausgewählte Führungskurve ist kein gültiger Typ.",
+      "loftSectionAsGuide": "Querschnittprofil darf nicht als Führungsprofil ausgewählt werden.",
       "listLoftSections": "     Querschnitte: {count}",
       "listLoftPath": "       Grundlinie: {count}",
       "listLoftGuides": "   Führungskurven: {count}",
@@ -3734,6 +3739,7 @@
     },
     "promptKeywordLabels": {
       "extrudePathOr": { "Taper": "verJüngung" },
+      "loftGuideProfiles": { "Join": "mehrere kanten Verbinden" },
       "specifyMovePointOr": { "Base point": "BAsispunkt", "eXit": "Exit" },
       "ucsFaceFlip": { "Xflip": "Xumkehren", "Yflip": "Yumkehren" },
       "selectObjectsOrPickInternalPoint": { "Undo": "ZUrück" },

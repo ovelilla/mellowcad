@@ -2462,6 +2462,9 @@ export const es: EngineLocale = {
       "extrudePathOr": {
         "Taper": "Inclinación"
       },
+      "loftGuideProfiles": {
+        "Join": "Unir"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Designar",
         "Undo": "desHacer"
@@ -3328,6 +3331,7 @@ export const es: EngineLocale = {
       "loftStartBulge": "Introduzca magnitud de curvatura inicial de solevación",
       "loftEndBulge": "Introduzca magnitud de curvatura final de solevación",
       "loftPathProfile": "Designe perfil de trayectoria",
+      "loftGuideProfiles": "Designe perfiles guía o",
       "presspullSelect": "Seleccione un objeto o un área delimitada",
       "presspullHeightOr": "Precise altura de extrusión o",
       "presspullOffsetOr": "Especifique la distancia de desfase o",
@@ -3468,6 +3472,7 @@ export const es: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8686,6 +8691,8 @@ export const es: EngineLocale = {
       "loftNeedsCurve": "Al menos una sección transversal debe ser una curva.",
       "loftSectionAsPath": "El perfil de sección transversal no se puede seleccionar como perfil de trayectoria.",
       "loftPathType": "La curva de trayectoria seleccionada no es de un tipo válido.",
+      "loftGuideType": "La curva guía seleccionada no es de un tipo válido.",
+      "loftSectionAsGuide": "El perfil de sección transversal no se puede seleccionar como perfil guía.",
       "listLoftSections": [
         "Secciones transversales: ",
         [
@@ -9622,6 +9629,9 @@ export const es: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "ángulo Inclinación"
+      },
+      "loftGuideProfiles": {
+        "Join": "Unir varias aristas"
       },
       "specifyMovePointOr": {
         "Base point": "punto Base",

@@ -2514,6 +2514,9 @@ export const ru: EngineLocale = {
       "extrudePathOr": {
         "Taper": "Угол"
       },
+      "loftGuideProfiles": {
+        "Join": "Добавить"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Указать",
         "Undo": "Отменить"
@@ -3380,6 +3383,7 @@ export const ru: EngineLocale = {
       "loftStartBulge": "Начальная величина прогиба для лофта",
       "loftEndBulge": "Конечная величина прогиба для лофта",
       "loftPathProfile": "Выберите профиль траектории",
+      "loftGuideProfiles": "Выберите направляющие профили или",
       "presspullSelect": "Выберите объект или ограниченную область",
       "presspullHeightOr": "Задайте высоту выдавливания или",
       "presspullOffsetOr": "Укажите расстояние для смещения или",
@@ -3520,6 +3524,7 @@ export const ru: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -9267,6 +9272,8 @@ export const ru: EngineLocale = {
       "loftNeedsCurve": "Хотя бы одно поперечное сечение должно быть кривой.",
       "loftSectionAsPath": "Профиль поперечного сечения не может быть выбран в качестве профиля траектории.",
       "loftPathType": "Выбрана криволинейная траектория недопустимого типа.",
+      "loftGuideType": "Выбрана направляющая недопустимого типа.",
+      "loftSectionAsGuide": "Профиль поперечного сечения не может быть выбран в качестве направляющего профиля.",
       "listLoftSections": [
         "Поперечные сечения: ",
         [
@@ -10258,6 +10265,9 @@ export const ru: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "Угол сужения"
+      },
+      "loftGuideProfiles": {
+        "Join": "Соединить несколько кромок"
       },
       "specifyMovePointOr": {
         "Base point": "Базовая точка",

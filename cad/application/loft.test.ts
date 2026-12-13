@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { type CadHarness, createHarness } from "../../test/harness"
-import { brepIsClosed, brepVolume } from "../geometry/solids"
+import { brepArea, brepIsClosed, brepVolume } from "../geometry/solids"
 import type { Solid3dEntity } from "../domain/entities"
 import {
   parseDrawingFile,
@@ -538,5 +538,157 @@ describe("LOFT Path", () => {
       "Indique una opción [Guías/Trayectoria/sólo Secciones transversales/Parámetros] <sólo Secciones transversales>: T",
     ])
     expect(written(cad, "_L")).toEqual(["Designe perfil de trayectoria:_L"])
+  })
+})
+
+const GUIDES = "Select guide profiles or [Join multiple edges]:"
+
+/**
+ * loft/l118 turned to lie in plan: circles of 10 square to Y at y = 0 and
+ * y = 20, and the guide an arc from (10, 0) through (12, 5) to (10, 20),
+ * drawn last; `extra` between them.
+ */
+function guided(top = 10, extra: Entity[] = []): CadHarness {
+  const cx = -7.75
+  const r = Math.hypot(10 - cx, 10)
+  const a = Math.atan2(10, 10 - cx)
+  const cad = createHarness({
+    entities: [
+      circleAt({ x: 0, y: 0, z: 0 }, 10, { x: 0, y: 1, z: 0 }),
+      circleAt({ x: 0, y: 20, z: 0 }, top, { x: 0, y: 1, z: 0 }),
+      ...extra,
+      arcOf(p(cx, 10), r, -a, a),
+    ],
+  })
+  answer(cad, "LUPREC", "4")
+  return cad
+}
+
+/** The two circles, each by a crossing window round its middle in plan. */
+const GUIDED = ["LOFT", "C", "-1,-1", "1,1", "C", "-1,19", "1,21", ""]
+
+describe("LOFT Guides", () => {
+  it("carries the section along one guide, erasing it with them (loft/l118, l128, l129)", () => {
+    const cad = guided()
+    answer(cad, ...GUIDED)
+    expect(written(cad, "_G", "_L")).toEqual([
+      `${OPTION} _G`,
+      `${GUIDES}_L`,
+      "1 found",
+    ])
+    expect(written(cad, "")).toEqual([GUIDES])
+    const solid = last(cad)
+    expect(brepIsClosed(solid.brep)).toBe(true)
+    // MPDUMP's Brep.GetVolume and GetSurfaceArea.
+    expect(brepVolume(solid.brep)).toBeCloseTo(2000 * Math.PI, 8)
+    expect(brepArea(solid.brep)).toBeCloseTo(1913.680537605896, 7)
+    expect(cad.entities()).toHaveLength(1)
+    expect(listed(cad).slice(0, 4)).toEqual([
+      "      Solid type = Loft",
+      "   Cross sections: 2",
+      "       Path curve: 0",
+      "     Guide curves: 1",
+    ])
+    const read = parseDrawingFile(
+      serializeDrawing(
+        snapshotOf(cad.entities(), {
+          settings: cad.runtime.document.getSettings(),
+        })
+      )
+    )
+    const back = read.entities[0] as Solid3dEntity
+    expect(brepArea(back.brep)).toBeCloseTo(1913.680537605896, 7)
+    expect(back.sweep).toEqual({ kind: "loft", sections: 2, guides: 1 })
+  })
+
+  it("keeps the guide with DELOBJ 1, and Ruled lofts as if it were not there (l130, l142)", () => {
+    const cad = guided()
+    answer(cad, "DELOBJ", "1", "LOFTNORMALS", "0", ...GUIDED, "_G", "_L", "")
+    // A cylinder straight up, its side 2π × 10 × 20.
+    expect(brepArea(last(cad).brep)).toBeCloseTo(
+      400 * Math.PI + 200 * Math.PI,
+      7
+    )
+    expect(cad.entities().map((e) => e.type)).toEqual(["arc", "solid3d"])
+  })
+
+  it("says no code with Ruled, even for a guide short of a section (l148)", () => {
+    const cad = guided()
+    answer(cad, "LINE", "10,0", "10,15", "")
+    answer(cad, "LOFTNORMALS", "0", ...GUIDED, "_G")
+    expect(written(cad, "_L", "")).toEqual([`${GUIDES}_L`, "1 found", GUIDES])
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(2000 * Math.PI, 8)
+  })
+
+  it("filters out what is no curve, its reason run into the count (l126)", () => {
+    const cad = guided()
+    answer(cad, "BOX", "30,30,0", "40,40,10")
+    answer(cad, ...GUIDED, "_G")
+    expect(written(cad, "_L")).toEqual([
+      `${GUIDES}_L`,
+      "Selected guide curve is not a valid type.1 found",
+      "1 was filtered out",
+    ])
+    // Enter with none ends LOFT, nothing made (l117).
+    answer(cad, "")
+    expect(solids(cad)).toHaveLength(1)
+    expect(cad.runtime.getState().commandLine.command).toBeNull()
+  })
+
+  it("says ACIS's code for a section as it is found, and refuses it at Enter (l116)", () => {
+    const cad = guided()
+    answer(cad, ...GUIDED, "_G")
+    expect(written(cad, "C", "-1,-1", "1,1").slice(-3)).toEqual([
+      "Modeling Operation Error:",
+      "Error Code Number is 114083",
+      "1 found",
+    ])
+    answer(cad, "")
+    expect(cad.commandLog().at(-1)).toBe(
+      "Cross-section profile may not be selected as guide profile."
+    )
+    expect(solids(cad)).toHaveLength(0)
+  })
+
+  it("says 114036 for a guide short of a section, as found and at Enter (l115, l131)", () => {
+    const cad = guided()
+    answer(cad, "LINE", "10,0", "10,15", "")
+    answer(cad, ...GUIDED, "_G")
+    expect(written(cad, "_L")).toEqual([
+      `${GUIDES}_L`,
+      "Modeling Operation Error:",
+      "Error Code Number is 114036",
+      "1 found",
+    ])
+    expect(written(cad, "")).toEqual([
+      GUIDES,
+      "Modeling Operation Error:",
+      "Error Code Number is 114036",
+      "The selected entities are not valid.",
+    ])
+    expect(solids(cad)).toHaveLength(0)
+  })
+
+  it("says only the last line where AutoCAD lofts by a law not built (l137)", () => {
+    const cad = guided(5)
+    answer(cad, "LINE", "10,0", "5,20", "")
+    answer(cad, ...GUIDED, "_G", "_L")
+    expect(written(cad, "")).toEqual([
+      GUIDES,
+      "The selected entities are not valid.",
+    ])
+    expect(solids(cad)).toHaveLength(0)
+  })
+
+  it("speaks Spanish (l116, l126)", () => {
+    const cad = createHarness({ locale: es })
+    answer(cad, "_CIRCLE", "0,0", "10", "_CIRCLE", "0,0,20", "10")
+    answer(cad, "SOLEVACION", "_ALL", "", "G")
+    expect(cad.commandLog().at(-1)).toBe(
+      "Indique una opción [Guías/Trayectoria/sólo Secciones transversales/Parámetros] <sólo Secciones transversales>: G"
+    )
+    expect(written(cad, "U").at(0)).toBe(
+      "Designe perfiles guía o [Unir varias aristas]:U"
+    )
   })
 })

@@ -1,0 +1,29 @@
+_QAFLAGS
+2
+_DELOBJ
+0
+(defun c (p r n) (entmake (list '(0 . "CIRCLE") (cons 10 (trans p 0 n)) (cons 40 r) (cons 210 n))) (entlast))
+(defun a (cen r a0 a1 n) (entmake (list '(0 . "ARC") (cons 10 (trans cen 0 n)) (cons 40 r) (cons 50 a0) (cons 51 a1) (cons 210 n))) (entlast))
+(defun l (p q) (entmake (list '(0 . "LINE") (cons 10 p) (cons 11 q))) (entlast))
+(setq s0 (c '(0.0 0.0 0.0) 10.0 '(0.0 0.0 1.0)))
+(setq s1 (c '(0.0 0.0 20.0) 10.0 '(0.0 0.0 1.0)))
+(setq g0 (a '(-5.166666666666668 0.0 10.0) 18.166666666666668 -0.5829135889557342 0.5829135889557342 '(-0.0 -1.0 -0.0)))
+(setq g1 (l '(6.123233995736766e-16 10.0 0.0) '(6.123233995736766e-16 10.0 20.0)))
+(setq g2 (l '(-10.0 1.2246467991473533e-15 0.0) '(-10.0 1.2246467991473533e-15 20.0)))
+(setq g3 (l '(-1.8369701987210296e-15 -10.0 0.0) '(-1.8369701987210296e-15 -10.0 20.0)))
+_LOFT
+!s0
+!s1
+
+_G
+!g0
+!g1
+!g2
+!g3
+
+_MASSPROP
+_L
+
+_N
+MPDUMP
+-

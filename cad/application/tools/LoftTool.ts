@@ -1,12 +1,16 @@
 import { LoftOptions, LoftTip, loftBrep } from "../../geometry/lofts"
 import type { LoftSection } from "../../geometry/lofts"
 import { LoftPath, loftAlongBrep } from "../../geometry/pathLofts"
+import { loftAlongGuideBrep } from "../../geometry/guideLofts"
 import { Vec2 } from "../../geometry/Vec2"
 import { Vec3 } from "../../geometry/Vec3"
 import { parseCoordinate } from "../input/coordinateInput"
 import { Entity, EntityId } from "../../domain/entities"
 import { loftPathOf, loftSectionOf } from "../../domain/loftSections"
-import { createSweptSolid } from "../../domain/sweptSolids"
+import { createSweptSolid, sweepProfile } from "../../domain/sweptSolids"
+import { sweepPathOf } from "../../domain/sweepPaths"
+import { pieceTangent } from "../../geometry/pathSweeps"
+import { length3, sub3 } from "../../geometry/Vec3"
 import {
   AddEntitiesCommand,
   ReplaceEntitiesCommand,
@@ -32,12 +36,23 @@ import { SweepSettings, sweepSettings } from "./sweepSettings"
 /** COntinuity and Bulge magnitude as each run starts (l35). */
 const DEFAULT_TIP: LoftTip = { continuity: "G1", bulge: 0.5 }
 
+/** Whether LOFT takes the object as a guide's type: any curve (l126: a solid is filtered out; l127: a circle is taken). */
+function isGuideType(entity: Entity): boolean {
+  const path = sweepPathOf(entity)
+  return path !== null && path !== "type"
+}
+
+/** How far a guide's unit tangent may jump where two of its pieces meet and still run smooth. */
+const KINK = 1e-6
+
 type LoftState =
   | { readonly phase: "select" }
   | { readonly phase: "mode" }
   | { readonly phase: "option"; readonly ids: readonly EntityId[] }
   /** Path's `Select path profile:`, the sections kept. */
   | { readonly phase: "path"; readonly ids: readonly EntityId[] }
+  /** Guides' `Select guide profiles or [Join multiple edges]:`, the sections kept. */
+  | { readonly phase: "guides"; readonly ids: readonly EntityId[] }
   /** POint's: the start point while none is in the set yet, else the end, which closes it. */
   | { readonly phase: "point"; readonly end: boolean }
   /** COntinuity's and Bulge magnitude's questions, the start's first. */
@@ -95,9 +110,26 @@ type LoftState =
  * out of their order, says ACIS's code twice before the last line (114024,
  * l77; 114026, l107). DELOBJ 2 and 3 erase the path too, 1 keeps it (l98).
  *
- * WHY Join multiple edges, Guides, Settings and SUrface are
+ * Guides (loft/l113–l146) asks `Select guide profiles or [Join multiple
+ * edges]:` (33618), a set: what is no curve is filtered out as it is found,
+ * `Selected guide curve is not a valid type.` run into the count's line
+ * (l126); a guide the loft cannot take says ACIS's code above the count
+ * as it is found and again at Enter, before the last line — a section or a
+ * closed curve 114083 (l116, l127), one missing a section 114036 (l115,
+ * l131, l132), a corner 114037 (l135), one leaving the sections along
+ * their plane 114011 (l136) — but a section, which at Enter says only
+ * `Cross-section profile may not be selected as guide profile.` (33744,
+ * l116); Enter with none ends LOFT. The solid along one guide through
+ * sections that are one shape moved (`geometry/guideLofts.ts`), whatever
+ * LOFTNORMALS says from 1 to 6 (l143); Ruled ignores the guides, the
+ * ruled loft through the sections alone, saying no code (l142, l144, l148). LIST counts the guides;
+ * DELOBJ 2 and 3 erase them too, 1 keeps them (l129, l130, l146).
+ *
+ * WHY Join multiple edges, Settings and SUrface are
  * offered and left unhandled: their words are AutoCAD's prompts', and the
- * options are refused as ones not built are (SWEEP's SUrface). Open
+ * options are refused as ones not built are (SWEEP's SUrface). Sections of
+ * different shapes along a guide, or several guides, AutoCAD lofts by laws
+ * no probe pinned (l137–l141): each says the last line at Enter. Open
  * sections, which AutoCAD lofts into a surface, LOFTNORMALS 2 to 6 (Normal
  * to and the draft angles) and LOFTPARAM's Close are not built either, nor
  * sections the kernel refuses (`lofts.ts`): each says it cannot, as above.
@@ -130,6 +162,17 @@ export class LoftTool implements Tool {
         if (hit) this.takePath(hit, ctx)
         else this.pathPick.startWindow(point, ctx)
       },
+    },
+  })
+  private readonly guidePick = new ObjectSelector({
+    done: (ctx) => this.closeGuides(ctx),
+    question: () => "loftGuideProfiles",
+    refuse: {
+      rejects: (entity) => !isGuideType(entity),
+      reason: () => "loftGuideType",
+      joined: true,
+      begin: (ids, ctx) => this.sayGuideCodes(ids, ctx),
+      message: "filteredOut",
     },
   })
   private readonly selector = new ObjectSelector({
@@ -199,6 +242,8 @@ export class LoftTool implements Tool {
         return "loftOption"
       case "path":
         return this.pathPick.question()
+      case "guides":
+        return this.guidePick.question()
       case "point":
         return this.state.end ? "loftEndPoint" : "loftStartPoint"
       case "continuity":
@@ -231,6 +276,8 @@ export class LoftTool implements Tool {
         return this.selector.takes()
       case "path":
         return this.pathPick.takes()
+      case "guides":
+        return this.guidePick.takes()
       case "point":
       case "bulge":
         return null
@@ -265,6 +312,10 @@ export class LoftTool implements Tool {
         ]
       case "path":
         return this.pathPick.commandOptions()
+      case "guides":
+        return this.guidePick.inMode()
+          ? this.guidePick.commandOptions()
+          : [{ id: "Join" }, ...this.guidePick.commandOptions()]
       case "point":
       case "bulge":
         return []
@@ -311,11 +362,17 @@ export class LoftTool implements Tool {
           this.askPath(state.ids, ctx)
           return "continue"
         }
+        if (id === "Guides") {
+          this.askGuides(state.ids, ctx)
+          return "continue"
+        }
         if (id !== "Cross") return "unhandled"
         return this.loft(state.ids, ctx) === "asked" ? "continue" : "end"
       }
       case "path":
         return this.pathPick.invokeOption(id, ctx) ? "continue" : "unhandled"
+      case "guides":
+        return this.guidePick.invokeOption(id, ctx) ? "continue" : "unhandled"
       case "continuity":
         if (id !== "G0" && id !== "G1") return "unhandled"
         this.setTip(state.ends[0], { continuity: id }, ctx)
@@ -357,6 +414,9 @@ export class LoftTool implements Tool {
         if (this.pathPick.inMode()) return this.pathPick.onEnter(ctx)
         // Enter ends LOFT, nothing made (l97).
         return false
+      case "guides":
+        // With none, Enter ends LOFT, nothing made (l117).
+        return this.guidePick.onEnter(ctx)
       case "point":
         return true
       case "continuity":
@@ -373,6 +433,9 @@ export class LoftTool implements Tool {
 
   answerTyped(text: string, ctx: ToolContext): boolean {
     if (this.state.phase === "path") return this.pathPick.answerTyped(text, ctx)
+    if (this.state.phase === "guides") {
+      return this.guidePick.answerTyped(text, ctx)
+    }
     return this.state.phase === "select" && this.selector.answerTyped(text, ctx)
   }
 
@@ -383,6 +446,7 @@ export class LoftTool implements Tool {
   wantsSnap(): boolean {
     if (this.state.phase === "point") return true
     if (this.state.phase === "path") return this.pathPick.wantsSnap()
+    if (this.state.phase === "guides") return this.guidePick.wantsSnap()
     return this.state.phase === "select" && this.selector.wantsSnap()
   }
 
@@ -391,6 +455,8 @@ export class LoftTool implements Tool {
     if (this.state.phase === "select") this.selector.onPointerMove(input, ctx)
     else if (this.state.phase === "path")
       this.pathPick.onPointerMove(input, ctx)
+    else if (this.state.phase === "guides")
+      this.guidePick.onPointerMove(input, ctx)
     else ctx.dynamicInput.setPosition(input.screen)
   }
 
@@ -398,6 +464,8 @@ export class LoftTool implements Tool {
     if (this.state.phase === "select") this.selector.onPointerDown(input, ctx)
     else if (this.state.phase === "path")
       this.pathPick.onPointerDown(input, ctx)
+    else if (this.state.phase === "guides")
+      this.guidePick.onPointerDown(input, ctx)
     else if (this.state.phase === "point" && input.button === 0) {
       this.takePoint(input.point, ctx)
     }
@@ -406,11 +474,14 @@ export class LoftTool implements Tool {
   onPointerUp(input: PointerInput, ctx: ToolContext): void {
     if (this.state.phase === "select") this.selector.onPointerUp(input, ctx)
     else if (this.state.phase === "path") this.pathPick.onPointerUp(input, ctx)
+    else if (this.state.phase === "guides")
+      this.guidePick.onPointerUp(input, ctx)
   }
 
   /** The set's rollover while it is picked; nothing previews the solid (**unverified**: the desktop's preview). */
   buildOverlay(ctx: ToolContext): ScenePrimitive[] {
     if (this.state.phase === "path") return this.pathPick.buildOverlay(ctx)
+    if (this.state.phase === "guides") return this.guidePick.buildOverlay(ctx)
     return this.state.phase === "select" ? this.selector.buildOverlay(ctx) : []
   }
 
@@ -594,6 +665,122 @@ export class LoftTool implements Tool {
     ctx.requestRender()
   }
 
+  private askGuides(ids: readonly EntityId[], ctx: ToolContext): void {
+    this.state = { phase: "guides", ids }
+    this.guidePick.start()
+    ctx.dynamicInput.close()
+    ctx.requestRender()
+  }
+
+  /** ACIS's code for each guide found that the loft cannot take, as its preview fails (l115, l116, l127, l131, l135, l136). */
+  private sayGuideCodes(ids: readonly EntityId[], ctx: ToolContext): void {
+    const state = this.state
+    if (state.phase !== "guides") return
+    // WHY none with Ruled: the loft ignores its guides, even one short of a
+    // section (l148: no code, the cylinder made).
+    if (ctx.document.getSettings().loftNormals === 0) return
+    for (const id of ids) {
+      if (ctx.selection.has(id)) continue
+      const entity = ctx.document.get(id)
+      const code = entity ? this.guideCode(entity, state.ids, ctx) : null
+      if (code !== null) {
+        ctx.report(
+          ctx.text.message("modelingErrorCode", { code: String(code) }),
+          "error"
+        )
+      }
+    }
+  }
+
+  /**
+   * The code ACIS gives a guide it cannot loft with: a section or a closed
+   * curve 114083 (l116, l127), a corner 114037 (l135), one missing a
+   * section 114036 (l131, l132), one leaving the sections along their
+   * plane 114011 (l136); null for one it takes, or one this kernel cannot
+   * read (a polyline of several pieces running smooth, a spline-fit one).
+   */
+  private guideCode(
+    entity: Entity,
+    ids: readonly EntityId[],
+    ctx: ToolContext
+  ): number | null {
+    if (ids.includes(entity.id)) return 114083
+    const path = sweepPathOf(entity)
+    if (path === null || path === "type" || path === "later") return null
+    if (path.closed) return 114083
+    const pieces = path.pieces
+    if (pieces.length > 1) {
+      const turns = pieces.some(
+        (p, i) =>
+          i > 0 &&
+          length3(sub3(pieceTangent(pieces[i - 1], 1), pieceTangent(p, 0))) >
+            KINK
+      )
+      return turns ? 114037 : null
+    }
+    const refusal = this.guided(ids, entity, ctx)?.refusal
+    return refusal === "misses" ? 114036 : refusal === "flat" ? 114011 : null
+  }
+
+  /** The solid along the guide `guide` through the sections `ids`; null where they are no shapes the kernel lofts along a guide. */
+  private guided(
+    ids: readonly EntityId[],
+    guide: Entity,
+    ctx: ToolContext
+  ): ReturnType<typeof loftAlongGuideBrep> | null {
+    const path = loftPathOf(guide)
+    if (typeof path === "string") return null
+    const entities = ids.map((id) => ctx.document.get(id))
+    const sections: LoftSection[] = []
+    for (const entity of entities) {
+      const section = entity ? loftSectionOf(entity) : null
+      if (!section || section === "open" || section === "later") return null
+      sections.push(section)
+    }
+    const profile = entities[0] ? sweepProfile(entities[0]) : null
+    if (!profile || typeof profile === "string") return null
+    return loftAlongGuideBrep(profile, sections, path)
+  }
+
+  /**
+   * The guides closed: a section among them says so and ends (l116); a
+   * guide the loft cannot take says its code again and the last line
+   * (l115); else the loft along them.
+   */
+  private closeGuides(ctx: ToolContext): void {
+    const state = this.state
+    if (state.phase !== "guides") return
+    const guides = ctx.selection
+      .toArray()
+      .map((id) => ctx.document.get(id))
+      .filter((e): e is Entity => e !== undefined)
+    ctx.selection.clear()
+    this.state = { phase: "select" }
+    if (guides.some((g) => state.ids.includes(g.id))) {
+      ctx.report(ctx.text.message("loftSectionAsGuide"), "error")
+      ctx.endCommand()
+      return
+    }
+    const ruled = ctx.document.getSettings().loftNormals === 0
+    const code = ruled
+      ? undefined
+      : guides
+          .map((g) => this.guideCode(g, state.ids, ctx))
+          .find((c) => c !== null)
+    if (code !== undefined && code !== null) {
+      ctx.report(
+        [
+          ctx.text.message("modelingErrorCode", { code: String(code) }),
+          ctx.text.message("loftInvalid"),
+        ].join("\n"),
+        "error"
+      )
+      ctx.endCommand()
+      return
+    }
+    if (this.loft(state.ids, ctx, null, guides) !== "asked") ctx.endCommand()
+  }
+
   private askPath(ids: readonly EntityId[], ctx: ToolContext): void {
     this.state = { phase: "path", ids }
     this.pathPick.start()
@@ -630,7 +817,8 @@ export class LoftTool implements Tool {
   private loft(
     ids: readonly EntityId[],
     ctx: ToolContext,
-    pathObject: Entity | null = null
+    pathObject: Entity | null = null,
+    guides: readonly Entity[] = []
   ): "made" | "asked" | "failed" {
     const settings = ctx.document.getSettings()
     const trouble = this.pointTrouble(ids, ctx)
@@ -670,13 +858,30 @@ export class LoftTool implements Tool {
     if (this.end) sections.push({ kind: "point", point: this.end })
     const whole =
       options && !trouble && sections.length === ids.length + this.ends().length
-    const made = !whole
-      ? null
-      : path === null
-        ? loftBrep(sections, options)
-        : typeof path === "string"
+    // WHY Ruled with guides lofts through the sections alone: AutoCAD's
+    // does (l142: a cylinder straight up, l144: the cone), and every law
+    // from Smooth Fit to Draft angles carries a shape along one guide alike
+    // (l143), where a point or Close is not probed with one.
+    const guided =
+      guides.length > 0 && law !== "ruled"
+        ? guides.length === 1 &&
+          !this.start &&
+          !this.end &&
+          (param & 8) === 0 &&
+          !trouble
+          ? this.guided(ids, guides[0], ctx)
+          : null
+        : undefined
+    const made =
+      guided !== undefined
+        ? guided
+        : !whole
           ? null
-          : loftAlongBrep(sections, path)
+          : path === null
+            ? loftBrep(sections, options)
+            : typeof path === "string"
+              ? null
+              : loftAlongBrep(sections, path)
     if (!made?.brep) {
       this.state = { phase: "select" }
       ctx.dynamicInput.close()
@@ -706,19 +911,20 @@ export class LoftTool implements Tool {
           kind: "loft",
           sections: sections.length,
           ...(pathObject ? { path: true as const } : {}),
+          ...(guides.length > 0 ? { guides: guides.length } : {}),
         },
         ctx.document.getCurrentLayerId()
       ),
       ctx
     )
-    // DELOBJ 2 and 3 erase the path too, 1 keeps it (l98), as SWEEP's.
+    // DELOBJ 2 and 3 erase the path and the guides too, 1 keeps them (l98,
+    // l129, l130, l146), as SWEEP's path.
     const delobj = Math.abs(this.settings.delobj)
-    const used =
-      delobj === 0
-        ? []
-        : pathObject && delobj >= 2
-          ? [...ids, pathObject.id]
-          : [...ids]
+    const kept = [
+      ...(pathObject ? [pathObject.id] : []),
+      ...guides.map((g) => g.id),
+    ]
+    const used = delobj === 0 ? [] : delobj >= 2 ? [...ids, ...kept] : [...ids]
     if (this.settings.delobj < 0) {
       this.state = { phase: "erase", made: solid, used }
       this.openKeywords(ctx)

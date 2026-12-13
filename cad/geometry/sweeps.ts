@@ -887,11 +887,14 @@ function sweptOf(e: SpaceEdge): { curve: SweptCurve; u: [number, number] } {
  * single motion closing on itself (a closed path in a plane: s95) has none
  * of, its faces running round to their own start edges. Null where the
  * first rail leaves along the profile's plane (`Path curve is coplanar with
- * or tangent to the plane of the profile curve.`, s02).
+ * or tangent to the plane of the profile curve.`, s02). `seam`: a whole
+ * circle or ellipse keeps an edge along the rail from its start, as LOFT's
+ * along a guide does (loft/l118: the guide's copy, an edge).
  */
 export function railSweepBrep(
   swept: PlanarProfile,
-  motions: readonly SweepMotion[]
+  motions: readonly SweepMotion[],
+  seam = false
 ): Brep | null {
   if (motions.length === 0) return null
   const profile = mergedProfile(swept)
@@ -914,7 +917,7 @@ export function railSweepBrep(
     // A whole circle or ellipse swept along an open rail is a tube with no
     // seam, as an extrusion's cylinder; round a closed rail it keeps one, as
     // a revolution turned whole does (revolve/r04).
-    const seamless = closedOne && loop[0].kind === "conic" && !closes
+    const seamless = !seam && closedOne && loop[0].kind === "conic" && !closes
     let edges = loop
     let vertices = loop.map((e) => b.vertex(edgeStart(e)))
     let lower = loop.map((e, i) =>

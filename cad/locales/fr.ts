@@ -2473,6 +2473,9 @@ export const fr: EngineLocale = {
       "extrudePathOr": {
         "Taper": "Angle"
       },
+      "loftGuideProfiles": {
+        "Join": "Joindre"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "cHoisir",
         "Undo": "annUler"
@@ -3339,6 +3342,7 @@ export const fr: EngineLocale = {
       "loftStartBulge": "Entrez la magnitude de courbure de départ du lissage",
       "loftEndBulge": "Entrez la magnitude de courbure de fin du lissage",
       "loftPathProfile": "Sélectionnez le profil de la trajectoire",
+      "loftGuideProfiles": "Sélectionnez les profils de guidage ou",
       "presspullSelect": "Sélectionnez un objet ou une zone délimitée",
       "presspullHeightOr": "Spécifiez la hauteur d'extrusion ou",
       "presspullOffsetOr": "Spécifiez la distance de décalage ou",
@@ -3479,6 +3483,7 @@ export const fr: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8700,6 +8705,8 @@ export const fr: EngineLocale = {
       "loftNeedsCurve": "Une coupe au moins doit être une courbe.",
       "loftSectionAsPath": "Vous ne pouvez pas sélectionner le profil de la coupe comme profil de la trajectoire.",
       "loftPathType": "La courbe de la trajectoire sélectionnée n'est pas un type correct.",
+      "loftGuideType": "La courbe de guidage sélectionnée n'est pas un type correct.",
+      "loftSectionAsGuide": "Vous ne pouvez pas sélectionner le profil de la coupe comme profil du guidage.",
       "listLoftSections": [
         "           Coupes: ",
         [
@@ -9634,6 +9641,9 @@ export const fr: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "Angle d'extrusion"
+      },
+      "loftGuideProfiles": {
+        "Join": "Joindre plusieurs arêtes"
       },
       "specifyMovePointOr": {
         "Base point": "point de Base",

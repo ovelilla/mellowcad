@@ -2532,6 +2532,9 @@ export const cs: EngineLocale = {
       "extrudePathOr": {
         "Taper": "ZEšikmení"
       },
+      "loftGuideProfiles": {
+        "Join": "Připoj"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Vnitřní",
         "Undo": "Zpět"
@@ -3398,6 +3401,7 @@ export const cs: EngineLocale = {
       "loftStartBulge": "Zadejte velikost počátečního vyboulení při šablonování",
       "loftEndBulge": "Zadejte velikost koncového vyboulení při šablonování",
       "loftPathProfile": "Vyberte profil trajektorie",
+      "loftGuideProfiles": "Vyberte vodicí profily nebo",
       "presspullSelect": "Vyberte objekt nebo ohraničenou oblast",
       "presspullHeightOr": "Určete výšku vysunutí nebo",
       "presspullOffsetOr": "Určete vzdálenost ekvidistanty nebo",
@@ -3538,6 +3542,7 @@ export const cs: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8898,6 +8903,8 @@ export const cs: EngineLocale = {
       "loftNeedsCurve": "Nejméně jeden průřez musí být křivka.",
       "loftSectionAsPath": "Profil průřezu nelze vybírat jako profil trajektorie.",
       "loftPathType": "Zvolená křivka trajektorie není platného typu.",
+      "loftGuideType": "Zvolená vodicí křivka není platného typu.",
+      "loftSectionAsGuide": "Profil průřezu nelze vybírat jako vodicí profil.",
       "listLoftSections": [
         "          průřezy: ",
         [
@@ -9872,6 +9879,9 @@ export const cs: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "úhel ZEšikmení"
+      },
+      "loftGuideProfiles": {
+        "Join": "Spojit více hran"
       },
       "specifyMovePointOr": {
         "Base point": "Základní bod",

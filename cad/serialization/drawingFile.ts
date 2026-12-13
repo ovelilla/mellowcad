@@ -175,7 +175,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 71
+export const DRAWING_FILE_VERSION = 72
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -966,6 +966,7 @@ function storedSweep(sweep: SolidSweep): SolidSweep {
         kind: "loft",
         sections: sweep.sections,
         ...(sweep.path ? { path: true as const } : {}),
+        ...(sweep.guides ? { guides: sweep.guides } : {}),
       }
   }
 }
@@ -1033,6 +1034,7 @@ function storedMotion(m: SweepMotion): SweepMotion {
     range: [m.range[0], m.range[1]],
     scale: m.scale,
     twist: m.twist,
+    ...(m.fixed ? { fixed: true as const } : {}),
   }
 }
 
@@ -2703,7 +2705,7 @@ function parseSwept(raw: unknown): SweptCurve | null {
     : null
 }
 
-/** A general sweep's motion (since 67): its rail, its range forwards, a positive scale. */
+/** A general sweep's motion (since 67): its rail, its range forwards, a positive scale; never turned (`fixed`) since 72. */
 function parseMotion(raw: unknown): SweepMotion | null {
   if (!isRecord(raw) || !isRecord(raw.rail)) return null
   let rail: RailCurve | null
@@ -2720,7 +2722,14 @@ function parseMotion(raw: unknown): SweepMotion | null {
     return null
   }
   if (!positive(scale) || !isFiniteNumber(twist)) return null
-  return { rail, range: [range[0], range[1]], scale, twist }
+  if (raw.fixed !== undefined && raw.fixed !== true) return null
+  return {
+    rail,
+    range: [range[0], range[1]],
+    scale,
+    twist,
+    ...(raw.fixed === true ? { fixed: true as const } : {}),
+  }
 }
 
 /** An edge's curve; a circle or an ellipse since 45, a spline 47, a general sweep's trajectory 67. */
@@ -2892,14 +2901,21 @@ function parseSweep(raw: unknown): SolidSweep | null {
       return { kind: "sweep", length, rotation, scale, twist, bank }
     }
     case "loft": {
-      // Since 69: LOFT's; along a path since 71.
-      const { sections, path } = raw
+      // Since 69: LOFT's; along a path since 71, a guide 72.
+      const { sections, path, guides } = raw
       if (path !== undefined && path !== true) return null
+      if (
+        guides !== undefined &&
+        !(Number.isInteger(guides) && (guides as number) >= 1)
+      ) {
+        return null
+      }
       return Number.isInteger(sections) && (sections as number) >= 2
         ? {
             kind: "loft",
             sections: sections as number,
             ...(path ? { path: true as const } : {}),
+            ...(guides !== undefined ? { guides: guides as number } : {}),
           }
         : null
     }

@@ -1155,7 +1155,27 @@ describe("tolerates damaged and legacy content", () => {
         ],
       },
     })
-    for (const solid of [line, spline]) {
+    // Since 72, LOFT's along one guide: never turned (loft/l118).
+    const guided = createSweptSolid(
+      railSweepBrep(square, [
+        {
+          rail: {
+            kind: "ellipse",
+            center: { x: 0, y: 0, z: 0 },
+            majorAxis: { x: 0, y: 0, z: -10 },
+            minorAxis: { x: 10, y: 0, z: 0 },
+          },
+          range: [0, Math.PI / 2],
+          scale: 1,
+          twist: 0,
+          fixed: true,
+        },
+      ])!,
+      { kind: "loft", sections: 2, guides: 1 },
+      DEFAULT_LAYER_ID,
+      "swept"
+    )
+    for (const solid of [line, spline, guided]) {
       const stored = JSON.parse(serializeDrawing(snapshotOf([solid])))
         .entities[0]
       expect(read(stored)).toEqual([solid])
@@ -1197,6 +1217,7 @@ describe("tolerates damaged and legacy content", () => {
       sweepOf({ range: [0] }),
       sweepOf({ scale: 0 }),
       sweepOf({ twist: "1" }),
+      sweepOf({ fixed: false }),
       sweepOf({ rail: { kind: "helix" } }),
       sweepOf({ rail: { kind: "line", start: { x: 0, y: 0, z: 0 } } }),
       sweepOf({ rail: null }),
@@ -1374,6 +1395,9 @@ describe("tolerates damaged and legacy content", () => {
     void _lost
     expect(
       read({ ...stored, sweep: { kind: "loft", sections: 2, path: 1 } })
+    ).toEqual([bare])
+    expect(
+      read({ ...stored, sweep: { kind: "loft", sections: 2, guides: 0 } })
     ).toEqual([bare])
   })
 

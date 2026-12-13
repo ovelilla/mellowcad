@@ -274,13 +274,15 @@ export type RailCurve =
  * How a general sweep carries its profile, laid at the rail's point at
  * `range[0]`, to `range[1]` (`range[0] < range[1]`): by the rail's frame,
  * scaled from 1 to `scale` and twisted from 0 to `twist` radians round the
- * tangent, right-handed, both linear in the rail's parameter.
+ * tangent, right-handed, both linear in the rail's parameter. `fixed`: never
+ * turned, each point running a copy of the rail (LOFT along one guide).
  */
 export interface SweepMotion {
   readonly rail: RailCurve
   readonly range: readonly [number, number]
   readonly scale: number
   readonly twist: number
+  readonly fixed?: true
 }
 
 /**
@@ -767,6 +769,7 @@ export function brepMapped(
       range: [m.range[0], m.range[1]],
       scale: m.scale,
       twist: reflects ? -m.twist : m.twist,
+      ...(m.fixed ? { fixed: true as const } : {}),
     }
     motions.set(m, mapped)
     return mapped
@@ -2128,8 +2131,10 @@ function domainIsolines(
       break
     }
     case "sweep": {
-      // ACIS's NurbSurface, split as an extruded spline's both ways
-      // (**unverified** for a sweep: the desktop showed none).
+      // ACIS's NurbSurface, split as an extruded spline's both ways: so
+      // LOFT's along a guide draws on the desktop (none at ISOLINES 1 or 2,
+      // at 8 the seam and four more round and four copies across, at 20
+      // sixteen across); SWEEP's **unverified** (the desktop showed none).
       const m = s.motion
       const railClosed =
         motionCloses(m, MODEL_TOLERANCE) &&

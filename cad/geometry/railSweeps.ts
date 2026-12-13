@@ -357,9 +357,9 @@ function tableX(table: FrameTable, v: number, tangent: Vec3): Vec3 {
   return normalize3(sub3(raw, scale3(tangent, dot3(raw, tangent)))) ?? x[lo]
 }
 
-/** The frame at `v` without the twist: round the rail's plane, or rotation-minimizing in space. */
+/** The frame at `v` without the twist: none for a fixed motion, round the rail's plane, or rotation-minimizing in space. */
 function frameAt(m: SweepMotion, v: number): FrameAt {
-  const plane = railPlane(m.rail)
+  const plane = m.fixed ? null : railPlane(m.rail)
   const { tangent, omega } = spin(m.rail, v)
   if (plane === null) return { tangent, turn: (d) => d, omega: ZERO }
   const t0 = railTangent(m.rail, m.range[0])

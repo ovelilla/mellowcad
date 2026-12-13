@@ -1717,6 +1717,7 @@
     "promptKeywords": {
       "loftOption": { "MOde": "MOdalità" },
       "extrudePathOr": { "Taper": "Angolo" },
+      "loftGuideProfiles": { "Join": "Unisci" },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "SCegli",
         "Undo": "Annulla"
@@ -2482,6 +2483,7 @@
       "loftStartBulge": "Digitare ampiezza curvatura iniziale loft",
       "loftEndBulge": "Immettere ampiezza curvatura finale loft",
       "loftPathProfile": "Selezionare profilo della traiettoria",
+      "loftGuideProfiles": "Selezionare profili delle guide o",
       "presspullSelect": "Selezionare l'oggetto o l'area delimitata",
       "presspullHeightOr": "Specificare altezza di estrusione o",
       "presspullOffsetOr": "Specificare distanza di offset o",
@@ -2616,6 +2618,7 @@
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -3388,6 +3391,8 @@
       "loftNeedsCurve": "Almeno una sezione trasversale deve essere una curva.",
       "loftSectionAsPath": "Impossibile selezionare un profilo di sezione trasversale come profilo della traiettoria.",
       "loftPathType": "Tipo di curva della traiettoria selezionato non valido.",
+      "loftGuideType": "Tipo di curva guida selezionato non valido.",
+      "loftSectionAsGuide": "Impossibile selezionare un profilo di sezione trasversale come profilo guida.",
       "listLoftSections": "Sezioni trasversali: {count}",
       "listLoftPath": "Curva della traiettoria: {count}",
       "listLoftGuides": "      Curve guida: {count}",
@@ -3715,6 +3720,7 @@
     },
     "promptKeywordLabels": {
       "extrudePathOr": { "Taper": "Angolo di rastremazione" },
+      "loftGuideProfiles": { "Join": "Unisci più spigoli" },
       "specifyMovePointOr": { "Base point": "Punto base", "eXit": "ESci" },
       "ucsFaceFlip": { "Xflip": "invertiX", "Yflip": "invertiY" },
       "selectObjectsOrPickInternalPoint": { "Undo": "Annulla" },

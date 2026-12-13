@@ -96,7 +96,11 @@ const CROSSING_HALVINGS = 80
  * Where the path crosses the plane through `center` square to `normal`,
  * within its range: its parameters, each once (an end on the plane counts).
  */
-function crossings(path: LoftPath, center: Vec3, normal: Vec3): number[] {
+export function planeCrossings(
+  path: LoftPath,
+  center: Vec3,
+  normal: Vec3
+): number[] {
   const [a, b] = path.range
   const level = (t: number) =>
     dot3(sub3(railPoint(path.rail, t), center), normal)
@@ -356,7 +360,7 @@ export function loftAlongBrep(
       continue
     }
     const f = frames[k]!
-    const found = crossings(path, f.center, f.normal)
+    const found = planeCrossings(path, f.center, f.normal)
     if (found.length === 0) return { refusal: "misses" }
     if (found.length > 1) return { refusal: "unable" }
     stations.push(found[0])

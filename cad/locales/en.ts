@@ -1694,6 +1694,9 @@ export const en: EngineCatalog = {
       "extrudePathOr": {
         "Taper": "Taper"
       },
+      "loftGuideProfiles": {
+        "Join": "Join"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "picK",
         "Undo": "Undo"
@@ -2560,6 +2563,7 @@ export const en: EngineCatalog = {
       "loftStartBulge": "Enter loft start bulge magnitude",
       "loftEndBulge": "Enter loft end bulge magnitude",
       "loftPathProfile": "Select path profile",
+      "loftGuideProfiles": "Select guide profiles or",
       "presspullSelect": "Select object or bounded area",
       "presspullHeightOr": "Specify extrusion height or",
       "presspullOffsetOr": "Specify offset distance or",
@@ -2700,6 +2704,7 @@ export const en: EngineCatalog = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -7898,6 +7903,8 @@ export const en: EngineCatalog = {
       "loftNeedsCurve": "At least one cross section must be a curve.",
       "loftSectionAsPath": "Cross-section profile may not be selected as path profile.",
       "loftPathType": "Selected path curve is not a valid type.",
+      "loftGuideType": "Selected guide curve is not a valid type.",
+      "loftSectionAsGuide": "Cross-section profile may not be selected as guide profile.",
       "listLoftSections": [
         "   Cross sections: ",
         [
@@ -8834,6 +8841,9 @@ export const en: EngineCatalog = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "Taper angle"
+      },
+      "loftGuideProfiles": {
+        "Join": "Join multiple edges"
       },
       "specifyMovePointOr": {
         "Base point": "Base point",

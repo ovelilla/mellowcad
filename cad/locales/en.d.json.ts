@@ -1746,6 +1746,9 @@ declare const source: {
       "extrudePathOr": {
         "Taper": string
       }
+      "loftGuideProfiles": {
+        "Join": string
+      }
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": string
         "Undo": string
@@ -2517,6 +2520,7 @@ declare const source: {
       "loftStartBulge": string
       "loftEndBulge": string
       "loftPathProfile": string
+      "loftGuideProfiles": string
       "presspullSelect": string
       "presspullHeightOr": string
       "presspullOffsetOr": string
@@ -2651,6 +2655,7 @@ declare const source: {
       "loftStartPoint": string
       "loftEndPoint": string
       "loftPathProfile": string
+      "loftGuideProfiles": string
       "patternScaleVaries": string
       "patternAngleVaries": string
       "dimStyleRedefine": string
@@ -3425,6 +3430,8 @@ declare const source: {
       "loftNeedsCurve": string
       "loftSectionAsPath": string
       "loftPathType": string
+      "loftGuideType": string
+      "loftSectionAsGuide": string
       "listLoftSections": string
       "listLoftPath": string
       "listLoftGuides": string
@@ -3760,6 +3767,9 @@ declare const source: {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": string
+      }
+      "loftGuideProfiles": {
+        "Join": string
       }
       "specifyMovePointOr": {
         "Base point": string

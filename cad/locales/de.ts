@@ -2468,6 +2468,9 @@ export const de: EngineLocale = {
       "extrudePathOr": {
         "Taper": "verJüngung"
       },
+      "loftGuideProfiles": {
+        "Join": "Verbinden"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "AUSwählen",
         "Undo": "Zurück"
@@ -3335,6 +3338,7 @@ export const de: EngineLocale = {
       "loftStartBulge": "Anfängliche Wölbungsgröße der Erhebung eingeben",
       "loftEndBulge": "Wölbungsgröße des Erhebungsendes eingeben",
       "loftPathProfile": "Pfadprofil wählen",
+      "loftGuideProfiles": "Führungsprofile wählen oder",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -3475,6 +3479,7 @@ export const de: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8694,6 +8699,8 @@ export const de: EngineLocale = {
       "loftNeedsCurve": "Mindestens ein Querschnitt muss eine Kurve sein.",
       "loftSectionAsPath": "Querschnittprofil darf nicht als Pfadprofil ausgewählt werden.",
       "loftPathType": "Ausgewählte Grundlinie ist kein gültiger Typ.",
+      "loftGuideType": "Ausgewählte Führungskurve ist kein gültiger Typ.",
+      "loftSectionAsGuide": "Querschnittprofil darf nicht als Führungsprofil ausgewählt werden.",
       "listLoftSections": [
         "     Querschnitte: ",
         [
@@ -9624,6 +9631,9 @@ export const de: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "verJüngung"
+      },
+      "loftGuideProfiles": {
+        "Join": "mehrere kanten Verbinden"
       },
       "specifyMovePointOr": {
         "Base point": "BAsispunkt",

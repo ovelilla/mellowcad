@@ -229,6 +229,12 @@ export interface ObjectSelectorOptions {
      */
     readonly reason?: (entity: Entity, ctx: ToolContext) => MessageId
     /**
+     * The reasons said on the count's own line, before it, with no break:
+     * LOFT's guides, `Selected guide curve is not a valid type.1 found`
+     * (loft/l126, in every language).
+     */
+    readonly joined?: boolean
+    /**
      * Called with all a selection found before any of it is judged: LOFT's,
      * whose filter the newest object found decides (loft/l26, l32, l33).
      */
@@ -1196,17 +1202,22 @@ export class ObjectSelector {
     if (ids.length > 0) this.operations.push({ added, removed })
     if (sifted) this.sayLockedFirst(sifted, ctx)
     if (found.length > 0) this.counted = true
+    const before =
+      sifted && this.options.refuse?.joined
+        ? sifted.reasons.map((why) => ctx.text.message(why)).join("")
+        : ""
     ctx.answer(
-      ctx.text.message("objectsFound", {
-        found: ids.length,
-        duplicate,
-        removed: removed.length,
-        total:
-          ctx.selection.size +
-          (this.takesSubobjects() ? ctx.selection.subobjects().length : 0),
-        hasTotal: hasTotal ? "yes" : "no",
-        box: "no",
-      })
+      before +
+        ctx.text.message("objectsFound", {
+          found: ids.length,
+          duplicate,
+          removed: removed.length,
+          total:
+            ctx.selection.size +
+            (this.takesSubobjects() ? ctx.selection.subobjects().length : 0),
+          hasTotal: hasTotal ? "yes" : "no",
+          box: "no",
+        })
     )
     if (sifted) this.sayRefused(sifted, ctx)
     if (added.length > 0) this.options.onAdded?.(added, how, ctx, find)
@@ -1280,6 +1291,7 @@ export class ObjectSelector {
     for (let i = 0; message && i < sifted.locked; i++) {
       ctx.report(ctx.text.message(message), "error")
     }
+    if (this.options.refuse?.joined) return
     for (const why of sifted.reasons) {
       ctx.report(ctx.text.message(why), "error")
     }

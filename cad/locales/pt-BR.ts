@@ -2473,6 +2473,9 @@ export const ptBR: EngineLocale = {
       "extrudePathOr": {
         "Taper": "COnicidade"
       },
+      "loftGuideProfiles": {
+        "Join": "Unir"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "Escolher",
         "Undo": "Desfazer"
@@ -3340,6 +3343,7 @@ export const ptBR: EngineLocale = {
       "loftStartBulge": "Insira a magnitude da saliência inicial da elevação",
       "loftEndBulge": "Insira a magnitude da saliência para o final da elevação",
       "loftPathProfile": "Selecione o perfil do caminho",
+      "loftGuideProfiles": "Selecione perfis de guia ou",
       "presspullSelect": "Selecione o objeto ou área delimitada",
       "presspullHeightOr": "Especifique a altura da extrusão ou",
       "presspullOffsetOr": "Especifique a distância de deslocamento ou",
@@ -3480,6 +3484,7 @@ export const ptBR: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "dimStyleRedefine": "tight",
       "mredoCount": "tight",
       "presspullHeightOr": "tight",
@@ -8707,6 +8712,8 @@ export const ptBR: EngineLocale = {
       "loftNeedsCurve": "Ao menos uma seção transversal precisa ser uma curva.",
       "loftSectionAsPath": "O perfil de corte transversal pode não estar selecionado como um perfil de caminho.",
       "loftPathType": "A curva de caminho selecionada não é de um tipo válido.",
+      "loftGuideType": "A curva de guia selecionada não é de um tipo válido.",
+      "loftSectionAsGuide": "O perfil do corte transversal pode não estar selecionado como um perfil de guia.",
       "listLoftSections": [
         "Seções transversais: ",
         [
@@ -9640,6 +9647,9 @@ export const ptBR: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "ângulo de COnicidade"
+      },
+      "loftGuideProfiles": {
+        "Join": "Unir múltiplas arestas"
       },
       "specifyMovePointOr": {
         "Base point": "Ponto base",

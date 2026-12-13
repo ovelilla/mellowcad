@@ -2470,6 +2470,9 @@ export const it: EngineLocale = {
       "extrudePathOr": {
         "Taper": "Angolo"
       },
+      "loftGuideProfiles": {
+        "Join": "Unisci"
+      },
       "selectObjectsOrPickInternalPoint": {
         "Pick internal point": "SCegli",
         "Undo": "Annulla"
@@ -3336,6 +3339,7 @@ export const it: EngineLocale = {
       "loftStartBulge": "Digitare ampiezza curvatura iniziale loft",
       "loftEndBulge": "Immettere ampiezza curvatura finale loft",
       "loftPathProfile": "Selezionare profilo della traiettoria",
+      "loftGuideProfiles": "Selezionare profili delle guide o",
       "presspullSelect": "Selezionare l'oggetto o l'area delimitata",
       "presspullHeightOr": "Specificare altezza di estrusione o",
       "presspullOffsetOr": "Specificare distanza di offset o",
@@ -3476,6 +3480,7 @@ export const it: EngineLocale = {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
       "loftPathProfile": "tight",
+      "loftGuideProfiles": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8688,6 +8693,8 @@ export const it: EngineLocale = {
       "loftNeedsCurve": "Almeno una sezione trasversale deve essere una curva.",
       "loftSectionAsPath": "Impossibile selezionare un profilo di sezione trasversale come profilo della traiettoria.",
       "loftPathType": "Tipo di curva della traiettoria selezionato non valido.",
+      "loftGuideType": "Tipo di curva guida selezionato non valido.",
+      "loftSectionAsGuide": "Impossibile selezionare un profilo di sezione trasversale come profilo guida.",
       "listLoftSections": [
         "Sezioni trasversali: ",
         [
@@ -9619,6 +9626,9 @@ export const it: EngineLocale = {
     "promptKeywordLabels": {
       "extrudePathOr": {
         "Taper": "Angolo di rastremazione"
+      },
+      "loftGuideProfiles": {
+        "Join": "Unisci più spigoli"
       },
       "specifyMovePointOr": {
         "Base point": "Punto base",

@@ -5173,11 +5173,12 @@ export type SolidSweep = {
     readonly twist: number;
     readonly bank: boolean;
 }
-/** LOFT's, as LIST shows it (loft/l01): how many cross sections made it, and whether a path did (l69). */
+/** LOFT's, as LIST shows it (loft/l01): how many cross sections made it, whether a path did (l69), how many guides (l128). */
  | {
     readonly kind: "loft";
     readonly sections: number;
     readonly path?: true;
+    readonly guides?: number;
 };
 
 // domain/entityTypes.ts
@@ -5785,7 +5786,8 @@ export interface Brep {
  * How a general sweep carries its profile, laid at the rail's point at
  * `range[0]`, to `range[1]` (`range[0] < range[1]`): by the rail's frame,
  * scaled from 1 to `scale` and twisted from 0 to `twist` radians round the
- * tangent, right-handed, both linear in the rail's parameter.
+ * tangent, right-handed, both linear in the rail's parameter. `fixed`: never
+ * turned, each point running a copy of the rail (LOFT along one guide).
  */
 export interface SweepMotion {
     readonly rail: RailCurve;
@@ -5795,6 +5797,7 @@ export interface SweepMotion {
     ];
     readonly scale: number;
     readonly twist: number;
+    readonly fixed?: true;
 }
 
 // geometry/solids.ts

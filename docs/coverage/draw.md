@@ -2330,6 +2330,34 @@ sixth figure there). A path short of a section's plane says `Modeling Operation 
 Number is 114024` twice before the last line (l77), sections out of the path's order 114026 (l107).
 LIST's `Path curve: 1`. DELOBJ 2 and 3 erase the path too, 1 keeps it (l98).
 
+Guides (loft/l113–l147, 13/12/2026), in every command language: `Select guide profiles or [Join
+multiple edges]:` (33618, no space before the answer; its Join another word than the sections'
+prompt's in Spanish, German, Russian, Polish, Czech and Hungarian, l116's trace), a set. What is
+no curve is filtered out as it is found, `Selected guide curve is not a valid type.` run into the
+count's line with no break (`…type.1 found`, then `1 was filtered out`: l126, in each language). A
+guide the loft cannot take says ACIS's code above the count as it is found and again at Enter,
+before `The selected entities are not valid.`: a closed curve 114083 (l127), one missing a section
+114036 (l115, l131, l132), a polyline with a corner 114037 (l135), one leaving the sections along
+their plane 114011 (l136); a section as a guide 114083 as found, and at Enter only
+`Cross-section profile may not be selected as guide profile.` (33744, l116). FOO lists the modes;
+Enter with none ends LOFT (l117). A guide may run past the sections, and either way (l124, l125).
+One guide through sections that are one shape moved — each the first moved by where the guide
+meets it less where it meets the first: circles, ellipses, polygons — carries the first along it
+unturned, each point running a copy of the guide (`geometry/guideLofts.ts`): Brep.GetVolume
+Cavalieri's to the last digit (l118 2000π along an arc off the middle, l119 1200π, l120 8000, l121
+three circles along a spline, l122 circles set off each other, l123 an elliptical arc, l145 a
+spline out of a plane), and GetSurfaceArea each side's edge carried along the guide (l118
+1913.680537605896, l120 2418.705637003509, l123 1897.143891750729, l147 2409.3663252354218, all to
+1e-8). A circle or an ellipse starts at the guide, whose copy is an edge (l118: two vertices); a
+polygon keeps its corners, even where the guide meets a side between them (l147). The face is the
+kernel's general sweep with a frame that never turns (file version 72), so booleans, SLICE, the
+mesh, Hidden and its isolines read it as SWEEP's — ACIS's lines on the desktop, max(1, ISOLINES −
+3) parts each way, the seam among them round (none at 1 or 2, at 8 five round and four across, at
+20 sixteen across, 13/12/2026). LOFTNORMALS 2 to 6 change nothing there (l143); Ruled lofts through
+the sections as if no guide were given, saying no code even for one short of a section (l142: a
+cylinder straight up; l144: the cone between unequal circles; l148). LIST's `Guide curves: n` (l128); DELOBJ 2 and 3 erase the guides too, 1 keeps
+them (l129, l130, l146).
+
 **Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),
 a square and a pentagon (l10). Measured on 2027 (12/12/2026, l51–l58 and ~100 scratch probes like
 them, MPDUMP to a file): between a straight side and an arc each point is at the same fraction of
@@ -2371,13 +2399,22 @@ side folds over itself (AutoCAD makes a solid there, l108's first run: MASSPROP 
 apart); a point beside two or more sections (only one probed, l102); LOFTNORMALS 2–6 with it (l106: Normal to the start 5924.0847, all
 6 5743.0452, against 5757.2692 smooth), a point off the path's ends — each refused with the last
 line; the desktop's pick of it (the preview AutoCAD keeps showing while it asks, l69's
-`ACSH_LOFT_CLASS` erased at the end; **unverified** what the cursor shows). Guides (l113–l117),
-asked `Select guide profiles or [Join multiple edges]:` (33618), a set (FOO lists every mode, Enter
-with none ends LOFT); a section as a guide says ACIS's 114083 as it is found and `Cross-section
-profile may not be selected as guide profile.` (33744) at Enter, a guide short of a section 114036
-twice and the last line (l115). One guide carries each section along it unchanged (l113: two equal
-circles and a bulging arc keep 2000π, the side split at the guide, which is an edge); four bend
-the sections by a law not pinned (l114: 8947.0812, where the guides revolved give 9150.3690).
+`ACSH_LOFT_CLASS` erased at the end; **unverified** what the cursor shows). Guides (l113–l147) past one guide through one shape moved, each
+refused with the last line at Enter: sections of different sizes or shapes, where the guide still
+carries each level — S(u, v) = G(v) + R(u, v), R the same whatever the guide's shape (l137, l138:
+four bulges, one net; a straight one lofts the cone, l139) — but R scales a circle towards its
+centre by 3v² − 2v³ in the guide's plane and by a law not pinned across it (l137: a cubic Hermite
+in v whose slopes, equal at both ends, run from the chord's at the guide to half of it opposite,
+near 1/(1 + sin(a/2)) and off it by a percent), and a polygon bends at every corner, the opposite
+one running the guide mirrored across the sections' middle and backwards (l141); guides meeting
+like sections at points that do not correspond (l134: AutoCAD lofts 4503.8069); several guides,
+blended in Gordon's form by cubic Hermite pieces between them in a parameter of ACIS's own, C1 and
+local (a guide's weight nothing past its neighbours), whose slopes no rule tried matches (l140:
+−1.944 per unit of it at the neighbouring guide, where the finite difference gives −2 and Bessel's
+−1.824; l114's four bulges 8947.0812, l140 6878.7691); a polyline of several pieces running smooth,
+a spline-fit one; POint or Close with a guide (not probed); Join multiple edges at this prompt
+(**unverified**, as the sections'); the preview, which the desktop keeps without the guides while
+it asks and turns into the guided one, the guide highlighted, once one is picked (13/12/2026).
 Settings and the Loft Settings dialog; LOFTNORMALS 2–6 (the variables kept, the loft refused): Normal to puts the tangent along the
 normal at twice the centres' distance (l60: 40 for 20, 41.7612 for 20.8806), and leaves the other end
 by a law not pinned (l60: −10.3078 along the axis where the parabola gives 0); Draft angles take

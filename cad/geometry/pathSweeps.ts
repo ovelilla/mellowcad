@@ -87,7 +87,7 @@ export function pieceEnd(p: PathPiece): Vec3 {
 }
 
 /** The unit direction the piece runs in at `t` of its way (0 its start, 1 its end). */
-function pieceTangent(p: PathPiece, t: number): Vec3 {
+export function pieceTangent(p: PathPiece, t: number): Vec3 {
   if (p.kind === "line") return normalize3(sub3(p.end, p.start))!
   if (p.kind === "rail") {
     const [a, b] = p.range
