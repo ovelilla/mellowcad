@@ -1,0 +1,28 @@
+_QAFLAGS
+2
+_DELOBJ
+0
+(defun c (p r n) (entmake (list '(0 . "CIRCLE") (cons 10 (trans p 0 n)) (cons 40 r) (cons 210 n))) (entlast))
+(defun a (cen r a0 a1 n) (entmake (list '(0 . "ARC") (cons 10 (trans cen 0 n)) (cons 40 r) (cons 50 a0) (cons 51 a1) (cons 210 n))) (entlast))
+(defun l (p q) (entmake (list '(0 . "LINE") (cons 10 p) (cons 11 q))) (entlast))
+(vl-load-com)
+(defun u (v / k) (setq k (sqrt (apply '+ (mapcar '* v v)))) (mapcar '(lambda (x) (/ x k)) v))
+(defun e (p mj ratio n) (entmake (list '(0 . "ELLIPSE") '(100 . "AcDbEntity") '(100 . "AcDbEllipse") (cons 10 p) (cons 11 mj) (cons 210 n) (cons 40 ratio) '(41 . 0.0) (cons 42 (* 2 pi)))) (entlast))
+(defun cs (r) (c (vlax-curve-getStartPoint p) r (u (vlax-curve-getFirstDeriv p (vlax-curve-getStartParam p)))))
+(defun ce (r) (c (vlax-curve-getEndPoint p) r (u (vlax-curve-getFirstDeriv p (vlax-curve-getEndParam p)))))
+(setq p (entmake (list '(0 . "ELLIPSE") '(100 . "AcDbEntity") '(100 . "AcDbEllipse") '(10 20.0 0.0 0.0) '(11 -20.0 0.0 0.0) '(210 0.0 -1.0 0.0) '(40 . 0.6) '(41 . 0.0) (cons 42 (/ pi 2)))))
+(setq p (entlast))
+(setq c1 (cs 3))
+(setq c2 (ce 1.5))
+_LOFT
+!c1
+!c2
+
+_P
+!p
+_MASSPROP
+_L
+
+_N
+MPDUMP
+-

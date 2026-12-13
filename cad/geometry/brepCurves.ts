@@ -15,7 +15,7 @@ import {
   bsplinePoint,
 } from "./nurbs"
 import type { Brep, BrepEdge } from "./solids"
-import { motionPoint, motionVelocity } from "./railSweeps"
+import { sweptEdgePoint, sweptEdgeVelocity } from "./railSweeps"
 
 /**
  * An edge of a B-rep as a curve in space, run from its start vertex to its
@@ -104,8 +104,8 @@ export function curveTrace(
         t0: (c.span ?? c.motion.range)[0],
         t1: (c.span ?? c.motion.range)[1],
         angular: false,
-        point: (t) => motionPoint(c.motion, c.point, t),
-        derivative: (t) => motionVelocity(c.motion, c.point, t),
+        point: (t) => sweptEdgePoint(c, t),
+        derivative: (t) => sweptEdgeVelocity(c, t),
       }
     case "circle":
     case "ellipse": {

@@ -33,6 +33,11 @@ import {
 } from "./nurbsSurfaces"
 import { MODEL_TOLERANCE } from "./planarCurves"
 import {
+  pathLoftBreaks,
+  pathLoftParams,
+  pathLoftPeriods,
+} from "./pathLoftSurfaces"
+import {
   Curved,
   FaceSample,
   Param,
@@ -110,6 +115,8 @@ export function surfacePeriods(s: Curved): Periods {
       }
     case "nurbs":
       return nurbsSurfacePeriods(s.surface, MODEL_TOLERANCE)
+    case "pathLoft":
+      return pathLoftPeriods(s.net)
   }
 }
 
@@ -359,6 +366,12 @@ export function surfaceParams(s: Curved, p: Vec3, near?: UV): UV {
     }
     case "nurbs": {
       const found = nurbsSurfaceParams(s.surface, p, near ?? null, periods)
+      u = found.u
+      v = found.v
+      break
+    }
+    case "pathLoft": {
+      const found = pathLoftParams(s.net, s.motion, p, near ?? null, periods)
       u = found.u
       v = found.v
       break
@@ -2708,6 +2721,7 @@ function marchedWithPlane(
     case "torus":
     case "sweep":
     case "nurbs":
+    case "pathLoft":
       return true
     case "revolution": {
       const through =
@@ -2732,6 +2746,10 @@ function pieceOf(s: Curved, periods: Periods): (at: UV) => string {
   let vs: readonly number[] | null = null
   if (s.kind === "nurbs") {
     const b = nurbsSurfaceBreaks(s.surface)
+    us = b.u
+    vs = b.v
+  } else if (s.kind === "pathLoft") {
+    const b = pathLoftBreaks(s.net, s.motion)
     us = b.u
     vs = b.v
   } else if (s.kind === "sweep") {

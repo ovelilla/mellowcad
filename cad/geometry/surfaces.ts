@@ -98,7 +98,8 @@ export function surfaceLevel(
       return { value: along, gradient: n }
     }
     case "sweep":
-    case "nurbs": {
+    case "nurbs":
+    case "pathLoft": {
       // `near`: a point of its close by, whose parameters the search starts from.
       const uv = surfaceParams(s, p, near)
       const { p: foot, du, dv } = surfaceFrame(s, uv.u, uv.v)
@@ -110,7 +111,9 @@ export function surfaceLevel(
       const domain =
         s.kind === "sweep"
           ? { u: sweptDomain(s.profile), v: s.motion.range }
-          : nurbsSurfaceDomain(s.surface)
+          : s.kind === "pathLoft"
+            ? nurbsSurfaceDomain(s.net)
+            : nurbsSurfaceDomain(s.surface)
       const [u0, u1] = domain.u
       const [v0, v1] = domain.v
       const past =

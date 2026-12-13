@@ -2303,6 +2303,33 @@ l64, a tilted circle l50), and the bulge times the section point projected on th
 the point, for a polygon (l43: 1000, l44: an irregular quadrilateral over a point inside it, 560, ten
 times its area). DELOBJ erases the sections.
 
+Path (loft/l69–l112, 13/12/2026), in every command language: `Select path profile:` (33767, no space
+before the answer), a single object's pick: a section is refused, `Cross-section profile may not be
+selected as path profile.` (33745), and what is no curve, `Selected path curve is not a valid type.`
+(a solid, l69, l109), each ending the command; FOO is `*Invalid selection*` and its modes, asked
+again; Enter ends LOFT, nothing made (l95–l97). The path takes a line, an arc, an elliptical arc or
+a spline, a polyline or 3D polyline of one segment, in a plane (`geometry/pathLofts.ts`). Each
+section sits where the path crosses its plane, its station in the path's own parameter (an arc's
+angle, an elliptical arc's eccentric angle, l108, a spline's knots, l86, not the length); the solid
+runs from the first station to the last, whatever the path does past them (l75) and whichever way
+it was drawn (l105). The path's frame (SWEEP's, round its plane) carries each section back to the
+path's start, where they are matched from the last: an ellipse where its centre sees the last's
+start (l85; the seam is the last section's start, l104), a polygon at the turn of its corners nearest
+the next one's (l100); between them each point moves by the quintic Hermite in the station, at a
+section inside the slope of the chord between its neighbours and the bend `(s_k − s_{k−1}) / (t_{k+1}
+− t_{k−1})` of the chords' slopes, at the ends the chord's slope and none (l73, l78–l84, l94: their
+Gram matrix exact, l83's 4610.571276092334 to the last digit), two sections straight (l71's radius
+linear along the arc, 5757.269233968793). An offset or a tilted section is carried in the frame (l87,
+l88, l89), a point at the path's end is a section of no size, moved straight, COntinuity and Bulge
+magnitude playing no part (l102: 250π²/3). LOFTNORMALS' Ruled changes nothing (l90). The face is the
+kernel's `pathLoft` (file version 71), ACIS's NurbSurface exact to 10⁻¹⁵ against Brep.GetVolume
+(l70's quarter torus 250π²); along a line it is a NURBS, the quintic still (l92: 2946.32431021212,
+where without the path the cubic gives 3129.0263). It unites, subtracts and slices as the other swept
+faces (l110: 4908.875390590212 less a box, l111, l112, MPDUMP's Brep; MASSPROP's fit differs in the
+sixth figure there). A path short of a section's plane says `Modeling Operation Error:`, `Error Code
+Number is 114024` twice before the last line (l77), sections out of the path's order 114026 (l107).
+LIST's `Path curve: 1`. DELOBJ 2 and 3 erase the path too, 1 keeps it (l98).
+
 **Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),
 a square and a pentagon (l10). Measured on 2027 (12/12/2026, l51–l58 and ~100 scratch probes like
 them, MPDUMP to a file): between a straight side and an arc each point is at the same fraction of
@@ -2333,8 +2360,25 @@ of no volume (l49), refused. Join multiple edges, which asks `Select edges that 
 into a single cross section:` and, in the console, refuses lines whatever their order, closed or
 open, picked one by one or in a window: `The selected edges do not meet end-to-end to form a single
 cross section`, the prompt again, Enter back at the sections' (l67, l68); what it joins (the help's
-edge subobjects, of a solid or a surface) **unverified** on the desktop. Guides, Path; Settings and the Loft Settings
-dialog; LOFTNORMALS 2–6 (the variables kept, the loft refused): Normal to puts the tangent along the
+edge subobjects, of a solid or a surface) **unverified** on the desktop. Along a path (l69–l112):
+a polyline of several segments, whose stations ACIS reads on a fit of its own (l101: Brep.GetVolume
+2635.2059, MASSPROP 2635.1580; neither the vertices' parameter, the length nor the chords), and a
+spline-fit polyline; a path out of a plane (l99: ellipses at a 3D spline's ends, 2621.7698 where the
+rotation-minimizing frame makes 2634.4849, as if the end turned 5° back, and Frenet's turns 168°);
+a plane the path crosses twice, as a closed path's (a circle, a whole ellipse, a closed spline:
+**unverified**) crosses a section's through its centre; a section wider than the path's bend, whose
+side folds over itself (AutoCAD makes a solid there, l108's first run: MASSPROP and Brep.GetVolume
+apart); a point beside two or more sections (only one probed, l102); LOFTNORMALS 2–6 with it (l106: Normal to the start 5924.0847, all
+6 5743.0452, against 5757.2692 smooth), a point off the path's ends — each refused with the last
+line; the desktop's pick of it (the preview AutoCAD keeps showing while it asks, l69's
+`ACSH_LOFT_CLASS` erased at the end; **unverified** what the cursor shows). Guides (l113–l117),
+asked `Select guide profiles or [Join multiple edges]:` (33618), a set (FOO lists every mode, Enter
+with none ends LOFT); a section as a guide says ACIS's 114083 as it is found and `Cross-section
+profile may not be selected as guide profile.` (33744) at Enter, a guide short of a section 114036
+twice and the last line (l115). One guide carries each section along it unchanged (l113: two equal
+circles and a bulging arc keep 2000π, the side split at the guide, which is an edge); four bend
+the sections by a law not pinned (l114: 8947.0812, where the guides revolved give 9150.3690).
+Settings and the Loft Settings dialog; LOFTNORMALS 2–6 (the variables kept, the loft refused): Normal to puts the tangent along the
 normal at twice the centres' distance (l60: 40 for 20, 41.7612 for 20.8806), and leaves the other end
 by a law not pinned (l60: −10.3078 along the axis where the parabola gives 0); Draft angles take
 LOFTANG1 and LOFTANG2 from the section's plane and LOFTMAG1 and LOFTMAG2 as the tangents' lengths

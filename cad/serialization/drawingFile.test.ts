@@ -19,6 +19,7 @@ import {
 } from "../geometry/sweeps"
 import { type RailCurve, boxBrep } from "../geometry/solids"
 import { loftBrep } from "../geometry/lofts"
+import { loftAlongBrep } from "../geometry/pathLofts"
 import type { Vec3 } from "../geometry/Vec3"
 import { DEFAULT_LAYER_ID } from "../domain/layers"
 import {
@@ -1293,6 +1294,87 @@ describe("tolerates damaged and legacy content", () => {
     ]) {
       expect(read(raw)).toEqual([])
     }
+  })
+
+  it("reads a path loft back exactly, and loses a solid whose surface or tracks it cannot read", () => {
+    // Squares along a quarter of a circle: a `pathLoft` face to each side,
+    // the corners swept edges that move along their tracks.
+    const square = (cx: number, cz: number, s: number, flat: boolean) => ({
+      kind: "polygon" as const,
+      corners: [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ].map(([a, b]) =>
+        flat
+          ? { x: cx + s * a, y: s * b, z: cz }
+          : { x: cx, y: s * a, z: cz + s * b }
+      ),
+    })
+    const brep = loftAlongBrep(
+      [square(0, 0, 4, true), square(20, 20, 2, false)],
+      {
+        rail: {
+          kind: "ellipse",
+          center: { x: 20, y: 0, z: 0 },
+          majorAxis: { x: -20, y: 0, z: 0 },
+          minorAxis: { x: 0, y: 0, z: 20 },
+        },
+        range: [0, Math.PI / 2],
+      }
+    ).brep!
+    const solid = createSweptSolid(
+      brep,
+      { kind: "loft", sections: 2, path: true },
+      DEFAULT_LAYER_ID,
+      "lofted"
+    )
+    const read = (raw: unknown) => parseDrawingFile(fileWith([raw])).entities
+    const stored = JSON.parse(serializeDrawing(snapshotOf([solid]))).entities[0]
+    expect(read(stored)).toEqual([solid])
+    const at = stored.brep.faces.findIndex(
+      (f: { surface: { kind: string } }) => f.surface.kind === "pathLoft"
+    )
+    const surface = stored.brep.faces[at].surface
+    const face = (patch: object) => ({
+      ...stored,
+      brep: {
+        ...stored.brep,
+        faces: stored.brep.faces.map((f: object, i: number) =>
+          i === at ? { ...f, surface: { ...surface, ...patch } } : f
+        ),
+      },
+    })
+    const at2 = stored.brep.edges.findIndex(
+      (e: { curve: { kind: string; track?: unknown } }) => e.curve.track
+    )
+    const edge = (patch: object) => ({
+      ...stored,
+      brep: {
+        ...stored.brep,
+        edges: stored.brep.edges.map((e: { curve: object }, i: number) =>
+          i === at2 ? { ...e, curve: { ...e.curve, ...patch } } : e
+        ),
+      },
+    })
+    for (const raw of [
+      face({ net: null }),
+      face({ net: { ...surface.net, knotsV: [0, 1] } }),
+      face({ motion: { ...surface.motion, scale: 2 } }),
+      face({ motion: { ...surface.motion, twist: 1 } }),
+      face({ motion: null }),
+      edge({ track: "track" }),
+      edge({ track: { ...stored.brep.edges[at2].curve.track, knots: [0] } }),
+    ]) {
+      expect(read(raw)).toEqual([])
+    }
+    // A malformed history loses only itself.
+    const { sweep: _lost, ...bare } = solid
+    void _lost
+    expect(
+      read({ ...stored, sweep: { kind: "loft", sections: 2, path: 1 } })
+    ).toEqual([bare])
   })
 
   it("drops malformed vertices but keeps a usable polyline", () => {

@@ -333,7 +333,8 @@ function cellsAlong(param: Param, span: number): number {
     // Each smooth piece of a rail as finely as a whole profile.
     const { motion } = param
     const pieces = railBreaks(motion.rail, motion.range[0], motion.range[1])
-    return Math.max(CELLS_PROFILE, (pieces.length - 1) * RAIL_CELLS)
+    const stations = Math.max(0, (param.breaks?.length ?? 0) - 2)
+    return Math.max(CELLS_PROFILE, (pieces.length - 1 + stations) * RAIL_CELLS)
   }
   if (param !== "linear" && param.kind === "knots") {
     // Each knot span of a NURBS as a rail's smooth piece.

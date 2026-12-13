@@ -1,0 +1,25 @@
+_QAFLAGS
+2
+_DELOBJ
+0
+(defun c (p r n) (entmake (list '(0 . "CIRCLE") (cons 10 (trans p 0 n)) (cons 40 r) (cons 210 n))) (entlast))
+(defun a (cen r a0 a1 n) (entmake (list '(0 . "ARC") (cons 10 (trans cen 0 n)) (cons 40 r) (cons 50 a0) (cons 51 a1) (cons 210 n))) (entlast))
+(defun l (p q) (entmake (list '(0 . "LINE") (cons 10 p) (cons 11 q))) (entlast))
+(defun x (a b) (list (- (* (cadr a) (caddr b)) (* (caddr a) (cadr b))) (- (* (caddr a) (car b)) (* (car a) (caddr b))) (- (* (car a) (cadr b)) (* (cadr a) (car b)))))
+(defun sq (pts el n) (entmake (append (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity") '(100 . "AcDbPolyline") (cons 90 (length pts)) '(70 . 1) (cons 38 el)) (mapcar '(lambda (q) (cons 10 q)) pts) (list (cons 210 n)))) (entlast))
+(setq p (entmake (list '(0 . "LWPOLYLINE") '(100 . "AcDbEntity") '(100 . "AcDbPolyline") '(90 . 3) '(70 . 0) '(10 0.0 0.0) '(42 . 0.0) '(10 20.0 0.0) '(42 . 0.414213562373095) '(10 40.0 20.0) '(42 . 0.0))))
+(setq p (entlast))
+(setq c1 (c '(0 0 0) 5 '(1 0 0)))
+(setq c2 (c '(40 20 0) 3 '(0 1 0)))
+_LOFT
+!c1
+!c2
+
+_P
+!p
+_MASSPROP
+_L
+
+_N
+MPDUMP
+-

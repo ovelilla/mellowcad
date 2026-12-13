@@ -12,6 +12,7 @@ import {
 import type { UV } from "./faceRegions"
 import { railSweepLineHits } from "./railSweeps"
 import { nurbsSurfaceLineHits } from "./nurbsSurfaces"
+import { pathLoftLineHits } from "./pathLoftSurfaces"
 import { pointInFaces } from "./planarRegions"
 import { surfaceLevel } from "./surfaces"
 import {
@@ -331,6 +332,17 @@ export function lineSurfaceHits(
     case "sweep":
       return railSweepLineHits(
         s.profile,
+        s.motion,
+        o,
+        d,
+        t0,
+        t1,
+        tolerance,
+        surfacePeriods(s)
+      )
+    case "pathLoft":
+      return pathLoftLineHits(
+        s.net,
         s.motion,
         o,
         d,

@@ -339,6 +339,7 @@ function planeMeets(
     }
     case "sweep":
     case "nurbs":
+    case "pathLoft":
       // No closed form: marched (`surfaceMeetings.ts`).
       return "unsupported"
   }

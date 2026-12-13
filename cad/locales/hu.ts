@@ -3337,6 +3337,7 @@ export const hu: EngineLocale = {
       "loftEndContinuity": "Adja meg a pásztázás befejező folytonosságát",
       "loftStartBulge": "Adja meg a pásztázás kezdeti kitüremkedésének nagyságát",
       "loftEndBulge": "Adja meg a pásztázás befejező kitüremkedésének nagyságát",
+      "loftPathProfile": "Jelöljön ki útvonalprofilt",
       "presspullSelect": "Válasszon objektumot vagy körülhatárolt területet",
       "presspullHeightOr": "Adja meg a kihúzás magasságát vagy",
       "presspullOffsetOr": "Adja meg az eltolási távolságot vagy",
@@ -3476,6 +3477,7 @@ export const hu: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8667,6 +8669,8 @@ export const hu: EngineLocale = {
       "loftInvalid": "A kiválasztott elemek nem érvényesek.",
       "loftPointClosed": "Pont csak zárt keresztmetszetekkel használható.",
       "loftNeedsCurve": "Legalább egy keresztmetszetnek görbének kell lennie.",
+      "loftSectionAsPath": "Keresztmetszeti profilt nem lehet útvonalprofilnak választani.",
+      "loftPathType": "A kijelölt útvonalgörbe nem érvényes típusú.",
       "listLoftSections": [
         " Keresztmetszetek: ",
         [

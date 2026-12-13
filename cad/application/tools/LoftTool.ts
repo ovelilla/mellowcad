@@ -1,10 +1,11 @@
 import { LoftOptions, LoftTip, loftBrep } from "../../geometry/lofts"
 import type { LoftSection } from "../../geometry/lofts"
+import { LoftPath, loftAlongBrep } from "../../geometry/pathLofts"
 import { Vec2 } from "../../geometry/Vec2"
 import { Vec3 } from "../../geometry/Vec3"
 import { parseCoordinate } from "../input/coordinateInput"
 import { Entity, EntityId } from "../../domain/entities"
-import { loftSectionOf } from "../../domain/loftSections"
+import { loftPathOf, loftSectionOf } from "../../domain/loftSections"
 import { createSweptSolid } from "../../domain/sweptSolids"
 import {
   AddEntitiesCommand,
@@ -25,7 +26,7 @@ import {
   ToolQuestion,
 } from "./Tool"
 import { withCurrentProperties } from "./currentProperties"
-import { ObjectSelector } from "./objectSelection"
+import { ONE_OBJECT_MODES, ObjectSelector } from "./objectSelection"
 import { SweepSettings, sweepSettings } from "./sweepSettings"
 
 /** COntinuity and Bulge magnitude as each run starts (l35). */
@@ -35,6 +36,8 @@ type LoftState =
   | { readonly phase: "select" }
   | { readonly phase: "mode" }
   | { readonly phase: "option"; readonly ids: readonly EntityId[] }
+  /** Path's `Select path profile:`, the sections kept. */
+  | { readonly phase: "path"; readonly ids: readonly EntityId[] }
   /** POint's: the start point while none is in the set yet, else the end, which closes it. */
   | { readonly phase: "point"; readonly end: boolean }
   /** COntinuity's and Bulge magnitude's questions, the start's first. */
@@ -82,7 +85,17 @@ type LoftState =
  * reach says why after its answer, after the count and before the last line
  * (l39, l40: AutoCAD's preview failing each time).
  *
- * WHY Join multiple edges, Guides, Path, Settings and SUrface are
+ * Path (loft/l69–l109) asks `Select path profile:` (33767), a single
+ * object's pick: a section is refused (`Cross-section profile may not be
+ * selected as path profile.`, 33745) and what is no curve (`Selected path
+ * curve is not a valid type.`), each ending the command; FOO is an invalid
+ * selection asked again, Enter ends it, nothing made (l95–l97, l109). The
+ * solid runs along it (`geometry/pathLofts.ts`), whatever LOFTNORMALS' Ruled
+ * says (l90); a path that misses a section's plane, or crosses the planes
+ * out of their order, says ACIS's code twice before the last line (114024,
+ * l77; 114026, l107). DELOBJ 2 and 3 erase the path too, 1 keeps it (l98).
+ *
+ * WHY Join multiple edges, Guides, Settings and SUrface are
  * offered and left unhandled: their words are AutoCAD's prompts', and the
  * options are refused as ones not built are (SWEEP's SUrface). Open
  * sections, which AutoCAD lofts into a surface, LOFTNORMALS 2 to 6 (Normal
@@ -104,6 +117,21 @@ export class LoftTool implements Tool {
     end: DEFAULT_TIP,
   }
   private lastScreen: Vec2 | null = null
+  private readonly pathPick = new ObjectSelector({
+    takes: () => "sweepPath",
+    done: () => {},
+    question: () => "loftPathProfile",
+    modes: ONE_OBJECT_MODES,
+    one: {
+      take: (entity, ctx) => this.takePath(entity, ctx),
+      newest: true,
+      pick: (point, ctx) => {
+        const hit = ctx.pick(point)
+        if (hit) this.takePath(hit, ctx)
+        else this.pathPick.startWindow(point, ctx)
+      },
+    },
+  })
   private readonly selector = new ObjectSelector({
     done: (ctx) => this.closeSet(ctx),
     question: () => "loftSelectOr",
@@ -169,6 +197,8 @@ export class LoftTool implements Tool {
         return { id: "closedProfilesMode", enter: "closedProfilesSolid" }
       case "option":
         return "loftOption"
+      case "path":
+        return this.pathPick.question()
       case "point":
         return this.state.end ? "loftEndPoint" : "loftStartPoint"
       case "continuity":
@@ -199,6 +229,8 @@ export class LoftTool implements Tool {
     switch (this.state.phase) {
       case "select":
         return this.selector.takes()
+      case "path":
+        return this.pathPick.takes()
       case "point":
       case "bulge":
         return null
@@ -231,6 +263,8 @@ export class LoftTool implements Tool {
             : []),
           { id: "MOde", hidden: true },
         ]
+      case "path":
+        return this.pathPick.commandOptions()
       case "point":
       case "bulge":
         return []
@@ -273,9 +307,15 @@ export class LoftTool implements Tool {
           else this.openKeywords(ctx)
           return "continue"
         }
+        if (id === "Path") {
+          this.askPath(state.ids, ctx)
+          return "continue"
+        }
         if (id !== "Cross") return "unhandled"
         return this.loft(state.ids, ctx) === "asked" ? "continue" : "end"
       }
+      case "path":
+        return this.pathPick.invokeOption(id, ctx) ? "continue" : "unhandled"
       case "continuity":
         if (id !== "G0" && id !== "G1") return "unhandled"
         this.setTip(state.ends[0], { continuity: id }, ctx)
@@ -313,6 +353,10 @@ export class LoftTool implements Tool {
       case "option":
         if (this.loft(state.ids, ctx) !== "asked") ctx.endCommand()
         return true
+      case "path":
+        if (this.pathPick.inMode()) return this.pathPick.onEnter(ctx)
+        // Enter ends LOFT, nothing made (l97).
+        return false
       case "point":
         return true
       case "continuity":
@@ -328,6 +372,7 @@ export class LoftTool implements Tool {
   }
 
   answerTyped(text: string, ctx: ToolContext): boolean {
+    if (this.state.phase === "path") return this.pathPick.answerTyped(text, ctx)
     return this.state.phase === "select" && this.selector.answerTyped(text, ctx)
   }
 
@@ -337,17 +382,22 @@ export class LoftTool implements Tool {
 
   wantsSnap(): boolean {
     if (this.state.phase === "point") return true
+    if (this.state.phase === "path") return this.pathPick.wantsSnap()
     return this.state.phase === "select" && this.selector.wantsSnap()
   }
 
   onPointerMove(input: PointerInput, ctx: ToolContext): void {
     this.lastScreen = input.screen
     if (this.state.phase === "select") this.selector.onPointerMove(input, ctx)
+    else if (this.state.phase === "path")
+      this.pathPick.onPointerMove(input, ctx)
     else ctx.dynamicInput.setPosition(input.screen)
   }
 
   onPointerDown(input: PointerInput, ctx: ToolContext): void {
     if (this.state.phase === "select") this.selector.onPointerDown(input, ctx)
+    else if (this.state.phase === "path")
+      this.pathPick.onPointerDown(input, ctx)
     else if (this.state.phase === "point" && input.button === 0) {
       this.takePoint(input.point, ctx)
     }
@@ -355,10 +405,12 @@ export class LoftTool implements Tool {
 
   onPointerUp(input: PointerInput, ctx: ToolContext): void {
     if (this.state.phase === "select") this.selector.onPointerUp(input, ctx)
+    else if (this.state.phase === "path") this.pathPick.onPointerUp(input, ctx)
   }
 
   /** The set's rollover while it is picked; nothing previews the solid (**unverified**: the desktop's preview). */
   buildOverlay(ctx: ToolContext): ScenePrimitive[] {
+    if (this.state.phase === "path") return this.pathPick.buildOverlay(ctx)
     return this.state.phase === "select" ? this.selector.buildOverlay(ctx) : []
   }
 
@@ -542,13 +594,43 @@ export class LoftTool implements Tool {
     ctx.requestRender()
   }
 
+  private askPath(ids: readonly EntityId[], ctx: ToolContext): void {
+    this.state = { phase: "path", ids }
+    this.pathPick.start()
+    ctx.dynamicInput.close()
+    ctx.requestRender()
+  }
+
+  /**
+   * The path picked: a section, or no curve, ends the command saying so
+   * (l95, l109); else the loft runs along it.
+   */
+  private takePath(entity: Entity, ctx: ToolContext): void {
+    const state = this.state
+    if (state.phase !== "path") return
+    const refusal: MessageId | null = state.ids.includes(entity.id)
+      ? "loftSectionAsPath"
+      : loftPathOf(entity) === "type"
+        ? "loftPathType"
+        : null
+    if (refusal) {
+      this.state = { phase: "select" }
+      ctx.report(ctx.text.message(refusal), "error")
+      ctx.endCommand()
+      return
+    }
+    if (this.loft(state.ids, ctx, entity) !== "asked") ctx.endCommand()
+  }
+
   /**
    * The solid through the sections, by the drawing's LOFTNORMALS and
-   * LOFTPARAM: made, DELOBJ's question asked, or said it cannot be.
+   * LOFTPARAM, along `pathObject` when one was picked: made, DELOBJ's
+   * question asked, or said it cannot be.
    */
   private loft(
     ids: readonly EntityId[],
-    ctx: ToolContext
+    ctx: ToolContext,
+    pathObject: Entity | null = null
   ): "made" | "asked" | "failed" {
     const settings = ctx.document.getSettings()
     const trouble = this.pointTrouble(ids, ctx)
@@ -563,6 +645,11 @@ export class LoftTool implements Tool {
       }
     }
     const param = settings.loftParam
+    // WHY LOFTNORMALS' Ruled along a path too: the path rules it (l90), where
+    // Normal to and the draft angles change the solid (l106, not built).
+    const path: LoftPath | "later" | "type" | null = pathObject
+      ? loftPathOf(pathObject)
+      : null
     const law =
       settings.loftNormals === 0
         ? "ruled"
@@ -581,25 +668,57 @@ export class LoftTool implements Tool {
           }
         : null
     if (this.end) sections.push({ kind: "point", point: this.end })
-    const made =
+    const whole =
       options && !trouble && sections.length === ids.length + this.ends().length
+    const made = !whole
+      ? null
+      : path === null
         ? loftBrep(sections, options)
-        : null
+        : typeof path === "string"
+          ? null
+          : loftAlongBrep(sections, path)
     if (!made?.brep) {
       this.state = { phase: "select" }
       ctx.dynamicInput.close()
-      ctx.report(ctx.text.message("loftInvalid"), "error")
+      // ACIS's code, twice, as the preview and the loft each fail (l77, l107).
+      const code =
+        made?.refusal === "misses"
+          ? 114024
+          : made?.refusal === "order"
+            ? 114026
+            : null
+      const error = code
+        ? ctx.text.message("modelingErrorCode", { code: String(code) })
+        : null
+      ctx.report(
+        [
+          ...(error ? [error, error] : []),
+          ctx.text.message("loftInvalid"),
+        ].join("\n"),
+        "error"
+      )
       return "failed"
     }
     const solid = withCurrentProperties(
       createSweptSolid(
         made.brep,
-        { kind: "loft", sections: sections.length },
+        {
+          kind: "loft",
+          sections: sections.length,
+          ...(pathObject ? { path: true as const } : {}),
+        },
         ctx.document.getCurrentLayerId()
       ),
       ctx
     )
-    const used = this.settings.delobj === 0 ? [] : [...ids]
+    // DELOBJ 2 and 3 erase the path too, 1 keeps it (l98), as SWEEP's.
+    const delobj = Math.abs(this.settings.delobj)
+    const used =
+      delobj === 0
+        ? []
+        : pathObject && delobj >= 2
+          ? [...ids, pathObject.id]
+          : [...ids]
     if (this.settings.delobj < 0) {
       this.state = { phase: "erase", made: solid, used }
       this.openKeywords(ctx)

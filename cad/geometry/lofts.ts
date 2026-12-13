@@ -147,8 +147,18 @@ type PlacedCurve = Exclude<Placed, { kind: "point" }>
 const SQRT1_2 = Math.SQRT1_2
 
 /** The rational quarters of a whole ellipse from its start, as every ellipse of one loft shares them. */
-const QUARTERS = [0, 0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1, 1]
-const QUARTER_WEIGHTS = [1, SQRT1_2, 1, SQRT1_2, 1, SQRT1_2, 1, SQRT1_2, 1]
+export const QUARTERS = [0, 0, 0, 0.25, 0.25, 0.5, 0.5, 0.75, 0.75, 1, 1, 1]
+export const QUARTER_WEIGHTS = [
+  1,
+  SQRT1_2,
+  1,
+  SQRT1_2,
+  1,
+  SQRT1_2,
+  1,
+  SQRT1_2,
+  1,
+]
 
 function ellipseNet(s: Placed): Vec3[] {
   if (s.kind === "point") return QUARTER_WEIGHTS.map(() => s.center)
@@ -168,7 +178,7 @@ function ellipseNet(s: Placed): Vec3[] {
   ]
 }
 
-function newellNormal(points: readonly Vec3[]): Vec3 | null {
+export function newellNormal(points: readonly Vec3[]): Vec3 | null {
   const o = points[0]
   let n: Vec3 = { x: 0, y: 0, z: 0 }
   for (let i = 0; i < points.length; i++) {
@@ -187,7 +197,7 @@ function centroidOf(points: readonly Vec3[]): Vec3 {
 }
 
 /** A section's centre and the normal its own way round turns about; null where a polygon is not flat. */
-function frameOf(
+export function frameOf(
   s: Exclude<LoftSection, { kind: "point" }>
 ): { center: Vec3; normal: Vec3 } | null {
   if (s.kind === "ellipse") {

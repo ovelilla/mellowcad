@@ -109,7 +109,7 @@
   "Solids.conceptualAlt": "The same solid in Conceptual: its faces shaded warm towards the light and cool away from it, its edges drawn over them.",
   "Solids.todayTitle": "Works today",
   "Solids.notYetTitle": "Not yet",
-  "Solids.notYet": "Lofts between unlike sections or along a path, sweeps along helices, meshes and rendering.",
+  "Solids.notYet": "Lofts between unlike sections, sweeps along helices, meshes and rendering.",
   "LocalFirst.label": "04 · Free and private",
   "LocalFirst.title": "Free, with no sign-up and nothing to install.",
   "LocalFirst.freeTitle": "Free, no account",

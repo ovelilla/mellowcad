@@ -1,3 +1,4 @@
+import { pathLoftLineHits } from "./pathLoftSurfaces"
 import {
   Vec3,
   add3,
@@ -217,7 +218,7 @@ function edgeCurve(
       case "swept":
         return {
           kind: "curve",
-          curve: trajectoryCurve(c.motion, c.point, from, to),
+          curve: trajectoryCurve(c.motion, c.point, from, to, c.track),
         }
     }
   }
@@ -445,7 +446,8 @@ export function faceOutlines(brep: Brep, face: BrepFace, w: Vec3): ViewCurve[] {
     case "torus":
     case "revolution":
     case "sweep":
-    case "nurbs": {
+    case "nurbs":
+    case "pathLoft": {
       const inside = (uv: UV) => regionContains(region, uv)
       for (const line of contour(
         (x, y) => facing(s, w, x, y),
@@ -730,6 +732,18 @@ function rayHits(
         surfacePeriods(s),
         params
       )
+    case "pathLoft":
+      return pathLoftLineHits(
+        s.net,
+        s.motion,
+        o,
+        w,
+        from,
+        to,
+        MODEL_TOLERANCE,
+        surfacePeriods(s),
+        params
+      )
     case "torus": {
       // Sampled where the ray is in the face's box, not along all of it.
       const span = rayInBox(o, w, faceBox(brep, face))
@@ -763,6 +777,7 @@ const RAY_COST: Record<BrepFace["surface"]["kind"], number> = {
   torus: 3,
   sweep: 4,
   nurbs: 4,
+  pathLoft: 4,
 }
 
 /** Samples along a ray's stretch over a torus' box, or along a profile. */

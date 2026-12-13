@@ -315,7 +315,11 @@ function unsignedCurve(c: BrepCurve): BrepCurve {
         curve: unsignedNurbs(c.curve),
       }
     case "swept":
-      return { ...c, point: unsigned0(c.point) }
+      return {
+        ...c,
+        point: unsigned0(c.point),
+        ...(c.track ? { track: unsignedNurbs(c.track) } : {}),
+      }
   }
 }
 
@@ -368,6 +372,16 @@ function unsignedSurface(s: BrepSurface): BrepSurface {
           knotsU: s.surface.knotsU.map((k) => k + 0),
           knotsV: s.surface.knotsV.map((k) => k + 0),
           points: s.surface.points.map((row) => row.map(unsigned0)),
+        },
+      }
+    case "pathLoft":
+      return {
+        ...s,
+        net: {
+          ...s.net,
+          knotsU: s.net.knotsU.map((k) => k + 0),
+          knotsV: s.net.knotsV.map((k) => k + 0),
+          points: s.net.points.map((row) => row.map(unsigned0)),
         },
       }
   }

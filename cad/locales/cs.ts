@@ -3397,6 +3397,7 @@ export const cs: EngineLocale = {
       "loftEndContinuity": "Zadejte koncovou spojitost šablonování",
       "loftStartBulge": "Zadejte velikost počátečního vyboulení při šablonování",
       "loftEndBulge": "Zadejte velikost koncového vyboulení při šablonování",
+      "loftPathProfile": "Vyberte profil trajektorie",
       "presspullSelect": "Vyberte objekt nebo ohraničenou oblast",
       "presspullHeightOr": "Určete výšku vysunutí nebo",
       "presspullOffsetOr": "Určete vzdálenost ekvidistanty nebo",
@@ -3536,6 +3537,7 @@ export const cs: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8894,6 +8896,8 @@ export const cs: EngineLocale = {
       "loftInvalid": "Vybrané entity nejsou platné.",
       "loftPointClosed": "Bod lze použít pouze u zavřených průřezů.",
       "loftNeedsCurve": "Nejméně jeden průřez musí být křivka.",
+      "loftSectionAsPath": "Profil průřezu nelze vybírat jako profil trajektorie.",
+      "loftPathType": "Zvolená křivka trajektorie není platného typu.",
       "listLoftSections": [
         "          průřezy: ",
         [

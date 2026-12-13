@@ -5173,10 +5173,11 @@ export type SolidSweep = {
     readonly twist: number;
     readonly bank: boolean;
 }
-/** LOFT's, as LIST shows it (loft/l01): how many cross sections made it. */
+/** LOFT's, as LIST shows it (loft/l01): how many cross sections made it, and whether a path did (l69). */
  | {
     readonly kind: "loft";
     readonly sections: number;
+    readonly path?: true;
 };
 
 // domain/entityTypes.ts
@@ -5826,7 +5827,10 @@ export type RailCurve = {
  *   exact where ACIS fits a NurbCurve to it; over `span` of the rail's
  *   parameter, within the range, where a boolean cut it (the motion itself
  *   is the face's: its range sets where the profile starts and the share of
- *   its scale and twist, so a piece keeps it whole).
+ *   its scale and twist, so a piece keeps it whole). With `track`, the
+ *   point moves across the profile's plane as it goes: `track` is its way in
+ *   the rail's start frame, on the rail's parameter, and `point` where it
+ *   starts — a corner of LOFT's sections along a path (`pathLofts.ts`).
  */
 export type BrepCurve = {
     readonly kind: "line";
@@ -5854,6 +5858,7 @@ export type BrepCurve = {
         number,
         number
     ];
+    readonly track?: BSplineCurve;
 };
 
 // geometry/solids.ts
@@ -5883,6 +5888,10 @@ export type BrepCurve = {
  *   rail's — SWEEP's general sweep, which ACIS fits a NurbSurface to.
  * - `nurbs`: a tensor-product NURBS (`nurbsSurfaces.ts`), its outside where
  *   `∂u × ∂v` points: LOFT's between its sections (`lofts.ts`).
+ * - `pathLoft`: the NURBS `net`, laid at the start of the motion's rail as a
+ *   sweep's profile is, its `v` the rail's parameter, each row carried to
+ *   its own `v` (`pathLofts.ts`): LOFT's along a path, which ACIS fits a
+ *   NurbSurface to (loft/l70–l105). The motion neither scales nor twists.
  */
 export type BrepSurface = {
     readonly kind: "plane";
@@ -5931,6 +5940,10 @@ export type BrepSurface = {
 } | {
     readonly kind: "nurbs";
     readonly surface: NurbsSurface;
+} | {
+    readonly kind: "pathLoft";
+    readonly net: NurbsSurface;
+    readonly motion: SweepMotion;
 };
 
 // geometry/solids.ts

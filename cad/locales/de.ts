@@ -3334,6 +3334,7 @@ export const de: EngineLocale = {
       "loftEndContinuity": "Erhebungs-Endkontinuität eingeben",
       "loftStartBulge": "Anfängliche Wölbungsgröße der Erhebung eingeben",
       "loftEndBulge": "Wölbungsgröße des Erhebungsendes eingeben",
+      "loftPathProfile": "Pfadprofil wählen",
       "presspullSelect": "Objekt oder umgrenzten Bereich auswählen",
       "presspullHeightOr": "Extrusionshöhe angeben oder",
       "presspullOffsetOr": "Abstand angeben oder",
@@ -3473,6 +3474,7 @@ export const de: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8690,6 +8692,8 @@ export const de: EngineLocale = {
       "loftInvalid": "Die ausgewählten Objekte sind nicht gültig.",
       "loftPointClosed": "Punkt darf nur mit geschlossenen Querschnitten verwendet werden.",
       "loftNeedsCurve": "Mindestens ein Querschnitt muss eine Kurve sein.",
+      "loftSectionAsPath": "Querschnittprofil darf nicht als Pfadprofil ausgewählt werden.",
+      "loftPathType": "Ausgewählte Grundlinie ist kein gültiger Typ.",
       "listLoftSections": [
         "     Querschnitte: ",
         [

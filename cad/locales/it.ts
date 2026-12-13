@@ -3335,6 +3335,7 @@ export const it: EngineLocale = {
       "loftEndContinuity": "Digitare continuità finale loft",
       "loftStartBulge": "Digitare ampiezza curvatura iniziale loft",
       "loftEndBulge": "Immettere ampiezza curvatura finale loft",
+      "loftPathProfile": "Selezionare profilo della traiettoria",
       "presspullSelect": "Selezionare l'oggetto o l'area delimitata",
       "presspullHeightOr": "Specificare altezza di estrusione o",
       "presspullOffsetOr": "Specificare distanza di offset o",
@@ -3474,6 +3475,7 @@ export const it: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8684,6 +8686,8 @@ export const it: EngineLocale = {
       "loftInvalid": "Le entità selezionate non sono valide.",
       "loftPointClosed": "Il punto può essere utilizzato solo con le sezioni trasversali chiuse.",
       "loftNeedsCurve": "Almeno una sezione trasversale deve essere una curva.",
+      "loftSectionAsPath": "Impossibile selezionare un profilo di sezione trasversale come profilo della traiettoria.",
+      "loftPathType": "Tipo di curva della traiettoria selezionato non valido.",
       "listLoftSections": [
         "Sezioni trasversali: ",
         [

@@ -3339,6 +3339,7 @@ export const ptBR: EngineLocale = {
       "loftEndContinuity": "Insira a continuidade da extremidade da elevação",
       "loftStartBulge": "Insira a magnitude da saliência inicial da elevação",
       "loftEndBulge": "Insira a magnitude da saliência para o final da elevação",
+      "loftPathProfile": "Selecione o perfil do caminho",
       "presspullSelect": "Selecione o objeto ou área delimitada",
       "presspullHeightOr": "Especifique a altura da extrusão ou",
       "presspullOffsetOr": "Especifique a distância de deslocamento ou",
@@ -3478,6 +3479,7 @@ export const ptBR: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "dimStyleRedefine": "tight",
       "mredoCount": "tight",
       "presspullHeightOr": "tight",
@@ -8703,6 +8705,8 @@ export const ptBR: EngineLocale = {
       "loftInvalid": "As entidades selecionadas não são válidas.",
       "loftPointClosed": "O ponto somente pode ser usado com seções transversais fechadas.",
       "loftNeedsCurve": "Ao menos uma seção transversal precisa ser uma curva.",
+      "loftSectionAsPath": "O perfil de corte transversal pode não estar selecionado como um perfil de caminho.",
+      "loftPathType": "A curva de caminho selecionada não é de um tipo válido.",
       "listLoftSections": [
         "Seções transversais: ",
         [

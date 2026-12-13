@@ -1,8 +1,10 @@
 import { V } from "../geometry/Vec2"
-import { Vec3, add3, scale3 } from "../geometry/Vec3"
+import { Vec3, add3, cross3, scale3, sub3 } from "../geometry/Vec3"
 import { arbitraryAxis, axesToWorld } from "../geometry/ocs"
 import type { PlanarCurve } from "../geometry/planarCurves"
 import type { LoftSection } from "../geometry/lofts"
+import type { LoftPath } from "../geometry/pathLofts"
+import { sweepPathOf } from "./sweepPaths"
 import { entityElevation, entityNormal } from "./elevation"
 import type { Entity } from "./entityTypes"
 import { closedLoop } from "./regionModeling"
@@ -93,5 +95,48 @@ function sectionOfLoop(
   return {
     kind: "polygon",
     corners: curves.flatMap((c) => (c.kind === "line" ? [at(c.start)] : [])),
+  }
+}
+
+/**
+ * The path LOFT can run along of an object (loft/l69–l108): a line, an arc,
+ * an elliptical arc (by its own angle, l108), a spline (by its knots, l86),
+ * or a polyline or 3D polyline of one segment; `"later"` for a path AutoCAD
+ * lofts along that this kernel cannot yet (a polyline of several segments,
+ * whose stations ACIS reads on a fit of its own: l101's 2635.2059, where
+ * MASSPROP says 2635.1580; a spline-fit polyline); `"type"` for what is no
+ * curve (`Selected path curve is not a valid type.`: a solid, l69, l109).
+ */
+export function loftPathOf(entity: Entity): LoftPath | "later" | "type" {
+  const path = sweepPathOf(entity)
+  if (path === null || path === "type") return "type"
+  if (path === "later" || path.pieces.length !== 1) return "later"
+  const piece = path.pieces[0]
+  switch (piece.kind) {
+    case "line":
+      return {
+        rail: { kind: "line", start: piece.start, end: piece.end },
+        range: [0, 1],
+      }
+    case "arc": {
+      const majorAxis = sub3(piece.start, piece.center)
+      return {
+        rail: {
+          kind: "ellipse",
+          center: piece.center,
+          majorAxis,
+          minorAxis: cross3(piece.axis, majorAxis),
+        },
+        range: [0, piece.angle],
+      }
+    }
+    case "rail":
+      return {
+        rail: piece.rail,
+        range: [
+          Math.min(piece.range[0], piece.range[1]),
+          Math.max(piece.range[0], piece.range[1]),
+        ],
+      }
   }
 }

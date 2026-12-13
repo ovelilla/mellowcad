@@ -3338,6 +3338,7 @@ export const fr: EngineLocale = {
       "loftEndContinuity": "Entrez la continuité de fin de lissage",
       "loftStartBulge": "Entrez la magnitude de courbure de départ du lissage",
       "loftEndBulge": "Entrez la magnitude de courbure de fin du lissage",
+      "loftPathProfile": "Sélectionnez le profil de la trajectoire",
       "presspullSelect": "Sélectionnez un objet ou une zone délimitée",
       "presspullHeightOr": "Spécifiez la hauteur d'extrusion ou",
       "presspullOffsetOr": "Spécifiez la distance de décalage ou",
@@ -3477,6 +3478,7 @@ export const fr: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8696,6 +8698,8 @@ export const fr: EngineLocale = {
       "loftInvalid": "Les entités sélectionnées ne sont pas correctes.",
       "loftPointClosed": "Le point ne peut être utilisé qu'avec des coupes fermées.",
       "loftNeedsCurve": "Une coupe au moins doit être une courbe.",
+      "loftSectionAsPath": "Vous ne pouvez pas sélectionner le profil de la coupe comme profil de la trajectoire.",
+      "loftPathType": "La courbe de la trajectoire sélectionnée n'est pas un type correct.",
       "listLoftSections": [
         "           Coupes: ",
         [

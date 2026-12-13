@@ -3327,6 +3327,7 @@ export const es: EngineLocale = {
       "loftEndContinuity": "Introduzca continuidad final de solevación",
       "loftStartBulge": "Introduzca magnitud de curvatura inicial de solevación",
       "loftEndBulge": "Introduzca magnitud de curvatura final de solevación",
+      "loftPathProfile": "Designe perfil de trayectoria",
       "presspullSelect": "Seleccione un objeto o un área delimitada",
       "presspullHeightOr": "Precise altura de extrusión o",
       "presspullOffsetOr": "Especifique la distancia de desfase o",
@@ -3466,6 +3467,7 @@ export const es: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8682,6 +8684,8 @@ export const es: EngineLocale = {
       "loftInvalid": "Las entidades seleccionadas no son válidas.",
       "loftPointClosed": "El punto sólo se puede utilizar con secciones transversales cerradas.",
       "loftNeedsCurve": "Al menos una sección transversal debe ser una curva.",
+      "loftSectionAsPath": "El perfil de sección transversal no se puede seleccionar como perfil de trayectoria.",
+      "loftPathType": "La curva de trayectoria seleccionada no es de un tipo válido.",
       "listLoftSections": [
         "Secciones transversales: ",
         [

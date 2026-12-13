@@ -2559,6 +2559,7 @@ export const en: EngineCatalog = {
       "loftEndContinuity": "Enter loft end continuity",
       "loftStartBulge": "Enter loft start bulge magnitude",
       "loftEndBulge": "Enter loft end bulge magnitude",
+      "loftPathProfile": "Select path profile",
       "presspullSelect": "Select object or bounded area",
       "presspullHeightOr": "Specify extrusion height or",
       "presspullOffsetOr": "Specify offset distance or",
@@ -2698,6 +2699,7 @@ export const en: EngineCatalog = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -7894,6 +7896,8 @@ export const en: EngineCatalog = {
       "loftInvalid": "The selected entities are not valid.",
       "loftPointClosed": "Point may only be used with closed cross sections.",
       "loftNeedsCurve": "At least one cross section must be a curve.",
+      "loftSectionAsPath": "Cross-section profile may not be selected as path profile.",
+      "loftPathType": "Selected path curve is not a valid type.",
       "listLoftSections": [
         "   Cross sections: ",
         [

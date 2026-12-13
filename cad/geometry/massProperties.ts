@@ -16,7 +16,7 @@ import {
   sweptSpan,
   tubeHalfAngle,
 } from "./solids"
-import { motionPoint, motionVelocity, trajectoryRule } from "./railSweeps"
+import { sweptEdgePoint, sweptEdgeVelocity, trajectoryRule } from "./railSweeps"
 
 /** A symmetric 3 × 3 matrix by its six entries. */
 export interface Sym3 {
@@ -360,8 +360,8 @@ function planeFaceMoments(
       const [t0, t1] = sweptSpan(c)
       const [from, to] = coedge.reversed ? [t1, t0] : [t0, t1]
       for (const { t, w } of trajectoryRule(c.motion, from, to)) {
-        const d = sub3(motionPoint(c.motion, c.point, t), about)
-        const v = motionVelocity(c.motion, c.point, t)
+        const d = sub3(sweptEdgePoint(c, t), about)
+        const v = sweptEdgeVelocity(c, t)
         add({ x: dot3(d, ex), y: dot3(d, ey) }, dot3(v, ey), w)
       }
     })

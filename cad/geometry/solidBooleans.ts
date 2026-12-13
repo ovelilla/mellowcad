@@ -1601,6 +1601,7 @@ const GENERAL = new Set<BrepSurface["kind"]>([
   "revolution",
   "sweep",
   "nurbs",
+  "pathLoft",
 ])
 
 /** Points of each face's inside, past its edges, that must lie on the other's surface. */

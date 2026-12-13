@@ -7,7 +7,11 @@ import {
   parseDrawingFile,
   serializeDrawing,
 } from "../serialization/drawingFile"
-import { snapshotOf } from "../../test/builders"
+import { arcOf, circleOf, deg, p, snapshotOf } from "../../test/builders"
+import { Vec3 } from "../geometry/Vec3"
+import { arbitraryAxis, worldToAxes } from "../geometry/ocs"
+import { withElevation, withNormal } from "../domain/elevation"
+import type { Entity } from "../domain/entities"
 import { es } from "../locales/es"
 
 function answer(cad: CadHarness, ...texts: string[]): CadHarness {
@@ -401,5 +405,138 @@ describe("LOFT's POint (loft/l35–l40)", () => {
     expect(written(cad, "C", "").at(-1)).toBe(
       "Introduzca magnitud de curvatura inicial de solevación <0.5000>:"
     )
+  })
+})
+
+/** A circle where AutoCAD would draw it round `normal`: its centre in that OCS. */
+function circleAt(center: Vec3, radius: number, normal: Vec3): Entity {
+  const q = worldToAxes(arbitraryAxis(normal)!, center)
+  return withElevation(withNormal(circleOf(p(q.x, q.y), radius), normal), q.z)
+}
+
+/**
+ * loft/l70's figure laid in plan: a quarter of a circle of 20 round (20, 0)
+ * from (0, 0) to (20, 20), a circle square to it at each end, the path
+ * drawn last (so `_L` picks it), the sections picked where they show.
+ */
+function quarter(start: number, end: number, extra: Entity[] = []): CadHarness {
+  const cad = createHarness({
+    entities: [
+      circleAt({ x: 0, y: 0, z: 0 }, start, { x: 0, y: 1, z: 0 }),
+      circleAt({ x: 20, y: 20, z: 0 }, end, { x: 1, y: 0, z: 0 }),
+      ...extra,
+      arcOf(p(20, 0), 20, deg(90), deg(180)),
+    ],
+  })
+  answer(cad, "LUPREC", "4")
+  return cad
+}
+
+const PATH = "Select path profile:"
+
+/** The two sections, each by a crossing window round where it shows in plan, clear of the path. */
+const SECTIONS = ["C", "2,-1", "4,1", "C", "19,22", "21,23", ""]
+
+function pickSections(cad: CadHarness, name = "LOFT"): void {
+  answer(cad, name, ...SECTIONS)
+}
+
+describe("LOFT Path", () => {
+  it("bends the sections along an arc, erasing it with them (loft/l70, l71, l98)", () => {
+    const cad = quarter(10, 5)
+    pickSections(cad)
+    // A single object's pick says no count (l69's trace).
+    expect(written(cad, "_P", "_L")).toEqual([`${OPTION} _P`, `${PATH}_L`])
+    const solid = last(cad)
+    expect(brepIsClosed(solid.brep)).toBe(true)
+    expect(brepVolume(solid.brep)).toBeCloseTo(5757.269233968793, 8)
+    expect(solid.brep.faces.map((f) => f.surface.kind)).toEqual([
+      "pathLoft",
+      "plane",
+      "plane",
+    ])
+    // DELOBJ 3: the path goes with the sections (l98).
+    expect(cad.entities()).toHaveLength(1)
+    expect(listed(cad).slice(0, 4)).toEqual([
+      "      Solid type = Loft",
+      "   Cross sections: 2",
+      "       Path curve: 1",
+      "     Guide curves: 0",
+    ])
+    const read = parseDrawingFile(
+      serializeDrawing(
+        snapshotOf(cad.entities(), {
+          settings: cad.runtime.document.getSettings(),
+        })
+      )
+    )
+    const back = read.entities[0] as Solid3dEntity
+    expect(brepVolume(back.brep)).toBeCloseTo(5757.269233968793, 8)
+    expect(back.sweep).toEqual({ kind: "loft", sections: 2, path: true })
+  })
+
+  it("keeps the path with DELOBJ 1 and ignores Ruled (l98, l90)", () => {
+    const cad = quarter(5, 5)
+    answer(cad, "DELOBJ", "1", "LOFTNORMALS", "0")
+    pickSections(cad)
+    answer(cad, "_P", "_L")
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(2467.401100272339, 8)
+    expect(cad.entities().map((e) => e.type)).toEqual(["arc", "solid3d"])
+  })
+
+  it("refuses a section as the path and what is no curve, ending (l95, l109)", () => {
+    const cad = quarter(5, 5)
+    pickSections(cad)
+    answer(cad, "_P", "C", "2,-1", "4,1")
+    expect(cad.commandLog().at(-1)).toBe(
+      "Cross-section profile may not be selected as path profile."
+    )
+    expect(solids(cad)).toHaveLength(0)
+    expect(cad.runtime.getState().commandLine.command).toBeNull()
+  })
+
+  it("asks again after FOO and ends at Enter (l96, l97)", () => {
+    const cad = quarter(5, 5)
+    pickSections(cad)
+    answer(cad, "_P")
+    expect(written(cad, "FOO")).toEqual([
+      `${PATH}FOO`,
+      "*Invalid selection*",
+      "Expects a point or Window/Last/Crossing/BOX/ALL/Fence/WPolygon/CPolygon/Group/Previous/AUto/SUbobject/Object",
+    ])
+    answer(cad, "")
+    expect(solids(cad)).toHaveLength(0)
+    expect(cad.entities()).toHaveLength(3)
+  })
+
+  it("says ACIS's code where the path misses a section's plane (l77)", () => {
+    const cad = console()
+    answer(cad, "LINE", "0,0,-5", "0,0,10", "")
+    answer(cad, "CIRCLE", "0,0,0", "10", "CIRCLE", "0,0,20", "5")
+    answer(cad, "LOFT", "_ALL", "", "_P", "C", "-1,-1", "1,1")
+    expect(cad.commandLog().at(-1)!.split("\n")).toEqual([
+      "Modeling Operation Error:",
+      "Error Code Number is 114024",
+      "Modeling Operation Error:",
+      "Error Code Number is 114024",
+      "The selected entities are not valid.",
+    ])
+    expect(solids(cad)).toHaveLength(0)
+  })
+
+  it("speaks Spanish (l109)", () => {
+    const cad = createHarness({
+      locale: es,
+      entities: [
+        circleAt({ x: 0, y: 0, z: 0 }, 5, { x: 0, y: 1, z: 0 }),
+        circleAt({ x: 20, y: 20, z: 0 }, 5, { x: 1, y: 0, z: 0 }),
+        arcOf(p(20, 0), 20, deg(90), deg(180)),
+      ],
+    })
+    pickSections(cad, "SOLEVACION")
+    expect(written(cad, "T")).toEqual([
+      "Indique una opción [Guías/Trayectoria/sólo Secciones transversales/Parámetros] <sólo Secciones transversales>: T",
+    ])
+    expect(written(cad, "_L")).toEqual(["Designe perfil de trayectoria:_L"])
   })
 })

@@ -3386,6 +3386,7 @@ export const pl: EngineLocale = {
       "loftEndContinuity": "Podaj ciągłość końcową wyciągnięcia",
       "loftStartBulge": "Podaj wielkość wypukłości początkowej wyciągnięcia",
       "loftEndBulge": "Podaj wielkość wypukłości końcowej wyciągnięcia",
+      "loftPathProfile": "Wybierz profil ścieżki",
       "presspullSelect": "Wybierz obiekt lub obszar obramowany",
       "presspullHeightOr": "Określ wysokość wyciągnięcia lub",
       "presspullOffsetOr": "Określ odległość odsunięcia lub",
@@ -3525,6 +3526,7 @@ export const pl: EngineLocale = {
     "answerForms": {
       "loftStartPoint": "tight",
       "loftEndPoint": "tight",
+      "loftPathProfile": "tight",
       "patternScaleVaries": "spaced",
       "patternAngleVaries": "spaced",
       "dimStyleRedefine": "tight",
@@ -8804,6 +8806,8 @@ export const pl: EngineLocale = {
       "loftInvalid": "Wybrano niewłaściwe elementy.",
       "loftPointClosed": "Punkt może być użyty wyłącznie z zamkniętymi przekrojami poprzecznymi.",
       "loftNeedsCurve": "Przynajmniej jeden przekrój poprzeczny musi być krzywą.",
+      "loftSectionAsPath": "Nie można wybrać profilu przekroju poprzecznego jako profilu ścieżki.",
+      "loftPathType": "Nieprawidłowy typ wybranej krzywej definiującej.",
       "listLoftSections": [
         "Przekroje poprzeczne: ",
         [

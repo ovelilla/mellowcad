@@ -1697,7 +1697,7 @@ const boolSolid = fc
           ? s.normal
           : s.kind === "extrusion"
             ? s.direction
-            : s.kind === "sweep"
+            : s.kind === "sweep" || s.kind === "pathLoft"
               ? railTangent(s.motion.rail, s.motion.range[0])
               : s.kind === "nurbs"
                 ? { x: 0, y: 0, z: 1 }

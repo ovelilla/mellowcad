@@ -406,7 +406,7 @@ export interface MotionAt {
 const starts = new WeakMap<SweepMotion, Vec3>()
 
 /** Where the motion's rail starts, found once per motion. */
-function motionStart(m: SweepMotion): Vec3 {
+export function motionStart(m: SweepMotion): Vec3 {
   let found = starts.get(m)
   if (!found) {
     found = railPoint(m.rail, m.range[0])
@@ -491,6 +491,72 @@ export function motionVelocity(m: SweepMotion, p: Vec3, v: number): Vec3 {
     at.velocity,
     add3(scale3(r, at.growth), scale3(cross3(at.omega, r), at.scale))
   )
+}
+
+/**
+ * A direction at `v` brought back to the rail's start: the motion's turn
+ * undone (a rotation, so its transpose), its scale too.
+ */
+export function motionUnturned(m: SweepMotion, d: Vec3, v: number): Vec3 {
+  const at = motionAt(m, v)
+  const x = at.turn({ x: 1, y: 0, z: 0 })
+  const y = at.turn({ x: 0, y: 1, z: 0 })
+  const z = at.turn({ x: 0, y: 0, z: 1 })
+  return scale3({ x: dot3(d, x), y: dot3(d, y), z: dot3(d, z) }, 1 / at.scale)
+}
+
+/**
+ * Where the motion carries a point that moves as it goes: at `v`, the
+ * profile's point is `track`'s there (a path loft's corner, whose section
+ * changes along the rail: `pathLofts.ts`).
+ */
+export function motionTrackPoint(
+  m: SweepMotion,
+  track: BSplineCurve,
+  v: number
+): Vec3 {
+  return motionPoint(m, bsplinePoint(track, v), v)
+}
+
+/** How fast {@link motionTrackPoint} moves along `v`: the carried point's, and its own way turned with the frame. */
+export function motionTrackVelocity(
+  m: SweepMotion,
+  track: BSplineCurve,
+  v: number
+): Vec3 {
+  const at = motionAt(m, v)
+  const own = splineDifferentials(track).first(v)
+  return add3(
+    motionVelocity(m, bsplinePoint(track, v), v),
+    scale3(at.turn(own), at.scale)
+  )
+}
+
+/** A swept edge's point at `t` of the rail: its profile point's, or its track's (`BrepCurve`). */
+export function sweptEdgePoint(
+  c: {
+    readonly motion: SweepMotion
+    readonly point: Vec3
+    readonly track?: BSplineCurve
+  },
+  t: number
+): Vec3 {
+  return c.track
+    ? motionTrackPoint(c.motion, c.track, t)
+    : motionPoint(c.motion, c.point, t)
+}
+
+export function sweptEdgeVelocity(
+  c: {
+    readonly motion: SweepMotion
+    readonly point: Vec3
+    readonly track?: BSplineCurve
+  },
+  t: number
+): Vec3 {
+  return c.track
+    ? motionTrackVelocity(c.motion, c.track, t)
+    : motionVelocity(c.motion, c.point, t)
 }
 
 /** A direction of the profile at the start, as the motion carries it at `v`: turned and scaled. */
@@ -601,8 +667,13 @@ export function trajectoryCurve(
   m: SweepMotion,
   p: Vec3,
   from: number,
-  to: number
+  to: number,
+  track?: BSplineCurve
 ): BSplineCurve {
+  const at = (v: number) =>
+    track ? motionTrackPoint(m, track, v) : motionPoint(m, p, v)
+  const speed = (v: number) =>
+    track ? motionTrackVelocity(m, track, v) : motionVelocity(m, p, v)
   const lo = Math.min(from, to)
   const hi = Math.max(from, to)
   const breaks = railBreaks(m.rail, lo, hi)
@@ -623,16 +694,16 @@ export function trajectoryCurve(
     for (let i = 1; i <= n; i++) cuts.push(a + ((b - a) * i) / n)
   }
   knots.push(cuts[0], cuts[0], cuts[0], cuts[0])
-  controlPoints.push(motionPoint(m, p, cuts[0]))
+  controlPoints.push(at(cuts[0]))
   for (let i = 1; i < cuts.length; i++) {
     const a = cuts[i - 1]
     const b = cuts[i]
     const h = b - a
-    const pa = motionPoint(m, p, a)
-    const pb = motionPoint(m, p, b)
+    const pa = at(a)
+    const pb = at(b)
     controlPoints.push(
-      add3(pa, scale3(motionVelocity(m, p, a), h / 3)),
-      sub3(pb, scale3(motionVelocity(m, p, b), h / 3)),
+      add3(pa, scale3(speed(a), h / 3)),
+      sub3(pb, scale3(speed(b), h / 3)),
       pb
     )
     if (i < cuts.length - 1) knots.push(b, b, b)

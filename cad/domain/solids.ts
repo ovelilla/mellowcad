@@ -278,7 +278,10 @@ function edgeEntity(solid: Solid3dEntity, edge: BrepEdge): Entity | null {
   if (curve.kind === "spline") return splinePiece(solid, curve.curve)
   if (curve.kind === "swept") {
     const [a, b] = sweptSpan(curve)
-    return splinePiece(solid, trajectoryCurve(curve.motion, curve.point, a, b))
+    return splinePiece(
+      solid,
+      trajectoryCurve(curve.motion, curve.point, a, b, curve.track)
+    )
   }
   const axes = arbitraryAxis(curve.normal)
   if (!axes) return null

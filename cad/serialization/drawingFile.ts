@@ -175,7 +175,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 70
+export const DRAWING_FILE_VERSION = 71
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -962,7 +962,11 @@ function storedSweep(sweep: SolidSweep): SolidSweep {
         bank: sweep.bank,
       }
     case "loft":
-      return { kind: "loft", sections: sweep.sections }
+      return {
+        kind: "loft",
+        sections: sweep.sections,
+        ...(sweep.path ? { path: true as const } : {}),
+      }
   }
 }
 
@@ -1060,6 +1064,7 @@ function storedCurve(c: BrepCurve): BrepCurve {
         motion: storedMotion(c.motion),
         point: storedVec3(c.point),
         ...(c.span ? { span: [c.span[0], c.span[1]] } : {}),
+        ...(c.track ? { track: storedNurbs(c.track) } : {}),
       }
   }
 }
@@ -1126,20 +1131,25 @@ function storedSurface(s: BrepSurface): BrepSurface {
         profile: storedSwept(s.profile),
         motion: storedMotion(s.motion),
       }
-    case "nurbs": {
-      const n = s.surface
+    case "nurbs":
+      return { kind: "nurbs", surface: storedNurbsSurface(s.surface) }
+    case "pathLoft":
       return {
-        kind: "nurbs",
-        surface: {
-          degreeU: n.degreeU,
-          degreeV: n.degreeV,
-          knotsU: [...n.knotsU],
-          knotsV: [...n.knotsV],
-          points: n.points.map((row) => row.map(storedVec3)),
-          ...(n.weights ? { weights: n.weights.map((row) => [...row]) } : {}),
-        },
+        kind: "pathLoft",
+        net: storedNurbsSurface(s.net),
+        motion: storedMotion(s.motion),
       }
-    }
+  }
+}
+
+function storedNurbsSurface(n: NurbsSurface): NurbsSurface {
+  return {
+    degreeU: n.degreeU,
+    degreeV: n.degreeV,
+    knotsU: [...n.knotsU],
+    knotsV: [...n.knotsV],
+    points: n.points.map((row) => row.map(storedVec3)),
+    ...(n.weights ? { weights: n.weights.map((row) => [...row]) } : {}),
   }
 }
 
@@ -2743,12 +2753,22 @@ function parseCurve(raw: unknown): BrepCurve | null {
       const motion = parseMotion(raw.motion)
       const point = parseVec3(raw.point)
       if (!motion || !point) return null
+      // A path loft's corner since 71: the point's way across its sections.
+      const track = raw.track === undefined ? undefined : parseNurbs(raw.track)
+      if (track === null) return null
+      const moving = track ? { track } : {}
       const span = raw.span
-      if (span === undefined) return { kind: "swept", motion, point }
+      if (span === undefined) return { kind: "swept", motion, point, ...moving }
       return Array.isArray(span) &&
         span.length === 2 &&
         span.every((t) => typeof t === "number" && Number.isFinite(t))
-        ? { kind: "swept", motion, point, span: [span[0], span[1]] }
+        ? {
+            kind: "swept",
+            motion,
+            point,
+            span: [span[0], span[1]],
+            ...moving,
+          }
         : null
     }
     default:
@@ -2758,7 +2778,8 @@ function parseCurve(raw: unknown): BrepCurve | null {
 
 /**
  * A face's surface; a cylinder or a cone since 45, a sphere or a torus 46,
- * an extrusion or a revolution 47, a general sweep 67, a NURBS 68.
+ * an extrusion or a revolution 47, a general sweep 67, a NURBS 68, a path
+ * loft 71.
  */
 function parseSurface(raw: unknown): BrepSurface | null {
   if (!isRecord(raw)) return null
@@ -2766,6 +2787,13 @@ function parseSurface(raw: unknown): BrepSurface | null {
     case "nurbs": {
       const surface = parseNurbsSurface(raw.surface)
       return surface ? { kind: "nurbs", surface } : null
+    }
+    case "pathLoft": {
+      const net = parseNurbsSurface(raw.net)
+      const motion = parseMotion(raw.motion)
+      return net && motion && motion.scale === 1 && motion.twist === 0
+        ? { kind: "pathLoft", net, motion }
+        : null
     }
     case "sweep": {
       const profile = parseSwept(raw.profile)
@@ -2864,10 +2892,15 @@ function parseSweep(raw: unknown): SolidSweep | null {
       return { kind: "sweep", length, rotation, scale, twist, bank }
     }
     case "loft": {
-      // Since 69: LOFT's.
-      const { sections } = raw
+      // Since 69: LOFT's; along a path since 71.
+      const { sections, path } = raw
+      if (path !== undefined && path !== true) return null
       return Number.isInteger(sections) && (sections as number) >= 2
-        ? { kind: "loft", sections: sections as number }
+        ? {
+            kind: "loft",
+            sections: sections as number,
+            ...(path ? { path: true as const } : {}),
+          }
         : null
     }
     default:

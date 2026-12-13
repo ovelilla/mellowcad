@@ -97,9 +97,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * (2026-12-12), to 576 KB for their ends on a face across off a circle's
  * axis, the ball over a narrow face beside a circle or in a corner, its run
  * along an open edge past its ends and a contact checked clear of its
- * face's other edges (2026-12-13).
+ * face's other edges (2026-12-13), to 579 KB for LOFT's Path, its surface
+ * along a path and a swept edge whose point moves (2026-12-13).
  */
-const ENGINE_MAX_GZIP_BYTES = 576 * KB
+const ENGINE_MAX_GZIP_BYTES = 579 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

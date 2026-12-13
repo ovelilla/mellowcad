@@ -1,0 +1,21 @@
+_QAFLAGS
+2
+(defun c (p r n) (entmake (list '(0 . "CIRCLE") (cons 10 (trans p 0 n)) (cons 40 r) (cons 210 n))) (entlast))
+(setq c1 (c '(0 0 0) 10 '(0 0 1)))
+(setq c2 (c '(0 0 20) 5 '(0 0 1)))
+_BOX
+50,50,0
+60,60,10
+(setq p (entlast))
+_LOFT
+!c1
+!c2
+
+_P
+!p
+_LOFT
+!c1
+!c2
+
+_P
+!c1

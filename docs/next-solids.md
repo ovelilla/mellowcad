@@ -39,7 +39,9 @@ tangentes en su extremo común y las separadas menos de una centésima de la tol
 lámina entre ellas rehusada, el círculo racional extruido con un cilindro a un pelo (intersecciones
 y diferencias exactas, la unión que pide un escalón más estrecho que la tolerancia rehusada) y la
 barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026); la 7c-2, en parte
-(12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado; la 7e,
+(12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
+13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano), con Guides
+investigado y anotado; la 7e,
 en gran parte (12/12/2026): FILLETEDGE y CHAMFEREDGE junto a caras curvas (la bola que rueda, una
 NurbSurface, y los casos de forma cerrada), los dos radios que se encuentran (f01) y la cara
 estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, la bola sobre una
@@ -410,8 +412,23 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      espaciado), y el punto con dos o más secciones o en los dos extremos (ACIS no da ahí la
      Hermite de sus propias columnas), y Join multiple edges, que en la consola rehúsa las líneas
      en cualquier orden (l67, l68): une aristas de sólidos o superficies, por comprobar en el
-     escritorio. Lo siguiente de la 7c-2: Join multiple edges en el escritorio, Guides, Path y el
-     cuadro Loft Settings.
+     escritorio.
+     **Path, hecho** (13/12/2026, l69–l112): la superficie `pathLoft` del B-rep
+     (`cad/geometry/pathLoftSurfaces.ts`, `cad/geometry/pathLofts.ts`): la red NURBS de las
+     secciones llevadas al marco del principio del recorrido, quíntica en su parámetro, cada fila
+     llevada por el marco de SWEEP a su estación; una NURBS sin más a lo largo de una recta. Lo
+     cerrado antes de construir, contra Brep.GetVolume a 10⁻¹⁵: cada sección en la estación donde
+     el recorrido cruza su plano, en el parámetro propio del recorrido (l86, l108, no su longitud);
+     casadas en el marco desde la última (l85, l100, l104); entre ellas la Hermite quíntica C2 de
+     pendientes centrales y la mitad de la segunda diferencia (l73, l78–l84, l94: la matriz de Gram
+     exacta, denominador 27720); Ruled no cambia nada (l90), un punto en un extremo va recto (l102).
+     Booleanas, SLICE, malla, Hidden, isolíneas y fichero (versión 71) la leen como a un barrido
+     (l110–l112). Rehusado y anotado: la polilínea de varios tramos (l101, ACIS ajusta su propio
+     recorrido), el recorrido fuera de un plano (l99: ni el marco de rotación mínima ni el de
+     Frenet), LOFTNORMALS 2–6 con él (l106). **Guides, investigado y anotado** (l113–l117): sus
+     prompts y mensajes; una guía lleva cada sección a lo largo de ella sin cambiarla (l113), cuatro
+     la doblan por una ley sin fijar (l114). Lo siguiente de la 7c-2: Guides, Join multiple edges en
+     el escritorio y el cuadro Loft Settings.
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los

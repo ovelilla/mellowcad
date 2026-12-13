@@ -1,0 +1,30 @@
+_QAFLAGS
+2
+_CIRCLE
+0,0,0
+10
+(setq c1 (entlast))
+_CIRCLE
+0,0,20
+5
+(setq c2 (entlast))
+_LINE
+0,0,-5
+0,0,25
+
+(setq p (entlast))
+_LOFT
+!c1
+!c2
+
+_P
+!p
+_MASSPROP
+_L
+
+_N
+MPDUMP
+-
+_LIST
+_L
+

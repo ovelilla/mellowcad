@@ -1,3 +1,4 @@
+import { pathLoftBreaks } from "./pathLoftSurfaces"
 import {
   Vec3,
   add3,
@@ -113,7 +114,9 @@ type Level = (p: Vec3) => Gauge
  * culling, where a nearest point sought from afar may be a farther one.
  */
 function warmLevel(s: BrepSurface, reach: number): Level {
-  if (s.kind !== "sweep" && s.kind !== "nurbs") return (p) => level(s, p)
+  if (s.kind !== "sweep" && s.kind !== "nurbs" && s.kind !== "pathLoft") {
+    return (p) => level(s, p)
+  }
   let last: { p: Vec3; uv: UV } | null = null
   return (p) => {
     const near = last && length3(sub3(p, last.p)) <= reach ? last.uv : undefined
@@ -303,10 +306,10 @@ function seeds(
   return { points: out, leaf }
 }
 
-type Patch = Extract<BrepSurface, { kind: "sweep" | "nurbs" }>
+type Patch = Extract<BrepSurface, { kind: "sweep" | "nurbs" | "pathLoft" }>
 
 function isPatch(s: BrepSurface): s is Patch {
-  return s.kind === "sweep" || s.kind === "nurbs"
+  return s.kind === "sweep" || s.kind === "nurbs" || s.kind === "pathLoft"
 }
 
 /** Steps along each smooth piece of a patch's parameter that seeds are sought on. */
@@ -338,8 +341,11 @@ function patchGrid(s: Patch): { points: Vec3[][]; uv: UV[][] } {
   if (found) return found
   let us: number[]
   let vs: number[]
-  if (s.kind === "nurbs") {
-    const breaks = nurbsSurfaceBreaks(s.surface)
+  if (s.kind === "nurbs" || s.kind === "pathLoft") {
+    const breaks =
+      s.kind === "nurbs"
+        ? nurbsSurfaceBreaks(s.surface)
+        : pathLoftBreaks(s.net, s.motion)
     us = gridAlong(breaks.u, GRID_STEPS)
     vs = gridAlong(breaks.v, GRID_STEPS)
   } else {

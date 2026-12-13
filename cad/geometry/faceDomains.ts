@@ -21,6 +21,7 @@ import {
   nurbsSurfacePeriods,
 } from "./nurbsSurfaces"
 import { MODEL_TOLERANCE } from "./planarCurves"
+import { pathLoftFrame, pathLoftPeriods } from "./pathLoftSurfaces"
 
 /**
  * The faces a sweep makes, by their surface's own parameters: where a point
@@ -177,6 +178,10 @@ export function surfaceFrame(
         ? railSweepFrame(s.profile, s.motion, uu, vv)
         : nurbsSurfaceFrame(s.surface, uu, vv)
     }
+    case "pathLoft": {
+      const c = closureOf(s)
+      return pathLoftFrame(s.net, s.motion, c.u ? wrapped(u, c.u) : u, v)
+    }
   }
 }
 
@@ -188,14 +193,21 @@ const closures = new WeakMap<
 >()
 
 /** The ranges a general sweep or a NURBS closes round, each null where it does not. */
-function closureOf(s: Extract<Curved, { kind: "sweep" | "nurbs" }>): {
+function closureOf(
+  s: Extract<Curved, { kind: "sweep" | "nurbs" | "pathLoft" }>
+): {
   readonly u: Range | null
   readonly v: Range | null
 } {
   const found = closures.get(s)
   if (found) return found
   let out: { u: Range | null; v: Range | null }
-  if (s.kind === "nurbs") {
+  if (s.kind === "pathLoft") {
+    out = {
+      u: pathLoftPeriods(s.net).u === null ? null : nurbsSurfaceDomain(s.net).u,
+      v: null,
+    }
+  } else if (s.kind === "nurbs") {
     const d = nurbsSurfaceDomain(s.surface)
     const periods = nurbsSurfacePeriods(s.surface, MODEL_TOLERANCE)
     out = {
@@ -250,7 +262,12 @@ export type Param =
   | "angle"
   | "linear"
   | SweptCurve
-  | { readonly kind: "rail"; readonly motion: SweepMotion }
+  /** Along a rail, cut too at `breaks` (a path loft's stations). */
+  | {
+      readonly kind: "rail"
+      readonly motion: SweepMotion
+      readonly breaks?: readonly number[]
+    }
   | {
       readonly kind: "knots"
       readonly breaks: readonly number[]
@@ -304,6 +321,19 @@ export function parameters(s: Curved): [Param, Param] {
       return [s.profile, "linear"]
     case "sweep":
       return [s.profile, { kind: "rail", motion: s.motion }]
+    case "pathLoft":
+      return [
+        {
+          kind: "knots",
+          breaks: nurbsSurfaceBreaks(s.net).u,
+          rational: needsPieces(s.net, "u"),
+        },
+        {
+          kind: "rail",
+          motion: s.motion,
+          breaks: nurbsSurfaceBreaks(s.net).v,
+        },
+      ]
     case "nurbs": {
       const breaks = nurbsSurfaceBreaks(s.surface)
       // Rational only the way its weights change: a loft's columns each
@@ -359,9 +389,21 @@ const RAIL_PARTS = 4
  * trigonometric law: Gauss on {@link RAIL_PARTS} pieces of each of the
  * rail's smooth pieces (`railBreaks`), its knots' spans or eighths of a turn.
  */
-function railRule(m: SweepMotion, a: number, b: number): Rule {
-  if (b < a) return railRule(m, b, a).map(({ t, w }) => ({ t, w: -w }))
-  const cuts = railBreaks(m.rail, a, b)
+function railRule(
+  m: SweepMotion,
+  a: number,
+  b: number,
+  breaks: readonly number[] = []
+): Rule {
+  if (b < a) {
+    return railRule(m, b, a, breaks).map(({ t, w }) => ({ t, w: -w }))
+  }
+  const cuts = [
+    ...new Set([
+      ...railBreaks(m.rail, a, b),
+      ...breaks.filter((k) => k > a && k < b),
+    ]),
+  ].sort((x, y) => x - y)
   return cuts.slice(1).flatMap((y, k) => gaussRule(cuts[k], y, RAIL_PARTS))
 }
 
@@ -393,7 +435,7 @@ export function ruleOf(
 ): Rule {
   if (param === "linear") return polynomialRule(a, b)
   if (param !== "angle" && param.kind === "rail") {
-    return railRule(param.motion, a, b)
+    return railRule(param.motion, a, b, param.breaks)
   }
   if (param !== "angle" && param.kind === "knots") {
     return knotsRule(param.breaks, a, b, exact && !param.rational ? 1 : 4)

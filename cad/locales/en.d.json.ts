@@ -2516,6 +2516,7 @@ declare const source: {
       "loftEndContinuity": string
       "loftStartBulge": string
       "loftEndBulge": string
+      "loftPathProfile": string
       "presspullSelect": string
       "presspullHeightOr": string
       "presspullOffsetOr": string
@@ -2649,6 +2650,7 @@ declare const source: {
     "answerForms": {
       "loftStartPoint": string
       "loftEndPoint": string
+      "loftPathProfile": string
       "patternScaleVaries": string
       "patternAngleVaries": string
       "dimStyleRedefine": string
@@ -3421,6 +3423,8 @@ declare const source: {
       "loftInvalid": string
       "loftPointClosed": string
       "loftNeedsCurve": string
+      "loftSectionAsPath": string
+      "loftPathType": string
       "listLoftSections": string
       "listLoftPath": string
       "listLoftGuides": string
