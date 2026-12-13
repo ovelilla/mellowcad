@@ -1,0 +1,47 @@
+---
+title: "Comanda ID în AutoCAD: coordonatele unui punct"
+metaTitle: "ID în AutoCAD: coordonatele unui punct"
+description: "Cum funcționează comanda ID din AutoCAD: indicați un punct sau fixați-l pe un obiect și citiți X, Y și Z în UCS-ul curent. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Ce face comanda ID în AutoCAD?","answer":"Spune unde se află un punct: X, Y și Z, în UCS-ul curent. Nu desenează și nu modifică nimic."},{"question":"Cum aflu coordonatele unui punct în AutoCAD?","answer":"Tastați ID, apoi faceți clic pe punct cu o fixare pe obiect, Capăt sau Centru, ca să cadă exact pe el. Coordonatele sunt scrise în linia de comandă."},{"question":"Cum aflu coordonata Z a unui punct?","answer":"Fixați-l pe obiect: ID scrie Z-ul obiectului în acel punct. Un clic simplu dă Z-ul planului de elevație, 0 dacă ELEVATION sau UCS-ul nu îl ridică."},{"question":"De ce ID arată alte coordonate decât mă așteptam?","answer":"ID citește în UCS-ul curent. Dacă UCS-ul a fost mutat sau rotit, numerele sunt măsurate de la originea lui, de-a lungul axelor lui: UCS World, ca să citiți coordonatele în sistemul de coordonate universal."}]
+---
+
+Comanda ID (coordonatele unui punct) scrie coordonatele unui punct. La `Specify point:` indicați-l, fixați-l pe un obiect sau tastați-l, iar ID scrie X, Y și Z ale lui pe un singur rând în linia de comandă, apoi se încheie. Valorile sunt în UCS-ul curent, cu precizia desenului. Cu fixarea pe obiect, Z este înălțimea obiectului în acel punct; altfel este cea a planului de elevație. Enter o încheie fără niciun mesaj, iar obiectele selectate înainte de ID sunt deselectate când pornește. Tastată cu apostrof în față, `'ID`, rulează în interiorul altei comenzi, care continuă după ea.
+
+- **Comandă:** `ID`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `ID` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="id" caption="ID cu fixarea Centru pe gaura unei plăci: X, Y și Z ale centrului." />
+
+## Întrebări [#questions]
+
+### Ce face comanda ID în AutoCAD?
+
+Spune unde se află un punct: X, Y și Z, în UCS-ul curent. Nu desenează și nu modifică nimic.
+
+### Cum aflu coordonatele unui punct în AutoCAD?
+
+Tastați `ID`, apoi faceți clic pe punct cu o fixare pe obiect, Capăt sau Centru, ca să cadă exact pe el. Coordonatele sunt scrise în linia de comandă.
+
+### Cum aflu coordonata Z a unui punct?
+
+Fixați-l pe obiect: ID scrie Z-ul obiectului în acel punct. Un clic simplu dă Z-ul planului de elevație, 0 dacă ELEVATION sau UCS-ul nu îl ridică.
+
+### De ce ID arată alte coordonate decât mă așteptam?
+
+ID citește în UCS-ul curent. Dacă UCS-ul a fost mutat sau rotit, numerele sunt măsurate de la originea lui, de-a lungul axelor lui: [`UCS`](/docs/commands/ucs) World, ca să citiți coordonatele în sistemul de coordonate universal.
+
+## Comenzi înrudite [#related]
+
+- [Comanda DIST în AutoCAD: măsurarea distanței](/docs/commands/dist)
+- [Comanda LIST în AutoCAD: proprietățile obiectelor](/docs/commands/list)
+- [Comanda UCS în AutoCAD: sistem de coordonate utilizator](/docs/commands/ucs)
+- [Comanda AREA în AutoCAD: calculul ariei și al perimetrului](/docs/commands/area)
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#id--es-id--pt-br-id--fr-id--it-id--de-id--ru-коорд--pl-id--cs-id--hu-koord)

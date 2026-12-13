@@ -1,0 +1,71 @@
+---
+title: "Comanda SPHERE în AutoCAD: sferă 3D"
+metaTitle: "SPHERE în AutoCAD: sferă solidă 3D"
+description: "Cum desenează comanda SPHERE din AutoCAD o sferă 3D: centru și rază, Diameter, 3P, 2P, Ttr și de ce apare ca linii. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum desenez o sferă în AutoCAD?","answer":"Rulați SPHERE, dați centrul, apoi raza: 0,0,0 și 25 desenează sfera din sesiune. Rotiți vederea ca s-o vedeți rotundă, cu un colț al ViewCube sau cu -VIEW și SEIso."},{"question":"De ce arată sfera mea ca un cerc cu linii?","answer":"„Structură de fire 2D” și „Ascuns” desenează o sferă prin meridianele și paralelele ei; în vederea în plan, acestea sunt un cerc și linii prin el. VSCURRENT cu Conceptual o umbrește, iar ISOLINES stabilește câte linii arată."},{"question":"Cum desenez o semisferă în AutoCAD?","answer":"Desenați sfera, apoi tăiați-o prin centru cu SLICE: trei puncte pe plan sau XY și centrul, apoi partea de păstrat."},{"question":"Cum desenez o sferă după diametru?","answer":"La rază, alegeți Diameter și tastați diametrul. Cu 2P, cele două capete ale unui diametru o plasează și ele."}]
+---
+
+Comanda SPHERE (sferă) desenează o sferă ca solid 3D: dați centrul, apoi raza. O rază indicată cu mouse-ul se citește în planul care trece prin centru, iar ultima rază este propusă ca valoare implicită pe care Enter o ia, comună cu [`CYLINDER`](/docs/commands/cylinder), [`CONE`](/docs/commands/cone) și celelalte primitive. Sfera se află pe stratul curent, iar Anulare o ia înapoi într-un singur pas.
+
+În stilurile vizuale „Structură de fire 2D” și „Ascuns” se desenează ca linii: meridiane și paralele, câte spune `ISOLINES`, iar pe ea nu se fixează nimic altceva decât centrul. [`LIST`](/docs/commands/list) îi arată poziția și raza, iar paleta „Proprietăți” vă lasă să tastați raza sau diametrul. Manipulatoarele ei o mută și, la fiecare sfert al ecuatorului, îi setează raza. Este un solid 3D pentru [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) și restul 3D-ului din MellowCAD, care înseamnă doar solide 3D, încă parțial.
+
+- **Comandă:** `SPHERE`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `SPHERE` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="sphere" caption="O sferă cu raza 25 desenată din centrul ei, văzută dinspre sud-est în stilul vizual Conceptual." />
+
+## Opțiuni [#options]
+
+### `3P` [#3p]
+
+La centru: cere trei puncte, iar sfera are centrul în centrul cercului care trece prin ele și raza acestuia.
+
+### `2P` [#2p]
+
+La centru: cere cele două capete ale unui diametru, oriunde în spațiu.
+
+### `Ttr` (`T`) [#ttr]
+
+La centru: indicați două linii, cercuri sau arce, cu fixarea pe obiect Tangentă, și dați o rază: centrul se află pe cercul cu acea rază care le atinge pe amândouă, la înălțimea lor.
+
+### `Diameter` (`D`) [#diameter]
+
+La rază: cere în schimb diametrul, propunând dublul ultimei raze.
+
+## Ce nu face încă [#missing]
+
+[`EXPLODE`](/docs/commands/explode) pe o sferă, pe care AutoCAD o transformă într-o suprafață: MellowCAD nu are suprafețe, așa că spune că nu a putut-o exploda. Move, Rotate, Scale și Mirror de la un manipulator activ și comenzile 3D proprii (3DSCALE): `3DMOVE` și `3DROTATE` o mută și o rotesc. Silueta pe care o desenează `DISPSILH` în AutoCAD. Stilurile vizuale care îi lipsesc comenzii [`VSCURRENT`](/docs/commands/vscurrent) în afară de „Structură de fire 2D”, „Ascuns” și „Conceptual”.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#sphere--es-esfera--pt-br-esfera--fr-sphere--it-sfera--de-kugel--ru-шар--pl-sfera--cs-koule--hu-gömb)
+
+## Întrebări [#questions]
+
+### Cum desenez o sferă în AutoCAD?
+
+Rulați SPHERE, dați centrul, apoi raza: `0,0,0` și `25` desenează sfera din sesiune. Rotiți vederea ca s-o vedeți rotundă, cu un colț al ViewCube sau cu `-VIEW` și `SEIso`.
+
+### De ce arată sfera mea ca un cerc cu linii?
+
+„Structură de fire 2D” și „Ascuns” desenează o sferă prin meridianele și paralelele ei; în vederea în plan, acestea sunt un cerc și linii prin el. [`VSCURRENT`](/docs/commands/vscurrent) cu `Conceptual` o umbrește, iar `ISOLINES` stabilește câte linii arată.
+
+### Cum desenez o semisferă în AutoCAD?
+
+Desenați sfera, apoi tăiați-o prin centru cu [`SLICE`](/docs/commands/slice): trei puncte pe plan sau `XY` și centrul, apoi partea de păstrat.
+
+### Cum desenez o sferă după diametru?
+
+La rază, alegeți `Diameter` și tastați diametrul. Cu `2P`, cele două capete ale unui diametru o plasează și ele.
+
+## Comenzi înrudite [#related]
+
+- [Comanda TORUS în AutoCAD: tor 3D](/docs/commands/torus)
+- [Comanda CYLINDER în AutoCAD: cilindru 3D](/docs/commands/cylinder)
+- [Comanda SLICE în AutoCAD: tăierea solidelor 3D](/docs/commands/slice)
+- [Comanda SUBTRACT în AutoCAD: diferența solidelor și regiunilor](/docs/commands/subtract)

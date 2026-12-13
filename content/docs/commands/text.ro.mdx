@@ -1,0 +1,64 @@
+---
+title: "Comanda TEXT în AutoCAD: text pe o singură linie"
+metaTitle: "TEXT (DT) în AutoCAD: text pe o singură linie"
+description: "Cum funcționează comanda TEXT (DT) din AutoCAD: punct de început, înălțime, rotire, Justify și Style, un obiect pe linie. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii TEXT în AutoCAD?","answer":"DT, apoi Enter sau tasta Spațiu; merg și DTEXT și TEXT, iar _TEXT în orice limbă a AutoCAD-ului. T nu este al comenzii TEXT: pornește MTEXT, textul multilinie."},{"question":"Cum aliniez textul în AutoCAD?","answer":"Alegeți Justify la prima solicitare sau tastați acolo literele alinierii, apoi dați punctul pe care îl numește: mijloc-centru pune mijlocul fiecărei linii pe punctul ei, cum stă o etichetă în mijlocul unui chenar. Ca textul să meargă de-a lungul unei linii înclinate, tastați unghiul ei la solicitarea rotirii."},{"question":"Care este diferența dintre TEXT și MTEXT?","answer":"TEXT face un obiect pe fiecare linie, fiecare mutat, editat și aliniat separat, și nu trece niciodată la rând nou singur. MTEXT face un singur obiect din paragrafe care se încadrează în lățimea unui chenar, aliniat ca întreg. Amândouă împart înălțimea textului și stilurile de text."},{"question":"Cum editez un text în AutoCAD?","answer":"Faceți dublu clic pe el: TEXTEDIT îl deschide pentru retastare, apoi cere următorul text de editat până apăsați Esc. Înălțimea și rotirea lui sunt rânduri ale paletei „Proprietăți”, iar manipulatoarele lui îl mută."}]
+---
+
+Comanda TEXT scrie text pe o singură linie. Dați un punct de început, o înălțime și un unghi de rotire, apoi tastați o linie și apăsați Enter: linia devine un obiect separat, iar următoarea începe cu un rând mai jos. O linie goală încheie comanda. Un clic în altă parte înainte de asta începe liniile următoare în acel punct, iar Esc păstrează liniile deja introduse și renunță la cea care se tastează. Pentru un paragraf care se încadrează într-o lățime, ca un singur obiect, folosiți [`MTEXT`](/docs/commands/mtext).
+
+Primul rând afișat de comandă spune stilul, înălțimea și alinierea curente. Înălțimea este cea pe care o împarte cu [`MTEXT`](/docs/commands/mtext) și [`ATTDEF`](/docs/commands/attdef), păstrată în desen, iar următoarea comandă TEXT o propune ca valoare implicită; un stil cu înălțime proprie sare peste solicitarea înălțimii. Enter la punctul de început continuă sub ultima linie scrisă de TEXT, fără a mai cere înălțimea sau unghiul. U anulează toată rularea.
+
+- **Comandă:** `TEXT`
+- **Aliasuri:** `DT`, `DTEXT`
+- **Panou:** [Adnotare](/docs/commands#annotate)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `DT` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="text" caption="Două linii de text pe o singură linie centrate într-un chenar, cu alinierea mijloc-centru: fiecare linie este un obiect separat." />
+
+## Opțiuni [#options]
+
+### `Justify` (`J`) [#justify]
+
+Întreabă de unde atârnă textul față de punctul lui: `Left` (valoarea implicită), `Center`, `Right`, `Middle` sau unul din nouă puncte, sus, mijloc și jos combinate cu stânga, centru și dreapta, cum le listează solicitarea. Solicitarea punctului de început cere apoi punctul numit de aliniere: pentru mijloc-centru, punctul din mijloc. Ca în AutoCAD, cele nouă sunt acceptate și nelistate la prima solicitare, așa că literele lui mijloc-centru tastate acolo cer direct punctul din mijloc. Alinierea se păstrează în desen pentru următoarea comandă TEXT.
+
+### `Style` (`S`) [#style]
+
+Cere numele stilului de text care devine curent, Enter păstrându-l pe cel existent. `?` listează stilurile desenului; un nume pe care desenul nu îl are este refuzat și cerut din nou. Stilurile se creează în caseta de dialog „Stil de text”, deschisă de [`STYLE`](/docs/commands/style).
+
+## Ce nu face încă [#missing]
+
+Alinierile Align și Fit. `?` din Style listează toate stilurile deodată, fără să întrebe care și fără pauză pagină cu pagină. Textul se tastează în caseta introducerii dinamice, nu cu un cursor de text pe desen, iar conținutul lui nu poate fi retastat în paleta „Proprietăți”, căreia îi lipsesc și rândurile Annotative, Width factor, Obliquing, Upside down și Backward. Un clic în interiorul chenarului unui text îl selectează chiar și în afara literelor, acolo unde AutoCAD nu selectează nimic.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#text--dtext--dt---text--es-texto--t--textodin---texto--pt-br-texto--ete--etexto---texto--fr-texte--t--textdyn---texte--it-testo--t--td--testodin---testo--de-text--dt--dtext---text--ru-текст--дт--дтекст---текст--pl-tekst--dt--dtekst---tekst--cs-text--dt--dtext---text--hu-szöveg---szöveg)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii TEXT în AutoCAD?
+
+`DT`, apoi Enter sau tasta Spațiu; merg și `DTEXT` și `TEXT`, iar `_TEXT` în orice limbă a AutoCAD-ului. `T` nu este al comenzii TEXT: pornește [`MTEXT`](/docs/commands/mtext), textul multilinie.
+
+### Cum aliniez textul în AutoCAD?
+
+Alegeți `Justify` la prima solicitare sau tastați acolo literele alinierii, apoi dați punctul pe care îl numește: mijloc-centru pune mijlocul fiecărei linii pe punctul ei, cum stă o etichetă în mijlocul unui chenar. Ca textul să meargă de-a lungul unei linii înclinate, tastați unghiul ei la solicitarea rotirii.
+
+### Care este diferența dintre TEXT și MTEXT?
+
+TEXT face un obiect pe fiecare linie, fiecare mutat, editat și aliniat separat, și nu trece niciodată la rând nou singur. [`MTEXT`](/docs/commands/mtext) face un singur obiect din paragrafe care se încadrează în lățimea unui chenar, aliniat ca întreg. Amândouă împart înălțimea textului și stilurile de text.
+
+### Cum editez un text în AutoCAD?
+
+Faceți dublu clic pe el: [`TEXTEDIT`](/docs/commands/textedit) îl deschide pentru retastare, apoi cere următorul text de editat până apăsați Esc. Înălțimea și rotirea lui sunt rânduri ale paletei „Proprietăți”, iar manipulatoarele lui îl mută.
+
+## Comenzi înrudite [#related]
+
+- [Comanda MTEXT în AutoCAD: text multilinie](/docs/commands/mtext)
+- [Comanda TEXTEDIT în AutoCAD: editare text](/docs/commands/textedit)
+- [Comanda STYLE în AutoCAD: stiluri de text](/docs/commands/style)
+- [Comanda MATCHPROP în AutoCAD: copierea proprietăților](/docs/commands/matchprop)

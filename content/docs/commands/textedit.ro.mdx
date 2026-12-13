@@ -1,0 +1,64 @@
+---
+title: "Comanda TEXTEDIT în AutoCAD: editare text"
+metaTitle: "TEXTEDIT (ED) în AutoCAD: editare text"
+description: "Cum editează comanda TEXTEDIT (ED) din AutoCAD texte, text multilinie și definiții de atribut, unul după altul, cu Undo și Mode. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii TEXTEDIT în AutoCAD?","answer":"ED, apoi Enter sau tasta Spațiu; și DDEDIT și TEDIT, numele mai vechi din AutoCAD. _TEXTEDIT funcționează în orice limbă a AutoCAD-ului."},{"question":"Cum editez un text în AutoCAD?","answer":"Faceți dublu clic pe el sau tastați ED și selectați-l; retastați-l și apăsați Enter. TEXTEDIT cere apoi următorul text de editat, până la Esc. Înălțimea și rotirea lui sunt rânduri ale paletei „Proprietăți”, iar stilul, rândul „Stil”."},{"question":"Cum editez mai multe texte unul după altul?","answer":"Lăsați TEXTEDIT în modul Multiple, cel implicit: după fiecare text, comanda îl cere pe următorul. Mode și Single o fac să se încheie după unul, ca la un dublu clic."},{"question":"De ce dublul clic nu îmi editează textul?","answer":"Textul poate fi pe un strat blocat: deblocați stratul în paleta „Manager proprietăți straturi”. Textul unei cote nu este încă editat de TEXTEDIT, iar valorile atributelor unui bloc deschid EATTEDIT."}]
+---
+
+Comanda TEXTEDIT editează obiectele de adnotare: spune modul de editare curent, Multiple la început, și vă cere să selectați unul. Un text pe o singură linie se deschide pentru retastare chiar acolo unde este, un text multilinie în editorul comenzii [`MTEXT`](/docs/commands/mtext), o definiție de atribut ca etichetă, solicitare și valoare implicită. În modul Multiple, comanda cere apoi următorul obiect, până când Esc sau Enter o încheie, iar întreaga rulare este un singur pas, anulat de `U`. Un dublu clic pe un text sau pe o definiție de atribut rulează TEXTEDIT, iar pe un text multilinie deschide editorul pentru acel singur obiect.
+
+Esc în editorul unui text pe o singură linie renunță la acea editare și cere următorul obiect; un al doilea Esc încheie comanda. Un obiect de pe un strat blocat primește `The object is on a locked layer.` și comanda întreabă din nou, iar un clic pe orice altceva întreabă din nou fără niciun mesaj. Un singur text selectat înainte de comandă se deschide imediat.
+
+- **Comandă:** `TEXTEDIT`
+- **Aliasuri:** `DDEDIT`, `ED`, `TEDIT`
+- **Panou:** [Adnotare](/docs/commands#annotate)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `ED` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="textedit" caption="Cuvântul PALTE, scris greșit pe o plăcuță, selectat cu TEXTEDIT și retastat PLATE, apoi Esc pentru a încheia comanda." />
+
+## Opțiuni [#options]
+
+### `Undo` (`U`) [#undo]
+
+Anulează ultima editare din această rulare și întreabă din nou; când nu mai rămâne nimic, spune că comanda a fost anulată complet.
+
+### `Mode` (`M`) [#mode]
+
+Cere modul de editare: `Single` încheie comanda după un obiect, `Multiple` cere încă unul. Modul se păstrează pentru următoarea comandă TEXTEDIT, în orice desen.
+
+## Ce nu face încă [#missing]
+
+Textul cotelor: TEXTEDIT nu editează textul unei cote, pe care opțiunea Text a comenzii [`DIMLINEAR`](/docs/commands/dimlinear) îl stabilește la plasare. Editarea conținutului unui text în paleta „Proprietăți”. MTEDIT, tastat, și -MTEDIT. Cât timp editorul este deschis, linia de comandă arată `TEXTEDIT:`, acolo unde AutoCAD editează pe loc și nu cere nimic.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#textedit--ed--ddedit--tedit--es-editartexto--ed--ddedic--tedit--pt-br-editartexto--tedit--ddedit--ed--fr-modiftexte--ed--ddedit--mo--it-modtesto--mod--ddedit--mt--de-textbearb--tbearb--ddedit--tbear--ru-текстред--тр--диалред--ред--pl-edtekst--edt--odtekst--et--cs-textedit--ted--diaedit--ed--hu-szövszerk--szo--dpedit--szerk)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii TEXTEDIT în AutoCAD?
+
+`ED`, apoi Enter sau tasta Spațiu; și `DDEDIT` și `TEDIT`, numele mai vechi din AutoCAD. `_TEXTEDIT` funcționează în orice limbă a AutoCAD-ului.
+
+### Cum editez un text în AutoCAD?
+
+Faceți dublu clic pe el sau tastați `ED` și selectați-l; retastați-l și apăsați Enter. TEXTEDIT cere apoi următorul text de editat, până la Esc. Înălțimea și rotirea lui sunt rânduri ale paletei „Proprietăți”, iar stilul, rândul „Stil”.
+
+### Cum editez mai multe texte unul după altul?
+
+Lăsați TEXTEDIT în modul `Multiple`, cel implicit: după fiecare text, comanda îl cere pe următorul. `Mode` și `Single` o fac să se încheie după unul, ca la un dublu clic.
+
+### De ce dublul clic nu îmi editează textul?
+
+Textul poate fi pe un strat blocat: deblocați stratul în paleta „Manager proprietăți straturi”. Textul unei cote nu este încă editat de TEXTEDIT, iar valorile atributelor unui bloc deschid [`EATTEDIT`](/docs/commands/eattedit).
+
+## Comenzi înrudite [#related]
+
+- [Comanda TEXT în AutoCAD: text pe o singură linie](/docs/commands/text)
+- [Comanda MTEXT în AutoCAD: text multilinie](/docs/commands/mtext)
+- [Comanda ATTDEF în AutoCAD: definirea unui atribut de bloc](/docs/commands/attdef)
+- [Comanda PROPERTIES în AutoCAD: paleta „Proprietăți”](/docs/commands/properties)

@@ -19,6 +19,7 @@ import tr from "@/messages/tr.json"
 import th from "@/messages/th.json"
 import he from "@/messages/he.json"
 import el from "@/messages/el.json"
+import ro from "@/messages/ro.json"
 import ptBR from "@/messages/pt-BR.json"
 
 import { DIAGRAMS, type FigureSpec } from "./figures"
@@ -48,6 +49,7 @@ const CATALOGS: Readonly<Record<AppLocale, Catalog>> = {
   th,
   he,
   el,
+  ro,
 }
 
 /** The diagrams as a language's messages word them, keyed `name.locale`. */

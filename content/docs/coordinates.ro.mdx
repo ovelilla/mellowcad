@@ -1,0 +1,44 @@
+---
+title: Coordonate în AutoCAD
+metaTitle: "Coordonate AutoCAD: absolute, relative și polare"
+description: "Cum tastați puncte în AutoCAD: coordonate absolute, relative și polare, o linie de lungime dată sub un unghi, urmărirea polară. Exersați gratuit online."
+type: howTo
+sourceHash: "357757f5ae4d"
+---
+
+Fiecare punct pe care îl cere o comandă poate fi indicat pe desen sau tastat. Tastat, un punct este format din două numere, X și Y, separate prin virgulă, iar locul de la care se măsoară depinde de cum le scrieți: de la origine, de la ultimul punct sau ca o lungime și un unghi față de acesta. MellowCAD le citește cum le citește AutoCAD cu introducerea dinamică activată, cum este ea implicit. Fiecare secțiune desenează o figură și îi arată istoricul.
+
+## Coordonate absolute [#absolute]
+
+Se măsoară de la origine, `0,0`. Așa se citește primul punct pe care îl cere o comandă: `20,10` înseamnă 20 de-a lungul axei X și 10 de-a lungul axei Y. După el, introducerea dinamică citește un punct tastat de la ultimul punct, așa că un punct măsurat de la origine primește `#` în față: `#120,10`.
+
+<Session name="coordinatesAbsolute" caption="Un triunghi, fiecare vârf măsurat de la origine." />
+
+## Coordonate relative [#relative]
+
+Se măsoară de la ultimul punct: cât să mergeți de-a lungul axei X, apoi de-a lungul axei Y. După primul punct al unei comenzi, asta înseamnă un punct tastat, iar istoricul îl scrie cu `@` în față, așa cum îl citește linia de comandă: `100,0` este la 100 la dreapta ultimului punct, `-50,70` la 50 înapoi și 70 în sus. Dacă tastați chiar dumneavoastră `@`, punctul este relativ oriunde l-ați tasta.
+
+<Session name="coordinatesRelative" caption="Același triunghi, fiecare vârf măsurat de la cel dinainte." />
+
+## Coordonate polare [#polar]
+
+O lungime și un unghi, măsurate de la ultimul punct: `100<0` merge 100 de-a lungul axei X, `60<120` merge 60 sub un unghi de 120°. Unghiurile se măsoară de la axa X, în sens trigonometric (invers acelor de ceasornic): 90° este în sus, 180° la stânga, iar 270°, sau -90°, în jos. Și pe acestea istoricul le scrie cu `@`.
+
+<Session name="coordinatesPolar" caption="Trei laturi, fiecare o lungime și un unghi de la capătul celei dinainte." />
+
+## O linie sub un unghi [#angle]
+
+Pentru a desena o linie de lungime dată sub un unghi dat, tastați capătul ei în coordonate polare, `100<30`. Sau fixați mai întâi unghiul: tastați `<30` și `Enter`, iar punctul următor rămâne pe acea direcție, de partea cursorului; apoi tastați lungimea, `100`.
+
+<Session name="coordinatesAngle" caption="O linie fixată la 30°, căreia i se dă apoi lungimea, 100." />
+
+## Urmărirea polară [#tracking]
+
+Cu urmărirea polară activată, cu `F10` sau cu butonul ei din bara de stare, cursorul arată o linie de ghidaj la fiecare multiplu al unghiului ei, stabilit din meniul acelui buton, iar o lungime tastată merge de-a lungul ghidajului. Sfatul ecran arată la ce distanță și sub ce unghi se află cursorul.
+
+<Session name="coordinatesTracking" caption="Urmărire polară la 30°: ghidajul ei, distanța și unghiul la cursor." />
+
+## Mai departe [#next]
+
+- [Exerciții](/docs/exercises) care se tastează de la început până la sfârșit: [un suport în L](/docs/exercises/l-bracket) cu coordonate relative, [o parcelă de teren](/docs/exercises/plot-of-land) cu coordonate polare și [un bloc în trepte în izometrie](/docs/exercises/isometric-block) pe unghiurile izometrice.
+- Pagina comenzii <Command id="LINE" /> și [primii pași](/docs/getting-started), pentru o primă întâlnire cu linia de comandă.

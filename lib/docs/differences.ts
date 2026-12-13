@@ -232,6 +232,16 @@ export const DIFFERENCES: readonly {
       },
     ],
   },
+  {
+    id: "romanian",
+    sources: [
+      { file: "docs/i18n/ro.md", quote: "there is no Romanian AutoCAD" },
+      {
+        file: "docs/i18n/ro.md",
+        quote: "a Romanian layout types a command's latin letters as they are",
+      },
+    ],
+  },
 ]
 
 /** The page whose sections these are. */

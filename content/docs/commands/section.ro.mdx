@@ -1,0 +1,84 @@
+---
+title: "Comanda SECTION în AutoCAD: secțiune prin solide 3D"
+metaTitle: "SECTION (SEC) în AutoCAD: secțiune 3D"
+description: "Cum creează comanda SECTION (SEC) din AutoCAD o regiune acolo unde un plan taie solide 3D: 3points, Object, Zaxis, View, XY, YZ, ZX. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum fac o secțiune printr-un solid 3D în AutoCAD?","answer":"Rulați SECTION, selectați solidul și apăsați Enter, apoi dați planul: ZX și un punct prin mijloc îl taie din față în spate, XY și un punct la o anumită înălțime îl taie orizontal. Regiunea se află în interiorul solidului: mutați-o afară cu MOVE ca s-o vedeți."},{"question":"Care este diferența dintre SECTION și SLICE?","answer":"SLICE taie solidul în două și păstrează o parte sau pe amândouă. SECTION lasă solidul întreg și desenează o regiune acolo unde planul îl taie."},{"question":"Care este aliasul comenzii SECTION în AutoCAD?","answer":"SEC, apoi Enter sau tasta Spațiu."},{"question":"De ce spune SECTION că planul nu intersectează solidul?","answer":"Planul îl ratează: verificați cum l-ați dat. XY, YZ și ZX sunt planele UCS-ului, așa că un punct la înălțimea sau pe partea greșită pune planul în afara solidului."}]
+---
+
+Comanda SECTION (secțiune) creează o secțiune transversală prin solide 3D: o regiune acolo unde un plan taie fiecare solid, iar solidele rămân cum erau. Cere solidele, până la Enter: ca în AutoCAD 2027, un set selectat înaintea ei este abandonat și cerut din nou, ce nu este solid este ignorat, iar un set fără niciun solid afișează `No Solids, Surfaces or Meshes selected.`. Apoi planul: implicit dați trei puncte pe el, iar opțiunile îl dau în alt mod, ca la [`SLICE`](/docs/commands/slice).
+
+Fiecare solid pe care îl taie planul primește regiunea lui, aflată în plan: un bloc cu o gaură străpunsă dă conturul cu golul găurii, un cilindru tăiat de-a lungul axei lui un dreptunghi. Un plan pe una dintre fețele unui solid dă acea față. Pentru unul pe care planul îl ratează, afișează `Sectioning plane does not intersect the selected solid.`. Regiunile primesc stratul și proprietățile curente, nu pe ale solidului; [`MOVE`](/docs/commands/move) scoate una afară ca s-o vedeți, [`AREA`](/docs/commands/area) și [`MASSPROP`](/docs/commands/massprop) o măsoară, iar [`EXTRUDE`](/docs/commands/extrude) o transformă într-un solid. Toată comanda este un singur pas de anulare. 3D-ul din MellowCAD înseamnă doar solide 3D, încă parțial.
+
+- **Comandă:** `SECTION`
+- **Aliasuri:** `SEC`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `SEC` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="section" caption="Un bloc cu o gaură străpunsă, tăiat de planul ZX prin centrul găurii: SECTION creează profilul, mutat în față, două dreptunghiuri cu golul găurii între ele." />
+
+## Opțiuni [#options]
+
+### `Object` (`O`) [#object]
+
+Ia planul unui obiect pe care îl indicați: un cerc, o elipsă, un arc, o curbă spline 2D sau o polilinie 2D.
+
+### `Zaxis` (`Z`) [#zaxis]
+
+Cere un punct pe plan, apoi un punct pe axa lui Z, dreapta perpendiculară pe el.
+
+### `View` (`V`) [#view]
+
+Planul paralel cu ecranul, printr-un punct pe care îl dați.
+
+### `XY` [#xy]
+
+Planul XY al UCS-ului, printr-un punct pe care îl dați: un punct la o anumită înălțime face acolo o secțiune orizontală. Enter ia originea UCS-ului.
+
+### `YZ` [#yz]
+
+Planul YZ al UCS-ului, printr-un punct pe care îl dați; Enter ia originea UCS-ului.
+
+### `ZX` [#zx]
+
+Planul ZX al UCS-ului, printr-un punct pe care îl dați; Enter ia originea UCS-ului. Secțiunea din sesiune este acest plan prin centrul găurii.
+
+### `3points` (`3`) [#3points]
+
+Trei puncte pe plan, care se poate apoi înclina în orice fel. Este valoarea implicită a primei solicitări, așa că un punct dat acolo este primul dintre cele trei.
+
+## Ce nu face încă [#missing]
+
+Suprafețele și plasele, pe care MellowCAD nu le are. O polilinie 3D plană ca obiect al planului, pe care AutoCAD o acceptă. Tăieturile pe care [`SLICE`](/docs/commands/slice) nu le poate calcula încă, la care spune că o operație booleană a eșuat. SECTIONPLANE și secționarea dinamică, pe care panglica AutoCAD-ului le oferă în locul comenzii SECTION: aici SECTION se tastează.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#section--sec--es-seccion--sc--pt-br-corte--secao--fr-coupe--cou--it-sezione--sez--de-querschnitt--qu--ru-сечение--сеч--pl-przekrój--pkr--cs-průřez--pru--hu-kmetszet--km)
+
+## Întrebări [#questions]
+
+### Cum fac o secțiune printr-un solid 3D în AutoCAD?
+
+Rulați SECTION, selectați solidul și apăsați Enter, apoi dați planul: `ZX` și un punct prin mijloc îl taie din față în spate, `XY` și un punct la o anumită înălțime îl taie orizontal. Regiunea se află în interiorul solidului: mutați-o afară cu [`MOVE`](/docs/commands/move) ca s-o vedeți.
+
+### Care este diferența dintre SECTION și SLICE?
+
+[`SLICE`](/docs/commands/slice) taie solidul în două și păstrează o parte sau pe amândouă. SECTION lasă solidul întreg și desenează o regiune acolo unde planul îl taie.
+
+### Care este aliasul comenzii SECTION în AutoCAD?
+
+`SEC`, apoi Enter sau tasta Spațiu.
+
+### De ce spune SECTION că planul nu intersectează solidul?
+
+Planul îl ratează: verificați cum l-ați dat. `XY`, `YZ` și `ZX` sunt planele UCS-ului, așa că un punct la înălțimea sau pe partea greșită pune planul în afara solidului.
+
+## Comenzi înrudite [#related]
+
+- [Comanda SLICE în AutoCAD: tăierea solidelor 3D](/docs/commands/slice)
+- [Comanda REGION în AutoCAD: crearea unei regiuni](/docs/commands/region)
+- [Comanda SUBTRACT în AutoCAD: diferența solidelor și regiunilor](/docs/commands/subtract)
+- [Comanda MASSPROP în AutoCAD: proprietăți de masă, volum și centru de greutate](/docs/commands/massprop)

@@ -28,21 +28,24 @@ names a TTF of 46,676 bytes, SHA-256
 name, `OFL-NotoSansHebrew.txt`), uncut: Hebrew joins no letters, but a whole face keeps the card's
 copy free to change.
 
-**Polish's, Czech's, Hungarian's and Turkish's letters** (Polish Ą ą Ć ć Ę ę Ł ł Ń ń Ś ś Ź ź Ż ż,
-Czech Č č Ď ď Ě ě Ň ň Ř ř Š š Ť ť Ů ů Ž ž, Hungarian Ő ő Ű ű, Turkish Ğ ğ İ Ş ş, all of Latin
-Extended-A; Turkish's ı is in Inter's latin subset) are the one exception to "not the files `next/font`
-serves": `inter-letters-wght.woff2` and `geist-mono-letters-wght.woff2` are the faces both root
-layouts declare by `next/font/local`, before Inter and Geist Mono on a Polish, Czech, Hungarian or Turkish page
-(`lib/fonts.ts`), and `inter-letters-600-normal.woff` and `geist-mono-letters-400-normal.woff` the
-card's. Each is those 43 letters cut from Fontsource's Latin Extended file of the same version
+**Polish's, Czech's, Hungarian's, Turkish's and Romanian's letters** (Polish Ą ą Ć ć Ę ę Ł ł Ń ń
+Ś ś Ź ź Ż ż, Czech Č č Ď ď Ě ě Ň ň Ř ř Š š Ť ť Ů ů Ž ž, Hungarian Ő ő Ű ű, Turkish Ğ ğ İ Ş ş,
+Romanian Ă ă, all of Latin Extended-A, and Romanian's Ș ș Ț ț, with the comma below, of Latin
+Extended-B; Turkish's ı and Romanian's Â â Î î are in Inter's latin subset) are the one exception to
+"not the files `next/font` serves": `inter-letters-wght.woff2` and `geist-mono-letters-wght.woff2`
+are the faces both root layouts declare by `next/font/local`, before Inter and Geist Mono on a
+Polish, Czech, Hungarian, Turkish or Romanian page (`lib/fonts.ts`), and
+`inter-letters-600-normal.woff` and `geist-mono-letters-400-normal.woff` the card's. Each is those
+49 letters cut from Fontsource's Latin Extended file of the same version
 (`@fontsource-variable/inter@5.2.8` `inter-latin-ext-wght-normal.woff2`,
 `@fontsource-variable/geist-mono@5.3.0` `geist-mono-latin-ext-wght-normal.woff2`, and the static
 `@fontsource/inter@5.2.8` 600 and `@fontsource/geist-mono@5.3.0` 400 WOFF) with HarfBuzz's subsetter
-through the npm package `subset-font` 2.9.0, the weight axis kept: 9,244 and 6,448 bytes where the
+through the npm package `subset-font` 2.9.0, the weight axis kept: 9,296 and 6,520 bytes where the
 whole Latin Extended files are 85,068 and 14,696 (the Polish 16 alone, 5,248 and 3,636; with
-Czech's 18, 7,680 and 5,136; with Hungarian's 4, 8,180 and 5,480, each cut reproduced byte for
-byte; docs/i18n/pl.md, docs/i18n/cs.md, docs/i18n/hu.md and docs/i18n/tr.md, "Script and font"). The next language in Latin Extended-A adds
-its letters here, and the `unicode-range` of both layouts. The OFL allows the subset, and neither
+Czech's 18, 7,680 and 5,136; with Hungarian's 4, 8,180 and 5,480; with Turkish's 5, 9,244 and
+6,448; the card's 5,324 and 4,132, each cut reproduced byte for byte; docs/i18n/pl.md,
+docs/i18n/cs.md, docs/i18n/hu.md, docs/i18n/tr.md and docs/i18n/ro.md, "Script and font"). The next
+language in Latin Extended adds its letters here, and the `unicode-range` of both layouts. The OFL allows the subset, and neither
 font reserves its name.
 
 **Vietnamese's letters** (`inter-vietnamese-wght.woff2`, `geist-mono-vietnamese-wght.woff2`) are

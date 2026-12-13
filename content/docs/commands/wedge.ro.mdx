@@ -1,0 +1,72 @@
+---
+title: "Comanda WEDGE în AutoCAD: pană 3D"
+metaTitle: "WEDGE (WE) în AutoCAD: pană 3D"
+description: "Cum desenează comanda WEDGE (WE) din AutoCAD o pană solidă 3D: două colțuri, înălțime, Center, Cube, Length, 2Point. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii WEDGE în AutoCAD?","answer":"WE. Tastați-l și apăsați Enter sau tasta Spațiu, apoi dați primul colț, celălalt colț și înălțimea: 0,0, 60,40 și 25 desenează pana din sesiune."},{"question":"În ce sens coboară panta penei?","answer":"În jos, dinspre capătul primului colț, de-a lungul axei X a UCS-ului. Ca s-o întoarceți, dați celălalt colț la un X mai mic, ceea ce o rotește cu 180°, sau rotiți-o după aceea cu ROTATE."},{"question":"Cum desenez o prismă triunghiulară?","answer":"O pană este una: un triunghi dreptunghic la fiecare capăt, extins pe toată lățimea. Pentru orice alt triunghi, desenați-l închis cu PLINE și extrudați-l cu EXTRUDE."},{"question":"Cum desenez o pană pornind de la centrul ei?","answer":"Alegeți Center și dați punctul central, apoi un colț, Cube sau Length: pana este centrată pe punct, și pe înălțime."}]
+---
+
+Comanda WEDGE desenează o pană solidă 3D: un paralelipiped a cărui față de sus coboară în pantă de la un capăt la celălalt. Cere ce cere [`BOX`](/docs/commands/box): primul colț, celălalt colț, apoi înălțimea. Capătul înalt este la primul colț, iar panta coboară de-a lungul axei X a UCS-ului spre partea celuilalt colț; un colț cu X mai mic o întoarce. Înălțimea crește de-a lungul axei Z a UCS-ului, una negativă coboară. Lungimea, lățimea și înălțimea sunt valorile implicite ale comenzii [`BOX`](/docs/commands/box), pe care Enter le acceptă. Pana stă pe stratul curent, iar Anulare o ia înapoi într-un singur pas.
+
+[`LIST`](/docs/commands/list) îi arată poziția, lungimea, lățimea, înălțimea și rotirea, iar paleta „Proprietăți” vă lasă să le tastați. Manipulatoarele ei sunt cele ale comenzii [`BOX`](/docs/commands/box). Este un solid 3D pentru [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) și restul părții 3D a MellowCAD, care înseamnă doar solide și este încă parțială; [`EXPLODE`](/docs/commands/explode) o transformă într-o regiune pentru fiecare față.
+
+- **Comandă:** `WEDGE`
+- **Aliasuri:** `WE`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `WE` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="wedge" caption="O pană de 60 pe 40 pe 25, din două colțuri și o înălțime, cu panta coborând dinspre capătul primului colț, văzută dinspre sud-est în stilul vizual Ascuns." />
+
+## Opțiuni [#options]
+
+### `Center` (`C`) [#center]
+
+La prima solicitare: cere centrul, apoi un colț, `Cube` sau `Length`. Pana este centrată pe punct, și pe înălțime, cu capătul înalt opus colțului dat.
+
+### `Cube` (`C`) [#cube]
+
+La celălalt colț: cere o lungime și face o pană cu toate laturile de acea lungime. Spre deosebire de cea a comenzii [`BOX`](/docs/commands/box), merge de-a lungul axei X a UCS-ului, înapoi când este negativă.
+
+### `Length` (`L`) [#length]
+
+La celălalt colț: cere lungimea, de-a lungul axei X a UCS-ului, apoi lățimea, de-a lungul axei Y; una negativă merge înapoi. Un punct dă doar distanța lui, niciodată direcția.
+
+### `2Point` (`2P`) [#2point]
+
+La înălțime: cere două puncte, iar înălțimea este distanța dintre ele.
+
+## Ce nu face încă [#missing]
+
+Cele ale comenzii [`BOX`](/docs/commands/box): Move, Rotate, Scale și Mirror de pe un manipulator activ, comenzile 3D proprii, cotele punctate cât timp dați colțul și stilurile vizuale care îi lipsesc comenzii [`VSCURRENT`](/docs/commands/vscurrent). În plan, fixarea Capăt sub capătul înalt găsește colțul feței de sus, acolo unde AutoCAD găsește colțul bazei.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#wedge--we--es-cuña--cu--pt-br-cunha--cn--fr-biseau--bi--it-cuneo--cn--de-keil--ke--ru-клин--кл--pl-klin--kl--cs-klín--kl--hu-ék--ek)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii WEDGE în AutoCAD?
+
+`WE`. Tastați-l și apăsați Enter sau tasta Spațiu, apoi dați primul colț, celălalt colț și înălțimea: `0,0`, `60,40` și `25` desenează pana din sesiune.
+
+### În ce sens coboară panta penei?
+
+În jos, dinspre capătul primului colț, de-a lungul axei X a UCS-ului. Ca s-o întoarceți, dați celălalt colț la un X mai mic, ceea ce o rotește cu 180°, sau rotiți-o după aceea cu [`ROTATE`](/docs/commands/rotate).
+
+### Cum desenez o prismă triunghiulară?
+
+O pană este una: un triunghi dreptunghic la fiecare capăt, extins pe toată lățimea. Pentru orice alt triunghi, desenați-l închis cu [`PLINE`](/docs/commands/pline) și extrudați-l cu [`EXTRUDE`](/docs/commands/extrude).
+
+### Cum desenez o pană pornind de la centrul ei?
+
+Alegeți `Center` și dați punctul central, apoi un colț, `Cube` sau `Length`: pana este centrată pe punct, și pe înălțime.
+
+## Comenzi înrudite [#related]
+
+- [Comanda BOX în AutoCAD: paralelipiped 3D](/docs/commands/box)
+- [Comanda PYRAMID în AutoCAD: piramidă solidă 3D](/docs/commands/pyramid)
+- [Comanda EXTRUDE în AutoCAD: extrudare din 2D în solid 3D](/docs/commands/extrude)
+- [Comanda UNION în AutoCAD: reuniunea solidelor și regiunilor](/docs/commands/union)

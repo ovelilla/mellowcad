@@ -1,0 +1,74 @@
+---
+title: "Comanda VSCURRENT în AutoCAD: stiluri vizuale"
+metaTitle: "VSCURRENT (VS) în AutoCAD: stiluri vizuale"
+description: "Cum setează comanda VSCURRENT (VS) din AutoCAD stilul vizual: 2D Wireframe, Hidden, Conceptual și revenirea la 2D. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum schimb stilul vizual în AutoCAD?","answer":"Rulați VSCURRENT (sau VS) și alegeți stilul: Hidden ca să ascundeți muchiile din spate, Conceptual ca să umbriți fețele. Schimbă doar vederea, nu și obiectele. Fără să tastați, alegeți-l în eticheta din stânga sus a desenului care numește stilul curent."},{"question":"Cum revin la Structură de fire 2D?","answer":"Rulați VSCURRENT și alegeți 2dwireframe, cu litera 2."},{"question":"Care este diferența dintre Ascuns și Conceptual?","answer":"Amândouă ascund ce ascund fețele. Ascuns desenează doar muchii, pe fundal, ca un desen în linii; Conceptual colorează și fețele, umbrite de lumină, cu aceleași muchii deasupra."},{"question":"De ce văd încă linii prin solidul meu?","answer":"Nu fac parte dintr-un solid. Liniile, cercurile și regiunile se desenează ca în Structură de fire 2D în orice stil, așa că o linie din spatele unui paralelipiped se vede în continuare. În 2dwireframe, se văd și muchiile din spate ale solidului: alegeți Hidden."}]
+---
+
+Comanda VSCURRENT setează stilul vizual: cum desenează vederea solidele 3D. Cere un stil, propunându-l pe cel curent ca valoare implicită, iar Enter îl păstrează. `2dwireframe` desenează toate muchiile, și pe cele din spate; `Hidden` ascunde ce ascund fețele; `Conceptual` colorează fețele, umbrite. Stilul aparține vederii și se salvează cu desenul, iar fiecare rulare este un singur pas de anulare. Nu poate fi folosită în interiorul altei comenzi.
+
+Ce nu este solid — linii, cercuri, regiuni, text — se desenează ca în Structură de fire 2D oricare ar fi stilul, în culorile proprii. În Ascuns și Conceptual, un clic selectează solidul a cărui față este cea mai apropiată de dumneavoastră sub cursor, niciodată unul aflat în spatele unei fețe care îl ascunde, iar fixarea pe obiect găsește în continuare toate muchiile. Un solid de pe un strat blocat își desenează muchiile mai estompat. Partea 3D a MellowCAD înseamnă doar solide și este încă parțială.
+
+- **Comandă:** `VSCURRENT`
+- **Aliasuri:** `VS`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `VS` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="vscurrent" caption="Un bloc străbătut de o gaură, văzut dinspre sud-est: VSCURRENT Conceptual îi umbrește fețele și îi desenează muchiile peste ele." />
+
+## Opțiuni [#options]
+
+### `2dwireframe` (`2`) [#2dwireframe]
+
+Toate muchiile tuturor solidelor, inclusiv cele din spate, cu liniile care le arată fețele curbe; valoarea implicită într-un desen nou. La revenirea la el dintr-un alt stil, VSCURRENT spune `Regenerating model.`.
+
+### `Hidden` (`H`) [#hidden]
+
+Muchiile fiecărui solid și contururile fețelor lui curbe, acolo unde nicio față a vreunui solid nu le ascunde, în culoarea obiectului: un solid aflat în spatele altuia este ascuns de acesta. Liniile care arată o față curbă în Structură de fire 2D nu se desenează.
+
+### `Conceptual` (`C`) [#conceptual]
+
+Fețele îndreptate spre dumneavoastră colorate în culoarea obiectului, bătând în albastru rece pe partea dinspre care nu vine lumina, care urmează punctul de vedere, iar muchiile din Ascuns desenate peste ele într-o singură culoare, oricare ar fi a obiectului. Aici și în Ascuns, un cilindru sau un con văzut în plan își arată doar cercul, ca în AutoCAD.
+
+## Ce nu face încă [#missing]
+
+Celelalte stiluri ale AutoCAD-ului — Wireframe, Realistic, Shaded, Shaded with edges, Shades of Gray, Sketchy și X-ray — și denumirea unui stil sau listarea lor cu `?`: solicitarea listează doar cele trei stiluri implementate și refuză orice alt răspuns.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#vscurrent--vs--es-estvisactual--eva--pt-br-evatual--eva--fr-stylviscourant--sv--it-stileviscorrente--svc--de-vsaktuell--vsa--ru-теквизстиль--pl-bieżstylwiz--cs-aktuálnívs--vc--hu-lsaktuális--lsa)
+
+## Întrebări [#questions]
+
+### Cum schimb stilul vizual în AutoCAD?
+
+Rulați VSCURRENT (sau `VS`) și alegeți stilul: `Hidden` ca să ascundeți muchiile din spate, `Conceptual` ca să umbriți fețele. Schimbă doar vederea, nu și obiectele. Fără să tastați, alegeți-l în eticheta din stânga sus a desenului care numește stilul curent.
+
+### Cum revin la Structură de fire 2D?
+
+Rulați VSCURRENT și alegeți `2dwireframe`, cu litera `2`.
+
+### Care este diferența dintre Ascuns și Conceptual?
+
+Amândouă ascund ce ascund fețele. Ascuns desenează doar muchii, pe fundal, ca un desen în linii; Conceptual colorează și fețele, umbrite de lumină, cu aceleași muchii deasupra.
+
+### De ce văd încă linii prin solidul meu?
+
+Nu fac parte dintr-un solid. Liniile, cercurile și regiunile se desenează ca în Structură de fire 2D în orice stil, așa că o linie din spatele unui paralelipiped se vede în continuare. În `2dwireframe`, se văd și muchiile din spate ale solidului: alegeți `Hidden`.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 3D: placă de montaj](/docs/exercises/mounting-plate)
+- [Exercițiu AutoCAD 3D: roată de curea](/docs/exercises/pulley)
+- [Exercițiu AutoCAD 3D: corp de lagăr](/docs/exercises/bearing-block)
+
+## Comenzi înrudite [#related]
+
+- [Comanda 3DORBIT în AutoCAD: orbită 3D a vederii](/docs/commands/3dorbit)
+- [Comanda BOX în AutoCAD: paralelipiped 3D](/docs/commands/box)
+- [Comanda VIEW în AutoCAD: vederi predefinite](/docs/commands/view)
+- [Comanda UCS în AutoCAD: sistem de coordonate utilizator](/docs/commands/ucs)

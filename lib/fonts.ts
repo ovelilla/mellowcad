@@ -34,8 +34,8 @@ export function scriptFontStack(
 
 /**
  * The page's font with a face of a few letters before it: that face's
- * `unicode-range` holds only them, so a Polish, Czech, Hungarian, Turkish
- * or Vietnamese letter finds it first and Inter's whole Latin Extended file
+ * `unicode-range` holds only them, so a Polish, Czech, Hungarian, Turkish,
+ * Romanian or Vietnamese letter finds it first and Inter's whole Latin Extended file
  * (85 KB) is never fetched, nor Google's Greek file for a Greek letter, while every
  * other character falls through to Inter. No fallback of its own: Inter's
  * follows.

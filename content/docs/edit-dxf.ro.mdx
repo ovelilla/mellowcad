@@ -1,0 +1,86 @@
+---
+title: Editare fișier DXF online
+metaTitle: "Editare DXF online gratuit: editor în browser"
+description: "Editați un fișier DXF gratuit în browser, cu comenzile AutoCAD, și salvați-l din nou ca DXF, AutoCAD R12–2018. Nimic de instalat, nimic încărcat."
+type: howTo
+sourceHash: "0d867e1a9660"
+faq:
+  - question: "Cum editez un fișier DXF online?"
+    answer: "Alegeți-l sau trageți-l în partea de sus a acestei pagini: se deschide în editorul MellowCAD, în browser. Modificați-l cu comenzile AutoCAD, apoi comanda SAVEAS (Ctrl+Shift+S) sau DXFOUT îl salvează din nou ca fișier DXF."
+  - question: "Este gratuit? Am nevoie de cont?"
+    answer: "Este gratuit, fără cont și fără nimic de instalat. Fișierul este citit pe computerul dumneavoastră și nu este încărcat niciodată."
+  - question: "În ce versiuni DXF pot salva?"
+    answer: "AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 și R12, text (ASCII) sau binar. Nu DWG."
+  - question: "Va deschide AutoCAD fișierul DXF pe care îl salvez?"
+    answer: "Da. Fiecare tip de obiect pe care îl scrie MellowCAD, în fiecare versiune, text și binar, a fost deschis de AutoCAD 2027, fără nicio eroare găsită de comanda AUDIT."
+  - question: "Se pierde ceva la salvare?"
+    answer: "Ce nu s-a deschis nu se află în fișierul pe care îl salvați: multiliniile, toleranțele și celelalte obiecte numărate de linia de comandă la deschiderea fișierului. Nici solidele 3D și regiunile nu sunt scrise, iar linia de comandă le enumeră. Păstrați fișierul original."
+  - question: "Pot crea de la zero un fișier DXF nou?"
+    answer: "Da. Deschideți editorul, desenați și salvați cu comanda SAVEAS, alegând un tip de fișier DXF."
+---
+
+<OpenDxf />
+
+MellowCAD editează fișiere DXF în browserul dumneavoastră, cu comenzile, solicitările și opțiunile din AutoCAD, și le salvează din nou ca DXF pentru AutoCAD și pentru orice program care le citește. Fișierul este citit pe computerul dumneavoastră: nu se încarcă nimic, nu trebuie instalat nimic și nu aveți nevoie de cont.
+
+## Editare [#edit]
+
+Alegeți sau trageți un DXF mai sus și se deschide în editor, sau deschideți unul acolo cu <Command id="OPEN" /> (`Ctrl+O`) sau <Command id="DXFIN" />. Apoi este un desen ca oricare altul:
+
+- **Modificați-l** cu <Command id="MOVE" />, <Command id="COPY" />, <Command id="ROTATE" />, <Command id="SCALE" />, <Command id="STRETCH" />, <Command id="TRIM" />, <Command id="EXTEND" />, <Command id="OFFSET" /> sau <Command id="ERASE" /> și desenați pe el.
+- **Corectați-i textul și straturile** cu <Command id="TEXTEDIT" />, <Command id="LAYER" />, <Command id="PROPERTIES" /> și <Command id="MATCHPROP" />.
+- **Măsurați-l** cu <Command id="DIST" /> și <Command id="AREA" />.
+
+[Ce se deschide și ce este omis](/docs/open-dxf#opens) găsiți pe pagina despre deschiderea unui DXF. Cât timp lucrați, desenul este păstrat în acest browser.
+
+## Salvare ca DXF [#save]
+
+Comenzile <Command id="SAVEAS" /> (`Ctrl+Shift+S`), <Command id="SAVE" /> și <Command id="DXFOUT" /> deschid caseta de dialog „Salvare desen ca”, ca în AutoCAD: un nume de fișier și un tip de fișier dintre AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 și R12/LT2 DXF (<Command id="DXFOUT" /> se deschide pe AutoCAD 2018 DXF). „Instrumente” ▸ „Opțiuni…” deschide fila „Opțiuni DXF” a casetei de dialog „Opțiuni Salvare ca”:
+
+- **Format**: ASCII, textul pe care îl citesc cele mai multe programe, sau BINAR.
+- **Selectare obiecte**: după ce se închide caseta de dialog, comanda vă cere să selectați obiecte, iar fișierul le conține doar pe acestea.
+- **Precizie în zecimale (de la 0 la 16)**: sub 16, linia de comandă vă avertizează, ca AutoCAD, iar coordonatele, unghiurile și înălțimile textului sunt rotunjite la acel număr de zecimale.
+
+Fișierul este descărcat, ca tot ce se salvează aici ([salvarea nu este întocmai ca în AutoCAD](/docs/differences#saving)). `Ctrl+S` salvează în schimb desenul în formatul propriu al MellowCAD, cu număr de versiune: pentru un DXF, folosiți <Command id="SAVEAS" />.
+
+## Ce conține DXF-ul [#holds]
+
+Fiecare obiect pe care îl are MellowCAD, scris cum îl scrie AutoCAD: linii, arce, cercuri, elipse, polilinii cu lățimile și netezirea lor cu curbă, polilinii 3D, curbe spline, text pe o singură linie și text multilinie, blocuri cu atributele lor, cote cu ce suprascrie fiecare din stilul ei de cotare, hașuri cu modelul lor, puncte, solide 2D, plase poligonale și matrice ca bloc al elementelor lor. Împreună cu ele, fiecare culoare cum era, după index sau ca culoare reală, straturile (activate, dezactivate, blocate) cu culoarea, tipul de linie și grosimea de linie, tipurile de linie ale desenului, inclusiv cele complexe, scara tipului de linie a fiecărui obiect, stilurile de text și de cotare, blocurile, unitățile și setările desenului. Textul își păstrează caracterele: până la 2004 în pagina de cod Windows pe care o folosește AutoCAD, cu o secvență de escape pentru restul, iar din 2007 în UTF-8.
+
+## Ce nu se mai întoarce [#lost]
+
+- **Ce nu s-a deschis nu se salvează.** Ce nu are încă un obiect corespunzător în MellowCAD — multiliniile, toleranțele și [restul acelei liste](/docs/open-dxf#left-out) — este numărat în linia de comandă la deschiderea fișierului și nu se află în fișierul pe care îl salvați. Păstrați originalul.
+- **Solidele 3D și regiunile nu sunt scrise**: linia de comandă arată câte au fost omise.
+- Parametrii unei matrice nu sunt scriși: AutoCAD deschide matricea ca bloc al elementelor ei. Nici ce suprascrie o cotă din stilul ei și MellowCAD nu are ca setare, cum sunt culorile ei.
+- **R12 nu are obiect pentru mare parte din ce a venit după el**, așa că salvarea în R12 le convertește fără niciun mesaj, cum face AutoCAD: o elipsă sau o curbă spline devine o polilinie 3D; un text multilinie, o hașură, o linie de indicație, o linie de indicație multiplă, un tabel, o regiune sau un solid 3D, un bloc cu ce desenează; o XLINE sau o RAY, o linie de-a curmezișul desenului. Imaginile și mascările sunt omise, iar numele straturilor, blocurilor și stilurilor sunt scrise cu majuscule, de cel mult 26 de caractere. Un gradient este scris ca o umplere a zonei lui în culoarea hașurii, fără culorile lui, cum îl scrie AutoCAD.
+- Nu există imagine miniaturală de previzualizare și nici DWG.
+
+## Un DXF de la zero [#new]
+
+Ca să faceți un DXF fără unul de la care să porniți, [deschideți editorul](/ro/draw), desenați-l și salvați-l cu <Command id="SAVEAS" /> cu un tip de fișier DXF. [Primii pași](/docs/getting-started) sunt punctul de plecare.
+
+## Întrebări [#questions]
+
+### Cum editez un fișier DXF online? [#how]
+
+Alegeți-l sau trageți-l în partea de sus a acestei pagini: se deschide în editorul MellowCAD, în browser. Modificați-l cu comenzile AutoCAD, apoi comanda <Command id="SAVEAS" /> (`Ctrl+Shift+S`) sau <Command id="DXFOUT" /> îl salvează din nou ca fișier DXF.
+
+### Este gratuit? Am nevoie de cont? [#free]
+
+Este gratuit, fără cont și fără nimic de instalat. Fișierul este citit pe computerul dumneavoastră și nu este încărcat niciodată.
+
+### În ce versiuni DXF pot salva? [#versions]
+
+AutoCAD 2018, 2013, 2010, 2007, 2004, 2000 și R12, text (ASCII) sau binar. Nu DWG.
+
+### Va deschide AutoCAD fișierul DXF pe care îl salvez? [#autocad]
+
+Da. Fiecare tip de obiect pe care îl scrie MellowCAD, în fiecare versiune, text și binar, a fost deschis de AutoCAD 2027, fără nicio eroare găsită de comanda AUDIT.
+
+### Se pierde ceva la salvare? [#lost-on-save]
+
+Ce nu s-a deschis nu se află în fișierul pe care îl salvați: multiliniile, toleranțele și celelalte obiecte numărate de linia de comandă la deschiderea fișierului. Nici solidele 3D și regiunile nu sunt scrise, iar linia de comandă le enumeră. Păstrați fișierul original.
+
+### Pot crea de la zero un fișier DXF nou? [#from-scratch]
+
+Da. [Deschideți editorul](/ro/draw), desenați și salvați cu comanda <Command id="SAVEAS" />, alegând un tip de fișier DXF.

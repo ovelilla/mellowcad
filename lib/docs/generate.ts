@@ -340,6 +340,7 @@ const LABEL_END: Record<AppLocale, string> = {
   th: ":",
   he: ":",
   el: ":",
+  ro: ":",
 }
 
 /** A list item's bold label, ended as its language ends one. */
@@ -390,6 +391,8 @@ const QUOTES: Record<AppLocale, readonly [string, string]> = {
   he: ['"', '"'],
   // Greek quotes with guillemets, unspaced: «…» (docs/i18n/el.md).
   el: ["\u00ab", "\u00bb"],
+  // Romanian quotes low, then high on the right: „…”, as Polish (docs/i18n/ro.md).
+  ro: ["\u201e", "\u201d"],
 }
 
 /**

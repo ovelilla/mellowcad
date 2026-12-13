@@ -1,0 +1,89 @@
+---
+title: Diferențe față de AutoCAD
+metaTitle: "MellowCAD vs AutoCAD: diferențele și de ce"
+description: "Unde MellowCAD funcționează altfel decât AutoCAD și de ce: ce păstrează browserul pentru sine și ce nu există aici."
+type: concept
+sourceHash: "78f64b9cb6c6"
+---
+
+MellowCAD urmează AutoCAD 2027: aceleași comenzi și aliasuri, aceeași ordine a solicitărilor, aceleași litere ale opțiunilor și aceleași valori implicite. Se abate de la el doar unde browserul îl obligă sau unde funcția din jur nu există aici. Fiecare diferență de mai jos spune ce face AutoCAD, ce face MellowCAD în schimb și de ce. Ce îi lipsește încă unei comenzi este legat de la intrarea ei de pe [pagina comenzilor](/docs/commands).
+
+## Un singur desen o dată [#one-drawing]
+
+AutoCAD deschide un desen nou într-o filă proprie și îl păstrează deschis pe cel vechi. MellowCAD ține un singur desen: comenzile <Command id="NEW" /> și <Command id="OPEN" /> îl înlocuiesc, iar după <Command id="NEW" /> o singură comandă <Command id="U" /> îl aduce înapoi pe cel anterior.
+
+## Salvarea descarcă un fișier [#saving]
+
+MellowCAD păstrează desenul în acest browser cât timp lucrați, doar pe acest dispozitiv. Comanda <Command id="QSAVE" /> descarcă imediat un fișier în formatul propriu al MellowCAD, cu număr de versiune, ca pentru un desen care are deja un nume: aici nimic nu păstrează numele unui desen. Comenzile <Command id="SAVEAS" /> și <Command id="SAVE" /> deschid caseta de dialog „Salvare desen ca”, cu numele de fișier și tipurile de fișier, printre care DXF, dar fără folderele ei: browserul pune fișierul acolo unde pune orice descărcare.
+
+## Taste pe care le păstrează browserul [#browser-keys]
+
+O pagină nu primește niciodată `Ctrl+W`, care închide fila, nici `Ctrl+N`, care deschide o fereastră. Selecția ciclică, `Ctrl+W` în AutoCAD, este aici `F4`; AutoCAD folosește `F4` pentru fixarea pe obiect 3D, pe care MellowCAD nu o are încă. Un desen nou se face tastând <Command id="NEW" />.
+
+## Introducerea dinamică este mereu activată [#dynamic-input]
+
+Introducerea dinamică nu poate fi dezactivată, așa că tasta ei, `F12`, îi rămâne browserului.
+
+## Doar spațiul model [#model-space]
+
+Nu există layouturi și nici imprimare: ecranul este singurul loc în care se vede un desen. De aceea grosimile de linie se văd de la început (`LWDISPLAY` activat, pe când AutoCAD pornește cu el dezactivat), iar `MODEL` din bara de stare este o etichetă, nu un comutator spre un layout.
+
+## Versiuni în linia de comandă ale unor casete de dialog [#dialogs]
+
+Unde AutoCAD deschide o casetă de dialog care nu există aici, comanda își pune întrebările în linia de comandă, ca versiunea ei cu cratimă: <Command id="COLOR" /> rulează <Command id="-COLOR" />, <Command id="LWEIGHT" /> rulează <Command id="-LWEIGHT" />, iar <Command id="LINETYPE" /> rulează <Command id="-LINETYPE" />.
+
+## Șase tipuri de linie în fiecare desen [#linetypes]
+
+Un desen nou din AutoCAD conține un singur tip de linie, continuu, iar celelalte se încarcă dintr-un fișier, când alegeți unul în Linetype Manager sau în Other… dintr-o listă verticală. Niciunul nu există aici, așa că fiecare desen conține șase — Continuous, DASHED, HIDDEN, CENTER, PHANTOM și DASHDOT — pe care să le ofere listele verticale; opțiunea Load a comenzii <Command id="LINETYPE" /> le încarcă pe celelalte din acadiso.lin.
+
+## Coordonate în bara de stare [#coordinates]
+
+Din 2015, AutoCAD ascunde coordonatele cursorului din bara de stare. MellowCAD le afișează, pentru că nu are altă indicație a poziției cursorului; „Particularizare” din bara de stare le ascunde.
+
+## Araba folosește comenzile din AutoCAD în engleză [#arabic]
+
+Nu există AutoCAD în arabă, iar cine desenează în arabă lucrează în cel în engleză. Așa că, în arabă, interfața vorbește arabă, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. O comandă rapidă cu `Ctrl` funcționează cu orice aspect de tastatură, ca într-un program desktop: `Ctrl+Z` anulează chiar și când aspectul arab tastează o literă.
+
+## Solicitările în japoneză sunt cele din AutoCAD în engleză [#japanese]
+
+AutoCAD în japoneză păstrează numele comenzilor, aliasurile și literele opțiunilor din engleză și își formulează solicitările în japoneză: `[元に戻す(U)]` unde AutoCAD în engleză afișează `[Undo]`. În japoneză, interfața MellowCAD vorbește japoneză, iar linia lui de comandă vorbește limba AutoCAD-ului în engleză: ce tastați este ce tastați în AutoCAD în japoneză, iar solicitările se citesc ca în cel în engleză, până când vor fi preluate cele din AutoCAD în japoneză.
+
+## Solicitările în coreeană sunt cele din AutoCAD în engleză [#korean]
+
+AutoCAD în coreeană păstrează și el numele comenzilor, aliasurile și literele opțiunilor din engleză și își formulează solicitările în coreeană: `[명령 취소(U)]` unde AutoCAD în engleză afișează `[Undo]`. În coreeană, interfața MellowCAD vorbește coreeană, iar linia lui de comandă vorbește limba AutoCAD-ului în engleză: ce tastați este ce tastați în AutoCAD în coreeană, iar solicitările se citesc ca în cel în engleză, până când vor fi preluate cele din AutoCAD în coreeană.
+
+## Solicitările în chineza simplificată sunt cele din AutoCAD în engleză [#chinese]
+
+AutoCAD în chineză păstrează și el numele comenzilor, aliasurile și literele opțiunilor din engleză și își formulează solicitările în chineză: `[放弃(U)]` unde AutoCAD în engleză afișează `[Undo]`. În chineza simplificată, interfața MellowCAD vorbește chineză, iar linia lui de comandă vorbește limba AutoCAD-ului în engleză: ce tastați este ce tastați în AutoCAD în chineză, iar solicitările se citesc ca în cel în engleză, până când vor fi preluate cele din AutoCAD în chineză.
+
+## Solicitările în chineza tradițională sunt cele din AutoCAD în engleză [#traditional-chinese]
+
+AutoCAD-ul din Taiwan păstrează și el numele comenzilor, aliasurile și literele opțiunilor din engleză și își formulează solicitările în chineza tradițională: `[退回(U)]` unde AutoCAD în engleză afișează `[Undo]`. În chineza tradițională, interfața MellowCAD vorbește chineză, iar linia lui de comandă vorbește limba AutoCAD-ului în engleză: ce tastați este ce tastați în AutoCAD-ul din Taiwan, iar solicitările se citesc ca în cel în engleză, până când vor fi preluate cele din AutoCAD-ul din Taiwan.
+
+## Vietnameza folosește comenzile din AutoCAD în engleză [#vietnamese]
+
+Nu există nici AutoCAD în vietnameză, iar cine desenează în vietnameză lucrează în cel în engleză. Așa că, în vietnameză, interfața vorbește vietnameză, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. O comandă se tastează cu tastarea vietnameză (Telex sau VNI) dezactivată, ca în AutoCAD: cu ea activată, litere precum `S` sau `F` după o vocală devin semne de ton.
+
+## Indoneziana folosește comenzile din AutoCAD în engleză [#indonesian]
+
+Nu există nici AutoCAD în indoneziană, iar cine desenează în indoneziană lucrează în cel în engleză. Așa că, în indoneziană, interfața vorbește indoneziană, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. Unde cursurile indoneziene păstrează numele în engleză al unui instrument (Offset, Trim, Fillet, Array), îl păstrează și interfața.
+
+## Turca folosește comenzile din AutoCAD în engleză [#turkish]
+
+Nu există nici AutoCAD în turcă, iar cine desenează în turcă lucrează în cel în engleză. Așa că, în turcă, interfața vorbește turcă, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. Un lucru diferă de AutoCAD însuși: o comandă tastată cu `İ` majusculă cu punct de pe o tastatură turcă (Caps Lock dă `LİNE`) sau cu `ı` fără punct (`lıne`) rulează ca `LINE`, în orice limbă, pe când AutoCAD răspunde că nu cunoaște comanda.
+
+## Thailandeza folosește comenzile din AutoCAD în engleză [#thai]
+
+Nu există nici AutoCAD în thailandeză, iar cine desenează în thailandeză lucrează în cel în engleză. Așa că, în thailandeză, interfața vorbește thailandeză, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. O comandă se tastează cu aspectul de tastatură englezesc, ca în AutoCAD: cu aspectul thailandez, `LINE` ajunge ca litere thailandeze. Unde cursurile thailandeze păstrează numele în engleză al unui instrument (Extrude, Revolve, Sweep, Loft), îl păstrează și interfața.
+
+## Ebraica folosește comenzile din AutoCAD în engleză [#hebrew]
+
+Nu există nici AutoCAD în ebraică, iar cine desenează în ebraică lucrează în cel în engleză. Așa că, în ebraică, interfața vorbește ebraică, de la dreapta la stânga, iar linia de comandă vorbește limba AutoCAD-ului în engleză, de la stânga la dreapta: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. O comandă se tastează cu aspectul de tastatură englezesc, ca în AutoCAD: cu aspectul ebraic, `LINE` ajunge ca litere ebraice. Unde cursurile israeliene păstrează numele în engleză al unui instrument (Extrude, Revolve, Sweep, Loft), îl păstrează și interfața.
+
+## Greaca folosește comenzile din AutoCAD în engleză [#greek]
+
+Nu există nici AutoCAD în greacă, iar cine desenează în greacă lucrează în cel în engleză. Așa că, în greacă, interfața vorbește greacă, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor. O comandă se tastează cu aspectul de tastatură englezesc, ca în AutoCAD: cu aspectul grecesc, `LINE` ajunge ca litere grecești.
+
+## Româna folosește comenzile din AutoCAD în engleză [#romanian]
+
+Nu există nici AutoCAD în română, iar cine desenează în română lucrează în cel în engleză. Așa că, în română, interfața vorbește română, iar linia de comandă vorbește limba AutoCAD-ului în engleză: aceleași nume, aliasuri, solicitări și litere ale opțiunilor, pe care o tastatură românească le tastează așa cum sunt.

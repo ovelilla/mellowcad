@@ -1,0 +1,74 @@
+---
+title: "Comanda ELLIPSE în AutoCAD: desenarea elipsei"
+metaTitle: "ELLIPSE (EL) în AutoCAD: elipsă"
+description: "Cum funcționează comanda ELLIPSE (EL) din AutoCAD: o axă și cealaltă semiaxă, din Center, Rotation, un Arc de elipsă. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii ELLIPSE în AutoCAD?","answer":"EL, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _ELLIPSE în orice limbă a AutoCAD-ului."},{"question":"Cum desenez o jumătate de elipsă în AutoCAD?","answer":"Alegeți Arc, dați axa și distanța, apoi un unghi de început de 0 și un unghi de sfârșit de 180. Sau apăsați Enter la Included, care se întinde implicit pe 180."},{"question":"Cum desenez o elipsă din centrul ei?","answer":"Alegeți Center, dați centrul, apoi capătul unei axe, apoi distanța de la centru până la capătul celeilalte: cele două semiaxe ale elipsei."},{"question":"Cum desenez un cerc izometric în AutoCAD?","answer":"AutoCAD îl desenează cu Isocircle din ELLIPSE, după ce stilul de fixare este izometric. Niciuna dintre ele nu există încă în MellowCAD."}]
+---
+
+Comanda ELLIPSE (elipsă) desenează o elipsă din cele două capete ale unei axe, apoi distanța de la mijlocul ei până la capătul celeilalte axe: jumătate din lungimea celeilalte axe. Oricare axă poate fi cea mai lungă. Este o elipsă adevărată, ca a AutoCAD-ului, nu o polilinie, așa că fixările Centru, Cadran și Cel mai apropiat punct o prind, iar manipulatorii ei o mută și stabilesc fiecare semiaxă. În timp ce dați al doilea capăt, o linie întreruptă de culoarea chihlimbarului pornește de la primul; la distanță, elipsa urmează cursorul. Elipsa este creată pe stratul curent, cu proprietățile curente în momentul în care este fixată.
+
+- **Comandă:** `ELLIPSE`
+- **Aliasuri:** `EL`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `EL` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="ellipse" caption="O elipsă prin cele două capete ale unei axe, una din Center și o jumătate de Arc de elipsă, de la 0 la 180 de grade." />
+
+## Opțiuni [#options]
+
+### `Arc` (`A`) [#arc]
+
+Desenează un arc de elipsă: aceleași solicitări ca pentru o elipsă, apoi un unghi de început și un unghi de sfârșit, în sens trigonometric de la capătul primei axe pe care ați dat-o.
+
+### `Center` (`C`) [#center]
+
+Pornește din centru: apoi capătul unei axe, apoi distanța până la cealaltă.
+
+### `Rotation` (`R`) [#rotation]
+
+În locul distanței: unghiul cu care elipsa este rotită în jurul primei axe, ca un cerc privit sub acel unghi. 0 desenează un cerc; un unghi aflat la cel mult 0,6 grade de 90 este refuzat cu `*Invalid*`.
+
+### `Parameter` (`P`) [#parameter]
+
+Într-un arc, în locul unghiului de început sau de sfârșit: unghiul pe cercul din care este desenată elipsa, parametrul AutoCAD-ului. `Angle` revine la unghiuri.
+
+### `Included angle` (`I`) [#included-angle]
+
+Într-un arc, în locul unghiului de sfârșit: cât de mult se întinde de la început. Enter acceptă 180, jumătate din elipsă.
+
+## Ce nu face încă [#missing]
+
+Isocircle, oferită de AutoCAD doar cu stilul de fixare izometric, care nu există aici. PELLIPSE 1, o elipsă desenată ca polilinie. Hașurarea sau cotarea unei elipse și fixările Punct de intersecție, Tangentă și Perpendiculară pe ea. Manipulatorii în formă de săgeată de la capetele unui arc de elipsă, desenați aici pătrați, și tastarea unei lungimi sau a unui unghi cât timp un manipulator este activ. Un punct cu Z la distanță este măsurat în plan, unde AutoCAD îl măsoară în spațiu.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#ellipse--el--es-elipse--el--pt-br-elipse--el--fr-ellipse--el--it-ellisse--el--de-ellipse--el--ru-эллипс--э--pl-elipsa--e--cs-elipsa--el--hu-ellipsz--ell)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii ELLIPSE în AutoCAD?
+
+`EL`, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar `_ELLIPSE` în orice limbă a AutoCAD-ului.
+
+### Cum desenez o jumătate de elipsă în AutoCAD?
+
+Alegeți `Arc`, dați axa și distanța, apoi un unghi de început de `0` și un unghi de sfârșit de `180`. Sau apăsați Enter la `Included`, care se întinde implicit pe 180.
+
+### Cum desenez o elipsă din centrul ei?
+
+Alegeți `Center`, dați centrul, apoi capătul unei axe, apoi distanța de la centru până la capătul celeilalte: cele două semiaxe ale elipsei.
+
+### Cum desenez un cerc izometric în AutoCAD?
+
+AutoCAD îl desenează cu Isocircle din ELLIPSE, după ce stilul de fixare este izometric. Niciuna dintre ele nu există încă în MellowCAD.
+
+## Comenzi înrudite [#related]
+
+- [Comanda CIRCLE în AutoCAD: desenarea unui cerc](/docs/commands/circle)
+- [Comanda ARC în AutoCAD: desenarea unui arc](/docs/commands/arc)
+- [Comanda OFFSET în AutoCAD: decalare](/docs/commands/offset)
+- [Comanda BREAK în AutoCAD: întreruperea unei linii](/docs/commands/break)

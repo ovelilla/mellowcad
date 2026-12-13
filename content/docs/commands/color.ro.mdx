@@ -1,0 +1,93 @@
+---
+title: "Comanda COLOR în AutoCAD: culoarea obiectelor"
+metaTitle: "COLOR (COL) în AutoCAD: culoare, ByLayer"
+description: "Cum setează COLOR (COL) din AutoCAD culoarea obiectelor noi: ByLayer, o culoare index după nume sau număr, ori o culoare reală RGB. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii COLOR în AutoCAD?","answer":"COL, apoi Enter sau Spațiu; și COLOUR. Funcționează și numele complet, și _COLOR în orice limbă a AutoCAD-ului."},{"question":"Cum schimb culoarea unui obiect în AutoCAD?","answer":"Selectați-l și alegeți culoarea din lista de culori din panglică („Pornire” › „Proprietăți”) sau de la rândul „Culoare” din paleta „Proprietăți”: se schimbă într-un singur pas. Sau copiați culoarea altui obiect cu MATCHPROP. COLOR setează doar culoarea obiectelor desenate după ea."},{"question":"Ce înseamnă ByLayer în AutoCAD?","answer":"Că obiectul ia culoarea stratului său, deci schimbarea culorii stratului în „Manager proprietăți straturi” schimbă fiecare obiect cu culoarea După strat de pe el. Este valoarea implicită și păstrează culorile unui desen organizate pe straturi: LAYER."},{"question":"Cum folosesc culori RGB în AutoCAD?","answer":"Alegeți Truecolor și tastați cele trei valori separate prin virgule, de exemplu 0,128,255."}]
+---
+
+Comanda COLOR setează culoarea cu care se desenează obiectele noi. AutoCAD deschide caseta de dialog Select Color; MellowCAD nu are încă una, deci COLOR rulează forma pentru linia de comandă pe care o are și AutoCAD, `-COLOR`. Cere culoarea implicită a obiectelor, oferind-o pe cea curentă, `BYLAYER` într-un desen nou: După strat (ByLayer) înseamnă că fiecare obiect ia culoarea stratului său, iar o culoare aleasă în schimb este a obiectului însuși. Tastați numărul unei culori index, de la 1 la 255, sau numele uneia dintre primele șapte, ori alegeți `Truecolor`. Enter păstrează culoarea curentă, iar schimbarea este un pas pe care `U` îl anulează.
+
+Un cuvânt pe care nu îl poate citi afișează `A color number or standard color name is required.`, iar 0, un număr negativ sau unul peste 255 `Invalid color number.`; întreabă din nou. Tastată cu apostrof în interiorul unei comenzi, `'COLOR`, fiecare obiect desenat după ea ia noua culoare: fiecare segment al unei [`LINE`](/docs/commands/line) ia culoarea curentă din momentul în care începe. COLOR setează doar ce urmează; paleta „Proprietăți” sau lista de culori din panglică („Pornire” › „Proprietăți”) schimbă obiectele deja desenate.
+
+- **Comandă:** `COLOR`
+- **Aliasuri:** `COL`, `COLOUR`
+- **Panou:** [Organizare](/docs/commands#organize)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `COL` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="color" caption="O placă desenată ByLayer, gaura ei în roșu, alezajul în culoarea reală 0,128,255, apoi COLOR readusă la ByLayer." />
+
+## Opțiuni [#options]
+
+### `Truecolor` (`T`) [#truecolor]
+
+Cere o culoare ca trei valori de la 0 la 255, roșu, verde și albastru, separate prin virgule, fără spațiu: `0,128,255` este un albastru mediu. Rămâne culoare reală chiar și acolo unde o culoare index are același RGB: după `255,0,0`, COLOR oferă `255,0,0`, nu red.
+
+### `BYLayer` (`BYL`) [#bylayer]
+
+Obiectele noi iau culoarea stratului lor, cum o fac de la început.
+
+### `Red` (`R`) [#red]
+
+Culoarea index 1, tastată și ca `1`.
+
+### `Yellow` (`Y`) [#yellow]
+
+Culoarea index 2, tastată și ca `2`.
+
+### `Green` (`G`) [#green]
+
+Culoarea index 3, tastată și ca `3`.
+
+### `Cyan` (`C`) [#cyan]
+
+Culoarea index 4, tastată și ca `4`.
+
+### `Blue` (`B`) [#blue]
+
+Culoarea index 5, tastată și ca `5`.
+
+### `Magenta` (`M`) [#magenta]
+
+Culoarea index 6, tastată și ca `6`.
+
+### `White` (`W`) [#white]
+
+Culoarea index 7, tastată și ca `7`: albă pe un fundal închis și neagră pe unul deschis.
+
+## Ce nu face încă [#missing]
+
+Caseta de dialog Select Color, Color Books și forma HSL. ByBlock. Transparența (CETRANSPARENCY) și valorile implicite pe tip de obiect HPCOLOR, HPLAYER, DIMLAYER și TEXTLAYER.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#colour--color--col--colour---color--es-color--col---color--pt-br-cor--c--colour--cordiag---cor--fr-couleur--cl--coul--ddcolor---couleur--it-colore--co--ddcolor---colore--de-farbe--far--fe--ddcolor---farbe--ru-цвет--цв--диалцвет---цвет--pl-kolor--kol--odkolor---kolor--cs-barva--bar--ddcolor--diabarva---barva--hu-szín--s--szin--dpszín---szín)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii COLOR în AutoCAD?
+
+`COL`, apoi Enter sau Spațiu; și `COLOUR`. Funcționează și numele complet, și `_COLOR` în orice limbă a AutoCAD-ului.
+
+### Cum schimb culoarea unui obiect în AutoCAD?
+
+Selectați-l și alegeți culoarea din lista de culori din panglică („Pornire” › „Proprietăți”) sau de la rândul „Culoare” din paleta „Proprietăți”: se schimbă într-un singur pas. Sau copiați culoarea altui obiect cu [`MATCHPROP`](/docs/commands/matchprop). COLOR setează doar culoarea obiectelor desenate după ea.
+
+### Ce înseamnă ByLayer în AutoCAD?
+
+Că obiectul ia culoarea stratului său, deci schimbarea culorii stratului în „Manager proprietăți straturi” schimbă fiecare obiect cu culoarea După strat de pe el. Este valoarea implicită și păstrează culorile unui desen organizate pe straturi: [`LAYER`](/docs/commands/layer).
+
+### Cum folosesc culori RGB în AutoCAD?
+
+Alegeți `Truecolor` și tastați cele trei valori separate prin virgule, de exemplu `0,128,255`.
+
+## Comenzi înrudite [#related]
+
+- [Comanda LAYER în AutoCAD: gestionarea straturilor (layere)](/docs/commands/layer)
+- [Comanda PROPERTIES în AutoCAD: paleta „Proprietăți”](/docs/commands/properties)
+- [Comanda MATCHPROP în AutoCAD: copierea proprietăților](/docs/commands/matchprop)
+- [Comanda LINETYPE în AutoCAD: tipuri de linie](/docs/commands/linetype)
+- [Comanda LWEIGHT în AutoCAD: grosimea de linie](/docs/commands/lweight)

@@ -1,0 +1,72 @@
+---
+title: "Comanda LINE în AutoCAD: desenarea liniilor"
+metaTitle: "LINE (L) în AutoCAD: desenarea liniilor"
+description: "Cum funcționează LINE (L) din AutoCAD: puncte indicate sau tastate, Undo și Close, Enter pentru a continua din ultima linie. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii LINE în AutoCAD?","answer":"L, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar _LINE în orice limbă a AutoCAD-ului."},{"question":"Cum desenez o linie la un unghi și o lungime date în AutoCAD?","answer":"Dați primul punct, apoi tastați următorul ca lungime și unghi: @100<30 desenează 100 la 30°. Sau activați urmărirea polară, urmați-i ghidajul la acel unghi și tastați doar lungimea."},{"question":"Cum continui de la ultima linie desenată?","answer":"Rulați LINE și apăsați Enter la primul punct: pornește de la capătul ultimei linii, polilinii sau al ultimului arc. De la un arc, linia continuă tangent la el, iar LINE cere doar lungimea. Când nu are de unde continua, spune „No line or arc to continue.”."},{"question":"De ce linia mea este formată din bucăți separate?","answer":"Fiecare segment desenat de LINE este o linie separată, ca în AutoCAD. Pentru un singur obiect, desenați cu PLINE sau uniți liniile după aceea cu JOIN."}]
+---
+
+Comanda LINE (linie) desenează segmente drepte, fiecare un obiect separat: dați primul punct, apoi fiecare punct următor, până la Enter. Un punct se indică, se ia cu o fixare pe obiect sau se tastează. Ca în AutoCAD cu introducerea dinamică activată, un punct tastat după primul se măsoară față de ultimul, așa că `80,0` desenează 80 pe X, iar istoricul îl scrie `@80,0`; un număr singur este o distanță în direcția cursorului, iar `<30` fixează următorul punct la 30°. Enter sau un clic dreapta la primul punct continuă de la capătul ultimei linii, polilinii sau al ultimului arc, tangent la arc și cerând doar lungimea. Oricâte segmente ar desena, un singur U anulează toată comanda.
+
+- **Comandă:** `LINE`
+- **Aliasuri:** `L`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `L` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="line" caption="Un triunghi: primul punct tastat, următoarele două față de ultimul punct, apoi Close." />
+
+## Opțiuni [#options]
+
+### `Undo` (`U`) [#undo]
+
+Anulează ultimul segment și cere din nou de la punctul dinainte. Când nu mai rămâne niciun segment, spune `All segments already undone.` și cere din nou primul punct.
+
+### `Close` (`C`) [#close]
+
+Oferită de la al doilea segment încolo: desenează ultimul segment înapoi până la primul punct și încheie comanda, închizând forma.
+
+## Ce nu face încă [#missing]
+
+Fixările Tangentă și Perpendiculară tastate la primul punct (`TAN`, `PER`) așteaptă punctul următor (o fixare amânată), ca în AutoCAD, dar doar pe linii, cercuri și arce, nu pe un segment de polilinie, o elipsă sau o spline, iar două fixări Perpendiculară amânate nu sunt rezolvate.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#line--l--es-linea--l--pt-br-linha--l--fr-ligne--l--it-linea--l--de-linie--l--ru-отрезок--от--pl-linia--l--cs-úsečka--u--hu-vonal--vo)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii LINE în AutoCAD?
+
+`L`, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar `_LINE` în orice limbă a AutoCAD-ului.
+
+### Cum desenez o linie la un unghi și o lungime date în AutoCAD?
+
+Dați primul punct, apoi tastați următorul ca lungime și unghi: `@100<30` desenează 100 la 30°. Sau activați urmărirea polară, urmați-i ghidajul la acel unghi și tastați doar lungimea.
+
+### Cum continui de la ultima linie desenată?
+
+Rulați LINE și apăsați Enter la primul punct: pornește de la capătul ultimei linii, polilinii sau al ultimului arc. De la un arc, linia continuă tangent la el, iar LINE cere doar lungimea. Când nu are de unde continua, spune `No line or arc to continue.`.
+
+### De ce linia mea este formată din bucăți separate?
+
+Fiecare segment desenat de LINE este o linie separată, ca în AutoCAD. Pentru un singur obiect, desenați cu [`PLINE`](/docs/commands/pline) sau uniți liniile după aceea cu [`JOIN`](/docs/commands/join).
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: garnitură](/docs/exercises/gasket)
+- [Exercițiu AutoCAD 2D: suport în L](/docs/exercises/l-bracket)
+- [Exercițiu AutoCAD 2D: scară în plan](/docs/exercises/stairs)
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange)
+- [Exercițiu AutoCAD 2D: arbore în trepte](/docs/exercises/shaft)
+- [Exercițiu AutoCAD de izometrie: piesă în trepte](/docs/exercises/isometric-block)
+- [Exercițiu AutoCAD 2D: bielă cu linii tangente](/docs/exercises/link)
+
+## Comenzi înrudite [#related]
+
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)
+- [Comanda OFFSET în AutoCAD: decalare](/docs/commands/offset)
+- [Comanda TRIM în AutoCAD: retezare](/docs/commands/trim)
+- [Comanda JOIN în AutoCAD: unirea obiectelor](/docs/commands/join)

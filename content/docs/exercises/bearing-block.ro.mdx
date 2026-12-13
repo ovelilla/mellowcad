@@ -1,0 +1,66 @@
+---
+title: "Exercițiu AutoCAD 3D: corp de lagăr"
+metaTitle: "Exercițiu AutoCAD 3D avansat: corp de lagăr"
+description: "Modelați în AutoCAD 3D un corp de lagăr: extrudare, reuniune, apoi diferența cu un alezaj și două găuri de șuruburi ca cilindri, pas cu pas. Solide 3D gratuit."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Modelați acest corp de lagăr, în milimetri: o bază de 100 × 60 cu colțurile racordate cu raza 10, groasă de 12; un bosaj de Ø40, înalt de 40, la mijloc; un alezaj de Ø20 prin bosaj și două găuri de șuruburi de Ø10 prin bază, la distanța 76 una de alta. Baza și bosajul se extrudează din contururile lor și se reunesc într-un singur solid; alezajul și găurile sunt cilindri scăzuți din acesta.
+
+- **Exercițiu:** Avansat · Mecanică · Solid 3D
+- **Comenzi:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=bearing-block), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/bearing-block" caption="Corpul de lagăr în plan, 100 × 60, cu bosajul, alezajul și găurile cotate." />
+
+<Session name="exercises/bearing-block/model" caption="Corpul de lagăr ca solid, văzut din sud-est în stilul vizual Conceptual." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați vederea în plan [#plan]
+
+Pe stratul „Contur”, comanda [`RECTANG`](/docs/commands/rectang) cu `Fillet` `10`, de la `0,0` la `100,60`, și un cerc în centrul lui, `50,30`, cu `Diameter` `40`.
+
+<Session name="exercises/bearing-block/plan" caption="1. Desenați vederea în plan" />
+
+### 2. Extrudați baza și bosajul [#extrude]
+
+Cu [`EXTRUDE`](/docs/commands/extrude) (extrudare), conturul la înălțimea `12`, apoi cercul la înălțimea `40`: două solide.
+
+<Session name="exercises/bearing-block/extrude" caption="2. Extrudați baza și bosajul" />
+
+### 3. Reuniți-le [#union]
+
+Comanda [`UNION`](/docs/commands/union) (reuniune): selectați-le pe amândouă și apăsați Enter. Devin un singur solid.
+
+<Session name="exercises/bearing-block/union" caption="3. Reuniți-le" />
+
+### 4. Desenați cilindrii [#holes]
+
+Alezajul și o gaură de șurub drept cilindri, cu [`CYLINDER`](/docs/commands/cylinder): alezajul în `50,30`, `Diameter` `20` și înălțimea `40`; o gaură de șurub în `12,30`, diametrul `10` și înălțimea `12`. Apoi copiați gaura cu [`COPY`](/docs/commands/copy) de la `12,30` la `76,0` față de acesta.
+
+<Session name="exercises/bearing-block/holes" caption="4. Desenați cilindrii" />
+
+### 5. Scădeți cilindrii [#subtract]
+
+Comanda [`SUBTRACT`](/docs/commands/subtract) (diferență): selectați piesa și apăsați Enter, apoi cei trei cilindri și Enter. Alezajul și găurile trec prin piesă.
+
+<Session name="exercises/bearing-block/subtract" caption="5. Scădeți cilindrii" />
+
+### 6. Orientați vederea [#view]
+
+Comenzile `-VIEW` și `SEIso`, [`VSCURRENT`](/docs/commands/vscurrent) și `Conceptual`, apoi [`ZOOM`](/docs/commands/zoom) `Extents` și `0.8x`, pentru a o încadra.
+
+<Session name="exercises/bearing-block/view" caption="6. Orientați vederea" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 2D: garnitură](/docs/exercises/gasket): Începător · Mecanică · 2D
+- [Exercițiu AutoCAD 2D: suport în L](/docs/exercises/l-bracket): Începător · Mecanică · 2D
+- [Exercițiu AutoCAD 2D: scară în plan](/docs/exercises/stairs): Începător · Arhitectură · 2D
+- [Exerciții AutoCAD](/docs/exercises)

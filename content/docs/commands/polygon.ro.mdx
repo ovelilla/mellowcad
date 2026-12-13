@@ -1,0 +1,66 @@
+---
+title: "Comanda POLYGON în AutoCAD: desenarea unui poligon regulat"
+metaTitle: "POLYGON (POL) în AutoCAD: poligon regulat"
+description: "Cum desenează comanda POLYGON (POL) din AutoCAD un poligon regulat: laturile, centrul, Inscribed sau Circumscribed ori Edge. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii POLYGON în AutoCAD?","answer":"POL, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și _POLYGON în orice limbă a AutoCAD-ului."},{"question":"Cum desenez un hexagon în AutoCAD?","answer":"Rulați POLYGON, tastați 6 pentru laturi, dați centrul, alegeți Inscribed sau Circumscribed și tastați raza. Măsurat între laturile opuse, un hexagon circumscris are de două ori raza pe care o tastați."},{"question":"Care este diferența dintre înscris și circumscris?","answer":"Cu Inscribed, colțurile poligonului ating cercul, deci poligonul încape în cerc. Cu Circumscribed, laturile lui ating cercul, deci cercul încape în poligon. La aceeași rază, poligonul circumscris este cel mai mare."},{"question":"Cum desenez un poligon cu o lungime dată a laturii?","answer":"Alegeți Edge și dați cele două capete ale unei laturi: 0,0, apoi lungimea tastată relativ la el, ca 40,0. Celelalte laturi urmează, în sens trigonometric."}]
+---
+
+Comanda POLYGON (poligon) desenează un poligon regulat, cu toate laturile și unghiurile egale, ca o singură polilinie închisă. Cere numărul de laturi, de la 3 la 1.024, apoi centrul și dacă poligonul este înscris într-un cerc sau circumscris lui, apoi raza acelui cerc. Sau îl construiește pe una dintre laturi cu `Edge`. Numărul de laturi și alegerea dintre `Inscribed` și `Circumscribed` devin valorile implicite ale următoarei comenzi POLYGON, în același desen. O rază tastată ca număr desenează latura de jos orizontală; una dată ca punct, indicat sau tastat, stabilește atât mărimea, cât și rotirea poligonului. Cât timp dați raza, poligonul urmărește cursorul, cu o linie întreruptă de culoarea chihlimbarului din centru.
+
+- **Comandă:** `POLYGON`
+- **Aliasuri:** `POL`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `POL` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="polygon" caption="Două cercuri cu raza 30, un hexagon înscris în unul și circumscris celuilalt și un pentagon desenat cu Edge." />
+
+## Opțiuni [#options]
+
+### `Edge` (`E`) [#edge]
+
+În locul centrului: dați cele două capete ale unei laturi, iar poligonul se construiește de la ea în sens trigonometric.
+
+### `Inscribed in circle` (`I`) [#inscribed]
+
+Vârfurile se află pe cerc: raza merge de la centru la un vârf. Valoarea implicită.
+
+### `Circumscribed about circle` (`C`) [#circumscribed]
+
+Laturile ating cercul la mijlocul lor: raza merge de la centru la mijlocul unei laturi.
+
+## Ce nu face încă [#missing]
+
+Fixarea la grilă rotită: o rază tastată ca număr desenează întotdeauna latura de jos paralelă cu UCS-ul, pe când AutoCAD o rotește cu unghiul fixării, SNAPANG.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#polygon--pol--es-poligono--pg--pt-br-poligono--pol--fr-polygone--pg--it-poligono--pg--de-polygon--pg--ru-мн-угол--мн--pl-wielobok--wbo--cs-polygon--pol--hu-poligon--pol)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii POLYGON în AutoCAD?
+
+`POL`, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și `_POLYGON` în orice limbă a AutoCAD-ului.
+
+### Cum desenez un hexagon în AutoCAD?
+
+Rulați POLYGON, tastați `6` pentru laturi, dați centrul, alegeți `Inscribed` sau `Circumscribed` și tastați raza. Măsurat între laturile opuse, un hexagon circumscris are de două ori raza pe care o tastați.
+
+### Care este diferența dintre înscris și circumscris?
+
+Cu `Inscribed`, colțurile poligonului ating cercul, deci poligonul încape în cerc. Cu `Circumscribed`, laturile lui ating cercul, deci cercul încape în poligon. La aceeași rază, poligonul circumscris este cel mai mare.
+
+### Cum desenez un poligon cu o lungime dată a laturii?
+
+Alegeți `Edge` și dați cele două capete ale unei laturi: `0,0`, apoi lungimea tastată relativ la el, ca `40,0`. Celelalte laturi urmează, în sens trigonometric.
+
+## Comenzi înrudite [#related]
+
+- [Comanda RECTANG în AutoCAD: desenarea unui dreptunghi](/docs/commands/rectang)
+- [Comanda CIRCLE în AutoCAD: desenarea unui cerc](/docs/commands/circle)
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)
+- [Comanda EXPLODE în AutoCAD: explodarea obiectelor](/docs/commands/explode)

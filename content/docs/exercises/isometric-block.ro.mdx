@@ -1,0 +1,52 @@
+---
+title: "Exercițiu AutoCAD de izometrie: piesă în trepte"
+metaTitle: "Exercițiu AutoCAD izometric: piesă în trepte"
+description: "Desenați în AutoCAD o piesă în trepte în izometrie, cu LINE și coordonate polare pe axele de 30°, 90° și 150°, apoi cotați-o. Gratuit, pas cu pas, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați această piesă în trepte în izometrie, în milimetri: lungă de 60, adâncă de 40 și înaltă de 40, cu o treaptă adâncă de 20 și înaltă de 20 pe partea din față. Fiecare muchie urmează una dintre axele izometrice: 30° și 210° pentru lungime, 150° și 330° pentru adâncime, 90° și 270° pentru înălțime. MellowCAD nu are încă desenarea izometrică a AutoCAD-ului, cu fixarea izometrică și cercurile izometrice, așa că muchiile sunt linii tastate în coordonate polare, o lungime și un unghi.
+
+- **Exercițiu:** Intermediar · Mecanică · Izometric
+- **Comenzi:** [`LINE`](/docs/commands/line), [`DIMALIGNED`](/docs/commands/dimaligned)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=isometric-block), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/isometric-block" caption="Piesă în trepte în izometrie, lungă de 60, adâncă de 40 și înaltă de 40, cu dimensiunile cotate de-a lungul muchiilor." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați fața treptei [#front]
+
+Pe stratul „Contur”, comanda [`LINE`](/docs/commands/line) de la `0,0`, colțul din față jos: `60<30`, `20<90`, `60<210`, apoi `Close`.
+
+<Session name="exercises/isometric-block/front" caption="1. Desenați fața treptei" />
+
+### 2. Desenați fața laterală [#side]
+
+Din nou de la `0,0`, fața din stânga: `40<150`, `40<90`, `20<330`, `20<270` și `20<330`. Enter încheie linia pe muchia din față a treptei.
+
+<Session name="exercises/isometric-block/side" caption="2. Desenați fața laterală" />
+
+### 3. Desenați partea de sus [#top]
+
+Restul pornește din colțuri deja desenate: tastați `_END`, fixarea pe obiect Capăt pentru un singur punct, și selectați colțul. Din colțul din dreapta sus al feței: `20<150`, `20<90`, `20<150` și `60<210`. Apoi două linii de `60<210`, de la baza contratreptei și din vârful ei.
+
+<Session name="exercises/isometric-block/top" caption="3. Desenați partea de sus" />
+
+### 4. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, comanda [`DIMALIGNED`](/docs/commands/dimaligned) de-a lungul muchiilor, fiecare cotă plasată lângă muchia ei: 60 și 40 jos, 40 în sus pe stânga, 20 în sus pe dreapta.
+
+<Session name="exercises/isometric-block/dimensions" caption="4. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 3D: roată de curea](/docs/exercises/pulley): Intermediar · Mecanică · Solid 3D
+- [Exercițiu AutoCAD 2D: bielă cu linii tangente](/docs/exercises/link): Avansat · Mecanică · 2D
+- [Exercițiu AutoCAD 3D: corp de lagăr](/docs/exercises/bearing-block): Avansat · Mecanică · Solid 3D
+- [Exerciții AutoCAD](/docs/exercises)

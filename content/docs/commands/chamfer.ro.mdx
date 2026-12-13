@@ -1,0 +1,78 @@
+---
+title: "Comanda CHAMFER în AutoCAD: teșirea colțurilor"
+metaTitle: "CHAMFER (CHA) în AutoCAD: teșire"
+description: "Cum funcționează CHAMFER (CHA) din AutoCAD, pas cu pas: două distanțe, două linii sau colțurile unei polilinii, Multiple, Shift. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii CHAMFER în AutoCAD?","answer":"CHA, apoi Enter sau Spațiu. Funcționează și numele complet, și _CHAMFER în orice limbă a AutoCAD-ului."},{"question":"Cum fac o teșire la 45 de grade în AutoCAD?","answer":"Alegeți Distance, tastați distanța și apăsați Enter la a doua: pe un colț drept, două distanțe egale fac o teșitură la 45 de grade."},{"question":"Care este diferența dintre CHAMFER și FILLET?","answer":"CHAMFER unește două linii cu o teșitură dreaptă; FILLET cu un arc tangent la amândouă. Amândouă retează sau extind liniile până la el și amândouă fac un colț ascuțit la 0 sau cu Shift ținut apăsat la a doua linie."},{"question":"De ce nu funcționează CHAMFER?","answer":"Spune de ce: „Chamfer distance is too large” când o distanță trece de capătul liniei ei, „Lines are parallel” pentru linii paralele și „Chamfer requires 2 lines (not arc segments).” pentru un arc sau un cerc. Cu ambele distanțe 0 face un colț, nu o teșitură."},{"question":"Cum teșesc toate colțurile unui dreptunghi?","answer":"Un dreptunghi este o polilinie: alegeți Polyline și selectați-l, iar fiecare colț este teșit cu distanțele curente."}]
+---
+
+Comanda CHAMFER taie colțul dintre două linii cu o teșitură dreaptă. Selectați prima linie, apoi pe a doua: fiecare este retezată sau extinsă până la teșitură, prima cu prima distanță și a doua cu a doua, iar teșitura le unește. Funcționează pe două linii, pe două segmente drepte ale unei polilinii sau pe o linie și o polilinie, pe care le unește într-o singură polilinie. Ca în AutoCAD, primul ei rând spune distanțele curente, care se păstrează în desen; amândouă 0, valoarea implicită, fac un colț ascuțit, cu liniile întâlnindu-se. Cât timp selectați a doua linie, colțul pe care l-ar face se arată peste linii.
+
+- **Comandă:** `CHAMFER`
+- **Aliasuri:** `CHA`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `CHA` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="chamfer" caption="Patru linii, apoi Distance 10 pentru ambele distanțe și Multiple: două colțuri teșite, două lăsate ascuțite." />
+
+## Opțiuni [#options]
+
+### `Undo` (`U`) [#undo]
+
+Anulează ultima teșire din această rulare, și o schimbare a distanțelor odată cu ea.
+
+### `Polyline` (`P`) [#polyline]
+
+Cere o polilinie 2D și teșește fiecare colț al ei, apoi spune câte linii au fost teșite și de ce unele nu au fost.
+
+### `Distance` (`D`) [#distance]
+
+Cere prima și a doua distanță de teșire. A doua o oferă pe prima, deci Enter acolo face teșitura egală, la 45 de grade pe un colț drept.
+
+### `Multiple` (`M`) [#multiple]
+
+Continuă să ceară o primă linie după fiecare teșire, până la Enter sau Esc.
+
+## Ce nu face încă [#missing]
+
+Angle, care stabilește teșitura printr-o distanță și un unghi, Method și Trim: CHAMFER lucrează întotdeauna cu două distanțe și retează întotdeauna liniile. În AutoCAD teșitura ia scara tipului de linie a celei de-a doua linii, aici nu.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#chamfer--cha--es-chaflan--ch--pt-br-chanfro--cha--fr-chanfrein--cf--it-cima--cm--de-fase--fa--ru-фаска--фас--pl-fazuj--fa--cs-zkos--zk--hu-letör--lt)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii CHAMFER în AutoCAD?
+
+`CHA`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_CHAMFER` în orice limbă a AutoCAD-ului.
+
+### Cum fac o teșire la 45 de grade în AutoCAD?
+
+Alegeți `Distance`, tastați distanța și apăsați Enter la a doua: pe un colț drept, două distanțe egale fac o teșitură la 45 de grade.
+
+### Care este diferența dintre CHAMFER și FILLET?
+
+CHAMFER unește două linii cu o teșitură dreaptă; [`FILLET`](/docs/commands/fillet) cu un arc tangent la amândouă. Amândouă retează sau extind liniile până la el și amândouă fac un colț ascuțit la 0 sau cu Shift ținut apăsat la a doua linie.
+
+### De ce nu funcționează CHAMFER?
+
+Spune de ce: `Chamfer distance is too large` când o distanță trece de capătul liniei ei, `Lines are parallel` pentru linii paralele și `Chamfer requires 2 lines (not arc segments).` pentru un arc sau un cerc. Cu ambele distanțe 0 face un colț, nu o teșitură.
+
+### Cum teșesc toate colțurile unui dreptunghi?
+
+Un dreptunghi este o polilinie: alegeți `Polyline` și selectați-l, iar fiecare colț este teșit cu distanțele curente.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: arbore în trepte](/docs/exercises/shaft)
+
+## Comenzi înrudite [#related]
+
+- [Comanda FILLET în AutoCAD: racordarea colțurilor](/docs/commands/fillet)
+- [Comanda TRIM în AutoCAD: retezare](/docs/commands/trim)
+- [Comanda EXTEND în AutoCAD: extinderea liniilor](/docs/commands/extend)
+- [Comanda CHAMFEREDGE în AutoCAD: teșirea muchiilor unui solid](/docs/commands/chamferedge)

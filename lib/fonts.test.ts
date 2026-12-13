@@ -38,13 +38,12 @@ describe("scriptFontVariables", () => {
     greek: interGreek,
   }
 
-  it("puts the letters' faces before Inter and Geist Mono on a Polish, Czech or Hungarian page", () => {
-    expect(scriptFontVariables("cs", fonts)).toEqual(
-      scriptFontVariables("pl", fonts)
-    )
-    expect(scriptFontVariables("hu", fonts)).toEqual(
-      scriptFontVariables("pl", fonts)
-    )
+  it("puts the letters' faces before Inter and Geist Mono on a Polish, Czech, Hungarian, Turkish or Romanian page", () => {
+    for (const locale of ["cs", "hu", "tr", "ro"] as const) {
+      expect(scriptFontVariables(locale, fonts)).toEqual(
+        scriptFontVariables("pl", fonts)
+      )
+    }
     expect(scriptFontVariables("pl", fonts)).toEqual({
       "--font-sans":
         "'Inter Latin', 'Inter Letters', 'Inter', 'Inter Fallback'",

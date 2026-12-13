@@ -1,0 +1,83 @@
+---
+title: "Comanda VIEW în AutoCAD: vederi predefinite"
+metaTitle: "VIEW în AutoCAD: vedere izometrică și de sus"
+description: "Cum trece comanda VIEW (V, -VIEW) din AutoCAD la cele șase vederi ortogonale și cele patru izometrice și UCS-ul lor. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum obțin o vedere izometrică în AutoCAD?","answer":"Tastați -VIEW, apoi SWIso pentru izometrica sud-vest; SEIso, NEIso și NWIso dau celelalte trei colțuri. Sau alegeți Izometric SV în controlul vederii din stânga sus ori faceți clic pe un colț de sus al ViewCube. VSCURRENT cu Hidden ascunde muchiile din spate."},{"question":"Care este comanda pentru vederea de sus?","answer":"-VIEW, apoi Top, care readuce și UCS-ul la axele universale. PLAN privește în schimb de sus spre UCS-ul curent și îl lasă cum este."},{"question":"De ce s-a schimbat UCS-ul după o vedere din față?","answer":"O vedere ortogonală rotește UCS-ul cu fața spre dumneavoastră, ca ce desenați să stea pe ecran. UCS și Enter revin la World; U anulează vederea și UCS-ul ei împreună."},{"question":"Este o vedere izometrică același lucru cu un desen izometric?","answer":"Nu. O vedere izometrică privește un model 3D dintr-un colț. Un desen izometric este 2D, desenat pe planele izometrice cu stilul izometric al comenzii SNAP, pe care MellowCAD nu îl are încă."},{"question":"Unde este View Manager?","answer":"VIEW rulează -VIEW în linia de comandă: nu există View Manager, iar vederile denumite (Save, Restore) nu sunt încă aici."}]
+---
+
+Comanda VIEW rotește vederea spre una dintre cele zece vederi predefinite ale AutoCAD-ului: șase ortogonale, care privesc drept spre o latură a modelului, și patru izometrice, care privesc de sus dintr-un colț. Nimic din desen nu se mișcă. VIEW rulează `-VIEW`, forma pentru linia de comandă: prima ei solicitare listează `Orthographic`, care cere apoi latura, și acceptă direct și numele unei vederi, cum îi răspund meniurile din AutoCAD: `-VIEW`, apoi `SWIso`. Fiecare vedere încadrează întregul desen și spune `Regenerating model.`.
+
+Controlul vederii din stânga sus a desenului listează aceleași zece vederi și rulează `-VIEW`, iar fețele și colțurile ViewCube duc și ele la ele, lăsând UCS-ul cum este. Fiecare VIEW este un singur pas de anulare, așa că `U` anulează vederea, împreună cu UCS-ul pe care l-a setat. Tastată cu apostrof în interiorul altei comenzi, refuză cu `** Requires a regen, cannot be transparent.`. Partea 3D a MellowCAD înseamnă doar solide și este încă parțială.
+
+- **Comandă:** `VIEW`
+- **Aliasuri:** `V`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `V` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="view" caption="Un bloc în trepte desenat în plan: -VIEW și Izometric SV, iar el se vede dinspre sud-vest și de sus, în stilul vizual Ascuns." />
+
+## Opțiuni [#options]
+
+### `Orthographic` (`O`) [#orthographic]
+
+Cere latura spre care să privească, implicit `Top`, așa că Enter acolo dă vederea în plan: `Top`, `Bottom`, `Front`, `BAck`, `Left` sau `RIght`. Fiecare este dreaptă: Top arată X spre dreapta și Y în sus, Front X spre dreapta și Z în sus, iar Bottom, văzută de jos, X spre stânga. Tastată la prima solicitare, fiecare latură funcționează fără opțiune.
+
+Fiecare rotește și UCS-ul cu fața spre dumneavoastră, pornind de la axele universale oricare ar fi fost UCS-ul, cu originea în `0,0,0`, cum face opțiunea ortografică a comenzii [`UCS`](/docs/commands/ucs): după Front, planul ei XY este fața din față, așa că ce desenați stă plat pe ecran, iar UCS-ul se numește `*FRONT*`. După Top are axele universale și se numește `*TOP*`.
+
+### `SWIso` (`SWI`) [#swiso]
+
+Izometrică sud-vest: privește de sus din colțul din față-stânga, văzând fața din față, latura stângă și partea de sus. UCS-ul rămâne cum este. Este vederea din sesiune.
+
+### `SEIso` (`SEI`) [#seiso]
+
+Izometrică sud-est: privește de sus din colțul din față-dreapta, văzând fața din față, latura dreaptă și partea de sus. UCS-ul rămâne cum este.
+
+### `NEIso` (`NEI`) [#neiso]
+
+Izometrică nord-est: privește de sus din colțul din spate-dreapta, văzând spatele, latura dreaptă și partea de sus. UCS-ul rămâne cum este.
+
+### `NWIso` (`NWI`) [#nwiso]
+
+Izometrică nord-vest: privește de sus din colțul din spate-stânga, văzând spatele, latura stângă și partea de sus. UCS-ul rămâne cum este.
+
+## Ce nu face încă [#missing]
+
+Vederile denumite: `Orthographic` este singura opțiune listată la prima solicitare, acolo unde AutoCAD listează și `?`, Delete, Restore, Save, sEttings și Window, iar un nume tastat acolo este refuzat. View Manager, pe care VIEW îl deschide în AutoCAD. Fără nimic desenat, o vedere păstrează zoomul, acolo unde AutoCAD încadrează limitele desenului. UCSORTHO și UCSBASE ca variabile: o vedere ortogonală aliniază mereu UCS-ul, pornind de la axele universale. UCS-ul aliniat în lista `Previous` a comenzii [`UCS`](/docs/commands/ucs).
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
+
+## Întrebări [#questions]
+
+### Cum obțin o vedere izometrică în AutoCAD?
+
+Tastați `-VIEW`, apoi `SWIso` pentru izometrica sud-vest; `SEIso`, `NEIso` și `NWIso` dau celelalte trei colțuri. Sau alegeți Izometric SV în controlul vederii din stânga sus ori faceți clic pe un colț de sus al ViewCube. [`VSCURRENT`](/docs/commands/vscurrent) cu `Hidden` ascunde muchiile din spate.
+
+### Care este comanda pentru vederea de sus?
+
+`-VIEW`, apoi `Top`, care readuce și UCS-ul la axele universale. [`PLAN`](/docs/commands/plan) privește în schimb de sus spre UCS-ul curent și îl lasă cum este.
+
+### De ce s-a schimbat UCS-ul după o vedere din față?
+
+O vedere ortogonală rotește UCS-ul cu fața spre dumneavoastră, ca ce desenați să stea pe ecran. [`UCS`](/docs/commands/ucs) și Enter revin la World; `U` anulează vederea și UCS-ul ei împreună.
+
+### Este o vedere izometrică același lucru cu un desen izometric?
+
+Nu. O vedere izometrică privește un model 3D dintr-un colț. Un desen izometric este 2D, desenat pe planele izometrice cu stilul izometric al comenzii SNAP, pe care MellowCAD nu îl are încă.
+
+### Unde este View Manager?
+
+VIEW rulează `-VIEW` în linia de comandă: nu există View Manager, iar vederile denumite (Save, Restore) nu sunt încă aici.
+
+## Comenzi înrudite [#related]
+
+- [Comanda PLAN în AutoCAD: vedere în plan a UCS-ului](/docs/commands/plan)
+- [Comanda 3DORBIT în AutoCAD: orbită 3D a vederii](/docs/commands/3dorbit)
+- [Comanda UCS în AutoCAD: sistem de coordonate utilizator](/docs/commands/ucs)
+- [Comanda VSCURRENT în AutoCAD: stiluri vizuale](/docs/commands/vscurrent)
+- [Comanda ZOOM în AutoCAD: mărirea și micșorarea vederii](/docs/commands/zoom)

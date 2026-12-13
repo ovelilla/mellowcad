@@ -1,0 +1,48 @@
+---
+title: "Exercițiu AutoCAD 3D: roată de curea"
+metaTitle: "Exercițiu AutoCAD 3D: roată de curea (REVOLVE)"
+description: "Modelați în AutoCAD 3D o roată de curea: semisecțiunea, o polilinie închisă, devine solid prin revoluție în jurul axei Y, pas cu pas. Exersați 3D gratuit."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Modelați această roată de curea prin revoluția semisecțiunii ei în jurul axei, în milimetri: un alezaj de Ø20, un butuc lung de 30 și de Ø40, un disc gros de 10 și o obadă lată de 24, de la Ø90 la Ø110, centrată pe butuc. Secțiunea se desenează prin distanțele față de axă, care urcă pe axa Y, așa că fiecare diametru se desenează pe jumătate.
+
+- **Exercițiu:** Intermediar · Mecanică · Solid 3D
+- **Comenzi:** [`PLINE`](/docs/commands/pline), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`REVOLVE`](/docs/commands/revolve), [`ZOOM`](/docs/commands/zoom)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=pulley), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/pulley" caption="Semisecțiunea roții de curea lângă axa ei, cu distanțele față de axă cotate." />
+
+<Session name="exercises/pulley/model" caption="Roata de curea drept solid, văzută din sud-est în stilul vizual Conceptual." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați semisecțiunea [#profile]
+
+Pe stratul „Contur”, o singură polilinie închisă cu [`PLINE`](/docs/commands/pline) de la `10,0`, fiecare punct următor ca pas față de cel anterior: `10,0`, `0,10`, `25,0`, `0,-7`, `10,0`, `0,24`, `-10,0`, `0,-7`, `-25,0`, `0,10` și `-10,0`, apoi `Close`.
+
+<Session name="exercises/pulley/profile" caption="1. Desenați semisecțiunea" />
+
+### 2. Orientați vederea [#view]
+
+Comenzile `-VIEW` și `SEIso` o arată din sud-est și de sus; [`VSCURRENT`](/docs/commands/vscurrent) și `Conceptual` umbresc fețele, ceea ce pune cel mai bine în valoare o piesă strunjită.
+
+<Session name="exercises/pulley/view" caption="2. Orientați vederea" />
+
+### 3. Generați solidul prin revoluție [#revolve]
+
+Comanda [`REVOLVE`](/docs/commands/revolve) (revoluție): selectați secțiunea și apăsați Enter, apoi `Y`: axa Y este axa roții. Enter acceptă unghiul implicit, o tură completă. [`ZOOM`](/docs/commands/zoom) `Extents` o încadrează, iar un factor de scară de `0.8x` lasă spațiu în jurul ei.
+
+<Session name="exercises/pulley/revolve" caption="3. Generați solidul prin revoluție" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 2D: bielă cu linii tangente](/docs/exercises/link): Avansat · Mecanică · 2D
+- [Exercițiu AutoCAD 3D: corp de lagăr](/docs/exercises/bearing-block): Avansat · Mecanică · Solid 3D
+- [Exercițiu AutoCAD 2D: garnitură](/docs/exercises/gasket): Începător · Mecanică · 2D
+- [Exerciții AutoCAD](/docs/exercises)

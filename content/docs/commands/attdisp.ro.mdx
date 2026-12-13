@@ -1,0 +1,59 @@
+---
+title: "Comanda ATTDISP în AutoCAD: afișarea atributelor de bloc"
+metaTitle: "ATTDISP în AutoCAD: afișarea atributelor"
+description: "Cum afișează ATTDISP din AutoCAD atributele de bloc: Normal, ON și pentru cele invizibile, OFF le ascunde pe toate. Rămâne în desen. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum afișez atributele invizibile în AutoCAD?","answer":"Tastați ATTDISP și alegeți ON: se văd toate atributele, și cele invizibile. Normal le ascunde din nou."},{"question":"De ce nu se văd atributele blocului meu?","answer":"ATTDISP poate fi pe OFf, care ascunde toate atributele, sau pe Normal, cu atributele definite ca invizibile. Alegeți ON ca să le vedeți pe toate. O referință al cărei bloc nu are atribute nu arată niciunul, oricare ar fi setarea."},{"question":"Cum ascund valorile atributelor în AutoCAD?","answer":"Definiți-le invizibile: modul Invisible al comenzii ATTDEF, înainte să creați blocul. ATTDISP OFf ascunde toate atributele deodată, în tot desenul."}]
+---
+
+Comanda ATTDISP stabilește ce atribute arată referințele de bloc din desen. Cere setarea, oferind-o pe cea curentă, Normal într-un desen nou; orice alt cuvânt afișează că opțiunea nu este validă și întreabă din nou, iar Enter o păstrează. O schimbare redesenează tot desenul, `Regenerating model.` cum o spune AutoCAD 2027, și se salvează cu desenul ca ATTMODE, un pas pe care `U` îl anulează. Tastată cu apostrof în interiorul unei comenzi, rulează și acolo.
+
+Schimbă doar ce se vede: un atribut invizibil își păstrează valoarea, iar unul ascuns se poate edita în continuare cu [`ATTEDIT`](/docs/commands/attedit) sau [`EATTEDIT`](/docs/commands/eattedit).
+
+- **Comandă:** `ATTDISP`
+- **Panou:** [Organizare](/docs/commands#organize)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `ATTDISP` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="attdisp" caption="Două birouri ale căror coduri de piesă sunt atribute invizibile: ATTDISP ON le arată sub fiecare birou, lângă numerele vizibile." />
+
+## Opțiuni [#options]
+
+### `Normal` (`N`) [#normal]
+
+Arată fiecare atribut așa cum a fost definit: pe cele vizibile, nu pe cele definite cu `Invisible` al comenzii [`ATTDEF`](/docs/commands/attdef).
+
+### `ON` [#on]
+
+Arată toate atributele, și pe cele invizibile.
+
+### `OFF` (`OF`) [#off]
+
+Ascunde toate atributele, și pe cele vizibile.
+
+## Întrebări [#questions]
+
+### Cum afișez atributele invizibile în AutoCAD?
+
+Tastați `ATTDISP` și alegeți `ON`: se văd toate atributele, și cele invizibile. `Normal` le ascunde din nou.
+
+### De ce nu se văd atributele blocului meu?
+
+`ATTDISP` poate fi pe `OFf`, care ascunde toate atributele, sau pe `Normal`, cu atributele definite ca invizibile. Alegeți `ON` ca să le vedeți pe toate. O referință al cărei bloc nu are atribute nu arată niciunul, oricare ar fi setarea.
+
+### Cum ascund valorile atributelor în AutoCAD?
+
+Definiți-le invizibile: modul `Invisible` al comenzii [`ATTDEF`](/docs/commands/attdef), înainte să creați blocul. ATTDISP `OFf` ascunde toate atributele deodată, în tot desenul.
+
+## Comenzi înrudite [#related]
+
+- [Comanda ATTDEF în AutoCAD: definirea unui atribut de bloc](/docs/commands/attdef)
+- [Comanda ATTEDIT în AutoCAD: editarea atributelor de bloc](/docs/commands/attedit)
+- [Comanda EATTEDIT în AutoCAD: editarea atributelor de bloc](/docs/commands/eattedit)
+- [Comanda BLOCK în AutoCAD: crearea unui bloc](/docs/commands/block)
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attdisp--es-atrvis--pt-br-visatrib--fr-attecran--it-visatt--de-attzeig--ru-атэкр--pl-atrwid--cs-atrdisp--hu-attláth)

@@ -1,0 +1,87 @@
+---
+title: "Comanda TRIM în AutoCAD: retezare"
+metaTitle: "TRIM (TR) în AutoCAD: retezare"
+description: "Cum funcționează comanda TRIM (TR) din AutoCAD: modurile Quick și Standard, muchii de retezare, Fence, Crossing, Shift pentru extindere. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii TRIM în AutoCAD?","answer":"TR, apoi Enter sau tasta Spațiu. Merge și numele complet, iar _TRIM în orice limbă a AutoCAD-ului."},{"question":"De ce TRIM șterge toată linia?","answer":"Pentru că TRIM este în modul Quick, valoarea implicită a AutoCAD-ului din versiunea 2021: un clic pe un obiect pe care nu îl intersectează nicio muchie îl șterge. Alegeți mOde și apoi Standard ca TRIM să-l lase pe loc și să spună asta."},{"question":"Cum retez mai multe linii deodată?","answer":"Faceți clic într-un loc gol și indicați un al doilea punct: fiecare obiect intersectat de acest gard este retezat într-un singur pas. Sau alegeți Crossing și trasați o fereastră peste bucățile de îndepărtat."},{"question":"Cum extind o linie cu TRIM?","answer":"Țineți apăsat Shift când selectați linia lângă capătul de extins: crește până la cea mai apropiată muchie, ca la EXTEND, iar următorul clic fără Shift retează din nou."}]
+---
+
+Comanda TRIM (retezare) taie un obiect până acolo unde îl intersectează alte obiecte: selectați bucata de îndepărtat, iar ea dispare până la cel mai apropiat punct de intersecție de fiecare parte. Pornește în modul Quick, ca în AutoCAD: orice obiect este o muchie de retezare, iar un obiect pe care nu îl intersectează nimic este șters în întregime. Dacă țineți apăsat Shift când selectați, obiectul este în schimb extins până la cea mai apropiată muchie, ca la [`EXTEND`](/docs/commands/extend). Fiecare selecție este un singur pas pe care Anulare îl ia înapoi; Enter încheie comanda.
+
+- **Comandă:** `TRIM`
+- **Aliasuri:** `TR`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `TR` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="trim" caption="O linie retezată până la cele două linii care o intersectează: fiecare capăt selectat o singură dată, în modul Quick." />
+
+## Opțiuni [#options]
+
+### `cuTting edges` (`T`) [#cutting]
+
+Alege obiectele care taie: selectați-le sau apăsați Enter pentru a le lua pe toate. De atunci, doar acelea taie, oricare ar fi modul, până la încheierea comenzii.
+
+### `Fence` (`F`) [#fence]
+
+Cere punctele unei linii frânte, câte doriți, până la Enter: fiecare obiect pe care îl intersectează este retezat acolo unde îl intersectează, într-un singur pas. Modul Standard o listează; modul Quick o acceptă și el, iar un clic în gol pornește acolo singur un gard din două puncte.
+
+### `Crossing` (`C`) [#crossing]
+
+Cere cele două colțuri ale unei ferestre: tot ce intersectează conturul ei este retezat, într-un singur pas. Un obiect aflat în întregime în fereastră nu este intersectat de ea.
+
+### `mOde` (`O`) [#mode]
+
+Comută între `Quick` și `Standard`. În modul Standard, TRIM cere întâi muchiile de retezare (Enter le ia pe toate), lasă pe loc un obiect pe care nu îl intersectează nicio muchie, cu `Does not intersect with the cutting edge.`, listează Fence și Edge, iar un clic în gol pornește o fereastră de intersectare. Modul este comun comenzilor TRIM și EXTEND și durează toată sesiunea.
+
+### `Edge` (`E`) [#edge]
+
+Doar în modul Standard. Cu `Extend`, o muchie taie și acolo unde ar intersecta obiectul dacă ar fi prelungită — o linie în ambele sensuri, un arc pe cercul lui; `No extend` este valoarea implicită.
+
+### `eRase` (`R`) [#erase]
+
+Șterge obiecte fără a ieși din comandă: selectați-le, apoi Enter le șterge, ca un pas al comenzii TRIM pe care Anulare îl poate lua înapoi.
+
+### `Undo` (`U`) [#undo]
+
+Listată după ce solicitarea a primit un răspuns — un clic, un gard, o fereastră: anulează ultima retezare, iar când nu mai e nimic de anulat, o spune.
+
+## Ce nu face încă [#missing]
+
+Project: opțiunea de proiecție din AutoCAD (None, Ucs, View) nu este oferită, iar totul se calculează proiectat pe planul XY al UCS-ului, ceea ce este valoarea implicită a AutoCAD-ului, Ucs. Un gard nu poate fi încă tras cu cursorul, ci doar indicat punct cu punct. Modul de retezare și alegerea din Edge durează o sesiune, acolo unde AutoCAD le păstrează de la o sesiune la alta. Un obiect înclinat față de UCS, în afară de o curbă spline, nici nu taie, nici nu este retezat.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#trim--extend--es-recorta--rr--alarga--al--pt-br-aparar--ap--estender--est--fr-ajuster--aj--prolonger--pr--prolonge--it-taglia--ta--estendi--es--de-stutzen--su--dehnen--de--ru-обрезать--обр--удлинить--у--pl-utnij--ut--wydłuż--wyd--cs-ořež--or--prodluž--pd--hu-metsz--me--elér--el)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii TRIM în AutoCAD?
+
+`TR`, apoi Enter sau tasta Spațiu. Merge și numele complet, iar `_TRIM` în orice limbă a AutoCAD-ului.
+
+### De ce TRIM șterge toată linia?
+
+Pentru că TRIM este în modul Quick, valoarea implicită a AutoCAD-ului din versiunea 2021: un clic pe un obiect pe care nu îl intersectează nicio muchie îl șterge. Alegeți `mOde` și apoi `Standard` ca TRIM să-l lase pe loc și să spună asta.
+
+### Cum retez mai multe linii deodată?
+
+Faceți clic într-un loc gol și indicați un al doilea punct: fiecare obiect intersectat de acest gard este retezat într-un singur pas. Sau alegeți `Crossing` și trasați o fereastră peste bucățile de îndepărtat.
+
+### Cum extind o linie cu TRIM?
+
+Țineți apăsat Shift când selectați linia lângă capătul de extins: crește până la cea mai apropiată muchie, ca la [`EXTEND`](/docs/commands/extend), iar următorul clic fără Shift retează din nou.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange)
+- [Exercițiu AutoCAD 2D: bielă cu linii tangente](/docs/exercises/link)
+
+## Comenzi înrudite [#related]
+
+- [Comanda EXTEND în AutoCAD: extinderea liniilor](/docs/commands/extend)
+- [Comanda OFFSET în AutoCAD: decalare](/docs/commands/offset)
+- [Comanda FILLET în AutoCAD: racordarea colțurilor](/docs/commands/fillet)
+- [Comanda BREAK în AutoCAD: întreruperea unei linii](/docs/commands/break)

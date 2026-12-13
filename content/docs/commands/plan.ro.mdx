@@ -1,0 +1,68 @@
+---
+title: "Comanda PLAN în AutoCAD: vedere în plan a UCS-ului"
+metaTitle: "PLAN în AutoCAD: vedere în plan a UCS sau WCS"
+description: "Cum privește comanda PLAN din AutoCAD de sus pe UCS-ul curent, pe unul salvat sau pe cel universal și cum reveniți la vederea în plan. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum revin la vederea în plan în AutoCAD?","answer":"Tastați PLAN și apăsați Enter de două ori: al doilea Enter alege Current. Dacă UCS-ul este rotit și doriți vederea în plan a sistemului universal, alegeți în schimb World."},{"question":"Care este comanda pentru vederea în plan a UCS-ului?","answer":"PLAN cu Current: privește de sus pe UCS-ul curent, cu axa X spre dreapta. Rotiți mai întâi UCS-ul cu UCS, apoi rulați PLAN și apăsați Enter de două ori și veți desena pe planul rotit ca și cum ar fi drept."},{"question":"De ce apare desenul meu rotit în vederea în plan?","answer":"Vederea este vederea în plan a unui UCS rotit. Rulați PLAN și alegeți World ca să vedeți din nou desenul cu axa X universală spre dreapta; UCS și Enter readuc și UCS-ul la World."},{"question":"Schimbă PLAN UCS-ul?","answer":"Nu. Rotește doar vederea; UCS-ul rămâne cum era. Vederile ortogonale ale comenzii VIEW sunt cele care rotesc și UCS-ul."}]
+---
+
+Comanda PLAN (vedere în plan) privește drept de sus pe planul XY al unui UCS, cu axa X spre dreapta: vederea în plan, așa cum ați desenat. Întreabă care UCS – cel curent, unul salvat sau cel universal – iar Enter îl alege pe cel curent. Apoi încadrează tot desenul și afișează `Regenerating model.`.
+
+Nimic din desen nu se mută, iar UCS-ul rămâne cum era: PLAN rotește doar vederea. Este un singur pas de anulare, așa că `U` readuce vederea, iar [`ZOOM`](/docs/commands/zoom) `Previous` revine la vederea de dinainte. Este calea de întoarcere la vederea în plan după [`3DORBIT`](/docs/commands/3dorbit) sau după o vedere izometrică a comenzii [`VIEW`](/docs/commands/view). 3D-ul din MellowCAD înseamnă doar solide 3D, încă parțial.
+
+- **Comandă:** `PLAN`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `PLAN` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="plan" caption="Blocul în trepte văzut dinspre sud-vest, cu UCS-ul rotit cu 30 de grade în jurul axei Z: PLAN și Enter privesc drept de sus pe acel UCS, cu axa X spre dreapta, așa că blocul apare rotit." />
+
+## Opțiuni [#options]
+
+### `Current ucs` (`C`) [#current-ucs]
+
+Vederea în plan a UCS-ului curent, valoarea implicită. După ce [`UCS`](/docs/commands/ucs) a rotit UCS-ul cu 30 de grade în jurul axei Z, desenul apare rotit cu 30 de grade în sens orar, astfel încât axa X a UCS-ului să fie îndreptată spre dreapta; după un UCS pe o față înclinată, privește perpendicular pe acea față.
+
+### `Ucs` (`U`) [#ucs]
+
+Vederea în plan a unui UCS salvat cu opțiunea `NAmed` a comenzii [`UCS`](/docs/commands/ucs), pe care îl tastați după nume. Pentru un nume care nu este salvat, spune că nu găsește acel UCS și întreabă din nou; `?` listează UCS-urile salvate, ca în comanda UCS, și întreabă și ea din nou. UCS-ul curent nu se schimbă.
+
+### `World` (`W`) [#world]
+
+Vederea în plan a sistemului de coordonate universal: desenul așa cum era la început, cu X spre dreapta și Y în sus, oricare ar fi UCS-ul curent, care rămâne cum era.
+
+## Ce nu face încă [#missing]
+
+Când nu este nimic desenat, PLAN lasă zoomul unde era, pe când AutoCAD încadrează limitele desenului.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#plan--es-planta--pt-br-planta--fr-repere--it-piana--de-drsicht--ru-план--pl-plan--cs-půdorys--hu-nnézet)
+
+## Întrebări [#questions]
+
+### Cum revin la vederea în plan în AutoCAD?
+
+Tastați `PLAN` și apăsați Enter de două ori: al doilea Enter alege `Current`. Dacă UCS-ul este rotit și doriți vederea în plan a sistemului universal, alegeți în schimb `World`.
+
+### Care este comanda pentru vederea în plan a UCS-ului?
+
+PLAN cu `Current`: privește de sus pe UCS-ul curent, cu axa X spre dreapta. Rotiți mai întâi UCS-ul cu [`UCS`](/docs/commands/ucs), apoi rulați PLAN și apăsați Enter de două ori și veți desena pe planul rotit ca și cum ar fi drept.
+
+### De ce apare desenul meu rotit în vederea în plan?
+
+Vederea este vederea în plan a unui UCS rotit. Rulați PLAN și alegeți `World` ca să vedeți din nou desenul cu axa X universală spre dreapta; [`UCS`](/docs/commands/ucs) și Enter readuc și UCS-ul la World.
+
+### Schimbă PLAN UCS-ul?
+
+Nu. Rotește doar vederea; UCS-ul rămâne cum era. Vederile ortogonale ale comenzii [`VIEW`](/docs/commands/view) sunt cele care rotesc și UCS-ul.
+
+## Comenzi înrudite [#related]
+
+- [Comanda UCS în AutoCAD: sistem de coordonate utilizator](/docs/commands/ucs)
+- [Comanda VIEW în AutoCAD: vederi predefinite](/docs/commands/view)
+- [Comanda 3DORBIT în AutoCAD: orbită 3D a vederii](/docs/commands/3dorbit)
+- [Comanda ZOOM în AutoCAD: mărirea și micșorarea vederii](/docs/commands/zoom)
+- [Comanda UCSICON în AutoCAD: pictograma UCS](/docs/commands/ucsicon)

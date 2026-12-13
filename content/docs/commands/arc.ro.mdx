@@ -1,0 +1,58 @@
+---
+title: "Comanda ARC în AutoCAD: desenarea unui arc"
+metaTitle: "ARC (A) în AutoCAD: arc prin 3 puncte"
+description: "Comanda ARC (A) din AutoCAD, pas cu pas: trei puncte, început-centru-sfârșit sau centru-început-sfârșit, Ctrl pentru sens orar. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii ARC în AutoCAD?","answer":"A, apoi Enter sau Spațiu. Funcționează și numele complet, și _ARC în orice limbă a AutoCAD-ului."},{"question":"Cum desenez un arc prin trei puncte în AutoCAD?","answer":"Rulați ARC și dați trei puncte: începutul, orice punct prin care trece arcul și sfârșitul. Acesta este modul implicit, fără nicio opțiune de ales."},{"question":"De ce arcul meu merge în sens greșit?","answer":"Un arc desenat prin centrul său merge în sens invers acelor de ceasornic de la început, ca în AutoCAD. Inversați începutul cu sfârșitul sau țineți apăsat Ctrl când dați punctul de sfârșit, ca să meargă în sensul acelor de ceasornic."},{"question":"Cum desenez un arc tangent la două linii?","answer":"Folosiți FILLET cu o rază: desenează arcul tangent la ambele linii și le retează până la el. Pentru un arc tangent la segmentul dinaintea lui, desenați-l într-o polilinie, cu opțiunea de arc a comenzii PLINE."}]
+---
+
+Comanda ARC desenează implicit un arc prin trei puncte: începutul lui, un punct prin care trece și sfârșitul lui. Sau desenează unul în jurul unui centru, de la un punct de început până la un sfârșit, așa cum îl rulează butoanele „Început, centru, sfârșit” și „Centru, început, sfârșit” din panglică. Ca în AutoCAD, un arc dat prin centrul său merge în sens invers acelor de ceasornic de la început, iar sfârșitul stabilește doar unde se oprește: nu trebuie să fie pe arc. Cât timp plasați punctele, arcul urmărește cursorul, cu o linie întreruptă portocalie de la început sau de la centru. Arcul stă în planul primului său punct. Un arc care nu se poate construi, trei puncte pe aceeași dreaptă sau un sfârșit peste început, afișează `*Invalid*` și nu desenează nimic.
+
+- **Comandă:** `ARC`
+- **Aliasuri:** `A`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `A` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="arc" caption="Trei arce: prin trei puncte, de la un început în jurul unui centru (Center) până la un sfârșit, și de la un centru (Center), apoi începutul, apoi sfârșitul." />
+
+## Opțiuni [#options]
+
+### `Center` (`C`) [#center]
+
+La prima solicitare: dați întâi centrul, apoi punctul de început și punctul de sfârșit. La a doua solicitare, după început: urmează centrul, apoi sfârșitul. La sfârșitul oricăreia, țineți apăsat Ctrl ca arcul să meargă în sensul acelor de ceasornic.
+
+## Ce nu face încă [#missing]
+
+Opțiunile care încheie un arc prin unghiul său, lungimea coardei, o direcție sau o rază în loc de un punct de sfârșit, și End la al doilea punct, care duce la ele; lipsesc și butoanele panglicii pentru aceste moduri. Continue: Enter la prima solicitare, care în AutoCAD desenează un arc tangent la ultima linie sau ultimul arc, aici încheie comanda ARC. Caseta unghiului la centru pe care introducerea dinamică o arată la sfârșitul unui mod cu centru.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#arc--a--es-arco--a--pt-br-arco--a--fr-arc--a--it-arco--ar--de-bogen--b--ru-дуга--д--pl-łuk--u--cs-oblouk--o--hu-ív--i)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii ARC în AutoCAD?
+
+`A`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_ARC` în orice limbă a AutoCAD-ului.
+
+### Cum desenez un arc prin trei puncte în AutoCAD?
+
+Rulați ARC și dați trei puncte: începutul, orice punct prin care trece arcul și sfârșitul. Acesta este modul implicit, fără nicio opțiune de ales.
+
+### De ce arcul meu merge în sens greșit?
+
+Un arc desenat prin centrul său merge în sens invers acelor de ceasornic de la început, ca în AutoCAD. Inversați începutul cu sfârșitul sau țineți apăsat Ctrl când dați punctul de sfârșit, ca să meargă în sensul acelor de ceasornic.
+
+### Cum desenez un arc tangent la două linii?
+
+Folosiți [`FILLET`](/docs/commands/fillet) cu o rază: desenează arcul tangent la ambele linii și le retează până la el. Pentru un arc tangent la segmentul dinaintea lui, desenați-l într-o polilinie, cu opțiunea de arc a comenzii [`PLINE`](/docs/commands/pline).
+
+## Comenzi înrudite [#related]
+
+- [Comanda CIRCLE în AutoCAD: desenarea unui cerc](/docs/commands/circle)
+- [Comanda ELLIPSE în AutoCAD: desenarea elipsei](/docs/commands/ellipse)
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)
+- [Comanda FILLET în AutoCAD: racordarea colțurilor](/docs/commands/fillet)

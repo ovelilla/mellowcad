@@ -1,0 +1,52 @@
+---
+title: "Exercițiu AutoCAD 2D: suport în L"
+metaTitle: "Exercițiu AutoCAD pentru începători: suport în L"
+description: "Desenați un suport în L în AutoCAD cu coordonate relative: conturul, o racordare, două găuri și cote cu bază comună, pas cu pas. Exersați gratuit online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați acest suport, în milimetri: lung de 100, cu o talpă înaltă de 20 și un braț vertical lat de 30 și înalt de 80, colțul interior racordat cu raza 10, o gaură de Ø8 în talpă și una de Ø10 în braț, fiecare la mijlocul porțiunii ei. Conturul este o singură execuție a comenzii [`LINE`](/docs/commands/line), fiecare punct tastat ca distanța față de cel anterior, iar toate cotele pornesc din colțul din stânga jos.
+
+- **Exercițiu:** Începător · Mecanică · 2D
+- **Comenzi:** [`LINE`](/docs/commands/line), [`FILLET`](/docs/commands/fillet), [`CIRCLE`](/docs/commands/circle), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMBASELINE`](/docs/commands/dimbaseline), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=l-bracket), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/l-bracket" caption="Suportul în L, 100 × 80, cotat de la colțul din stânga jos." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați conturul [#outline]
+
+Pe stratul „Contur”, comanda [`LINE`](/docs/commands/line) de la `0,0`, apoi fiecare punct ca pas față de cel anterior: `100,0`, `0,20`, `-70,0`, `0,60` și `-30,0`. Opțiunea `Close` trasează ultima latură înapoi până la început și încheie comanda.
+
+<Session name="exercises/l-bracket/outline" caption="1. Desenați conturul" />
+
+### 2. Racordați colțul interior [#fillet]
+
+Comanda [`FILLET`](/docs/commands/fillet) (racordare): alegeți `Radius`, tastați `10`, apoi selectați cele două linii care se întâlnesc în colțul interior, latura de sus a tălpii și latura brațului.
+
+<Session name="exercises/l-bracket/fillet" caption="2. Racordați colțul interior" />
+
+### 3. Desenați găurile [#holes]
+
+Două cercuri cu [`CIRCLE`](/docs/commands/circle), fiecare prin `Diameter`: `8` în `80,10`, în talpă, și `10` în `15,65`, în braț.
+
+<Session name="exercises/l-bracket/holes" caption="3. Desenați găurile" />
+
+### 4. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, comanda [`DIMLINEAR`](/docs/commands/dimlinear) de la `0,0` până la gaura din talpă, `80,10`, plasată dedesubt: 80. Comanda [`DIMBASELINE`](/docs/commands/dimbaseline) continuă de la aceeași primă linie ajutătoare: tastați capătul din dreapta, `#100,0`, unde # măsoară de la origine, apoi Enter de două ori pentru a o încheia. La fel pe latura din stânga, până la gaura de sus și apoi până în vârf, `#0,80`. Comanda [`DIMRADIUS`](/docs/commands/dimradius) pe racordare și [`DIMDIAMETER`](/docs/commands/dimdiameter) pe fiecare gaură încheie desenul.
+
+<Session name="exercises/l-bracket/dimensions" caption="4. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 2D: scară în plan](/docs/exercises/stairs): Începător · Arhitectură · 2D
+- [Exercițiu AutoCAD 3D: placă de montaj](/docs/exercises/mounting-plate): Începător · Mecanică · Solid 3D
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange): Intermediar · Mecanică · 2D
+- [Exerciții AutoCAD](/docs/exercises)

@@ -1,0 +1,95 @@
+---
+title: "Comanda UCS în AutoCAD: sistem de coordonate utilizator"
+metaTitle: "UCS în AutoCAD: sistem de coordonate utilizator"
+description: "Cum mută și rotește comanda UCS din AutoCAD sistemul de coordonate: origine, 3 puncte, Object, View, X, Y, Z, ZAxis, Named, World. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum readuc UCS-ul la World în AutoCAD?","answer":"Rulați UCS și apăsați Enter: World este valoarea implicită. Ca să priviți din nou drept de sus spre desen, rulați PLAN și alegeți World."},{"question":"Cum rotesc UCS-ul?","answer":"Rulați UCS, alegeți Z și tastați unghiul: 30 rotește X și Y cu 30 de grade în sens trigonometric. X și Y înclină planul XY în sus, implicit cu 90 de grade."},{"question":"Care este diferența dintre UCS și WCS?","answer":"Sistemul de coordonate universal (WCS) nu se mișcă niciodată; sistemul de coordonate utilizator (UCS) este cel pe care îl mutați și îl rotiți. La început sunt același lucru, iar UCS spune că cel curent este *WORLD*. Coordonatele pe care le tastați sunt citite în UCS, iar ce desenați stă în planul lui XY."},{"question":"Cum desenez pe o față a unui solid 3D?","answer":"Mutați UCS-ul pe ea. UCS, Face, apoi faceți clic pe față și apăsați Enter: UCS-ul stă pe ea, cu Z ieșind din solid. Pe fața de sus a unui paralelipiped ajunge și doar originea: UCS, apoi un colț al feței de sus, apoi Enter, cum face sesiunea. Apoi desenați: ce desenați stă pe față."}]
+---
+
+Comanda UCS stabilește sistemul de coordonate utilizator: o origine și axele X și Y oriunde în spațiu, astfel încât planul lui XY se poate înclina. Coordonatele pe care le tastați sunt citite în el, iar ce desenați stă în planul lui XY: cu originea mutată pe fața de sus a unui paralelipiped, un cerc cu centrul în `30,20` stă pe acea față. Comanda spune întâi numele UCS-ului curent — `*WORLD*`, `*NO NAME*` sau numele sub care a fost salvat —, apoi cere noua origine sau o opțiune; Enter acolo revine la World. Un punct este originea, cu Z-ul lui, iar un punct fără Z stă la elevația curentă. Apoi un punct pe axa X pozitivă și un punct în planul XY, citite în UCS-ul curent: Enter la oricare păstrează axele cum sunt. Un singur punct mută UCS-ul; trei îl rotesc în orice fel.
+
+Comenzile lucrează apoi în planul XY al UCS-ului: [`LINE`](/docs/commands/line) și [`CIRCLE`](/docs/commands/circle) desenează în el, iar [`BOX`](/docs/commands/box) și [`EXTRUDE`](/docs/commands/extrude) se ridică din el de-a lungul axei Z. Fiecare obiect își păstrează planul propriu când UCS-ul se schimbă, iar [`PLAN`](/docs/commands/plan) privește drept de sus spre UCS-ul curent. UCS-ul se salvează în desen, iar fiecare rulare este un singur pas de anulare. Partea 3D a MellowCAD înseamnă doar solide și este încă parțială.
+
+- **Comandă:** `UCS`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `UCS` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="ucs" caption="Un paralelipiped văzut dinspre sud-est: UCS mută originea pe fața lui de sus, iar un cerc desenat apoi în 30,20 stă pe această față, nu pe sol." />
+
+## Opțiuni [#options]
+
+### `Face` (`F`) [#face]
+
+Aliniază UCS-ul cu o față a unui solid: fața de sub cursor se luminează, iar pictograma UCS arată unde ar ajunge UCS-ul; un clic îl acceptă, cu originea în punctul indicat și Z ieșind din solid. X merge de-a lungul muchiei feței celei mai apropiate de locul pe unde cursorul a intrat pe ea, sau orizontal când acea muchie stă verticală. Apoi `Next` trece la următoarea față din spatele ei pe direcția privirii (pe o muchie, la cealaltă față a ei), `Xflip` și `Yflip` întorc UCS-ul cu o jumătate de tură în jurul axei X sau Y, iar Enter îl acceptă. Un punct sub care nu se află fața unui solid primește `No 3D solid, surface or mesh detected.`, iar UCS se încheie.
+
+### `NAmed` (`NA`) [#named]
+
+UCS-uri salvate, după nume. `Save` îl memorează pe cel curent, întrebând `Yes` sau `No` înainte să înlocuiască un nume deja salvat; `Restore` face curent unul salvat, cu numele tastat cu orice combinație de majuscule și minuscule; `Delete` primește nume, cu virgule și metacaractere; `?` le listează, fiecare cu originea și axele lui. Un nume poate conține spații, dar nu `<>/\":;|,=*?` sau un apostrof invers: `Invalid UCS name.`.
+
+### `OBject` (`OB`) [#object]
+
+Aliniază UCS-ul cu un obiect pe care îl selectați: o linie, un cerc, un arc, o elipsă, o polilinie, o curbă spline, un text, un text multilinie, o definiție de atribut sau o referință de bloc. Originea și axa X ajung acolo unde le pune AutoCAD pentru fiecare tip, iar Z este normala obiectului, așa că UCS-ul stă în planul obiectului. Un obiect de pe un strat blocat poate fi selectat. O hașură primește `This object does not define a coordinate system`, iar UCS se încheie cu UCS-ul cum era.
+
+### `Previous` (`P`) [#previous]
+
+Revine la UCS-ul de dinainte, până la zece înapoi într-o sesiune, inclusiv cele cu nume și cele ortografice. Când nu mai rămâne niciunul: `No previous coordinate system saved.`.
+
+### `View` (`V`) [#view]
+
+Așază planul XY perpendicular pe direcția privirii, cu X de-a lungul orizontalei ecranului, păstrând originea: textul desenat după aceea se citește drept pe ecran într-o vedere 3D.
+
+### `World` (`W`) [#world]
+
+Înapoi la sistemul de coordonate universal, care nu se mișcă niciodată. Este valoarea implicită a primei solicitări, așa că Enter acolo îl alege, și readuce și elevația la 0.
+
+### `X` [#x]
+
+Rotește UCS-ul în jurul axei lui X: implicit 90 de grade, un unghi tastat sau un punct care îl dă. Un unghi pozitiv îl rotește după regula mâinii drepte, așa că 90 ridică planul XY vertical pe vechea axă X.
+
+### `Y` [#y]
+
+Rotește UCS-ul în jurul axei lui Y, cum face `X` în jurul lui X.
+
+### `Z` [#z]
+
+Rotește UCS-ul în jurul axei lui Z, cum face `X` în jurul lui X: 30 rotește X și Y cu 30 de grade în sens trigonometric, privit de sus.
+
+### `ZAxis` (`ZA`) [#zaxis]
+
+O nouă origine, Enter păstrând-o pe cea curentă, apoi un punct pe axa Z pozitivă: planul XY stă perpendicular pe ea, cu X-ul păstrat orizontal față de planul XY universal. Două puncte care coincid primesc `Points are coincident`. Opțiunea ei `Object` acceptă o linie, un arc, o polilinie deschisă sau o curbă spline: originea la capătul cel mai apropiat de clic, cu Z de-a lungul obiectului, îndreptat în afară.
+
+## Ce nu face încă [#missing]
+
+`Face` pe suprafețe și plase, pe care MellowCAD nu le are, și modurile ei de fereastră și gard pe un solid. Apply și SEction, listate la prima solicitare și refuzate aici, căci există o singură fereastră de vizualizare și nu există obiecte de secțiune. Caseta de dialog UCS (UCSMAN), manipulatoarele pictogramei și meniul ei contextual, precum și pictograma care arată noul UCS cât timp îl așezați. Cursorul în cruce care se rotește odată cu UCS-ul: rămâne drept pe ecran până când [`PLAN`](/docs/commands/plan) aliniază vederea cu el. UCSFOLLOW și UCSVP. `OBject` pe o cotă și Group la selecția ei. Adâncimea pe care o păstrează un UCS ortografic. Pauza Press ENTER to continue dintr-o listă lungă.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucs--es-scp--pt-br-ucs--ucsdd--fr-scu--dducs--it-ucs--dducs--de-bks--dducs--ru-пск--диалпск--pl-luw--cs-uss--hu-fkr--dpfkr)
+
+## Întrebări [#questions]
+
+### Cum readuc UCS-ul la World în AutoCAD?
+
+Rulați UCS și apăsați Enter: `World` este valoarea implicită. Ca să priviți din nou drept de sus spre desen, rulați [`PLAN`](/docs/commands/plan) și alegeți `World`.
+
+### Cum rotesc UCS-ul?
+
+Rulați UCS, alegeți `Z` și tastați unghiul: `30` rotește X și Y cu 30 de grade în sens trigonometric. `X` și `Y` înclină planul XY în sus, implicit cu 90 de grade.
+
+### Care este diferența dintre UCS și WCS?
+
+Sistemul de coordonate universal (WCS) nu se mișcă niciodată; sistemul de coordonate utilizator (UCS) este cel pe care îl mutați și îl rotiți. La început sunt același lucru, iar UCS spune că cel curent este `*WORLD*`. Coordonatele pe care le tastați sunt citite în UCS, iar ce desenați stă în planul lui XY.
+
+### Cum desenez pe o față a unui solid 3D?
+
+Mutați UCS-ul pe ea. UCS, `Face`, apoi faceți clic pe față și apăsați Enter: UCS-ul stă pe ea, cu Z ieșind din solid. Pe fața de sus a unui paralelipiped ajunge și doar originea: UCS, apoi un colț al feței de sus, apoi Enter, cum face sesiunea. Apoi desenați: ce desenați stă pe față.
+
+## Comenzi înrudite [#related]
+
+- [Comanda PLAN în AutoCAD: vedere în plan a UCS-ului](/docs/commands/plan)
+- [Comanda 3DORBIT în AutoCAD: orbită 3D a vederii](/docs/commands/3dorbit)
+- [Comanda BOX în AutoCAD: paralelipiped 3D](/docs/commands/box)
+- [Comanda EXTRUDE în AutoCAD: extrudare din 2D în solid 3D](/docs/commands/extrude)

@@ -1,0 +1,70 @@
+---
+title: "Comanda UCSICON în AutoCAD: pictograma UCS"
+metaTitle: "UCSICON în AutoCAD: pictograma UCS"
+description: "Cum afișează, ascunde și așază comanda UCSICON din AutoCAD pictograma UCS: ON, OFF, Noorigin, ORigin și ce arată ea. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum ascund pictograma UCS în AutoCAD?","answer":"Tastați UCSICON, apăsați Enter, apoi OFF. ON o readuce."},{"question":"Cum mut pictograma UCS în origine?","answer":"UCSICON, apoi ORigin: pictograma stă în originea UCS-ului. Dacă rămâne în colț, originea este în afara ecranului sau prea aproape de margine: faceți panoramare sau zoom înapoi. Noorigin o ține în colț."},{"question":"Ce înseamnă pătratul de pe pictograma UCS?","answer":"Că UCS-ul este sistemul de coordonate universal. Mutați sau rotiți UCS-ul cu UCS și pătratul dispare; UCS și Enter readuc sistemul universal, și pătratul odată cu el."},{"question":"Cum schimb stilul, mărimea sau culoarea pictogramei UCS?","answer":"În AutoCAD, cu opțiunea Properties a comenzii UCSICON, caseta de dialog „UCS Icon”. MellowCAD nu o are încă: pictograma este desenată cum o desenează implicit AutoCAD 2027, în stilul 3D."}]
+---
+
+Comanda UCSICON afișează sau ascunde pictograma UCS, brațele X și Y care arată unde se află UCS-ul curent și încotro e orientat, și spune unde stă: în originea UCS-ului sau în colțul din stânga jos al desenului. Singura ei solicitare propune starea curentă ca valoare implicită, așa că Enter o păstrează. Setarea se salvează în desen, iar fiecare UCSICON este un pas de anulare.
+
+Pictograma este cea 3D din AutoCAD 2027: un braț pentru X și unul pentru Y, cu câte o literă la capăt, și un pătrat în origine cât timp UCS-ul este cel universal. În afara vederii în plan, un braț Z arată încotro e îndreptat Z-ul UCS-ului, iar un braț văzut din capăt este omis. În stilul vizual „Structură de fire 2D” este albă; în „Ascuns” și „Conceptual”, X-ul ei este roșu, Y verde și Z albastru. Tastată cu apostrof, `'UCSICON` setează în schimb variabila UCSICON, chiar și în interiorul altei comenzi: de la 0 la 3, unde 1 afișează pictograma, iar 2 o pune în origine.
+
+- **Comandă:** `UCSICON`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `UCSICON` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="ucsicon" caption="UCSICON Noorigin trimite pictograma în colț; UCS mută originea pe treapta blocului, iar ORigin desenează pictograma acolo, cu X roșu, Y verde și Z albastru." />
+
+## Opțiuni [#options]
+
+### `ON` [#on]
+
+Afișează pictograma.
+
+### `OFF` [#off]
+
+Ascunde pictograma. UCS-ul există în continuare, iar ce desenați stă tot în el.
+
+### `Noorigin` (`N`) [#noorigin]
+
+Ține pictograma în colțul din stânga jos al desenului, oriunde ar fi originea.
+
+### `ORigin` (`OR`) [#origin]
+
+Desenează pictograma în originea UCS-ului, valoarea implicită. Când originea este în afara ecranului sau atât de aproape de margine încât pictograma nu ar încăpea, pictograma trece în colțul din stânga jos până când originea revine în vedere.
+
+## Ce nu face încă [#missing]
+
+All, care în AutoCAD aplică setarea tuturor ferestrelor de vizualizare (aici există doar una); Selectable, manipulatoarele pictogramei; și Properties, caseta de dialog „UCS Icon”, cu stilul 2D, mărimea, grosimea liniilor și culorile.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/coordinate-systems.md#ucsicon--es-simbscp--pt-br-iconeucs--fr-iconescu--it-iconaucs--de-bksymbol--ru-знакпск--pl-luwsymb--cs-ussi--hu-fkrikon)
+
+## Întrebări [#questions]
+
+### Cum ascund pictograma UCS în AutoCAD?
+
+Tastați `UCSICON`, apăsați Enter, apoi `OFF`. `ON` o readuce.
+
+### Cum mut pictograma UCS în origine?
+
+UCSICON, apoi `ORigin`: pictograma stă în originea UCS-ului. Dacă rămâne în colț, originea este în afara ecranului sau prea aproape de margine: faceți panoramare sau zoom înapoi. `Noorigin` o ține în colț.
+
+### Ce înseamnă pătratul de pe pictograma UCS?
+
+Că UCS-ul este sistemul de coordonate universal. Mutați sau rotiți UCS-ul cu [`UCS`](/docs/commands/ucs) și pătratul dispare; [`UCS`](/docs/commands/ucs) și Enter readuc sistemul universal, și pătratul odată cu el.
+
+### Cum schimb stilul, mărimea sau culoarea pictogramei UCS?
+
+În AutoCAD, cu opțiunea Properties a comenzii UCSICON, caseta de dialog „UCS Icon”. MellowCAD nu o are încă: pictograma este desenată cum o desenează implicit AutoCAD 2027, în stilul 3D.
+
+## Comenzi înrudite [#related]
+
+- [Comanda UCS în AutoCAD: sistem de coordonate utilizator](/docs/commands/ucs)
+- [Comanda PLAN în AutoCAD: vedere în plan a UCS-ului](/docs/commands/plan)
+- [Comanda VIEW în AutoCAD: vederi predefinite](/docs/commands/view)

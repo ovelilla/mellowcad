@@ -1,0 +1,68 @@
+---
+title: "Comanda DIMBASELINE în AutoCAD: cotare cu bază comună"
+metaTitle: "DIMBASELINE (DBA) în AutoCAD: bază comună"
+description: "Cum suprapune comanda DIMBASELINE (DBA) din AutoCAD cote de la aceeași bază: originile următoare, spațierea, Select și Undo. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii DIMBASELINE în AutoCAD?","answer":"DBA, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _DIMBASELINE în orice limbă a AutoCAD-ului."},{"question":"Cum schimb distanța dintre cotele cu bază comună?","answer":"Este spațierea cotelor cu bază comună din stilul de cotare: DIMSTYLE (D) deschide „Manager stiluri de cotare”, unde se află în fila „Linii”, ca în AutoCAD. Cotele deja desenate își păstrează locul; DIMSPACE le spațiază din nou, uniform."},{"question":"Cum pornesc de la o altă cotă?","answer":"Apăsați Enter la prima solicitare sau alegeți Select, apoi alegeți cota lângă linia ajutătoare de la care se măsoară: fiecare cotă nouă pornește de acolo."},{"question":"Care este diferența dintre DIMBASELINE și DIMCONTINUE?","answer":"DIMBASELINE măsoară fiecare cotă de la aceeași linie ajutătoare, fiecare pe un rând mai departe. DIMCONTINUE le pune cap la cap pe un singur rând, fiecare de unde s-a terminat cea dinainte."}]
+---
+
+Comanda DIMBASELINE (cotare cu bază comună) desenează cote care măsoară toate de la aceeași linie ajutătoare, baza: fiecare merge de la prima linie ajutătoare a ultimei cote până la următorul punct pe care îl dați, cu linia de cotă cu un pas mai departe. Pornește de la ultima cotă liniară sau aliniată creată de la deschiderea desenului, așa că urmează de obicei după [`DIMLINEAR`](/docs/commands/dimlinear) sau [`DIMALIGNED`](/docs/commands/dimaligned); dacă nu există niciuna, întreabă de la care să pornească. Linia de comandă afișează fiecare valoare măsurată pe măsură ce cota este creată. Enter la solicitarea originii alege `Select`, iar Enter acolo încheie comanda, ca Esc.
+
+Pasul este spațierea cotelor cu bază comună din stilul de cotare curent, 3,75 în ISO-25, înmulțită cu scara globală a bazei. Ca în AutoCAD, fiecare cotă nouă măsoară pe direcția bazei și preia stilul de cotare și stratul bazei, cu culoarea, tipul de linie și grosimea de linie curente.
+
+- **Comandă:** `DIMBASELINE`
+- **Aliasuri:** `DBA`
+- **Panou:** [Adnotare](/docs/commands#annotate)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `DBA` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="dimbaseline" caption="Un profil în trepte cotat 30 de la latura din stânga, apoi 70 și 100 de la aceeași latură, fiecare cu un rând mai departe." />
+
+## Opțiuni [#options]
+
+### `Select` (`S`) [#select]
+
+Cere cota de bază: alegeți una liniară sau aliniată, lângă linia ajutătoare de la care se măsoară. Un punct tastat acolo alege și el. O cotă de rază sau de diametru este refuzată cu `Linear, ordinate, or angular associative dimension required.`, iar întrebarea se repetă.
+
+### `Undo` (`U`) [#undo]
+
+Retrage ultima cotă creată și continuă de la cea dinainte, de câte ori există cote. Când nu mai rămâne niciuna, răspunsul este `Command has been completely undone.`, iar solicitarea rămâne.
+
+## Ce nu face încă [#missing]
+
+O cotă nu este asociativă: cotele nu urmează obiectele pe care le măsoară. O cotă unghiulară nu poate fi bază: AutoCAD acceptă una creată ultima sau aleasă; aici, creată ultima, comanda cere o cotă, iar aleasă, este refuzată ca una de rază. Cotele de coordonate nu există încă.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimbaseline--dba--es-acolineabase--acoline--pt-br-cotalinbase--clb--dimbase--fr-cotlign--cotl--it-dimlbase--dba--de-bembasisl--bmb--basislinie--ru-рзмбазовый--рба--pl-wymbaza--wb--wymba--cs-kótyzákl--kza--kotyza--hu-méretbvonal--mba--mbazis)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii DIMBASELINE în AutoCAD?
+
+`DBA`, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar `_DIMBASELINE` în orice limbă a AutoCAD-ului.
+
+### Cum schimb distanța dintre cotele cu bază comună?
+
+Este spațierea cotelor cu bază comună din stilul de cotare: [`DIMSTYLE`](/docs/commands/dimstyle) (`D`) deschide „Manager stiluri de cotare”, unde se află în fila „Linii”, ca în AutoCAD. Cotele deja desenate își păstrează locul; [`DIMSPACE`](/docs/commands/dimspace) le spațiază din nou, uniform.
+
+### Cum pornesc de la o altă cotă?
+
+Apăsați Enter la prima solicitare sau alegeți `Select`, apoi alegeți cota lângă linia ajutătoare de la care se măsoară: fiecare cotă nouă pornește de acolo.
+
+### Care este diferența dintre DIMBASELINE și DIMCONTINUE?
+
+DIMBASELINE măsoară fiecare cotă de la aceeași linie ajutătoare, fiecare pe un rând mai departe. [`DIMCONTINUE`](/docs/commands/dimcontinue) le pune cap la cap pe un singur rând, fiecare de unde s-a terminat cea dinainte.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: suport în L](/docs/exercises/l-bracket)
+
+## Comenzi înrudite [#related]
+
+- [Comanda DIMCONTINUE în AutoCAD: cotare în lanț](/docs/commands/dimcontinue)
+- [Comanda DIMLINEAR în AutoCAD: cotare liniară](/docs/commands/dimlinear)
+- [Comanda DIMSPACE în AutoCAD: alinierea și spațierea cotelor](/docs/commands/dimspace)
+- [Comanda DIMSTYLE în AutoCAD: stil de cotare](/docs/commands/dimstyle)

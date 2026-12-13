@@ -1,0 +1,84 @@
+---
+title: Deschidere fișier DXF online
+metaTitle: "Deschidere fișier DXF online, fără AutoCAD"
+description: "Deschideți un fișier DXF gratuit în browser, fără să-l încărcați nicăieri: AutoCAD R12–2018, text sau binar, cu straturi, text, cote, hașuri și blocuri."
+type: howTo
+sourceHash: "0d6bc654ece6"
+faq:
+  - question: "Cum deschid un fișier DXF fără AutoCAD?"
+    answer: "Alegeți-l sau trageți-l în partea de sus a acestei pagini: MellowCAD îl deschide în editorul său, în browser, fără nimic de instalat și fără cont. În editor, îl deschid și comenzile OPEN (Ctrl+O) și DXFIN."
+  - question: "Este încărcat undeva fișierul meu DXF?"
+    answer: "Nu. Browserul dumneavoastră citește fișierul și îl dă editorului pe acest dispozitiv; nu este trimis niciodată la un server."
+  - question: "Pot deschide un fișier DWG?"
+    answer: "Încă nu. Salvați-l ca DXF în programul care l-a creat (în AutoCAD, SAVEAS cu un tip de fișier DXF) și deschideți-l pe acela."
+  - question: "Pot salva modificările ca fișier DXF?"
+    answer: "Da. Comanda SAVEAS (Ctrl+Shift+S) sau DXFOUT salvează desenul ca DXF AutoCAD 2000–2018, text sau binar, pe care AutoCAD îl deschide. Solidele 3D și regiunile sunt omise, iar linia de comandă vă spune acest lucru."
+  - question: "De ce lipsesc unele obiecte?"
+    answer: "Ce nu are încă un obiect corespunzător în MellowCAD, cum sunt multiliniile, toleranțele sau solidele 3D, este omis, iar linia de comandă spune câte din fiecare tip, pe măsură ce se deschide fișierul. Ce se află într-un layout este numărat separat: încă nu există layouturi."
+---
+
+<OpenDxf />
+
+MellowCAD deschide fișiere DXF în browserul dumneavoastră și le desenează în editorul său, unde puteți explora un desen, îl puteți măsura și modifica cu comenzile AutoCAD. Fișierul este citit pe computerul dumneavoastră: nu se încarcă nimic, nu trebuie instalat nimic și nu aveți nevoie de cont.
+
+## Ce se deschide [#opens]
+
+- **DXF de la AutoCAD R12 la 2018**, cel mai nou format DXF pe care îl scrie AutoCAD, text (ASCII) sau binar, creat de AutoCAD sau de un alt program. Textul își păstrează caracterele: până la 2004 în pagina de cod pe care o indică fișierul, din 2007 în UTF-8.
+- **Linii, arce, cercuri, elipse și polilinii**, cu lățimile lor și formele netezite cu curbă (Fit) și cu spline (Spline), polilinii 3D și curbe spline, și puncte, desenate în [stilul de punct](/docs/commands/ptype) al desenului, solide 2D (SOLID), umplute cum indică FILLMODE, fețe 3D, plase poligonale, mascări, linii de construcție și semidrepte.
+- **Text pe o singură linie și text multilinie**, linii de indicație cu textul lor, blocuri cu atributele lor, cote liniare, aliniate, unghiulare, de rază și de diametru, cu ce suprascrie fiecare din stilul ei de cotare, și hașuri, fiecare cu liniile de model pe care le conține, așa cum o desenează AutoCAD: și un model definit de utilizator sau venit de la un alt program.
+- **Stratul fiecărui obiect**, culoarea, după index sau ca culoare reală, tipul de linie și scara lui, grosimea de linie, grosimea (Thickness) și elevația (Elevation), și straturile activate, dezactivate sau blocate; un strat înghețat se deschide dezactivat.
+- **Tipurile de linie ale desenului**, desenate cu liniuțele, punctele și spațiile lor la scara tipurilor de linie a desenului, și textul celor complexe, cum este GAS_LINE.
+- **Stilurile de text și de cotare ale desenului**, și unitățile lui, când sunt milimetri, centimetri sau metri.
+
+## Ce este omis [#left-out]
+
+Când un DXF conține ceva pentru care MellowCAD nu are încă un obiect, deschide restul și spune în linia de comandă câte obiecte din fiecare tip a omis. Astăzi acestea sunt:
+
+- obiecte TRACE, plase poliface și obiecte MESH;
+- multilinii (MLINE);
+- toleranțe;
+- solide 3D, regiuni și suprafețe;
+- cote de tip ordonată și cote de lungime de arc.
+
+Ce se află într-un layout este numărat separat, pentru că încă nu există layouturi: un desen care are toate obiectele în layouturile sale se deschide gol.
+
+Unele lucruri se deschid, dar nu întocmai cum erau:
+
+- Formele tipurilor de linie complexe, cum sunt BATTING sau ZIGZAG, nu sunt desenate, ci doar liniuțele și spațiile din jurul lor.
+- După bloc se deschide ca După strat, iar ce suprascrie o cotă din stilul ei și MellowCAD nu are ca setare, cum sunt culorile ei, se pierde.
+- Un desen în inci sau picioare își păstrează numerele, citite ca milimetri.
+- Textul este desenat cu măsurile fontului Arial, oricare ar fi fontul indicat de stilul lui, fără factorul de lățime sau înclinarea lui.
+- O referință externă își păstrează locul și calea, desenată cum desenează AutoCAD una al cărei desen nu îl găsește: `Xref` și calea, în punctul ei de inserare. O pagină citește doar fișierul care i se dă, niciodată desenele de lângă el; salvat din nou ca DXF, referința este păstrată.
+- O imagine își păstrează locul, mărimea și calea fișierului, desenată cum desenează AutoCAD una al cărei fișier nu îl găsește: cadrul ei, cum îl arată IMAGEFRAME, și calea de-a curmezișul lui. Salvată din nou ca DXF, imaginea este păstrată.
+- Un tabel își păstrează rândurile, coloanele, celulele și stilul, desenat din ele cum desenează AutoCAD unul: textul fiecărei celule cu alinierea lui, un bloc dintr-o celulă potrivit în ea. Salvat din nou ca DXF, tabelul este păstrat.
+- O linie de indicație multiplă își păstrează liniile de indicație, textul sau blocul și stilul, desenată din ele cum desenează AutoCAD una: fiecare linie de indicație cu săgeata și segmentul ei orizontal. Salvată din nou ca DXF, linia de indicație multiplă este păstrată.
+
+## Deschiderea în editor [#editor]
+
+În editor, un DXF se deschide ca un desen: comanda <Command id="OPEN" /> (`Ctrl+O`) oferă desene și fișiere DXF, ca în caseta de dialog „Select File” din AutoCAD, iar comanda <Command id="DXFIN" /> doar fișiere DXF. Un fișier deschis din această pagină sau cu <Command id="OPEN" /> ia locul desenului din editor, așa că salvați-vă mai întâi desenul cu `Ctrl+S`: există [un singur desen o dată](/docs/differences#one-drawing).
+
+## Editare și păstrare [#keep]
+
+Odată deschis, un DXF este un desen ca oricare altul: măsurați-l cu <Command id="DIST" /> și <Command id="AREA" />, modificați-l cu <Command id="MOVE" />, <Command id="TRIM" /> sau <Command id="OFFSET" /> și desenați pe el. Este păstrat în acest browser cât timp lucrați, iar `Ctrl+S` îl salvează ca fișier în formatul propriu al MellowCAD, cu număr de versiune. Comenzile <Command id="SAVEAS" /> (`Ctrl+Shift+S`) și <Command id="DXFOUT" /> îl salvează din nou ca DXF, AutoCAD 2000–2018, text sau binar: [editarea unui fișier DXF online](/docs/edit-dxf) vă arată cum și ce păstrează fișierul. Fișierele DWG nu sunt încă acceptate.
+
+## Întrebări [#questions]
+
+### Cum deschid un fișier DXF fără AutoCAD? [#without-autocad]
+
+Alegeți-l sau trageți-l în partea de sus a acestei pagini: MellowCAD îl deschide în editorul său, în browser, fără nimic de instalat și fără cont. În editor, îl deschid și comenzile <Command id="OPEN" /> (`Ctrl+O`) și <Command id="DXFIN" />.
+
+### Este încărcat undeva fișierul meu DXF? [#uploaded]
+
+Nu. Browserul dumneavoastră citește fișierul și îl dă editorului pe acest dispozitiv; nu este trimis niciodată la un server.
+
+### Pot deschide un fișier DWG? [#dwg]
+
+Încă nu. Salvați-l ca DXF în programul care l-a creat (în AutoCAD, <Command id="SAVEAS" /> cu un tip de fișier DXF) și deschideți-l pe acela.
+
+### Pot salva modificările ca fișier DXF? [#save-dxf]
+
+Da. Comanda <Command id="SAVEAS" /> (`Ctrl+Shift+S`) sau <Command id="DXFOUT" /> salvează desenul ca DXF AutoCAD 2000–2018, text sau binar, pe care AutoCAD îl deschide. Solidele 3D și regiunile sunt omise, iar linia de comandă vă spune acest lucru. [Editarea unui fișier DXF online](/docs/edit-dxf) vă spune mai multe.
+
+### De ce lipsesc unele obiecte? [#missing]
+
+Ce nu are încă un obiect corespunzător în MellowCAD, cum sunt multiliniile, toleranțele sau solidele 3D, este omis, iar linia de comandă spune câte din fiecare tip, pe măsură ce se deschide fișierul. Ce se află într-un layout este numărat separat: încă nu există layouturi.

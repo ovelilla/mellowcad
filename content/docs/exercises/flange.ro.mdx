@@ -1,0 +1,58 @@
+---
+title: "Exercițiu AutoCAD 2D: flanșă"
+metaTitle: "Aplicație AutoCAD 2D: flanșă cu canal de pană"
+description: "Desenați o flanșă în AutoCAD: un alezaj cu canal de pană retezat în el, opt găuri în matrice polară, axe și diametre, pas cu pas. Gratuit, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați această flanșă, în milimetri: Ø140, un alezaj de Ø60 cu un canal de pană lat de 16, a cărui latură de sus este la distanța 36 de centru, opt găuri de Ø14 pe un cerc de centre de Ø110 și axele ei. Canalul de pană este un dreptunghi retezat în alezaj; găurile sunt un cerc și o matrice polară.
+
+- **Exercițiu:** Intermediar · Mecanică · 2D
+- **Comenzi:** [`CIRCLE`](/docs/commands/circle), [`RECTANG`](/docs/commands/rectang), [`TRIM`](/docs/commands/trim), [`ARRAYPOLAR`](/docs/commands/arraypolar), [`LINE`](/docs/commands/line), [`DIMDIAMETER`](/docs/commands/dimdiameter), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=flange), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/flange" caption="Flanșa, Ø140, cu canalul de pană, cele opt găuri și diametrele." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați cercurile [#circles]
+
+Pe stratul „Contur”, două cercuri în `0,0`, fiecare prin `Diameter`: `140` și `60`.
+
+<Session name="exercises/flange/circles" caption="1. Desenați cercurile" />
+
+### 2. Executați canalul de pană [#keyway]
+
+Comanda [`RECTANG`](/docs/commands/rectang) de la `-8,20` până la `16,16` față de acesta: dreptunghiul traversează alezajul. Comanda [`TRIM`](/docs/commands/trim) (retezare) reteză un obiect acolo unde îl intersectează celelalte: selectați arcul alezajului dintre laturile dreptunghiului, apoi latura de jos a dreptunghiului, din interiorul alezajului. Ce rămâne este canalul de pană, cu cele două laturi și latura de sus.
+
+<Session name="exercises/flange/keyway" caption="2. Executați canalul de pană" />
+
+### 3. Dispuneți găurile în matrice [#holes]
+
+O gaură pe cercul de centre: un cerc în `55<22.5`, la distanța 55 de origine și la 22,5°, cu `Diameter` `14`. Comanda [`ARRAYPOLAR`](/docs/commands/arraypolar) (matrice polară): selectați-l, apăsați Enter și indicați centrul, `0,0`; `ASsociative` și `No` lasă opt cercuri separate, pe care o cotă le poate selecta, iar `Items`, `8`, le repartizează pe tot cercul. Apoi, pe stratul „Axe”, cercul de centre în `0,0`, cu diametrul `110`.
+
+<Session name="exercises/flange/holes" caption="3. Dispuneți găurile în matrice" />
+
+### 4. Trasați axele [#centreLines]
+
+Tot pe stratul „Axe”, două linii cu [`LINE`](/docs/commands/line) prin centru, lungi de 156: de la `-78,0`, `156,0` orizontal; de la `0,-78`, `0,156` în sus.
+
+<Session name="exercises/flange/centreLines" caption="4. Trasați axele" />
+
+### 5. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, comanda [`DIMDIAMETER`](/docs/commands/dimdiameter) pe alezaj, pe o gaură, pe cercul de centre și pe contur, fiecare selectat într-un loc pe care nu îl traversează încă nicio cotă, apoi [`DIMLINEAR`](/docs/commands/dimlinear) peste latura de sus a canalului de pană: 16.
+
+<Session name="exercises/flange/dimensions" caption="5. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 2D: masă rotundă cu scaune](/docs/exercises/round-table): Intermediar · Arhitectură · 2D
+- [Exercițiu AutoCAD 2D: parcelă de teren](/docs/exercises/plot-of-land): Intermediar · Construcții · 2D
+- [Exercițiu AutoCAD 2D: arbore în trepte](/docs/exercises/shaft): Intermediar · Mecanică · 2D
+- [Exerciții AutoCAD](/docs/exercises)

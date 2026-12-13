@@ -1,0 +1,54 @@
+---
+title: "Comanda ATTEDIT în AutoCAD: editarea atributelor de bloc"
+metaTitle: "ATTEDIT (ATE) în AutoCAD: atribute de bloc"
+description: "Cum schimbă ATTEDIT (ATE) din AutoCAD valorile atributelor unei referințe de bloc, un câmp pe solicitare, într-un pas de anulare. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii ATTEDIT în AutoCAD?","answer":"ATE, apoi Enter sau Spațiu; și DDATTE. _ATTEDIT funcționează în orice limbă a AutoCAD-ului."},{"question":"Cum editez atributele unui bloc în AutoCAD?","answer":"Tastați ATE și selectați referința, sau faceți dublu clic pe ea, ceea ce rulează EATTEDIT. Schimbați valorile în casetă și apăsați Enter. Pentru a schimba atributele însele, eticheta, solicitarea sau poziția lor, editați definițiile și redefiniți blocul cu BLOCK."},{"question":"De ce spune ATTEDIT că blocul nu are atribute editabile?","answer":"Pentru că blocul referinței selectate nu conține atribute: ATTEDIT editează valorile unei referințe la un bloc care le are. O definiție care nu a intrat încă într-un bloc se editează cu TEXTEDIT, printr-un dublu clic pe ea."},{"question":"Care este diferența dintre ATTEDIT și EATTEDIT?","answer":"Amândouă editează valorile unei singure referințe. Caseta comenzii ATTEDIT etichetează fiecare câmp cu solicitarea atributului, ca în caseta de dialog Edit Attributes a AutoCAD-ului; cea a comenzii EATTEDIT, Enhanced Attribute Editor, cu eticheta lui. În AutoCAD, EATTEDIT are și file pentru opțiunile de text și proprietățile fiecărui atribut."}]
+---
+
+Comanda ATTEDIT schimbă valorile atributelor unei referințe de bloc. Vă cere să selectați referința, apoi deschide o casetă cu un câmp pentru fiecare dintre atributele ei, etichetat cu solicitarea atributului și completat cu valoarea lui, ca în caseta de dialog Edit Attributes a AutoCAD-ului. Tastați din nou valorile, Tab trecând de la un câmp la următorul, iar Enter, butonul OK din AutoCAD, le aplică într-un singur pas pe care `U` îl anulează; Esc, butonul Cancel, nu schimbă nimic.
+
+Selectarea ia obiectul de sub caseta de selecție. Orice altceva decât o referință de bloc este refuzat, la fel și o referință al cărei bloc nu are atribute, iar întrebarea se repetă; o selectare în gol întreabă din nou fără niciun mesaj. Definiția blocului nu se schimbă și nici celelalte referințe ale lui: fiecare își păstrează propriile valori. [`EATTEDIT`](/docs/commands/eattedit) editează aceleași valori într-o casetă etichetată după etichete, iar un dublu clic pe o referință cu atribute o rulează.
+
+- **Comandă:** `ATTEDIT`
+- **Aliasuri:** `ATE`, `DDATTE`
+- **Panou:** [Organizare](/docs/commands#organize)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `ATE` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="attedit" caption="Trei etichete de ușă, referințe la un bloc cu atributul NUM: ATTEDIT o selectează pe ultima, inserată cu 2, iar caseta ei o face 3." />
+
+## Ce nu face încă [#missing]
+
+`-ATTEDIT`, forma pentru linia de comandă care editează atributele unul câte unul sau global, și aliasurile ei `-ATE` și `ATTE`. Butoanele Previous și Next din Edit Attributes, pentru un bloc cu mai multe atribute decât încap pe o pagină, și rândul său Block name. ATTIPEDIT, care editează un atribut pe loc, și dublul clic cu Ctrl al ei. Manipulatorul propriu al unui atribut deblocat de pe o referință și rândurile de atribute din paleta „Proprietăți”.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#attedit--ate--ddatte--eattedit--es-atredit--atr--ddatte--editatr--pt-br-editaratrib--eat--eatribd--editaratriba--fr-attedit--ate--ddatte--eattedit--it-editatt--ea--ddatte--eattedit--modifattbl--de-attedit--ae--ddatte--eattedit--ru-атред--атр--диалатр--атредакт--pl-atrred--ate--odatr--ratrred--cs-atredit--ate--diatr--eatredit--hu-attedit--ate--battedit)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii ATTEDIT în AutoCAD?
+
+`ATE`, apoi Enter sau Spațiu; și `DDATTE`. `_ATTEDIT` funcționează în orice limbă a AutoCAD-ului.
+
+### Cum editez atributele unui bloc în AutoCAD?
+
+Tastați `ATE` și selectați referința, sau faceți dublu clic pe ea, ceea ce rulează [`EATTEDIT`](/docs/commands/eattedit). Schimbați valorile în casetă și apăsați Enter. Pentru a schimba atributele însele, eticheta, solicitarea sau poziția lor, editați definițiile și redefiniți blocul cu [`BLOCK`](/docs/commands/block).
+
+### De ce spune ATTEDIT că blocul nu are atribute editabile?
+
+Pentru că blocul referinței selectate nu conține atribute: ATTEDIT editează valorile unei referințe la un bloc care le are. O definiție care nu a intrat încă într-un bloc se editează cu [`TEXTEDIT`](/docs/commands/textedit), printr-un dublu clic pe ea.
+
+### Care este diferența dintre ATTEDIT și EATTEDIT?
+
+Amândouă editează valorile unei singure referințe. Caseta comenzii ATTEDIT etichetează fiecare câmp cu solicitarea atributului, ca în caseta de dialog Edit Attributes a AutoCAD-ului; cea a comenzii [`EATTEDIT`](/docs/commands/eattedit), Enhanced Attribute Editor, cu eticheta lui. În AutoCAD, EATTEDIT are și file pentru opțiunile de text și proprietățile fiecărui atribut.
+
+## Comenzi înrudite [#related]
+
+- [Comanda EATTEDIT în AutoCAD: editarea atributelor de bloc](/docs/commands/eattedit)
+- [Comanda ATTDEF în AutoCAD: definirea unui atribut de bloc](/docs/commands/attdef)
+- [Comanda INSERT în AutoCAD: inserarea unui bloc](/docs/commands/insert)
+- [Comanda ATTDISP în AutoCAD: afișarea atributelor de bloc](/docs/commands/attdisp)

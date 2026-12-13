@@ -1,0 +1,62 @@
+---
+title: "Comanda BREAK în AutoCAD: întreruperea unei linii"
+metaTitle: "BREAK (BR) în AutoCAD: întrerupere în punct"
+description: "Cum funcționează BREAK (BR) din AutoCAD: punctul selectat e primul punct, apoi al doilea, sau First point; întreruperea într-un punct. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii BREAK în AutoCAD?","answer":"BR, apoi Enter sau Spațiu. Funcționează și numele complet, și _BREAK în orice limbă a AutoCAD-ului."},{"question":"Cum întrerup o linie într-un punct?","answer":"Rulați BREAKATPOINT, selectați linia și dați punctul: devine două linii care se întâlnesc acolo. În BREAK, tastați @ la al doilea punct de întrerupere pentru același rezultat."},{"question":"Cum întrerup o linie între două puncte?","answer":"Selectați linia, alegeți First, apoi dați primul și al doilea punct: partea dintre ele este eliminată. Sau selectați linia chiar în primul punct și dați doar pe al doilea."},{"question":"De ce nu pot întrerupe un bloc sau un text?","answer":"BREAK întrerupe linii, arce, cercuri, polilinii, elipse și curbe spline. O referință de bloc afișează „Can't break a block”, iar un text, o cotă sau o hașură „Object can't be broken”; explodați mai întâi un bloc cu EXPLODE pentru a-i întrerupe bucățile."},{"question":"În ce sens taie BREAK un cerc?","answer":"În sens invers acelor de ceasornic, de la primul punct la al doilea, ca în AutoCAD. Dați punctele în ordine inversă pentru a păstra cealaltă parte."}]
+---
+
+Comanda BREAK taie o porțiune dintr-un obiect sau îl desparte în două. Selectați obiectul: ca în AutoCAD, punctul în care l-ați selectat este primul punct de întrerupere, deci solicitarea următoare cere doar al doilea, iar partea dintre cele două este eliminată. O linie, un arc, o polilinie deschisă, un arc de elipsă sau o curbă spline pierde partea dintre puncte și devine două obiecte; un cerc sau o elipsă pierde partea care merge în sens invers acelor de ceasornic de la primul punct la al doilea, iar o polilinie închisă partea dintre ele în ordinea vârfurilor sale: fiecare devine un singur obiect deschis. Un punct din afara obiectului este luat în punctul lui cel mai apropiat, iar unul dincolo de un capăt taie până la acel capăt. Cât timp dați al doilea punct, partea pe care BREAK ar păstra-o se arată peste obiect. Întreruperea este un singur pas de anulare.
+
+- **Comandă:** `BREAK`
+- **Aliasuri:** `BR`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `BR` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="break" caption="O linie întreruptă între două puncte date cu First point și un cerc întrerupt de unde a fost selectat, în sens invers acelor de ceasornic, până la un al doilea punct." />
+
+## Opțiuni [#options]
+
+### `First point` (`F`) [#first-point]
+
+La al doilea punct de întrerupere: dați din nou primul punct de întrerupere, apoi pe al doilea, când locul în care ați selectat obiectul nu este cel în care începe porțiunea tăiată.
+
+## Ce nu face încă [#missing]
+
+Un arc, un cerc sau o elipsă care nu stă paralel cu planul UCS-ului, pe care AutoCAD îl întrerupe, iar MellowCAD nu îl găsește. O elipsă întreagă întoarsă de [`MIRROR`](/docs/commands/mirror), pe care AutoCAD o întrerupe în sens invers.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#break--br--breakatpoint--es-parte--p--partirenpunto--pt-br-quebrar--qu--quebraremponto--fr-coupure--cu--coupureaupoint--it-spezza--sz--spezzaalpunto--de-bruch--br--anpunktbrech--ru-разорвать--ра--разорватьвточке--pl-przerwij--prz--przerwijwpunkcie--cs-přeruš--pr--přerušvbodě--hu-megtör--mg--megtöréspontban)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii BREAK în AutoCAD?
+
+`BR`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_BREAK` în orice limbă a AutoCAD-ului.
+
+### Cum întrerup o linie într-un punct?
+
+Rulați `BREAKATPOINT`, selectați linia și dați punctul: devine două linii care se întâlnesc acolo. În BREAK, tastați `@` la al doilea punct de întrerupere pentru același rezultat.
+
+### Cum întrerup o linie între două puncte?
+
+Selectați linia, alegeți `First`, apoi dați primul și al doilea punct: partea dintre ele este eliminată. Sau selectați linia chiar în primul punct și dați doar pe al doilea.
+
+### De ce nu pot întrerupe un bloc sau un text?
+
+BREAK întrerupe linii, arce, cercuri, polilinii, elipse și curbe spline. O referință de bloc afișează `Can't break a block`, iar un text, o cotă sau o hașură `Object can't be broken`; explodați mai întâi un bloc cu [`EXPLODE`](/docs/commands/explode) pentru a-i întrerupe bucățile.
+
+### În ce sens taie BREAK un cerc?
+
+În sens invers acelor de ceasornic, de la primul punct la al doilea, ca în AutoCAD. Dați punctele în ordine inversă pentru a păstra cealaltă parte.
+
+## Comenzi înrudite [#related]
+
+- [BREAKATPOINT](/docs/commands#breakatpoint): Întrerupere în punct
+- [Comanda TRIM în AutoCAD: retezare](/docs/commands/trim)
+- [Comanda JOIN în AutoCAD: unirea obiectelor](/docs/commands/join)
+- [Comanda ERASE în AutoCAD: ștergerea obiectelor](/docs/commands/erase)

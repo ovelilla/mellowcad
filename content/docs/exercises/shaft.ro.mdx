@@ -1,0 +1,64 @@
+---
+title: "Exercițiu AutoCAD 2D: arbore în trepte"
+metaTitle: "Exercițiu desen tehnic AutoCAD: arbore în trepte"
+description: "Desenați în AutoCAD un arbore în trepte: jumătatea conturului ca polilinie, teșită și oglindită față de axă, cu lungimile cotate în lanț. Gratuit, pas cu pas."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați acest arbore în trepte în vedere laterală, în milimetri: lung de 150, cu diametrele Ø30, Ø40 și Ø30 pe lungimile 40, 60 și 50 și ambele capete teșite 2 × 2. Desenați jumătatea de deasupra axei ca o singură polilinie, teșiți-o și oglindiți-o; apoi muchiile transversale vizibile, axa și lungimile. Diametrele sunt cele date aici.
+
+- **Exercițiu:** Intermediar · Mecanică · 2D
+- **Comenzi:** [`PLINE`](/docs/commands/pline), [`CHAMFER`](/docs/commands/chamfer), [`MIRROR`](/docs/commands/mirror), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMCONTINUE`](/docs/commands/dimcontinue)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=shaft), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/shaft" caption="Arbore în trepte în vedere laterală, lung de 150, cu lungimile cotate în lanț." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați jumătatea de sus [#half]
+
+Pe stratul „Contur”, o singură polilinie cu [`PLINE`](/docs/commands/pline) de la `0,0`: în sus `0,15`, orizontal `40,0`, în sus `0,5`, orizontal `60,0`, în jos `0,-5`, orizontal `50,0` și în jos `0,-15`, înapoi pe axă. Enter o încheie.
+
+<Session name="exercises/shaft/half" caption="1. Desenați jumătatea de sus" />
+
+### 2. Teșiți capetele [#chamfers]
+
+Comanda [`CHAMFER`](/docs/commands/chamfer) (teșire), apoi `Distance`: `2`, iar Enter acceptă `2` și pentru a doua distanță. `Multiple` teșește un colț după altul fără a reporni comanda: selectați cele două segmente din colțul fiecărui capăt.
+
+<Session name="exercises/shaft/chamfers" caption="2. Teșiți capetele" />
+
+### 3. Oglindiți jumătatea [#mirror]
+
+Comanda [`MIRROR`](/docs/commands/mirror) (oglindire): selectați polilinia, apăsați Enter, apoi linia de oglindire de la `0,0` la `150,0`, adică axa, și Enter pentru a păstra originalul.
+
+<Session name="exercises/shaft/mirror" caption="3. Oglindiți jumătatea" />
+
+### 4. Desenați muchiile [#edges]
+
+Cu [`LINE`](/docs/commands/line), muchiile transversale vizibile, fiecare `0,30` în sus de la latura de jos: de la `2,-15` și `148,-15` la teșituri și de la `40,-15` și `100,-15` la umeri.
+
+<Session name="exercises/shaft/edges" caption="4. Desenați muchiile" />
+
+### 5. Trasați axa [#axis]
+
+Pe stratul „Axe”, axa: o linie de la `-8,0` până la `166,0` față de acesta.
+
+<Session name="exercises/shaft/axis" caption="5. Trasați axa" />
+
+### 6. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, comanda [`DIMLINEAR`](/docs/commands/dimlinear) pentru prima lungime, 40, plasată dedesubt. Comanda [`DIMCONTINUE`](/docs/commands/dimcontinue) continuă de la a doua ei linie ajutătoare: `#100,-20`, apoi `#150,-15`, tastate față de origine cu #, și Enter de două ori pentru a o încheia. O ultimă [`DIMLINEAR`](/docs/commands/dimlinear) dă lungimea totală, 150, mai jos.
+
+<Session name="exercises/shaft/dimensions" caption="6. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD de izometrie: piesă în trepte](/docs/exercises/isometric-block): Intermediar · Mecanică · Izometric
+- [Exercițiu AutoCAD 3D: roată de curea](/docs/exercises/pulley): Intermediar · Mecanică · Solid 3D
+- [Exercițiu AutoCAD 2D: bielă cu linii tangente](/docs/exercises/link): Avansat · Mecanică · 2D
+- [Exerciții AutoCAD](/docs/exercises)

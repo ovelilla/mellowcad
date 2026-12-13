@@ -1,0 +1,55 @@
+---
+title: Cum desenați planul casei în AutoCAD
+metaTitle: "Plan casă în AutoCAD, desenat pas cu pas"
+description: "Cum desenați planul unei case în AutoCAD: pereți cu OFFSET, un perete interior, goluri retezate cu TRIM, uși cu sensul de deschidere, ferestre și cote."
+type: howTo
+sourceHash: "41b2bdb216d4"
+---
+
+Un plan este casa secționată orizontal la cam un metru și jumătate înălțime și privită de sus: fiecare perete ca două linii cu grosimea lui între ele, golurile din el, ușile desenate deschise cu sensul lor de deschidere, ferestrele și cotele. Acest ghid desenează o casă cu două camere, de 8 pe 6 metri, în centimetri: o unitate este un centimetru, așa că pereții exteriori au grosimea 20, iar cel interior 10. Fiecare pas își arată desenul și istoricul liniei de comandă așa cum l-ați tasta. [Deschideți editorul](/ro/draw) alături de această pagină și urmați-o.
+
+## Pregătirea straturilor [#layers]
+
+Fiecare tip de obiect se pune pe un strat al lui, cu culoarea lui, ca să puteți dezactiva oricare dintre ele: „Pereți”, „Uși”, „Ferestre” și „Cote”. Creați-le în paleta „Manager proprietăți straturi”, <Command id="LAYER" />, și, înainte de fiecare pas, faceți curent stratul potrivit în lista verticală a straturilor. Pentru ca cotele să se citească la dimensiunea unei case, stabiliți scara generală a stilului lor de cotare în <Command id="DIMSTYLE" />: aici 12, ca textul lor să aibă înălțimea 30.
+
+## Desenarea pereților exteriori [#walls]
+
+Pe stratul „Pereți”, un dreptunghi cu <Command id="RECTANG" /> de la `0,0` la `800,600`: fața exterioară a pereților. Comanda <Command id="OFFSET" /> (decalare) o dă pe cea interioară: tastați grosimea, `20`, selectați dreptunghiul și faceți clic în interiorul lui.
+
+<Session name="floorPlanWalls" caption="Pereții exteriori: un dreptunghi și decalarea lui, cu 20 spre interior." />
+
+## Desenarea peretelui interior [#inner-wall]
+
+O linie cu <Command id="LINE" /> de la `500,20`, `0,560` în sus până la fața interioară a pereților exteriori, și o decalare cu <Command id="OFFSET" /> de `10` spre dreapta ei: peretele dintre cele două camere.
+
+<Session name="floorPlanInnerWall" caption="Peretele interior: o linie și decalarea ei, cu 10 spre dreapta." />
+
+## Tăierea golurilor [#openings]
+
+Un gol se taie între două linii transversale pe perete, spaleții lui. Desenați-le cu <Command id="LINE" />, apoi retezați cu <Command id="TRIM" /> (retezare) liniile peretelui dintre ele, cu câte un clic pe fiecare: intrarea, lată de 90, de la `100,0`; ușa interioară, lată de 80, de la `500,200`; ferestrele, late de 120, de la `200,580` în peretele de sus și de la `780,250` în cel din dreapta.
+
+<Session name="floorPlanOpenings" caption="Patru goluri: câte doi spaleți fiecare, și liniile peretelui retezate între ei." />
+
+## Desenarea ușilor [#doors]
+
+Pe stratul „Uși”, fiecare ușă este canatul ei, desenat deschis cu <Command id="LINE" />, și arcul ei de deschidere, desenat cu <Command id="ARC" />: alegeți opțiunea Center, apoi dați balamaua drept centru, începutul și sfârșitul arcului. Ambele capete sunt puncte deja desenate, colțul spaletului și capătul canatului: tastați `_END`, fixarea pe obiect Capăt pentru un singur punct, și indicați-le pe fiecare.
+
+<Session name="floorPlanDoors" caption="Fiecare ușă: canatul ei deschis la 90° și arcul de deschidere." />
+
+## Desenarea ferestrelor [#windows]
+
+Pe stratul „Ferestre”, un dreptunghi cu <Command id="RECTANG" /> umple fiecare gol de la spaletul lui, iar o linie prin mijlocul lui reprezintă geamul.
+
+<Session name="floorPlanWindows" caption="Ferestrele: un dreptunghi în fiecare gol și o linie pentru geam." />
+
+## Cotarea planului [#dimensions]
+
+Pe stratul „Cote”, cotați cu <Command id="DIMLINEAR" /> dimensiunile exterioare, apoi camerele din interior: lățimea primei camere cu <Command id="DIMLINEAR" />, apoi peretele interior și a doua cameră cu <Command id="DIMCONTINUE" />, tastate de la origine cu `#`.
+
+<Session name="floorPlanDimensions" caption="Planul cotat: 800 pe 600 la exterior, camerele în interior." />
+
+## Mai departe [#next]
+
+- Scrieți numele fiecărei camere cu <Command id="TEXT" /> și umpleți pereții cu <Command id="HATCH" /> (hașurare), indicând un punct între cele două linii ale lor.
+- Exersați cu [exercițiile](/docs/exercises): [scara în plan](/docs/exercises/stairs) și [o masă rotundă cu scaune](/docs/exercises/round-table) se desenează tot în centimetri.
+- [Coordonate](/docs/coordinates): toate felurile de a tasta un punct.

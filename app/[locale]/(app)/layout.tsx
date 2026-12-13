@@ -121,11 +121,11 @@ const fontThai = Anuphan({ subsets: ["thai"], preload: false })
 // subset, 12.3 KB for every weight (docs/i18n/he.md, "Script and font").
 const fontHebrew = Noto_Sans_Hebrew({ subsets: ["hebrew"], preload: false })
 
-// Polish's, Czech's, Hungarian's and Turkish's letters alone, before Inter and Geist
-// Mono on their pages (lib/fonts.ts, assets/fonts/README.md). The range is a literal:
-// next/font reads its options statically. One range for Latin Extended-A: only a
-// Polish, Czech, Hungarian or Turkish page names the face, and a letter it lacks there
-// falls through to Inter.
+// Polish's, Czech's, Hungarian's, Turkish's and Romanian's letters alone, before Inter
+// and Geist Mono on their pages (lib/fonts.ts, assets/fonts/README.md). The range is a
+// literal: next/font reads its options statically. Latin Extended-A and Romanian's
+// Ș ș Ț ț: only a Polish, Czech, Hungarian, Turkish or Romanian page names the face,
+// and a letter it lacks there falls through to Inter.
 const fontLettersSans = localFont({
   src: "../../../assets/fonts/inter-letters-wght.woff2",
   weight: "100 900",
@@ -134,7 +134,7 @@ const fontLettersSans = localFont({
   declarations: [
     {
       prop: "unicode-range",
-      value: "U+0104-017E",
+      value: "U+0102-017E, U+0218-021B",
     },
   ],
 })
@@ -147,7 +147,7 @@ const fontLettersMono = localFont({
   declarations: [
     {
       prop: "unicode-range",
-      value: "U+0104-017E",
+      value: "U+0102-017E, U+0218-021B",
     },
   ],
 })

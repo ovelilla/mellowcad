@@ -1,0 +1,68 @@
+---
+title: "Comanda DIMCONTINUE în AutoCAD: cotare în lanț"
+metaTitle: "DIMCONTINUE (DCO) în AutoCAD: cotare în lanț"
+description: "Cum înșiră comanda DIMCONTINUE (DCO) din AutoCAD cote cap la cap de la ultima: originile următoare, Select și Undo. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii DIMCONTINUE în AutoCAD?","answer":"DCO, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _DIMCONTINUE în orice limbă a AutoCAD-ului."},{"question":"Care este diferența dintre DIMCONTINUE și DIMBASELINE?","answer":"DIMCONTINUE pune cotele cap la cap pe un singur rând, fiecare de unde s-a terminat cea dinainte. DIMBASELINE le măsoară pe toate de la aceeași linie ajutătoare, fiecare pe un rând mai departe."},{"question":"Cum continui de la o cotă care nu este ultima?","answer":"Apăsați Enter la prima solicitare sau alegeți Select, apoi alegeți cota lângă linia ajutătoare de la care se continuă: lanțul crește de acolo."},{"question":"De ce îmi cere DIMCONTINUE să selectez o cotă?","answer":"Nu are nicio cotă de continuat: nu s-a creat nicio cotă liniară sau aliniată de la deschiderea desenului, ca în AutoCAD după deschiderea unuia, sau ultima creată este unghiulară. Alegeți cota de la care să continue."}]
+---
+
+Comanda DIMCONTINUE (cotare în lanț) desenează un lanț de cote cap la cap: fiecare începe la a doua linie ajutătoare a celei dinainte și măsoară până la următorul punct pe care îl dați, pe aceeași linie de cotă. Continuă ultima cotă liniară sau aliniată creată de la deschiderea desenului, așa că urmează de obicei după [`DIMLINEAR`](/docs/commands/dimlinear) sau [`DIMALIGNED`](/docs/commands/dimaligned); dacă nu există niciuna, întreabă pe care să o continue. Linia de comandă afișează fiecare valoare măsurată pe măsură ce cota este creată. Enter la solicitarea originii alege `Select`, iar Enter acolo încheie comanda, ca Esc.
+
+Ca în AutoCAD, fiecare cotă nouă măsoară pe direcția bazei și preia stilul de cotare și stratul bazei, cu culoarea, tipul de linie și grosimea de linie curente.
+
+- **Comandă:** `DIMCONTINUE`
+- **Aliasuri:** `DCO`
+- **Panou:** [Adnotare](/docs/commands#annotate)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `DCO` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="dimcontinue" caption="Un profil în trepte cotat 30, apoi continuat cu 40 și 30 pe aceeași linie: două origini, apoi Enter de două ori." />
+
+## Opțiuni [#options]
+
+### `Select` (`S`) [#select]
+
+Cere cota de la care să continue: alegeți una liniară sau aliniată, lângă linia ajutătoare de la care se continuă. Un punct tastat acolo alege și el. O cotă de rază sau de diametru este refuzată cu `Linear, ordinate, or angular associative dimension required.`, iar întrebarea se repetă.
+
+### `Undo` (`U`) [#undo]
+
+Retrage ultima cotă din lanț și continuă de la cea dinainte, de câte ori există cote. Când nu mai rămâne niciuna, răspunsul este `Command has been completely undone.`, iar solicitarea rămâne.
+
+## Ce nu face încă [#missing]
+
+O cotă nu este asociativă: un lanț nu urmează obiectele pe care le măsoară. O cotă unghiulară nu poate fi continuată: AutoCAD continuă una creată ultima sau aleasă; aici, creată ultima, comanda cere o cotă, iar aleasă, este refuzată ca una de rază. Cotele de coordonate nu există încă.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimcontinue--dco--es-acocontinua--acocont--pt-br-cotaserie--cse--dimcont--fr-cotcont--cotn--it-dimcontinua--dco--de-bemweiter--bmwt--ru-рзмцепь--рцп--pl-wymszereg--ws--wymsz--cs-kótyřet--kre--kotyre--hu-méretfolytat--mfo--mfoly)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii DIMCONTINUE în AutoCAD?
+
+`DCO`, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar `_DIMCONTINUE` în orice limbă a AutoCAD-ului.
+
+### Care este diferența dintre DIMCONTINUE și DIMBASELINE?
+
+DIMCONTINUE pune cotele cap la cap pe un singur rând, fiecare de unde s-a terminat cea dinainte. [`DIMBASELINE`](/docs/commands/dimbaseline) le măsoară pe toate de la aceeași linie ajutătoare, fiecare pe un rând mai departe.
+
+### Cum continui de la o cotă care nu este ultima?
+
+Apăsați Enter la prima solicitare sau alegeți `Select`, apoi alegeți cota lângă linia ajutătoare de la care se continuă: lanțul crește de acolo.
+
+### De ce îmi cere DIMCONTINUE să selectez o cotă?
+
+Nu are nicio cotă de continuat: nu s-a creat nicio cotă liniară sau aliniată de la deschiderea desenului, ca în AutoCAD după deschiderea unuia, sau ultima creată este unghiulară. Alegeți cota de la care să continue.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: arbore în trepte](/docs/exercises/shaft)
+
+## Comenzi înrudite [#related]
+
+- [Comanda DIMBASELINE în AutoCAD: cotare cu bază comună](/docs/commands/dimbaseline)
+- [Comanda DIMLINEAR în AutoCAD: cotare liniară](/docs/commands/dimlinear)
+- [Comanda DIMSPACE în AutoCAD: alinierea și spațierea cotelor](/docs/commands/dimspace)
+- [Comanda DIMALIGNED în AutoCAD: cotă aliniată](/docs/commands/dimaligned)

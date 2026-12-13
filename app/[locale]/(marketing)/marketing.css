@@ -191,11 +191,13 @@
    Extended file (85 KB); Czech's EKVID, in the commands sentence, has none.
    «Tiếng Việt» too: its ế and ệ are in Inter's Vietnamese file. And
    «Ελληνικά»: Google's Inter declares its Greek by unicode-range on every
-   page, 18.9 KB, where only a Greek page names Greek's own cut face. */
+   page, 18.9 KB, where only a Greek page names Greek's own cut face. And
+   «Română»: its ă is in Inter's Latin Extended file, as Č. */
 html:not(:lang(ru)) :lang(ru),
 html:not(:lang(cs)) a:lang(cs),
 html:not(:lang(vi)) a:lang(vi),
-html:not(:lang(el)) a:lang(el) {
+html:not(:lang(el)) a:lang(el),
+html:not(:lang(ro)) a:lang(ro) {
   font-family: ui-sans-serif, system-ui, sans-serif;
 }
 

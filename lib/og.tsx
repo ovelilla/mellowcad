@@ -145,8 +145,8 @@ export const RTL_CARD_FONTS = {
 } as const
 
 /**
- * Inter and Geist Mono, each with its Cyrillic subset and the Polish, Czech, Hungarian and
- * Turkish letters behind it. WHY a family of its own: Satori takes a glyph a face lacks from
+ * Inter and Geist Mono, each with its Cyrillic subset and the Polish, Czech, Hungarian,
+ * Turkish and Romanian letters behind it. WHY a family of its own: Satori takes a glyph a face lacks from
  * the families the text names, not from another face of the same name, and
  * next/og fetched a regular Noto for the Cyrillic instead (the Russian card's
  * thin letters).

@@ -1,0 +1,66 @@
+---
+title: "Comanda ROTATE în AutoCAD: rotirea obiectelor"
+metaTitle: "ROTATE (RO) în AutoCAD: rotire"
+description: "Cum funcționează ROTATE (RO) din AutoCAD: punct de bază și unghi, Copy pentru a păstra originalul, Reference pentru rotire la un unghi. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii ROTATE în AutoCAD?","answer":"RO, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și _ROTATE în orice limbă a AutoCAD-ului."},{"question":"Cum rotesc un obiect ca să se alinieze cu altul în AutoCAD?","answer":"Alegeți Reference, indicați două puncte de-a lungul muchiei obiectului, apoi alegeți Points și indicați două puncte de-a lungul liniei pe care trebuie să o urmeze."},{"question":"Cum rotesc un obiect și păstrez originalul?","answer":"Alegeți Copy înainte de a da unghiul: copia se rotește, iar originalul rămâne."},{"question":"De ce rotește ROTATE în sensul greșit?","answer":"Un unghi pozitiv rotește în sens trigonometric, cum spune ANGDIR în primul rând. Tastați un unghi negativ, -30, pentru a roti în sens orar."}]
+---
+
+Comanda ROTATE (rotire) rotește obiectele selectate în jurul unui punct de bază: selectați-le, dați punctul de bază, apoi unghiul – tastat sau indicat ca un punct a cărui direcție față de punctul de bază este unghiul. Primul ei rând spune care sens este pozitiv, implicit cel trigonometric (ANGDIR), și unde se află 0 (ANGBASE). Enter la unghi repetă ultima rotire, 0 într-un desen nou. Obiectele se rotesc în jurul unei axe paralele cu axa Z a UCS-ului, care trece prin punctul de bază, așa că în 3D își păstrează înălțimea. Rotirea este un singur pas pe care Anulare îl ia înapoi.
+
+- **Comandă:** `ROTATE`
+- **Aliasuri:** `RO`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `RO` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="rotate" caption="Un dreptunghi rotit cu 30° în jurul colțului său cu Copy, originalul fiind păstrat." />
+
+## Opțiuni [#options]
+
+### `Copy` (`C`) [#copy]
+
+Rotește o copie și lasă obiectele pe loc, afișând `Rotating a copy of the selected objects.`. Solicitarea cere apoi din nou unghiul.
+
+### `Reference` (`R`) [#reference]
+
+Rotește de la un unghi pe care îl aveți la cel pe care îl doriți: cere unghiul de referință (tastat sau două puncte care îl măsoară), apoi unghiul nou, și rotește cu diferența. Pentru a aduce o muchie înclinată la orizontală, indicați cele două capete ale ei ca referință și tastați 0.
+
+### `Points` (`P`) [#points]
+
+La unghiul nou al opțiunii `Reference`: unghiul nou este cel al unei linii între două puncte pe care le indicați, astfel încât obiectele se aliniază cu o muchie deja desenată.
+
+## Ce nu face încă [#missing]
+
+Cât timp dați unghiul, setul rotit urmărește cursorul în culoarea fiecărui obiect, dar nu și cu tipul de linie sau grosimea de linie.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#rotate--ro--es-gira--gi--pt-br-rotac--ro--fr-rotation--ri--it-ruota--ru--de-drehen--dh--ru-повернуть--пов--pl-obróć--ob--cs-otoč--ot--hu-forgat--for)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii ROTATE în AutoCAD?
+
+`RO`, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și `_ROTATE` în orice limbă a AutoCAD-ului.
+
+### Cum rotesc un obiect ca să se alinieze cu altul în AutoCAD?
+
+Alegeți `Reference`, indicați două puncte de-a lungul muchiei obiectului, apoi alegeți `Points` și indicați două puncte de-a lungul liniei pe care trebuie să o urmeze.
+
+### Cum rotesc un obiect și păstrez originalul?
+
+Alegeți `Copy` înainte de a da unghiul: copia se rotește, iar originalul rămâne.
+
+### De ce rotește ROTATE în sensul greșit?
+
+Un unghi pozitiv rotește în sens trigonometric, cum spune ANGDIR în primul rând. Tastați un unghi negativ, `-30`, pentru a roti în sens orar.
+
+## Comenzi înrudite [#related]
+
+- [Comanda MOVE în AutoCAD: mutarea obiectelor](/docs/commands/move)
+- [Comanda COPY în AutoCAD: copierea obiectelor](/docs/commands/copy)
+- [Comanda MIRROR în AutoCAD: oglindire](/docs/commands/mirror)
+- [Comanda SCALE în AutoCAD: scalarea obiectelor](/docs/commands/scale)

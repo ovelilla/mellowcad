@@ -1,0 +1,82 @@
+---
+title: "Comanda ARRAYPOLAR în AutoCAD: matrice polară"
+metaTitle: "Matrice polară în AutoCAD: comanda ARRAYPOLAR"
+description: "Cum funcționează comanda ARRAYPOLAR din AutoCAD: centrul, elementele, unghiul dintre ele sau unghiul umplut, elementele rotite. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum fac o matrice polară?","answer":"Tastați ARRAYPOLAR, selectați obiectele, apăsați Enter și selectați punctul central; sau tastați AR pentru ARRAY și alegeți POlar după obiecte. Apoi alegeți Items pentru a stabili câte și apăsați Enter pentru a o crea."},{"question":"Cum multiplic obiecte pe o parte dintr-un cerc?","answer":"Alegeți Fill și tastați unghiul: 180 așază elementele pe o jumătate de cerc în sens invers acelor de ceasornic, -180 în sensul acelor de ceasornic. Numărul de elemente se păstrează, primul și ultimul la capetele unghiului."},{"question":"Cum împiedic rotirea elementelor?","answer":"Alegeți ROTate și răspundeți No: fiecare element este deplasat în jurul centrului fără să se rotească."},{"question":"Cum schimb raza unei matrice polare?","answer":"Selectați matricea și trageți manipulatorul ei pătrat din punctul de bază spre centru sau în sens opus: distanța până la centru este noua rază. Sau tastați din nou „Rază” în paleta „Proprietăți”."}]
+---
+
+Comanda ARRAYPOLAR copiază o selecție în jurul unui punct central, ca un singur obiect matrice. Cere obiectele, spune tipul și dacă matricea este asociativă, cere punctul central și arată matricea imediat: 6 elemente pe o rotație completă, fiecare rotit pe măsură ce înconjoară centrul. Apoi o singură solicitare o editează live până când Enter o creează, prin opțiunile ei sau prin manipulatoarele previzualizării, ca în AutoCAD. Obiectele selectate devin primul ei element.
+
+- **Comandă:** `ARRAYPOLAR`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `ARRAYPOLAR` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="arraypolar" caption="O gaură a unei flanșe multiplicată în matrice în jurul centrului flanșei: 8 elemente pe o rotație completă." />
+
+## Opțiuni [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+`Yes`, valoarea implicită, creează un singur obiect matrice, pe care manipulatoarele și paleta „Proprietăți” îl modifică ulterior; `No` creează copii separate lângă obiectele selectate. Răspunsul se păstrează pe durata sesiunii, și pentru ARRAYRECT și ARRAYPATH.
+
+### `Items` (`I`) [#items]
+
+Numărul de elemente, de la 1 la 32767; unghiul pe care îl umplu se păstrează.
+
+### `Angle between` (`A`) [#angle-between]
+
+Unghiul de la un element la următorul. Unghiul umplut devine atâția pași, cu direcția păstrată, și o rotație completă odată ce ajung la 360°.
+
+### `Fill angle` (`F`) [#fill-angle]
+
+Unghiul pe care îl umplu elementele, pozitiv în sens invers acelor de ceasornic și negativ în sensul acelor de ceasornic; numărul de elemente se păstrează. Pe o rotație completă, elementele sunt la distanța unei rotații împărțite la numărul lor; pe mai puțin, ultimul cade la capătul unghiului.
+
+### `ROTate items` (`ROT`) [#rotate-items]
+
+`Yes`, valoarea implicită, rotește fiecare element pe măsură ce înconjoară centrul; `No` doar îl deplasează, astfel încât fiecare element stă ca primul.
+
+### `eXit` (`X`) [#exit]
+
+Creează matricea și încheie comanda, ca Enter.
+
+## Ce nu face încă [#missing]
+
+Base point; Axis of rotation, pentru o matrice în jurul unei axe în spațiu; ROWs și Levels, pentru inele de elemente și copii suprapuse pe Z; Expression, care leagă o valoare de parametrii desenului. Meniurile manipulatoarelor matricei (Stretch Radius, Item Count, Fill Angle…) și Ctrl pentru a trece prin ele.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arraypolar--es-matrizpolar--pt-br-matrizpolar--fr-reseaupolaire--it-seriepolare--de-reihekreis--ru-массивкруг--pl-szykbiegun--cs-polárpole--hu-kiosztpoláris)
+
+## Întrebări [#questions]
+
+### Cum fac o matrice polară?
+
+Tastați `ARRAYPOLAR`, selectați obiectele, apăsați Enter și selectați punctul central; sau tastați `AR` pentru [`ARRAY`](/docs/commands/array) și alegeți `POlar` după obiecte. Apoi alegeți `Items` pentru a stabili câte și apăsați Enter pentru a o crea.
+
+### Cum multiplic obiecte pe o parte dintr-un cerc?
+
+Alegeți `Fill` și tastați unghiul: 180 așază elementele pe o jumătate de cerc în sens invers acelor de ceasornic, -180 în sensul acelor de ceasornic. Numărul de elemente se păstrează, primul și ultimul la capetele unghiului.
+
+### Cum împiedic rotirea elementelor?
+
+Alegeți `ROTate` și răspundeți `No`: fiecare element este deplasat în jurul centrului fără să se rotească.
+
+### Cum schimb raza unei matrice polare?
+
+Selectați matricea și trageți manipulatorul ei pătrat din punctul de bază spre centru sau în sens opus: distanța până la centru este noua rază. Sau tastați din nou „Rază” în paleta „Proprietăți”.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange)
+- [Exercițiu AutoCAD 2D: masă rotundă cu scaune](/docs/exercises/round-table)
+
+## Comenzi înrudite [#related]
+
+- [Comanda ARRAY în AutoCAD: matrice rectangulară, polară și pe traseu](/docs/commands/array)
+- [Comanda ARRAYRECT în AutoCAD: matrice rectangulară](/docs/commands/arrayrect)
+- [Comanda ARRAYPATH în AutoCAD: matrice pe traseu](/docs/commands/arraypath)
+- [Comanda ROTATE în AutoCAD: rotirea obiectelor](/docs/commands/rotate)

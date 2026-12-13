@@ -1,0 +1,77 @@
+---
+title: "Comanda CHPROP în AutoCAD: schimbarea proprietăților"
+metaTitle: "CHPROP în AutoCAD: schimbarea proprietăților"
+description: "CHPROP din AutoCAD schimbă din linia de comandă culoarea, stratul, tipul de linie și scara lui, grosimea de linie sau grosimea. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Există un alias pentru CHPROP în AutoCAD?","answer":"Nu are alias: tastați CHPROP, sau _CHPROP în orice limbă a AutoCAD-ului. Enter în linia de comandă, fără nicio comandă activă, o repetă."},{"question":"Care este diferența dintre CHPROP și PROPERTIES?","answer":"Schimbă aceleași proprietăți. PROPERTIES le arată într-o paletă, împreună cu geometria fiecărui obiect; CHPROP le cere în linia de comandă, ceea ce vă ține mâinile pe tastatură."},{"question":"Cum schimb culoarea obiectelor din linia de comandă?","answer":"Tastați CHPROP, selectați obiectele, apăsați Enter, alegeți Color și tastați culoarea, de exemplu 1 pentru roșu. Apăsați din nou Enter pentru a termina."},{"question":"Cum mut mai multe obiecte pe alt strat?","answer":"Rulați CHPROP, selectați-le, alegeți LAyer și tastați numele stratului. Stratul trebuie să existe: creați-l mai întâi în LAYER."}]
+---
+
+Comanda CHPROP schimbă proprietățile obiectelor pe care le selectați, în linia de comandă: rândurile secțiunii „General” din paleta „Proprietăți”, puse ca solicitări. Selectați obiectele, sau selectați-le înainte de comandă, apoi alegeți o proprietate de schimbat; după fiecare cere din nou una, până când Enter o încheie. Solicitarea fiecărei proprietăți oferă ca valoare implicită valoarea setului, `varies` acolo unde obiectele diferă, iar Enter acolo lasă fiecărui obiect valoarea lui. Ce setați se aplică la încheierea comenzii, deci Esc lasă fiecare obiect cum era. Obiectele de pe un strat blocat sunt numărate și lăsate deoparte, fiecare afișând `The object is on a locked layer.`. Întreaga rulare este un singur pas pe care `U` îl anulează.
+
+- **Comandă:** `CHPROP`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `CHPROP` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="chprop" caption="CHPROP pe o linie care traversează gaura unei plăci: culoarea 1 și tipul de linie CENTER, o axă, pe stratul pe care era." />
+
+## Opțiuni [#options]
+
+### `Color` (`C`) [#color]
+
+Un număr de culoare de la 1 la 255, un nume precum `red`, `BYLAYER`, sau `Truecolor` și valorile lui `Red,Green,Blue`, așa cum le ia [`COLOR`](/docs/commands/color); ce refuză COLOR se refuză și aici și se cere din nou.
+
+### `LAyer` (`LA`) [#layer]
+
+Numele unui strat, cu orice fel de litere. Un nume care nu poate fi al unui strat afișează `Invalid layer name.`, unul care nu există în desen spune că nu poate fi găsit; amândouă întreabă din nou. CHPROP nu creează straturi.
+
+### `LType` (`LT`) [#ltype]
+
+Numele unui tip de linie, cu orice fel de litere, sau `ByLayer`. Unul pe care desenul nu l-a încărcat se încarcă din acad.lin, fișierul AutoCAD-ului în inci, cum face AutoCAD chiar și într-un desen metric; un nume care lipsește și din acel fișier spune că nu este găsit și revine la solicitarea proprietății.
+
+### `ltScale` (`S`) [#ltscale]
+
+Scara proprie a tipului de linie a obiectelor, care o înmulțește pe cea a comenzii [`LTSCALE`](/docs/commands/ltscale) doar pentru ele: o distanță, tastată sau măsurată prin două puncte; una negativă este luată ca mărimea ei, iar 0 afișează `Value must be nonzero.` și întreabă din nou.
+
+### `LWeight` (`LW`) [#lweight]
+
+O grosime de linie în milimetri, rotunjită la cea standard cea mai apropiată, cum o rotunjește [`LWEIGHT`](/docs/commands/lweight), sau `ByLayer`; `?` le listează.
+
+### `Thickness` (`T`) [#thickness]
+
+O distanță, tastată sau măsurată prin două puncte, inclusiv negativă și zero. Se setează pe liniile, cercurile, arcele și poliliniile din set, de-a lungul normalei proprii a fiecăruia; pentru orice alt tip spune, la încheiere, că nu îi poate schimba grosimea.
+
+## Ce nu face încă [#missing]
+
+TRansparency, Material și Annotative, pe care obiectele de aici nu le au, deci solicitarea nu le listează. ByBlock la Color, LType și LWeight, și Default la LWeight. Cărțile de culori (color books). Grosimea unui text și a unei definiții de atribut, lăsate cum sunt. CHANGE, a cărei opțiune Properties pune aceeași solicitare, cu Elev.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#chprop--es-cambprop--pt-br-altprop--fr-chprop--it-caprop--de-eigändr--ru-свойства--pl-zmcechy--cs-změnav--hu-tvált)
+
+## Întrebări [#questions]
+
+### Există un alias pentru CHPROP în AutoCAD?
+
+Nu are alias: tastați `CHPROP`, sau `_CHPROP` în orice limbă a AutoCAD-ului. Enter în linia de comandă, fără nicio comandă activă, o repetă.
+
+### Care este diferența dintre CHPROP și PROPERTIES?
+
+Schimbă aceleași proprietăți. [`PROPERTIES`](/docs/commands/properties) le arată într-o paletă, împreună cu geometria fiecărui obiect; CHPROP le cere în linia de comandă, ceea ce vă ține mâinile pe tastatură.
+
+### Cum schimb culoarea obiectelor din linia de comandă?
+
+Tastați `CHPROP`, selectați obiectele, apăsați Enter, alegeți `Color` și tastați culoarea, de exemplu `1` pentru roșu. Apăsați din nou Enter pentru a termina.
+
+### Cum mut mai multe obiecte pe alt strat?
+
+Rulați CHPROP, selectați-le, alegeți `LAyer` și tastați numele stratului. Stratul trebuie să existe: creați-l mai întâi în [`LAYER`](/docs/commands/layer).
+
+## Comenzi înrudite [#related]
+
+- [Comanda PROPERTIES în AutoCAD: paleta „Proprietăți”](/docs/commands/properties)
+- [Comanda MATCHPROP în AutoCAD: copierea proprietăților](/docs/commands/matchprop)
+- [Comanda COLOR în AutoCAD: culoarea obiectelor](/docs/commands/color)
+- [Comanda LAYER în AutoCAD: gestionarea straturilor (layere)](/docs/commands/layer)

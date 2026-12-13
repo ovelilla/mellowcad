@@ -1,0 +1,68 @@
+---
+title: "Comanda SCALE în AutoCAD: scalarea obiectelor"
+metaTitle: "SCALE (SC) în AutoCAD: scalare"
+description: "Cum mărește sau micșorează SCALE (SC) din AutoCAD obiecte față de un punct de bază: factor, Copy, Reference pentru o lungime cunoscută. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii SCALE în AutoCAD?","answer":"SC, apoi Enter sau tasta Spațiu. _SCALE merge în orice limbă a AutoCAD-ului."},{"question":"Cum scalez cu o referință în AutoCAD?","answer":"Alegeți Reference la factor, indicați cele două capete ale unei muchii a cărei lungime o cunoașteți, apoi tastați lungimea pe care trebuie să o aibă. Tot ce este selectat se scalează cu lungimea nouă împărțită la cea veche, așa că un desen la o mărime greșită se corectează pornind de la o singură cotă cunoscută."},{"question":"Cum scalez un obiect și păstrez originalul?","answer":"Alegeți Copy la factor: se scalează copia, iar originalul rămâne unde era."},{"question":"Cum schimb scara tipului de linie în AutoCAD?","answer":"Nu cu SCALE, care redimensionează obiectele: LTSCALE stabilește cât de lungi se desenează liniuțele și spațiile fiecărui tip de linie."},{"question":"Cum setez o scară de imprimare sau de layout?","answer":"MellowCAD nu are layouturi, ferestre de vizualizare sau imprimare: desenați la scară reală în spațiul model, iar SCALE schimbă mărimea obiectelor înseși, nu felul în care s-ar imprima."}]
+---
+
+Comanda SCALE (scalare) mărește sau micșorează obiectele selectate față de un punct de bază, care rămâne pe loc: un factor de 2 le dublează, `0.5` le înjumătățește, la fel în toate direcțiile. Selectați obiectele, indicați punctul de bază, apoi tastați factorul sau mutați cursorul și indicați: obiectele îl urmează. Enter acolo, fără nimic tastat, scalează cu ultimul factor folosit. Fiecare rulare este un singur pas pe care Anulare îl ia înapoi.
+
+Scalează tot ce ia, ca AutoCAD: modelul unei hașuri crește odată cu conturul ei, o cotă își măsoară noua lungime, un obiect aflat deasupra planului se scalează și pe Z față de punctul de bază.
+
+- **Comandă:** `SCALE`
+- **Aliasuri:** `SC`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `SC` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="scale" caption="O placă și gaura ei scalate pe o copie cu Reference, față de colțul ei: muchia lungă de 40 este indicată, apoi devine 60." />
+
+## Opțiuni [#options]
+
+### `Copy` (`C`) [#copy]
+
+Scalează o copie și lasă obiectele cum erau: afișează `Scaling a copy of the selected objects.` și cere din nou factorul, cu `Copy` încă în listă.
+
+### `Reference` (`R`) [#reference]
+
+Cere o lungime de referință, tastată sau indicată prin două puncte, apoi lungimea pe care trebuie să o aibă: factorul este lungimea nouă împărțită la cea de referință. Lungimea nouă se tastează sau este un punct a cărui distanță față de punctul de bază o dă; `Points` cere în schimb două puncte și măsoară între ele. Ambele lungimi propun ultimele valori date, 1 într-un desen nou.
+
+## Ce nu face încă [#missing]
+
+Enter la primul sau la al doilea punct al opțiunii `Points` încheie comanda fără scalare, pe când AutoCAD scalează cu valoarea citită acolo de cursor. Un factor foarte mic se aplică fără niciun mesaj, pe când AutoCAD spune că îl ignoră. Obiectele trase se desenează cum le trage [`MOVE`](/docs/commands/move), doar în culoarea lor.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#scale--sc--es-escala--es--pt-br-escala--es--fr-echelle--eh--it-scala--ss--de-varia--v--ru-масштаб--мш--pl-skala--s--cs-měřítko--me--hu-lépték--le)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii SCALE în AutoCAD?
+
+`SC`, apoi Enter sau tasta Spațiu. `_SCALE` merge în orice limbă a AutoCAD-ului.
+
+### Cum scalez cu o referință în AutoCAD?
+
+Alegeți `Reference` la factor, indicați cele două capete ale unei muchii a cărei lungime o cunoașteți, apoi tastați lungimea pe care trebuie să o aibă. Tot ce este selectat se scalează cu lungimea nouă împărțită la cea veche, așa că un desen la o mărime greșită se corectează pornind de la o singură cotă cunoscută.
+
+### Cum scalez un obiect și păstrez originalul?
+
+Alegeți `Copy` la factor: se scalează copia, iar originalul rămâne unde era.
+
+### Cum schimb scara tipului de linie în AutoCAD?
+
+Nu cu SCALE, care redimensionează obiectele: [`LTSCALE`](/docs/commands/ltscale) stabilește cât de lungi se desenează liniuțele și spațiile fiecărui tip de linie.
+
+### Cum setez o scară de imprimare sau de layout?
+
+MellowCAD nu are layouturi, ferestre de vizualizare sau imprimare: desenați la scară reală în spațiul model, iar SCALE schimbă mărimea obiectelor înseși, nu felul în care s-ar imprima.
+
+## Comenzi înrudite [#related]
+
+- [Comanda ROTATE în AutoCAD: rotirea obiectelor](/docs/commands/rotate)
+- [Comanda MOVE în AutoCAD: mutarea obiectelor](/docs/commands/move)
+- [Comanda STRETCH în AutoCAD: deformare](/docs/commands/stretch)
+- [Comanda LTSCALE în AutoCAD: scara tipului de linie](/docs/commands/ltscale)

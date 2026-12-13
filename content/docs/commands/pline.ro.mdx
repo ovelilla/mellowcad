@@ -1,0 +1,113 @@
+---
+title: "Comanda PLINE în AutoCAD: desenarea unei polilinii"
+metaTitle: "PLINE (PL) în AutoCAD: polilinie"
+description: "Cum funcționează comanda PLINE (PL) din AutoCAD, pas cu pas: linii și arce într-o polilinie, Width, Length, Close. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii PLINE în AutoCAD?","answer":"PL, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și _PLINE în orice limbă a AutoCAD-ului."},{"question":"Cum desenez o polilinie curbă în AutoCAD?","answer":"Alegeți Arc: fiecare punct încheie apoi un arc tangent la segmentul dinaintea lui, până la Line. Pentru a netezi prin vârfurile ei o polilinie deja desenată, folosiți PEDIT cu opțiunea Fit sau Spline."},{"question":"De ce se desenează polilinia mea groasă?","answer":"O lățime dată într-o comandă PLINE anterioară se păstrează, iar următoarea polilinie pornește cu ea, cum spune rândul de după punctul ei de start. Alegeți Width și dați 0 de două ori pentru a desena din nou subțire. Cu FILL dezactivată, poliliniile late apar doar cu contur."},{"question":"Cum unesc liniile într-o polilinie?","answer":"Rulați JOIN și selectați linii, arce și polilinii care se întâlnesc cap la cap: fiecare lanț devine o singură polilinie. Sau rulați PEDIT pe o linie, răspundeți Yes ca s-o transformați în polilinie și adăugați restul cu Join."},{"question":"Cum aflu aria sau lungimea unei polilinii?","answer":"Rulați AREA, apăsați Enter pentru Object și indicați polilinia: una închisă își raportează aria și perimetrul, una deschisă lungimea."}]
+---
+
+Comanda PLINE (polilinie) desenează o polilinie: un singur obiect alcătuit din segmente drepte și arce unite cap la cap, fiecare cu lățimea sa. După punctul de start afișează lățimea curentă; apoi fiecare punct adaugă un segment, până când Enter sau `Close` o încheie. Ca în AutoCAD, începe cu linii: `Arc` trece la arce, fiecare tangent la segmentul dinaintea lui, iar `Line` revine la linii. Enter la punctul de start continuă de la capătul ultimei linii, ultimului arc sau ultimei polilinii desenate.
+
+- **Comandă:** `PLINE`
+- **Aliasuri:** `PL`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `PL` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="pline" caption="O linie, un arc tangent și o linie înapoi, apoi un vârf de săgeată lat de 10 care se îngustează până la 0: o singură polilinie." />
+
+## Opțiuni [#options]
+
+### `Arc` (`A`) [#arc]
+
+Modul arc: fiecare punct final desenează un arc tangent la ultimul segment sau, ca prim segment, pornind în direcția în care se termină ultima linie, ultimul arc sau ultima polilinie desenată. Țineți apăsat Ctrl pentru a-i schimba sensul. Opțiunile de mai jos dau forma arcului următor.
+
+### `Close` (`C`) [#close]
+
+Apare odată ce există un segment: închide polilinia înapoi la începutul ei și încheie comanda; în modul arc, cu un arc tangent.
+
+### `Halfwidth` (`H`) [#halfwidth]
+
+Ca `Width`, dar fiecare lățime se măsoară de la axa segmentului la marginea lui.
+
+### `Length` (`L`) [#length]
+
+O linie de lungimea pe care o dați, în direcția în care merge polilinia: în prelungirea ultimului segment sau tangentă la ultimul arc. O lungime negativă merge înapoi.
+
+### `Undo` (`U`) [#undo]
+
+Anulează ultimul segment și continuă în modul celui dinainte. Când nu mai rămâne niciunul, afișează `All segments already undone.`
+
+### `Width` (`W`) [#width]
+
+Lățimea de start, apoi lățimea de capăt, fiecare tastată sau indicată de la ultimul vârf: de la 10 la 0 se îngustează până la un punct, ca un vârf de săgeată. Lățimea de capăt se păstrează pentru segmentele următoare și, ca PLINEWID, pentru următoarea comandă PLINE.
+
+### `Angle` (`A`) [#angle]
+
+Modul arc: unghiul la centru al arcului, apoi punctul lui final, centrul sau raza.
+
+### `CEnter` (`CE`) [#center]
+
+Modul arc: centrul arcului, apoi punctul lui final, unghiul la centru sau lungimea coardei.
+
+### `Direction` (`D`) [#direction]
+
+Modul arc: direcția în care arcul pleacă din ultimul vârf, în locul tangentei, apoi punctul lui final.
+
+### `Line` (`L`) [#line]
+
+Modul arc: revenire la segmente drepte.
+
+### `Radius` (`R`) [#radius]
+
+Modul arc: raza arcului, apoi punctul lui final sau unghiul la centru. O rază negativă desenează arcul mare.
+
+### `Second pt` (`S`) [#second-pt]
+
+Modul arc: un punct prin care trece arcul, apoi punctul lui final: un arc prin trei puncte.
+
+## Ce nu face încă [#missing]
+
+PLINEGEN: o polilinie nouă își așază tipul de linie segment cu segment, ca la PLINEGEN 0 (opțiunea Ltype gen a comenzii PEDIT îl activează pentru o polilinie). Un tip de linie întreruptă pe un segment lat se desenează plin. Previzualizarea unui segment lat nu se desenează într-o nuanță mai estompată, iar solicitarea arcului este scrisă pe un singur rând, acolo unde AutoCAD o rupe în două.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#pline--pl--es-pol--pl--pt-br-plinha--pl--fr-polyligne--po--polylign--it-plinea--pl--de-plinie--pl--ru-плиния--пл--pl-plinia--pl--cs-křivka--k--hu-vlánc--vl)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii PLINE în AutoCAD?
+
+`PL`, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și `_PLINE` în orice limbă a AutoCAD-ului.
+
+### Cum desenez o polilinie curbă în AutoCAD?
+
+Alegeți `Arc`: fiecare punct încheie apoi un arc tangent la segmentul dinaintea lui, până la `Line`. Pentru a netezi prin vârfurile ei o polilinie deja desenată, folosiți [`PEDIT`](/docs/commands/pedit) cu opțiunea `Fit` sau `Spline`.
+
+### De ce se desenează polilinia mea groasă?
+
+O lățime dată într-o comandă PLINE anterioară se păstrează, iar următoarea polilinie pornește cu ea, cum spune rândul de după punctul ei de start. Alegeți `Width` și dați 0 de două ori pentru a desena din nou subțire. Cu `FILL` dezactivată, poliliniile late apar doar cu contur.
+
+### Cum unesc liniile într-o polilinie?
+
+Rulați [`JOIN`](/docs/commands/join) și selectați linii, arce și polilinii care se întâlnesc cap la cap: fiecare lanț devine o singură polilinie. Sau rulați [`PEDIT`](/docs/commands/pedit) pe o linie, răspundeți `Yes` ca s-o transformați în polilinie și adăugați restul cu `Join`.
+
+### Cum aflu aria sau lungimea unei polilinii?
+
+Rulați [`AREA`](/docs/commands/area), apăsați Enter pentru `Object` și indicați polilinia: una închisă își raportează aria și perimetrul, una deschisă lungimea.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: scară în plan](/docs/exercises/stairs)
+- [Exercițiu AutoCAD 2D: parcelă de teren](/docs/exercises/plot-of-land)
+- [Exercițiu AutoCAD 2D: arbore în trepte](/docs/exercises/shaft)
+- [Exercițiu AutoCAD 3D: roată de curea](/docs/exercises/pulley)
+
+## Comenzi înrudite [#related]
+
+- [Comanda PEDIT în AutoCAD: editarea poliliniilor](/docs/commands/pedit)
+- [Comanda JOIN în AutoCAD: unirea obiectelor](/docs/commands/join)
+- [Comanda RECTANG în AutoCAD: desenarea unui dreptunghi](/docs/commands/rectang)
+- [Comanda EXPLODE în AutoCAD: explodarea obiectelor](/docs/commands/explode)

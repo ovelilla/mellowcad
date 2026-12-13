@@ -1,0 +1,46 @@
+---
+title: "Exercițiu AutoCAD 2D: parcelă de teren"
+metaTitle: "Exercițiu AutoCAD: aria și laturile unei parcele"
+description: "Desenați în AutoCAD o parcelă din lungimile și unghiurile laturilor, cu coordonate polare, apoi măsurați-i aria și cotați-o. Gratuit, pas cu pas, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați această parcelă, în metri, din lungimile și direcțiile laturilor ei: 40 la 0°, 30 la 80°, 35 la 155° și 25 la 230°, apoi înapoi la punctul de pornire. Măsurați-i aria și perimetrul și cotați fiecare latură și unghiul din al doilea colț. Coordonatele polare, o lungime și un unghi, trasează fiecare latură din capătul celei dinainte. Scara cotelor desenului este setată pentru metri.
+
+- **Exercițiu:** Intermediar · Construcții · 2D
+- **Comenzi:** [`PLINE`](/docs/commands/pline), [`AREA`](/docs/commands/area), [`DIMALIGNED`](/docs/commands/dimaligned), [`DIMANGULAR`](/docs/commands/dimangular)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=plot-of-land), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/plot-of-land" caption="O parcelă cu cinci laturi, în metri, cu fiecare latură cotată și un unghi." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați conturul parcelei [#boundary]
+
+Pe stratul „Contur”, comanda [`PLINE`](/docs/commands/pline) de la `0,0`, apoi fiecare latură prin lungimea și unghiul ei: `40<0`, `30<80`, `35<155` și `25<230`, fiecare măsurată față de ultimul punct. Opțiunea `Close` trasează a cincea latură și închide conturul: un singur obiect, pe care comanda [`AREA`](/docs/commands/area) îl poate măsura.
+
+<Session name="exercises/plot-of-land/boundary" caption="1. Desenați conturul parcelei" />
+
+### 2. Măsurați aria [#area]
+
+Comanda [`AREA`](/docs/commands/area), apoi `Object`, și selectați conturul: linia de comandă afișează aria, în metri pătrați, și perimetrul.
+
+<Session name="exercises/plot-of-land/area" caption="2. Măsurați aria" />
+
+### 3. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, comanda [`DIMALIGNED`](/docs/commands/dimaligned) și Enter la prima ei solicitare: atunci cere un obiect, iar un clic pe o latură cotează latura respectivă, paralel cu ea. Plasați fiecare cotă în afara parcelei. Comanda [`DIMANGULAR`](/docs/commands/dimangular) pe cele două laturi care se întâlnesc în `40,0` dă unghiul dintre ele, 100°.
+
+<Session name="exercises/plot-of-land/dimensions" caption="3. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 2D: arbore în trepte](/docs/exercises/shaft): Intermediar · Mecanică · 2D
+- [Exercițiu AutoCAD de izometrie: piesă în trepte](/docs/exercises/isometric-block): Intermediar · Mecanică · Izometric
+- [Exercițiu AutoCAD 3D: roată de curea](/docs/exercises/pulley): Intermediar · Mecanică · Solid 3D
+- [Exerciții AutoCAD](/docs/exercises)

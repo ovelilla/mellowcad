@@ -1,0 +1,92 @@
+---
+title: "Comanda SLICE în AutoCAD: tăierea solidelor 3D"
+metaTitle: "SLICE (SL) în AutoCAD: tăierea solidelor 3D"
+description: "Cum funcționează comanda SLICE (SL) din AutoCAD: solidele, planul prin două puncte, 3points, un obiect sau UCS-ul, apoi partea păstrată. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii SLICE în AutoCAD?","answer":"SL, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și _SLICE în orice limbă a AutoCAD-ului."},{"question":"Cum folosesc SLICE în AutoCAD 3D?","answer":"Selectați solidul și apăsați Enter. Indicați două puncte prin care trece tăietura: planul stă vertical prin ele. Apoi indicați un punct pe partea de păstrat sau apăsați Enter ca să păstrați ambele jumătăți și mutați-o pe una deoparte cu MOVE. Pentru o tăietură înclinată, alegeți 3points și dați trei puncte pe ea."},{"question":"Poate SLICE să taie linii sau obiecte 2D?","answer":"Nu: SLICE taie solide 3D și ignoră liniile, regiunile și blocurile; un set alcătuit numai din ele încheie comanda. Pentru a tăia obiecte 2D, folosiți TRIM sau BREAK. În AutoCAD, SLICE taie și suprafețe și plase, pe care MellowCAD nu le are încă."},{"question":"De ce spune SLICE că planul de tăiere nu intersectează solidul?","answer":"Pentru că planul îl ratează sau doar îl atinge pe o față, de-a lungul unei muchii sau într-un colț: acel solid rămâne întreg. Verificați cum a fost dat planul. Cu două puncte, stă vertical, așa că două puncte pe fața de sus a unui solid îl taie vertical, nu orizontal; pentru o tăietură orizontală, alegeți XY și dați un punct la înălțimea tăieturii."}]
+---
+
+Comanda SLICE (tăiere) taie solide 3D cu un plan și păstrează partea de pe o parte a lui sau ambele părți, ca două solide. Cere solidele de tăiat, până la Enter: ca în AutoCAD 2027, un set selectat înaintea ei este abandonat și cerut din nou, iar ce nu este solid este ignorat. Apoi planul: implicit dați două puncte, iar planul stă vertical prin ele, perpendicular pe planul XY al UCS-ului; opțiunile îl dau în alt mod. La sfârșit, un punct pe partea de păstrat sau Enter pentru a le păstra pe amândouă.
+
+Fiecare solid din set este tăiat de același plan. Unul pe care planul îl ratează sau doar îl atinge pe o față, de-a lungul unei muchii sau într-un colț rămâne cum era, iar SLICE o spune. Un solid tăiat nu mai este un paralelipiped sau un cilindru și nu are istoric. Toată comanda este un singur pas de anulare. 3D-ul din MellowCAD este încă parțial: solidele 3D există, suprafețele și plasele nu.
+
+- **Comandă:** `SLICE`
+- **Aliasuri:** `SL`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `SL` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="slice" caption="Un cilindru tăiat prin axa lui cu două puncte, jumătatea de pe partea indicată fiind păstrată: văzut dinspre sud-est." />
+
+## Opțiuni [#options]
+
+### `planar Object` (`O`) [#object]
+
+Ia planul unui obiect pe care îl indicați: un cerc, o elipsă, un arc, o polilinie 2D sau o curbă spline plană, inclusiv un cerc înclinat. O linie sau solidul însuși nu are un plan propriu: afișează `Unable to extract the plane of the selected object.` și întreabă din nou. Enter încheie comanda.
+
+### `Surface` (`S`) [#surface]
+
+Cere o suprafață de-a lungul căreia să taie. MellowCAD nu are încă suprafețe, așa că la o indicare afișează `No surfaces selected.`, iar Enter încheie comanda.
+
+### `Zaxis` (`Z`) [#zaxis]
+
+Cere un punct pe plan, apoi un punct pe axa lui Z, dreapta perpendiculară pe el. Cele două nu pot fi același punct.
+
+### `View` (`V`) [#view]
+
+Planul paralel cu ecranul, printr-un punct pe care îl dați; Enter ia `0,0,0`.
+
+### `XY` [#xy]
+
+Planul XY al UCS-ului, printr-un punct pe care îl dați: un punct la o anumită înălțime face acolo o tăietură orizontală. Enter ia originea UCS-ului.
+
+### `YZ` [#yz]
+
+Planul YZ al UCS-ului, printr-un punct pe care îl dați; Enter ia originea UCS-ului.
+
+### `ZX` [#zx]
+
+Planul ZX al UCS-ului, printr-un punct pe care îl dați; Enter ia originea UCS-ului.
+
+### `3points` (`3`) [#3points]
+
+Trei puncte pe plan, care se poate apoi înclina în orice fel. Este valoarea implicită a primei solicitări, așa că Enter acolo o alege. Al doilea punct trebuie să difere de primul, iar al treilea nu trebuie să se afle pe dreapta care trece prin ele.
+
+### `keep Both sides` (`B`) [#both]
+
+La solicitarea părții, unde este valoarea implicită, așa că Enter o alege: se păstrează ambele părți. Solidul o păstrează pe una, iar cealaltă devine un solid nou cu același strat, aceeași culoare, același tip de linie și aceeași grosime de linie, nu cu cele curente. Un punct, în schimb, păstrează partea pe care se află și o elimină pe cealaltă; un punct aflat pe plan este refuzat.
+
+## Ce nu face încă [#missing]
+
+Suprafețele, ca plan de tăiere și ca obiecte de tăiat, și plasele. O polilinie 3D plană ca obiect al planului, pe care AutoCAD o acceptă. Tăieturile pe care nici [`UNION`](/docs/commands/union) nu le poate calcula încă, la care spune că o operație booleană a eșuat.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#slice--sl--es-corte--co--pt-br-fatiar--fat--fr-section--se--it-trancia--tc--de-kappen--ka--ru-разрез--раз--pl-płat--pat--cs-odřízni--oz--hu-szel--sl)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii SLICE în AutoCAD?
+
+`SL`, apoi Enter sau tasta Spațiu. Merge și numele întreg, precum și `_SLICE` în orice limbă a AutoCAD-ului.
+
+### Cum folosesc SLICE în AutoCAD 3D?
+
+Selectați solidul și apăsați Enter. Indicați două puncte prin care trece tăietura: planul stă vertical prin ele. Apoi indicați un punct pe partea de păstrat sau apăsați Enter ca să păstrați ambele jumătăți și mutați-o pe una deoparte cu [`MOVE`](/docs/commands/move). Pentru o tăietură înclinată, alegeți `3points` și dați trei puncte pe ea.
+
+### Poate SLICE să taie linii sau obiecte 2D?
+
+Nu: SLICE taie solide 3D și ignoră liniile, regiunile și blocurile; un set alcătuit numai din ele încheie comanda. Pentru a tăia obiecte 2D, folosiți [`TRIM`](/docs/commands/trim) sau [`BREAK`](/docs/commands/break). În AutoCAD, SLICE taie și suprafețe și plase, pe care MellowCAD nu le are încă.
+
+### De ce spune SLICE că planul de tăiere nu intersectează solidul?
+
+Pentru că planul îl ratează sau doar îl atinge pe o față, de-a lungul unei muchii sau într-un colț: acel solid rămâne întreg. Verificați cum a fost dat planul. Cu două puncte, stă vertical, așa că două puncte pe fața de sus a unui solid îl taie vertical, nu orizontal; pentru o tăietură orizontală, alegeți `XY` și dați un punct la înălțimea tăieturii.
+
+## Comenzi înrudite [#related]
+
+- [Comanda SECTION în AutoCAD: secțiune prin solide 3D](/docs/commands/section)
+- [Comanda SUBTRACT în AutoCAD: diferența solidelor și regiunilor](/docs/commands/subtract)
+- [Comanda UNION în AutoCAD: reuniunea solidelor și regiunilor](/docs/commands/union)
+- [Comanda EXTRUDE în AutoCAD: extrudare din 2D în solid 3D](/docs/commands/extrude)

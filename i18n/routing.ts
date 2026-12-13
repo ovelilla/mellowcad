@@ -37,6 +37,7 @@ export const routing = defineRouting({
     "th",
     "he",
     "el",
+    "ro",
   ],
   defaultLocale: "en",
   localePrefix: { mode: "as-needed", prefixes: PREFIXES },
@@ -106,6 +107,7 @@ export const DIRECTION: Readonly<Record<AppLocale, "ltr" | "rtl">> = {
   th: "ltr",
   he: "rtl",
   el: "ltr",
+  ro: "ltr",
 }
 
 /**
@@ -135,6 +137,7 @@ export const LOCALE_STATUS: Readonly<Record<AppLocale, "live" | "draft">> = {
   th: "live",
   he: "live",
   el: "live",
+  ro: "draft",
 }
 
 export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
@@ -146,9 +149,9 @@ export const LIVE_LOCALES: readonly AppLocale[] = routing.locales.filter(
  * AutoCAD's, copied whole into the engine's catalog — a user of that AutoCAD
  * types its names, so a language that has one never goes live without it.
  * `global`: the global commands, for English, for a language Autodesk does
- * not ship (Arabic, Vietnamese, Indonesian, Turkish, Thai, Hebrew and
- * Greek: docs/i18n/ar.md, docs/i18n/vi.md, docs/i18n/id.md, docs/i18n/tr.md,
- * docs/i18n/th.md, docs/i18n/he.md, docs/i18n/el.md), and
+ * not ship (Arabic, Vietnamese, Indonesian, Turkish, Thai, Hebrew, Greek and
+ * Romanian: docs/i18n/ar.md, docs/i18n/vi.md, docs/i18n/id.md, docs/i18n/tr.md,
+ * docs/i18n/th.md, docs/i18n/he.md, docs/i18n/el.md, docs/i18n/ro.md), and
  * for one whose AutoCAD keeps the
  * global names, aliases and keyword letters and words only its prompts
  * (Japanese, Korean and Chinese, until their prompts are copied:
@@ -180,14 +183,15 @@ export const COMMAND_LANGUAGE: Readonly<
   th: "global",
   he: "global",
   el: "global",
+  ro: "global",
 }
 
 /**
  * The script each language is written in. Inter and Geist Mono draw latin
  * and Cyrillic (`INTER_SCRIPTS`); any other needs a face they lack, which
  * `scriptFontVariables` then requires by type. `latin-ext` is latin with
- * letters of Latin Extended-A (Polish ą ł ń ś ż, Czech č ě ř š ů ž, Hungarian ő ű,
- * Turkish ğ İ ş): Inter
+ * letters of Latin Extended (Polish ą ł ń ś ż, Czech č ě ř š ů ž, Hungarian ő ű,
+ * Turkish ğ İ ş, Romanian ă ș ț): Inter
  * has them, but in one file of every such letter, 85 KB such a page would fetch by its
  * `unicode-range`; a face of the language's letters alone goes before Inter
  * instead (docs/i18n/pl.md, "Script and font"). `vietnamese` is latin
@@ -242,6 +246,7 @@ export const SCRIPT: Readonly<
   th: "thai",
   he: "hebrew",
   el: "greek",
+  ro: "latin-ext",
 }
 
 /**
@@ -294,6 +299,7 @@ export const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
   th: "ไทย",
   he: "עברית",
   el: "Ελληνικά",
+  ro: "Română",
 }
 
 /** Open Graph wants language and territory. */
@@ -319,4 +325,5 @@ export const OG_LOCALE: Readonly<Record<AppLocale, string>> = {
   th: "th_TH",
   he: "he_IL",
   el: "el_GR",
+  ro: "ro_RO",
 }

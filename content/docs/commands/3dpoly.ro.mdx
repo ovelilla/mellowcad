@@ -1,0 +1,64 @@
+---
+title: "Comanda 3DPOLY în AutoCAD: polilinie 3D"
+metaTitle: "3DPOLY (3P) în AutoCAD: polilinie 3D"
+description: "Comanda 3DPOLY (3P) din AutoCAD: polilinie 3D din segmente drepte, Z pe fiecare punct, Close, Undo, diferența față de PLINE. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii 3DPOLY în AutoCAD?","answer":"3P, apoi Enter sau Spațiu. Funcționează și numele complet, și _3DPOLY în orice limbă a AutoCAD-ului."},{"question":"Care este diferența dintre PLINE și 3DPOLY?","answer":"O PLINE stă într-un singur plan și poate avea arce și lățimi. O polilinie 3D are doar segmente drepte, dar fiecare vârf poate fi la altă înălțime: un traseu de conducte, axul unui drum, un cablu."},{"question":"Cum desenez o polilinie 3D la înălțimi diferite?","answer":"Tastați fiecare punct cu Z-ul său, x,y,z, sau fixați pe obiecte aflate la înălțimile dorite. Cu introducerea dinamică, un punct de după primul este relativ: 60,0,15 merge 60 pe X și 15 în sus față de cel anterior."},{"question":"Cum netezesc o polilinie 3D?","answer":"Editați-o cu PEDIT și alegeți Spline curve: o curbă netedă încadrată de vârfuri. Decurve o îndreaptă din nou."}]
+---
+
+Comanda 3DPOLY desenează o polilinie 3D: segmente drepte prin puncte care au fiecare propriul Z, ca un singur obiect. Dați punctul de început, apoi un capăt pentru fiecare segment, până când Enter o încheie; chiar și un punct de început singur se păstrează, ca polilinie cu un singur vârf. Enter la punctul de început este refuzat cu `Invalid point.`: nu există opțiunea Continue, pe care LINE o are. Un punct tastat cu Z îl păstrează, `30,0,15`; unul tastat fără Z, sau dat prin clic, se află la elevația planului de lucru, iar un punct fixat pe un obiect ia Z-ul obiectului în acel loc. Punctele se citesc în UCS-ul curent.
+
+Spre deosebire de o [`PLINE`](/docs/commands/pline), nu are plan, arce, lățimi sau grosime, și se desenează continuă oricare i-ar fi tipul de linie, pe care îl păstrează. Întreaga polilinie este un singur pas pe care `U` îl anulează; Esc păstrează ce s-a desenat. PEDIT o editează cu o listă mai scurtă de opțiuni, iar opțiunea ei Spline curve îi potrivește o curbă netedă.
+
+- **Comandă:** `3DPOLY`
+- **Aliasuri:** `3P`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `3P` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="3dpoly" caption="O polilinie 3D care urcă 15 la fiecare colț al unui dreptunghi de 60 pe 40 de pe sol, văzută dinspre sud-est." />
+
+## Opțiuni [#options]
+
+### `Close` (`C`) [#close]
+
+De la al doilea segment înainte: desenează un segment înapoi la punctul de început și se încheie.
+
+### `Undo` (`U`) [#undo]
+
+Anulează ultimul vârf și continuă de la cel dinaintea lui. Când nu mai rămâne niciun segment: `All segments already undone.`.
+
+## Ce nu face încă [#missing]
+
+O polilinie 3D cu curbă potrivită arată „Niciuna” la rândul „Potrivire/Netezire” din paleta „Proprietăți”, unde AutoCAD spune Quadratic sau Cubic, și nu se poate schimba de acolo. Nu poate fi contur de hașură sau traseul comenzii ARRAYPATH, iar paleta nu are rândul Material. Introducerea dinamică cere punctul de început într-o singură casetă, cu Z-ul tastat după o a doua virgulă, unde AutoCAD arată câmpuri X, Y și Z. Meniurile care apar când cursorul stă pe manipulatoare: Stretch, Add Vertex, Remove Vertex și celelalte.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#3dpoly--3p--es-3dpol--3p--pt-br-poli3d--p3--fr-poly3d--3p--it-3dpoli--3p--de-3dpoly--3dp--ru-3dплиния--3п--3-плиния--pl-3wplinia--3p--cs-3dkřivka--3k--hu-3dvlánc--3v)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii 3DPOLY în AutoCAD?
+
+`3P`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_3DPOLY` în orice limbă a AutoCAD-ului.
+
+### Care este diferența dintre PLINE și 3DPOLY?
+
+O [`PLINE`](/docs/commands/pline) stă într-un singur plan și poate avea arce și lățimi. O polilinie 3D are doar segmente drepte, dar fiecare vârf poate fi la altă înălțime: un traseu de conducte, axul unui drum, un cablu.
+
+### Cum desenez o polilinie 3D la înălțimi diferite?
+
+Tastați fiecare punct cu Z-ul său, `x,y,z`, sau fixați pe obiecte aflate la înălțimile dorite. Cu introducerea dinamică, un punct de după primul este relativ: `60,0,15` merge 60 pe X și 15 în sus față de cel anterior.
+
+### Cum netezesc o polilinie 3D?
+
+Editați-o cu [`PEDIT`](/docs/commands/pedit) și alegeți Spline curve: o curbă netedă încadrată de vârfuri. Decurve o îndreaptă din nou.
+
+## Comenzi înrudite [#related]
+
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)
+- [Comanda PEDIT în AutoCAD: editarea poliliniilor](/docs/commands/pedit)
+- [Comanda SPLINE în AutoCAD: curbă spline](/docs/commands/spline)
+- [Comanda UCS în AutoCAD: sistem de coordonate utilizator](/docs/commands/ucs)

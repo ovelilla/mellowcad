@@ -1,0 +1,58 @@
+---
+title: "Exercițiu AutoCAD 2D: bielă cu linii tangente"
+metaTitle: "Exercițiu AutoCAD avansat: bielă, tangente"
+description: "Desenați o bielă în AutoCAD: două bosaje unite prin linii tangente cu fixarea pe obiect Tangentă, arcele dintre ele retezate, cotele. Gratuit, online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați această bielă, în milimetri: două bosaje la distanța 90 unul de altul, cu razele 20 și 12 și alezaje cu razele 10 și 6, unite prin linii tangente la amândouă, cu arcele dintre linii retezate. Liniile tangente folosesc fixarea pe obiect Tangentă la ambele capete; comanda [`TRIM`](/docs/commands/trim) (retezare) transformă apoi cercul fiecărui bosaj într-un arc.
+
+- **Exercițiu:** Avansat · Mecanică · 2D
+- **Comenzi:** [`CIRCLE`](/docs/commands/circle), [`LINE`](/docs/commands/line), [`TRIM`](/docs/commands/trim), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMRADIUS`](/docs/commands/dimradius), [`DIMDIAMETER`](/docs/commands/dimdiameter)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=link), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/link" caption="Bielă cu două bosaje la distanța 90, unite prin linii tangente, cotată." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați bosajele [#bosses]
+
+Pe stratul „Contur”, patru cercuri cu [`CIRCLE`](/docs/commands/circle), fiecare prin raza lui: `20` și `10` în `0,0`, `12` și `6` în `90,0`.
+
+<Session name="exercises/link/bosses" caption="1. Desenați bosajele" />
+
+### 2. Trasați liniile tangente [#tangents]
+
+Comanda [`LINE`](/docs/commands/line), apoi tastați `_TAN`, fixarea pe obiect Tangentă pentru un singur punct, și selectați cercul mare lângă partea lui de sus; din nou `_TAN` și selectați cercul mic lângă partea lui de sus. Linia este tangentă la amândouă. La fel pe partea de jos.
+
+<Session name="exercises/link/tangents" caption="2. Trasați liniile tangente" />
+
+### 3. Retezați arcele [#trim]
+
+Comanda [`TRIM`](/docs/commands/trim): selectați fiecare bosaj între cele două linii, pe partea dinspre celălalt. Arcele interioare dispar și fiecare cerc devine un arc.
+
+<Session name="exercises/link/trim" caption="3. Retezați arcele" />
+
+### 4. Trasați axele [#centreLines]
+
+Pe stratul „Axe”, axa prin ambele centre și câte o linie transversală prin fiecare bosaj.
+
+<Session name="exercises/link/centreLines" caption="4. Trasați axele" />
+
+### 5. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, distanța dintre centre cu [`DIMLINEAR`](/docs/commands/dimlinear), razele bosajelor cu [`DIMRADIUS`](/docs/commands/dimradius) și alezajele lor cu [`DIMDIAMETER`](/docs/commands/dimdiameter).
+
+<Session name="exercises/link/dimensions" caption="5. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 3D: corp de lagăr](/docs/exercises/bearing-block): Avansat · Mecanică · Solid 3D
+- [Exercițiu AutoCAD 2D: garnitură](/docs/exercises/gasket): Începător · Mecanică · 2D
+- [Exercițiu AutoCAD 2D: suport în L](/docs/exercises/l-bracket): Începător · Mecanică · 2D
+- [Exerciții AutoCAD](/docs/exercises)

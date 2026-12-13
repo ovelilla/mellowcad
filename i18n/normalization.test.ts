@@ -37,4 +37,20 @@ describe("the languages' text", () => {
     )
     expect(decomposed).toEqual([])
   })
+
+  /**
+   * WHY: Romanian writes Ș ș Ț ț with the comma below (U+0218–021B). The
+   * cedilla's Ş ş Ţ ţ, Turkish's letters, look alike in many faces and are
+   * what keyboards before Windows Vista's Romanian (Standard) typed: a word
+   * spelt with them is another word to a search (docs/i18n/ro.md,
+   * "Register").
+   */
+  it("writes Romanian's ș and ț with the comma below", () => {
+    const cedilla = SOURCES.flatMap((dir) => [...textFiles(dir)])
+      .filter((file) => /(?:^|[/.])ro\.(?:json|mdx?)$/.test(file))
+      .filter((file) =>
+        /[ŞşŢţ]/.test(readFileSync(path.join(ROOT, file), "utf8"))
+      )
+    expect(cedilla).toEqual([])
+  })
 })

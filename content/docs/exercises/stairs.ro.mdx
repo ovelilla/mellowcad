@@ -1,0 +1,58 @@
+---
+title: "Exercițiu AutoCAD 2D: scară în plan"
+metaTitle: "Exercițiu AutoCAD de arhitectură: scară în plan"
+description: "Desenați în AutoCAD o scară dreaptă în plan: zece trepte dintr-o linie și o matrice rectangulară, săgeata de urcare și cotele. Gratuit, pas cu pas."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Desenați o rampă de scară dreaptă în plan, în centimetri: lungă de 280 și lată de 100, zece trepte de 28 și săgeata care arată sensul de urcare. Scara cotelor desenului este setată pentru un plan în centimetri, astfel încât cotele să se citească bine la această mărime. Se desenează muchia unei trepte; o matrice rectangulară le plasează pe celelalte.
+
+- **Exercițiu:** Începător · Arhitectură · 2D
+- **Comenzi:** [`RECTANG`](/docs/commands/rectang), [`LINE`](/docs/commands/line), [`ARRAYRECT`](/docs/commands/arrayrect), [`PLINE`](/docs/commands/pline), [`DIMLINEAR`](/docs/commands/dimlinear)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=stairs), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/stairs" caption="O rampă de scară dreaptă în plan, 280 × 100 cm, cu săgeata îndreptată în sensul urcării." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați conturul [#outline]
+
+Pe stratul „Contur”, comanda [`RECTANG`](/docs/commands/rectang) de la `0,0` la `280,100`: conturul rampei.
+
+<Session name="exercises/stairs/outline" caption="1. Desenați conturul" />
+
+### 2. Desenați prima treaptă [#tread]
+
+Muchia primei trepte, o linie cu [`LINE`](/docs/commands/line) de la `28,0`, `0,100` în sus, și Enter.
+
+<Session name="exercises/stairs/tread" caption="2. Desenați prima treaptă" />
+
+### 3. Dispuneți treptele în matrice [#array]
+
+Comanda [`ARRAYRECT`](/docs/commands/arrayrect) (matrice rectangulară) o copiază de-a lungul rampei: selectați linia și apăsați Enter, apoi alegeți `COUnt`, `9` coloane și `1` rând, și `Spacing`, `28` între coloane și `1` între rânduri, care nu schimbă nimic la un singur rând. `eXit` o păstrează ca matrice asociativă, pe care o modificați mai târziu prin manipulatoarele ei.
+
+<Session name="exercises/stairs/array" caption="3. Dispuneți treptele în matrice" />
+
+### 4. Desenați săgeata [#arrow]
+
+Comanda [`PLINE`](/docs/commands/pline) de la `14,50`, de-a lungul rampei până la `226,0` față de acesta; apoi `Width`, `10` la început și `0` la sfârșit, și un ultim segment de `24,0`: vârful săgeții. Enter o încheie.
+
+<Session name="exercises/stairs/arrow" caption="4. Desenați săgeata" />
+
+### 5. Cotați desenul [#dimensions]
+
+Pe stratul „Cote”, comanda [`DIMLINEAR`](/docs/commands/dimlinear) de trei ori: lungimea dedesubt, lățimea în dreapta și o treaptă, 28, deasupra.
+
+<Session name="exercises/stairs/dimensions" caption="5. Cotați desenul" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 3D: placă de montaj](/docs/exercises/mounting-plate): Începător · Mecanică · Solid 3D
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange): Intermediar · Mecanică · 2D
+- [Exercițiu AutoCAD 2D: masă rotundă cu scaune](/docs/exercises/round-table): Intermediar · Arhitectură · 2D
+- [Exerciții AutoCAD](/docs/exercises)

@@ -1,0 +1,78 @@
+---
+title: "Comanda EXTEND în AutoCAD: extinderea liniilor"
+metaTitle: "EXTEND (EX) în AutoCAD: extindere"
+description: "Comanda EXTEND (EX) din AutoCAD: modurile Quick și Standard, muchii de limită, Fence, Crossing, Edge, Shift pentru retezare. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii EXTEND în AutoCAD?","answer":"EX, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _EXTEND în orice limbă a AutoCAD-ului."},{"question":"De ce spune EXTEND că nu există nicio muchie?","answer":"Pentru că nimic nu traversează calea pe care ar urma-o acel capăt. O linie spune „No edge in that direction.” când celălalt capăt al ei ar ajunge la o muchie, iar o linie sau un arc „Path does not intersect with the bounding edge.” în rest; o polilinie sau o curbă spline spune „Object does not intersect an edge.”. Alegeți mai aproape de celălalt capăt sau, în modul Standard, alegeți Edge și Extend, ca o limită care nu ajunge până acolo să conteze ca și cum s-ar prelungi. Un cerc, o polilinie închisă, o elipsă întreagă, un text sau o hașură nu pot fi extinse deloc: „Cannot EXTEND this object.”"},{"question":"Cum extind mai multe linii deodată?","answer":"Faceți clic într-un loc gol și indicați un al doilea punct: fiecare obiect traversat de acel gard crește de la capătul mai apropiat, într-un singur pas. Sau alegeți Crossing și desenați o fereastră peste capetele de extins."},{"question":"Cum retez cu EXTEND?","answer":"Țineți apăsat Shift când alegeți: bucata este retezată până la cele mai apropiate intersecții, ca la TRIM, iar un obiect pe care nu îl traversează nimic este șters. Următorul clic fără Shift extinde din nou."}]
+---
+
+Comanda EXTEND (extindere) lungește un obiect până când întâlnește un altul: îl alegeți lângă capătul care trebuie să crească, iar acel capăt continuă până la cea mai apropiată muchie din calea lui. Extinde linii, arce, arce de elipsă, polilinii deschise (de-a lungul segmentului de capăt, drept sau pe cercul arcului lui), polilinii 3D și curbe spline deschise. Pornește în modul Quick, ca în AutoCAD: orice obiect este o limită. Dacă țineți apăsat Shift când alegeți, retează în schimb, ca [`TRIM`](/docs/commands/trim). Fiecare clic este un singur pas pe care Anulare îl retrage; Enter încheie comanda.
+
+- **Comandă:** `EXTEND`
+- **Aliasuri:** `EX`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `EX` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="extend" caption="Două linii extinse până la linia care le taie calea: fiecare aleasă o dată lângă capătul care crește, în modul Quick." />
+
+## Opțiuni [#options]
+
+### `Boundary edges` (`B`) [#boundary]
+
+Alege obiectele care servesc drept limită: selectați-le sau apăsați Enter ca să le luați pe toate. De acum înainte doar acelea sunt limite, oricare ar fi modul, până la încheierea comenzii.
+
+### `Fence` (`F`) [#fence]
+
+Cere punctele unei linii, câte doriți, până la Enter: fiecare obiect pe care îl traversează este extins de la capătul mai apropiat de locul în care gardul îl traversează, într-un singur pas. Modul Standard o afișează în listă; modul Quick o acceptă și el.
+
+### `Crossing` (`C`) [#crossing]
+
+Cere cele două colțuri ale unei ferestre: fiecare obiect traversat de conturul ei este extins, într-un singur pas.
+
+### `mOde` (`O`) [#mode]
+
+Comută între `Quick` și `Standard`. În modul Standard, EXTEND cere mai întâi muchiile de limită (Enter le ia pe toate) și afișează Fence și Edge. Modul este comun lui EXTEND și lui TRIM și durează toată sesiunea.
+
+### `Edge` (`E`) [#edge]
+
+Doar în modul Standard. Cu `Extend`, un obiect se oprește și acolo unde ar fi o limită dacă aceasta s-ar prelungi — o linie în ambele sensuri, un arc pe tot cercul lui —, așa că o linie poate crește până la una care nu ajunge până în calea ei; `No extend` este valoarea implicită.
+
+### `Undo` (`U`) [#undo]
+
+Apare în listă după ce solicitarea a primit un răspuns — un clic, un gard, o fereastră: retrage ultima extindere și, când nu mai are nimic de retras, spune asta.
+
+## Ce nu face încă [#missing]
+
+Project: opțiunea de proiecție a AutoCAD-ului (None, Ucs, View) nu este oferită, iar totul este calculat proiectat pe planul XY al UCS-ului, ceea ce este valoarea implicită a AutoCAD-ului, Ucs. Un gard nu poate fi încă tras cu cursorul, ci doar indicat punct cu punct. Modul și alegerea din Edge durează o sesiune, unde AutoCAD le păstrează de la o sesiune la alta. Un obiect înclinat față de UCS, în afară de o curbă spline, nici nu servește drept limită, nici nu este extins, iar o polilinie netezită cu `Fit` din [`PEDIT`](/docs/commands/pedit) este refuzată, unde AutoCAD îi lungește ultimul arc.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#trim--extend--es-recorta--rr--alarga--al--pt-br-aparar--ap--estender--est--fr-ajuster--aj--prolonger--pr--prolonge--it-taglia--ta--estendi--es--de-stutzen--su--dehnen--de--ru-обрезать--обр--удлинить--у--pl-utnij--ut--wydłuż--wyd--cs-ořež--or--prodluž--pd--hu-metsz--me--elér--el)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii EXTEND în AutoCAD?
+
+`EX`, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar `_EXTEND` în orice limbă a AutoCAD-ului.
+
+### De ce spune EXTEND că nu există nicio muchie?
+
+Pentru că nimic nu traversează calea pe care ar urma-o acel capăt. O linie spune `No edge in that direction.` când celălalt capăt al ei ar ajunge la o muchie, iar o linie sau un arc `Path does not intersect with the bounding edge.` în rest; o polilinie sau o curbă spline spune `Object does not intersect an edge.`. Alegeți mai aproape de celălalt capăt sau, în modul Standard, alegeți `Edge` și `Extend`, ca o limită care nu ajunge până acolo să conteze ca și cum s-ar prelungi. Un cerc, o polilinie închisă, o elipsă întreagă, un text sau o hașură nu pot fi extinse deloc: `Cannot EXTEND this object.`
+
+### Cum extind mai multe linii deodată?
+
+Faceți clic într-un loc gol și indicați un al doilea punct: fiecare obiect traversat de acel gard crește de la capătul mai apropiat, într-un singur pas. Sau alegeți `Crossing` și desenați o fereastră peste capetele de extins.
+
+### Cum retez cu EXTEND?
+
+Țineți apăsat Shift când alegeți: bucata este retezată până la cele mai apropiate intersecții, ca la [`TRIM`](/docs/commands/trim), iar un obiect pe care nu îl traversează nimic este șters. Următorul clic fără Shift extinde din nou.
+
+## Comenzi înrudite [#related]
+
+- [Comanda TRIM în AutoCAD: retezare](/docs/commands/trim)
+- [Comanda OFFSET în AutoCAD: decalare](/docs/commands/offset)
+- [Comanda FILLET în AutoCAD: racordarea colțurilor](/docs/commands/fillet)
+- [Comanda JOIN în AutoCAD: unirea obiectelor](/docs/commands/join)

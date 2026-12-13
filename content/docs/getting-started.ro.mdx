@@ -1,0 +1,61 @@
+---
+title: Primii pași
+metaTitle: "Primii pași: primul desen CAD, pentru începători"
+description: "Primul dumneavoastră desen în MellowCAD: linia de comandă, solicitările și opțiunile lor, ajutoarele de desenare, anularea și salvarea."
+type: gettingStarted
+sourceHash: "527b2d24b274"
+---
+
+MellowCAD funcționează ca AutoCAD: tastați o comandă, răspundeți la solicitările ei, iar desenul urmează. Dacă lucrați deja în AutoCAD, [comenzile](/docs/commands) și [diferențele](/docs/differences) sunt tot ce vă trebuie; pagina aceasta este pentru primele zece minute.
+
+## Deschiderea editorului [#open]
+
+[Deschideți editorul](/ro/draw) într-un browser de pe un computer desktop. Nu trebuie instalat nimic și nu aveți nevoie de cont. Desenul este păstrat în acest browser cât timp lucrați și vă așteaptă data viitoare când îl deschideți.
+
+## Tastarea unei comenzi [#command]
+
+Tastați pe desen, oriunde s-ar afla cursorul: literele ajung în linia de comandă din partea de jos, care vă propune comenzile ce încep cu ele. `Enter` sau tasta Spațiu rulează comanda. Comanda <Command id="LINE" /> desenează linii, la fel și aliasul ei mai scurt; toate aliasurile sunt pe [pagina comenzilor](/docs/commands). Numele comenzilor sunt cele din AutoCAD în engleză, aceleași pe care le tastați și acolo.
+
+## Răspunsul la solicitări [#prompts]
+
+O comandă cere un singur lucru o dată, în linia de comandă și lângă cursor. Un punct este un clic pe desen sau două coordonate tastate ca `x,y`. După primul punct, coordonatele tastate se măsoară de la ultimul punct, așa cum le măsoară introducerea dinamică din AutoCAD, iar istoricul le scrie cu `@`; `#x,y` se măsoară în schimb de la origine. O distanță tastată singură duce punctul la acea distanță, în direcția cursorului.
+
+<Session name="firstLine" />
+
+## Alegerea unei opțiuni [#options]
+
+Opțiunile pe care le oferă o solicitare sunt între paranteze drepte, fiecare cu literele ei majuscule: tastați acele litere și apăsați `Enter`. O valoare între paranteze unghiulare este valoarea implicită, iar `Enter` o acceptă.
+
+<Session name="circleDiameter" />
+
+## Încheiere, repetare, anulare [#end]
+
+`Enter` sau tasta Spațiu încheie o comandă care continuă să întrebe, cum este <Command id="LINE" />, iar când nu rulează nicio comandă o repetă pe ultima. Un clic dreapta deschide un meniu cu aceleași variante. `Esc` anulează comanda. Toate tastele sunt pe [pagina comenzilor rapide](/docs/shortcuts).
+
+## Desenarea precisă [#precision]
+
+Fixarea pe obiect duce cursorul exact în punctele a ceea ce este desenat: capete, mijloace, centre. `F3` o activează și o dezactivează, `F8` modul ortogonal și `F10` urmărirea polară, la fel ca butoanele lor din bara de stare.
+
+<Session name="endpointSnap" />
+
+## Modificarea a ceea ce este desenat [#modify]
+
+O comandă de editare cere obiectele asupra cărora lucrează sau mai întâi o valoare, cum face comanda <Command id="OFFSET" /> (decalare): distanța, obiectul, apoi partea pe care se pune copia.
+
+<Session name="offsetRectangle" />
+
+## Anulare și refacere [#undo]
+
+Comanda <Command id="U" /> sau `Ctrl+Z` anulează ultima comandă, în întregime, iar `Ctrl+Y` o reface. În interiorul unei comenzi care o oferă, propria ei opțiune Undo anulează un singur pas, de exemplu un segment al comenzii <Command id="LINE" />.
+
+## Salvare [#save]
+
+Desenul este păstrat în acest browser cât timp lucrați. Comanda <Command id="QSAVE" /> sau `Ctrl+S` îl descarcă într-un fișier în formatul propriu al MellowCAD, cu număr de versiune, iar comanda <Command id="OPEN" /> sau `Ctrl+O` deschide un astfel de fișier sau [un fișier DXF](/docs/open-dxf), pe care comanda <Command id="SAVEAS" /> îl [salvează din nou ca DXF](/docs/edit-dxf); [salvarea nu este întocmai ca în AutoCAD](/docs/differences#saving).
+
+## Mai departe [#next]
+
+- [Exerciții](/docs/exercises): desene pe care să exersați, fiecare rezolvat pas cu pas, care se deschid în editor cu desenul lor.
+- [Coordonate](/docs/coordinates): toate felurile de a tasta un punct și o linie sub un unghi.
+- [Comenzi](/docs/commands): fiecare comandă, aliasurile ei și primul lucru pe care îl cere.
+- [Comenzi rapide de la tastatură](/docs/shortcuts): tastele la care răspunde editorul.
+- [Diferențe față de AutoCAD](/docs/differences): unde funcționează altfel și de ce.

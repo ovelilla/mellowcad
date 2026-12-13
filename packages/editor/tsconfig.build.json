@@ -39,6 +39,7 @@
     "src/locales/tr.ts",
     "src/locales/th.ts",
     "src/locales/he.ts",
-    "src/locales/el.ts"
+    "src/locales/el.ts",
+    "src/locales/ro.ts"
   ]
 }

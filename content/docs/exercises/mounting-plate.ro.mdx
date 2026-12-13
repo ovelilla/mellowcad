@@ -1,0 +1,60 @@
+---
+title: "Exercițiu AutoCAD 3D: placă de montaj"
+metaTitle: "Exercițiu AutoCAD 3D pentru începători: placă"
+description: "Modelați în AutoCAD 3D o placă de montaj: regiuni, o diferență pentru găuri și o singură extrudare dau solidul, pas cu pas. Exersați 3D gratuit online."
+type: "practice"
+generated: "lib/docs/generate.test.ts"
+---
+
+Modelați o placă de montaj groasă de 10, în milimetri: conturul de 100 × 60 cu colțurile racordate cu raza 8 și patru găuri de Ø10, cu centrele la distanța 15 de margini. Placa pornește plană. Conturul și cercurile devin regiuni, găurile se scad cât placa este încă plană, iar o singură extrudare o transformă într-un corp solid, cu tot cu găuri.
+
+- **Exercițiu:** Începător · Mecanică · Solid 3D
+- **Comenzi:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`REGION`](/docs/commands/region), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`EXTRUDE`](/docs/commands/extrude), [`ZOOM`](/docs/commands/zoom)
+- **În editor:** [Deschideți-l cu desenul său](/ro/draw?drawing=mounting-plate), cotat, alături de locul în care îl desenați pe al dumneavoastră
+
+## Desenul [#drawing]
+
+<Session name="exercises/mounting-plate" caption="Conturul plăcii, 100 × 60, cu patru găuri, cotat." />
+
+<Session name="exercises/mounting-plate/model" caption="Placa drept solid, groasă de 10, văzută din sud-est, fără muchiile acoperite." />
+
+## Pas cu pas [#steps]
+
+Motorul desenează fiecare pas și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. După primul punct al unei comenzi, un punct tastat se măsoară față de ultimul, așa cum îl măsoară introducerea dinamică, iar istoricul îl scrie cu @; \# măsoară față de origine.
+
+### 1. Desenați profilul [#profile]
+
+Pe stratul „Contur”, comanda [`RECTANG`](/docs/commands/rectang) cu `Fillet` `8`, de la `0,0` la `100,60`. Apoi un cerc în `15,15` cu `Diameter` `10`, pe care îl copiați cu [`COPY`](/docs/commands/copy) din centrul lui în `70,0`, `70,30` și `0,30`.
+
+<Session name="exercises/mounting-plate/profile" caption="1. Desenați profilul" />
+
+### 2. Creați regiunile [#region]
+
+Comanda [`REGION`](/docs/commands/region) (regiune) transformă obiectele închise în regiuni: selectați conturul și cele patru cercuri, apoi Enter. Cinci bucle, cinci regiuni.
+
+<Session name="exercises/mounting-plate/region" caption="2. Creați regiunile" />
+
+### 3. Scădeți găurile [#subtract]
+
+Comanda [`SUBTRACT`](/docs/commands/subtract) (diferență): selectați regiunea plăcii și apăsați Enter, apoi regiunile celor patru cercuri și Enter. Rămâne o singură regiune, cu patru găuri în ea.
+
+<Session name="exercises/mounting-plate/subtract" caption="3. Scădeți găurile" />
+
+### 4. Orientați vederea [#view]
+
+Comenzile `-VIEW` și `SEIso` o arată din sud-est și de sus; [`VSCURRENT`](/docs/commands/vscurrent) și `Hidden` ascund ce acoperă fețele. Vederea se schimbă și cu un clic pe ViewCube.
+
+<Session name="exercises/mounting-plate/view" caption="4. Orientați vederea" />
+
+### 5. Extrudați placa [#extrude]
+
+Comanda [`EXTRUDE`](/docs/commands/extrude) (extrudare): selectați regiunea, apăsați Enter și tastați înălțimea, `10`. Placa este un corp solid, cu tot cu găuri. [`ZOOM`](/docs/commands/zoom) `Extents` o încadrează, iar un factor de scară de `0.8x` lasă spațiu în jurul ei.
+
+<Session name="exercises/mounting-plate/extrude" caption="5. Extrudați placa" />
+
+## Mai multe exerciții [#more]
+
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange): Intermediar · Mecanică · 2D
+- [Exercițiu AutoCAD 2D: masă rotundă cu scaune](/docs/exercises/round-table): Intermediar · Arhitectură · 2D
+- [Exercițiu AutoCAD 2D: parcelă de teren](/docs/exercises/plot-of-land): Intermediar · Construcții · 2D
+- [Exerciții AutoCAD](/docs/exercises)

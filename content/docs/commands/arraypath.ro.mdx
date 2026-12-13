@@ -1,0 +1,73 @@
+---
+title: "Comanda ARRAYPATH în AutoCAD: matrice pe traseu"
+metaTitle: "Matrice pe traseu în AutoCAD: ARRAYPATH"
+description: "Cum funcționează comanda ARRAYPATH din AutoCAD, solicitare cu solicitare: curba traseului, Measure sau Divide, elementele și alinierea lor. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum multiplic obiecte de-a lungul unei curbe?","answer":"Tastați ARRAYPATH, selectați obiectele, apăsați Enter și selectați traseul aproape de capătul de la care să pornească; sau tastați AR pentru ARRAY și alegeți PAth după obiecte. Apoi stabiliți distanța sau numărul de elemente și apăsați Enter pentru a o crea."},{"question":"De ce matricea mea pe traseu nu urmează traseul?","answer":"Aici o matrice păstrează traseul așa cum era când a fost creată: dacă mutați sau deformați traseul mai târziu, matricea rămâne cum este, unde matricea asociativă pe traseu a AutoCAD-ului l-ar urma. Ștergerea traseului lasă și ea matricea pe loc. Dacă elementele nu se rotesc odată cu traseul, alegeți Align și răspundeți Yes."},{"question":"Cum schimb direcția unei matrice pe traseu?","answer":"Selectați traseul aproape de celălalt capăt al său: un traseu deschis pornește de la capătul mai apropiat de punctul selectat. Un cerc merge întotdeauna în sens invers acelor de ceasornic de la unghiul său 0."},{"question":"Cum distribui elementele uniform pe tot traseul?","answer":"Alegeți Method, apoi Divide, apoi Items și tastați câte: se distribuie uniform, primul și ultimul la capetele unui traseu deschis."}]
+---
+
+Comanda ARRAYPATH copiază o selecție de-a lungul unui traseu, o linie, un arc, un cerc sau o polilinie, ca un singur obiect matrice. Cere obiectele, spune tipul și dacă matricea este asociativă, cere curba traseului și arată matricea imediat: elementele la o distanță de o dată și jumătate dimensiunea selecției, câte încap de-a lungul traseului, fiecare rotit pe măsură ce se rotește traseul. Un traseu deschis pornește de la capătul mai apropiat de punctul în care l-ați selectat, un cerc în sens invers acelor de ceasornic de la unghiul său 0. Apoi o singură solicitare editează matricea live până când Enter o creează, prin opțiunile ei sau prin manipulatoarele previzualizării, ca în AutoCAD. Obiectele selectate rămân pe loc, ca primul ei element.
+
+- **Comandă:** `ARRAYPATH`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `ARRAYPATH` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="arraypath" caption="Un pătrat mic la începutul unui arc, multiplicat în matrice de-a lungul lui: Divide, 7 elemente, fiecare rotit odată cu arcul." />
+
+## Opțiuni [#options]
+
+### `ASsociative` (`AS`) [#associative]
+
+`Yes`, valoarea implicită, creează un singur obiect matrice, pe care manipulatoarele și paleta „Proprietăți” îl modifică ulterior; `No` creează copii separate lângă obiectele selectate. Răspunsul se păstrează pe durata sesiunii, și pentru ARRAYRECT și ARRAYPOLAR.
+
+### `Method` (`M`) [#method]
+
+`Measure`, valoarea implicită, așază elementele la o anumită distanță unul de altul, câte încap; `Divide` distribuie un număr de elemente uniform pe tot traseul, câte unul la fiecare capăt al unui traseu deschis.
+
+### `Items` (`I`) [#items]
+
+Cu Divide, numărul de elemente. Cu Measure, distanța dintre ele, apoi câte, până la maximul care încape, pe care îl spune; `Fill` le ia pe toate.
+
+### `Align items` (`A`) [#align-items]
+
+`Yes`, valoarea implicită, rotește fiecare element pe măsură ce traseul se rotește de la începutul lui; `No` doar îl deplasează de-a lungul traseului.
+
+### `eXit` (`X`) [#exit]
+
+Creează matricea și încheie comanda, ca Enter.
+
+## Ce nu face încă [#missing]
+
+Matricea nu își urmează traseul: dacă editați traseul ulterior, matricea îl păstrează pe cel pe care a fost creată. Curbele spline, elipsele și poliliniile 3D nu pot fi încă trasee, nici un traseu din afara planului UCS-ului. Base point, Tangent direction, Rows, Levels, Z direction și Expression nu sunt oferite, nici un grup la solicitarea traseului, iar manipulatoarele matricei nu au meniuri.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#arraypath--es-matrizcamino--pt-br-matrizcaminho--fr-trajectoirereseau--it-serietraiett--de-reihepfad--ru-массивтраект--pl-ścieżkaszyk--cs-křivpole--hu-kiosztútvonal)
+
+## Întrebări [#questions]
+
+### Cum multiplic obiecte de-a lungul unei curbe?
+
+Tastați `ARRAYPATH`, selectați obiectele, apăsați Enter și selectați traseul aproape de capătul de la care să pornească; sau tastați `AR` pentru [`ARRAY`](/docs/commands/array) și alegeți `PAth` după obiecte. Apoi stabiliți distanța sau numărul de elemente și apăsați Enter pentru a o crea.
+
+### De ce matricea mea pe traseu nu urmează traseul?
+
+Aici o matrice păstrează traseul așa cum era când a fost creată: dacă mutați sau deformați traseul mai târziu, matricea rămâne cum este, unde matricea asociativă pe traseu a AutoCAD-ului l-ar urma. Ștergerea traseului lasă și ea matricea pe loc. Dacă elementele nu se rotesc odată cu traseul, alegeți `Align` și răspundeți `Yes`.
+
+### Cum schimb direcția unei matrice pe traseu?
+
+Selectați traseul aproape de celălalt capăt al său: un traseu deschis pornește de la capătul mai apropiat de punctul selectat. Un cerc merge întotdeauna în sens invers acelor de ceasornic de la unghiul său 0.
+
+### Cum distribui elementele uniform pe tot traseul?
+
+Alegeți `Method`, apoi `Divide`, apoi `Items` și tastați câte: se distribuie uniform, primul și ultimul la capetele unui traseu deschis.
+
+## Comenzi înrudite [#related]
+
+- [Comanda ARRAY în AutoCAD: matrice rectangulară, polară și pe traseu](/docs/commands/array)
+- [Comanda ARRAYRECT în AutoCAD: matrice rectangulară](/docs/commands/arrayrect)
+- [Comanda ARRAYPOLAR în AutoCAD: matrice polară](/docs/commands/arraypolar)
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)

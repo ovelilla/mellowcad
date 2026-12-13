@@ -49,6 +49,8 @@ const EDITOR_LOCALES: Partial<Record<AppLocale, () => Promise<EditorLocale>>> =
       import("@mellowcad/editor/locales/he").then((module) => module.he),
     el: () =>
       import("@mellowcad/editor/locales/el").then((module) => module.el),
+    ro: () =>
+      import("@mellowcad/editor/locales/ro").then((module) => module.ro),
   }
 
 export async function loadEditorLocale(

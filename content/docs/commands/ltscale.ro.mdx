@@ -1,0 +1,56 @@
+---
+title: "Comanda LTSCALE în AutoCAD: scara tipului de linie"
+metaTitle: "LTSCALE (LTS) în AutoCAD: scara tipului de linie"
+description: "Cum stabilește LTSCALE (LTS) din AutoCAD scara tipului de linie pentru tot desenul, ca liniuțele să se vadă la orice mărime. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii LTSCALE în AutoCAD?","answer":"LTS, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar _LTSCALE în orice limbă a AutoCAD-ului."},{"question":"De ce linia mea întreruptă apare ca linie continuă?","answer":"Modelul ei nu se potrivește cu desenul la scara curentă. O linie mai scurtă decât o repetare a modelului ei este desenată continuă; una lungă, la o scară mică, își îngrămădește liniuțele atât de aproape încât pare continuă. Măriți LTSCALE pentru un desen mare și micșorați-o pentru unul mic, până când se văd liniuțele."},{"question":"Ce valoare LTSCALE să folosesc?","answer":"Scara desenului: într-un desen în milimetri care se citește la 1:50, 50. Pentru un desen de mărimea foii, 1."},{"question":"Care este diferența dintre LTSCALE și tipul de linie însuși?","answer":"Tipul de linie, stabilit cu LINETYPE sau prin strat, este modelul: liniuțe, puncte și spații. LTSCALE este lungimea la care se desenează acel model, același factor pentru fiecare obiect din desen."}]
+---
+
+Comanda LTSCALE (scara tipului de linie) stabilește factorul de scară global al tipurilor de linie: cât de lungi sunt liniuțele și spațiile fiecărui tip de linie întreruptă din desen. Cere noul factor, propunându-l pe cel curent, 1.0000 într-un desen nou: 2 face fiecare liniuță de două ori mai lungă, 0.5 de două ori mai scurtă. Factorul trebuie să fie mai mare decât 0, altfel spune `Value must be positive and nonzero.` și cere din nou, iar `1/2` și `1e3` sunt citite ca numere. O modificare redesenează tot desenul, `Regenerating model.`, cum spune AutoCAD 2027, și se salvează cu desenul; este un pas pe care `U` îl anulează. Tastată cu apostrof în interiorul unei comenzi, `'LTSCALE`, desenul este redesenat când acea comandă se încheie.
+
+Tipurile de linie sunt modele făcute pentru un desen de mărimea foii: într-un desen lat de 4 metri, în milimetri, modelul lui CENTER, lung de aproximativ 51 de unități, se repetă de vreo 80 de ori de-a lungul lui, prea fin ca să se vadă, iar o linie mai scurtă decât un model este desenată continuă. Scara potrivită este de obicei chiar cea a desenului: 20 pentru un desen citit la 1:20, 50 la 1:50.
+
+- **Comandă:** `LTSCALE`
+- **Aliasuri:** `LTS`
+- **Panou:** [Organizare](/docs/commands#organize)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `LTS` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="ltscaleBefore" caption="O placă lungă de 4 metri, cu gaura desenată cu HIDDEN și axele cu CENTER, la scara implicită a tipului de linie, 1: liniuțele sunt prea fine ca să se vadă." />
+
+<Session name="ltscale" caption="Aceeași placă după LTSCALE 20: liniuțele găurii și ale axelor desenate de 20 de ori mai lungi." />
+
+## Ce nu face încă [#missing]
+
+Linetype Manager, al cărui Global scale factor este LTSCALE, iar Current object scale este CELTSCALE. PSLTSCALE și MSLTSCALE, întrucât nu există spațiu hârtie. Formele tipurilor de linie complexe, cum este BATTING, desenate ca spațiile lor.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/properties.md#linetypes--ltscale--lts--linetype--lt--ltype--ddltype---linetype---lt---ltype--es-escalatl--ec--tipolin--tl--tlinea--ddltype---tipolin---tl---tlinea--pt-br-escalatl--etl--tipolinha--tl--ddltype---tipolinha---tl--fr-echltp--ect--typeligne--tl--typel--ddltype---typeligne---tl---typel--it-scalatl--ct--tlinea--tl--tlin--ddltype---tlinea---tl---tlin--de-ltfaktor--lk--linientyp--lt--ltyp--ddltype---linientyp---lt---ltyp--ru-лмасштаб--лм--типлин--тл--диалтиплин---типлин---тл--pl-rlskala--rls--rodzlin--rl--odrodzlin---rodzlin---rl--cs-tčměř--tcm--typč--tc--ddltype--diatypč---typč---tc--hu-vtlépték--vtl--vtípus--vt--dpvtípus---vtípus---vt)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii LTSCALE în AutoCAD?
+
+`LTS`, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar `_LTSCALE` în orice limbă a AutoCAD-ului.
+
+### De ce linia mea întreruptă apare ca linie continuă?
+
+Modelul ei nu se potrivește cu desenul la scara curentă. O linie mai scurtă decât o repetare a modelului ei este desenată continuă; una lungă, la o scară mică, își îngrămădește liniuțele atât de aproape încât pare continuă. Măriți LTSCALE pentru un desen mare și micșorați-o pentru unul mic, până când se văd liniuțele.
+
+### Ce valoare LTSCALE să folosesc?
+
+Scara desenului: într-un desen în milimetri care se citește la 1:50, `50`. Pentru un desen de mărimea foii, 1.
+
+### Care este diferența dintre LTSCALE și tipul de linie însuși?
+
+Tipul de linie, stabilit cu [`LINETYPE`](/docs/commands/linetype) sau prin strat, este modelul: liniuțe, puncte și spații. LTSCALE este lungimea la care se desenează acel model, același factor pentru fiecare obiect din desen.
+
+## Comenzi înrudite [#related]
+
+- [Comanda LINETYPE în AutoCAD: tipuri de linie](/docs/commands/linetype)
+- [Comanda LAYER în AutoCAD: gestionarea straturilor (layere)](/docs/commands/layer)
+- [Comanda PROPERTIES în AutoCAD: paleta „Proprietăți”](/docs/commands/properties)
+- [Comanda LWEIGHT în AutoCAD: grosimea de linie](/docs/commands/lweight)

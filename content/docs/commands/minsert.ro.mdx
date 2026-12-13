@@ -1,0 +1,67 @@
+---
+title: "Comanda MINSERT în AutoCAD: bloc în rânduri și coloane"
+metaTitle: "MINSERT în AutoCAD: inserare multiplă de bloc"
+description: "Cum plasează MINSERT din AutoCAD un bloc în rânduri și coloane ca un singur obiect, ce întreabă și de ce EXPLODE îl refuză. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Ce este comanda MINSERT în AutoCAD?","answer":"Inserare multiplă: plasează un bloc într-o dispunere dreptunghiulară, pe rânduri și coloane, ca un singur obiect. Numărul de rânduri și coloane sau spațierea se schimbă ulterior în paleta „Proprietăți”."},{"question":"Cum explodez un bloc MINSERT?","answer":"Nu se poate: EXPLODE spune că a fost inserat multiplu și îl lasă așa, în AutoCAD ca și aici, chiar și după ce rândurile și coloanele lui sunt setate la 1. Inserați blocul din nou cu -INSERT sau așezați copiile cu ARRAYRECT, a cărei matrice se explodează în elementele ei."},{"question":"Are MINSERT un alias?","answer":"Nu: AutoCAD nu îi dă comenzii MINSERT niciun alias și niciun buton pe panglică, așa că tastați MINSERT întreg. _MINSERT funcționează în orice limbă a AutoCAD-ului."},{"question":"Care este diferența dintre MINSERT și ARRAY?","answer":"MINSERT repetă un bloc ca o singură referință, care nu poate fi explodată. ARRAYRECT repetă orice obiecte ca o matrice asociativă, cu manipulatoare pentru schimbarea numărului și a spațierii, pe care EXPLODE o desface."}]
+---
+
+Comanda MINSERT (inserare multiplă) inserează de mai multe ori un bloc definit în desen, în rânduri și coloane, ca un singur obiect. Întreabă ce întreabă `-INSERT` — numele blocului (Enter îl ia pe cel propus, ultimul bloc inserat), punctul de inserare, factorii de scară pe X și pe Y și unghiul de rotire —, apoi numărul de rânduri și numărul de coloane (Enter înseamnă 1), apoi distanța dintre rânduri și distanța dintre coloane. Sunt cerute doar distanțele de care au nevoie numerele date, iar un rând cu o coloană este o simplă referință de bloc. Un bloc cu atribute le cere valorile la sfârșit, o singură dată, iar fiecare copie le arată.
+
+Rândurile merg de-a lungul axei Y a blocului, iar coloanele de-a lungul axei X, ambele rotite cu unghiul de rotire; distanțele sunt în unități de desen, oricare ar fi scara, iar una negativă așază copiile în jos sau spre stânga. La distanța dintre rânduri, două puncte indică în schimb o celulă unitate: lățimea ei este distanța dintre coloane, iar înălțimea, distanța dintre rânduri. Rezultatul este blocul MInsert al AutoCAD-ului: se mută, se copiază, se rotește, se scalează și se oglindește ca un întreg, [`LIST`](/docs/commands/list) îi adaugă rândurile și coloanele, iar paleta „Proprietăți” le arată ca „Coloane”, „Distanță între coloane”, „Rânduri” și „Distanță între rânduri”, fiecare de tastat. [`EXPLODE`](/docs/commands/explode) îl numără ca inserat multiplu și îl lasă întreg, cum face AutoCAD. Un DXF îl deschide și îl salvează ca pe cel al AutoCAD-ului.
+
+- **Comandă:** `MINSERT`
+- **Panou:** [Organizare](/docs/commands#organize)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `MINSERT` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="minsert" caption="Un scaun transformat în bloc, apoi așezat de MINSERT în trei rânduri de câte cinci: un singur obiect." />
+
+## Opțiuni [#options]
+
+### `?` [#list]
+
+La numele blocului: listează blocurile din desen, cum face [`BLOCK`](/docs/commands/block), și se încheie.
+
+### `Scale` (`S`) [#scale]
+
+La punctul de inserare: cere un singur factor pentru ambele axe, apoi cere din nou punctul. După punct, factorii pe X și pe Y nu mai sunt ceruți.
+
+### `Rotate` (`R`) [#rotate]
+
+La punctul de inserare: cere unghiul, care rotește fiecare copie și tot ansamblul, apoi cere din nou punctul. După punct, rotirea nu mai este cerută.
+
+## Ce nu face încă [#missing]
+
+La punctul de inserare, Basepoint, X, Y și Z, iar la scara pe X, Corner și XYZ, așa cum îi lipsesc și lui -INSERT; caracterul `~`, care deschide un fișier de desen; blocurile adnotative, care aici nu există. O cotă liniară selectează tot obiectul MINSERT, nu un obiect din interiorul uneia dintre copii. Annotative, Block Unit și Unit factor din paleta „Proprietăți”.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#minsert--es-insertm--pt-br-inserirm--fr-inserm--it-inserm--de-meinfüg--ru-мвставить--pl-wwstaw--cs-nvlož--hu-tbeill)
+
+## Întrebări [#questions]
+
+### Ce este comanda MINSERT în AutoCAD?
+
+Inserare multiplă: plasează un bloc într-o dispunere dreptunghiulară, pe rânduri și coloane, ca un singur obiect. Numărul de rânduri și coloane sau spațierea se schimbă ulterior în paleta „Proprietăți”.
+
+### Cum explodez un bloc MINSERT?
+
+Nu se poate: [`EXPLODE`](/docs/commands/explode) spune că a fost inserat multiplu și îl lasă așa, în AutoCAD ca și aici, chiar și după ce rândurile și coloanele lui sunt setate la 1. Inserați blocul din nou cu `-INSERT` sau așezați copiile cu [`ARRAYRECT`](/docs/commands/arrayrect), a cărei matrice se explodează în elementele ei.
+
+### Are MINSERT un alias?
+
+Nu: AutoCAD nu îi dă comenzii MINSERT niciun alias și niciun buton pe panglică, așa că tastați `MINSERT` întreg. `_MINSERT` funcționează în orice limbă a AutoCAD-ului.
+
+### Care este diferența dintre MINSERT și ARRAY?
+
+MINSERT repetă un bloc ca o singură referință, care nu poate fi explodată. [`ARRAYRECT`](/docs/commands/arrayrect) repetă orice obiecte ca o matrice asociativă, cu manipulatoare pentru schimbarea numărului și a spațierii, pe care [`EXPLODE`](/docs/commands/explode) o desface.
+
+## Comenzi înrudite [#related]
+
+- [Comanda INSERT în AutoCAD: inserarea unui bloc](/docs/commands/insert)
+- [Comanda ARRAYRECT în AutoCAD: matrice rectangulară](/docs/commands/arrayrect)
+- [Comanda BLOCK în AutoCAD: crearea unui bloc](/docs/commands/block)
+- [Comanda EXPLODE în AutoCAD: explodarea obiectelor](/docs/commands/explode)

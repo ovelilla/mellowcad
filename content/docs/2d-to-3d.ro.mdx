@@ -1,0 +1,42 @@
+---
+title: "Desen 3D în AutoCAD: de la 2D la solid"
+metaTitle: "Desen AutoCAD 3D: de la desenul 2D la un solid"
+description: "Cum devine un desen 2D un solid 3D în AutoCAD: extrudare, împingere/tragere și revoluție a unui profil închis, reuniune, diferență. Gratuit, 3D încă parțial."
+type: howTo
+sourceHash: "0bd5e23c7dfd"
+---
+
+În AutoCAD un solid începe de obicei ca desen 2D: un profil închis, desenat ca orice plan, apoi extrudat la o înălțime sau învârtit în jurul unei axe și unit cu alte solide sau tăiat de ele. Solidele 3D din MellowCAD se fac la fel, cu aceleași comenzi. Sunt încă parțiale: trecerea prin secțiuni unește doar secțiuni de un singur fel și nu există încă plase (mesh) sau randare. Fiecare secțiune arată o sesiune pe care o desenează motorul programului, cu istoricul ei așa cum l-ați tasta.
+
+## Desenarea unui profil închis [#profile]
+
+Un solid are nevoie de un profil închis: o polilinie închisă, un dreptunghi, un cerc sau o regiune. Liniile care se unesc cap la cap rămân obiecte separate: comanda <Command id="JOIN" /> (unire) face din ele o singură polilinie, iar comanda <Command id="REGION" /> o regiune. Desenați profilul în plan, unde punctele lui se tastează cel mai ușor.
+
+## Extrudarea [#extrude]
+
+Comanda <Command id="EXTRUDE" /> (extrudare): selectați profilul, apăsați `Enter` și tastați înălțimea. Văzut de sus, un solid arată exact ca profilul lui: întoarceți vederea cu <Command id="VIEW" /> sau cu ViewCube ca să-l vedeți și alegeți stilul vizual cu <Command id="VSCURRENT" />.
+
+<Session name="solidExtrude" caption="Un profil în L ca o singură polilinie închisă, extrudat cu 30, văzut dinspre sud-est." />
+
+## Împingerea și tragerea unei zone [#presspull]
+
+Comanda <Command id="PRESSPULL" /> (împingere/tragere) nu are nevoie de profil: faceți clic în interiorul oricărei zone închise, chiar și al uneia delimitate de linii separate, și tastați înălțimea. Cu un clic pe fața unui solid, împinge sau trage acea față.
+
+<Session name="presspull" caption="O zonă închisă, împinsă și trasă din interior: devine un solid." />
+
+## Revoluția [#revolve]
+
+Comanda <Command id="REVOLVE" /> (revoluție) învârte un profil în jurul unei axe: selectați profilul, dați axa prin două puncte, printr-un obiect sau ca axa X, Y sau Z, apoi unghiul, implicit o rotație completă.
+
+<Session name="revolve" caption="Revoluția unei semisecțiuni în jurul axei Y." />
+
+## Reuniunea și diferența solidelor [#booleans]
+
+Comanda <Command id="UNION" /> (reuniune) face un singur solid din mai multe, comanda <Command id="SUBTRACT" /> (diferență) scade unul sau mai multe dintr-un altul, iar comanda <Command id="INTERSECT" /> (intersecție) păstrează ce au în comun. O gaură este un cilindru scăzut din solidul pe care îl străbate.
+
+<Session name="subtract" caption="Un cilindru scăzut dintr-un paralelipiped: o gaură străpunsă." />
+
+## Mai departe [#next]
+
+- [Exercițiile](/docs/exercises) 3D: [o placă de montaj](/docs/exercises/mounting-plate) din regiuni și o singură extrudare, [o roată de curea](/docs/exercises/pulley) obținută prin revoluția secțiunii ei și [un lagăr](/docs/exercises/bearing-block) prin reuniune și găurire.
+- Comanda <Command id="3DORBIT" /> întoarce vederea cu mouse-ul, iar <Command id="VSCURRENT" /> umbrește fețele.

@@ -3,10 +3,15 @@ import { join } from "node:path"
 import { parse } from "opentype.js"
 import { describe, expect, it } from "vitest"
 
+import cs from "@/messages/cs.json"
 import el from "@/messages/el.json"
 import ja from "@/messages/ja.json"
+import hu from "@/messages/hu.json"
 import ko from "@/messages/ko.json"
+import pl from "@/messages/pl.json"
+import ro from "@/messages/ro.json"
 import th from "@/messages/th.json"
+import tr from "@/messages/tr.json"
 import zhCN from "@/messages/zh-CN.json"
 import zhTW from "@/messages/zh-TW.json"
 
@@ -160,6 +165,31 @@ describe("the Greek card's face", () => {
     )
     expect(missing).toEqual([])
   })
+})
+
+describe("the letters' card faces", () => {
+  it.each([
+    "inter-letters-600-normal.woff",
+    "geist-mono-letters-400-normal.woff",
+  ])(
+    "%s has every Latin Extended letter the Polish, Czech, Hungarian, Turkish and Romanian cards set",
+    async (file) => {
+      const data = await readFile(join("assets/fonts", file))
+      const face = parse(
+        data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)
+      )
+      const card = [pl, cs, hu, tr, ro]
+        .flatMap((t) => [t.Og.tagline, t.Og.drawTitle, t.Hero.tagline])
+        .join("")
+      const missing = [...new Set(card + card.toLocaleUpperCase())].filter(
+        (character) =>
+          /[\u0100-\u024f]/u.test(character) &&
+          character !== "\u0131" &&
+          face.charToGlyphIndex(character) === 0
+      )
+      expect(missing).toEqual([])
+    }
+  )
 })
 
 describe("the Thai card's face", () => {

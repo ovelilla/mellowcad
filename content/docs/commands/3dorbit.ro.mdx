@@ -1,0 +1,54 @@
+---
+title: "Comanda 3DORBIT în AutoCAD: orbită 3D a vederii"
+metaTitle: "3DORBIT (3DO) în AutoCAD: orbită 3D"
+description: "Cum rotește orbita 3D din AutoCAD (3DORBIT, 3DO, ORBIT) vederea când trageți, cum ieșiți, Shift și rotița, înapoi la vederea în plan. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul pentru orbita 3D în AutoCAD?","answer":"3DO sau ORBIT, apoi Enter sau Spațiu. Fără să tastați nimic, țineți apăsate Shift și butonul rotiței și trageți."},{"question":"Cum orbitez cu mouse-ul?","answer":"Țineți apăsat Shift, apăsați butonul rotiței și trageți: în lateral pentru a roti modelul, în sus și în jos pentru a-l privi de mai sus sau de mai jos. Eliberați-le și sunteți din nou în comanda în care erați."},{"question":"Cum ies din orbita 3D?","answer":"Apăsați Enter sau Esc. Vederea rămâne acolo unde ați lăsat-o."},{"question":"Cum revin la vederea în plan după orbitare?","answer":"Rulați PLAN și apăsați Enter, sau -VIEW și Top, sau faceți clic pe fața de sus a ViewCube. ZOOM Previous revine câte o tragere o dată."}]
+---
+
+Comanda 3DORBIT rotește vederea în jurul desenului pe măsură ce trageți cu mouse-ul; nimic din desen nu se mută și nu se schimbă. Tragerea în lateral rotește camera în jurul axei Z a sistemului de coordonate universal, tragerea în sus și în jos o ridică sau o coboară, în jurul mijlocului desenului de sub centrul ecranului, în proiecție paralelă. Începe prin a spune cum ieșiți din ea: cât timp rulează, puteți doar să orbitați, iar Enter sau Esc o încheie, cu sau fără tragere.
+
+Ținând apăsate Shift și butonul rotiței, orbitați de oriunde, chiar și în interiorul altei comenzi, iar butonul „Orbită” din bara de navigare o rulează și el. Tastată cu apostrof, `'3DORBIT`, funcționează în interiorul altei comenzi, care continuă după ea. Fiecare tragere este un pas pentru `Previous` al comenzii [`ZOOM`](/docs/commands/zoom), iar întreaga rulare este un singur pas de anulare, deci `U` readuce vederea. Pentru a vedea solidele ca solide, nu ca fire, folosiți [`VSCURRENT`](/docs/commands/vscurrent); partea 3D a MellowCAD înseamnă doar solide 3D, încă parțial.
+
+- **Comandă:** `3DORBIT`
+- **Aliasuri:** `3DO`, `ORBIT`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `3DO` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="3dorbit" caption="Un paralelipiped văzut întâi în plan: 3DORBIT, o tragere în lateral și în jos, apoi Enter, iar paralelipipedul se vede de deasupra colțului său din față." />
+
+## Ce nu face încă [#missing]
+
+Meniul contextual, cu proiecțiile, stilurile vizuale și celelalte moduri de navigare. Orbitarea doar în jurul obiectelor selectate. Perspectiva. 3DFORBIT, 3DCORBIT și restul navigării 3D a AutoCAD-ului.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#3dorbit--3do--orbit--es-3dorbita--3do--orbit--pt-br-orbita3d--o3d--fr-orbite3d--3o--it-3dorbita--3do--orbit--de-3dorbit--ru-3dорбита--3о--орбита--3-орбита--pl-3dorbita--3do--or--cs-3dorbit--3do--orbit--hu-3dkeringés--3dk--3do--kering)
+
+## Întrebări [#questions]
+
+### Care este aliasul pentru orbita 3D în AutoCAD?
+
+`3DO` sau `ORBIT`, apoi Enter sau Spațiu. Fără să tastați nimic, țineți apăsate Shift și butonul rotiței și trageți.
+
+### Cum orbitez cu mouse-ul?
+
+Țineți apăsat Shift, apăsați butonul rotiței și trageți: în lateral pentru a roti modelul, în sus și în jos pentru a-l privi de mai sus sau de mai jos. Eliberați-le și sunteți din nou în comanda în care erați.
+
+### Cum ies din orbita 3D?
+
+Apăsați Enter sau Esc. Vederea rămâne acolo unde ați lăsat-o.
+
+### Cum revin la vederea în plan după orbitare?
+
+Rulați [`PLAN`](/docs/commands/plan) și apăsați Enter, sau `-VIEW` și `Top`, sau faceți clic pe fața de sus a ViewCube. [`ZOOM`](/docs/commands/zoom) `Previous` revine câte o tragere o dată.
+
+## Comenzi înrudite [#related]
+
+- [Comanda VSCURRENT în AutoCAD: stiluri vizuale](/docs/commands/vscurrent)
+- [Comanda VIEW în AutoCAD: vederi predefinite](/docs/commands/view)
+- [Comanda PLAN în AutoCAD: vedere în plan a UCS-ului](/docs/commands/plan)
+- [Comanda ZOOM în AutoCAD: mărirea și micșorarea vederii](/docs/commands/zoom)

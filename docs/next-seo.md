@@ -1386,4 +1386,11 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   como `SVE` y `SWE`). Ă ă Ș ș Ț ț (la coma debajo, nunca la cedilla) faltan en las caras latinas
   recortadas y en la de letras: entran en la de letras, como las del turco; `/ro` quedaría hacia
   253 KB, dentro de sus 275 KiB (`docs/plans/ro-language.md`).
+  Borrador en `/ro` el 13/12 (fases 1 a 5): los tres catálogos, las páginas «Use», las 104 notas y
+  los 12 ejercicios, por doce agentes con un brief y un glosario de los cursos rumanos (la
+  Politécnica de Timișoara, la Universidad Técnica de Iași y su «AutoCAD pentru arhitectură», la de
+  Cluj, los currículos moldavos, los libros de desen tehnic, el estilo y la terminología de
+  Microsoft) y dos pasadas de coherencia contra los catálogos; las seis letras rumanas en la cara de
+  letras (+52 y +72 bytes) y en las de la tarjeta, y un test que prohíbe la cedilla (ş ţ) en todo
+  fichero rumano.
 - 10 Medición: la primera, un mes después del push de 01–02.

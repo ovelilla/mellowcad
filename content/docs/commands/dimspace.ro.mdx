@@ -1,0 +1,61 @@
+---
+title: "Comanda DIMSPACE în AutoCAD: alinierea și spațierea cotelor"
+metaTitle: "DIMSPACE în AutoCAD: spațierea cotelor"
+description: "Cum uniformizează comanda DIMSPACE din AutoCAD distanța dintre cote sau le aliniază cu 0, cu spațierea Auto după înălțimea textului. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum aliniez cotele în AutoCAD?","answer":"Rulați DIMSPACE, alegeți cota cu care trebuie să se alinieze celelalte, selectați-le, apăsați Enter și tastați 0: fiecare linie de cotă trece pe linia bazei."},{"question":"Cum fac egală distanța dintre cote?","answer":"Rulați DIMSPACE, alegeți ca bază cota cea mai apropiată de obiect, selectați-le pe celelalte și apăsați Enter de două ori: Auto le spațiază la dublul înălțimii textului. Sau tastați distanța dorită, de exemplu 8."},{"question":"Care este spațierea implicită a cotelor în AutoCAD?","answer":"Auto din DIMSPACE este dublul înălțimii textului din stilul de cotare. DIMBASELINE folosește în schimb spațierea cotelor cu bază comună din stil, 3,75 în ISO-25, pentru fiecare cotă pe care o adaugă."},{"question":"De ce DIMSPACE nu mută o cotă?","answer":"Spațiază doar cotele paralele cu baza: una sub alt unghi este numărată și lăsată pe loc. Cotele unghiulare nu sunt spațiate încă."}]
+---
+
+Comanda DIMSPACE (spațierea cotelor) ajustează spațiul dintre cotele liniare și aliniate paralele. Selectați cota de bază, care rămâne pe loc, apoi cotele de spațiat; Enter încheie selecția și cere spațierea. Linia fiecărei cote este apoi mutată, depărtându-se de bază în ordinea în care se află, la acea distanță de cea dinainte. O spațiere de 0 le aliniază pe toate pe linia bazei: un lanț decalat pe înălțime, așa cum a fost desenat, se citește ca unul singur. Singura ei schimbare este locul liniilor de cotă, într-un singur pas pe care `U` îl anulează.
+
+Baza este aleasă, tastată ca punct sau luată cu `Last`; un obiect care nu este cotă primește `Selected object is not a dimension.`, iar întrebarea se repetă. Un set selectat înainte de comandă este setul de spațiat. O cotă înclinată față de bază este numărată și lăsată pe loc, iar o spațiere negativă este refuzată cu `Invalid spacing value, spacing value cannot be negative.`.
+
+- **Comandă:** `DIMSPACE`
+- **Panou:** [Adnotare](/docs/commands#annotate)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `DIMSPACE` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="dimspaceBefore" caption="Latura de sus a unei plăci cotată în lanț cu trei cote, fiecare așezată la propria înălțime, cum au fost desenate." />
+
+<Session name="dimspace" caption="DIMSPACE de la prima cotă, celelalte două selectate și spațierea 0: lanțul aliniat pe un singur rând." />
+
+## Opțiuni [#options]
+
+### `Auto` (`A`) [#auto]
+
+Valoarea implicită, Enter: o spațiere egală cu dublul înălțimii textului din stilul de cotare al bazei, înmulțită cu scara lui globală, ca șirul de cote să încapă cu propriul text.
+
+## Ce nu face încă [#missing]
+
+Cotele unghiulare, pe care DIMSPACE nu le spațiază încă. AutoCAD mută o cotă doar acolo unde este nevoie; aici fiecare cotă selectată este spațiată din nou.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimspace--es-acoespac--pt-br-espacocota--fr-espacecotes--it-spazioquote--de-bemplatz--ru-рзмсмещ--pl-przestrzwym--cs-kótmezera--hu-méretköz)
+
+## Întrebări [#questions]
+
+### Cum aliniez cotele în AutoCAD?
+
+Rulați DIMSPACE, alegeți cota cu care trebuie să se alinieze celelalte, selectați-le, apăsați Enter și tastați `0`: fiecare linie de cotă trece pe linia bazei.
+
+### Cum fac egală distanța dintre cote?
+
+Rulați DIMSPACE, alegeți ca bază cota cea mai apropiată de obiect, selectați-le pe celelalte și apăsați Enter de două ori: `Auto` le spațiază la dublul înălțimii textului. Sau tastați distanța dorită, de exemplu `8`.
+
+### Care este spațierea implicită a cotelor în AutoCAD?
+
+`Auto` din DIMSPACE este dublul înălțimii textului din stilul de cotare. [`DIMBASELINE`](/docs/commands/dimbaseline) folosește în schimb spațierea cotelor cu bază comună din stil, 3,75 în ISO-25, pentru fiecare cotă pe care o adaugă.
+
+### De ce DIMSPACE nu mută o cotă?
+
+Spațiază doar cotele paralele cu baza: una sub alt unghi este numărată și lăsată pe loc. Cotele unghiulare nu sunt spațiate încă.
+
+## Comenzi înrudite [#related]
+
+- [Comanda DIMLINEAR în AutoCAD: cotare liniară](/docs/commands/dimlinear)
+- [Comanda DIMCONTINUE în AutoCAD: cotare în lanț](/docs/commands/dimcontinue)
+- [Comanda DIMBASELINE în AutoCAD: cotare cu bază comună](/docs/commands/dimbaseline)
+- [Comanda DIMSTYLE în AutoCAD: stil de cotare](/docs/commands/dimstyle)

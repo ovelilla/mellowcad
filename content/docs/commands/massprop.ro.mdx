@@ -1,0 +1,60 @@
+---
+title: "Comanda MASSPROP în AutoCAD: proprietăți de masă, volum și centru de greutate"
+metaTitle: "MASSPROP în AutoCAD: volum și centru de greutate"
+description: "Cum dă MASSPROP din AutoCAD proprietățile de masă ale solidelor 3D și ale regiunilor: volum, arie, centru de greutate, momente de inerție. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum aflu volumul unui solid 3D în AutoCAD?","answer":"Rulați MASSPROP, selectați solidul și apăsați Enter: Volume este al doilea rând al raportului. Paralelipipedul de 60 pe 40 pe 25 din sesiune dă 60000. Apăsați Enter la întrebarea despre fișier ca să încheiați."},{"question":"Cum aflu centrul de greutate al unei forme?","answer":"Transformați-o în regiune cu REGION sau în solid, apoi rulați MASSPROP și selectați-o: Centroid dă X și Y ale centrului de greutate, și Z la un solid, în UCS-ul curent."},{"question":"De ce spune MASSPROP că nu sunt selectate solide sau regiuni?","answer":"Ce ați selectat nu este nici una, nici alta: liniile, poliliniile, cercurile și hașurile nu au proprietăți de masă, iar un bloc care conține un solid nu este un solid. Transformați formele închise în regiuni cu REGION sau în solide cu EXTRUDE."},{"question":"De ce masa este egală cu volumul?","answer":"MASSPROP măsoară cu densitatea 1, cum face AutoCAD: aici solidele nu au material. Înmulțiți volumul cu densitatea materialului ca să aflați masa reală."}]
+---
+
+Comanda MASSPROP (proprietăți de masă) măsoară solide 3D și regiuni. Selectați-le și apăsați Enter: raportul este scris în linia de comandă, cu coloanele din AutoCAD, apoi întreabă dacă să-l scrie într-un fișier. Un set fără niciunul dintre ele spune `No solids or regions selected.` și se încheie.
+
+La solide, setul este măsurat ca un singur corp cu densitatea 1, așa că masa este egală cu volumul: masă, volum, casetă de delimitare, centru de greutate, momente de inerție, produse de inerție și raze de girație, toate față de UCS-ul curent, apoi momentele principale față de centrul de greutate, cu direcțiile lor. Solidele care se suprapun sunt numărate de două ori. La regiunile din planul XY al UCS-ului: arie, perimetru, casetă de delimitare, centru de greutate, momente și produs de inerție, raze de girație și momente principale; o regiune din afara acelui plan dă doar aria, perimetrul, caseta de delimitare și centrul de greutate. Regiunile vin primele, apoi solidele; regiunile din afara planului primei regiuni sunt lăsate deoparte și numărate. Numerele sunt scrise cu precizia desenului, stabilită cu [`UNITS`](/docs/commands/units), și sunt exacte, cele ale solidelor integrate față cu față. MASSPROP nu schimbă nimic în desen; se tastează, ca în AutoCAD, a cărui panglică nu are buton pentru ea.
+
+- **Comandă:** `MASSPROP`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `MASSPROP` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="massprop" caption="Un paralelipiped de 60 pe 40 pe 25 în origine: MASSPROP îi scrie volumul, caseta de delimitare, centrul de greutate și momentele, iar Enter refuză fișierul." />
+
+## Opțiuni [#options]
+
+### `Yes` (`Y`) [#yes]
+
+La întrebarea despre fișier, a cărei valoare implicită este `No`: scrie raportul într-un fișier, cum îl scrie AutoCAD, rând cu rând. În AutoCAD o casetă de dialog întreabă unde; într-un browser, descărcarea ține locul acelei casete, iar fișierul poartă numele desenului, cu extensia `.mpr`.
+
+## Ce nu face încă [#missing]
+
+Unitățile de după fiecare număr cu unități arhitecturale sau inginerești (`sq in`, `cu in`, `lb`), pe care AutoCAD le scrie: aici niciun număr nu este urmat de unitate. Alegerea numelui fișierului și întrebarea dinainte de a înlocui unul. Departe de origine, AutoCAD scrie numerele mari în formă exponențială și pierde cifre, iar ultima lui cifră poate diferi prin propria rotunjire: ale MellowCAD sunt exacte. La un solid cu două momente principale egale, perechea de direcții pe care o alege rotunjirea AutoCAD-ului.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/inquiry.md#massprop--es-propfis--pt-br-propmass--fr-propmeca--it-propmass--de-masseig--ru-масс-хар--pl-paramfiz--cs-hmotv--hu-fizjell)
+
+## Întrebări [#questions]
+
+### Cum aflu volumul unui solid 3D în AutoCAD?
+
+Rulați MASSPROP, selectați solidul și apăsați Enter: Volume este al doilea rând al raportului. Paralelipipedul de 60 pe 40 pe 25 din sesiune dă 60000. Apăsați Enter la întrebarea despre fișier ca să încheiați.
+
+### Cum aflu centrul de greutate al unei forme?
+
+Transformați-o în regiune cu [`REGION`](/docs/commands/region) sau în solid, apoi rulați MASSPROP și selectați-o: Centroid dă X și Y ale centrului de greutate, și Z la un solid, în UCS-ul curent.
+
+### De ce spune MASSPROP că nu sunt selectate solide sau regiuni?
+
+Ce ați selectat nu este nici una, nici alta: liniile, poliliniile, cercurile și hașurile nu au proprietăți de masă, iar un bloc care conține un solid nu este un solid. Transformați formele închise în regiuni cu [`REGION`](/docs/commands/region) sau în solide cu [`EXTRUDE`](/docs/commands/extrude).
+
+### De ce masa este egală cu volumul?
+
+MASSPROP măsoară cu densitatea 1, cum face AutoCAD: aici solidele nu au material. Înmulțiți volumul cu densitatea materialului ca să aflați masa reală.
+
+## Comenzi înrudite [#related]
+
+- [Comanda AREA în AutoCAD: calculul ariei și al perimetrului](/docs/commands/area)
+- [Comanda LIST în AutoCAD: proprietățile obiectelor](/docs/commands/list)
+- [Comanda REGION în AutoCAD: crearea unei regiuni](/docs/commands/region)
+- [Comanda BOX în AutoCAD: paralelipiped 3D](/docs/commands/box)
+- [Comanda UNITS în AutoCAD: unități de desen](/docs/commands/units)

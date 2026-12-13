@@ -1,0 +1,54 @@
+---
+title: "Comanda REDO în AutoCAD: refacerea unei anulări"
+metaTitle: "REDO în AutoCAD: refacere, Ctrl+Y și MREDO"
+description: "Cum funcționează comanda REDO din AutoCAD: readuce ce a luat ultima comandă U sau UNDO, imediat după ea; MREDO și Ctrl+Y refac pas cu pas. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este comanda rapidă pentru REDO în AutoCAD?","answer":"Ctrl+Y, care reface un singur pas (MREDO 1). REDO în sine nu are alias: tastați REDO sau _REDO în orice limbă a AutoCAD-ului."},{"question":"De ce nu funcționează REDO?","answer":"REDO inversează doar comanda U sau UNDO de imediat dinaintea ei. După orice altă comandă nu mai este nimic de refăcut, chiar dacă aceasta nu a schimbat nimic: anulați, apoi refaceți imediat."},{"question":"Care este diferența dintre REDO și MREDO?","answer":"REDO readuce toată ultima anulare și doar imediat după ea. MREDO reface un număr dintre pașii anulați, unul câte unul, sau pe toți, și funcționează și după un REDO."},{"question":"Cum repet ultima comandă în AutoCAD?","answer":"Apăsați Enter sau tasta Spațiu la solicitarea Command: ultima comandă pornește din nou. REDO nu repetă o comandă; inversează o anulare."}]
+---
+
+Comanda REDO (refacere) inversează ultima comandă `U` sau [`UNDO`](/docs/commands/undo): tot ce a anulat aceasta se desenează din nou, în întregime, așa că după un UNDO de cinci comenzi, REDO le readuce pe toate cinci. Pe măsură ce reface, scrie numele comenzilor, apoi `Everything has been redone` când nu mai rămâne nimic de refăcut. Nu întreabă nimic și nu are opțiuni.
+
+Funcționează doar imediat după anulare. În orice altă situație afișează `REDO must immediately follow the U or UNDO command.`, iar după ce a rulat altă comandă, chiar și una care nu schimbă nimic, cum ar fi LIST sau ZOOM, `Nothing to redo`. Cu anularea dezactivată prin opțiunea Control None a comenzii UNDO, REDO spune că este dezactivată.
+
+`MREDO` reface pas cu pas: cere un număr de acțiuni, sau `All` ori `Last`, și reface atâția pași dintre cei luați înapoi de anulări, indiferent ce U, UNDO și REDO au rulat între timp; `Last` este toată ultima anulare, o singură dată (`The last UNDO operation has been already redone.`). Ctrl+Y și „Refacere” din meniul contextual rulează MREDO cu 1, anulând comanda în curs.
+
+- **Comandă:** `REDO`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `REDO` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="redo" caption="O gaură desenată într-o placă, anulată cu U și readusă cu REDO." />
+
+## Ce nu face încă [#missing]
+
+Ctrl+Shift+Z reface și el, fără niciun mesaj, deși AutoCAD nu îi atribuie nimic.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/command-line.md#undo--u--undo--redo--mredo--ctrlz--ctrly)
+
+## Întrebări [#questions]
+
+### Care este comanda rapidă pentru REDO în AutoCAD?
+
+Ctrl+Y, care reface un singur pas (MREDO 1). REDO în sine nu are alias: tastați `REDO` sau `_REDO` în orice limbă a AutoCAD-ului.
+
+### De ce nu funcționează REDO?
+
+REDO inversează doar comanda U sau UNDO de imediat dinaintea ei. După orice altă comandă nu mai este nimic de refăcut, chiar dacă aceasta nu a schimbat nimic: anulați, apoi refaceți imediat.
+
+### Care este diferența dintre REDO și MREDO?
+
+REDO readuce toată ultima anulare și doar imediat după ea. `MREDO` reface un număr dintre pașii anulați, unul câte unul, sau pe toți, și funcționează și după un REDO.
+
+### Cum repet ultima comandă în AutoCAD?
+
+Apăsați Enter sau tasta Spațiu la solicitarea Command: ultima comandă pornește din nou. REDO nu repetă o comandă; inversează o anulare.
+
+## Comenzi înrudite [#related]
+
+- [Comanda UNDO în AutoCAD: anulare](/docs/commands/undo)
+- [U](/docs/commands#u): Anulează ultima acțiune
+- [MREDO](/docs/commands#mredo): Refacere multiplă

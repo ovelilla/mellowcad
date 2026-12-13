@@ -1,0 +1,58 @@
+---
+title: "Comanda JOIN în AutoCAD: unirea obiectelor"
+metaTitle: "JOIN (J) în AutoCAD: unirea obiectelor"
+description: "JOIN (J) din AutoCAD: linii și arce într-o polilinie, linii coliniare într-una, arce într-un cerc, curbe într-o spline. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii JOIN în AutoCAD?","answer":"J, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar _JOIN în orice limbă a AutoCAD-ului."},{"question":"Cum unesc liniile într-o polilinie în AutoCAD?","answer":"Rulați JOIN, selectați liniile, cu o fereastră de selecție dacă doriți, și apăsați Enter: cele care se întâlnesc cap la cap devin o singură polilinie."},{"question":"De ce nu funcționează JOIN?","answer":"Obiectele trebuie să se întâlnească exact, cap la cap și în același plan: un spațiu sau o încrucișare le lasă pe dinafară, iar JOIN spune câte a ignorat. Doar liniile coliniare, arcele aceluiași cerc și arcele aceleiași elipse se unesc peste un spațiu. O polilinie închisă nu unește nimic."},{"question":"Cum unesc arcele într-un cerc?","answer":"Selectați arce ale aceluiași cerc care îl acoperă în întregime și apăsați Enter: JOIN întreabă dacă să le transforme în cerc, iar Yes, valoarea implicită, o face."}]
+---
+
+Comanda JOIN (unire) face un singur obiect din mai multe. Selectați-le, câte doriți, și apăsați Enter: liniile și arcele care se întâlnesc cap la cap devin o polilinie, unită cu o polilinie dintre ele dacă există una; liniile aflate pe aceeași dreaptă devin o singură linie, peste orice spațiu dintre ele; arcele aceluiași cerc devin un singur arc, iar când se închid, JOIN întreabă dacă să-l transforme în cerc, `Yes` implicit, sau să-l păstreze ca arc, cu `No`. Arcele de elipsă ale aceleiași elipse devin un singur arc, iar o spline sau un arc de elipsă printre curbe care se întâlnesc dă o spline. Spune apoi ce a făcut și câte obiecte a lăsat deoparte. O polilinie se unește doar prin capetele ei, iar una închisă nu unește nimic. Unirea este un singur pas, pe care Anulare îl anulează.
+
+- **Comandă:** `JOIN`
+- **Aliasuri:** `J`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `J` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="join" caption="Trei linii unite într-o singură polilinie, pe care un singur clic al comenzii OFFSET o urmează în întregime." />
+
+## Opțiuni [#options]
+
+### `cLose` (`L`) [#close]
+
+Când sursa este un arc de elipsă, selectat singur: îi completează elipsa.
+
+## Ce nu face încă [#missing]
+
+Pasul propriu al AutoCAD-ului când sursa este o singură linie, un singur arc sau o singură polilinie, selectată singură (`Select lines to join to source:`): aici nu unește nimic. Un obiect închis selectat singur, pe care AutoCAD îl cere din nou. Elicele, obiectele dintr-un plan înclinat sau întors cu fața în jos și liniile care nu stau într-un singur plan, pe care AutoCAD le unește într-o polilinie 3D sau le aplatizează într-o polilinie.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#join--j--es-unir--u--pt-br-unir--une--fr-joindre--j--it-unisci--u--de-verbinden--vb--ru-соединить--со--pl-połącz--cs-spoj--hu-egybefűz)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii JOIN în AutoCAD?
+
+`J`, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar `_JOIN` în orice limbă a AutoCAD-ului.
+
+### Cum unesc liniile într-o polilinie în AutoCAD?
+
+Rulați JOIN, selectați liniile, cu o fereastră de selecție dacă doriți, și apăsați Enter: cele care se întâlnesc cap la cap devin o singură polilinie.
+
+### De ce nu funcționează JOIN?
+
+Obiectele trebuie să se întâlnească exact, cap la cap și în același plan: un spațiu sau o încrucișare le lasă pe dinafară, iar JOIN spune câte a ignorat. Doar liniile coliniare, arcele aceluiași cerc și arcele aceleiași elipse se unesc peste un spațiu. O polilinie închisă nu unește nimic.
+
+### Cum unesc arcele într-un cerc?
+
+Selectați arce ale aceluiași cerc care îl acoperă în întregime și apăsați Enter: JOIN întreabă dacă să le transforme în cerc, iar `Yes`, valoarea implicită, o face.
+
+## Comenzi înrudite [#related]
+
+- [Comanda PEDIT în AutoCAD: editarea poliliniilor](/docs/commands/pedit)
+- [Comanda EXPLODE în AutoCAD: explodarea obiectelor](/docs/commands/explode)
+- [Comanda BREAK în AutoCAD: întreruperea unei linii](/docs/commands/break)
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)

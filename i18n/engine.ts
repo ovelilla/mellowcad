@@ -74,6 +74,10 @@ const ENGINE_LOCALES: Partial<Record<AppLocale, () => Promise<EngineLocale>>> =
     // (docs/i18n/el.md).
     el: () =>
       import("@mellowcad/engine/locales/el").then((module) => module.el),
+    // WHY interface only: Arabic's reason, there is no Romanian AutoCAD either
+    // (docs/i18n/ro.md).
+    ro: () =>
+      import("@mellowcad/engine/locales/ro").then((module) => module.ro),
   }
 
 export async function loadEngineLocale(

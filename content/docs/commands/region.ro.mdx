@@ -1,0 +1,59 @@
+---
+title: "Comanda REGION în AutoCAD: crearea unei regiuni"
+metaTitle: "REGION (REG) în AutoCAD: regiune"
+description: "Cum transformă comanda REGION (REG) din AutoCAD formele închise în regiuni, ce bucle găsește, de ce nu creează niciuna, la ce folosesc. Încercați-o gratuit."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Cum folosesc comanda REGION în AutoCAD?","answer":"Rulați REGION (sau REG), selectați formele închise sau liniile care închid una cap la cap și apăsați Enter. Fereastra din sesiune, în jurul a patru linii și al unui cerc, creează două regiuni, iar linia de comandă numără două bucle extrase și două regiuni create."},{"question":"De ce nu creează REGION o regiune?","answer":"Forma nu este închisă cap la cap. Liniile care se intersectează sau care se opresc înainte să se întâlnească nu închid nimic: REGION înlănțuie obiectele deschise doar prin capetele lor, iar un spațiu cât un fir de păr ajunge ca lanțul să fie abandonat. O buclă care se intersectează pe ea însăși, ca un papion, este respinsă și numărată la autointersecții. Uniți capetele cu FILLET cu raza 0 sau retezați cu TRIM ce depășește, apoi încercați din nou."},{"question":"Cum creez o regiune cu o gaură în AutoCAD?","answer":"Creați o regiune din contur și una din gaură, apoi rulați SUBTRACT: indicați conturul, Enter, gaura, Enter. Rezultatul este o singură regiune, iar EXTRUDE o transformă într-un solid străpuns de gaură."},{"question":"Cum aflu aria unei regiuni?","answer":"Selectați-o și citiți „Arie” în paleta „Proprietăți” sau rulați AREA, alegeți Object și indicați-o. MASSPROP adaugă perimetrul, centroidul și momentele de inerție."}]
+---
+
+Comanda REGION (regiune) transformă formele închise în regiuni: suprafețe plane fără grosime, fiecare delimitată de buclele ei. Selectați obiectele și apăsați Enter; fiecare buclă pe care o formează devine o regiune. Un obiect închis este o buclă în sine: un cerc, o elipsă, o polilinie sau o curbă spline închisă. Cele deschise – linii, arce, arce de elipsă, polilinii și curbe spline deschise – se înlănțuie cap la cap, niciodată acolo unde se intersectează, iar un lanț care nu se închide este abandonat. Linia de comandă numără apoi buclele găsite, pe cele respinse și motivul, precum și regiunile create; Enter fără nimic selectat afișează `None found.`.
+
+Obiectele care au intrat într-o regiune sunt șterse, celelalte păstrate, iar regiunile primesc stratul și proprietățile curente, nu pe ale obiectelor. O buclă din interiorul alteia formează o regiune proprie, nu o gaură în ea: [`SUBTRACT`](/docs/commands/subtract) o scade pe una din cealaltă. O regiune se desenează prin muchiile ei și se fixează pe ele; paleta „Proprietăți” îi arată aria și perimetrul, pe care le măsoară și [`AREA`](/docs/commands/area), [`LIST`](/docs/commands/list) și [`MASSPROP`](/docs/commands/massprop). [`UNION`](/docs/commands/union), [`SUBTRACT`](/docs/commands/subtract) și [`INTERSECT`](/docs/commands/intersect) combină regiuni din același plan, [`EXTRUDE`](/docs/commands/extrude), [`REVOLVE`](/docs/commands/revolve) și [`PRESSPULL`](/docs/commands/presspull) le transformă în solide 3D, iar [`EXPLODE`](/docs/commands/explode) le redă liniile, arcele și cercurile. Toată comanda este un singur pas de anulare.
+
+- **Comandă:** `REGION`
+- **Aliasuri:** `REG`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `REG` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="region" caption="Patru linii închise cap la cap și un cerc în interiorul lor: REGION, cu o fereastră în jurul amândurora, creează două regiuni și șterge obiectele." />
+
+## Ce nu face încă [#missing]
+
+`DELOBJ` din AutoCAD: aici, obiectele care au intrat într-o regiune sunt întotdeauna șterse. BOUNDARY, care poate crea o regiune din zona din jurul unui punct, și o regiune din conturul unei hașuri. Editarea unei regiuni prin manipulatoarele ei: acestea apar, dar tragerea unuia nu schimbă nimic. Muchiile ei ca muchie de retezare sau muchie de limită pentru [`TRIM`](/docs/commands/trim) și [`EXTEND`](/docs/commands/extend) în modul Quick și [`HATCH`](/docs/commands/hatch) pe o regiune cu o muchie eliptică sau spline. Regiuni combinate cu suprafețe, pe care MellowCAD nu le are, și rândul „Material” din paleta „Proprietăți”.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#region--reg--es-region--reg--pt-br-regiao--reg--fr-region--reg--it-regione--reg--de-region--rio--ru-область--обл--pl-region--reg--cs-oblast--obl--hu-lemez--lem)
+
+## Întrebări [#questions]
+
+### Cum folosesc comanda REGION în AutoCAD?
+
+Rulați REGION (sau `REG`), selectați formele închise sau liniile care închid una cap la cap și apăsați Enter. Fereastra din sesiune, în jurul a patru linii și al unui cerc, creează două regiuni, iar linia de comandă numără două bucle extrase și două regiuni create.
+
+### De ce nu creează REGION o regiune?
+
+Forma nu este închisă cap la cap. Liniile care se intersectează sau care se opresc înainte să se întâlnească nu închid nimic: REGION înlănțuie obiectele deschise doar prin capetele lor, iar un spațiu cât un fir de păr ajunge ca lanțul să fie abandonat. O buclă care se intersectează pe ea însăși, ca un papion, este respinsă și numărată la autointersecții. Uniți capetele cu [`FILLET`](/docs/commands/fillet) cu raza 0 sau retezați cu [`TRIM`](/docs/commands/trim) ce depășește, apoi încercați din nou.
+
+### Cum creez o regiune cu o gaură în AutoCAD?
+
+Creați o regiune din contur și una din gaură, apoi rulați [`SUBTRACT`](/docs/commands/subtract): indicați conturul, Enter, gaura, Enter. Rezultatul este o singură regiune, iar [`EXTRUDE`](/docs/commands/extrude) o transformă într-un solid străpuns de gaură.
+
+### Cum aflu aria unei regiuni?
+
+Selectați-o și citiți „Arie” în paleta „Proprietăți” sau rulați [`AREA`](/docs/commands/area), alegeți `Object` și indicați-o. [`MASSPROP`](/docs/commands/massprop) adaugă perimetrul, centroidul și momentele de inerție.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 3D: placă de montaj](/docs/exercises/mounting-plate)
+
+## Comenzi înrudite [#related]
+
+- [Comanda SUBTRACT în AutoCAD: diferența solidelor și regiunilor](/docs/commands/subtract)
+- [Comanda UNION în AutoCAD: reuniunea solidelor și regiunilor](/docs/commands/union)
+- [Comanda EXTRUDE în AutoCAD: extrudare din 2D în solid 3D](/docs/commands/extrude)
+- [Comanda AREA în AutoCAD: calculul ariei și al perimetrului](/docs/commands/area)
+- [Comanda MASSPROP în AutoCAD: proprietăți de masă, volum și centru de greutate](/docs/commands/massprop)

@@ -1,0 +1,67 @@
+---
+title: "Comanda DIMALIGNED în AutoCAD: cotă aliniată"
+metaTitle: "DIMALIGNED (DAL) în AutoCAD: cotă aliniată"
+description: "Cum cotează comanda DIMALIGNED (DAL) din AutoCAD o latură înclinată: două origini sau un obiect, apoi o linie paralelă cu ele. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii DIMALIGNED în AutoCAD?","answer":"DAL sau DIMALI, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _DIMALIGNED în orice limbă a AutoCAD-ului."},{"question":"Care este diferența dintre DIMLINEAR și DIMALIGNED?","answer":"Pe o latură înclinată, DIMLINEAR dă lățimea sau înălțimea ei, pentru că linia ei de cotă este orizontală sau verticală; DIMALIGNED dă lungimea ei, cu linia paralelă cu latura. Pe o latură de-a lungul lui X sau Y, amândouă dau același număr."},{"question":"Cum cotez o linie înclinată în AutoCAD?","answer":"Cu DIMALIGNED: apăsați Enter la prima solicitare, alegeți linia și așezați cota de partea pe care o doriți. Sau alegeți cele două capete ale ei, cu fixarea pe obiect Capăt, ca originile să fie exacte."},{"question":"Cum scriu propriul text pe o cotă?","answer":"Alegeți Text înainte de a o așeza și tastați textul: <> ține locul valorii măsurate, așa că „<> mm” o scrie urmată de unitate, iar Enter fără nimic tastat păstrează doar valoarea măsurată. După ce a fost așezată, rândul „Text de înlocuire” din paleta „Proprietăți” o schimbă."}]
+---
+
+Comanda DIMALIGNED (cotă aliniată) măsoară distanța reală dintre două puncte: linia de cotă este paralelă cu linia care trece prin ele, sub orice unghi, acolo unde [`DIMLINEAR`](/docs/commands/dimlinear) măsoară doar pe X sau pe Y. Solicitările ei sunt cele ale lui [`DIMLINEAR`](/docs/commands/dimlinear): originea primei și a celei de-a doua linii ajutătoare, sau Enter și un clic pe o linie, un arc sau un segment de polilinie pentru cele două capete ale lor, apoi locul liniei de cotă, de o parte sau de cealaltă. Un cerc ales dă diametrul lui prin punctul în care ați făcut clic. Linia de comandă afișează valoarea măsurată, iar comanda se încheie.
+
+- **Comandă:** `DIMALIGNED`
+- **Aliasuri:** `DIMALI`, `DAL`
+- **Panou:** [Adnotare](/docs/commands#annotate)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `DAL` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="dimaligned" caption="Latura înclinată a unui triunghi cotată pe lungimea ei: cele două capete, apoi locul liniei de cotă." />
+
+## Opțiuni [#options]
+
+### `Text` (`T`) [#text]
+
+Cere textul de scris în locul valorii măsurate, pe care o propune ca valoare implicită: Enter păstrează valoarea măsurată. În ce tastați, `<>` ține locul valorii măsurate.
+
+### `Angle` (`A`) [#angle]
+
+Cere unghiul textului, care este apoi desenat sub acel unghi în loc de de-a lungul liniei de cotă. 0 îl readuce de-a lungul liniei.
+
+## Ce nu face încă [#missing]
+
+Textul multilinie: textul unei cote este pe un singur rând, stabilit cu `Text` la linia de comandă, niciodată în editorul de text. Cu un unghi dat prin `Angle`, AutoCAD centrează textul pe linia de cotă; aici rămâne deasupra ei, ca fără unghi. O cotă nu este asociativă: nu urmează obiectul pe care îl măsoară.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimaligned--dal--es-acoalineada--acoali--pt-br-cotaalin--coa--dimali--fr-cotali--cota--it-dimallineata--dal--de-bemausg--bma--ru-рзмпарал--рпа--pl-wymnormalny--wn--wymno--cs-kótysrovnej--kso--kotyso--hu-méretilleszt--mil--mill)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii DIMALIGNED în AutoCAD?
+
+`DAL` sau `DIMALI`, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar `_DIMALIGNED` în orice limbă a AutoCAD-ului.
+
+### Care este diferența dintre DIMLINEAR și DIMALIGNED?
+
+Pe o latură înclinată, [`DIMLINEAR`](/docs/commands/dimlinear) dă lățimea sau înălțimea ei, pentru că linia ei de cotă este orizontală sau verticală; DIMALIGNED dă lungimea ei, cu linia paralelă cu latura. Pe o latură de-a lungul lui X sau Y, amândouă dau același număr.
+
+### Cum cotez o linie înclinată în AutoCAD?
+
+Cu DIMALIGNED: apăsați Enter la prima solicitare, alegeți linia și așezați cota de partea pe care o doriți. Sau alegeți cele două capete ale ei, cu fixarea pe obiect Capăt, ca originile să fie exacte.
+
+### Cum scriu propriul text pe o cotă?
+
+Alegeți `Text` înainte de a o așeza și tastați textul: `<>` ține locul valorii măsurate, așa că `<> mm` o scrie urmată de unitate, iar Enter fără nimic tastat păstrează doar valoarea măsurată. După ce a fost așezată, rândul „Text de înlocuire” din paleta „Proprietăți” o schimbă.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: parcelă de teren](/docs/exercises/plot-of-land)
+- [Exercițiu AutoCAD de izometrie: piesă în trepte](/docs/exercises/isometric-block)
+
+## Comenzi înrudite [#related]
+
+- [Comanda DIMLINEAR în AutoCAD: cotare liniară](/docs/commands/dimlinear)
+- [Comanda DIMANGULAR în AutoCAD: cotă unghiulară](/docs/commands/dimangular)
+- [Comanda DIMCONTINUE în AutoCAD: cotare în lanț](/docs/commands/dimcontinue)
+- [Comanda DIMSTYLE în AutoCAD: stil de cotare](/docs/commands/dimstyle)

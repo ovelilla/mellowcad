@@ -119,6 +119,10 @@
       "types": "./dist/locales/el.d.ts",
       "default": "./dist/locales/el.js"
     },
+    "./locales/ro": {
+      "types": "./dist/locales/ro.d.ts",
+      "default": "./dist/locales/ro.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },

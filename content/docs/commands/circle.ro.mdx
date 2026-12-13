@@ -1,0 +1,80 @@
+---
+title: "Comanda CIRCLE în AutoCAD: desenarea unui cerc"
+metaTitle: "CIRCLE (C) în AutoCAD: cerc și Ttr"
+description: "Cum funcționează CIRCLE (C) din AutoCAD: centru și rază sau Diameter, 2P, 3P și Ttr, un cerc tangent la două obiecte. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii CIRCLE în AutoCAD?","answer":"C, apoi Enter sau Spațiu. Funcționează și numele complet, și _CIRCLE în orice limbă a AutoCAD-ului."},{"question":"Cum desenez un cerc tangent la două linii?","answer":"Alegeți Ttr, selectați prima linie, apoi pe a doua, aproape de locul în care cercul trebuie să le atingă, și tastați raza."},{"question":"Cum desenez un cerc tangent la trei obiecte?","answer":"Alegeți 3P și tastați _TAN înaintea fiecăruia dintre cele trei puncte, selectând fiecare obiect aproape de locul în care cercul trebuie să-l atingă."},{"question":"Cum desenez un cerc după diametru?","answer":"Dați centrul, apoi alegeți Diameter și tastați-l. Sau alegeți 2P și dați cele două capete ale diametrului."}]
+---
+
+Comanda CIRCLE desenează un cerc din centrul și raza lui, tastată sau dată printr-un punct de pe cerc, ori într-unul dintre celelalte moduri pe care le oferă prima ei solicitare. Enter la rază repetă mărimea ultimului cerc, păstrată pentru desen. Cât timp dați raza, o linie întreruptă portocalie merge de la centru la cursor, dincolo de circumferință când dați diametrul, cum o desenează AutoCAD. Cercul stă în planul primului său punct, la elevația curentă dacă punctul nu are un Z propriu.
+
+- **Comandă:** `CIRCLE`
+- **Aliasuri:** `C`
+- **Panou:** [Desenare](/docs/commands#draw)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `C` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="circle" caption="Trei cercuri: centru și rază, cele două capete ale unui diametru (2P), centru și Diameter." />
+
+## Opțiuni [#options]
+
+### `3P` [#3p]
+
+Prin trei puncte. Tastată cu fixări Tangentă, `_TAN` la fiecare, este Tan, Tan, Tan din AutoCAD: cercul care atinge trei obiecte.
+
+### `2P` [#2p]
+
+Din cele două capete ale unui diametru.
+
+### `Ttr (tan tan radius)` (`T`) [#ttr]
+
+Tangent la două obiecte, cu o rază: selectați fiecare linie, cerc sau arc aproape de locul în care cercul trebuie să-l atingă, apoi dați raza. Dintre cercurile care se potrivesc, îl desenează pe cel care atinge cel mai aproape de punctele selectate; când nu există niciunul, afișează `Circle does not exist.`.
+
+### `Diameter` (`D`) [#diameter]
+
+La solicitarea razei: dați în schimb diametrul, tastat sau ca punct.
+
+## Ce nu face încă [#missing]
+
+Ttr pe un segment de polilinie, pe care AutoCAD îl acceptă, iar MellowCAD îl refuză; intrarea Tan, Tan, Tan din panglică (metoda funcționează tastată: 3P cu trei fixări Tangentă); Quick Properties la dublu clic pe un cerc.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#circle--c--es-circulo--c--pt-br-circulo--ci--fr-cercle--c--it-cerchio--c--de-kreis--k--ru-круг--к--pl-okrąg--o--cs-kružnice--kr--hu-kör--k)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii CIRCLE în AutoCAD?
+
+`C`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_CIRCLE` în orice limbă a AutoCAD-ului.
+
+### Cum desenez un cerc tangent la două linii?
+
+Alegeți `Ttr`, selectați prima linie, apoi pe a doua, aproape de locul în care cercul trebuie să le atingă, și tastați raza.
+
+### Cum desenez un cerc tangent la trei obiecte?
+
+Alegeți `3P` și tastați `_TAN` înaintea fiecăruia dintre cele trei puncte, selectând fiecare obiect aproape de locul în care cercul trebuie să-l atingă.
+
+### Cum desenez un cerc după diametru?
+
+Dați centrul, apoi alegeți `Diameter` și tastați-l. Sau alegeți `2P` și dați cele două capete ale diametrului.
+
+## Exersați [#practice]
+
+- [Exercițiu AutoCAD 2D: garnitură](/docs/exercises/gasket)
+- [Exercițiu AutoCAD 2D: suport în L](/docs/exercises/l-bracket)
+- [Exercițiu AutoCAD 3D: placă de montaj](/docs/exercises/mounting-plate)
+- [Exercițiu AutoCAD 2D: flanșă](/docs/exercises/flange)
+- [Exercițiu AutoCAD 2D: masă rotundă cu scaune](/docs/exercises/round-table)
+- [Exercițiu AutoCAD 2D: bielă cu linii tangente](/docs/exercises/link)
+- [Exercițiu AutoCAD 3D: corp de lagăr](/docs/exercises/bearing-block)
+
+## Comenzi înrudite [#related]
+
+- [Comanda ARC în AutoCAD: desenarea unui arc](/docs/commands/arc)
+- [Comanda ELLIPSE în AutoCAD: desenarea elipsei](/docs/commands/ellipse)
+- [Comanda OFFSET în AutoCAD: decalare](/docs/commands/offset)
+- [Comanda DIMRADIUS în AutoCAD: cotă de rază](/docs/commands/dimradius)

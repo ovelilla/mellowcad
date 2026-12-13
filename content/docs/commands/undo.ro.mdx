@@ -1,0 +1,85 @@
+---
+title: "Comanda UNDO în AutoCAD: anulare"
+metaTitle: "UNDO în AutoCAD: anulare, U și Ctrl+Z"
+description: "Comanda UNDO din AutoCAD: mai mulți pași înapoi, Mark și Back, BEgin și End, Control și diferența față de U și Ctrl+Z. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este comanda rapidă pentru UNDO în AutoCAD?","answer":"Ctrl+Z sau U, apoi Enter: un pas înapoi. UNDO nu are alias; tastați-o complet pentru un număr de pași sau pentru opțiunile ei, ori _UNDO în orice limbă a AutoCAD-ului."},{"question":"Care este diferența dintre U și UNDO?","answer":"U anulează ultima comandă și nu întreabă nimic. UNDO întreabă câte să anuleze și are Mark și Back pentru a reveni la un punct marcat, BEgin și End pentru a face din mai multe comenzi un singur pas și Control pentru a limita sau dezactiva anularea."},{"question":"Cum anulez mai multe comenzi deodată?","answer":"Tastați UNDO și numărul de comenzi, de exemplu 5. Sau alegeți Mark înaintea unei serii la care s-ar putea să renunțați, iar Back ca să reveniți la ea."},{"question":"De ce nu funcționează comanda UNDO?","answer":"Anularea a fost dezactivată cu Control None: U o spune, iar UNDO cere Control. Răspundeți All pentru a o reactiva. Pașii de dinainte s-au pierdut."},{"question":"Cum refac ce am anulat?","answer":"REDO imediat după U sau UNDO reface tot ce s-a anulat. Ctrl+Y reface câte un pas."}]
+---
+
+Comanda UNDO (anulare) anulează comenzi. Un pas este o comandă întreagă: tot ce a desenat o comandă LINE dispare deodată, oricâte segmente ar fi avut, și la fel ce a setat o comandă, cum ar fi LTSCALE. UNDO își scrie setările curente, apoi cere numărul de operații de anulat sau o opțiune; Enter anulează una. Scrie pe un rând numele comenzilor anulate, `CIRCLE LINE`, și `Everything has been undone` când nu mai are ce anula; după aceea, `Nothing to undo`. O comandă care n-a schimbat nimic, cum ar fi ID sau LIST, este și ea un pas, la fel ca ce au făcut ZOOM și PAN vederii.
+
+`U` este forma scurtă: un pas înapoi, fără nicio întrebare. Ctrl+Z la solicitarea Command rulează U; în interiorul unei comenzi este opțiunea Undo a acelei comenzi, cum o tastează macrocomanda din AutoCAD: LINE își anulează ultimul segment și continuă. [`REDO`](/docs/commands/redo), imediat după, reface ce a anulat ultima comandă U sau UNDO.
+
+- **Comandă:** `UNDO`
+- **Panou:** [Interogare și vizualizare](/docs/commands#inquiry)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `UNDO` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="undoBefore" caption="O placă cu două găuri și o linie care o traversează, desenate cu patru comenzi: RECTANG, de două ori CIRCLE și LINE." />
+
+<Session name="undo" caption="UNDO 2: ultimele două comenzi sunt anulate, linia și a doua gaură, iar placa își păstrează prima gaură." />
+
+## Opțiuni [#options]
+
+### `Auto` (`A`) [#auto]
+
+Întreabă `ON` sau `OFf`, propunând setarea curentă, pe care rândul setărilor o arată apoi. În AutoCAD face un singur pas din comenzile pe care le rulează un element de meniu; aici niciun meniu nu rulează mai mult de una, așa că aici nu unește nimic.
+
+### `Control` (`C`) [#control]
+
+Întreabă câtă anulare să păstreze, implicit `All`. `None` renunță la toți pașii păstrați și dezactivează anularea: U spune atunci `U command disabled.  Use UNDO command to turn it on`, iar UNDO cere direct Control. `One` păstrează doar ultimul pas, iar UNDO cere apoi 1 sau Control. All reactivează anularea completă. `Combine` spune dacă mai multe ZOOM și PAN consecutive sunt un singur pas, iar `Layer` dacă editările consecutive din paleta „Manager proprietăți straturi” sunt, Yes implicit pentru amândouă. Setările sunt ale desenului și nu se salvează cu el: un desen nou sau deschis pornește cu All, Combine Yes și Layer Yes.
+
+### `BEgin` (`BE`) [#begin]
+
+Începe un grup: comenzile rulate până la `End` fac un singur pas, pe care U îl anulează întreg și îl numește `GROUP` împreună cu ele. Cât timp un grup este deschis, U, un număr și Back se opresc la începutul lui. BEgin cu un grup deschis îl închide mai întâi.
+
+### `End` (`E`) [#end]
+
+Închide grupul deschis de BEgin.
+
+### `Mark` (`M`) [#mark]
+
+Lasă un marcaj printre pași. Back, U și un număr se opresc la el, cu `Mark encountered`.
+
+### `Back` (`B`) [#back]
+
+Anulează toți pașii până la ultimul marcaj, și marcajul odată cu ei. Fără marcaj, întreabă dacă să anuleze totul, implicit Yes.
+
+## Ce nu face încă [#missing]
+
+Auto nu unește nimic, căci aici niciun meniu nu rulează mai mult de o comandă. Combine și Layer durează cât sesiunea browserului, acolo unde AutoCAD le păstrează de la o sesiune la alta. Ctrl+Shift+Z reface și el, fără niciun mesaj, deși AutoCAD nu îi atribuie nimic.
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/command-line.md#undo--u--undo--redo--mredo--ctrlz--ctrly)
+
+## Întrebări [#questions]
+
+### Care este comanda rapidă pentru UNDO în AutoCAD?
+
+Ctrl+Z sau `U`, apoi Enter: un pas înapoi. UNDO nu are alias; tastați-o complet pentru un număr de pași sau pentru opțiunile ei, ori `_UNDO` în orice limbă a AutoCAD-ului.
+
+### Care este diferența dintre U și UNDO?
+
+`U` anulează ultima comandă și nu întreabă nimic. UNDO întreabă câte să anuleze și are Mark și Back pentru a reveni la un punct marcat, BEgin și End pentru a face din mai multe comenzi un singur pas și Control pentru a limita sau dezactiva anularea.
+
+### Cum anulez mai multe comenzi deodată?
+
+Tastați `UNDO` și numărul de comenzi, de exemplu `5`. Sau alegeți `Mark` înaintea unei serii la care s-ar putea să renunțați, iar `Back` ca să reveniți la ea.
+
+### De ce nu funcționează comanda UNDO?
+
+Anularea a fost dezactivată cu Control `None`: U o spune, iar UNDO cere Control. Răspundeți `All` pentru a o reactiva. Pașii de dinainte s-au pierdut.
+
+### Cum refac ce am anulat?
+
+[`REDO`](/docs/commands/redo) imediat după U sau UNDO reface tot ce s-a anulat. Ctrl+Y reface câte un pas.
+
+## Comenzi înrudite [#related]
+
+- [U](/docs/commands#u): Anulează ultima acțiune
+- [Comanda REDO în AutoCAD: refacerea unei anulări](/docs/commands/redo)
+- [MREDO](/docs/commands#mredo): Refacere multiplă
+- [Comanda ERASE în AutoCAD: ștergerea obiectelor](/docs/commands/erase)

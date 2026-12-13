@@ -1,0 +1,102 @@
+---
+title: "Comanda PEDIT în AutoCAD: editarea poliliniilor"
+metaTitle: "PEDIT (PE) în AutoCAD: editarea poliliniilor"
+description: "Cum funcționează PEDIT (PE) din AutoCAD: linii transformate în polilinie, Join, Width, Fit și Spline, Edit vertex, Multiple. Încercați-o gratuit în browser."
+type: "reference"
+generated: "lib/docs/generate.test.ts"
+faq: [{"question":"Care este aliasul comenzii PEDIT în AutoCAD?","answer":"PE, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar _PEDIT în orice limbă a AutoCAD-ului. Un dublu clic pe o polilinie o rulează și el."},{"question":"Cum unesc liniile într-o polilinie cu PEDIT?","answer":"Rulați PEDIT, selectați una dintre linii și apăsați Enter ca s-o transformați în polilinie, apoi alegeți Join și selectați-le pe celelalte: cele care se întâlnesc cap la cap devin o singură polilinie. JOIN face același lucru într-un singur pas."},{"question":"De ce nu funcționează PEDIT pe obiectul meu?","answer":"PEDIT editează polilinii și se oferă să transforme liniile, arcele și curbele spline; orice altceva, un text, un cerc, un bloc, este refuzat și cerut din nou. Un obiect de pe un strat blocat spune „The object is on a locked layer.”. Join adaugă doar obiecte ale căror capete se întâlnesc exact cu cele ale poliliniei: pentru spații între ele, folosiți Multiple și o distanță de toleranță."},{"question":"Cum schimb lățimea unei polilinii în AutoCAD?","answer":"Alegeți Width și tastați lățimea: fiecare segment o primește. Pentru un singur segment, folosiți Edit, mutați-vă pe vârful unde începe și alegeți Width al lui."},{"question":"Cum fac o polilinie curbă?","answer":"Fit trece arce prin fiecare vârf; Spline face o curbă mai netedă, pe care vârfurile ei o delimitează. Decurve o îndreaptă din nou."}]
+---
+
+Comanda PEDIT (editare polilinie) editează o polilinie. Selectați una la `Select polyline or [Multiple]:` sau selectați-o înainte de comandă; un dublu clic pe o polilinie rulează și el PEDIT pe ea. Dacă selectați în schimb o linie, un arc sau o spline, spune `Object selected is not a polyline` și întreabă dacă să-l transforme în polilinie, Yes implicit: noua polilinie îi ia locul și proprietățile. Apoi cere o opțiune iar și iar, fiecare aplicată imediat, până când Enter o încheie. O polilinie 3D primește o listă mai scurtă, fără lățime, fără netezire prin arce și fără generarea tipului de linie, iar opțiunea ei spline este `Spline`. Esc păstrează ce s-a făcut; toată editarea este un singur pas, pe care `U` îl anulează.
+
+- **Comandă:** `PEDIT`
+- **Aliasuri:** `PE`
+- **Panou:** [Modificare](/docs/commands#modify)
+- **Încercați:** [Deschideți editorul](/ro/draw), tastați `PE` și apăsați Enter.
+
+## În linia de comandă [#session]
+
+Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune.
+
+<Session name="pedit" caption="Trei linii care se întâlnesc cap la cap: PEDIT o transformă pe prima în polilinie, îi unește celelalte două și îi dă lățimea 2." />
+
+## Opțiuni [#options]
+
+### `Multiple` (`M`) [#multiple]
+
+Editează mai multe polilinii deodată: selectați-le, spuneți dacă să fie transformate liniile, arcele și curbele spline dintre ele, apoi fiecare opțiune se aplică tuturor. Join-ul ei cere o distanță de toleranță (fuzz distance) și un `Jointype`: `Extend` retează sau extinde segmentele de capăt până se întâlnesc, `Add` umple spațiul cu un segment nou, `Both` extinde unde poate și adaugă unde nu poate.
+
+### `Close` (`C`) [#close]
+
+Închide polilinia cu un segment de la ultimul ei vârf la primul, un arc acolo unde ultimul segment este arc. Pe o polilinie închisă, opțiunea este `Open`, care elimină acel segment.
+
+### `Join` (`J`) [#join]
+
+Adaugă liniile, arcele și poliliniile deschise care se întâlnesc cu capetele poliliniei, cap la cap, și spune câte segmente a adăugat. La o polilinie închisă nu se poate uni nimic: `Can't join to a closed polyline`.
+
+### `Width` (`W`) [#width]
+
+O singură lățime pentru fiecare segment, tastată sau măsurată prin două puncte; 0 elimină lățimea.
+
+### `Edit vertex` (`E`) [#edit-vertex]
+
+Pune un X pe primul vârf și întreabă ce să facă acolo: `Next` și `Previous` mută X-ul, `Move` mută vârful, `Insert` adaugă unul după el, `Break` și `Straighten` rețin vârful, mutați X-ul pe altul, iar `Go` întrerupe polilinia între cele două sau face un singur segment drept din ce se află între ele, `Width` stabilește lățimile de început și de sfârșit ale segmentului următor, `Tangent` dă vârfului o direcție pentru un Fit ulterior, iar `eXit` revine.
+
+### `Fit` (`F`) [#fit]
+
+Desenează o curbă netedă din arce prin fiecare vârf, tangente acolo unde se întâlnesc, cum le așază netezirea prin arce a AutoCAD-ului. Vârfurile rămân, iar editarea lor remodelează curba.
+
+### `Spline` (`S`) [#spline]
+
+Potrivește o curbă B-spline pe polilinie, delimitată de vârfurile ei în loc să treacă prin ele: pătratică sau cubică, după SPLINETYPE, și atât de fină cât spune SPLINESEGS. La o polilinie 3D este `Spline`. Object din SPLINE transformă o asemenea polilinie într-o spline adevărată.
+
+### `Decurve` (`D`) [#decurve]
+
+Elimină curba Fit sau Spline: din nou segmente drepte între vârfuri.
+
+### `Ltype gen` (`L`) [#ltype-gen]
+
+`ON` așază tipul de linie într-un singur model de-a lungul întregii polilinii, așa că o polilinie întreruptă cu segmente scurte își arată totuși liniuțele; `OFf`, valoarea implicită, începe modelul din nou la fiecare vârf.
+
+### `Reverse` (`R`) [#reverse]
+
+Întoarce polilinia: vârfurile ei în ordine inversă, cu arcele și lățimile odată cu ele.
+
+### `Undo` (`U`) [#undo]
+
+Anulează ultima opțiune din această rulare și continuă să întrebe.
+
+## Ce nu face încă [#missing]
+
+PEDITACCEPT: selectarea unei linii, a unui arc sau a unei spline întreabă mereu înainte de a o transforma. PLINECONVERTMODE: o spline devine o polilinie din segmente drepte, mult mai multe decât face AutoCAD, niciodată din arce. O polilinie netezită apare în paleta „Proprietăți” ca o polilinie simplă, fără titlul 2D Polyline și rândul „Potrivire/Netezire” ale AutoCAD-ului. Multiple, cu doar polilinii 3D în set, pune solicitarea pentru 3D, unde AutoCAD o pune pe cea pentru 2D. `Multiple` nu editează plasele poligonale (polygon mesh).
+
+[Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#pedit--pe--es-editpol--pe--pt-br-editarp--edp--fr-pedit--pe--it-editpl--ep--de-pedit--pe--ru-полред--прд--pl-edplin--edp--cs-kedit--ke--hu-vledit--ve)
+
+## Întrebări [#questions]
+
+### Care este aliasul comenzii PEDIT în AutoCAD?
+
+`PE`, apoi Enter sau tasta Spațiu. Funcționează și numele întreg, iar `_PEDIT` în orice limbă a AutoCAD-ului. Un dublu clic pe o polilinie o rulează și el.
+
+### Cum unesc liniile într-o polilinie cu PEDIT?
+
+Rulați PEDIT, selectați una dintre linii și apăsați Enter ca s-o transformați în polilinie, apoi alegeți `Join` și selectați-le pe celelalte: cele care se întâlnesc cap la cap devin o singură polilinie. [`JOIN`](/docs/commands/join) face același lucru într-un singur pas.
+
+### De ce nu funcționează PEDIT pe obiectul meu?
+
+PEDIT editează polilinii și se oferă să transforme liniile, arcele și curbele spline; orice altceva, un text, un cerc, un bloc, este refuzat și cerut din nou. Un obiect de pe un strat blocat spune `The object is on a locked layer.`. Join adaugă doar obiecte ale căror capete se întâlnesc exact cu cele ale poliliniei: pentru spații între ele, folosiți `Multiple` și o distanță de toleranță.
+
+### Cum schimb lățimea unei polilinii în AutoCAD?
+
+Alegeți `Width` și tastați lățimea: fiecare segment o primește. Pentru un singur segment, folosiți `Edit`, mutați-vă pe vârful unde începe și alegeți `Width` al lui.
+
+### Cum fac o polilinie curbă?
+
+`Fit` trece arce prin fiecare vârf; `Spline` face o curbă mai netedă, pe care vârfurile ei o delimitează. `Decurve` o îndreaptă din nou.
+
+## Comenzi înrudite [#related]
+
+- [Comanda PLINE în AutoCAD: desenarea unei polilinii](/docs/commands/pline)
+- [Comanda JOIN în AutoCAD: unirea obiectelor](/docs/commands/join)
+- [Comanda EXPLODE în AutoCAD: explodarea obiectelor](/docs/commands/explode)
+- [Comanda SPLINE în AutoCAD: curbă spline](/docs/commands/spline)
