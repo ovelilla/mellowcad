@@ -1,7 +1,7 @@
 ---
 title: "Exercițiu AutoCAD 3D: corp de lagăr"
 metaTitle: "Exercițiu AutoCAD 3D avansat: corp de lagăr"
-description: "Modelați în AutoCAD 3D un corp de lagăr: extrudare, reuniune, apoi diferența cu un alezaj și două găuri de șuruburi ca cilindri, pas cu pas. Solide 3D gratuit."
+description: "Modelați în AutoCAD 3D un corp de lagăr: extrudare, reuniune, apoi un alezaj și două găuri scăzute ca cilindri, pas cu pas. Exersați gratuit solidele 3D."
 figure: "Corpul de lagăr în plan, 100 × 60, cu bosajul, alezajul și găurile cotate."
 model: "Corpul de lagăr ca solid, văzut din sud-est în stilul vizual Conceptual."
 sourceHash: "5579d6bd5a86"

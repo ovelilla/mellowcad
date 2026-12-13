@@ -14,7 +14,7 @@ faq:
   - question: "Va deschide AutoCAD fișierul DXF pe care îl salvez?"
     answer: "Da. Fiecare tip de obiect pe care îl scrie MellowCAD, în fiecare versiune, text și binar, a fost deschis de AutoCAD 2027, fără nicio eroare găsită de comanda AUDIT."
   - question: "Se pierde ceva la salvare?"
-    answer: "Ce nu s-a deschis nu se află în fișierul pe care îl salvați: multiliniile, toleranțele și celelalte obiecte numărate de linia de comandă la deschiderea fișierului. Nici solidele 3D și regiunile nu sunt scrise, iar linia de comandă le enumeră. Păstrați fișierul original."
+    answer: "Ce nu s-a deschis nu se află în fișierul pe care îl salvați: multiliniile, toleranțele și celelalte obiecte numărate de linia de comandă la deschiderea fișierului. Nici solidele 3D, nici regiunile nu sunt scrise, iar linia de comandă le enumeră. Păstrați fișierul original."
   - question: "Pot crea de la zero un fișier DXF nou?"
     answer: "Da. Deschideți editorul, desenați și salvați cu comanda SAVEAS, alegând un tip de fișier DXF."
 ---
@@ -47,12 +47,12 @@ Fișierul este descărcat, ca tot ce se salvează aici ([salvarea nu este întoc
 
 Fiecare obiect pe care îl are MellowCAD, scris cum îl scrie AutoCAD: linii, arce, cercuri, elipse, polilinii cu lățimile și netezirea lor cu curbă, polilinii 3D, curbe spline, text pe o singură linie și text multilinie, blocuri cu atributele lor, cote cu ce suprascrie fiecare din stilul ei de cotare, hașuri cu modelul lor, puncte, solide 2D, plase poligonale și matrice ca bloc al elementelor lor. Împreună cu ele, fiecare culoare cum era, după index sau ca culoare reală, straturile (activate, dezactivate, blocate) cu culoarea, tipul de linie și grosimea de linie, tipurile de linie ale desenului, inclusiv cele complexe, scara tipului de linie a fiecărui obiect, stilurile de text și de cotare, blocurile, unitățile și setările desenului. Textul își păstrează caracterele: până la 2004 în pagina de cod Windows pe care o folosește AutoCAD, cu o secvență de escape pentru restul, iar din 2007 în UTF-8.
 
-## Ce nu se mai întoarce [#lost]
+## Ce nu se mai regăsește [#lost]
 
 - **Ce nu s-a deschis nu se salvează.** Ce nu are încă un obiect corespunzător în MellowCAD — multiliniile, toleranțele și [restul acelei liste](/docs/open-dxf#left-out) — este numărat în linia de comandă la deschiderea fișierului și nu se află în fișierul pe care îl salvați. Păstrați originalul.
 - **Solidele 3D și regiunile nu sunt scrise**: linia de comandă arată câte au fost omise.
 - Parametrii unei matrice nu sunt scriși: AutoCAD deschide matricea ca bloc al elementelor ei. Nici ce suprascrie o cotă din stilul ei și MellowCAD nu are ca setare, cum sunt culorile ei.
-- **R12 nu are obiect pentru mare parte din ce a venit după el**, așa că salvarea în R12 le convertește fără niciun mesaj, cum face AutoCAD: o elipsă sau o curbă spline devine o polilinie 3D; un text multilinie, o hașură, o linie de indicație, o linie de indicație multiplă, un tabel, o regiune sau un solid 3D, un bloc cu ce desenează; o XLINE sau o RAY, o linie de-a curmezișul desenului. Imaginile și mascările sunt omise, iar numele straturilor, blocurilor și stilurilor sunt scrise cu majuscule, de cel mult 26 de caractere. Un gradient este scris ca o umplere a zonei lui în culoarea hașurii, fără culorile lui, cum îl scrie AutoCAD.
+- **R12 nu are obiect pentru mare parte din ce a venit după el**, așa că salvarea în R12 convertește aceste obiecte fără niciun mesaj, cum face AutoCAD: o elipsă sau o curbă spline devine o polilinie 3D; un text multilinie, o hașură, o linie de indicație, o linie de indicație multiplă, un tabel, o regiune sau un solid 3D, un bloc cu ce desenează; o XLINE sau o RAY, o linie de-a curmezișul desenului. Imaginile și mascările sunt omise, iar numele straturilor, blocurilor și stilurilor sunt scrise cu majuscule, de cel mult 26 de caractere. Un gradient este scris ca o umplere a zonei lui în culoarea hașurii, fără culorile lui, cum îl scrie AutoCAD.
 - Nu există imagine miniaturală de previzualizare și nici DWG.
 
 ## Un DXF de la zero [#new]
@@ -79,7 +79,7 @@ Da. Fiecare tip de obiect pe care îl scrie MellowCAD, în fiecare versiune, tex
 
 ### Se pierde ceva la salvare? [#lost-on-save]
 
-Ce nu s-a deschis nu se află în fișierul pe care îl salvați: multiliniile, toleranțele și celelalte obiecte numărate de linia de comandă la deschiderea fișierului. Nici solidele 3D și regiunile nu sunt scrise, iar linia de comandă le enumeră. Păstrați fișierul original.
+Ce nu s-a deschis nu se află în fișierul pe care îl salvați: multiliniile, toleranțele și celelalte obiecte numărate de linia de comandă la deschiderea fișierului. Nici solidele 3D, nici regiunile nu sunt scrise, iar linia de comandă le enumeră. Păstrați fișierul original.
 
 ### Pot crea de la zero un fișier DXF nou? [#from-scratch]
 

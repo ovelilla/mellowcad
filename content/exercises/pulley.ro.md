@@ -21,4 +21,4 @@ Comenzile <Command id="-VIEW" /> și <Keyword command="VIEW" id="SEiso" /> o ara
 
 ### Generați solidul prin revoluție [#revolve]
 
-Comanda <Command id="REVOLVE" /> (revoluție): selectați secțiunea și apăsați Enter, apoi <Keyword command="REVOLVE" id="Y" />: axa Y este axa roții. Enter acceptă unghiul implicit, o tură completă. <Command id="ZOOM" /> <Keyword command="ZOOM" id="Extents" /> o încadrează, iar un factor de scară de `0.8x` lasă spațiu în jurul ei.
+Comanda <Command id="REVOLVE" /> (revoluție): selectați secțiunea și apăsați Enter, apoi <Keyword command="REVOLVE" id="Y" />: axa Y este axa roții. Enter acceptă unghiul implicit, o rotație completă. <Command id="ZOOM" /> <Keyword command="ZOOM" id="Extents" /> o încadrează, iar un factor de scară de `0.8x` lasă spațiu în jurul ei.

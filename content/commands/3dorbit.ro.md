@@ -8,7 +8,7 @@ sourceHash: "66fc1859c8fd"
 
 Comanda 3DORBIT rotește vederea în jurul desenului pe măsură ce trageți cu mouse-ul; nimic din desen nu se mută și nu se schimbă. Tragerea în lateral rotește camera în jurul axei Z a sistemului de coordonate universal, tragerea în sus și în jos o ridică sau o coboară, în jurul mijlocului desenului de sub centrul ecranului, în proiecție paralelă. Începe prin a spune cum ieșiți din ea: cât timp rulează, puteți doar să orbitați, iar Enter sau Esc o încheie, cu sau fără tragere.
 
-Ținând apăsate Shift și butonul rotiței, orbitați de oriunde, chiar și în interiorul altei comenzi, iar butonul „Orbită” din bara de navigare o rulează și el. Tastată cu apostrof, `'3DORBIT`, funcționează în interiorul altei comenzi, care continuă după ea. Fiecare tragere este un pas pentru <Keyword command="ZOOM" id="Previous" /> al comenzii <Command id="ZOOM" />, iar întreaga rulare este un singur pas de anulare, deci <Command id="U" /> readuce vederea. Pentru a vedea solidele ca solide, nu ca fire, folosiți <Command id="VSCURRENT" />; partea 3D a MellowCAD înseamnă doar solide 3D, încă parțial.
+Ținând apăsate Shift și butonul rotiței, orbitați de oriunde, chiar și în interiorul altei comenzi, iar butonul „Orbită” din bara de navigare o rulează și el. Tastată cu apostrof, `'3DORBIT`, funcționează în interiorul altei comenzi, care continuă după ea. Fiecare tragere este un pas pentru <Keyword command="ZOOM" id="Previous" /> al comenzii <Command id="ZOOM" />, iar întreaga rulare este un singur pas de anulare, deci <Command id="U" /> readuce vederea. Pentru a vedea solidele ca solide, nu ca fire, folosiți <Command id="VSCURRENT" />; partea 3D a MellowCAD înseamnă doar solide 3D, încă parțiale.
 
 ## Missing
 

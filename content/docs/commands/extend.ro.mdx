@@ -36,7 +36,7 @@ Cere cele două colțuri ale unei ferestre: fiecare obiect traversat de conturul
 
 ### `mOde` (`O`) [#mode]
 
-Comută între `Quick` și `Standard`. În modul Standard, EXTEND cere mai întâi muchiile de limită (Enter le ia pe toate) și afișează Fence și Edge. Modul este comun lui EXTEND și lui TRIM și durează toată sesiunea.
+Comută între `Quick` și `Standard`. În modul Standard, EXTEND cere mai întâi muchiile de limită (Enter le ia pe toate) și afișează Fence și Edge. Modul este comun comenzilor EXTEND și TRIM și durează toată sesiunea.
 
 ### `Edge` (`E`) [#edge]
 
@@ -48,7 +48,7 @@ Apare în listă după ce solicitarea a primit un răspuns — un clic, un gard,
 
 ## Ce nu face încă [#missing]
 
-Project: opțiunea de proiecție a AutoCAD-ului (None, Ucs, View) nu este oferită, iar totul este calculat proiectat pe planul XY al UCS-ului, ceea ce este valoarea implicită a AutoCAD-ului, Ucs. Un gard nu poate fi încă tras cu cursorul, ci doar indicat punct cu punct. Modul și alegerea din Edge durează o sesiune, unde AutoCAD le păstrează de la o sesiune la alta. Un obiect înclinat față de UCS, în afară de o curbă spline, nici nu servește drept limită, nici nu este extins, iar o polilinie netezită cu `Fit` din [`PEDIT`](/docs/commands/pedit) este refuzată, unde AutoCAD îi lungește ultimul arc.
+Project: opțiunea de proiecție a AutoCAD-ului (None, Ucs, View) nu este oferită, iar totul este calculat proiectat pe planul XY al UCS-ului, ceea ce este valoarea implicită a AutoCAD-ului, Ucs. Un gard nu poate fi încă tras cu cursorul, ci doar indicat punct cu punct. Modul și alegerea din Edge durează o sesiune, pe când AutoCAD le păstrează de la o sesiune la alta. Un obiect înclinat față de UCS, în afară de o curbă spline, nici nu servește drept limită, nici nu este extins, iar o polilinie netezită cu `Fit` din [`PEDIT`](/docs/commands/pedit) este refuzată, pe când AutoCAD îi lungește ultimul arc.
 
 [Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#trim--extend--es-recorta--rr--alarga--al--pt-br-aparar--ap--estender--est--fr-ajuster--aj--prolonger--pr--prolonge--it-taglia--ta--estendi--es--de-stutzen--su--dehnen--de--ru-обрезать--обр--удлинить--у--pl-utnij--ut--wydłuż--wyd--cs-ořež--or--prodluž--pd--hu-metsz--me--elér--el)
 

@@ -25,7 +25,7 @@ Comanda <Command id="SUBTRACT" /> (diferență): selectați regiunea plăcii și
 
 ### Orientați vederea [#view]
 
-Comenzile <Command id="-VIEW" /> și <Keyword command="VIEW" id="SEiso" /> o arată din sud-est și de sus; <Command id="VSCURRENT" /> și <Keyword command="VSCURRENT" id="Hidden" /> ascund ce acoperă fețele. Vederea se schimbă și cu un clic pe ViewCube.
+Comenzile <Command id="-VIEW" /> și <Keyword command="VIEW" id="SEiso" /> o arată din sud-est și de sus; <Command id="VSCURRENT" /> și <Keyword command="VSCURRENT" id="Hidden" /> ascund ce este acoperit de fețe. Vederea se schimbă și cu un clic pe ViewCube.
 
 ### Extrudați placa [#extrude]
 

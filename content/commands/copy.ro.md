@@ -6,7 +6,7 @@ figure: "Un cerc copiat de trei ori de-a lungul axei X din același punct de baz
 sourceHash: "e74bbdabf97c"
 ---
 
-Comanda COPY plasează copii ale obiectelor pe care le selectați: selectați-le, dați un punct de bază, apoi un al doilea punct pentru fiecare copie. Ca în AutoCAD, al cărui mod de copiere este implicit Multiple, continuă să ceară încă una până când apăsați Enter sau alegeți Exit, fiecare copie fiind măsurată din același punct de bază. Copiile păstrează stratul, culoarea și toate celelalte proprietăți ale obiectelor. Obiectele selectate înainte de comandă sunt cele pe care le copiază, iar cât timp plasați o copie, setul urmărește cursorul.
+Comanda COPY (copiere) plasează copii ale obiectelor pe care le selectați: selectați-le, dați un punct de bază, apoi un al doilea punct pentru fiecare copie. Ca în AutoCAD, al cărui mod de copiere este implicit Multiple, continuă să ceară încă una până când apăsați Enter sau alegeți Exit, fiecare copie fiind măsurată din același punct de bază. Copiile păstrează stratul, culoarea și toate celelalte proprietăți ale obiectelor. Obiectele selectate înainte de comandă sunt cele pe care le copiază, iar cât timp plasați o copie, setul urmărește cursorul.
 
 ## Options
 
@@ -30,7 +30,7 @@ Single din COPYMODE (o copie și gata) nu este oferit: COPY este întotdeauna Mu
 
 ### Care este aliasul comenzii COPY în AutoCAD?
 
-`CO` sau `CP`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_COPY` în orice limbă a AutoCAD-ului.
+`CO` sau `CP`, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și `_COPY` în orice limbă a AutoCAD-ului.
 
 ### Cum fac mai multe copii deodată?
 

@@ -8,7 +8,7 @@ sourceHash: "775cdc271d4f"
 
 Comanda SOLIDEDIT (editare solide) editează un solid 3D prin fețele lui. Spune dacă fiecare editare este verificată, apoi întreabă ce să editeze: <Keyword id="Face" />, apoi opțiunea pentru fețe, apoi fețele, apoi ce îi trebuie opțiunii. Fiecare editare se face imediat, iar opțiunile pentru fețe sunt cerute din nou, așa că o singură rulare poate face mai multe editări; <Keyword id="eXit" /> sau Enter iese din opțiunile pentru fețe, apoi din comandă. Fețele vecine urmează fața editată: mutați fața de sus a unui paralelipiped în sus, iar laturile lui cresc până o întâlnesc.
 
-Solidul își păstrează stratul și proprietățile, dar pierde ce l-a creat: un paralelipiped nu mai este un paralelipiped. Toată rularea este un singur pas de anulare, iar opțiunea ei <Keyword id="Undo" /> anulează editările una câte una în interiorul ei. Enter la solicitarea `Command:` o rulează din nou de la prima întrebare. Butonul pentru fețe din panoul „Editare solide” rulează direct fiecare opțiune pentru fețe. 3D-ul din MellowCAD înseamnă doar solide 3D, încă parțial.
+Solidul își păstrează stratul și proprietățile, dar pierde ce l-a creat: un paralelipiped nu mai este un paralelipiped. Toată rularea este un singur pas de anulare, iar opțiunea ei <Keyword id="Undo" /> anulează editările una câte una în interiorul ei. Enter la solicitarea `Command:` o rulează din nou de la prima întrebare. Butonul pentru fețe din panoul „Editare solide” rulează direct fiecare opțiune pentru fețe. 3D-ul din MellowCAD înseamnă doar solide 3D, încă parțiale.
 
 ## Options
 

@@ -1,7 +1,7 @@
 ---
 title: "Exercițiu AutoCAD 2D: arbore în trepte"
 metaTitle: "Exercițiu desen tehnic AutoCAD: arbore în trepte"
-description: "Desenați în AutoCAD un arbore în trepte: jumătatea conturului ca polilinie, teșită și oglindită față de axă, cu lungimile cotate în lanț. Gratuit, pas cu pas."
+description: "Desenați în AutoCAD un arbore în trepte: jumătatea conturului ca polilinie, teșită și oglindită față de axă, și cotele în lanț. Gratuit, pas cu pas."
 figure: "Arbore în trepte în vedere laterală, lung de 150, cu lungimile cotate în lanț."
 sourceHash: "8c649e73bc55"
 ---

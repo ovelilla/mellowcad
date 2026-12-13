@@ -4,10 +4,10 @@ metaTitle: "ARRAY (AR) în AutoCAD: matrice"
 description: "Comanda ARRAY (AR) din AutoCAD, solicitare cu solicitare: matrice rectangulară, polară și pe traseu, editată live înainte de a fi creată. Încercați-o gratuit."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"Care este aliasul comenzii ARRAY în AutoCAD?","answer":"AR, apoi Enter sau Spațiu. Funcționează și numele complet, și _ARRAY în orice limbă a AutoCAD-ului. ARRAYRECT, ARRAYPOLAR și ARRAYPATH nu au alias, iar tastate în întregime sar peste întrebarea despre tip."},{"question":"Cum fac o matrice circulară?","answer":"Alegeți POlar, sau rulați ARRAYPOLAR, și selectați punctul central: selecția se copiază în jurul lui, la început în 6 elemente. Schimbați numărul cu Items și stabiliți unghiul pe care îl umplu cu Fill."},{"question":"Cum explodez o matrice?","answer":"Selectați-o și rulați EXPLODE: matricea devine obiectele elementelor ei, fiecare obiect pe stratul său. Pentru copii separate de la început, răspundeți No la ASsociative înainte să apăsați Enter."},{"question":"Cum modific o matrice după ce a fost creată?","answer":"Selectați-o. Manipulatoarele ei o modifică: pătratul din punctul de bază o mută, săgețile stabilesc numerele și distanțele, iar un număr tastat cât timp o săgeată de număr este activă devine numărul. Paleta „Proprietăți” îi listează coloanele, rândurile și distanțele, sau elementele și unghiurile, ca să le tastați din nou. ARRAYEDIT nu există încă."}]
+faq: [{"question":"Care este aliasul comenzii ARRAY în AutoCAD?","answer":"AR, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și _ARRAY în orice limbă a AutoCAD-ului. ARRAYRECT, ARRAYPOLAR și ARRAYPATH nu au alias, iar tastate în întregime sar peste întrebarea despre tip."},{"question":"Cum fac o matrice circulară?","answer":"Alegeți POlar, sau rulați ARRAYPOLAR, și selectați punctul central: selecția se copiază în jurul lui, la început în 6 elemente. Schimbați numărul cu Items și stabiliți unghiul pe care îl umplu cu Fill."},{"question":"Cum explodez o matrice?","answer":"Selectați-o și rulați EXPLODE: matricea devine obiectele elementelor ei, fiecare obiect pe stratul său. Pentru copii separate de la început, răspundeți No la ASsociative înainte să apăsați Enter."},{"question":"Cum modific o matrice după ce a fost creată?","answer":"Selectați-o. Manipulatoarele ei o modifică: pătratul din punctul de bază o mută, săgețile stabilesc numerele și distanțele, iar un număr tastat cât timp o săgeată de număr este activă devine numărul. Paleta „Proprietăți” îi listează coloanele, rândurile și distanțele, sau elementele și unghiurile, ca să le tastați din nou. ARRAYEDIT nu există încă."}]
 ---
 
-Comanda ARRAY copiază o selecție după un model: pe coloane și rânduri, în jurul unui centru sau de-a lungul unui traseu. Cere obiectele, apoi tipul de matrice, Enter alegând una rectangulară, și predă selecția comenzii [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) sau [`ARRAYPATH`](/docs/commands/arraypath), care continuă fără să mai ceară obiectele. Fiecare arată matricea imediat și o editează live, prin opțiunile și manipulatoarele ei, până când Enter o creează: un singur obiect matrice, sau copii separate dacă ați spus că nu trebuie să fie asociativă. Întreaga rulare este un singur pas de anulare, iar Enter în linia de comandă repetă ARRAY.
+Comanda ARRAY (matrice) copiază o selecție după un model: pe coloane și rânduri, în jurul unui centru sau de-a lungul unui traseu. Cere obiectele, apoi tipul de matrice, Enter alegând una rectangulară, și predă selecția comenzii [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) sau [`ARRAYPATH`](/docs/commands/arraypath), care continuă fără să mai ceară obiectele. Fiecare arată matricea imediat și o editează live, prin opțiunile și manipulatoarele ei, până când Enter o creează: un singur obiect matrice, sau copii separate dacă ați spus că nu trebuie să fie asociativă. Întreaga rulare este un singur pas de anulare, iar Enter în linia de comandă repetă ARRAY.
 
 - **Comandă:** `ARRAY`
 - **Aliasuri:** `AR`
@@ -28,7 +28,7 @@ Coloane și rânduri, și niveluri suprapuse pe Z dacă le doriți: [`ARRAYRECT`
 
 ### `PAth` (`PA`) [#path]
 
-De-a lungul unei linii, al unui arc, al unui cerc sau al unei polilinii: [`ARRAYPATH`](/docs/commands/arraypath). Cere curba traseului, apoi așază elementele de-a lungul ei, fiecare rotit pe măsură ce se rotește traseul.
+De-a lungul unei linii, al unui arc, al unui cerc sau al unei polilinii: [`ARRAYPATH`](/docs/commands/arraypath). Cere curba traseului, apoi așază elementele de-a lungul ei, fiecare rotit pe măsură ce traseul își schimbă direcția.
 
 ### `POlar` (`PO`) [#polar]
 
@@ -44,7 +44,7 @@ Tipul propus este întotdeauna Rectangular: ARRAYTYPE, variabila care stabileșt
 
 ### Care este aliasul comenzii ARRAY în AutoCAD?
 
-`AR`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_ARRAY` în orice limbă a AutoCAD-ului. [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) și [`ARRAYPATH`](/docs/commands/arraypath) nu au alias, iar tastate în întregime sar peste întrebarea despre tip.
+`AR`, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și `_ARRAY` în orice limbă a AutoCAD-ului. [`ARRAYRECT`](/docs/commands/arrayrect), [`ARRAYPOLAR`](/docs/commands/arraypolar) și [`ARRAYPATH`](/docs/commands/arraypath) nu au alias, iar tastate în întregime sar peste întrebarea despre tip.
 
 ### Cum fac o matrice circulară?
 

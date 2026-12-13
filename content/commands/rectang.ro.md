@@ -6,7 +6,7 @@ figure: "Două dreptunghiuri din câte două colțuri, al doilea tastat relativ 
 sourceHash: "a5d4e90c06aa"
 ---
 
-Comanda RECTANG (dreptunghi) desenează un dreptunghi din două colțuri opuse, indicate sau tastate: `0,0`, apoi `100,50`, relativ la primul cu introducerea dinamică activată, face unul de 100 pe 50. Este o singură polilinie închisă cu patru vârfuri, creată pe stratul curent. Opțiunile primei solicitări stabilesc cum se desenează dreptunghiurile următoare și fiecare își păstrează valoarea până la sfârșitul sesiunii: următoarea comandă RECTANG le afișează în primul ei rând pe cele în vigoare. Opțiunea ei de lățime dă fiecărei laturi o lățime de polilinie. Cât timp plasați celălalt colț, dreptunghiul urmărește cursorul; cu introducerea dinamică activată, puteți tasta lungimea, Tab și lățimea.
+Comanda RECTANG (dreptunghi) desenează un dreptunghi din două colțuri opuse, indicate sau tastate: `0,0`, apoi `100,50`, relativ la primul cu introducerea dinamică activată, face unul de 100 pe 50. Este o singură polilinie închisă cu patru vârfuri, creată pe stratul curent. Opțiunile primei solicitări stabilesc cum se desenează dreptunghiurile următoare și fiecare își păstrează valoarea până la sfârșitul sesiunii: următoarea comandă RECTANG le afișează în primul ei rând pe cele în vigoare. Opțiunea ei de lățime dă fiecărei laturi o lățime de polilinie. Cât timp plasați celălalt colț, dreptunghiul urmărește cursorul; cu introducerea dinamică activată, puteți tasta lungimea, apăsa Tab și tasta lățimea.
 
 ## Options
 
@@ -40,7 +40,7 @@ La celălalt colț: cere unghiul la care este rotit dreptunghiul, tastat sau ca 
 
 ## Missing
 
-O lungime sau o lățime de 0 la <Keyword id="Area" />, care aici nu desenează nimic, iar în AutoCAD desenează o polilinie frântă. După un răspuns refuzat la solicitarea lui <Keyword id="Rotation" />, MellowCAD pune din nou solicitarea întreagă, pe când AutoCAD nu mai scrie nimic.
+O lungime sau o lățime de 0 la <Keyword id="Area" />, care aici nu desenează nimic, iar în AutoCAD desenează o polilinie defectă. După un răspuns refuzat la solicitarea lui <Keyword id="Rotation" />, MellowCAD pune din nou solicitarea întreagă, pe când AutoCAD nu mai scrie nimic.
 
 ## Questions
 
@@ -58,7 +58,7 @@ Alegeți <Keyword id="Fillet" /> la prima solicitare și tastați raza, apoi da�
 
 ### De ce îmi iese dreptunghiul cu colțuri rotunjite sau teșite?
 
-RECTANG păstrează <Keyword id="Fillet" /> și <Keyword id="Chamfer" /> pentru toată sesiunea, așa că un dreptunghi desenat după unul cu racordare o are și el: primul ei rând o spune. Alegeți <Keyword id="Fillet" /> și tastați `0` ca să desenați din nou colțuri simple.
+RECTANG păstrează <Keyword id="Fillet" /> și <Keyword id="Chamfer" /> pentru toată sesiunea, așa că un dreptunghi desenat după unul racordat sau teșit le are și el: primul rând al comenzii o spune. Alegeți <Keyword id="Fillet" /> și tastați `0` ca să desenați din nou colțuri simple.
 
 ### Este dreptunghiul o polilinie în AutoCAD?
 

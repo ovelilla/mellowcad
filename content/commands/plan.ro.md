@@ -8,7 +8,7 @@ sourceHash: "50d157803309"
 
 Comanda PLAN (vedere în plan) privește drept de sus pe planul XY al unui UCS, cu axa X spre dreapta: vederea în plan, așa cum ați desenat. Întreabă care UCS – cel curent, unul salvat sau cel universal – iar Enter îl alege pe cel curent. Apoi încadrează tot desenul și afișează <Message id="regeneratingModel" />.
 
-Nimic din desen nu se mută, iar UCS-ul rămâne cum era: PLAN rotește doar vederea. Este un singur pas de anulare, așa că <Command id="U" /> readuce vederea, iar <Command id="ZOOM" /> <Keyword command="ZOOM" id="Previous" /> revine la vederea de dinainte. Este calea de întoarcere la vederea în plan după <Command id="3DORBIT" /> sau după o vedere izometrică a comenzii <Command id="VIEW" />. 3D-ul din MellowCAD înseamnă doar solide 3D, încă parțial.
+Nimic din desen nu se mută, iar UCS-ul rămâne cum era: PLAN rotește doar vederea. Este un singur pas de anulare, așa că <Command id="U" /> readuce vederea, iar <Command id="ZOOM" /> <Keyword command="ZOOM" id="Previous" /> revine la vederea de dinainte. Este calea de întoarcere la vederea în plan după <Command id="3DORBIT" /> sau după o vedere izometrică a comenzii <Command id="VIEW" />. 3D-ul din MellowCAD înseamnă doar solide 3D, încă parțiale.
 
 ## Options
 

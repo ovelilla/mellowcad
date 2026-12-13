@@ -4,10 +4,10 @@ metaTitle: "RECTANG (REC) în AutoCAD: dreptunghi"
 description: "Cum desenează comanda RECTANG (REC) din AutoCAD un dreptunghi: două colțuri, Dimensions, Area, Rotation, colțuri cu Fillet sau Chamfer. Încercați-o gratuit."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"Care este aliasul comenzii RECTANG în AutoCAD?","answer":"REC, apoi Enter sau tasta Spațiu; merge și RECTANGLE. Merge și numele întreg, precum și _RECTANG în orice limbă a AutoCAD-ului."},{"question":"Cum desenez un dreptunghi cu dimensiuni exacte în AutoCAD?","answer":"Dați primul colț, apoi tastați-l pe celălalt relativ la el: 100,50 cu introducerea dinamică activată, cum pornește, sau @100,50 fără ea, îl face lung de 100 și lat de 50. Sau alegeți Dimensions și tastați cele două laturi."},{"question":"Cum desenez un dreptunghi cu colțuri rotunjite?","answer":"Alegeți Fillet la prima solicitare și tastați raza, apoi dați cele două colțuri."},{"question":"De ce îmi iese dreptunghiul cu colțuri rotunjite sau teșite?","answer":"RECTANG păstrează Fillet și Chamfer pentru toată sesiunea, așa că un dreptunghi desenat după unul cu racordare o are și el: primul ei rând o spune. Alegeți Fillet și tastați 0 ca să desenați din nou colțuri simple."},{"question":"Este dreptunghiul o polilinie în AutoCAD?","answer":"Da: o singură polilinie închisă. EXPLODE o desface în patru linii, iar OFFSET o decalează întreagă."}]
+faq: [{"question":"Care este aliasul comenzii RECTANG în AutoCAD?","answer":"REC, apoi Enter sau tasta Spațiu; merge și RECTANGLE. Merge și numele întreg, precum și _RECTANG în orice limbă a AutoCAD-ului."},{"question":"Cum desenez un dreptunghi cu dimensiuni exacte în AutoCAD?","answer":"Dați primul colț, apoi tastați-l pe celălalt relativ la el: 100,50 cu introducerea dinamică activată, cum pornește, sau @100,50 fără ea, îl face lung de 100 și lat de 50. Sau alegeți Dimensions și tastați cele două laturi."},{"question":"Cum desenez un dreptunghi cu colțuri rotunjite?","answer":"Alegeți Fillet la prima solicitare și tastați raza, apoi dați cele două colțuri."},{"question":"De ce îmi iese dreptunghiul cu colțuri rotunjite sau teșite?","answer":"RECTANG păstrează Fillet și Chamfer pentru toată sesiunea, așa că un dreptunghi desenat după unul racordat sau teșit le are și el: primul rând al comenzii o spune. Alegeți Fillet și tastați 0 ca să desenați din nou colțuri simple."},{"question":"Este dreptunghiul o polilinie în AutoCAD?","answer":"Da: o singură polilinie închisă. EXPLODE o desface în patru linii, iar OFFSET o decalează întreagă."}]
 ---
 
-Comanda RECTANG (dreptunghi) desenează un dreptunghi din două colțuri opuse, indicate sau tastate: `0,0`, apoi `100,50`, relativ la primul cu introducerea dinamică activată, face unul de 100 pe 50. Este o singură polilinie închisă cu patru vârfuri, creată pe stratul curent. Opțiunile primei solicitări stabilesc cum se desenează dreptunghiurile următoare și fiecare își păstrează valoarea până la sfârșitul sesiunii: următoarea comandă RECTANG le afișează în primul ei rând pe cele în vigoare. Opțiunea ei de lățime dă fiecărei laturi o lățime de polilinie. Cât timp plasați celălalt colț, dreptunghiul urmărește cursorul; cu introducerea dinamică activată, puteți tasta lungimea, Tab și lățimea.
+Comanda RECTANG (dreptunghi) desenează un dreptunghi din două colțuri opuse, indicate sau tastate: `0,0`, apoi `100,50`, relativ la primul cu introducerea dinamică activată, face unul de 100 pe 50. Este o singură polilinie închisă cu patru vârfuri, creată pe stratul curent. Opțiunile primei solicitări stabilesc cum se desenează dreptunghiurile următoare și fiecare își păstrează valoarea până la sfârșitul sesiunii: următoarea comandă RECTANG le afișează în primul ei rând pe cele în vigoare. Opțiunea ei de lățime dă fiecărei laturi o lățime de polilinie. Cât timp plasați celălalt colț, dreptunghiul urmărește cursorul; cu introducerea dinamică activată, puteți tasta lungimea, apăsa Tab și tasta lățimea.
 
 - **Comandă:** `RECTANG`
 - **Aliasuri:** `REC`, `RECTANGLE`
@@ -52,7 +52,7 @@ La celălalt colț: cere unghiul la care este rotit dreptunghiul, tastat sau ca 
 
 ## Ce nu face încă [#missing]
 
-O lungime sau o lățime de 0 la `Area`, care aici nu desenează nimic, iar în AutoCAD desenează o polilinie frântă. După un răspuns refuzat la solicitarea lui `Rotation`, MellowCAD pune din nou solicitarea întreagă, pe când AutoCAD nu mai scrie nimic.
+O lungime sau o lățime de 0 la `Area`, care aici nu desenează nimic, iar în AutoCAD desenează o polilinie defectă. După un răspuns refuzat la solicitarea lui `Rotation`, MellowCAD pune din nou solicitarea întreagă, pe când AutoCAD nu mai scrie nimic.
 
 [Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/draw.md#rectang--rec--rectangle--es-rectang--rec--rectangle--pt-br-retangulo--ret--fr-rectangle--rec--rectang--it-rettangolo--rt--rettang--de-rechteck--re--ru-прямоугольник--прямоуг--пря--pl-prostok--pro--prostokąt--cs-obd--obdélník--hu-tégl--te--téglalap)
 
@@ -72,7 +72,7 @@ Alegeți `Fillet` la prima solicitare și tastați raza, apoi dați cele două c
 
 ### De ce îmi iese dreptunghiul cu colțuri rotunjite sau teșite?
 
-RECTANG păstrează `Fillet` și `Chamfer` pentru toată sesiunea, așa că un dreptunghi desenat după unul cu racordare o are și el: primul ei rând o spune. Alegeți `Fillet` și tastați `0` ca să desenați din nou colțuri simple.
+RECTANG păstrează `Fillet` și `Chamfer` pentru toată sesiunea, așa că un dreptunghi desenat după unul racordat sau teșit le are și el: primul rând al comenzii o spune. Alegeți `Fillet` și tastați `0` ca să desenați din nou colțuri simple.
 
 ### Este dreptunghiul o polilinie în AutoCAD?
 

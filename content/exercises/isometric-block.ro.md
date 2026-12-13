@@ -20,7 +20,7 @@ Din nou de la `0,0`, fața din stânga: `40<150`, `40<90`, `20<330`, `20<270` ș
 
 ### Desenați partea de sus [#top]
 
-Restul pornește din colțuri deja desenate: tastați `_END`, fixarea pe obiect Capăt pentru un singur punct, și selectați colțul. Din colțul din dreapta sus al feței: `20<150`, `20<90`, `20<150` și `60<210`. Apoi două linii de `60<210`, de la baza contratreptei și din vârful ei.
+Restul pornește din colțuri deja desenate: tastați `_END`, fixarea pe obiect Capăt pentru un singur punct, și selectați colțul. Din colțul din dreapta sus al feței treptei: `20<150`, `20<90`, `20<150` și `60<210`. Apoi două linii de `60<210`, de la baza contratreptei și din vârful ei.
 
 ### Cotați desenul [#dimensions]
 

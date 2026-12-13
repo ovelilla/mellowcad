@@ -36,7 +36,7 @@ Două colțuri, indicate cu clic sau trase, încadrează acel dreptunghi. Un col
 
 ## Missing
 
-Realtime: Enter la prima solicitare încheie ZOOM, acolo unde AutoCAD pornește zoomul cu mouse-ul; aici face asta rotița. Dynamic, Center și opțiunile ascunse Left și Vmax.
+Realtime: Enter la prima solicitare încheie ZOOM, pe când AutoCAD pornește zoomul cu mouse-ul; aici face asta rotița. Dynamic, Center și opțiunile ascunse Left și Vmax.
 
 ## Questions
 

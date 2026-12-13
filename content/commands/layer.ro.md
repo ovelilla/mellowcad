@@ -12,7 +12,7 @@ Fiecare strat este un rând, cu coloanele în ordinea din AutoCAD: Stare, cu o b
 
 ## Missing
 
-LAYDEL și celelalte instrumente ale panoului „Straturi”: Make Object's Layer Current, Match Layer, Layer Previous și restul, precum și pictogramele de activare, înghețare și blocare din lista lui verticală. Straturile nu pot fi înghețate, iar managerul nu are coloanele Freeze, Plot, Transparency, Plot Style, New VP Freeze și Description, nu permite reordonarea coloanelor sau sortarea după altă coloană, nu are filtre de straturi, arbore sau căutare, stări ale straturilor sau casetă de dialog de setări. Rularea comenzii LAYER nu este un pas de anulare separat. Un strat nou este sortat imediat, unde AutoCAD îl arată sub cel selectat până la redenumire, iar grosimea de linie a stratului 0 este 0,25 mm, nu Default. LAYLOCKFADECTL nu poate fi tastată: obiectele unui strat blocat sunt mereu estompate la jumătate.
+LAYDEL și celelalte instrumente ale panoului „Straturi”: Make Object's Layer Current, Match Layer, Layer Previous și restul, precum și pictogramele de activare, înghețare și blocare din lista lui verticală. Straturile nu pot fi înghețate, iar managerul nu are coloanele Freeze, Plot, Transparency, Plot Style, New VP Freeze și Description, nu permite reordonarea coloanelor sau sortarea după altă coloană, nu are filtre de straturi, arbore sau căutare, stări ale straturilor sau casetă de dialog de setări. Rularea comenzii LAYER nu este un pas de anulare separat. Un strat nou este sortat imediat, pe când AutoCAD îl arată sub cel selectat până la redenumire, iar grosimea de linie a stratului 0 este 0,25 mm, nu Default. LAYLOCKFADECTL nu poate fi tastată: obiectele unui strat blocat sunt mereu estompate la jumătate.
 
 ## Questions
 
@@ -30,7 +30,7 @@ Selectați-l în „Manager proprietăți straturi” și apăsați „Ștergere
 
 ### Care este diferența dintre a dezactiva un strat și a-l bloca?
 
-Un strat dezactivat își ascunde obiectele: ele nu pot fi selectate, nu se pot fixa pe ele și ies din selecție. Obiectele unui strat blocat rămân vizibile, estompate, și pot fi selectate și folosite pentru fixare, dar nicio comandă nu le modifică: una care le primește le numără și le lasă deoparte. Dezactivarea stratului curent cere mai întâi confirmare, ca în AutoCAD.
+Un strat dezactivat își ascunde obiectele: ele nu pot fi selectate sau folosite pentru fixare și ies din selecție. Obiectele unui strat blocat rămân vizibile, estompate, și pot fi selectate și folosite pentru fixare, dar nicio comandă nu le modifică: una care le primește le numără și le lasă deoparte. Dezactivarea stratului curent cere mai întâi confirmare, ca în AutoCAD.
 
 ### Cum creez un strat nou în AutoCAD?
 

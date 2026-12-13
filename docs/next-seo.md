@@ -1392,5 +1392,13 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   Cluj, los currículos moldavos, los libros de desen tehnic, el estilo y la terminología de
   Microsoft) y dos pasadas de coherencia contra los catálogos; las seis letras rumanas en la cara de
   letras (+52 y +72 bytes) y en las de la tarjeta, y un test que prohíbe la cedilla (ş ţ) en todo
-  fichero rumano.
+  fichero rumano. `live` el 13/12 (fase 6): una segunda lectura por un modelo, con sus correcciones
+  (FILLET «no hace falta que dos líneas se encuentren», que decía «no deben encontrarse»; «Sin
+  subidas», que decía «nada cargado»; «Enviar a mi ordenador», que pedía enviarlo al del que
+  escribe; «încă parțiale» sin concordancia en una veintena de sitios), el navegador (la cinta a
+  1280 px, las paletas, la portada a 360 px, donde el botón de la cabecera se partía en dos líneas y
+  pasa a «Desenați»; ș, ț y ă por AltGr en la línea de comandos) y la medida antes y después: `/ro`
+  251.107, 30.493 bajo sus 275 KiB; `/fr` 235.724, 20.276 bajo sus 250 KiB; las demás portadas, de
+  −109 a +192 bytes. Sus URL entran al final de la cola de §7 cuando el dueño publique; sin revisión
+  nativa todavía (`docs/i18n/ro.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.

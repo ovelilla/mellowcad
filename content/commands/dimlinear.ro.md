@@ -6,7 +6,7 @@ figure: "Un dreptunghi cotat de două ori: latura de sus prin cele două colțur
 sourceHash: "711a0bfcb4de"
 ---
 
-Comanda DIMLINEAR (cotă liniară) măsoară distanța dintre două puncte pe X sau pe Y și o desenează ca o cotă: două linii ajutătoare, o linie de cotă cu săgețile ei și valoarea măsurată deasupra. Dați originea primei și a celei de-a doua linii ajutătoare, apoi locul liniei de cotă, iar locul în care o așezați alege direcția, ca în AutoCAD: deasupra sau dedesubtul celor două puncte, măsoară orizontal, lângă ele, vertical. Apăsați în schimb Enter la prima solicitare și alegeți o linie, un arc, un segment de polilinie sau un cerc: cele două capete ale lui, sau diametrul cercului, sunt originile. Linia de comandă afișează apoi valoarea măsurată, iar comanda se încheie.
+Comanda DIMLINEAR (cotare liniară) măsoară distanța dintre două puncte pe X sau pe Y și o desenează ca o cotă: două linii ajutătoare, o linie de cotă cu săgețile ei și valoarea măsurată deasupra. Dați originea primei și a celei de-a doua linii ajutătoare, apoi locul liniei de cotă, iar locul în care o așezați alege direcția, ca în AutoCAD: deasupra sau dedesubtul celor două puncte, măsoară orizontal, lângă ele, vertical. Apăsați în schimb Enter la prima solicitare și alegeți o linie, un arc, un segment de polilinie sau un cerc: cele două capete ale lui, sau diametrul cercului, sunt originile. Linia de comandă afișează apoi valoarea măsurată, iar comanda se încheie.
 
 Cota este desenată în stilul de cotare curent, ISO-25 într-un desen nou: virgulă pentru zecimale și fără zerouri la final, cum le scriu desenele metrice ale AutoCAD-ului. <Command id="DIMHORIZONTAL" />, <Command id="DIMVERTICAL" /> și <Command id="DIMROTATED" />, doar tastate, sunt DIMLINEAR fixată pe o singură direcție.
 
@@ -18,7 +18,7 @@ Cere textul de scris în locul valorii măsurate, pe care o propune ca valoare i
 
 ### Angle
 
-Cere unghiul textului, care este apoi desenat sub acel unghi în loc de de-a lungul liniei de cotă. 0 îl readuce de-a lungul liniei.
+Cere unghiul textului, care este apoi desenat sub acel unghi în loc să urmeze linia de cotă. 0 îl readuce de-a lungul liniei.
 
 ### Horizontal
 
@@ -34,7 +34,7 @@ Cere unghiul liniei de cotă, implicit `0`, și măsoară distanța dintre origi
 
 ## Missing
 
-Textul multilinie: textul unei cote este pe un singur rând, stabilit cu <Keyword id="Text" /> la linia de comandă, niciodată în editorul de text. Cu un unghi dat prin <Keyword id="Angle" />, AutoCAD centrează textul pe linia de cotă; aici rămâne deasupra ei, ca fără unghi. O cotă nu este asociativă: nu urmează obiectul pe care îl măsoară.
+Mtext: textul unei cote este pe un singur rând, stabilit cu <Keyword id="Text" /> la linia de comandă, niciodată în editorul de text. Cu un unghi dat prin <Keyword id="Angle" />, AutoCAD centrează textul pe linia de cotă; aici rămâne deasupra ei, ca fără unghi. O cotă nu este asociativă: nu urmează obiectul pe care îl măsoară.
 
 ## Questions
 

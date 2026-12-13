@@ -7,7 +7,7 @@ generated: "lib/docs/generate.test.ts"
 faq: [{"question":"Care este aliasul comenzii DIMLINEAR în AutoCAD?","answer":"DLI sau DIMLIN, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _DIMLINEAR în orice limbă a AutoCAD-ului."},{"question":"Care sunt comenzile de cotare din AutoCAD?","answer":"DIMLINEAR pentru distanțe orizontale și verticale, DIMALIGNED pentru o distanță de-a lungul unei laturi înclinate, DIMRADIUS și DIMDIAMETER pentru arce și cercuri, DIMANGULAR pentru unghiuri, DIMCONTINUE și DIMBASELINE pentru șiruri de cote, DIMSPACE pentru a le uniformiza spațierea și DIMSTYLE pentru aspectul lor. DIM din AutoCAD, care creează orice tip de cotă de la o singură solicitare, și QDIM, care cotează multe obiecte deodată, nu există încă în MellowCAD."},{"question":"De ce cota nu urmează obiectul când îl modific?","answer":"Cotele din MellowCAD nu sunt încă asociative, cum spune „Non-associative dimension created.”: o cotă păstrează punctele care i-au fost date. Deformați-le împreună: prindeți capătul pe care îl mutați și originea cotei de acolo în aceeași fereastră de intersectare a comenzii STRETCH, iar valoarea este calculată din nou; sau trageți manipulatorul originii în noul loc."},{"question":"Cum schimb mărimea textului și a săgeților cotelor?","answer":"În stilul de cotare, ca în AutoCAD: DIMSTYLE (D) deschide „Manager stiluri de cotare”. Acolo se stabilesc înălțimea textului, mărimea săgeților, scara globală și zecimalele stilului curent, iar toate cotele din acel stil le urmează."}]
 ---
 
-Comanda DIMLINEAR (cotă liniară) măsoară distanța dintre două puncte pe X sau pe Y și o desenează ca o cotă: două linii ajutătoare, o linie de cotă cu săgețile ei și valoarea măsurată deasupra. Dați originea primei și a celei de-a doua linii ajutătoare, apoi locul liniei de cotă, iar locul în care o așezați alege direcția, ca în AutoCAD: deasupra sau dedesubtul celor două puncte, măsoară orizontal, lângă ele, vertical. Apăsați în schimb Enter la prima solicitare și alegeți o linie, un arc, un segment de polilinie sau un cerc: cele două capete ale lui, sau diametrul cercului, sunt originile. Linia de comandă afișează apoi valoarea măsurată, iar comanda se încheie.
+Comanda DIMLINEAR (cotare liniară) măsoară distanța dintre două puncte pe X sau pe Y și o desenează ca o cotă: două linii ajutătoare, o linie de cotă cu săgețile ei și valoarea măsurată deasupra. Dați originea primei și a celei de-a doua linii ajutătoare, apoi locul liniei de cotă, iar locul în care o așezați alege direcția, ca în AutoCAD: deasupra sau dedesubtul celor două puncte, măsoară orizontal, lângă ele, vertical. Apăsați în schimb Enter la prima solicitare și alegeți o linie, un arc, un segment de polilinie sau un cerc: cele două capete ale lui, sau diametrul cercului, sunt originile. Linia de comandă afișează apoi valoarea măsurată, iar comanda se încheie.
 
 Cota este desenată în stilul de cotare curent, ISO-25 într-un desen nou: virgulă pentru zecimale și fără zerouri la final, cum le scriu desenele metrice ale AutoCAD-ului. `DIMHORIZONTAL`, `DIMVERTICAL` și `DIMROTATED`, doar tastate, sunt DIMLINEAR fixată pe o singură direcție.
 
@@ -30,7 +30,7 @@ Cere textul de scris în locul valorii măsurate, pe care o propune ca valoare i
 
 ### `Angle` (`A`) [#angle]
 
-Cere unghiul textului, care este apoi desenat sub acel unghi în loc de de-a lungul liniei de cotă. 0 îl readuce de-a lungul liniei.
+Cere unghiul textului, care este apoi desenat sub acel unghi în loc să urmeze linia de cotă. 0 îl readuce de-a lungul liniei.
 
 ### `Horizontal` (`H`) [#horizontal]
 
@@ -46,7 +46,7 @@ Cere unghiul liniei de cotă, implicit `0`, și măsoară distanța dintre origi
 
 ## Ce nu face încă [#missing]
 
-Textul multilinie: textul unei cote este pe un singur rând, stabilit cu `Text` la linia de comandă, niciodată în editorul de text. Cu un unghi dat prin `Angle`, AutoCAD centrează textul pe linia de cotă; aici rămâne deasupra ei, ca fără unghi. O cotă nu este asociativă: nu urmează obiectul pe care îl măsoară.
+Mtext: textul unei cote este pe un singur rând, stabilit cu `Text` la linia de comandă, niciodată în editorul de text. Cu un unghi dat prin `Angle`, AutoCAD centrează textul pe linia de cotă; aici rămâne deasupra ei, ca fără unghi. O cotă nu este asociativă: nu urmează obiectul pe care îl măsoară.
 
 [Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/dimensions.md#dimlinear--dimlin--dli--es-acolineal--acolin--dimlin--pt-br-cotalinear--cli--dimlin--fr-cotlin--li--cothor--cotrotation--cotvertical--it-dimlineare--dli--de-bemlinear--bmlin--ru-рзмлинейный--рли--pl-wymliniowy--wl--wymlin--cs-kótypřím--kpm--kotypm--hu-mérethossz--mho--mhosz)
 

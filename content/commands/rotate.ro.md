@@ -42,4 +42,4 @@ Alegeți <Keyword id="Copy" /> înainte de a da unghiul: copia se rotește, iar 
 
 ### De ce rotește ROTATE în sensul greșit?
 
-Un unghi pozitiv rotește în sens trigonometric, cum spune ANGDIR în primul rând. Tastați un unghi negativ, `-30`, pentru a roti în sens orar.
+Un unghi pozitiv rotește în sens trigonometric, cum arată ANGDIR în primul rând al comenzii. Tastați un unghi negativ, `-30`, pentru a roti în sens orar.

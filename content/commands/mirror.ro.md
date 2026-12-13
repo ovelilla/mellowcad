@@ -20,7 +20,7 @@ Valoarea implicită: păstrează obiectele sursă alături de imaginea lor oglin
 
 ## Missing
 
-MIRRTEXT și MIRRHATCH rămân la 0: textul nu este niciodată oglindit ca să se citească invers, iar modelul unei hașuri nu este niciodată oglindit. Un text din interiorul unei referințe de bloc oglindite se întoarce ca să se citească normal, cum face unul independent, unde AutoCAD îl oglindește odată cu blocul. O elipsă oglindită își păstrează normala, așa că „Unghi de început” și „Unghi de sfârșit” ale ei au alte valori decât cele din AutoCAD pentru aceeași curbă. Cât timp imaginea oglindită urmează cursorul, are culoarea fiecărui obiect, nu și tipul de linie sau grosimea de linie.
+MIRRTEXT și MIRRHATCH rămân la 0: textul nu este niciodată oglindit ca să se citească invers, iar modelul unei hașuri nu este niciodată oglindit. Un text din interiorul unei referințe de bloc oglindite se întoarce ca să se citească normal, cum face unul independent, pe când AutoCAD îl oglindește odată cu blocul. O elipsă oglindită își păstrează normala, așa că „Unghi de început” și „Unghi de sfârșit” ale ei au alte valori decât cele din AutoCAD pentru aceeași curbă. Cât timp imaginea oglindită urmează cursorul, are culoarea fiecărui obiect, nu și tipul de linie sau grosimea de linie.
 
 ## Questions
 

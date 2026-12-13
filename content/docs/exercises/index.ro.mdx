@@ -7,7 +7,7 @@ generated: "lib/docs/generate.test.ts"
 faq: [{"question":"Unde găsesc exerciții AutoCAD pentru practică?","answer":"Aici: fiecare exercițiu are desenul cotat, comenzile pe care le exersează și rezolvarea pas cu pas și se deschide într-un editor gratuit care funcționează ca AutoCAD, în browser. Începeți cu cele pentru începători; fiecare comandă pe care o folosesc duce la ce face și la opțiunile pe care le cere."},{"question":"Pot exersa AutoCAD online gratuit?","answer":"Da. MellowCAD rulează în browser, gratuit și fără cont: tastați comenzile și aliasurile AutoCAD cu numele lor englezești, ca în AutoCAD-ul folosit în România și în Moldova, și răspundeți la solicitările lor în aceeași ordine, cu aceleași litere de opțiune. Nu este AutoCAD: deschide și salvează fișiere DXF, dar încă nu DWG, iar solidele 3D sunt încă parțial implementate."},{"question":"Exercițiile au rezolvări?","answer":"Fiecare exercițiu este rezolvat pas cu pas sub desenul său. Motorul desenează fiecare pas și scrie istoricul liniei de comandă, ca să îl puteți compara pe al dumneavoastră cu el, rând cu rând."},{"question":"Pot imprima exercițiile sau le pot salva ca PDF?","answer":"Da. Pagina unui exercițiu se imprimă separat, cu linii închise la culoare pe fond alb, întâi desenul, apoi pașii, iar dialogul de imprimare al browserului o salvează ca PDF."}]
 ---
 
-Desene pe care să exersați AutoCAD, de la o primă garnitură la solide 3D, fiecare cu cotele sale, comenzile pe care le exersează și rezolvarea pas cu pas. Motorul desenează fiecare pas și scrie istoricul liniei de comandă așa cum îl veți tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. Deschideți unul în editor și desenul lui apare alături de spațiul în care îl desenați pe al dumneavoastră, în browser, fără nimic de instalat și fără cont.
+Desene cu care să exersați AutoCAD, de la o primă garnitură la solide 3D, fiecare cu cotele sale, comenzile pe care le exersează și rezolvarea pas cu pas. Motorul desenează fiecare pas și scrie istoricul liniei de comandă așa cum îl veți tasta: solicitările în ordinea din AutoCAD 2027, cu aceleași litere de opțiune. Deschideți unul în editor și desenul lui apare alături de spațiul în care îl desenați pe al dumneavoastră, în browser, fără nimic de instalat și fără cont.
 
 ## Începător [#beginner]
 
@@ -15,7 +15,7 @@ Desene pe care să exersați AutoCAD, de la o primă garnitură la solide 3D, fi
 
 <Session name="exercises/gasket" caption="Garnitura, 120 × 80, cotată." />
 
-Desenați o garnitură în AutoCAD: placă cu colțuri racordate, gaură centrală, patru găuri copiate dintr-una, axe și cote, pas cu pas. Exersați gratuit online.
+Desenați o garnitură în AutoCAD: placă cu colțuri racordate, gaură centrală, patru găuri copiate dintr-una, axe, cote, pas cu pas. Exersați gratuit online.
 
 - **Exercițiu:** Începător · Mecanică · 2D
 - **Comenzi:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`COPY`](/docs/commands/copy), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMDIAMETER`](/docs/commands/dimdiameter)
@@ -87,7 +87,7 @@ Desenați în AutoCAD o parcelă din lungimile și unghiurile laturilor, cu coor
 
 <Session name="exercises/shaft" caption="Arbore în trepte în vedere laterală, lung de 150, cu lungimile cotate în lanț." />
 
-Desenați în AutoCAD un arbore în trepte: jumătatea conturului ca polilinie, teșită și oglindită față de axă, cu lungimile cotate în lanț. Gratuit, pas cu pas.
+Desenați în AutoCAD un arbore în trepte: jumătatea conturului ca polilinie, teșită și oglindită față de axă, și cotele în lanț. Gratuit, pas cu pas.
 
 - **Exercițiu:** Intermediar · Mecanică · 2D
 - **Comenzi:** [`PLINE`](/docs/commands/pline), [`CHAMFER`](/docs/commands/chamfer), [`MIRROR`](/docs/commands/mirror), [`LINE`](/docs/commands/line), [`DIMLINEAR`](/docs/commands/dimlinear), [`DIMCONTINUE`](/docs/commands/dimcontinue)
@@ -129,7 +129,7 @@ Desenați o bielă în AutoCAD: două bosaje unite prin linii tangente cu fixare
 
 <Session name="exercises/bearing-block" caption="Corpul de lagăr în plan, 100 × 60, cu bosajul, alezajul și găurile cotate." />
 
-Modelați în AutoCAD 3D un corp de lagăr: extrudare, reuniune, apoi diferența cu un alezaj și două găuri de șuruburi ca cilindri, pas cu pas. Solide 3D gratuit.
+Modelați în AutoCAD 3D un corp de lagăr: extrudare, reuniune, apoi un alezaj și două găuri scăzute ca cilindri, pas cu pas. Exersați gratuit solidele 3D.
 
 - **Exercițiu:** Avansat · Mecanică · Solid 3D
 - **Comenzi:** [`RECTANG`](/docs/commands/rectang), [`CIRCLE`](/docs/commands/circle), [`EXTRUDE`](/docs/commands/extrude), [`UNION`](/docs/commands/union), [`CYLINDER`](/docs/commands/cylinder), [`COPY`](/docs/commands/copy), [`SUBTRACT`](/docs/commands/subtract), [`-VIEW`](/docs/commands#-view), [`VSCURRENT`](/docs/commands/vscurrent), [`ZOOM`](/docs/commands/zoom)
@@ -141,7 +141,7 @@ Abilitățile din exerciții, pe rând: introducerea punctelor, planul unei case
 
 - [Coordonate în AutoCAD](/docs/coordinates): Cum tastați puncte în AutoCAD: coordonate absolute, relative și polare, o linie de lungime dată sub un unghi, urmărirea polară. Exersați gratuit online.
 - [Cum desenați planul casei în AutoCAD](/docs/floor-plan): Cum desenați planul unei case în AutoCAD: pereți cu OFFSET, un perete interior, goluri retezate cu TRIM, uși cu sensul de deschidere, ferestre și cote.
-- [Desen 3D în AutoCAD: de la 2D la solid](/docs/2d-to-3d): Cum devine un desen 2D un solid 3D în AutoCAD: extrudare, împingere/tragere și revoluție a unui profil închis, reuniune, diferență. Gratuit, 3D încă parțial.
+- [Desen 3D în AutoCAD: de la 2D la solid](/docs/2d-to-3d): De la 2D la solid 3D în AutoCAD: extrudare, împingere/tragere, revoluție a unui profil închis, reuniune, diferență. Solide 3D gratuite, încă parțiale.
 
 ## Cum funcționează exercițiile [#how]
 

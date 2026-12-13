@@ -1,7 +1,7 @@
 # Romanian (`ro`)
 
-> **Command language:** `global`, English AutoCAD's. **Status:** `draft` since 13/12/2026.
-> **Review:** none yet.
+> **Command language:** `global`, English AutoCAD's. **Status:** `live` since 13/12/2026.
+> **Review:** a model's second reading (13/12/2026); none by a native speaker yet.
 
 `/ro/draw` is English AutoCAD with its interface in Romanian: palettes, menus, tooltips, the status
 bar and the language menu speak Romanian; the command line, the dynamic input, what is drawn on the
@@ -114,6 +114,9 @@ sources above, 13/12/2026.
 |  | Pan, Zoom (Window, Extents, Previous), Orbit; ViewCube | Panoramare (M) †, the courses keep PAN; Zoom (C, M): Fereastră (C), Încadrare (L) †, never «Extindere» (Extend's), Anterior (L); Orbită (L) †; ViewCube † |
 |  | Undo, Redo, Cancel, Open, Save, Save As, Close, Help | Anulare, Refacere (M), «Repetare» being Repeat's; Anulați (M), the button, apart from Undo's «Anulare»; Deschidere, Salvare, Salvare ca, Închidere, Ajutor (M) |
 | Exercises' layers | Outline, Centre, Hidden, Dimensions | the textbooks' line names (M): Contur, Axe, Muchii acoperite, Cote |
+| Settled while translating | tooltip; shortcut menu; drop-down; dialog box | sfat ecran (M); meniu contextual (M), never «meniu de comenzi rapide»; listă verticală (M); casetă de dialog (M) |
+|  | mesh; fit points; elevation; thickness | plasă (L) †, never «rețea»; puncte de potrivire (L) †; elevație (L), never «cotă» (a dimension's); grosime (L), apart from «grosime de linie» |
+|  | layout; viewport; hot grip; mirror line; cutting and boundary edges | layout, «layouturi» (DOOM3) †; fereastră de vizualizare (L); manipulator activ (L); axă de simetrie (M); muchii de retezare, muchii de limită (L) |
 
 **One Romanian word, one concept.** Romanian's drafting words cross more than most:
 «intersecție» is an osnap, a Boolean and, as «intersectare», a crossing window; «extindere»,
@@ -207,11 +210,57 @@ number before a noun.
 ## Length
 
 Romanian runs some 20–30 % longer than English, as French and Italian do, and its technical nouns
-are long («Proprietăți», «Racordare», «Dimensionare»): the ribbon at 1280 px, the status bar, the
-palettes' labels and the landing at 360 px are checked in the browser.
+are long («Proprietăți», «Racordare», «Gestionare stiluri de cotare»). Checked in Chrome on the
+production build (13/12/2026): every ribbon tab at 1280 px, the Layer Properties Manager, Properties
+and Drawing Units with no text cut; at 360 px the landing is no wider than the screen once the
+header's call, «Începeți să desenați», which broke over two lines, became «Desenați», as the other
+languages shorten it («Dibujar», «Zeichnen»).
 
 ## Input
 
 Romanian (Standard), the layout Windows and Linux offer first, types ă â î ș ț on the keys where
 English has [ ] \ ; ', and every latin letter where English does: a command name is typed on it as
-on an English layout.
+on an English layout. Checked in Chrome on the production build (13/12/2026), keys sent as Windows
+sends them: `LINE` typed on the drawing starts LINE; ș and ț on Standard's own keys and ă by AltGr
+(Ctrl+Alt) on Programmers' reach the command line as letters, not as a Ctrl shortcut, drawn with
+the comma below.
+
+## Going live
+
+Measured on production builds (`vercel build`, offline; every page `○` or `●` but `/mcp`), each
+landing's first load as Brotli q11 of every response until the network is idle, re-fetched from
+the served output (Vercel's analytics scripts left out, as a local server answers them with its
+404). Raw: `~/seo-data/raw-2026-12-12/landing-first-load-before-ro.json` and `-after-ro.json`.
+
+- **Before**, on `dbec27d1`: `/` 233,439, `/es` 235,054, `/ar` 258,344, `/pt-br` 235,120, `/fr`
+  235,720, `/it` 234,915, `/de` 235,216, `/ru` 268,569, `/pl` 251,604, `/cs` 251,556, `/hu` 251,797,
+  `/ja` 235,555, `/ko` 235,268, `/zh-cn` 234,640, `/zh-tw` 234,825, `/vi` 253,321, `/id` 234,395,
+  `/tr` 250,909, `/th` 254,791, `/he` 247,434, `/el` 249,355 (12/12's within 175 bytes).
+- **Romanian live** (its link in every landing's three lists, hreflang, the sitemap, the letters'
+  face cut again): `/` 233,421, `/es` 234,945, `/ar` 258,441, `/pt-br` 235,139, `/fr` 235,724 (20,276
+  under its 250 KiB), `/it` 234,997, `/de` 235,243, `/ru` 268,576, `/pl` 251,668, `/cs` 251,724,
+  `/hu` 251,989, `/ja` 235,573, `/ko` 235,301, `/zh-cn` 234,579, `/zh-tw` 234,897, `/vi` 253,282,
+  `/id` 234,460, `/tr` 251,079, `/th` 254,787, `/he` 247,387, `/el` 249,470; **`/ro` 251,107**,
+  30,493 under the 275 KiB of a page with a script's font. Every landing moved by −109 to +192
+  bytes, a build's noise, a language's link and, on the four other pages with the letters' face,
+  its 124 bytes more.
+- **The fonts** (Chrome): `/ro`, `/ro/draw` and `/ro/docs` fetch the two latin faces and the
+  letters' face, nothing else; `/` fetches the two latin faces, and its «Română» is drawn in the
+  system's face.
+
+## Review
+
+Nobody who reads Romanian has reviewed it; a model read it a second time on 13/12/2026, three
+agents that had not seen the plan, held to the keys, ICU, components, typography and the landing's
+bytes, over the three catalogs, the seven written "Use" pages, the twelve exercises and the twenty
+most searched commands' notes; every change was read again before its commit. What changed the
+meaning: FILLET's «two lines need not meet», which read «must not meet»; RECTANG's «a rectangle
+drawn after one carries it too», which spoke of the fillet alone; LAYER's off layer «cannot be
+picked or snapped to», whose subject was wrong; «where AutoCAD…», read as a place, for «whereas»
+in seven notes; EXPLODE's «a hair off», which took Offset's «decalat»; the landing's «No uploads»,
+which read «nothing loaded»; «Send to my computer», which asked the reader to send it to the
+writer's; the 3D heading's «new solids» for «new, and still partial»; and «încă parțial», left
+without agreement after «solide 3D», in some twenty places. A native reader should look first at
+the † terms, Sweep's «Profilare» (sheet-metal profiling to many engineers) and «Paralelipiped»
+against «paralelepiped», both of which DOOM3 admits; and at Galați's AutoCAD handbook, which could
+not be read.

@@ -7,7 +7,7 @@ generated: "lib/docs/generate.test.ts"
 faq: [{"question":"Care este aliasul comenzii FILLET în AutoCAD?","answer":"F, apoi Enter sau tasta Spațiu. Merge și numele întreg, iar _FILLET în orice limbă a AutoCAD-ului."},{"question":"Cum racordez două linii?","answer":"Alegeți Radius, tastați-o, apoi alegeți fiecare linie pe partea pe care doriți să o păstrați. Liniile care nu se întâlnesc sunt extinse până la arc, iar cele care se intersectează sunt retezate până la el. Două linii paralele sunt unite printr-un semicerc, oricare ar fi raza. O linie și un segment de polilinie sunt unite într-o singură polilinie."},{"question":"Ce face o rază de racordare 0?","answer":"Face un colț ascuțit: fiecare linie este retezată sau extinsă până când se întâlnesc, iar niciun arc nu este desenat. Ca să faceți un singur colț ascuțit fără să schimbați raza, țineți apăsat Shift când alegeți al doilea obiect."},{"question":"De ce nu funcționează FILLET?","answer":"Spune motivul la linia de comandă. „Fillet radius is too large” înseamnă că arcul nu încape între linii; „Lines belonging to polylines must be consecutive or separated by one segment”, că două segmente ale aceleiași polilinii sunt prea departe unul de altul; textele, blocurile, cotele și hașurile sunt refuzate, despre obiectele aflate la înălțimi diferite se spune că nu sunt coplanare, iar un obiect de pe un strat blocat nu este acceptat."},{"question":"Cum racordez muchiile unui solid 3D?","answer":"Rulați FILLETEDGE: alegeți Radius dacă raza nu este cea afișată, alegeți muchiile solidului, apoi apăsați Enter, și încă o dată Enter ca să acceptați racordarea. Funcționează pe solide 3D, care aici sunt încă parțiale."}]
 ---
 
-Comanda FILLET (racordare) rotunjește colțul dintre două obiecte cu un arc de raza pe care o dați, retezând sau extinzând fiecare obiect până la el. Primul ei rând spune modul și raza curentă; apoi alegeți primul obiect și pe al doilea, fiecare pe partea de păstrat, iar comanda se încheie. Acceptă linii, arce, cercuri, elipse, curbe spline și segmentele unei polilinii 2D. Două linii nu trebuie să se întâlnească: sunt extinse până la arc, ca în AutoCAD. Cu raza 0, sau ținând apăsat Shift la al doilea clic, face în schimb un colț ascuțit.
+Comanda FILLET (racordare) rotunjește colțul dintre două obiecte cu un arc având raza pe care o dați, retezând sau extinzând fiecare obiect până la el. Primul ei rând spune modul și raza curentă; apoi alegeți primul obiect și pe al doilea, fiecare pe partea de păstrat, iar comanda se încheie. Acceptă linii, arce, cercuri, elipse, curbe spline și segmentele unei polilinii 2D. Nu este nevoie ca două linii să se întâlnească: sunt extinse până la arc, ca în AutoCAD. Cu raza 0, sau ținând apăsat Shift la al doilea clic, face în schimb un colț ascuțit.
 
 - **Comandă:** `FILLET`
 - **Aliasuri:** `F`
@@ -24,7 +24,7 @@ Motorul o desenează și îi scrie istoricul așa cum l-ați tasta: solicităril
 
 ### `Undo` (`U`) [#undo]
 
-Retrage ultima racordare, `Polyline` sau rază dată în această rulare a FILLET, câte una. Când nu mai are nimic de retras, spune `Command has been completely undone.`
+Retrage ultima racordare, `Polyline` sau rază dată în această rulare a comenzii FILLET, câte una. Când nu mai are nimic de retras, spune `Command has been completely undone.`
 
 ### `Polyline` (`P`) [#polyline]
 
@@ -40,7 +40,7 @@ Cere din nou primul obiect după fiecare racordare, ca să racordați colț dup�
 
 ## Ce nu face încă [#missing]
 
-Trim: obiectele sunt întotdeauna retezate sau extinse până la arc, ca la TRIMMODE 1, valoarea implicită a AutoCAD-ului; No trim nu este oferit. Arcul nu preia scara tipului de linie a celui de-al doilea obiect, pentru că aici niciun obiect nu are una proprie. Înainte de clic, eticheta de lângă cursor arată solicitarea, nu motivul pentru care o pereche nu poate fi racordată, iar niciun lacăt nu marchează un obiect de pe un strat blocat. Câteva perechi rare de elipse sau curbe spline se termină altfel: o curbă spline închisă cu o linie la raza 0, un arc care doar atinge decalarea unei elipse și o astfel de pereche într-un plan înclinat.
+Trim: obiectele sunt întotdeauna retezate sau extinse până la arc, ca la TRIMMODE 1, valoarea implicită a AutoCAD-ului; No trim nu este oferit. Arcul nu preia scara tipului de linie a celui de-al doilea obiect, pentru că aici niciun obiect nu are una proprie. Înainte de clic, sfatul ecran arată solicitarea, nu motivul pentru care o pereche nu poate fi racordată, iar niciun lacăt nu marchează un obiect de pe un strat blocat. Câteva perechi rare de elipse sau curbe spline se termină altfel: o curbă spline închisă cu o linie la raza 0, un arc care doar atinge decalarea unei elipse și o astfel de pereche într-un plan înclinat.
 
 [Ce face și ce îi lipsește încă, în detaliu (în engleză)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/modify.md#fillet--f--es-empalme--mp--pt-br-concord--cnc--fr-raccord--rd--it-raccordo--ra--de-abrunden--ar--ru-сопряжение--соп--pl-zaokrągl--za--cs-zaobli--za--hu-lekerekít--lk)
 

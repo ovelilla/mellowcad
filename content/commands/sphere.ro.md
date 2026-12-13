@@ -8,7 +8,7 @@ sourceHash: "c7bc67d1d847"
 
 Comanda SPHERE (sferă) desenează o sferă ca solid 3D: dați centrul, apoi raza. O rază indicată cu mouse-ul se citește în planul care trece prin centru, iar ultima rază este propusă ca valoare implicită pe care Enter o ia, comună cu <Command id="CYLINDER" />, <Command id="CONE" /> și celelalte primitive. Sfera se află pe stratul curent, iar Anulare o ia înapoi într-un singur pas.
 
-În stilurile vizuale „Structură de fire 2D” și „Ascuns” se desenează ca linii: meridiane și paralele, câte spune `ISOLINES`, iar pe ea nu se fixează nimic altceva decât centrul. <Command id="LIST" /> îi arată poziția și raza, iar paleta „Proprietăți” vă lasă să tastați raza sau diametrul. Manipulatoarele ei o mută și, la fiecare sfert al ecuatorului, îi setează raza. Este un solid 3D pentru <Command id="UNION" />, <Command id="SUBTRACT" /> și restul 3D-ului din MellowCAD, care înseamnă doar solide 3D, încă parțial.
+În stilurile vizuale „Structură de fire 2D” și „Ascuns” se desenează ca linii: meridiane și paralele, câte spune `ISOLINES`, iar pe ea nu se fixează nimic altceva decât centrul. <Command id="LIST" /> îi arată poziția și raza, iar paleta „Proprietăți” vă lasă să tastați raza sau diametrul. Manipulatoarele ei o mută și, la fiecare sfert al ecuatorului, îi setează raza. Este un solid 3D pentru <Command id="UNION" />, <Command id="SUBTRACT" /> și restul 3D-ului din MellowCAD, care înseamnă doar solide 3D, încă parțiale.
 
 ## Options
 

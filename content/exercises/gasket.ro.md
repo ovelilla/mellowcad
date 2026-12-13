@@ -1,7 +1,7 @@
 ---
 title: "Exercițiu AutoCAD 2D: garnitură"
 metaTitle: "Exercițiu AutoCAD pentru începători: garnitură"
-description: "Desenați o garnitură în AutoCAD: placă cu colțuri racordate, gaură centrală, patru găuri copiate dintr-una, axe și cote, pas cu pas. Exersați gratuit online."
+description: "Desenați o garnitură în AutoCAD: placă cu colțuri racordate, gaură centrală, patru găuri copiate dintr-una, axe, cote, pas cu pas. Exersați gratuit online."
 figure: "Garnitura, 120 × 80, cotată."
 sourceHash: "dc5c0e2b45b8"
 ---
@@ -28,4 +28,4 @@ Faceți curent stratul „Axe”. Două linii trasate cu <Command id="LINE" /> s
 
 ### Cotați desenul [#dimensions]
 
-Faceți curent stratul „Cote”. Comanda <Command id="DIMLINEAR" /> cere două puncte, apoi poziția liniei de cotă: lungimea de la `0,10` până la `120,0` față de acesta, plasată dedesubt; înălțimea, în dreapta; distanțele dintre găuri, 96 și 56. Un punct tastat la solicitările ei nu atinge niciun obiect, așa că fiecare dintre aceste cote se creează neasociativă, iar linia de comandă o spune. Comanda <Command id="DIMDIAMETER" /> selectează un cerc și îi plasează diametrul: al găurii centrale, apoi al uneia dintre găuri.
+Faceți curent stratul „Cote”. Comanda <Command id="DIMLINEAR" /> cere două puncte, apoi poziția liniei de cotă: lungimea de la `0,10` până la `120,0` față de acesta, plasată dedesubt; înălțimea, în dreapta; distanțele dintre găuri, 96 și 56. Un punct tastat la solicitările ei nu atinge niciun obiect, așa că fiecare dintre aceste cote se creează neasociativă, iar linia de comandă o spune. Comanda <Command id="DIMDIAMETER" /> cere un cerc și îi plasează diametrul: al găurii centrale, apoi al uneia dintre găuri.

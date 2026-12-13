@@ -10,7 +10,7 @@ Comanda EXPLODE (explodare) desface un obiect compus în obiectele din care este
 
 ## Missing
 
-Cotele, pe care AutoCAD le explodează în linii, săgeți și text, iar MellowCAD le refuză. O hașură al cărei model nu este inclus aici este refuzată ca una plină, iar textul multilinie explodat stă acolo unde îl desenează fontul, puțin decalat față de locul din AutoCAD.
+Cotele, pe care AutoCAD le explodează în linii, săgeți și text, iar MellowCAD le refuză. O hașură al cărei model nu este inclus aici este refuzată ca una plină, iar textul multilinie explodat stă acolo unde îl desenează fontul, la mică distanță de locul din AutoCAD.
 
 ## Questions
 

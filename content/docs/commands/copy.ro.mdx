@@ -4,10 +4,10 @@ metaTitle: "COPY (CO) în AutoCAD: copiere"
 description: "Comanda COPY (CO, CP) din AutoCAD: un punct de bază, apoi câte copii plasați, cu Undo și Exit, sau una prin deplasare. Încercați-o gratuit în browser."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"Care este aliasul comenzii COPY în AutoCAD?","answer":"CO sau CP, apoi Enter sau Spațiu. Funcționează și numele complet, și _COPY în orice limbă a AutoCAD-ului."},{"question":"Cum fac mai multe copii deodată?","answer":"Continuați să plasați: fiecare punct pe care îl dați este încă o copie din același punct de bază, până la Enter. Pentru copii pe rânduri, coloane sau în jurul unui centru, ARRAY le creează dintr-o dată."},{"question":"Cum copiez un obiect la o anumită distanță?","answer":"Dați punctul de bază, apoi tastați al doilea punct ca distanță: 30,0 îl copiază la 30 pe X, deoarece introducerea dinamică citește un punct de după primul ca relativ la el. Sau îndreptați cursorul în direcția dorită, cu modul ortogonal sau urmărirea polară, și tastați doar distanța."},{"question":"De ce nu există opțiunea Array în COPY?","answer":"MellowCAD nu o oferă încă. Pentru un șir de copii la distanțe egale, ARRAYRECT cu un singur rând face același lucru și le păstrează ca o singură matrice pe care o puteți edita."}]
+faq: [{"question":"Care este aliasul comenzii COPY în AutoCAD?","answer":"CO sau CP, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și _COPY în orice limbă a AutoCAD-ului."},{"question":"Cum fac mai multe copii deodată?","answer":"Continuați să plasați: fiecare punct pe care îl dați este încă o copie din același punct de bază, până la Enter. Pentru copii pe rânduri, coloane sau în jurul unui centru, ARRAY le creează dintr-o dată."},{"question":"Cum copiez un obiect la o anumită distanță?","answer":"Dați punctul de bază, apoi tastați al doilea punct ca distanță: 30,0 îl copiază la 30 pe X, deoarece introducerea dinamică citește un punct de după primul ca relativ la el. Sau îndreptați cursorul în direcția dorită, cu modul ortogonal sau urmărirea polară, și tastați doar distanța."},{"question":"De ce nu există opțiunea Array în COPY?","answer":"MellowCAD nu o oferă încă. Pentru un șir de copii la distanțe egale, ARRAYRECT cu un singur rând face același lucru și le păstrează ca o singură matrice pe care o puteți edita."}]
 ---
 
-Comanda COPY plasează copii ale obiectelor pe care le selectați: selectați-le, dați un punct de bază, apoi un al doilea punct pentru fiecare copie. Ca în AutoCAD, al cărui mod de copiere este implicit Multiple, continuă să ceară încă una până când apăsați Enter sau alegeți Exit, fiecare copie fiind măsurată din același punct de bază. Copiile păstrează stratul, culoarea și toate celelalte proprietăți ale obiectelor. Obiectele selectate înainte de comandă sunt cele pe care le copiază, iar cât timp plasați o copie, setul urmărește cursorul.
+Comanda COPY (copiere) plasează copii ale obiectelor pe care le selectați: selectați-le, dați un punct de bază, apoi un al doilea punct pentru fiecare copie. Ca în AutoCAD, al cărui mod de copiere este implicit Multiple, continuă să ceară încă una până când apăsați Enter sau alegeți Exit, fiecare copie fiind măsurată din același punct de bază. Copiile păstrează stratul, culoarea și toate celelalte proprietăți ale obiectelor. Obiectele selectate înainte de comandă sunt cele pe care le copiază, iar cât timp plasați o copie, setul urmărește cursorul.
 
 - **Comandă:** `COPY`
 - **Aliasuri:** `CO`, `CP`
@@ -44,7 +44,7 @@ Single din COPYMODE (o copie și gata) nu este oferit: COPY este întotdeauna Mu
 
 ### Care este aliasul comenzii COPY în AutoCAD?
 
-`CO` sau `CP`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_COPY` în orice limbă a AutoCAD-ului.
+`CO` sau `CP`, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și `_COPY` în orice limbă a AutoCAD-ului.
 
 ### Cum fac mai multe copii deodată?
 

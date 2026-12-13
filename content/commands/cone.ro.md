@@ -8,7 +8,7 @@ sourceHash: "1c40f02e6b3c"
 
 Comanda CONE desenează un con solid 3D: dați centrul bazei, apoi raza, apoi înălțimea, iar conul se îngustează până la un punct. Întreabă ce întreabă <Command id="CYLINDER" />, cu <Keyword id="Top" /> la înălțime pentru un con retezat. Baza stă în planul XY al UCS-ului, la Z-ul centrului, iar înălțimea crește de-a lungul axei lui Z; una negativă îl îndreaptă în jos, iar un punct o dă prin distanța lui față de bază. Raza și înălțimea sunt oferite ca valori implicite pe care Enter le ia, comune cu celelalte primitive. Conul se află pe stratul curent, iar anularea îl elimină dintr-un singur pas.
 
-<Command id="LIST" /> îi arată poziția, normala, raza bazei, raza vârfului și înălțimea, iar paleta „Proprietăți” vă lasă să le tastați. Manipulatoarele lui îl mută, îi stabilesc înălțimea, raza bazei la fiecare sfert al bazei și raza vârfului. Vârful se fixează ca un capăt. Este un solid 3D pentru <Command id="UNION" />, <Command id="SUBTRACT" /> și restul părții 3D a MellowCAD, care înseamnă doar solide 3D, încă parțial.
+<Command id="LIST" /> îi arată poziția, normala, raza bazei, raza vârfului și înălțimea, iar paleta „Proprietăți” vă lasă să le tastați. Manipulatoarele lui îl mută, îi stabilesc înălțimea, raza bazei la fiecare sfert al bazei și raza vârfului. Vârful se fixează ca un capăt. Este un solid 3D pentru <Command id="UNION" />, <Command id="SUBTRACT" /> și restul părții 3D a MellowCAD, care înseamnă doar solide 3D, încă parțiale.
 
 ## Options
 

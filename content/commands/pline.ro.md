@@ -74,7 +74,7 @@ Alegeți <Keyword id="Arc" />: fiecare punct încheie apoi un arc tangent la seg
 
 ### De ce se desenează polilinia mea groasă?
 
-O lățime dată într-o comandă PLINE anterioară se păstrează, iar următoarea polilinie pornește cu ea, cum spune rândul de după punctul ei de start. Alegeți <Keyword id="Width" /> și dați 0 de două ori pentru a desena din nou subțire. Cu <Command id="FILL" /> dezactivată, poliliniile late apar doar cu contur.
+O lățime dată într-o comandă PLINE anterioară se păstrează, iar următoarea polilinie pornește cu ea, cum spune rândul de după punctul ei de start. Alegeți <Keyword id="Width" /> și dați 0 de două ori pentru a desena din nou subțire. Cu modul <Command id="FILL" /> dezactivat, poliliniile late apar doar cu contur.
 
 ### Cum unesc liniile într-o polilinie?
 

@@ -8,7 +8,7 @@ sourceHash: "e0fc9a2fa81f"
 
 Comanda HATCH (hașurare) umple o zonă închisă cu un model de linii sau plin. Indicați un punct în interiorul zonei, iar ea găsește conturul în obiectele din jur, lăsând liber ce se află înăuntru ca insulă — un cerc într-un dreptunghi, un text; sau selectați obiectele care o mărginesc. Indicați câte zone doriți: Enter, sau Esc, face din toate o singură hașură, pe stratul curent, în spatele conturului ei. Toată comanda este un singur pas pe care Anulare îl retrage.
 
-Cât timp rulează, panglica afișează fila „Creare hașură”, ca în AutoCAD: „Alegere puncte” și „Selectare”, galeria de modele, „Tip de hașură” („Plin” sau „Model”), „Unghi”, „Scară model hașură” și „Închidere creare hașură”. Cu panglica închisă, AutoCAD deschide caseta de dialog Hatch and Gradient, pe care MellowCAD nu îl are: aici HATCH întreabă la linia de comandă ce întreabă <Command id="-HATCH" />, cu modelul la <Keyword id="Properties" />. Esc păstrează hașura, unde la <Command id="-HATCH" /> renunță la zone. Fiecare hașură pornește cu modelul, scara și unghiul date celei dinainte: ANGLE, la scara 1 și unghiul 0, într-un desen nou.
+Cât timp rulează, panglica afișează fila „Creare hașură”, ca în AutoCAD: „Alegere puncte” și „Selectare”, galeria de modele, „Tip de hașură” („Plin” sau „Model”), „Unghi”, „Scară model hașură” și „Închidere creare hașură”. Cu panglica închisă, AutoCAD deschide caseta de dialog Hatch and Gradient, pe care MellowCAD nu o are: aici HATCH întreabă la linia de comandă ce întreabă <Command id="-HATCH" />, cu modelul la <Keyword id="Properties" />. Esc păstrează hașura, pe când la <Command id="-HATCH" /> renunță la zone. Fiecare hașură pornește cu modelul, scara și unghiul date celei dinainte: ANGLE, la scara 1 și unghiul 0, într-un desen nou.
 
 Selectați hașuri, iar panglica afișează fila „Editor de hașuri”, ca în AutoCAD: un model, „Tip de hașură”, „Unghi” sau „Scară model hașură” ales acolo le schimbă prin -HATCHEDIT, care poate fi și tastată, iar hașurile rămân selectate; „Închidere editor de hașuri” le deselectează.
 
@@ -18,7 +18,7 @@ Selectați hașuri, iar panglica afișează fila „Editor de hașuri”, ca în
 
 Cerută la linia de comandă cu panglica închisă sau la <Command id="-HATCH" />; cu panglica deschisă, fila stabilește aceleași trei valori. Cere numele modelului, cu majuscule sau minuscule, propunându-l pe cel curent: <Keyword id="Solid" /> umple zona, iar <Keyword id="?" /> listează modelele cu descrierile lor, apoi revine la punct. Pentru un model de linii cere apoi scara — un număr mai mare decât 0 sau două puncte măsurate — și unghiul, tastat sau prin două puncte. Hașura următoare le păstrează pe toate trei.
 
-<Session name="hatchPatterns" caption="SOLID și unsprezece modele din acadiso.pat, fiecare hașurat într-un pătrat cu latura de 30 la scara 1, AR-CONC și AR-SAND la 0.08 și 0.1." />
+<Session name="hatchPatterns" caption="SOLID și unsprezece modele din acadiso.pat, fiecare hașurat într-un pătrat cu latura de 30 la scara 1, AR-CONC și AR-SAND la 0,08 și 0,1." />
 
 ### Select objects
 
@@ -48,8 +48,8 @@ O selecție din acadiso.pat, fișierul de modele metric al AutoCAD-ului: SOLID, 
 
 ### Cum schimb scara unei hașuri?
 
-În timp ce indicați, în „Scară model hașură” din fila „Creare hașură”, sau la <Keyword id="Properties" /> cu <Command id="-HATCH" />, după numele modelului. După creare, selectați hașura și tastați din nou „Scară” în paleta „Proprietăți”, sau dați-i modelul, scara și unghiul altei hașuri cu <Command id="MATCHPROP" />. O scară atât de mică încât modelul ar avea nevoie de prea multe linii spune <Message id="hatchTooDense" /> și nu creează nicio hașură.
+În timp ce indicați, în „Scară model hașură” din fila „Creare hașură”, sau la <Keyword id="Properties" /> cu <Command id="-HATCH" />, după numele modelului. După creare, selectați hașura și tastați din nou valoarea „Scară” în paleta „Proprietăți”, sau dați-i modelul, scara și unghiul altei hașuri cu <Command id="MATCHPROP" />. O scară atât de mică încât modelul ar avea nevoie de prea multe linii spune <Message id="hatchTooDense" /> și nu creează nicio hașură.
 
 ### Cum aflu aria unei hașuri?
 
-Selectați-o și citiți „Arie” la „Geometrie” în paleta „Proprietăți”, fără insulele ei; cu mai multe selectate, „Arie cumulată” le adună. Sau rulați <Command id="AREA" />, alegeți <Keyword command="AREA" id="Object" /> și alegeți hașura.
+Selectați-o și citiți „Arie” la „Geometrie” în paleta „Proprietăți”, fără insulele ei; cu mai multe selectate, „Arie cumulată” le adună. Sau rulați <Command id="AREA" />, alegeți <Keyword command="AREA" id="Object" /> și selectați hașura.

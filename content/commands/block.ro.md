@@ -6,9 +6,9 @@ figure: "Un scaun, un dreptunghi și o linie, transformate în blocul B1: numele
 sourceHash: "ca24f209008c"
 ---
 
-Comanda BLOCK păstrează un set de obiecte în desen sub un nume, astfel încât <Command id="INSERT" /> să-l poată plasa din nou de câte ori doriți, fiecare copie fiind o referință la acea unică definiție. Cere un nume, apoi punctul de bază de inserare — punctul după care se plasează fiecare referință —, apoi obiectele. Enter încheie selecția și definește blocul, iar obiectele selectate devin o referință la el, acolo unde erau. Întreaga comandă este un singur pas de anulare.
+Comanda BLOCK (bloc) păstrează un set de obiecte în desen sub un nume, astfel încât <Command id="INSERT" /> să-l poată plasa din nou de câte ori doriți, fiecare copie fiind o referință la acea unică definiție. Cere un nume, apoi punctul de bază de inserare — punctul după care se plasează fiecare referință —, apoi obiectele. Enter încheie selecția și definește blocul, iar obiectele selectate devin o referință la el, acolo unde erau. Întreaga comandă este un singur pas de anulare.
 
-BLOCK din AutoCAD deschide caseta de dialog Block Definition, pe care MellowCAD nu o are: aici BLOCK întreabă în linia de comandă ce întreabă <Command id="-BLOCK" />, așa cum face consola AutoCAD-ului. Un nume poate conține spații și până la 255 de caractere, dar niciunul dintre `< > / \ " : ; ? * | , =` și nici un apostrof invers: doar Enter sau un astfel de nume afișează <Message id="invalidNewBlockName" /> și întreabă din nou. Un nume pe care desenul îl are deja, cu orice fel de litere, întreabă dacă blocul să fie redefinit, <Keyword id="Yes" /> sau <Keyword id="No" /> (valoarea implicită, care încheie comanda).
+BLOCK din AutoCAD deschide caseta de dialog Block Definition, pe care MellowCAD nu o are: aici BLOCK întreabă în linia de comandă ce întreabă <Command id="-BLOCK" />, așa cum face consola AutoCAD-ului. Un nume poate conține spații și până la 255 de caractere, dar niciunul dintre `< > / \ " : ; ? * | , =` și nici un apostrof invers: doar Enter sau un astfel de nume afișează <Message id="invalidNewBlockName" /> și întreabă din nou. Un nume pe care desenul îl are deja, scris cu majuscule sau minuscule, întreabă dacă blocul să fie redefinit, <Keyword id="Yes" /> sau <Keyword id="No" /> (valoarea implicită, care încheie comanda).
 
 ## Options
 
@@ -24,7 +24,7 @@ Caseta de dialog Block Definition a AutoCAD-ului: BLOCK întreabă în linia de 
 
 ### Care este aliasul comenzii BLOCK în AutoCAD?
 
-`B`, apoi Enter sau Spațiu. În AutoCAD deschide caseta de dialog Block Definition; aici întreabă în linia de comandă, ca `-B` (<Command id="-BLOCK" />). `_BLOCK` funcționează în orice limbă a AutoCAD-ului.
+`B`, apoi Enter sau tasta Spațiu. În AutoCAD deschide caseta de dialog Block Definition; aici întreabă în linia de comandă, ca `-B` (<Command id="-BLOCK" />). `_BLOCK` funcționează în orice limbă a AutoCAD-ului.
 
 ### Cum creez un bloc în AutoCAD?
 

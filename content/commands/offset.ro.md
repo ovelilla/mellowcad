@@ -16,7 +16,7 @@ Comanda OFFSET (decalare) desenează o copie a unui obiect paralelă cu el, la o
 
 ### Erase
 
-Întreabă dacă să fie șters fiecare obiect sursă după ce a fost decalat, <Keyword id="Yes" /> sau <Keyword id="No" /> (valoarea implicită). Cu <Keyword id="Yes" />, copia înlocuiește obiectul. Alegerea se păstrează tot restul sesiunii, iar următoarea OFFSET o spune în primul ei rând.
+Întreabă dacă să fie șters fiecare obiect sursă după ce a fost decalat, <Keyword id="Yes" /> sau <Keyword id="No" /> (valoarea implicită). Cu <Keyword id="Yes" />, copia înlocuiește obiectul. Alegerea se păstrează tot restul sesiunii, iar următoarea comandă OFFSET o spune în primul ei rând.
 
 ### Layer
 

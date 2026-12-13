@@ -6,7 +6,7 @@ figure: "Un pătrat și cercul său multiplicate în matrice cu valorile implici
 sourceHash: "5e0a412c9f13"
 ---
 
-Comanda ARRAY copiază o selecție după un model: pe coloane și rânduri, în jurul unui centru sau de-a lungul unui traseu. Cere obiectele, apoi tipul de matrice, Enter alegând una rectangulară, și predă selecția comenzii <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> sau <Command id="ARRAYPATH" />, care continuă fără să mai ceară obiectele. Fiecare arată matricea imediat și o editează live, prin opțiunile și manipulatoarele ei, până când Enter o creează: un singur obiect matrice, sau copii separate dacă ați spus că nu trebuie să fie asociativă. Întreaga rulare este un singur pas de anulare, iar Enter în linia de comandă repetă ARRAY.
+Comanda ARRAY (matrice) copiază o selecție după un model: pe coloane și rânduri, în jurul unui centru sau de-a lungul unui traseu. Cere obiectele, apoi tipul de matrice, Enter alegând una rectangulară, și predă selecția comenzii <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> sau <Command id="ARRAYPATH" />, care continuă fără să mai ceară obiectele. Fiecare arată matricea imediat și o editează live, prin opțiunile și manipulatoarele ei, până când Enter o creează: un singur obiect matrice, sau copii separate dacă ați spus că nu trebuie să fie asociativă. Întreaga rulare este un singur pas de anulare, iar Enter în linia de comandă repetă ARRAY.
 
 ## Options
 
@@ -16,7 +16,7 @@ Coloane și rânduri, și niveluri suprapuse pe Z dacă le doriți: <Command id=
 
 ### PAth
 
-De-a lungul unei linii, al unui arc, al unui cerc sau al unei polilinii: <Command id="ARRAYPATH" />. Cere curba traseului, apoi așază elementele de-a lungul ei, fiecare rotit pe măsură ce se rotește traseul.
+De-a lungul unei linii, al unui arc, al unui cerc sau al unei polilinii: <Command id="ARRAYPATH" />. Cere curba traseului, apoi așază elementele de-a lungul ei, fiecare rotit pe măsură ce traseul își schimbă direcția.
 
 ### POlar
 
@@ -30,7 +30,7 @@ Tipul propus este întotdeauna Rectangular: ARRAYTYPE, variabila care stabileșt
 
 ### Care este aliasul comenzii ARRAY în AutoCAD?
 
-`AR`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_ARRAY` în orice limbă a AutoCAD-ului. <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> și <Command id="ARRAYPATH" /> nu au alias, iar tastate în întregime sar peste întrebarea despre tip.
+`AR`, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și `_ARRAY` în orice limbă a AutoCAD-ului. <Command id="ARRAYRECT" />, <Command id="ARRAYPOLAR" /> și <Command id="ARRAYPATH" /> nu au alias, iar tastate în întregime sar peste întrebarea despre tip.
 
 ### Cum fac o matrice circulară?
 

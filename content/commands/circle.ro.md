@@ -6,7 +6,7 @@ figure: "Trei cercuri: centru și rază, cele două capete ale unui diametru (2P
 sourceHash: "ba17b79c10cc"
 ---
 
-Comanda CIRCLE desenează un cerc din centrul și raza lui, tastată sau dată printr-un punct de pe cerc, ori într-unul dintre celelalte moduri pe care le oferă prima ei solicitare. Enter la rază repetă mărimea ultimului cerc, păstrată pentru desen. Cât timp dați raza, o linie întreruptă portocalie merge de la centru la cursor, dincolo de circumferință când dați diametrul, cum o desenează AutoCAD. Cercul stă în planul primului său punct, la elevația curentă dacă punctul nu are un Z propriu.
+Comanda CIRCLE (cerc) desenează un cerc din centrul și raza lui, tastată sau dată printr-un punct de pe cerc, ori într-unul dintre celelalte moduri pe care le oferă prima ei solicitare. Enter la rază repetă mărimea ultimului cerc, păstrată pentru desen. Cât timp dați raza, o linie întreruptă portocalie merge de la centru la cursor, dincolo de circumferință când dați diametrul, cum o desenează AutoCAD. Cercul stă în planul primului său punct, la elevația curentă dacă punctul nu are un Z propriu.
 
 ## Options
 
@@ -34,7 +34,7 @@ Ttr pe un segment de polilinie, pe care AutoCAD îl acceptă, iar MellowCAD îl 
 
 ### Care este aliasul comenzii CIRCLE în AutoCAD?
 
-`C`, apoi Enter sau Spațiu. Funcționează și numele complet, și `_CIRCLE` în orice limbă a AutoCAD-ului.
+`C`, apoi Enter sau tasta Spațiu. Funcționează și numele complet, și `_CIRCLE` în orice limbă a AutoCAD-ului.
 
 ### Cum desenez un cerc tangent la două linii?
 
