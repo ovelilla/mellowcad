@@ -556,6 +556,10 @@ el dueño dio a las sesiones el 6/11).
    RECTANG en portugués, LEADER en español) hasta la cuota, en la undécima
    (`/ru/docs/commands/pline`): 2.137 en la cola, rehecha del sitemap, que con el turco y el
    tailandés tiene ya 2.466 URL.
+   **13/12, 09:41 UTC (sesión del rumano):** la tanda del día, 11 pedidas (PLINE en ruso, alemán y
+   japonés, LAYER en polaco y chino simplificado, EXPLODE y JOIN en español, ARRAY en portugués,
+   CIRCLE en árabe, ROTATE en francés, LINE en ruso) hasta la cuota, en la duodécima
+   (`/cs/docs/commands/block`): 2.126 en la cola, del mismo sitemap de 2.466 URL.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la
@@ -1364,4 +1368,22 @@ Una línea por sesión, que cada una actualiza al cerrar su parte.
   después: `/el` 249.353, 32.247 bajo sus 275 KiB; `/fr` 235.717, 20.283 bajo sus 250 KiB; ninguna
   otra portada baja la cara griega. Sus URL entran al final de la cola de §7 cuando el dueño
   publique; sin revisión nativa todavía (`docs/i18n/el.md`).
+- L8, rumano: el dueño pidió el 13/12/2026 el siguiente idioma por demanda, el sueco o el rumano,
+  terceros tras el hebreo y el griego en la medida del 12/12 (no se miden otra vez los doce), el que
+  más buscase órdenes, DXF y tutoriales en su idioma con las semillas de sus títulos completas, como
+  las del griego: 73 más para el sueco (Suecia y Finlandia) y 68 para el rumano (Rumanía y Moldavia)
+  (`seeds-sv-2.json`, `seeds-ro-2.json`, `autocomplete-sv-2.jsonl`, `autocomplete-ro-2.jsonl` en
+  `~/seo-data/raw-2026-12-12/lang-demand/`), leídas con las del 12/12 por `sv-ro-strict.py`, más
+  estricto que `classify.py` («comanda» es también un pedido de mensajería; «rita online», el
+  registro de Tanzania). En Rumanía, 225 sugerencias en rumano, 36 de órdenes («comanda offset
+  autocad», «comenzi de baza autocad», «comenzi autocad explicate»), 35 de DXF («ce este un fisier
+  dxf», «deschide dxf online») y 32 de tutoriales («curs autocad incepatori», «invata autocad pas cu
+  pas»): 103; en Suecia, 220, 11 de órdenes (solo la lista, «autocad kommandon»; ninguna por
+  nombre), 23 de DXF y otros 32 de tutoriales: 66. Gana el rumano; Rumanía 30 en el índice de la
+  auditoría, Suecia 8; ninguna consulta en rumano ni en sueco en Search Console (Rumanía 318
+  impresiones y 14 clics, Suecia 510 y 7). `global`, como el griego: ni `ro-RO` entre las 14
+  culturas de AutoCAD 2027 ni carpeta `ROM`, `ROU` o `RUM` en su ayuda (404 en 2025, 2026 y 2027,
+  como `SVE` y `SWE`). Ă ă Ș ș Ț ț (la coma debajo, nunca la cedilla) faltan en las caras latinas
+  recortadas y en la de letras: entran en la de letras, como las del turco; `/ro` quedaría hacia
+  253 KB, dentro de sus 275 KiB (`docs/plans/ro-language.md`).
 - 10 Medición: la primera, un mes después del push de 01–02.
