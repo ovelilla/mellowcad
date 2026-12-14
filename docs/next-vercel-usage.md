@@ -206,6 +206,7 @@ Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
 | `fbaa6199` | iad1, **ninguna** |       18 |      115 |         49 | 502 (5.245; 96 ms/página)    |   717 |
 | `1b0463cf` | las1, restaurada  |       49 |      200 |         88 | 647 (5.245; 123 ms/página)   | 1.020 |
 | `7bf5fc3c` | iad1, restaurada  |        4 |      138 |         58 | 694 (5.793; 120 ms/página)   |   934 |
+| `597d7605` | iad1, restaurada  |        3 |      107 |         43 | 528 (6.067; 87 ms/página)    |   709 |
 
 De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
 («Previous build caches not available»: instalar, compilar y TypeScript en frío).
@@ -301,6 +302,20 @@ guardó la suya (524 MB). La caché vive en la región que la guardó y se busca
 en esa región. Lo que dejó sin caché a `fbaa6199` en iad1, que debió encontrar la de `03d20955`,
 sigue sin saberse: no se ha repetido. El build, 15 min 34 s: 5.793 páginas en 11,6 min con 2
 workers, 120 ms por página, el ritmo de iad1 con la caché; compilar, 138 s.
+
+**El push del 14/12** a las 00:47, de `7bf5fc3c` a `597d7605`, con la palabra del dueño y tras la
+lectura del 14/12 (§3), llevó el rumano, `live` en `/ro`, la nota del build del 13/12, las entregas
+de LOFT por un recorrido, con una guía y el cuadro Loft Settings (`c9587e8e`, `6591f779`,
+`9725df86`) y esa lectura; antes, el tiempo del último build (`7bf5fc3c`, 15 min 34 s en iad1)
+contra el presupuesto de `.claude/rules/i18n.md`: las ~276 páginas de un idioma, de medio minuto a
+poco más de uno. El despliegue, a las 00:59, y la purga de Cloudflare, a las 00:59, en verde; el
+CI, a las 01:06 (19 min 4 s de sus 25). En producción `/`, `/ro`, `/ro/draw`, `/es/draw` y `/el`
+responden 200 y el sitemap pasa de 2.724 a 2.853 URL. **Su build, otra vez en iad1, confirma la
+región** (la fila `597d7605` de la tabla): su log dice «Restored build cache from previous
+deployment (CLMsjtfPEMeasGL9k9tWEAmmgwbQ)», el de `7bf5fc3c`, el último construido en iad1 y esta
+vez también el último de la rama; su `buildCacheSummary`, `hit` con `source: branch`, y guardó la
+suya (602 MB). El build, 11 min 49 s: 6.067 páginas en 8,7 min con 2 workers, 87 ms por página, el
+ritmo más rápido de la tabla; compilar, 107 s.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
