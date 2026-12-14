@@ -462,6 +462,14 @@ un ajuste Hermite bicúbico exacto en sus nudos, y allí, con círculos o elipse
 lo largo de su tangente, m una función universal del parámetro de la sección sin forma cerrada
 encontrada; una guía recta es la reglada; varias guías, pesos que pasan de sus vecinas (l140). Lo
 siguiente de la 7c-2: m(u), o el emparejamiento.
+**El emparejamiento, medido otra vez y no fijado** (14/12/2026, l163–l171, unas 360 sondas): dónde
+parte ACIS el círculo se lee exacto en los vértices del B-rep; el ángulo «visto» es desde el
+centroide de los lados del polígono, ponderados por su longitud; la familia espaciada ancla la
+esquina vista más cerca del principio del círculo en el paso de 3,6° más cercano a su ángulo. Lo que
+elige entre las dos familias sigue sin regla: solo cerca de la bisectriz de dos esquinas, y allí
+salta cada 0,25–1° del principio del círculo y con su radio, no con la altura, el orden ni el
+sentido; ninguna medida de torsión de las dos lo reproduce. Como el caso corriente (RECTANG y
+CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 7c-2 es m(u).
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los

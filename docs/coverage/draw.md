@@ -2390,17 +2390,29 @@ a square and a pentagon (l10). Measured on 2027 (12/12/2026, l51–l58 and ~100 
 them, MPDUMP to a file): between a straight side and an arc each point is at the same fraction of
 the side's length and the arc's angle, joined straight with two sections (l03's volume, 1481.9385850,
 to 1e-9) — a surface no NURBS holds exactly, so it needs one of its own in the kernel; each section is
-read in its own frame (a corner's angle about the polygon's centroid, an angle about the circle's
-centre: a circle off the rectangle's centre matches the same, l58), whatever its radius, the height
-or the polygon's start; the circle's start (its OCS X; an ellipse's major axis) decides between two
-matchings. Either every corner at its own angle (the "seen" one), but a corner within 36° of the
+read in its own frame (a corner's angle about the centroid of the polygon's sides, weighted by
+length, not of its area nor of its corners: an irregular quadrilateral matches it to 0.001°, l163;
+an angle about the circle's centre: a circle off the rectangle's centre matches the same, l58),
+whatever the height, the order of the two sections or the way either runs (l169); the circle's start
+(its OCS X; an ellipse's major axis) and its radius decide between two matchings. Where ACIS splits the
+circle is read exactly off the B-rep's vertices, one on the circle per corner (MPDUMP). Either every
+corner at its own angle (the "seen" one), but a corner within 36° of the
 start corner's (a tenth of a turn: 20 × 6.49 matches it so, 20 × 6.5 not, l52, l53), placed between
-its neighbours by length (l09's 7.92°); or every corner spaced by the sides' lengths, the corner
-nearest the circle's start on the nearest of 100 steps of 3.6° from it (l51: 230.4°, 302.4°…). Which
-one is not pinned: with a 20 × 30 rectangle it alternates every 1–2° of the circle's start (l56: 2°
-spaced, l57: 3° seen), and with the start along X it changes between 20 × 22.5 and 20 × 22.8 (l54,
-l55); no measure tried (angular, positional, normalised, ruled area, on 100 samples) chooses as ACIS
-does, nor breaks its ties between the two nearest corners. Three or more sections smooth whose
+its neighbours by length (l09's 7.92°); or every corner spaced by the sides' lengths from an anchor,
+the corner seen nearest the circle's start, put on the step of 3.6° from the start (a hundredth of a
+turn) nearest its own angle (l51: 230.4°, 302.4°…; ~360 probes of a 20 × 30 rectangle, 14/12/2026,
+each anchor so, but one where the start lies 0.25° nearer the other corner, l165). Which one is not
+pinned: the spaced one only near the bisector of two corners' angles (a 20 × 30 rectangle, within
+7.5° of its long side's middle and 3° of its short side's; an irregular quadrilateral one start in
+180, l164), and there it alternates with the seen one every 0.25–1° of the circle's start (l56: 2°
+spaced, l57: 3° seen), with the radius (2° spaced at radius 2 to 8, seen at 1 and 15, l166–l168)
+and between 20 × 22.5 and 20 × 22.8 (l54, l55); regular triangles, pentagons and hexagons round a
+circle are seen at every start tried (l170). No measure tried (angular, positional, normalised,
+ruled area, on 100 samples; the sum, square or maximum of the distances of each matching, l163–l170)
+chooses as ACIS does, nor picks its anchor. A square and a pentagon (l10, l171: 1837.7740284737683):
+each of the square's corners to the pentagon's nearest in angle (45° to 18°, 135° to 162°), the fifth
+corner (90°) to a vertex ACIS adds on the square's side where it is seen at the same angle; one
+probe, no rule. Three or more sections smooth whose
 corresponding points lie unequally far apart (l14: 0.63747; the centres' distance gives 0.6484, the
 mean 0.63546, the mean of each column's chord parameter 0.6368, Piegl and Tiller's average over
 ACIS's own control net 0.6365, arc length 0.6433; three copies turned about an axis, l59, agree with
