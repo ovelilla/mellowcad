@@ -263,10 +263,13 @@ function LoftSettingsForm({
           }
           read[field] = ANGLES.has(field) ? value % 360 : value
         }
-        // Periodic as shown: unchecked wherever it cannot be chosen.
+        // Close and Periodic as shown: unchecked wherever they cannot be
+        // chosen. LOFTPARAM's Close under Normal to or with two sections
+        // opens unticked and greyed, and OK lofts it open (desktop loft/d03).
         onOk({
           ...settings,
           ...read,
+          close: enabled.close && settings.close,
           periodic: enabled.periodic && settings.periodic,
         })
       }}
@@ -333,7 +336,7 @@ function LoftSettingsForm({
         <input
           type="checkbox"
           disabled={!enabled.close}
-          checked={settings.close}
+          checked={enabled.close && settings.close}
           // WHY Periodic checked with it: the desktop's dialog ticks it as
           // Close is checked (d01).
           onChange={(event) =>

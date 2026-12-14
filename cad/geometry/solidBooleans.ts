@@ -2679,16 +2679,13 @@ function assembled(
   tolerance: number
 ): Brep {
   let work = base
-  let faces: {
-    surface: BrepSurface
-    domain: FaceDomain | undefined
-    loops: Use[][]
-  }[] = kept.map(({ patch, flip }) => {
+  let faces: Built[] = kept.map(({ patch, flip }) => {
     if (!flip)
       return {
         surface: patch.surface,
         domain: patch.domain,
         loops: patch.loops,
+        solid: patch.solid,
       }
     const surface: BrepSurface =
       patch.surface.kind === "plane"
@@ -2711,6 +2708,7 @@ function assembled(
           .reverse()
           .map((u) => ({ piece: u.piece, reversed: !u.reversed }))
       ),
+      solid: patch.solid,
     }
   })
   faces = faces.map((face) => seamless(work, face))
@@ -2745,13 +2743,25 @@ function assembled(
       throw new SolidBooleanError("failed")
     }
   }
-  return compacted(work, faces)
+  const made = compacted(work, faces)
+  // The second solid's faces first, its edges and vertices left as they
+  // were: CHAMFEREDGE's first distance runs along the later of an edge's
+  // faces (`chamferBase`), which across an edge the boolean made is then the
+  // first solid's, the blank's or the one cut, as ACIS's base face is
+  // (chamferedge/c26, c27). Only the list is reordered: renumbering the
+  // edges moved fitted blends on the result by up to 6e-7 (f16, c13).
+  const order = faces
+    .map((f, i) => ({ i, first: f.solid === 1 }))
+    .sort((x, y) => Number(y.first) - Number(x.first) || x.i - y.i)
+  return { ...made, faces: order.map(({ i }) => made.faces[i]) }
 }
 
 type Built = {
   surface: BrepSurface
   domain: FaceDomain | undefined
   loops: Use[][]
+  /** The solid its patch came from, 0 or 1: a merged face keeps the first's. */
+  solid?: number
 }
 
 /**
@@ -2828,7 +2838,12 @@ function merged(work: Brep, faces: Built[], tolerance: number): Built[] {
         f.domain,
         rest
       )
-      const together: Built = { surface: f.surface, domain: f.domain, loops }
+      const together: Built = {
+        surface: f.surface,
+        domain: f.domain,
+        loops,
+        solid: f.solid,
+      }
       list.splice(j, 1)
       list.splice(i, 1, together)
       changed = true

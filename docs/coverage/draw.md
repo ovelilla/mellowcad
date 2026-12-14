@@ -2368,7 +2368,9 @@ list (Start cross section, End cross section, Start and End cross sections, All 
 Draft angles with each end's angle and magnitude — and Close surface or solid with Periodic
 (smooth ends) under it (acadres 33662, 33771–33774). It opens on LOFTNORMALS (3: Normal to, End
 cross section; off Normal to the list shows All cross sections), LOFTANG1 and LOFTANG2, LOFTMAG1
-and LOFTMAG2, LOFTPARAM's Close and Periodic; each choice's fields take input only while it is
+and LOFTMAG2, LOFTPARAM's Close and Periodic, Close unticked and greyed where it cannot be chosen
+and lofting open there (desktop d03: LOFTPARAM 15 with two circles 3665.19, under Normal to 3354.5,
+LOFTPARAM 7's; with three under Smooth Fit ticked, 4544.52 closed); each choice's fields take input only while it is
 chosen; Smooth Fit's lists and bulges are greyed at G0 and 0 at an end with no point, and at a point
 open on the run's COntinuity and Bulge magnitude, its bulge greyed at G0 (desktop d02: an end point
 answered G0 and 0.7 opens on G0 and a greyed 0.7, a start point on G1 and 0.5); Close only with
@@ -2382,7 +2384,9 @@ LOFTNORMALS 2's 5069.8203 with LOFTNORMALS still 1, draft angles 30 and 60 with 
 the console's 3813.5219 with LOFTANG1 and LOFTMAG1 untouched, and the next dialog opens on the
 variables again. Cancel and Escape ask the options again. G2 at a point lofts as G1 (d02:
 2565.762225594191 and the same area either way); Close with a point says `Point may not be used as
-cross section when closed option is set.` (acdb26res 9380) twice, then the last line (d02). What the
+cross section when closed option is set.` (acdb26res 9380) twice, then the last line (d02), and so
+with a point at each end, which LOFT counts as four sections, its preview failing first with
+`Modeling Operation Error:` and `Error Code Number is 114066` (d03). What the
 kernel does not build — Normal to, Draft angles, Close — says the last line, as the variables do.
 
 **Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),

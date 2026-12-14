@@ -48,7 +48,9 @@ en gran parte (12/12/2026): FILLETEDGE y CHAMFEREDGE junto a caras curvas (la bo
 NurbSurface, y los casos de forma cerrada), los dos radios que se encuentran (f01) y la cara
 estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, la bola sobre una
 cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
-c12–c14); lo siguiente es lo que queda de la 7d-13, la 7c-2 o la 7e (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+c12–c14), y el 15/12/2026 lo que quedaba (la bola junto a un arco o cortada por las caras de más
+allá, f17–f20; la cara base de una arista suelta, c25–c29), salvo el canto lejano oblicuo; lo
+siguiente es lo que queda de la 7d-13 o de la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -456,12 +458,20 @@ dos), ya construido; Close cuenta el punto para sus tres secciones, y su OK dice
 `Point may not be used as cross section when closed option is set.` (acdb26res 9380) y la última
 línea, como el Close de LOFTPARAM al elegir el punto (l154, l155); la vista previa del sólido sigue
 detrás del cuadro y cambia con cada elección (no construida, como toda la vista previa de LOFT).
+**Los dos cabos del cuadro, cerrados** (15/12/2026, escritorio d03; MellowProbe no cargó, leído
+por COM y por UIA en el historial de la línea de comandos): el Close de LOFTPARAM donde no se puede
+elegir (dos secciones, o Normal to) abre sin marcar y en gris, y OK hace el loft abierto (3665.19 y
+3354.5, los de LOFTPARAM 7); nuestro cuadro lo enseñaba marcado y lo aplicaba, ya corregido. Un
+punto en cada extremo cuenta cuatro secciones, la vista previa falla (`Error Code Number is
+114066`) y con Close su OK dice lo mismo que con uno.
 **Las leyes de Guides, medidas y no fijadas** (14/12/2026, l156–l162): la NurbSurface de ACIS es
 un ajuste Hermite bicúbico exacto en sus nudos, y allí, con círculos o elipses semejantes, R va por
 3v² − 2v³ a lo largo de la normal de la sección en la guía y por 3v² − 2v³ + m(u)(v − 3v² + 2v³) a
 lo largo de su tangente, m una función universal del parámetro de la sección sin forma cerrada
 encontrada; una guía recta es la reglada; varias guías, pesos que pasan de sus vecinas (l140). Lo
-siguiente de la 7c-2: m(u), o el emparejamiento.
+siguiente de la 7c-2: m(u), o el emparejamiento. (15/12/2026: tampoco leyendo u como el parámetro
+NURBS del círculo, de 2, 3, 4 u 8 arcos racionales, en vez de la fracción del ángulo: 1/(1 + sin θ/2)
+sigue a 2e-3 o 3e-3 de las cinco muestras, y las demás formas, peor.)
 **El emparejamiento, medido otra vez y no fijado** (14/12/2026, l163–l171, unas 360 sondas): dónde
 parte ACIS el círculo se lee exacto en los vértices del B-rep; el ángulo «visto» es desde el
 centroide de los lados del polígono, ponderados por su longitud; la familia espaciada ancla la
@@ -1875,6 +1885,27 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      un tercer chaflán tan ancho que los encuentra más allá (c24), que ACIS hace con otra
      topología, rehusado y anotado. Quedan de la 7e la bola sobre una cara estrecha junto a un arco o cuyo
      canto lejano no corre junto a la arista, y la cara base de una arista suelta junto a una curva.
+     **Lo que quedaba, hecho** (15/12/2026, filletedge/f17–f20, chamferedge/c25–c29, contra
+     Brep.GetVolume y el área de cada cara del MPDUMP): junto a un arco, la bola es el toro del
+     círculo entero (f13) cortado por las caras de los extremos del arco (el medio disco, la mitad
+     exacta del disco; un cuarto y tres cuartos en proporción; de 2,1 a 4 sobre 2; una cuerda fuera
+     del eje, sus extremos la NurbCurve3d de f12; el pie de un saliente, por fuera); el canto
+     lejano tiene que girar lo mismo que la arista. Donde el canto lejano no corre junto a la
+     arista (una placa de fondo inclinado o abovedado, f19, f20), ACIS deja el empalme normal si la
+     bola cabe en alguno de los extremos (en los dos sentidos, 168.0506610), y si no, el de f05 por
+     el canto lejano de los extremos (154.6258978), cortado por las caras de más allá donde se le
+     meten: aquí se resta al sólido la esquina que quita, entre los planos de los extremos. Queda
+     rehusado el canto lejano oblicuo en los dos extremos, por el que ACIS hace rodar la bola (una
+     NurbSurface tangente a la otra cara y que pasa por la recta), y el arco de f19 con 1,8, cuya
+     línea de tangencia sale de la cara al cilindro de debajo, que la booleana rehúsa. La cara base
+     de CHAMFEREDGE es historia, no geometría: ni la vista (c25, el mismo cuello visto del otro
+     lado), ni el sentido de la arista, ni la convexidad, ni el tipo de las caras; en una arista
+     hecha por una unión, una resta o un corte, la del primer sólido o la del cortado (c26–c28: el
+     cuello, el hombro, la T, la cresta y el escalón en los dos órdenes, el labio, el corte
+     oblicuo), y en la de una primitiva, la suya (c06, c29). `brepBoolean` pone ahora delante las
+     caras del segundo sólido, sin tocar aristas ni vértices (renumerarlos movía 6e-7 los empalmes
+     ajustados de f16 y c13), y la regla de siempre, la cara posterior, da la de ACIS. Lo que no
+     está medido: las aristas de una extrusión, una revolución o un empalme anterior.
 
 ## 5. Riesgos
 

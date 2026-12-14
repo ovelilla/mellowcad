@@ -1,0 +1,85 @@
+_QAFLAGS
+2
+_CYLINDER
+0,0,0
+2
+8
+(setq b (entlast))
+_SPHERE
+0,0,0
+5
+(setq a (entlast))
+_UNION
+!b
+!a
+
+_CYLINDER
+20,0,3
+2
+5
+(setq d (entlast))
+_CONE
+20,0,0
+4
+_T
+2
+3
+(setq c (entlast))
+_UNION
+!d
+!c
+
+_CYLINDER
+40,5,5
+2
+_A
+50,5,5
+(setq b (entlast))
+_BOX
+40,0,0
+50,10,5
+(setq a (entlast))
+_UNION
+!b
+!a
+
+_CYLINDER
+70,0,0
+2
+8
+(setq b (entlast))
+_CYLINDER
+60,0,0
+5
+_A
+80,0,0
+(setq a (entlast))
+_UNION
+!b
+!a
+
+_-VPOINT
+-1.3,-2.2,1.6
+_ZOOM
+_E
+_CHAMFEREDGE
+_D
+1
+0.25
+2,0,4.58257569495584
+
+
+_CHAMFEREDGE
+22,0,3
+
+
+_CHAMFEREDGE
+45,3,5
+
+
+_CHAMFEREDGE
+72,0,5
+
+
+MPDUMP
+-

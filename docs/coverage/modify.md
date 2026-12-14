@@ -1691,7 +1691,7 @@ pick (**unverified**).
 
 ### `CHAMFEREDGE` · es `ACHAFLANAARISTA` · pt-BR `CHANFRARARESTA` · fr `ARETECHANFREIN` · it `CIMASPIGOLO` · de `GEFASTEKANTE` · ru `ФАСКАКРОМКИ` · pl `FAZOWKRAW` · cs `ZKOSHRANU` · hu `ÉLLETÖR`
 
-**Implemented** (filletedge/f01–f16, chamferedge/c01–c24, solid-edits/p200–p239, p265, p266, en, es
+**Implemented** (filletedge/f01–f20, chamferedge/c01–c29, solid-edits/p200–p239, p265, p266, en, es
 and pt-BR; desktop solid-edits/d04, d06): FILLETEDGE says `Radius = 1.0000` (es `Radio =`, pt-BR
 `Raio =`), FILLETRAD3D, saved in the drawing (an OPEN keeps it, p225; file version 49), and asks
 `Select an edge or [Chain/Loop/Radius]:` until Enter (es `Designe una arista o
@@ -1766,7 +1766,14 @@ rolls the ball over that face's far edge where it runs beside the edge, parallel
 axis, a cylinder or a torus tangent to the other face through it, outside the solid in a corner
 (f05: 2.5 on a 2 thick plate, its origin 2.4495 in and 0.5 under, as MPDUMP's; f13: 2.5 on a disk 2
 thick a torus of 2.5505 through its bottom rim, 2 on a step's foot under a riser 1 high a cylinder
-through the riser's top edge 2 above the floor, the riser gone, a boss's foot the same, a torus); a
+through the riser's top edge 2 above the floor, the riser gone, a boss's foot the same, a torus),
+beside an arc the whole circle's torus cut by the faces at its ends (f17, f18: a half disk's
+61.3389777, f13's half, a quarter's and three quarters' in proportion, 2.1 to 4 wide on 2, a chord
+1 off the axis its ends ACIS's NurbCurve3d, a half boss's foot outside, each face's area as
+MPDUMP's), and where the far side does not run beside the edge (a plate whose underside slopes or
+arches, f19, f20) the fillet ACIS leaves where the ball fits at either end of the edge, else f05's
+through the far edge there, as far at both ends, cut by the faces beyond where they rise over it
+(168.0506610 either way along, 154.6258978, the corner it takes off subtracted); a
 straight blend ending on a curved face ends where it crosses it, a spline (f01's second fillet on
 the first's cylinder, ACIS's NurbCurve3d), and a circle's ending on a face off its axis where its
 torus or cone crosses it (f12, c12: a notch down a post, a groove over it, a cut 3 from its axis;
@@ -1782,7 +1789,13 @@ to 5e-8: 1611.5221 (f08), 1613.1670 (c10), 989.5234 (f01's second), 722.3163, 74
 face's area as MPDUMP's to the seventh digit. MASSPROP there says ACIS's own measure, which strays
 from the B-rep's: 1611.5223, 1613.1227, 989.5235, 722.3134, 749.3442, 668.9716, 715.1676,
 744.0162, the others the same to the fourth decimal (below). CHAMFEREDGE's first distance runs along the face the edges share, a lone edge's
-later face (c06: of a box's top front edge the front, of a cylinder's rim the top). The solid keeps
+later face, which is ACIS's base: a primitive's own (c06, c29: of a box's top front edge the front,
+its top right edge the right, of a cylinder's rims the caps; of a cone's foot the floor, c08), and
+where a union, a subtraction or a slice made the edge, the face of the solid first combined or of
+the one cut (c25–c28: a neck on a ball, a shaft's shoulder, a tee, a ridge and a step's foot either
+way round, a groove's lip, a slanted cut, each AcBr's volume), ACIS's history: neither the view
+(c25: the same neck from the other side), the edge's sense, convexity nor the faces' kinds decide
+it; the boolean lists the second solid's faces first, so the later is the first solid's. The solid keeps
 its object and loses what made it (`History = None`). One undo step, `FILLETEDGE` / `CHAMFEREDGE`
 (f07); Enter repeats it (p200); transparently refused (p201); `'ZOOM` at its prompts zooms and
 resumes (p226, p227), at `Enter expression:` it is an expression (p228). Their rail slot is the
@@ -1792,10 +1805,11 @@ Solid Editing panel's Fillet Edge split button, echoed as acad.cuix's macro, `_F
 **Deviations:** a blend the kernel cannot make says `Modeling Operation Error:`, `Failed to
 perform blend.` and `Failure while filleting.` (es `Error en operación de modelado:`, pt-BR `Erro
 de operação de modelagem:`), CHAMFEREDGE with ACIS's `Error Code Number is 12069` between (c04),
-and ends: a fillet wider than a face beside an arc short of a whole circle, or than one whose far
-edge does not run the edge's whole length beside it, which ACIS may roll over the next edge as it does f05's, f07's
-and f13's (**unverified** there), or than the face beyond the far edge leaves room for (a slot's
-floor under its ceiling), and a fillet whose contact on a flat face reaches another of its edges (a
+and ends: a fillet wider than a face whose far edge runs aslant of the edge at both ends, which
+ACIS rolls along it (a NurbSurface tangent to the other face, f19, f20), or whose tangent line on
+the narrow face runs off it onto a curved face beyond (f19's arch rounded 1.8, cut so by ACIS,
+159.8226201, which the boolean refuses here), or than the face beyond the far edge leaves room for
+(a slot's floor under its ceiling), and a fillet whose contact on a flat face reaches another of its edges (a
 slot a fillet's width from a rim), which ACIS would cut by it, are refused, so FILLETEDGE's code
 was never seen. MASSPROP of a
 solid with a fitted blend (a rolling ball's, or a torus or a cone cut off by a spline) says the
@@ -1805,13 +1819,11 @@ tolerance is ACIS's, not reproduced. A fillet's face draws ISOLINES' rulings a t
 its side (ISOLINES 8 on a quarter-round: one at its middle), where AutoCAD spreads
 ⌊ISOLINES × its turn⌋ of them evenly (desktop: two, at a third and two thirds).
 
-**Missing:** a fillet rolling over a face too narrow beside an arc, or whose far edge does not run
-along the edge, and a fillet, or a chamfer beside a curved face, ending where two other blends meet (not probed), and a corner's third chamfer wide enough to meet the other two past the line between them (c24: ACIS's 9 faces round 14 vertices, 947.6667), each refused as above (phase 7); which
-face takes a lone edge's first distance beside
-a curved face, ACIS's following no rule found (neither its faces' order nor convexity: of c08's
-neck the sphere, its shoulder the cone, its foot the floor, c09's lip and ridge the box's top,
-c10's tee the thicker cylinder, c11's slant the cylinder), here the later face as of a box's and
-a cylinder's (c06), so unequal distances there may swap; a corner where two fillets'
+**Missing:** a fillet rolled along a far edge aslant of its edge, or cut by a curved face beyond
+where its tangent line runs onto it (f19, f20), and a fillet, or a chamfer beside a curved face, ending where two other blends meet (not probed), and a corner's third chamfer wide enough to meet the other two past the line between them (c24: ACIS's 9 faces round 14 vertices, 947.6667), each refused as above (phase 7); which
+face takes a lone edge's first distance where neither a primitive, a boolean nor a slice made it
+(an extrusion's, a revolution's, an earlier blend's, PRESSPULL's; not probed: here the later face),
+so unequal distances there may swap; a corner where two fillets'
 tangent lines meet the edge between at different points (non-square corners of unequal slopes);
 CHAMFEREDGE's grips, its two arrows at the accept prompt, one per distance (d04-g), and FILLETEDGE's
 grip on a later edge; the line from FILLETEDGE's arrow to the cursor while its grip asks; a number

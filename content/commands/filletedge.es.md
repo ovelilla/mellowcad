@@ -3,12 +3,12 @@ title: "Empalme de aristas en AutoCAD 3D: ARISTAEMPALME (FILLETEDGE)"
 metaTitle: "Empalme en AutoCAD 3D: comando ARISTAEMPALME"
 description: "Cómo funciona ARISTAEMPALME (FILLETEDGE) de AutoCAD en español: redondear aristas de un sólido 3D con Cadena, Bucle, Radio y el pinzamiento de flecha. Pruébalo."
 figure: "Un prisma visto desde el sureste: ARISTAEMPALME con un radio de 8 redondea sus dos aristas verticales de la derecha."
-sourceHash: "95286f6cafdb"
+sourceHash: "eebdf9776066"
 ---
 
 ARISTAEMPALME (FILLETEDGE en inglés) redondea las aristas de un sólido 3D. Dice el radio actual y después pide aristas, hasta Intro: un clic toma la arista bajo el cursor, que se ilumina al pasar por encima, y un punto escrito toma la arista que pasa por él. A medida que tomas aristas, el sólido se dibuja como quedará, con los empalmes en su sitio. Intro cuenta las aristas y te pide que pulses Intro otra vez para aceptar, o que cambies el radio; ese Intro crea los empalmes. Solo aristas de un mismo sólido: una de otro dice <Message id="filletMultipleBodies" />, y una tomada dos veces, <Message id="edgeAlreadyPicked" />.
 
-Una arista recta entre dos caras planas se convierte en un cuarto de cilindro, igual que una a lo largo de una cara curva, como el canto de una ranura; la arista circular de un agujero, de un borde, del cuello de una bola o del hombro de un eje, en un trozo de toroide; y cualquier otra arista, como donde un saliente se encuentra con un cilindro o una barra inclinada se apoya sobre un prisma, en la banda que deja una bola que rueda a lo largo de ella. Los empalmes que se encuentran en una esquina se unen, y si son tres, con un trozo de esfera; un empalme que termina sobre una cara curva, como un empalme anterior de otro radio o una muesca que corta un borde, termina donde ambos se cortan, y uno más ancho que una cara contigua rueda sobre la arista opuesta de esa cara, como el de AutoCAD. El radio se guarda en el dibujo y se ofrece de nuevo la próxima vez. El sólido conserva su capa y sus propiedades, pero pierde lo que lo creó: un prisma deja de ser un prisma. Todo el comando es un solo paso de deshacer. El 3D de MellowCAD es solo de sólidos y aún parcial.
+Una arista recta entre dos caras planas se convierte en un cuarto de cilindro, igual que una a lo largo de una cara curva, como el canto de una ranura; la arista circular de un agujero, de un borde, del cuello de una bola o del hombro de un eje, en un trozo de toroide; y cualquier otra arista, como donde un saliente se encuentra con un cilindro o una barra inclinada se apoya sobre un prisma, en la banda que deja una bola que rueda a lo largo de ella. Los empalmes que se encuentran en una esquina se unen, y si son tres, con un trozo de esfera; un empalme que termina sobre una cara curva, como un empalme anterior de otro radio o una muesca que corta un borde, termina donde ambos se cortan, y uno más ancho que una cara contigua rueda sobre la arista opuesta de esa cara, también a lo largo de un arco, y las caras que hay más allá lo cortan donde se elevan hacia él, como el de AutoCAD. El radio se guarda en el dibujo y se ofrece de nuevo la próxima vez. El sólido conserva su capa y sus propiedades, pero pierde lo que lo creó: un prisma deja de ser un prisma. Todo el comando es un solo paso de deshacer. El 3D de MellowCAD es solo de sólidos y aún parcial.
 
 ## Options
 
@@ -26,7 +26,7 @@ Pide el radio, escrito o como la distancia entre dos puntos; 0 o menos dice <Mes
 
 ## Missing
 
-Un empalme más ancho que una cara contigua a un borde interrumpido, que AutoCAD hace rodar sobre la arista siguiente: aquí falla con un error de modelado. También falla un empalme que termina donde se encuentran dos chaflanes o empalmes anteriores. Algunas esquinas donde se encuentran empalmes sobre aristas de distinta pendiente. El pinzamiento de flecha en cualquier arista que no sea la primera, y la línea que va de él al cursor. <Command id="FILLET" /> designando la arista de un sólido, que AutoCAD también permite. El empalme dibujado como malla mientras designas, y las superficies.
+Un empalme más ancho que una cara cuya arista opuesta se aleja oblicuamente de la arista, que AutoCAD hace rodar a lo largo de esa arista: aquí falla con un error de modelado. También fallan uno que cortaría una cara curva de más allá y un empalme que termina donde se encuentran dos chaflanes o empalmes anteriores. Algunas esquinas donde se encuentran empalmes sobre aristas de distinta pendiente. El pinzamiento de flecha en cualquier arista que no sea la primera, y la línea que va de él al cursor. <Command id="FILLET" /> designando la arista de un sólido, que AutoCAD también permite. El empalme dibujado como malla mientras designas, y las superficies.
 
 ## Questions
 

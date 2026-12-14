@@ -32,10 +32,13 @@ import {
 import { FIT } from "./surfaceMeetings"
 import { surfaceFrame } from "./faceDomains"
 import { surfaceParams } from "./faceRegions"
-import { curveMeetings } from "./planarCurves"
+import { PlanarCurve, curveMeetings } from "./planarCurves"
+import { Axes3, arbitraryAxis, worldToAxes } from "./ocs"
+import { normalizeAngle } from "./primitives"
+import { extrusionBrep } from "./sweeps"
 import { loopArea } from "./planarRegions"
-import { SolidBooleanError } from "./solidBooleans"
-import { sizeTolerance } from "./solidEdits"
+import { SolidBooleanError, brepBoolean } from "./solidBooleans"
+import { brepSliced, sizeTolerance } from "./solidEdits"
 import {
   Brep,
   BrepCurve,
@@ -182,6 +185,26 @@ const key = (p: number, q: number) => (p < q ? `${p}:${q}` : `${q}:${p}`)
  * faces are tangent).
  */
 export function brepEdgesBlended(
+  brep: Brep,
+  edges: readonly number[],
+  blend: EdgeBlend
+): Brep {
+  try {
+    return rebuiltRound(brep, edges, blend)
+  } catch (error) {
+    if (!(error instanceof SolidBooleanError)) throw error
+    const taken = [...new Set(edges)]
+    const cut =
+      blend.kind === "fillet" && taken.length === 1
+        ? narrowFaceFillet(brep, taken[0], blend.radius)
+        : null
+    if (!cut) throw error
+    return cut
+  }
+}
+
+/** The blend made by rebuilding the topology round the edges taken. */
+function rebuiltRound(
   brep: Brep,
   edges: readonly number[],
   blend: EdgeBlend
@@ -861,6 +884,216 @@ function curveBetween(
   return c
 }
 
+/**
+ * A fillet on a straight convex edge between two planes whose ball no
+ * longer fits one of them, a narrow face whose far side does not run beside
+ * the edge (filletedge/f19, f20: a plate whose underside slopes or arches).
+ * ACIS keeps the fillet the ball leaves where it fits at either end of the
+ * edge, else the one rolled over the far edge there (f05's, which must then
+ * lie as far at both ends), and cuts it by the faces beyond where they rise
+ * over it: the corner it takes off, a prism between the faces at the
+ * edge's ends, taken out of the solid (a boolean, so the cut is whatever
+ * faces are there, as AutoCAD's). Null where the case is not this one; a
+ * far edge running aslant at both ends, which ACIS rolls the ball along (a
+ * NurbSurface, f19, f20), is refused ("unsupported").
+ */
+function narrowFaceFillet(
+  brep: Brep,
+  edge: number,
+  radius: number
+): Brep | null {
+  const e = brep.edges[edge]
+  if (e.curve.kind !== "line" || e.start === e.end) return null
+  const uses = edgeUses(brep)
+  const along = uses[edge].along
+  const against = uses[edge].against
+  if (!along || !against) return null
+  const fa = brep.faces[along.face]
+  const fb = brep.faces[against.face]
+  if (fa.surface.kind !== "plane" || fb.surface.kind !== "plane") return null
+  const tolerance = sizeTolerance(brep)
+  const p0 = brep.vertices[e.start]
+  const p1 = brep.vertices[e.end]
+  const t = normalize3(sub3(p1, p0))
+  if (!t) return null
+  const na = fa.surface.normal
+  const nb = fb.surface.normal
+  const da = normalize3(cross3(na, t))
+  const db = normalize3(cross3(nb, scale3(t, -1)))
+  if (!da || !db || !(dot3(da, nb) < -1e-9)) return null
+  const theta = Math.acos(Math.max(-1, Math.min(1, dot3(da, db))))
+  const reach = radius / Math.tan(theta / 2)
+  // Each face: how wide it is across at the edge's ends, along its side
+  // edges there, and whether the contact line crosses its far side.
+  const across = (use: Use, dir: Vec3) => {
+    const face = brep.faces[use.face]
+    if (face.loops.length !== 1) return null
+    const loop = face.loops[0]
+    const n = loop.length
+    const sides = [loop[(use.index + n - 1) % n], loop[(use.index + 1) % n]]
+    const widths: number[] = []
+    for (const c of sides) {
+      const x = brep.edges[c.edge]
+      if (x.curve.kind !== "line") return null
+      const v = x.start === e.start || x.start === e.end ? x.start : x.end
+      const w = v === x.start ? x.end : x.start
+      widths.push(dot3(sub3(brep.vertices[w], brep.vertices[v]), dir))
+    }
+    // A side edge running back over the edge's line (a wall the edge ends
+    // against) is no narrow face's side.
+    if (widths.some((w) => !(w > tolerance))) return null
+    const plane = planarFace(brep, face, p0)
+    const axes = arbitraryAxis(
+      face.surface.kind === "plane" ? face.surface.normal : t
+    )
+    if (!axes) return null
+    const flat = (q: Vec3) => {
+      const r = worldToAxes(axes, sub3(q, p0))
+      return { x: r.x, y: r.y }
+    }
+    const contact = {
+      kind: "line" as const,
+      start: flat(add3(p0, scale3(dir, reach))),
+      end: flat(add3(p1, scale3(dir, reach))),
+    }
+    const crosses = plane.face.loops[0].some((curve, i) => {
+      if (i === use.index || sides.includes(loop[i])) return false
+      const { meetings, overlaps } = curveMeetings(contact, curve)
+      return meetings.length > 0 || overlaps.length > 0
+    })
+    const narrow = reach - Math.min(...widths) > tolerance || crosses
+    // How wide it is at its widest, along its far side.
+    let widest = -Infinity
+    loop.forEach((c, i) => {
+      if (i === use.index) return
+      const x = brep.edges[c.edge]
+      const trace = curveTrace(brep.vertices[x.start], brep.vertices[x.end], x)
+      for (let k = 0; k <= WIDEST_SAMPLES; k++) {
+        const q = trace.point(
+          trace.t0 + ((trace.t1 - trace.t0) * k) / WIDEST_SAMPLES
+        )
+        widest = Math.max(widest, dot3(sub3(q, p0), dir))
+      }
+    })
+    return { widths, narrow, widest }
+  }
+  const sideA = across(along, da)
+  const sideB = across(against, db)
+  if (!sideA || !sideB || sideA.narrow === sideB.narrow) return null
+  const [wide, wideNormal, narrow, narrowNormal, side] = sideA.narrow
+    ? [db, nb, da, na, sideA]
+    : [da, na, db, nb, sideB]
+  // The planes across the edge's ends, each falling away from it as a
+  // convex end's do: an edge ending against a wall (a step's riser) is not
+  // this case, and the prism cut back to such a plane would keep the wrong
+  // side.
+  const ends: Extract<BrepSurface, { kind: "plane" }>[] = []
+  for (const [v, sense] of [
+    [e.start, -1],
+    [e.end, 1],
+  ] as const) {
+    const around = vertexStar(brep, v)
+    const g = around?.faces.find((f) => f !== along.face && f !== against.face)
+    const plane = g === undefined ? null : brep.faces[g].surface
+    if (
+      !around ||
+      around.faces.length !== 3 ||
+      plane?.kind !== "plane" ||
+      !(dot3(plane.normal, t) * sense > 1e-9)
+    ) {
+      return null
+    }
+    ends.push(plane)
+  }
+  // The corner's section at the edge's start: from the foot on the wide
+  // face round the ball to the narrow one, or to its far edge.
+  let foot: Vec3
+  let center: Vec3
+  let end: Vec3
+  if (Math.max(...side.widths) - reach > -tolerance) {
+    foot = add3(p0, scale3(wide, reach))
+    end = add3(p0, scale3(narrow, reach))
+    center = add3(foot, scale3(wideNormal, -radius))
+  } else {
+    const [w0, w1] = side.widths
+    // The far edge as far at both ends, and the face nowhere wider (f19's
+    // arch): one that widens between, or runs aslant, is not measured or is
+    // ACIS's ball along it.
+    if (Math.abs(w0 - w1) > tolerance || side.widest - w0 > tolerance) {
+      throw new SolidBooleanError("unsupported")
+    }
+    end = add3(p0, scale3(narrow, w0))
+    const u = sub3(scale3(wideNormal, -radius), scale3(narrow, w0))
+    const b = dot3(wide, u)
+    const disc = b * b - dot3(u, u) + radius * radius
+    if (!(disc >= 0)) throw new SolidBooleanError("failed")
+    foot = add3(p0, scale3(wide, -b + Math.sqrt(disc)))
+    center = add3(foot, scale3(wideNormal, -radius))
+  }
+  // Out of the solid by as much again, beyond both faces.
+  const m = reach
+  const axes: Axes3 = { x: wide, y: cross3(t, wide), z: t }
+  const flat = (q: Vec3) => ({ x: dot3(q, axes.x), y: dot3(q, axes.y) })
+  const P = flat(end)
+  const D = flat(add3(end, scale3(narrowNormal, m)))
+  const B = flat(add3(p0, scale3(add3(wideNormal, narrowNormal), m)))
+  const A = flat(add3(foot, scale3(wideNormal, m)))
+  const F = flat(foot)
+  const C = flat(center)
+  const angle = (q: { x: number; y: number }) =>
+    Math.atan2(q.y - C.y, q.x - C.x)
+  const turn = normalizeAngle(angle(P) - angle(F) + Math.PI) - Math.PI
+  const ring = [P, D, B, A, F]
+  const area = ring.reduce((sum, q, i) => {
+    const r = ring[(i + 1) % ring.length]
+    return sum + q.x * r.y - r.x * q.y
+  }, 0)
+  const line = (a: typeof P, b: typeof P): PlanarCurve => ({
+    kind: "line",
+    start: a,
+    end: b,
+  })
+  const loop: PlanarCurve[] =
+    area > 0
+      ? [
+          line(P, D),
+          line(D, B),
+          line(B, A),
+          line(A, F),
+          { kind: "arc", center: C, radius, startAngle: angle(F), sweep: turn },
+        ]
+      : [
+          {
+            kind: "arc",
+            center: C,
+            radius,
+            startAngle: angle(P),
+            sweep: -turn,
+          },
+          line(F, A),
+          line(A, B),
+          line(B, D),
+          line(D, P),
+        ]
+  const length = length3(sub3(p1, p0))
+  const prism = extrusionBrep(
+    { axes, elevation: dot3(p0, t) - m, faces: [{ loops: [loop] }] },
+    scale3(t, length + 2 * m)
+  )
+  if (!prism) throw new SolidBooleanError("failed")
+  // Cut back to the planes across the edge's ends, so it takes nothing
+  // past them.
+  let corner: Brep | null = prism
+  for (const plane of ends) corner = corner && brepSliced(corner, plane).back
+  if (!corner) throw new SolidBooleanError("failed")
+  const result = brepBoolean("subtract", brep, corner)
+  if (!result || !brepIsClosed(result)) throw new SolidBooleanError("failed")
+  return result
+}
+
+/** How many places along each edge of a narrow face measure how wide it is. */
+const WIDEST_SAMPLES = 16
+
 /** The faces of an edge: the one running it along, then against. */
 function facesOf(uses: ReturnType<typeof edgeUses>, edge: number): number[] {
   const u = uses[edge]
@@ -1014,14 +1247,10 @@ function stripOf(
         ["b", fb, d0.db],
       ] as const) {
         const far = round
-          ? farCoaxialEdge(brep, face, p0, round, dir, tolerance)
+          ? farCoaxialEdge(brep, face, e, round, dir, tolerance)
           : farParallelEdge(brep, face, p0, t, dir, length, tolerance)
         if (far !== null && reachA - far.width > tolerance) {
           if (over) throw new SolidBooleanError("failed")
-          // An arc's ends would cut the worn face's neighbours: not made.
-          if (round && e.start !== e.end) {
-            throw new SolidBooleanError("unsupported")
-          }
           over = { side, ...far }
         }
       }
@@ -1274,32 +1503,63 @@ function intoFace(
 }
 
 /**
- * How far across a face its far edge lies from the circle through `p`
+ * How far across a face its far edge lies from `edge`, a circle or an arc
  * about `round`'s axis, measured along `dir` in the section through the
- * axis: a circle of the face about the same axis whose point in that
- * section lies along `dir` from `p` (a disk's other rim across its side, a
- * boss's top rim above its foot), a whole one, and which edge it is; null
- * where it has none.
+ * axis at the edge's start: a circle or an arc of the face about the same
+ * axis whose point in that section lies along `dir` (a disk's other rim
+ * across its side, a boss's top rim above its foot), turning through the
+ * edge's whole turn and no further (a half disk's lower rim, filletedge/f17:
+ * the ball's torus is then the whole circle's, cut by the faces at the
+ * ends), and which edge it is; null where it has none.
  */
 function farCoaxialEdge(
   brep: Brep,
   face: BrepFace,
-  p: Vec3,
+  edge: BrepEdge,
   round: Round,
   dir: Vec3,
   tolerance: number
 ): { width: number; edge: number } | null {
+  const p = brep.vertices[edge.start]
   const off = sub3(p, round.center)
   const radial = normalize3(
     sub3(off, scale3(round.normal, dot3(off, round.normal)))
   )
   if (!radial) return null
+  // Where a point lies round the axis, from the edge's start.
+  const turn = (q: Vec3) => {
+    const d = sub3(q, round.center)
+    const a = Math.atan2(dot3(cross3(radial, d), round.normal), dot3(radial, d))
+    return a < -1e-9 ? a + 2 * Math.PI : a
+  }
+  const span = (x: BrepEdge) => {
+    const trace = curveTrace(brep.vertices[x.start], brep.vertices[x.end], x)
+    return [x.start, x.end, null].map((v) =>
+      turn(
+        v === null ? trace.point((trace.t0 + trace.t1) / 2) : brep.vertices[v]
+      )
+    )
+  }
+  const whole = edge.start === edge.end
+  const own = whole ? null : span(edge)
   let best: { width: number; edge: number } | null = null
   for (const loop of face.loops) {
     for (const c of loop) {
       const e = brep.edges[c.edge]
-      // A whole circle: an arc may not reach round the edge.
-      if (e.curve.kind !== "circle" || e.start !== e.end) continue
+      if (e.curve.kind !== "circle" || (e.start === e.end) !== whole) continue
+      if (own) {
+        // The same turn: its ends round the axis where the edge's are, and
+        // its middle too (not the rest of the circle between them).
+        const theirs = span(e)
+        const r = e.curve.radius
+        const same = (x: number, y: number) =>
+          Math.abs(Math.atan2(Math.sin(x - y), Math.cos(x - y))) * r <=
+          tolerance
+        const ends =
+          (same(theirs[0], own[0]) && same(theirs[1], own[1])) ||
+          (same(theirs[0], own[1]) && same(theirs[1], own[0]))
+        if (!ends || !same(theirs[2], own[2])) continue
+      }
       const { center, normal, radius } = e.curve
       if (
         length3(cross3(normal, round.normal)) > 1e-9 ||
@@ -2282,11 +2542,28 @@ function collapsed(brep: Brep, tolerance: number): Brep {
     const [c, d] = f.loops[0]
     const x = edges[c.edge]
     const y = edges[d.edge]
-    if (x.curve.kind !== "line" || y.curve.kind !== "line") return true
     const same =
       (x.start === y.start && x.end === y.end) ||
       (x.start === y.end && x.end === y.start)
-    if (!same) return true
+    if (!same || x.start === x.end) return true
+    if (x.curve.kind === "circle" && y.curve.kind === "circle") {
+      // Two arcs of one circle through one middle (filletedge/f17: a half
+      // disk's side, a fillet rolled over its lower rim): one arc.
+      const middle = (e: BrepEdge) => {
+        const t = curveTrace(vertices[e.start], vertices[e.end], e)
+        return t.point((t.t0 + t.t1) / 2)
+      }
+      if (
+        length3(sub3(x.curve.center, y.curve.center)) > tolerance ||
+        Math.abs(x.curve.radius - y.curve.radius) > tolerance ||
+        length3(cross3(x.curve.normal, y.curve.normal)) > 1e-9 ||
+        length3(sub3(middle(x), middle(y))) > tolerance
+      ) {
+        return true
+      }
+    } else if (x.curve.kind !== "line" || y.curve.kind !== "line") {
+      return true
+    }
     // The other face of `d` takes `c`'s edge, run the way `d` was.
     swap.set(d.edge, { edge: c.edge, flip: x.start !== y.start })
     gone.add(d.edge)
@@ -2301,7 +2578,6 @@ function collapsed(brep: Brep, tolerance: number): Brep {
       })
     ),
   }))
-  void tolerance
   return { vertices, edges, faces }
 }
 
@@ -2452,9 +2728,13 @@ export function edgeLoops(brep: Brep, edge: number): number[][] {
 
 /**
  * The face a chamfer's first distance runs across (CHAMFEREDGE's base): the
- * one face every edge lies on, of a lone edge its later face (chamferedge/
- * c01, c06: of a box's top front edge the front, of a cylinder's rim the
- * top). Null where the edges share no face (`Edges must belong to one
+ * one face every edge lies on, of a lone edge its later face. ACIS's is
+ * history: a primitive's own (chamferedge/c06: of a box's top right edge
+ * the right, of a cylinder's rim the cap), and across an edge a boolean or
+ * a cut made, the first solid's (c25–c28: a union's first operand, the
+ * solid cut), whichever the view, the edge's sense or the faces' kinds;
+ * `brepBoolean` lists the second solid's faces first so that it is the
+ * later one. Null where the edges share no face (`Edges must belong to one
  * face.`).
  */
 export function chamferBase(

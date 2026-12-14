@@ -814,7 +814,16 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
       { x: 0.13123980453470752, y: 0, z: -0.9913506512358237 },
       2
     )
-    const a = brepBoolean(
+    const b = roundBrep(
+      { x: 0.3862006299634233, y: 0, z: -3 },
+      Z,
+      X,
+      1.164122694823891,
+      1.164122694823891,
+      6,
+      1
+    )
+    const holed = brepBoolean(
       "subtract",
       ball,
       roundBrep(
@@ -827,15 +836,22 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
         1
       )
     )!
-    const b = roundBrep(
-      { x: 0.3862006299634233, y: 0, z: -3 },
-      Z,
-      X,
-      1.164122694823891,
-      1.164122694823891,
-      6,
-      1
-    )
+    // WHY the ball's face first: whether the next boolean makes the rods'
+    // touch a node depends on the order of its first solid's faces. Taken
+    // ball first, as `brepBoolean` listed them until it put the second
+    // solid's first (chamferedge/c26), the union and the difference are
+    // exact; the rod's hole first, its own order now, no node, each 5e-9
+    // off about another vertex (a second reading's finding).
+    const a = { ...holed, faces: [...holed.faces].reverse() }
+    expect(a.faces[0].surface.kind).toBe("sphere")
+    for (const [op, exact] of [
+      ["intersect", 15.094794593002408],
+      ["union", 39.49743852254785],
+      ["subtract", 13.952866253342947],
+    ] as const) {
+      const r = brepBoolean(op, holed, b)!
+      expect(Math.abs(brepVolume(r) - exact)).toBeLessThan(1e-8)
+    }
     for (const [op, exact] of [
       ["intersect", 15.094794593002408],
       ["union", 39.49743852254785],
