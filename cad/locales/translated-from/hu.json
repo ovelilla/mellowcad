@@ -3067,6 +3067,7 @@
   "commands.messages.loftInvalid": "The selected entities are not valid.",
   "commands.messages.loftPointClosed": "Point may only be used with closed cross sections.",
   "commands.messages.loftNeedsCurve": "At least one cross section must be a curve.",
+  "commands.messages.loftPointClosedOption": "Point may not be used as cross section when closed option is set.",
   "commands.messages.loftSectionAsPath": "Cross-section profile may not be selected as path profile.",
   "commands.messages.loftPathType": "Selected path curve is not a valid type.",
   "commands.messages.loftGuideType": "Selected guide curve is not a valid type.",

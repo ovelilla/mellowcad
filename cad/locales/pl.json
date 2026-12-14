@@ -3382,6 +3382,7 @@
       "loftInvalid": "Wybrano niewłaściwe elementy.",
       "loftPointClosed": "Punkt może być użyty wyłącznie z zamkniętymi przekrojami poprzecznymi.",
       "loftNeedsCurve": "Przynajmniej jeden przekrój poprzeczny musi być krzywą.",
+      "loftPointClosedOption": "Punkt nie może być użyty jako przekrój poprzeczny, jeśli ustawiono opcję zamkniętą.",
       "loftSectionAsPath": "Nie można wybrać profilu przekroju poprzecznego jako profilu ścieżki.",
       "loftPathType": "Nieprawidłowy typ wybranej krzywej definiującej.",
       "loftGuideType": "Nieprawidłowy typ wybranej krzywej prowadzącej.",

@@ -8901,6 +8901,7 @@ export const cs: EngineLocale = {
       "loftInvalid": "Vybrané entity nejsou platné.",
       "loftPointClosed": "Bod lze použít pouze u zavřených průřezů.",
       "loftNeedsCurve": "Nejméně jeden průřez musí být křivka.",
+      "loftPointClosedOption": "Když je nastavena uzavřená volba, nelze bod použít jako průřez.",
       "loftSectionAsPath": "Profil průřezu nelze vybírat jako profil trajektorie.",
       "loftPathType": "Zvolená křivka trajektorie není platného typu.",
       "loftGuideType": "Zvolená vodicí křivka není platného typu.",

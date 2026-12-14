@@ -2289,8 +2289,8 @@ or with no section (two points), says that line or `At least one cross section m
 after its answer, after the count and before `The selected entities are not valid.` (l39, l40: the
 preview failing each time). With a point the option prompt is `Enter an option [Guides/Path/Cross
 sections only/Settings/COntinuity/Bulge magnitude] <Cross sections only>:`: COntinuity asks `Enter
-loft start continuity [G0/G1] <G1>:` (FOO `Invalid option keyword.`), then the end's with an end
-point; Bulge magnitude `Enter loft start bulge magnitude <0.5000>:`, a distance (two points, `Value
+loft start continuity [G0/G1] <G1>:` (FOO `Invalid option keyword.`) with a start point, then the
+end's with an end point; Bulge magnitude `Enter loft start bulge magnitude <0.5000>:`, a distance (two points, `Value
 must be positive.` below 0, 0 taken, `Requires numeric distance or two points.`); both back at the
 option prompt, each answer the next one's default, and both G1 and 0.5 again at the next LOFT (l35,
 r1). The solid, a point and one closed section, either end (exact; MASSPROP is ACIS's fit of a circle,
@@ -2301,7 +2301,10 @@ side leaves the point square to the section's normal, the parabola whose middle 
 half the bulge times the section point's offset from its centre for a circle or an ellipse (l42, l46,
 l64, a tilted circle l50), and the bulge times the section point projected on the point's plane, from
 the point, for a polygon (l43: 1000, l44: an irregular quadrilateral over a point inside it, 560, ten
-times its area). DELOBJ erases the sections.
+times its area). DELOBJ erases the sections. With LOFTPARAM's Close (8) set, `Point may not be used
+as cross section when closed option is set.` (acdb26res 9380): after a start point's answer, and
+for each section found after it, filtered out (l154); after an end point's answer, after the count
+and at Enter before the last line (l155).
 
 Path (loft/l69–l112, 13/12/2026), in every command language: `Select path profile:` (33767, no space
 before the answer), a single object's pick: a section is refused, `Cross-section profile may not be
@@ -2366,8 +2369,10 @@ Draft angles with each end's angle and magnitude — and Close surface or solid 
 (smooth ends) under it (acadres 33662, 33771–33774). It opens on LOFTNORMALS (3: Normal to, End
 cross section; off Normal to the list shows All cross sections), LOFTANG1 and LOFTANG2, LOFTMAG1
 and LOFTMAG2, LOFTPARAM's Close and Periodic; each choice's fields take input only while it is
-chosen; Smooth Fit's lists and bulges are greyed at G0 and 0 with no point (with POint's end,
-the run's: **unverified**); Close only with three or more sections and under Ruled or Smooth Fit,
+chosen; Smooth Fit's lists and bulges are greyed at G0 and 0 at an end with no point, and at a point
+open on the run's COntinuity and Bulge magnitude, its bulge greyed at G0 (desktop d02: an end point
+answered G0 and 0.7 opens on G0 and a greyed 0.7, a start point on G1 and 0.5); Close only with
+three or more sections, a point counting (d02), and under Ruled or Smooth Fit,
 Periodic only under Close with Smooth Fit, ticked as Close is. An angle field negative or no
 number says `Invalid draft angle, please enter a new angle.` (9020) as it loses focus, a
 magnitude `Invalid magnitude, please enter a valid value.` (9018); an angle past a turn is brought
@@ -2375,8 +2380,10 @@ into it (400 shows 40) and shown at AUPREC (0.5 shows 1). OK lofts through the s
 it holds and ends LOFT, DELOBJ as ever, **writing no variable**: Normal to the start made
 LOFTNORMALS 2's 5069.8203 with LOFTNORMALS still 1, draft angles 30 and 60 with magnitudes 1 and 2
 the console's 3813.5219 with LOFTANG1 and LOFTMAG1 untouched, and the next dialog opens on the
-variables again. Cancel and Escape ask the options again. What the kernel does not build — Normal
-to, Draft angles, Close, G2 at a point — says the last line, as the variables do.
+variables again. Cancel and Escape ask the options again. G2 at a point lofts as G1 (d02:
+2565.762225594191 and the same area either way); Close with a point says `Point may not be used as
+cross section when closed option is set.` (acdb26res 9380) twice, then the last line (d02). What the
+kernel does not build — Normal to, Draft angles, Close — says the last line, as the variables do.
 
 **Missing:** sections of different kinds or corner counts — a rectangle and a circle (l03, l09, l16–l18),
 a square and a pentagon (l10). Measured on 2027 (12/12/2026, l51–l58 and ~100 scratch probes like
@@ -2428,17 +2435,29 @@ apart); a point beside two or more sections (only one probed, l102); LOFTNORMALS
 line; the desktop's pick of it (the preview AutoCAD keeps showing while it asks, l69's
 `ACSH_LOFT_CLASS` erased at the end; **unverified** what the cursor shows). Guides (l113–l147) past one guide through one shape moved, each
 refused with the last line at Enter: sections of different sizes or shapes, where the guide still
-carries each level — S(u, v) = G(v) + R(u, v), R the same whatever the guide's shape (l137, l138:
-four bulges, one net; a straight one lofts the cone, l139) — but R scales a circle towards its
-centre by 3v² − 2v³ in the guide's plane and by a law not pinned across it (l137: a cubic Hermite
-in v whose slopes, equal at both ends, run from the chord's at the guide to half of it opposite,
-near 1/(1 + sin(a/2)) and off it by a percent), and a polygon bends at every corner, the opposite
-one running the guide mirrored across the sections' middle and backwards (l141); guides meeting
+carries each level — S(u, v) = G(v) + R(u, v), v the guide's own parameter, R the same whatever the
+guide's shape or plane (l137, l138, l159: an arc bulging sideways) — and similar circles or
+ellipses keep each level in a plane through G(v) parallel to theirs. ACIS's NurbSurface there is a
+bicubic Hermite fit, exact at its knots (MASSPROP and Brep.GetVolume are the fit's, which leaves the
+circle by 6.6e-4 between them, SPAresfit's 1e-3), and at its knots R is exactly, along the
+section's normal at the guide, r0 + (r1 − r0)(3v² − 2v³), and along its tangent there r0 + (r1 −
+r0)(3v² − 2v³ + m(v − 3v² + 2v³)), times each point's offset from the guide's point; m is one
+function of the section's parameter u from the guide alone — the same for circles 10 → 5, 8, 2, 5
+→ 10, heights 5 to 40 and ellipses at the same u (l156–l158, l160, l161): 1 at the guide, falling
+at 3 a unit of u, 1/2 opposite with no slope, 0.910168 at u = 0.032805, 0.776213 at 0.096263,
+0.579402 at 0.262730, 0.527507 at 0.356301, 0.500815 at 0.474869. No closed form found (1/(1 +
+sin πu) is 0.5 % off; cosine series, polynomials, powers, exponentials not to 1e-3), so not built.
+A straight guide is no such law: the ruled loft between the points it meets (l139's cone, l162 a
+twisted one). A polygon's levels leave the plane, another law (l141: the corner beside the guide's
+0.42 below the guide's level at v = 0.506, the far one 0.89), and it bends at every corner, the
+opposite one running the guide mirrored across the sections' middle and backwards; guides meeting
 like sections at points that do not correspond (l134: AutoCAD lofts 4503.8069); several guides,
-blended in Gordon's form by cubic Hermite pieces between them in a parameter of ACIS's own, C1 and
-local (a guide's weight nothing past its neighbours), whose slopes no rule tried matches (l140:
-−1.944 per unit of it at the neighbouring guide, where the finite difference gives −2 and Bessel's
-−1.824; l114's four bulges 8947.0812, l140 6878.7691); a polyline of several pieces running smooth,
+blended in Gordon's form: l140's arc among three straight guides moves each point along its own
+bulge only (X, none across), by a weight 1 at it and 0 at the others that runs past them (−0.064
+near 115° and 235°) and changes by 0.5 % with the height, so neither local nor a product of u and
+v; no rule tried matches its slopes (−1.944 a unit of ACIS's parameter at the neighbouring guide,
+where the finite difference gives −2 and Bessel's −1.824; l114's four bulges 8947.0812, l140
+6878.7691); a polyline of several pieces running smooth,
 a spline-fit one; POint or Close with a guide (not probed); Join multiple edges at this prompt
 (**unverified**, as the sections'); the preview, which the desktop keeps without the guides while
 it asks and turns into the guided one, the guide highlighted, once one is picked (13/12/2026).
@@ -2452,8 +2471,11 @@ LOFTPARAM's Close and Periodic, through sections turned round an axis whose spac
 (l63), and LOFTPARAM without no twist or align direction (each **unverified**) — each saying AutoCAD's
 last line of a loft it cannot make, `The selected entities are not valid.` (l30, 33622), and ending;
 the preview of the solid AutoCAD shows once a loft can be made (the console adds it as the second
-section is found, l45's trace: picking or `_L` then finds the preview), what it shows while the
-Loft Settings dialog is open, and its grips (desktop, **unverified**); the dialog's Help (no page
+section is found, l45's trace: picking or `_L` then finds the preview), kept behind the Loft
+Settings dialog and redrawn as each choice changes (desktop d02: the point's G1 rings and five
+lines, G0 the cone's eight), and its grips (desktop, **unverified**); `Closed option requires at
+least three cross sections.` (acdb26res 9376), which LOFTPARAM's Close says twice as two closed
+sections are found (l155, the preview failing); the dialog's Help (no page
 answers it here); its isolines (ACIS's NurbSurface's, split as an extruded spline's, **unverified**);
 the palette's Surface rows; the second line AutoCAD says filtering an open curve out of closed ones
 when it is the oldest of the find, `Cannot create a solid from open cross sections.` (l32, l34; not

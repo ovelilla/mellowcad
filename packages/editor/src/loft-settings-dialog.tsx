@@ -249,8 +249,8 @@ function LoftSettingsForm({
           ANGLES.has(field) || field.endsWith("Magnitude")
             ? enabled.draft
             : field === "startBulge"
-              ? enabled.startTip
-              : enabled.endTip
+              ? enabled.startBulge
+              : enabled.endBulge
         )
         // WHY read again: Enter submits from a field never left, whose
         // value no blur has settled.
@@ -283,9 +283,9 @@ function LoftSettingsForm({
           true,
           <>
             {continuity("start", enabled.startTip)}
-            {numberField("startBulge", enabled.startTip)}
+            {numberField("startBulge", enabled.startBulge)}
             {continuity("end", enabled.endTip)}
-            {numberField("endBulge", enabled.endTip)}
+            {numberField("endBulge", enabled.endBulge)}
           </>
         )}
         {surface("normal", t("normalTo"), enabled.endsShaped)}

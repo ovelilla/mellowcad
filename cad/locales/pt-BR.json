@@ -3376,6 +3376,7 @@
       "loftInvalid": "As entidades selecionadas não são válidas.",
       "loftPointClosed": "O ponto somente pode ser usado com seções transversais fechadas.",
       "loftNeedsCurve": "Ao menos uma seção transversal precisa ser uma curva.",
+      "loftPointClosedOption": "Ponto não pode ser usado como uma seção transversal quando a opção \"fechado\" estiver definida.",
       "loftSectionAsPath": "O perfil de corte transversal pode não estar selecionado como um perfil de caminho.",
       "loftPathType": "A curva de caminho selecionada não é de um tipo válido.",
       "loftGuideType": "A curva de guia selecionada não é de um tipo válido.",

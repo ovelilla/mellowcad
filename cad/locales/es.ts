@@ -8689,6 +8689,7 @@ export const es: EngineLocale = {
       "loftInvalid": "Las entidades seleccionadas no son válidas.",
       "loftPointClosed": "El punto sólo se puede utilizar con secciones transversales cerradas.",
       "loftNeedsCurve": "Al menos una sección transversal debe ser una curva.",
+      "loftPointClosedOption": "No se puede utilizar un punto como sección transversal cuando está establecida la opción cerrada.",
       "loftSectionAsPath": "El perfil de sección transversal no se puede seleccionar como perfil de trayectoria.",
       "loftPathType": "La curva de trayectoria seleccionada no es de un tipo válido.",
       "loftGuideType": "La curva guía seleccionada no es de un tipo válido.",

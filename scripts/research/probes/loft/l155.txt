@@ -1,0 +1,11 @@
+_QAFLAGS
+2
+_LOFTPARAM
+15
+(entmake (list '(0 . "CIRCLE") '(10 0.0 0.0 10.0) '(40 . 10.0)))
+(entmake (list '(0 . "CIRCLE") '(10 0.0 0.0 20.0) '(40 . 5.0)))
+_LOFT
+_ALL
+_PO
+0,0,30
+

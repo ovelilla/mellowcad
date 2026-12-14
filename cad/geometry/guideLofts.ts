@@ -24,11 +24,12 @@ import { PlanarProfile, railSweepBrep } from "./sweeps"
  *
  * Sections of different sizes are another surface, not built: the guide
  * still carries each level, which is S(u, v) = G(v) + R(u, v) with R the
- * same whatever the guide's shape (l137, l138: four bulges, one net), but R
- * scales a circle by 3v² − 2v³ towards its centre and by a law not pinned
- * across (l137); polygons bend at every corner (l141), and several guides
- * blend by cubic Hermite pieces between them whose slopes no rule tried
- * matches (l140).
+ * same whatever the guide's shape or plane (l137, l138, l159). Along the
+ * section's normal at the guide R runs by 3v² − 2v³, along its tangent by
+ * that plus m(u)·(v − 3v² + 2v³), m a function of the section's parameter
+ * alone (l156–l161) with no closed form found; a polygon's levels leave
+ * the plane (l141), and several guides blend by weights that run past
+ * their neighbours (l140). The entry's Missing holds the figures.
  */
 
 /** Why no solid: the guide misses a section (114036, l131, l132), leaves one along its plane (114011, l136), or the solid is not one this kernel makes. */

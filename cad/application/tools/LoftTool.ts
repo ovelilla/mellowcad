@@ -135,15 +135,17 @@ type LoftState =
  * Settings shows the Loft Settings dialog, the host's to draw
  * ({@link settingsDialog}), as the desktop's does (d01; the console's
  * asks the options again, l153): its OK lofts with what it holds and ends,
- * writing no variable, its Cancel asks the options again.
+ * writing no variable, its Cancel asks the options again. LOFTPARAM's
+ * Close, or the dialog's, takes no point (`Point may not be used as cross
+ * section when closed option is set.`, l154, l155, d02).
  *
  * WHY Join multiple edges and SUrface are offered and left unhandled: their
  * words are AutoCAD's prompts', and the options are refused as ones not
  * built are (SWEEP's SUrface); edges joined loft into a surface, never a
  * solid (l150, l152), and there are no surfaces here. Sections of
  * different shapes along a guide, or several guides, AutoCAD lofts by laws
- * no probe pinned (l137–l141): each says the last line at Enter. Open
- * sections, which AutoCAD lofts into a surface, LOFTNORMALS 2 to 6 (Normal
+ * no probe pinned (l137–l141, l156–l162): each says the last line at
+ * Enter. Open sections, which AutoCAD lofts into a surface, LOFTNORMALS 2 to 6 (Normal
  * to and the draft angles) and LOFTPARAM's Close are not built either, nor
  * sections the kernel refuses (`lofts.ts`): each says it cannot, as above.
  */
@@ -196,8 +198,8 @@ export class LoftTool implements Tool {
     // An empty set says only this (l27, l29: no count of sections).
     noneFound: "loftTwoProfiles",
     refuse: {
-      rejects: (entity) => this.refusal(entity) !== null,
-      reason: (entity) => this.refusal(entity) ?? "loftInvalidType",
+      rejects: (entity, ctx) => this.refusal(entity, ctx) !== null,
+      reason: (entity, ctx) => this.refusal(entity, ctx) ?? "loftInvalidType",
       begin: (ids, ctx) => this.decide(ids, ctx),
       message: "filteredOut",
     },
@@ -507,7 +509,7 @@ export class LoftTool implements Tool {
       this.guidePick.onPointerUp(input, ctx)
   }
 
-  /** The set's rollover while it is picked; nothing previews the solid (**unverified**: the desktop's preview). */
+  /** The set's rollover while it is picked; the solid AutoCAD previews (desktop d02, behind the dialog too) is not built. */
   buildOverlay(ctx: ToolContext): ScenePrimitive[] {
     if (this.state.phase === "path") return this.pathPick.buildOverlay(ctx)
     if (this.state.phase === "guides") return this.guidePick.buildOverlay(ctx)
@@ -543,11 +545,16 @@ export class LoftTool implements Tool {
     this.closedSet = newest === undefined ? null : closedOf(newest)
   }
 
-  /** Why `entity` cannot join the set: no section at all, open after a start point (l38) or against closed ones; null when it can. */
-  private refusal(entity: Entity): MessageId | null {
+  /**
+   * Why `entity` cannot join the set: no section at all, open after a start
+   * point (l38), closed after one with LOFTPARAM's Close (l154), or against
+   * closed ones; null when it can.
+   */
+  private refusal(entity: Entity, ctx: ToolContext): MessageId | null {
     const section = loftSectionOf(entity)
     if (section === null) return "loftInvalidType"
     if (this.start && section === "open") return "loftPointClosed"
+    if (this.start && this.closes(ctx)) return "loftPointClosedOption"
     if (this.closedSet === null) return null
     return (section !== "open") === this.closedSet ? null : "loftOpenOrClosed"
   }
@@ -589,7 +596,10 @@ export class LoftTool implements Tool {
     ]
   }
 
-  /** Why the points cannot be lofted to: no curve at all (l40), or open ones (l39). */
+  /**
+   * Why the points cannot be lofted to: no curve at all (l40), open ones
+   * (l39), or Close set, in LOFTPARAM or the dialog (l155, desktop loft/d02).
+   */
   private pointTrouble(
     ids: readonly EntityId[],
     ctx: ToolContext
@@ -600,7 +610,13 @@ export class LoftTool implements Tool {
       return entity ? loftSectionOf(entity) : null
     })
     if (sections.length === 0) return "loftNeedsCurve"
-    return sections.some((s) => s === "open") ? "loftPointClosed" : null
+    if (sections.some((s) => s === "open")) return "loftPointClosed"
+    return this.closes(ctx) ? "loftPointClosedOption" : null
+  }
+
+  /** Whether the loft is to close, by LOFTPARAM's Close or the dialog's. */
+  private closes(ctx: ToolContext): boolean {
+    return (this.law(ctx).param & 8) !== 0
   }
 
   private takePoint(point: Vec3, ctx: ToolContext): void {
@@ -614,6 +630,10 @@ export class LoftTool implements Tool {
       return
     }
     this.start = point
+    // WHY said at once: LOFTPARAM's Close takes no point (l154).
+    if (this.closes(ctx)) {
+      ctx.report(ctx.text.message("loftPointClosedOption"), "error")
+    }
     this.backToSelect(ctx)
   }
 
@@ -852,6 +872,10 @@ export class LoftTool implements Tool {
     const { normals, param, tips } = this.law(ctx)
     const trouble = this.pointTrouble(ids, ctx)
     if (trouble) ctx.report(ctx.text.message(trouble), "error")
+    // WHY twice from the dialog: its Close fails the preview first (d02).
+    if (trouble === "loftPointClosedOption" && this.chosen) {
+      ctx.report(ctx.text.message(trouble), "error")
+    }
     const sections: LoftSection[] = []
     if (this.start) sections.push({ kind: "point", point: this.start })
     for (const id of ids) {
@@ -868,7 +892,7 @@ export class LoftTool implements Tool {
       : null
     const law = normals === 0 ? "ruled" : normals === 1 ? "smooth" : null
     const options: LoftOptions | null =
-      law && (param & 8) === 0 && tips
+      law && (param & 8) === 0
         ? {
             law,
             noTwist: (param & 1) !== 0,
@@ -963,13 +987,13 @@ export class LoftTool implements Tool {
    * loft/d01: Normal to the start made LOFTNORMALS 2's 5069.8203 with
    * LOFTNORMALS still 1; draft angles 30 and 60, magnitudes 1 and 2, the
    * console's 3813.5219 with LOFTANG1 and LOFTMAG1 untouched), else the
-   * drawing's and COntinuity's and Bulge magnitude's. Tips null where an end
-   * asks G2, which the kernel does not build.
+   * drawing's and COntinuity's and Bulge magnitude's. G2 at a point lofts
+   * as G1 (desktop loft/d02: 2565.762225594191 either way, the same area).
    */
   private law(ctx: ToolContext): {
     normals: number
     param: number
-    tips: { start: LoftTip; end: LoftTip } | null
+    tips: { start: LoftTip; end: LoftTip }
   } {
     const settings = ctx.document.getSettings()
     const chosen = this.chosen
@@ -997,13 +1021,8 @@ export class LoftTool implements Tool {
       continuity: LoftSettings["startContinuity"],
       bulge: number,
       run: LoftTip
-    ): LoftTip | null =>
-      !at
-        ? run
-        : // WHY G2 refused under Smooth Fit only: the other laws read no tip.
-          continuity === "G2" && chosen.surface === "smooth"
-          ? null
-          : { continuity: continuity === "G2" ? "G1" : continuity, bulge }
+    ): LoftTip =>
+      !at ? run : { continuity: continuity === "G2" ? "G1" : continuity, bulge }
     const start = tip(
       this.start !== null,
       chosen.startContinuity,
@@ -1016,7 +1035,7 @@ export class LoftTool implements Tool {
       chosen.endBulge,
       this.tips.end
     )
-    return { normals, param, tips: start && end ? { start, end } : null }
+    return { normals, param, tips: { start, end } }
   }
 
   /**
@@ -1054,7 +1073,7 @@ export class LoftTool implements Tool {
         close: (settings.loftParam & 8) !== 0,
         periodic: (settings.loftParam & 16) !== 0,
       },
-      // WHY a point counts: it is a section (l38); with one, unverified.
+      // WHY a point counts: a section (l38), for Close's three too (d02).
       canClose: state.ids.length + this.ends().length >= 3,
       tips: { start: this.start !== null, end: this.end !== null },
       anglePrecision: settings.anglePrecision,

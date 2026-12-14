@@ -239,6 +239,9 @@ export interface LoftSettingsEnabled {
   readonly draft: boolean
   readonly startTip: boolean
   readonly endTip: boolean
+  /** An end's bulge magnitude: at a point, and not at G0 (desktop loft/d02). */
+  readonly startBulge: boolean
+  readonly endBulge: boolean
   /** Normal to's and Draft angles' own buttons. */
   readonly endsShaped: boolean
   readonly close: boolean
@@ -248,9 +251,10 @@ export interface LoftSettingsEnabled {
 /**
  * The Loft Settings dialog's rules (desktop loft/d01): each choice's fields
  * take input only while it is chosen, the continuity lists only at an end
- * at a point; Close only with three or more sections, under Ruled or Smooth
- * Fit, and while it is checked Normal to and Draft angles cannot be chosen;
- * Periodic only under Close with Smooth Fit.
+ * at a point and its bulge only off G0 (d02); Close only with three or
+ * more sections, under Ruled or Smooth Fit, and while it is checked Normal
+ * to and Draft angles cannot be chosen; Periodic only under Close with
+ * Smooth Fit.
  */
 export function loftSettingsEnabled(
   dialog: LoftSettingsDialog,
@@ -265,6 +269,9 @@ export function loftSettingsEnabled(
     draft: settings.surface === "draft",
     startTip: smooth && dialog.tips.start,
     endTip: smooth && dialog.tips.end,
+    startBulge:
+      smooth && dialog.tips.start && settings.startContinuity !== "G0",
+    endBulge: smooth && dialog.tips.end && settings.endContinuity !== "G0",
     endsShaped: !(close && settings.close),
     close,
     periodic: close && settings.close && smooth,

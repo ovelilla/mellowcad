@@ -449,8 +449,19 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación en
      G2 en un punto) dice la última línea, como las variables. **Join multiple edges, investigado
      y no construido** (l149–l152): une aristas de un sólido elegidas en SUbobject (Ctrl en el
      escritorio) y el loft por ellas es siempre una LOFTEDSURFACE, nunca un sólido, aun en MOde
-     SOlid; aquí no hay superficies. Lo siguiente de la 7c-2: las leyes de Guides y del
-     emparejamiento.
+     SOlid; aquí no hay superficies. **Lo que el cuadro dejó sin verificar, cerrado** (14/12/2026,
+escritorio d02, l154, l155): con un punto, la continuidad y el bulge de su extremo abren con los de
+la ejecución y el bulge se apaga en G0; G2 en un punto hace el sólido de G1 (2565.762225594191 los
+dos), ya construido; Close cuenta el punto para sus tres secciones, y su OK dice dos veces
+`Point may not be used as cross section when closed option is set.` (acdb26res 9380) y la última
+línea, como el Close de LOFTPARAM al elegir el punto (l154, l155); la vista previa del sólido sigue
+detrás del cuadro y cambia con cada elección (no construida, como toda la vista previa de LOFT).
+**Las leyes de Guides, medidas y no fijadas** (14/12/2026, l156–l162): la NurbSurface de ACIS es
+un ajuste Hermite bicúbico exacto en sus nudos, y allí, con círculos o elipses semejantes, R va por
+3v² − 2v³ a lo largo de la normal de la sección en la guía y por 3v² − 2v³ + m(u)(v − 3v² + 2v³) a
+lo largo de su tangente, m una función universal del parámetro de la sección sin forma cerrada
+encontrada; una guía recta es la reglada; varias guías, pesos que pasan de sus vecinas (l140). Lo
+siguiente de la 7c-2: m(u), o el emparejamiento.
    - **7d — la intersección superficie–superficie general** (§5): puntos de partida por
      subdivisión de los dominios, marcha predictor–corrector con la tolerancia única, las curvas
      como NURBS de aristas; con ella las booleanas, SLICE y SECTION de las caras de 7b y 7c y de los

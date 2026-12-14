@@ -3389,6 +3389,7 @@
       "loftInvalid": "Le entità selezionate non sono valide.",
       "loftPointClosed": "Il punto può essere utilizzato solo con le sezioni trasversali chiuse.",
       "loftNeedsCurve": "Almeno una sezione trasversale deve essere una curva.",
+      "loftPointClosedOption": "Il punto non può essere utilizzato come sezione trasversale quando è impostata un'opzione chiusa.",
       "loftSectionAsPath": "Impossibile selezionare un profilo di sezione trasversale come profilo della traiettoria.",
       "loftPathType": "Tipo di curva della traiettoria selezionato non valido.",
       "loftGuideType": "Tipo di curva guida selezionato non valido.",

@@ -3381,6 +3381,7 @@
       "loftInvalid": "Les entités sélectionnées ne sont pas correctes.",
       "loftPointClosed": "Le point ne peut être utilisé qu'avec des coupes fermées.",
       "loftNeedsCurve": "Une coupe au moins doit être une courbe.",
+      "loftPointClosedOption": "Le point ne peut pas être utilisé comme coupe lorsque l'option fermée est définie.",
       "loftSectionAsPath": "Vous ne pouvez pas sélectionner le profil de la coupe comme profil de la trajectoire.",
       "loftPathType": "La courbe de la trajectoire sélectionnée n'est pas un type correct.",
       "loftGuideType": "La courbe de guidage sélectionnée n'est pas un type correct.",

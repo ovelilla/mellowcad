@@ -3405,6 +3405,7 @@
       "loftInvalid": "Die ausgewählten Objekte sind nicht gültig.",
       "loftPointClosed": "Punkt darf nur mit geschlossenen Querschnitten verwendet werden.",
       "loftNeedsCurve": "Mindestens ein Querschnitt muss eine Kurve sein.",
+      "loftPointClosedOption": "Ein Punkt darf nicht als Querschnitt verwendet werden, wenn die Option Geschlossen eingestellt ist.",
       "loftSectionAsPath": "Querschnittprofil darf nicht als Pfadprofil ausgewählt werden.",
       "loftPathType": "Ausgewählte Grundlinie ist kein gültiger Typ.",
       "loftGuideType": "Ausgewählte Führungskurve ist kein gültiger Typ.",

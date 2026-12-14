@@ -3428,6 +3428,7 @@ declare const source: {
       "loftInvalid": string
       "loftPointClosed": string
       "loftNeedsCurve": string
+      "loftPointClosedOption": string
       "loftSectionAsPath": string
       "loftPathType": string
       "loftGuideType": string

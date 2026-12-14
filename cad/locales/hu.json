@@ -3387,6 +3387,7 @@
       "loftInvalid": "A kiválasztott elemek nem érvényesek.",
       "loftPointClosed": "Pont csak zárt keresztmetszetekkel használható.",
       "loftNeedsCurve": "Legalább egy keresztmetszetnek görbének kell lennie.",
+      "loftPointClosedOption": "Zárt opció beállításánál pont nem használható keresztmetszetként.",
       "loftSectionAsPath": "Keresztmetszeti profilt nem lehet útvonalprofilnak választani.",
       "loftPathType": "A kijelölt útvonalgörbe nem érvényes típusú.",
       "loftGuideType": "A kijelölt vezérgörbe nem érvényes típusú.",

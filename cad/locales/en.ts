@@ -7901,6 +7901,7 @@ export const en: EngineCatalog = {
       "loftInvalid": "The selected entities are not valid.",
       "loftPointClosed": "Point may only be used with closed cross sections.",
       "loftNeedsCurve": "At least one cross section must be a curve.",
+      "loftPointClosedOption": "Point may not be used as cross section when closed option is set.",
       "loftSectionAsPath": "Cross-section profile may not be selected as path profile.",
       "loftPathType": "Selected path curve is not a valid type.",
       "loftGuideType": "Selected guide curve is not a valid type.",

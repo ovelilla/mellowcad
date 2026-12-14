@@ -362,6 +362,45 @@ describe("LOFT's POint (loft/l35–l40)", () => {
     ])
   })
 
+  it("takes no point with LOFTPARAM's Close, filtering what follows a start point out (l154)", () => {
+    const cad = console()
+    answer(cad, "LOFTPARAM", "15", "CIRCLE", "0,0,10", "10")
+    answer(cad, "CIRCLE", "0,0,20", "5")
+    expect(written(cad, "LOFT", "_PO", "0,0,0", "_ALL", "")).toEqual([
+      ...HEAD,
+      `${SELECT} _PO`,
+      "Specify loft start point:0,0,0",
+      "Point may not be used as cross section when closed option is set.",
+      `${SELECT} _ALL`,
+      "Point may not be used as cross section when closed option is set.",
+      "Point may not be used as cross section when closed option is set.",
+      "2 found",
+      "2 were filtered out",
+      SELECT,
+      " 1 cross sections selected",
+      "At least two profiles must be selected.",
+    ])
+  })
+
+  it("says an end point takes no Close before the count, after it and at Enter (l155)", () => {
+    const cad = console()
+    answer(cad, "LOFTPARAM", "15", "CIRCLE", "0,0,10", "10")
+    answer(cad, "CIRCLE", "0,0,20", "5", "LOFT", "_ALL")
+    // WHY from the point on: AutoCAD's preview says 9376 for each circle
+    // found under Close, which is not reproduced (the entry's Missing).
+    expect(written(cad, "_PO", "0,0,30", "")).toEqual([
+      `${SELECT} _PO`,
+      "Specify loft end point:0,0,30",
+      "Point may not be used as cross section when closed option is set.",
+      " 3 cross sections selected",
+      "Point may not be used as cross section when closed option is set.",
+      POINTED,
+      "Point may not be used as cross section when closed option is set.",
+      "The selected entities are not valid.",
+    ])
+    expect(solids(cad)).toHaveLength(0)
+  })
+
   it("says why an end point has nothing closed to reach, three times (l39, l40)", () => {
     const open = console()
     answer(open, "LINE", "0,0,20", "10,0,20", "")
@@ -805,14 +844,50 @@ describe("LOFT's Loft Settings dialog", () => {
     expect(brepVolume(last(cad).brep)).toBeCloseTo((Math.PI * 25 * 20) / 3, 6)
   })
 
-  it("refuses G2 at a point, which the kernel does not build", () => {
+  it("lofts G2 at a point as G1 (desktop loft/d02)", () => {
+    const g1 = console()
+    answer(g1, "CIRCLE", "0,0,20", "10", "LOFT", "_PO", "0,0,0", "_L", "", "")
     const cad = console()
-    answer(cad, "CIRCLE", "0,0,20", "5", "LOFT", "_PO", "0,0,0", "_L", "", "_S")
+    answer(
+      cad,
+      "CIRCLE",
+      "0,0,20",
+      "10",
+      "LOFT",
+      "_PO",
+      "0,0,0",
+      "_L",
+      "",
+      "_S"
+    )
     cad.runtime.answerLoftSettings({
       ...dialog(cad)!.settings,
       startContinuity: "G2",
     })
-    expect(cad.commandLog().at(-1)).toBe("The selected entities are not valid.")
+    // d02 and the console's G1 both made 2565.762225594191.
+    expect(brepVolume(last(cad).brep)).toBeCloseTo(brepVolume(last(g1).brep), 9)
+  })
+
+  it("says twice that a point takes no Close, then the last line (d02)", () => {
+    const cad = console()
+    answer(cad, "CIRCLE", "0,0,10", "10", "CIRCLE", "0,0,20", "5")
+    answer(cad, "LOFT", "_PO", "0,0,0", "_ALL", "", "_S")
+    const shown = dialog(cad)!
+    // The point counts towards Close's three sections.
+    expect(shown.canClose).toBe(true)
+    const from = cad.commandLog().length
+    cad.runtime.answerLoftSettings({ ...shown.settings, close: true })
+    expect(
+      cad
+        .commandLog()
+        .slice(from)
+        .flatMap((line) => line.split("\n"))
+    ).toEqual([
+      "Point may not be used as cross section when closed option is set.",
+      "Point may not be used as cross section when closed option is set.",
+      "The selected entities are not valid.",
+    ])
+    expect(solids(cad)).toHaveLength(0)
   })
 
   it("lofts a point with G2 left in the list under Ruled, which reads no continuity", () => {
@@ -852,6 +927,8 @@ describe("LOFT's Loft Settings dialog", () => {
       draft: false,
       startTip: false,
       endTip: false,
+      startBulge: false,
+      endBulge: false,
       endsShaped: true,
       close: false,
       periodic: false,
@@ -869,5 +946,16 @@ describe("LOFT's Loft Settings dialog", () => {
     expect(
       loftSettingsEnabled(three, { ...shown.settings, surface: "draft" })
     ).toMatchObject({ draft: true, close: false })
+    // A start point: its list takes input, its bulge only off G0 (d02).
+    const pointed = { ...shown, tips: { start: true, end: false } }
+    expect(loftSettingsEnabled(pointed, shown.settings)).toMatchObject({
+      startTip: true,
+      startBulge: false,
+      endTip: false,
+      endBulge: false,
+    })
+    expect(
+      loftSettingsEnabled(pointed, { ...shown.settings, startContinuity: "G2" })
+    ).toMatchObject({ startTip: true, startBulge: true })
   })
 })
