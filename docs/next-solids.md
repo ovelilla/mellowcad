@@ -1866,6 +1866,15 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      estrecha junto a un arco (no un círculo entero) o cuyo canto lejano no corre junto a la
      arista, la esquina de tres chaflanes y la cara base de ACIS en una arista suelta junto a una
      curva.
+     **La esquina de tres chaflanes, hecha** (14/12/2026, chamferedge/c15–c20): una sola ejecución
+     no puede tomar las tres aristas (c15: `Edges must belong to one face.`); la tercera se
+     achaflana en otra, y su plano acaba cortado por los dos chaflanes de la esquina, los tres
+     planos encontrándose en un punto de la arista entre ellos, exacto contra Brep.GetVolume y
+     GetSurfaceArea en las cinco sondas (iguales, desiguales en cada orden, 3 × 0,5 sobre dos de 1,
+     1 sobre dos de 2), en el extremo de esa arista (c23) y en el ápice de una pirámide (c21, c22);
+     un tercer chaflán tan ancho que los encuentra más allá (c24), que ACIS hace con otra
+     topología, rehusado y anotado. Quedan de la 7e la bola sobre una cara estrecha junto a un arco o cuyo
+     canto lejano no corre junto a la arista, y la cara base de una arista suelta junto a una curva.
 
 ## 5. Riesgos
 

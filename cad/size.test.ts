@@ -100,9 +100,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * face's other edges (2026-12-13), to 579 KB for LOFT's Path, its surface
  * along a path and a swept edge whose point moves (2026-12-13), to 581 KB
  * for LOFT's Guides, their words in every command language and the sweep
- * that never turns (2026-12-13).
+ * that never turns (2026-12-13), to 582 KB for a chamfer cut back by two
+ * planes across, a corner's third (2026-12-14).
  */
-const ENGINE_MAX_GZIP_BYTES = 581 * KB
+const ENGINE_MAX_GZIP_BYTES = 582 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

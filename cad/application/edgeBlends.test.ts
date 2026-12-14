@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 
 import { type CadHarness, createHarness } from "../../test/harness"
-import { brepIsClosed, brepVolume } from "../geometry/solids"
+import { brepArea, brepIsClosed, brepVolume } from "../geometry/solids"
 import type { Vec2 } from "../geometry/Vec2"
 import type { Vec3 } from "../geometry/Vec3"
 import type { Solid3dEntity } from "../domain/entities"
@@ -296,6 +296,109 @@ describe("CHAMFEREDGE", () => {
       "Distance1 = 1.00, Distance2 = 3.00"
     )
   })
+
+  it.each([
+    // Brep.GetVolume and GetSurfaceArea of each probe's MPDUMP.
+    [
+      "c16",
+      ["D", "1", "1", "5,0,10", "10,0,5"],
+      ["10,5,10"],
+      985.75,
+      580.7444263558534,
+    ],
+    [
+      "c17",
+      ["D", "1", "2", "5,0,10", "10,0,5"],
+      ["10,5,10"],
+      972.2222222222222,
+      573.6284793999944,
+    ],
+    [
+      "c18",
+      ["D", "1", "2", "5,0,10", "10,5,10"],
+      ["10,0,5"],
+      972.2222222222222,
+      573.6284793999944,
+    ],
+    [
+      "c19",
+      ["D", "1", "1", "5,0,10", "10,5,10"],
+      ["D", "3", "0.5", "10,0,5"],
+      983.4761904761905,
+      581.5835534564686,
+    ],
+    [
+      "c20",
+      ["D", "2", "2", "5,0,10", "10,0,5"],
+      ["D", "1", "1", "10,5,10"],
+      958.5833333333333,
+      565.3718433538229,
+    ],
+    // The three planes meeting at the far end of the line between the
+    // first two chamfers, which collapses.
+    [
+      "c23",
+      ["D", "0.5", "1", "5,0,10", "10,0,5"],
+      ["D", "1", "1", "10,5,10"],
+      990.4166666666666,
+      585.3686576344174,
+    ],
+  ])(
+    "chamfers a corner's third edge after its other two, the three planes meeting in a point (chamferedge/%s)",
+    (_, first, second, volume, area) => {
+      // One run cannot take the third (c15: `Edges must belong to one face.`).
+      const cad = box()
+      answer(cad, "CHAMFEREDGE", ...first, "", "")
+      const log = written(cad, "CHAMFEREDGE", ...second, "", "")
+      expect(log.join("\n")).not.toContain("Error")
+      const [solid] = solids(cad)
+      expect(brepIsClosed(solid.brep)).toBe(true)
+      expect(solid.brep.faces).toHaveLength(9)
+      expect(brepVolume(solid.brep)).toBeCloseTo(volume, 9)
+      expect(brepArea(solid.brep)).toBeCloseTo(area, 9)
+    }
+  )
+
+  it("refuses a corner's third chamfer meeting the others past their line, which ACIS makes otherwise (c24)", () => {
+    const cad = box()
+    answer(cad, "CHAMFEREDGE", "D", "1", "1", "5,0,10", "10,0,5", "", "")
+    const log = written(cad, "CHAMFEREDGE", "D", "3", "3", "10,5,10", "")
+    expect(log.at(-1)).toContain("Failure while chamfering.")
+    expect(volumes(cad)).toEqual([990.3333])
+  })
+
+  it.each([
+    ["c21", "1", 327.66196686783655, 316.59754094959544],
+    ["c22", "2", 311.96240160935815, 306.61223348208773],
+  ])(
+    "chamfers a pyramid's side edge up to its apex, cut back by the two faces across (chamferedge/%s)",
+    (_, distance, volume, area) => {
+      const cad = createHarness({})
+      answer(cad, "_PYRAMID", "0,0,0", "5", "10", "_ZOOM", "_E")
+      const { brep } = solids(cad)[0]
+      const apex = brep.vertices.find((v) => v.z > 9)!
+      const foot = brep.vertices.find((v) => v.z < 1)!
+      const mid = [0, 1, 2].map((i) =>
+        String((Object.values(apex)[i] + Object.values(foot)[i]) / 2)
+      )
+      const log = written(
+        cad,
+        "CHAMFEREDGE",
+        "D",
+        distance,
+        distance,
+        mid.join(","),
+        "",
+        ""
+      )
+      expect(log.join("\n")).not.toContain("Error")
+      const [solid] = solids(cad)
+      expect(brepIsClosed(solid.brep)).toBe(true)
+      expect(solid.brep.faces).toHaveLength(6)
+      expect(brepVolume(solid.brep)).toBeCloseTo(volume, 9)
+      expect(brepArea(solid.brep)).toBeCloseTo(area, 9)
+    }
+  )
 
   it("refuses distances past a face in ACIS's words (c04), the distances answered rolled back (solid-edits/p224)", () => {
     const cad = box(undefined, "2")

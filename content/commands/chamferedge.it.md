@@ -2,12 +2,12 @@
 title: "Comando CIMASPIGOLO (CHAMFEREDGE) in AutoCAD"
 description: "Come CIMASPIGOLO (CHAMFEREDGE) di AutoCAD smussa gli spigoli di un solido 3D: spigoli di una faccia, Anello, Distanza1 e Distanza2. Provalo."
 figure: "Un parallelepipedo visto da sud-est: CIMASPIGOLO con entrambe le distanze 6 smussa i due spigoli superiori al suo angolo anteriore, che si incontrano in una linea."
-sourceHash: "c2edadc46d42"
+sourceHash: "8befb53600fa"
 ---
 
 CIMASPIGOLO smussa gli spigoli di un solido 3D. Mostra le due distanze correnti, poi chiede uno spigolo e, dopo il primo, altri sulla stessa faccia, fino a Invio: un clic prende lo spigolo sotto il cursore, un punto digitato lo spigolo che passa per esso. Uno spigolo che con i primi non condivide alcuna faccia mostra <Message id="edgesOneFace" />, uno di un altro solido <Message id="chamferMultipleBodies" />. Man mano che gli spigoli sono presi, il solido è disegnato come sarà. Invio chiede poi di premere di nuovo Invio per accettare, o di cambiare le distanze per questo smusso; quell'Invio lo crea.
 
-La prima distanza corre lungo la faccia che gli spigoli condividono; per uno spigolo isolato, lungo la faccia che AutoCAD sceglie: la frontale, per lo spigolo anteriore superiore di un parallelepipedo, e la superiore, per il bordo di un cilindro. Accanto a una faccia curva, ogni distanza è misurata in linea retta dallo spigolo. Uno spigolo retto tra due facce piane, o lungo una faccia curva, diventa una striscia piana; lo spigolo tondo di un foro, di un bordo, di un collo su una sfera o dello spallamento di un albero una striscia di cono; qualsiasi altro spigolo, come dove un mozzo incontra un cilindro o una barra inclinata poggia su un parallelepipedo, una fascia di linee rette tra le facce. Gli smussi che si incontrano in un angolo sono uniti in una linea. Le distanze sono riproposte la volta successiva. Il solido conserva il suo layer e le sue proprietà ma perde ciò che lo ha creato: un parallelepipedo non è più un parallelepipedo. L'intero comando è un solo passo di annullamento. Il 3D di MellowCAD è solo solidi, e ancora parziale.
+La prima distanza corre lungo la faccia che gli spigoli condividono; per uno spigolo isolato, lungo la faccia che AutoCAD sceglie: la frontale, per lo spigolo anteriore superiore di un parallelepipedo, e la superiore, per il bordo di un cilindro. Accanto a una faccia curva, ogni distanza è misurata in linea retta dallo spigolo. Uno spigolo retto tra due facce piane, o lungo una faccia curva, diventa una striscia piana; lo spigolo tondo di un foro, di un bordo, di un collo su una sfera o dello spallamento di un albero una striscia di cono; qualsiasi altro spigolo, come dove un mozzo incontra un cilindro o una barra inclinata poggia su un parallelepipedo, una fascia di linee rette tra le facce. Gli smussi che si incontrano in un angolo sono uniti in una linea, e il terzo spigolo di un angolo, smussato in un'esecuzione successiva, viene tagliato dagli altri due smussi, così che i tre si incontrano in un punto. Le distanze sono riproposte la volta successiva. Il solido conserva il suo layer e le sue proprietà ma perde ciò che lo ha creato: un parallelepipedo non è più un parallelepipedo. L'intero comando è un solo passo di annullamento. Il 3D di MellowCAD è solo solidi, e ancora parziale.
 
 ## Options
 
@@ -21,7 +21,7 @@ Chiede la prima distanza, poi la seconda, ciascuna digitata o come distanza tra 
 
 ## Missing
 
-Un angolo in cui si incontrano tre spigoli smussati: qui fallisce con un errore di modellazione. Accanto a una faccia curva, uno spigolo isolato con due distanze diverse può prendere la prima lungo l'altra faccia rispetto ad AutoCAD. Le due frecce grip che AutoCAD mostra alla richiesta di accettazione, una per distanza. <Command id="CHAMFER" /> che seleziona lo spigolo di un solido, cosa che AutoCAD permette. Lo smusso disegnato come mesh mentre selezioni, e le superfici.
+Uno smusso che, accanto a una faccia curva, termina dove si incontrano due smussi o raccordi precedenti, o il terzo smusso di un angolo così largo da incontrare gli altri due oltre la linea tra loro: qui fallisce con un errore di modellazione. Accanto a una faccia curva, uno spigolo isolato con due distanze diverse può prendere la prima lungo l'altra faccia rispetto ad AutoCAD. Le due frecce grip che AutoCAD mostra alla richiesta di accettazione, una per distanza. <Command id="CHAMFER" /> che seleziona lo spigolo di un solido, cosa che AutoCAD permette. Lo smusso disegnato come mesh mentre selezioni, e le superfici.
 
 ## Questions
 

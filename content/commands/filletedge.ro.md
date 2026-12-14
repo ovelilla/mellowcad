@@ -3,7 +3,7 @@ title: "Comanda FILLETEDGE în AutoCAD: racordarea muchiilor"
 metaTitle: "FILLETEDGE în AutoCAD: racordarea muchiilor 3D"
 description: "Cum racordează comanda FILLETEDGE din AutoCAD muchiile unui solid 3D: muchiile, Chain, Loop, Radius și manipulatorul săgeată. Încercați-o gratuit în browser."
 figure: "Un paralelipiped văzut dinspre sud-est: FILLETEDGE cu raza 8 racordează cele două muchii verticale din dreapta."
-sourceHash: "cfffe85dda85"
+sourceHash: "95286f6cafdb"
 ---
 
 Comanda FILLETEDGE (racordarea muchiilor) rotunjește muchiile unui solid 3D. Spune raza curentă, apoi cere muchii, până la Enter: un clic ia muchia de sub cursor, evidențiată când treceți peste ea, iar un punct tastat ia muchia desenată prin el. Pe măsură ce muchiile sunt luate, solidul este desenat cum va fi, cu racordările la locul lor. Enter numără muchiile și vă cere să apăsați din nou Enter ca să acceptați sau să schimbați raza; acel Enter creează racordările. Doar muchiile unui singur solid: cea a altui solid primește <Message id="filletMultipleBodies" />, una luată de două ori <Message id="edgeAlreadyPicked" />.
@@ -26,7 +26,7 @@ Cere raza, tastată sau ca distanța dintre două puncte; 0 sau mai puțin prime
 
 ## Missing
 
-O racordare mai lată decât o față alăturată unei margini tăiate scurt, pe care AutoCAD o rostogolește peste muchia următoare: aici eșuează cu o eroare de modelare. Unele colțuri în care racordările se întâlnesc pe muchii cu înclinări diferite. Manipulatorul săgeată pe orice muchie în afară de prima și linia de la el până la cursor. <Command id="FILLET" /> alegând muchia unui solid, ceea ce AutoCAD permite și el. Racordarea desenată ca plasă în timp ce alegeți, și suprafețele.
+O racordare mai lată decât o față alăturată unei margini tăiate scurt, pe care AutoCAD o rostogolește peste muchia următoare: aici eșuează cu o eroare de modelare. La fel și o racordare care se termină acolo unde se întâlnesc două teșiri sau racordări anterioare. Unele colțuri în care racordările se întâlnesc pe muchii cu înclinări diferite. Manipulatorul săgeată pe orice muchie în afară de prima și linia de la el până la cursor. <Command id="FILLET" /> alegând muchia unui solid, ceea ce AutoCAD permite și el. Racordarea desenată ca plasă în timp ce alegeți, și suprafețele.
 
 ## Questions
 

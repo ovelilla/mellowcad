@@ -2,7 +2,7 @@
 title: "Polecenie ZAOKRĄGLKRAW (FILLETEDGE) w AutoCADzie"
 description: "Jak zaokrąglić krawędzie bryły 3D w AutoCADzie poleceniem ZAOKRĄGLKRAW (FILLETEDGE): krawędzie, łańcuch, pętla, promień i uchwyt strzałkowy. Wypróbuj za darmo."
 figure: "Prostopadłościan widziany z południowego wschodu: ZAOKRĄGLKRAW z promieniem 8 zaokrągla jego dwie pionowe krawędzie po prawej."
-sourceHash: "cfffe85dda85"
+sourceHash: "95286f6cafdb"
 ---
 
 Polecenie ZAOKRĄGLKRAW (FILLETEDGE) zaokrągla krawędzie bryły 3D. Podaje bieżący promień, a potem pyta o krawędzie, aż do Enter: kliknięcie bierze krawędź pod kursorem, podświetlaną, gdy kursor nad nią przechodzi, a wpisany punkt – krawędź, która przez niego przechodzi. W miarę wybierania krawędzi bryła jest rysowana tak, jak będzie wyglądać, z zaokrągleniami na miejscu. Enter liczy krawędzie i prosi o ponowne naciśnięcie Enter, aby przyjąć, albo o zmianę promienia; ten Enter tworzy zaokrąglenia. Tylko krawędzie jednej bryły: krawędź innej daje <Message id="filletMultipleBodies" />, a wybrana dwa razy <Message id="edgeAlreadyPicked" />.
@@ -25,7 +25,7 @@ Pyta o promień, wpisany albo jako odległość między dwoma punktami; 0 lub mn
 
 ## Missing
 
-Zaokrąglenie szersze niż ściana sąsiadująca z obrzeżem przyciętym do łuku, które AutoCAD przetacza przez następną krawędź: tutaj kończy się błędem modelowania. Niektóre narożniki, w których zaokrąglenia spotykają się na krawędziach o różnym nachyleniu. Uchwyt strzałkowy na krawędzi innej niż pierwsza i linia od niego do kursora. Wskazanie krawędzi bryły w poleceniu <Command id="FILLET" />, na co AutoCAD też pozwala. Zaokrąglenie rysowane jako siatka podczas wskazywania i powierzchnie.
+Zaokrąglenie szersze niż ściana sąsiadująca z obrzeżem przyciętym do łuku, które AutoCAD przetacza przez następną krawędź: tutaj kończy się błędem modelowania. Podobnie zaokrąglenie kończące się w miejscu, w którym spotykają się dwie wcześniejsze fazy lub zaokrąglenia. Niektóre narożniki, w których zaokrąglenia spotykają się na krawędziach o różnym nachyleniu. Uchwyt strzałkowy na krawędzi innej niż pierwsza i linia od niego do kursora. Wskazanie krawędzi bryły w poleceniu <Command id="FILLET" />, na co AutoCAD też pozwala. Zaokrąglenie rysowane jako siatka podczas wskazywania i powierzchnie.
 
 ## Questions
 

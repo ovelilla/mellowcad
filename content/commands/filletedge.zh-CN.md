@@ -3,7 +3,7 @@ title: "AutoCAD FILLETEDGE（圆角边）命令"
 metaTitle: "CAD 三维实体倒圆角：FILLETEDGE（圆角边）用法"
 description: "CAD 三维倒圆角怎么用：按提示顺序讲解 AutoCAD 的 FILLETEDGE 如何将三维实体的边倒圆：边、链、环、半径和箭头夹点。在浏览器中免费试用。"
 figure: "从东南方向观察的长方体：FILLETEDGE 以半径 8 将其右侧两条竖直边倒圆。"
-sourceHash: "cfffe85dda85"
+sourceHash: "95286f6cafdb"
 ---
 
 FILLETEDGE（圆角边）命令将三维实体的边倒圆。命令先显示当前半径，然后询问边，直到按 Enter 键：单击选择光标下的边（光标经过时边会亮显），输入一个点则选择穿过该点的边。每选择一条边，实体就按完成后的样子绘制，圆角已在其位置上。按 Enter 键后，命令统计边数，并提示再按一次 Enter 键接受，或修改半径；这次按 Enter 键即生成圆角。只能选择同一个实体的边：其他实体的边显示 <Message id="filletMultipleBodies" />，重复选择的边显示 <Message id="edgeAlreadyPicked" />。
@@ -26,7 +26,7 @@ FILLETEDGE（圆角边）命令将三维实体的边倒圆。命令先显示当�
 
 ## Missing
 
-比被截断的边缘旁的面还宽的圆角（AutoCAD 会使其越过下一条边）：这里会因建模错误而失败。在不同坡度的边上相接的某些圆角转角。除第一条边以外其他边上的箭头夹点，以及从夹点到光标的连线。用 <Command id="FILLET" /> 拾取实体的边（AutoCAD 也允许这样做）。拾取时以网格绘制的圆角预览，以及曲面。
+比被截断的边缘旁的面还宽的圆角（AutoCAD 会使其越过下一条边）：这里会因建模错误而失败。终止于先前两个倒角或圆角交汇处的圆角也是如此。在不同坡度的边上相接的某些圆角转角。除第一条边以外其他边上的箭头夹点，以及从夹点到光标的连线。用 <Command id="FILLET" /> 拾取实体的边（AutoCAD 也允许这样做）。拾取时以网格绘制的圆角预览，以及曲面。
 
 ## Questions
 

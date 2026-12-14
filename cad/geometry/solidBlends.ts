@@ -176,9 +176,9 @@ const key = (p: number, q: number) => (p < q ? `${p}:${q}` : `${q}:${p}`)
 /**
  * The solid with `edges` filleted or chamfered (FILLETEDGE, CHAMFEREDGE).
  * Throws `SolidBooleanError`: "unsupported" for an edge or a corner not made
- * here (a fillet wider than a face beside an arc, three chamfers at a
- * corner, fillets of two radii meeting at one), "failed" where the blend
- * does not fit (a radius wider than the faces either side, an edge whose
+ * here (a fillet wider than a face beside an arc, a blend ending where two
+ * others meet but a chamfer between planes, fillets of two radii meeting at
+ * one), "failed" where the blend does not fit (a radius wider than the faces either side, an edge whose
  * faces are tangent).
  */
 export function brepEdgesBlended(
@@ -211,6 +211,9 @@ export function brepEdgesBlended(
   const bridge = (p: number, q: number, curve: BrepCurve) => {
     bridges.set(key(p, q), addEdge(p, q, curve))
   }
+  // A strip's end of two edges, through a vertex on the edge between the
+  // faces across (chamferedge/c16): the edges in order from `from`.
+  const chains = new Map<string, { from: number; edges: number[] }>()
   // Each edge left whose end moves: where it was going, so it cannot turn.
   const moved = new Map<number, Vec3>()
   const moveEnd = (edge: number, from: number, to: number) => {
@@ -260,8 +263,86 @@ export function brepEdgesBlended(
 
   for (const [v, ends] of byVertex) {
     const around = vertexStar(brep, v)
-    if (!around) throw new SolidBooleanError("unsupported")
     const p = brep.vertices[v]
+    if (!around && ends.length === 1 && blend.kind === "chamfer") {
+      // A chamfer ending at a vertex of four planes, where two other
+      // chamfers meet (chamferedge/c16: a box's corner chamfered on two
+      // edges, then on the third) or at a pyramid's apex (c21): its plane
+      // cut back by both planes across, the two lines meeting on the edge
+      // between them, as ACIS's three planes meet in a point (985.75).
+      const { strip: i, end } = ends[0]
+      const s = strips[i]
+      const at = brep.edges.flatMap((e, x) =>
+        e.curve.kind !== "point" &&
+        x !== s.edge &&
+        (e.start === v || e.end === v)
+          ? [x]
+          : []
+      )
+      if (s.round || s.general || at.length !== 3) {
+        throw new SolidBooleanError("unsupported")
+      }
+      const ea = at.find((x) => facesOf(uses, x).includes(s.a))
+      const eb = at.find((x) => facesOf(uses, x).includes(s.b))
+      const em = at.find((x) => x !== ea && x !== eb)
+      if (ea === undefined || eb === undefined || em === undefined) {
+        throw new SolidBooleanError("unsupported")
+      }
+      const g1 = facesOf(uses, ea).find((f) => f !== s.a)
+      const g2 = facesOf(uses, eb).find((f) => f !== s.b)
+      const across = facesOf(uses, em)
+      if (
+        g1 === undefined ||
+        g2 === undefined ||
+        g1 === g2 ||
+        !across.includes(g1) ||
+        !across.includes(g2) ||
+        work[em].curve.kind !== "line"
+      ) {
+        throw new SolidBooleanError("unsupported")
+      }
+      const cut = s.cut(p)
+      const t = cut.tangent
+      const onPlane = (q: Vec3, face: number) => {
+        const plane = brep.faces[face].surface
+        if (plane.kind !== "plane") throw new SolidBooleanError("unsupported")
+        const run = dot3(plane.normal, t)
+        if (Math.abs(run) < 1e-9) throw new SolidBooleanError("unsupported")
+        const level = dot3(plane.origin, plane.normal)
+        return add3(q, scale3(t, (level - dot3(plane.normal, q)) / run))
+      }
+      const qa = onPlane(cut.onA, g1)
+      const qb = onPlane(cut.onB, g2)
+      const normal = cross3(t, sub3(cut.onB, cut.onA))
+      const far = work[em].start === v ? work[em].end : work[em].start
+      const down = sub3(vertices[far], p)
+      const meets = dot3(normal, down)
+      if (Math.abs(meets) < 1e-12) throw new SolidBooleanError("unsupported")
+      // Past the edge's far end the planes meet off it, in another
+      // topology (chamferedge/c24), not built; at that end within the
+      // tolerance, there (c23), the edge collapsing to nothing.
+      const along = dot3(normal, sub3(cut.onA, p)) / meets
+      const reach = length3(down)
+      if (!(along * reach > tolerance) || (along - 1) * reach > tolerance) {
+        throw new SolidBooleanError("unsupported")
+      }
+      const k = Math.min(1, along)
+      const va = addVertex(onEdge(vertices, work[ea], v, qa, tolerance))
+      const vb = addVertex(onEdge(vertices, work[eb], v, qb, tolerance))
+      const vm = addVertex(add3(p, scale3(down, k)))
+      moveEnd(ea, v, va)
+      moveEnd(eb, v, vb)
+      moveEnd(em, v, vm)
+      contact.set(contactKey(i, "a", end), va)
+      contact.set(contactKey(i, "b", end), vb)
+      const toM = addEdge(va, vm, { kind: "line" })
+      const fromM = addEdge(vm, vb, { kind: "line" })
+      bridges.set(key(va, vm), toM)
+      bridges.set(key(vm, vb), fromM)
+      chains.set(key(va, vb), { from: va, edges: [toM, fromM] })
+      continue
+    }
+    if (!around) throw new SolidBooleanError("unsupported")
     if (ends.length === 1) {
       // One edge ends here: its faces cut back along the edges beside it,
       // an arc or a line across the face over the end.
@@ -613,7 +694,19 @@ export function brepEdgesBlended(
       const to = startOf(next)
       if (from === to) return
       const b = bridges.get(key(from, to))
-      if (b === undefined) throw new SolidBooleanError("unsupported")
+      if (b === undefined) {
+        const chain = chains.get(key(from, to))
+        if (!chain) throw new SolidBooleanError("unsupported")
+        const edges =
+          chain.from === from ? chain.edges : [...chain.edges].reverse()
+        let at = from
+        for (const edge of edges) {
+          const reversed = work[edge].start !== at
+          out.push({ edge, reversed })
+          at = reversed ? work[edge].start : work[edge].end
+        }
+        return
+      }
       out.push({ edge: b, reversed: work[b].start !== from })
     })
     return out

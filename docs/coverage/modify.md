@@ -1691,7 +1691,7 @@ pick (**unverified**).
 
 ### `CHAMFEREDGE` · es `ACHAFLANAARISTA` · pt-BR `CHANFRARARESTA` · fr `ARETECHANFREIN` · it `CIMASPIGOLO` · de `GEFASTEKANTE` · ru `ФАСКАКРОМКИ` · pl `FAZOWKRAW` · cs `ZKOSHRANU` · hu `ÉLLETÖR`
 
-**Implemented** (filletedge/f01–f16, chamferedge/c01–c14, solid-edits/p200–p239, p265, p266, en, es
+**Implemented** (filletedge/f01–f16, chamferedge/c01–c24, solid-edits/p200–p239, p265, p266, en, es
 and pt-BR; desktop solid-edits/d04, d06): FILLETEDGE says `Radius = 1.0000` (es `Radio =`, pt-BR
 `Raio =`), FILLETRAD3D, saved in the drawing (an OPEN keeps it, p225; file version 49), and asks
 `Select an edge or [Chain/Loop/Radius]:` until Enter (es `Designe una arista o
@@ -1761,7 +1761,7 @@ box's side up the bar to the fillet, the bar's arc there with it); beside a curv
 from the edge, in the plane square to it (c09: a groove's lip bevelled 1 by 0.5 is a plane
 1.1726039 wide, √1.375, the arc's would be 1.1718; c08's cones as MPDUMP's to the sixth digit); a chain of tangent edges runs on through its
 cross-sections, two corners' fillets meet in an ellipse (f03), three at a corner in a sphere (f06),
-a corner's chamfers in a line (c01); a radius as wide as a face takes it away, and one wider
+a corner's chamfers in a line (c01), and a corner's third edge chamfered by a later run (one run cannot take it, c15: `Edges must belong to one face.`) cut back by the two chamfers there, the three planes meeting in a point on the line between them (c16–c20: Brep.GetVolume and GetSurfaceArea to the last digit, 985.75 and 580.7444263558534 at 1 × 1, unequal distances either way, 3 × 0.5 on two of 1, 1 on two of 2, c23 where they meet at that line's end), and so a pyramid's side edge up to its apex (c21, c22); a radius as wide as a face takes it away, and one wider
 rolls the ball over that face's far edge where it runs beside the edge, parallel or round the same
 axis, a cylinder or a torus tangent to the other face through it, outside the solid in a corner
 (f05: 2.5 on a 2 thick plate, its origin 2.4495 in and 0.5 under, as MPDUMP's; f13: 2.5 on a disk 2
@@ -1806,7 +1806,7 @@ its side (ISOLINES 8 on a quarter-round: one at its middle), where AutoCAD sprea
 ⌊ISOLINES × its turn⌋ of them evenly (desktop: two, at a third and two thirds).
 
 **Missing:** a fillet rolling over a face too narrow beside an arc, or whose far edge does not run
-along the edge, and a corner of three edges of a chamfer, each refused as above (phase 7); which
+along the edge, and a fillet, or a chamfer beside a curved face, ending where two other blends meet (not probed), and a corner's third chamfer wide enough to meet the other two past the line between them (c24: ACIS's 9 faces round 14 vertices, 947.6667), each refused as above (phase 7); which
 face takes a lone edge's first distance beside
 a curved face, ACIS's following no rule found (neither its faces' order nor convexity: of c08's
 neck the sphere, its shoulder the cone, its foot the floor, c09's lip and ridge the box's top,

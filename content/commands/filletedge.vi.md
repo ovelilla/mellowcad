@@ -3,7 +3,7 @@ title: "Lệnh FILLETEDGE (bo cạnh khối 3D) trong AutoCAD"
 metaTitle: "Lệnh FILLETEDGE: bo góc cạnh khối 3D trong CAD"
 description: "Cách lệnh FILLETEDGE bo tròn các cạnh của khối rắn 3D, từng dòng nhắc: các cạnh, Chain, Loop, Radius và grip mũi tên. Dùng thử miễn phí trên trình duyệt."
 figure: "Một hình hộp nhìn từ hướng đông nam: FILLETEDGE với bán kính 8 bo tròn hai cạnh đứng bên phải."
-sourceHash: "cfffe85dda85"
+sourceHash: "95286f6cafdb"
 ---
 
 Lệnh FILLETEDGE (bo cạnh) bo tròn các cạnh của một khối rắn 3D. Lệnh cho biết bán kính hiện hành, rồi hỏi các cạnh, cho đến Enter: một cú nhấp lấy cạnh dưới con trỏ, được tô sáng khi con trỏ đi qua, và một điểm được gõ lấy cạnh đi qua điểm đó. Khi các cạnh được lấy, khối rắn được vẽ như sau khi bo, các phần bo ở đúng chỗ. Enter đếm các cạnh và yêu cầu nhấn Enter lần nữa để chấp nhận, hoặc đổi bán kính; lần Enter đó tạo các phần bo. Chỉ các cạnh của một khối rắn: cạnh của khối khác báo <Message id="filletMultipleBodies" />, cạnh được lấy hai lần báo <Message id="edgeAlreadyPicked" />.
@@ -26,7 +26,7 @@ Hỏi bán kính, gõ vào hoặc là khoảng cách giữa hai điểm; 0 hoặ
 
 ## Missing
 
-Phần bo rộng hơn một mặt bên cạnh một vành bị cắt cụt, mà AutoCAD lăn qua cạnh tiếp theo: ở đây nó thất bại với lỗi dựng hình. Một số góc nơi các phần bo gặp nhau trên các cạnh có độ dốc khác nhau. Grip mũi tên trên cạnh nào ngoài cạnh thứ nhất, và đường từ grip đến con trỏ. <Command id="FILLET" /> chọn cạnh của khối rắn, điều AutoCAD cũng cho phép. Phần bo vẽ dạng mặt lưới khi bạn chọn, và bề mặt.
+Phần bo rộng hơn một mặt bên cạnh một vành bị cắt cụt, mà AutoCAD lăn qua cạnh tiếp theo: ở đây nó thất bại với lỗi dựng hình. Một phần bo kết thúc ở nơi hai đường vát hoặc phần bo có từ trước gặp nhau cũng vậy. Một số góc nơi các phần bo gặp nhau trên các cạnh có độ dốc khác nhau. Grip mũi tên trên cạnh nào ngoài cạnh thứ nhất, và đường từ grip đến con trỏ. <Command id="FILLET" /> chọn cạnh của khối rắn, điều AutoCAD cũng cho phép. Phần bo vẽ dạng mặt lưới khi bạn chọn, và bề mặt.
 
 ## Questions
 

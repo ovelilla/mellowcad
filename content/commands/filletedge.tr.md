@@ -3,7 +3,7 @@ title: "AutoCAD FILLETEDGE komutu"
 metaTitle: "AutoCAD FILLETEDGE komutu: katı kenarı"
 description: "AutoCAD FILLETEDGE bir 3D katının kenarlarını adım adım nasıl yuvarlatır: kenarlar, Chain, Loop, Radius ve ok tutamacı. Tarayıcıda ücretsiz deneyin."
 figure: "Güneydoğudan görülen bir kutu: 8 yarıçaplı FILLETEDGE, sağdaki iki dik kenarını yuvarlatıyor."
-sourceHash: "cfffe85dda85"
+sourceHash: "95286f6cafdb"
 ---
 
 FILLETEDGE (kenarı fillet) bir 3D katının kenarlarını yuvarlatır. Geçerli yarıçapı bildirir, ardından Enter tuşuna basılana kadar kenar ister: bir tıklama imlecin altındaki kenarı alır (kenar, imleç üzerinden geçerken vurgulanır), yazılan bir nokta da içinden geçen kenarı alır. Kenarlar alındıkça katı, yuvarlatmalar yerinde olmak üzere sonuçta olacağı gibi çizilir. Enter kenarları sayar ve kabul etmek için yeniden Enter tuşuna basmanızı ya da yarıçapı değiştirmenizi ister; bu Enter yuvarlatmaları oluşturur. Yalnızca tek bir katının kenarları alınır: başka bir katınınki <Message id="filletMultipleBodies" />, iki kez alınan bir kenar <Message id="edgeAlreadyPicked" /> iletisini verir.
@@ -26,7 +26,7 @@ Yarıçapı yazılarak ya da iki nokta arasındaki uzaklık olarak ister; 0 ya d
 
 ## Missing
 
-Kesik bir ağzın yanındaki bir yüzden daha geniş olan ve AutoCAD'in bir sonraki kenarın üzerinden yuvarladığı bir yuvarlatma: burada bir modelleme hatasıyla başarısız olur. Yuvarlatmaların farklı eğimdeki kenarlarda buluştuğu bazı köşeler. İlk kenar dışındaki kenarlarda ok tutamacı ve ondan imlece uzanan çizgi. AutoCAD'in buna da izin verdiği, <Command id="FILLET" /> ile bir katının kenarının seçilmesi. Seçim sırasında yuvarlatmanın mesh olarak çizilmesi ve yüzey nesneleri (surface).
+Kesik bir ağzın yanındaki bir yüzden daha geniş olan ve AutoCAD'in bir sonraki kenarın üzerinden yuvarladığı bir yuvarlatma: burada bir modelleme hatasıyla başarısız olur. Önceki iki pahın ya da yuvarlatmanın buluştuğu yerde biten bir yuvarlatma da başarısız olur. Yuvarlatmaların farklı eğimdeki kenarlarda buluştuğu bazı köşeler. İlk kenar dışındaki kenarlarda ok tutamacı ve ondan imlece uzanan çizgi. AutoCAD'in buna da izin verdiği, <Command id="FILLET" /> ile bir katının kenarının seçilmesi. Seçim sırasında yuvarlatmanın mesh olarak çizilmesi ve yüzey nesneleri (surface).
 
 ## Questions
 

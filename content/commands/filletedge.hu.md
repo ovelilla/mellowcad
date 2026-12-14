@@ -3,7 +3,7 @@ title: "AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancs"
 metaTitle: "Élek lekerekítése: ÉLLEKEREKÍT (FILLETEDGE)"
 description: "3D szilárdtest éleinek lekerekítése az AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancsával: élek, Lánc, Hurok, Sugár és a nyíl alakú fogó. Próbálja ki ingyen, online."
 figure: "Délkeletről nézett téglatest: az ÉLLEKEREKÍT 8-as sugárral lekerekíti a jobb oldali két függőleges élét."
-sourceHash: "cfffe85dda85"
+sourceHash: "95286f6cafdb"
 ---
 
 Az ÉLLEKEREKÍT (FILLETEDGE) parancs egy 3D szilárdtest éleit kerekíti le. Kiírja az aktuális sugarat, majd éleket kér az Enter billentyűig: a kattintás a kurzor alatti élt választja ki, amely kiemelve jelenik meg, amikor a kurzor áthalad rajta, a beírt pont pedig azt az élt, amelyen átmegy. Az élek kiválasztása közben a szilárdtest úgy jelenik meg, ahogy majd lesz, a lekerekítésekkel együtt. Az Enter megszámolja az éleket, és kéri, hogy az elfogadáshoz nyomja meg ismét az Enter billentyűt, vagy módosítsa a sugarat; ez az Enter hozza létre a lekerekítéseket. Csak egyetlen szilárdtest élei választhatók: egy másikéra a válasz <Message id="filletMultipleBodies" />, a kétszer kiválasztott élre <Message id="edgeAlreadyPicked" />.
@@ -26,7 +26,7 @@ A sugarat kéri, beírva vagy két pont távolságaként; 0 vagy kisebb érték 
 
 ## Missing
 
-Egy ívre rövidített perem melletti lapnál szélesebb lekerekítés, amelyet az AutoCAD átgördít a következő élen: itt modellezési hibával meghiúsul. Néhány sarok, ahol a lekerekítések eltérő dőlésű éleken találkoznak. A nyíl alakú fogó az elsőn kívül bármely más élen, és a tőle a kurzorig húzódó vonal. A szilárdtest élének kiválasztása a <Command id="FILLET" /> paranccsal, amit az AutoCAD szintén lehetővé tesz. A lekerekítés hálóként való megjelenítése kiválasztás közben, és a felületek.
+Egy ívre rövidített perem melletti lapnál szélesebb lekerekítés, amelyet az AutoCAD átgördít a következő élen: itt modellezési hibával meghiúsul. Ugyanígy az a lekerekítés is, amely ott ér véget, ahol két korábbi letörés vagy lekerekítés találkozik. Néhány sarok, ahol a lekerekítések eltérő dőlésű éleken találkoznak. A nyíl alakú fogó az elsőn kívül bármely más élen, és a tőle a kurzorig húzódó vonal. A szilárdtest élének kiválasztása a <Command id="FILLET" /> paranccsal, amit az AutoCAD szintén lehetővé tesz. A lekerekítés hálóként való megjelenítése kiválasztás közben, és a felületek.
 
 ## Questions
 
