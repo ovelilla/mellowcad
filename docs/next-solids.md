@@ -2039,6 +2039,30 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      en la arista, 1,7e-5 fuera (a 1e-5, rehusadas), y una caja girada 89,99999° sobre la arista
      común, rehusada después de la unión. Las revoluciones coaxiales cuyos perfiles comparten un tramo
      y se separan se rehúsan («unsupported», de 9 a 70 s): el apoyo parcial solo conoce extrusiones.
+     **Después, el mismo día**, del punto 2 de lo que quedaba (lo que vio la segunda lectura del
+     punto 4). El polo de una bola en el ápice de un cono, rehusado siempre: con el cono coaxial, la
+     forma cerrada ya lo hacía exacto; inclinado, la búsqueda de lazos de la marcha se rendía
+     («unresolved»), los parámetros de las dos superficies plegados en un mismo punto. Ahora, si la
+     marcha se rehúsa y el ápice cae en un polo de la esfera, se repite con la esfera girada sobre un
+     eje a escuadra del suyo (el que deja sus polos más lejos del cono): la misma superficie y el
+     mismo encuentro, que vuelve como curva en el espacio; lo demás de la booleana lee las caras con
+     su parametrización de siempre. En cuatro conos largos (la referencia, las cuerdas de la bola
+     desde el polo dentro del cono, (2ρ cos γ)³/3 por estereorradián) en las siete colocaciones,
+     exactos a 1e-12, antes rehusados en 52 de 56. Su segunda lectura (61 familias, siete
+     colocaciones, seis booleanas, contra referencias propias por rayos desde el ápice con
+     Gauss–Kronrod): 2.076 rehusadas → exactas, nada a peor, el peor a 1e-12; vio dos cosas,
+     arregladas: con el cono justo por un polo de la esfera girada quedaban vértices de más (ahora se
+     elige el eje), y con el ápice 1e-9 fuera del polo a ×1.000 tres resultados con el volumen exacto
+     pero sin cerrar para `brepIsClosed` (un vértice fuera de una cara más de lo que esta admite,
+     dentro de la tolerancia de la booleana), que el dibujo perdería al abrirse: ahora la booleana
+     rehúsa todo resultado que no cierre (las 30 suites de sólidos, igual). **Sin arreglar**: el ápice
+     a 1e-5 del polo, rehusado como antes. Del mismo punto, **medido y descartado**: la bola dentro de
+     otra que asoma 1e-4 por su polo, a ×0,01, pierde el casquete que asoma (π·1e-7 en la escala ×1,
+     exacto), de 1e-6 de alto, la tolerancia: la política de la lámina más fina que la tolerancia, no
+     la forma cerrada; a ×1, con un casquete de 1e-6, se rehúsa. Y las dos cajas que se solapan 1e-6
+     en la arista (1,7e-5 fuera, de la segunda lectura del commit anterior): la arista de una a la
+     tolerancia de las dos caras de la otra, la cuña entre ellas más fina que la tolerancia, la misma
+     política (a 9e-7 exacta, de 1,1e-6 en adelante rehusada).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

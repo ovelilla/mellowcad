@@ -183,7 +183,18 @@ export function surfacesMeet(
 ): Meeting {
   const closed = closedFormMeets(a, b, box, tolerance)
   if (closed !== "unsupported") return closed
-  const marched = marchedMeeting(a, b, box, tolerance, apart)
+  let marched = marchedMeeting(a, b, box, tolerance, apart)
+  if (marched === "unsupported" || marched === "unresolved") {
+    // WHY: a ball whose pole lies on a cone's apex, its axis aslant the
+    // cone's, folds both surfaces' parameters at one point and the search
+    // for loops refused it (the 7d-13); the meeting is the same on the ball
+    // turned about another axis, its pole away from the apex.
+    const turned = poleOffApex(a, b, tolerance)
+    if (turned) {
+      const again = marchedMeeting(turned[0], turned[1], box, tolerance, apart)
+      if (again !== "unsupported" && again !== "unresolved") marched = again
+    }
+  }
   if (marched === "unsupported" || marched === "unresolved") return marched
   return marched.map(({ curve, closed }) => ({
     kind: "spline",
@@ -191,6 +202,60 @@ export function surfacesMeet(
     closed,
   }))
 }
+
+/**
+ * Of a sphere and a cone whose apex lies on one of the sphere's poles, the
+ * same two with the sphere turned about an axis square to its own, its
+ * poles away from the apex; null for any other pair.
+ */
+function poleOffApex(
+  a: BrepSurface,
+  b: BrepSurface,
+  tolerance: number
+): [BrepSurface, BrepSurface] | null {
+  const flip = a.kind === "cone" && b.kind === "sphere"
+  const [s, c] = flip ? [b, a] : [a, b]
+  if (s.kind !== "sphere" || c.kind !== "cone") return null
+  const onPole = [1, -1].some(
+    (k) =>
+      length3(sub3(add3(s.center, scale3(s.axis, k * s.radius)), c.apex)) <=
+      tolerance
+  )
+  if (!onPole) return null
+  // WHY the axis whose poles lie furthest off the cone: the march cuts its
+  // meeting at the turned sphere's poles too, and a cone through one left
+  // a vertex there that ACIS has not (the second reading's finding).
+  const { x: e1, y: e2 } = arbitraryAxis(s.axis)!
+  const half = Math.atan(c.slope)
+  let axis = e1
+  let best = -Infinity
+  for (let k = 0; k < POLE_TURNS; k++) {
+    const turn = (Math.PI * k) / POLE_TURNS
+    const n = add3(scale3(e1, Math.cos(turn)), scale3(e2, Math.sin(turn)))
+    let gap = Infinity
+    for (const sign of [1, -1]) {
+      const d = normalize3(
+        sub3(add3(s.center, scale3(n, sign * s.radius)), c.apex)
+      )
+      if (!d) continue
+      const angle = Math.acos(Math.max(-1, Math.min(1, dot3(d, c.axis))))
+      gap = Math.min(
+        gap,
+        Math.abs(angle - half),
+        Math.abs(Math.PI - half - angle)
+      )
+    }
+    if (gap > best) {
+      best = gap
+      axis = n
+    }
+  }
+  const turned: BrepSurface = { ...s, axis, xAxis: s.axis }
+  return flip ? [c, turned] : [turned, c]
+}
+
+/** Axes square to a sphere's own tried by {@link poleOffApex}, half a turn apart in all. */
+const POLE_TURNS = 8
 
 /** The meeting where it has a closed form; `"unsupported"` where it has none here. */
 function closedFormMeets(

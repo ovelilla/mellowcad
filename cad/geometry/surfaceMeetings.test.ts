@@ -701,6 +701,110 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a ball whose pole lies on the apex of a cone aslant its axis, either first, in seven placements, exact (the 7d-13's second reading)", () => {
+    // WHY: the apex on the ball's pole folded both surfaces' parameters at
+    // one point, and the search for loops refused every boolean; marched on
+    // the ball turned about another axis, the same meeting, exact.
+    const rho = 5
+    const ball = sphereBrep({ x: 0, y: 0, z: rho }, Z, X, rho)
+    for (const [slope, tilt] of [
+      [0.3, 1e-3],
+      [0.3, 0.5],
+      [0.6, 0.4],
+      [0.15, 1.3],
+    ] as const) {
+      // A cone long enough that the ball ends inside it: what they share is
+      // the ball's chords from the pole within the cone, (2ρ cos γ)³ / 3 a
+      // unit of solid angle, γ from the ball's axis.
+      const a = { x: Math.sin(tilt), y: 0, z: Math.cos(tilt) }
+      const e = { x: Math.cos(tilt), y: 0, z: -Math.sin(tilt) }
+      let shared = 0
+      const n = 256
+      for (const { t, w } of gaussRule(0, slope, 24)) {
+        for (let k = 0; k < n; k++) {
+          const turn = (2 * Math.PI * k) / n
+          const up = Math.cos(t) * a.z + Math.sin(t) * Math.cos(turn) * e.z
+          shared +=
+            (w * 2 * Math.PI * Math.sin(t) * (2 * rho * up) ** 3) / (3 * n)
+        }
+      }
+      const h = 40
+      const r = h * Math.tan(slope)
+      const cone = roundBrep(
+        { x: h * a.x, y: 0, z: h * a.z },
+        { x: -a.x, y: 0, z: -a.z },
+        { x: 0, y: 1, z: 0 },
+        r,
+        r,
+        h,
+        0
+      )
+      const vb = (4 * Math.PI * rho ** 3) / 3
+      const vc = (Math.PI * r * r * h) / 3
+      const turn = rotation(1.1, { x: 1, y: 2, z: 3 })
+      const mirror = (p: Vec3) => turn({ x: p.x, y: -p.y, z: p.z })
+      for (const [place, dir, reflects, k] of [
+        [(p: Vec3) => p, (d: Vec3) => d, false, 1],
+        [turn, turn, false, 1],
+        [mirror, mirror, true, 1],
+        [
+          (p: Vec3) => ({ x: 0.01 * p.x, y: 0.01 * p.y, z: 0.01 * p.z }),
+          (d: Vec3) => d,
+          false,
+          0.01,
+        ],
+        [
+          (p: Vec3) => ({ x: 1000 * p.x, y: 1000 * p.y, z: 1000 * p.z }),
+          (d: Vec3) => d,
+          false,
+          1000,
+        ],
+        [
+          (p: Vec3) => {
+            const q = turn(p)
+            return { x: q.x + 1e4, y: q.y - 7e3, z: q.z + 4e3 }
+          },
+          turn,
+          false,
+          1,
+        ],
+        [
+          (p: Vec3) => {
+            const q = turn(p)
+            return { x: q.x + 1e5, y: q.y - 7e4, z: q.z + 4e4 }
+          },
+          turn,
+          false,
+          1,
+        ],
+      ] as const) {
+        const placed = (s: Brep) => brepMapped(s, place, dir, reflects, k)
+        const [b, c] = [placed(ball), placed(cone)]
+        const k3 = k * k * k
+        const measured = (
+          op: "union" | "intersect" | "subtract",
+          x: Brep,
+          y: Brep
+        ) => {
+          const result = brepBoolean(op, x, y)!
+          expect(brepIsClosed(result)).toBe(true)
+          return brepVolume(result) / k3
+        }
+        for (const [x, y] of [
+          [b, c],
+          [c, b],
+        ]) {
+          expect(measured("union", x, y)).toBeCloseTo(vb + vc - shared, 8)
+          expect(measured("intersect", x, y)).toBeCloseTo(shared, 8)
+        }
+        expect(measured("subtract", b, c)).toBeCloseTo(vb - shared, 8)
+        expect(measured("subtract", c, b)).toBeCloseTo(vc - shared, 8)
+      }
+    }
+    // WHY 240 s: 168 booleans, 23 s alone, several times that under the
+    // gate's coverage beside every other file.
+  }, 240_000)
+
   it("makes a bar whose side passes just past a cone's apex exact or refuses it, either first (a second reading's finding)", () => {
     // A bar of 2 at 1.999999 from the axis, the apex 1e-6 inside its side:
     // the bar first, its union, intersection and difference came 9.18e-3

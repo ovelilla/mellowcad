@@ -1445,7 +1445,11 @@ leaves two edges from pole to pole (i36, i37: 173.8949731 and 349.7038025, V2 E2
 cone's apex one closed edge whose vertex is the apex (i38, i39: 68.7748173 and 193.0245705, V2 E2 F3
 and V3 E3 F3); a rod passing beside a pole is measured exactly too, however near: a ball's pole
 is cut only where both surfaces pass within 1e-12 of the meeting's size (a bar 2.6e-7 beside both
-poles, cut at them as on the curve, came 1.2e-7 off, closed, before the 7d-13). Where the surfaces touch, their
+poles, cut at them as on the curve, came 1.2e-7 off, closed, before the 7d-13); a ball whose pole
+lies on a cone's apex, the cone aslant the ball's axis, combines exactly too, its meeting marched on
+the ball turned about another axis (every boolean refused before the 7d-13). A result a drawing
+could not keep, a vertex off a face by more than a closed solid allows though within the boolean's
+tolerance, is refused rather than made and lost on reopening. Where the surfaces touch, their
 meeting crossing itself there, the node is the point whose normals run along each other, put once
 on each pass through it: a ball tangent at a cone's apex to one of its rulings combines either way
 round (i52–i55: what they share 0.8π exactly, the union 306.1182119 and the cone less the ball

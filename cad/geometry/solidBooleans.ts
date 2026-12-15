@@ -74,6 +74,7 @@ import {
   BrepSurface,
   FaceDomain,
   boxOfPoints,
+  brepIsClosed,
   brepOpening,
   planarFace,
   sweptSpan,
@@ -1363,6 +1364,12 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
   ) {
     throw new SolidBooleanError("failed")
   }
+  // WHY: a drawing keeps only a closed solid (`drawingFile.ts`), and one
+  // whose vertex lies off a face by more than `brepIsClosed` allows, though
+  // within the boolean's tolerance, was made and then lost on reopening (a
+  // ball's pole on a cone's apex 1e-9 off, x1,000: the 7d-13's second
+  // reading).
+  if (!brepIsClosed(made)) throw new SolidBooleanError("failed")
   return made
 }
 
