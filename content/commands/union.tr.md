@@ -3,7 +3,7 @@ title: "AutoCAD UNION komutu"
 metaTitle: "AutoCAD UNION komutu (UNI): birleşim"
 description: "AutoCAD UNION komutu (UNI) nasıl kullanılır: 3D katılar ya da tek düzlemdeki bölgeler tek nesnede birleşir, neyi atlar, neden iki ister. Ücretsiz deneyin."
 figure: "Örtüşen iki kutu, UNION ile tek bir katıda birleştirildi: güneydoğudan, gizli çizgiler kaldırılmış görünüm."
-sourceHash: "d648f8df8042"
+sourceHash: "f4b1f08b19ad"
 ---
 
 UNION (birleşim) iki ya da daha fazla 3D katıyı tek bir katıda, tek bir düzlemde duran iki ya da daha fazla bölgeyi de tek bir bölgede birleştirir: örtüştükleri yer bir kez sayılır ve içerideki kenarlar kaybolur. İstediğiniz kadar nesne sorar, Enter onları birleştirir. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur; ne katı ne bölge olan her şey atlanır. Katılar ve bölgeler ayrı birleştirilir: bütün katılar tek katıda, bölgeler düzlem düzlem.

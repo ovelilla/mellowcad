@@ -2024,10 +2024,6 @@ function withNodes(
     }
   }
   if (found.length === 0) return [...tracks]
-  // Nodes all along a curve are surfaces touching along it, not crossing
-  // (a ball tangent at a cone's apex to one of its rulings: hundreds of
-  // pieces, minutes): refused, as a tangency along a curve is.
-  if (found.length > MAX_NODES) return null
   // Each node's point on both surfaces, put on every pass through it: on a
   // point of the track where the pass is at a span's end, else between.
   const moved = tracks.map(() => new Map<number, Vec3>())
@@ -2073,6 +2069,17 @@ function withNodes(
     const at = run[h.span] + h.s * (run[h.span + 1] - run[h.span])
     return at <= reach || run[run.length - 1] - at <= reach
   }
+  const kept = found.filter(
+    (node) => !(atPole(node.point) && node.hits.every(closing))
+  )
+  // Nodes all along a curve are surfaces touching along it, not crossing
+  // (a ball tangent at a cone's apex to one of its rulings: hundreds of
+  // pieces, minutes): refused, as a tangency along a curve is. WHY counted
+  // past a loop's corner at an apex, no node: there its branches run
+  // within the fit for some way, and pairs of their spans were found as
+  // dozens of "nodes", all of them that corner, refusing a quarter of the
+  // booleans of balls tangent at the apex of other cones, exact since.
+  if (kept.length > MAX_NODES) return null
   // Each node's point on both surfaces; nodes whose points are one, one.
   // WHY: two pairs of passes beside one touch may be found further apart
   // than nodes are matched, and Newton takes both to the touch: put on the
@@ -2081,8 +2088,7 @@ function withNodes(
   // bar first, was cut: their union the two whole, their intersection
   // nothing (1.2e-5 of 3.3e-5 off).
   const settled: { point: Vec3; hits: Hit[] }[] = []
-  for (const node of found) {
-    if (atPole(node.point) && node.hits.every(closing)) continue
+  for (const node of kept) {
     const point =
       touchPoint(la, lb, node.point, tolerance) ??
       ontoBothWith(la, lb, node.point, tolerance) ??

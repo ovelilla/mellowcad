@@ -1869,6 +1869,47 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      Halló también un toro con una barra tangente por dentro del ecuador exterior que no acababa en
      8 min (R 2,2573, ρ 0,83388, la barra de 0,47441 en 2,61677): no reproducido, 0,2 s cada
      operación.
+     **Después, el mismo día**, del punto 3 (el 2 de la 7d-11): las bolas tangentes en el ápice que
+     aún se rehusaban. De 600 booleanas (100 bolas en otros conos, sus seis operaciones), 177
+     rehusadas, 153 porque `withNodes` hallaba más de `MAX_NODES` nodos (de 9 a 24, hasta 103 a
+     ×1.000), el tope que separa un cruce de una tangencia a lo largo de una curva; pero eran la
+     esquina del lazo en el ápice, por donde sus dos ramas corren dentro del ajuste un trecho, que
+     la misma función descarta un paso después (`closing`). Ahora el tope cuenta solo los nodos que
+     quedan: rehusadas 177 → 48, ninguna fuera. En 50 bolas más, sus seis booleanas en siete
+     colocaciones (2.100): hechas 1.326 → 1.734, todas dentro de 7,5e-11 de su tamaño (≤ 6,3e-13 en
+     el origen); a un pelo, 1e-12 a 1e-7, 1.138 → 1.312; la barra dentro de una bola, idéntica; el
+     peor tiempo, 2,3 s. Su segunda lectura (13 familias con polos y ápices: varillas por los polos
+     de una bola, barras junto a un ápice, conos que comparten ápice, bolas en un toro por su polo;
+     siete colocaciones): rehusado → exacto 310, rehusado → abierto 3 (a ×1.000 y reflejada, de
+     1,8e-9 a 1,5e-8 de su volumen, como otras de esa familia ya antes), nada a peor; donde el tope
+     no saltaba el camino es el mismo; una tangencia de verdad a lo largo de una curva (dos conos
+     de un ápice a lo largo de una generatriz) sigue rehusada. La instantánea del inglés usaba este
+     caso (i52 a ×10) como la unión que el núcleo rehúsa: ahora la hace, como AutoCAD, y el mensaje
+     se enseña con un cono sobre un cilindro un pelo más estrecho. **Queda rehusado**, por causa,
+     en las 2.100 tangentes: lo que `placeOf` no puede situar (105, la lámina del cono entre las
+     ramas de la cúspide), la apertura tras un toque (70), la regla del salto de rama de `6a1b5a7a`
+     (93), el montaje de una arista usada desigual (47) y aún el tope a ×1.000 (33, hasta 90 nodos
+     fuera de la esquina); en las 2.100 a un pelo, además, `refined` sin resultado sobre la pista
+     (309) o junto a un polo (66). La segunda lectura vio, igual antes y después, una varilla
+     vertical a 1e-6 de un polo con hasta 4e-7 fuera, sin decidir si es el núcleo o su referencia.
+     **Después, el mismo día**, el punto 2 medido otra vez en HEAD, cada familia contra una integral
+     propia (las áreas de las splines partidas en sus cruces; la bola por sus latitudes; el círculo
+     racional, exacto), sus seis booleanas y siete colocaciones (en el origen, girada, reflejada,
+     ×0,01, ×1.000, a 1e4 y a 1e5), exacta a 5e-10 de max(1, V): **ninguna cifra errónea en
+     ninguna**, medido y descartado lo que queda. Las extrusiones de splines casi tangentes en su
+     extremo común (el penúltimo punto de una el de la otra más 1e-6 a 1e-2; 100 pares en el origen y
+     25 en las demás): 385 exactas, 194 rehusadas y 21 sin nada común en el origen, y en las seis
+     colocaciones de 87 a 115 exactas de 150, el resto rehusadas. Las separadas o cruzadas a menos de
+     una centésima de la tolerancia (40 pares cada una, un punto movido 1e-11 a 1e-8, o dos a lados
+     opuestos): en el origen, girada, reflejada y a ×1.000, exactas o rehusadas; a ×0,01, 1e4 y 1e5,
+     23 a 34 diferencias que son la lámina sola devueltas vacías (hasta 5,5e-9 de unos 5.000, 1e-12),
+     más fina allí que la tolerancia: la política de tomarla por contacto. El círculo racional con el
+     cilindro y con otro de otra costura (60 casos, radios a 1e-11–1e-7): exactas o rehusadas, la peor
+     aceptada a 2,3e-11 de su volumen. Las bolas de un pelo junto al ápice (60, 1e-12–1e-7 del sitio
+     tangente) y la barra un pelo dentro de una bola (60, 1e-15–1e-8): exactas o rehusadas, abiertas
+     ninguna por encima de 3e-9, la peor aceptada a 1,5e-10. Y, sin pedirla, una familia vecina con
+     cifras erróneas: la varilla vertical junto al polo de una bola que vio la segunda lectura (el
+     commit siguiente).
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

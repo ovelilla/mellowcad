@@ -1526,12 +1526,15 @@ within it, the sheet where they overlap or the slit where they part (a slab on a
 its union and intersection; the differences exact); a sheet whose area is under the volume's rounding,
 1e-18 of their size squared, is taken as their touching; a thin sliver between a cut and an edge (about 1 in 1,000
 random pairs, `solidPair`), some meetings passing a millionth beside a cone's apex (others take
-2 s) and a third of the balls tangent at a cone's apex to one of its rulings other than i52's (of
-300 on other cones, each either way round, 404 of 600 made, what they share within 1e-12 of an
-integral of its own by sections and their unions and differences within 2e-10, the rest refused,
-where AutoCAD combines i52: a result whose meeting runs through a cone's apex on such a face is
-measured once more and refused unless its faces close), and more than half of those a hair either
-side of that position (of 150, 134 of 300 made, all within 1e-9; a pair once read 3.8e-9 off was
+2 s) and a sixth of the balls tangent at a cone's apex to one of its rulings other than i52's (of
+50 on other cones, their six booleans at seven placements, 1,734 of 2,100 made, 252 of 300 as
+they stand, each within 1e-12 of an integral of its own by the ball's latitudes, 7.5e-11 of
+their size anywhere; the rest refused, where AutoCAD combines i52: a result whose meeting runs
+through a cone's apex on such a face is measured once more and refused unless its faces close;
+since the 7d-13, the loop's corner at the apex no longer counted among the nodes that make a
+meeting a tangency along a curve, 1,326 made before), and more than a third of those a hair
+either side of that position (of 50 more, 1e-12 to 1e-7 off it, 1,312 of 2,100 made, 1,138
+before; earlier, of 150, 134 of 300 made, all within 1e-9; a pair once read 3.8e-9 off was
 not found again in 200 against sections by the ball's latitudes, where sections by height, stalled
 at the poles, read one 3.7e-9; the rest refused within 3 s; fewer since the 7d-13, the rule's
 miss by the apex put back: of 1,260 booleans of 30 balls a hair, 1e-12 to 1e-6, either side of it

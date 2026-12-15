@@ -3,7 +3,7 @@ title: "Comanda SUBTRACT în AutoCAD: diferența solidelor și regiunilor"
 metaTitle: "SUBTRACT (SU) în AutoCAD: diferență"
 description: "Cum funcționează comanda SUBTRACT (SU) din AutoCAD: ce rămâne, Enter, apoi ce se scade, pentru găuri în solide și regiuni. Încercați-o gratuit în browser."
 figure: "Un cilindru scăzut dintr-un paralelipiped cu SUBTRACT, o gaură care îl străbate: întâi a fost selectat paralelipipedul, apoi cilindrul."
-sourceHash: "b3c43cc7808b"
+sourceHash: "b25e52546a8b"
 ---
 
 Comanda SUBTRACT (diferență) scade solide 3D din alte solide sau regiuni din regiuni aflate în același plan: un cilindru scăzut dintr-un paralelipiped lasă o gaură prin el, un cerc scăzut dintr-un pătrat lasă un pătrat cu o gaură. Întreabă de două ori. Întâi spune <Message id="subtractFrom" /> și cere obiectele de păstrat, până la Enter; apoi <Message id="subtractWhat" /> și cere obiectele de scăzut, până la un nou Enter. Ca în AutoCAD 2027, o selecție făcută înainte de comandă este abandonată și cerută din nou.

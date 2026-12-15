@@ -1472,17 +1472,19 @@ describe("the engine's English surface", () => {
           submit(c, "BOX", "300,0,0", "350,50", "50", "INTERSECT", "ALL", "")
         )
         .do("UNION failed", (c) =>
-          // A ball tangent at a cone's apex to one of its rulings, which the
-          // kernel refuses (modify.md, UNION's Missing).
+          // A cone on a cylinder whose base lies a hair wider: the step
+          // between them, narrower than the tolerance, no face here holds,
+          // and the kernel refuses it (modify.md, UNION's Missing).
           submit(
             c,
-            "CONE",
+            "CYLINDER",
             "0,0,0",
             "50",
             "100",
-            "SPHERE",
-            "20,0,90",
-            "22.360679774997898",
+            "CONE",
+            "0,0,100",
+            "50.0000001",
+            "60",
             "UNION",
             "ALL",
             ""

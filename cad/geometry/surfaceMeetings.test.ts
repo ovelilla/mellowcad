@@ -620,6 +620,50 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a ball tangent at a cone's apex turned and at x1,000, every boolean exact, the loop's corner there no node (the 7d-13's)", () => {
+    // WHY: the loop leaves the apex along one ruling either way, its two
+    // branches within the fit of each other for a way, and pairs of their
+    // spans were found as dozens of nodes: past `MAX_NODES` the meeting
+    // was refused, turned 0.7 about (1, 2, 3) or at x1,000, though those
+    // corners are dropped as no node a step later. Exact once they are not
+    // counted.
+    const [r, h, rho] = [
+      5.079288729466498, 6.693224983289838, 3.109488992486149,
+    ]
+    const L = Math.hypot(r, h)
+    const c = { x: (rho * h) / L, y: 0, z: h - (rho * r) / L }
+    const shared = ballConeShared(r, h, rho, c)
+    const vc = (Math.PI * r * r * h) / 3
+    const vb = (4 * Math.PI * rho ** 3) / 3
+    const turn = rotation(0.7, { x: 1, y: 2, z: 3 })
+    for (const [k, place, dir] of [
+      [1, turn, turn],
+      [
+        1000,
+        (p: Vec3) => ({ x: 1000 * p.x, y: 1000 * p.y, z: 1000 * p.z }),
+        (d: Vec3) => d,
+      ],
+    ] as const) {
+      const placed = (s: Brep) => brepMapped(s, place, dir, false, k)
+      const cone = placed(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, h, 0))
+      const ball = placed(sphereBrep(c, Z, X, rho))
+      const k3 = k * k * k
+      for (const [a, b, va] of [
+        [cone, ball, vc],
+        [ball, cone, vb],
+      ] as const) {
+        const measured = (op: "union" | "intersect" | "subtract") => {
+          const result = brepBoolean(op, a, b)!
+          expect(brepIsClosed(result)).toBe(true)
+          return brepVolume(result) / k3
+        }
+        expect(measured("intersect")).toBeCloseTo(shared, 9)
+        expect(measured("union")).toBeCloseTo(vc + vb - shared, 9)
+        expect(measured("subtract")).toBeCloseTo(va - shared, 9)
+      }
+    }
+  })
+
   it("makes a bar whose side passes just past a cone's apex exact or refuses it, either first (a second reading's finding)", () => {
     // A bar of 2 at 1.999999 from the axis, the apex 1e-6 inside its side:
     // the bar first, its union, intersection and difference came 9.18e-3
