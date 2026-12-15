@@ -1506,9 +1506,7 @@ function seamSettled(
   const { points, tangents } = track
   const start = points[0]
   if (nodes.has(start)) return track
-  if (poles.some((pole) => length3(sub3(pole, start)) <= tolerance)) {
-    return track
-  }
+  if (startsAtPole(track, poles)) return track
   const along = tangents[0]
   const found = relaxed(la, lb, start, along, dot3(along, start))
   if (!found || length3(sub3(found.point, start)) > tolerance) return track
@@ -1688,6 +1686,21 @@ function atPoles(
   const pieces: Track[] = []
   for (let k = 1; k < ends.length; k++) pieces.push(piece(ends[k - 1], ends[k]))
   return pieces
+}
+
+/**
+ * Whether a track starts at a pole or an apex where {@link atPoles} cut it:
+ * on the pole's own point, which it puts there, not one beside it. WHY not
+ * within the tolerance: a ball's pole is cut only within `POLE_ON`, and a
+ * curve passing beside one may start near it, a loop then taken as closed
+ * there, its corner no node, its seam left unsettled.
+ */
+function startsAtPole(track: Track, poles: readonly Vec3[]): boolean {
+  return poles.some((p) => samePoint(p, track.points[0]))
+}
+
+function samePoint(p: Vec3, q: Vec3): boolean {
+  return p.x === q.x && p.y === q.y && p.z === q.z
 }
 
 /** How near both surfaces a ball's pole lies, as a share of the meeting's size, to be cut as on it. */
@@ -1950,9 +1963,7 @@ function withNodes(
         const round = tx.closed ? run[run.length - 1] - between : Infinity
         const lobe = NODE_LOBE * Math.max(la0, lb0, 100 * tolerance)
         if (Math.min(between, round) <= lobe) {
-          if (poles.some((p) => length3(sub3(p, tx.points[0])) <= tolerance)) {
-            continue
-          }
+          if (startsAtPole(tx, poles)) continue
           if (!crossingLoop(la, tx, i, j, Math.max(la0, lb0))) {
             // WHY a thin lobe refused where the curve runs on from the
             // crossing less than two spans: a bar tangent outside a torus at
@@ -2069,13 +2080,11 @@ function withNodes(
   // the loop in its place, and the faces round it no longer closed: the
   // union 2.3e-6 off vol(A ∪ B) = vol(A) + vol(B) − vol(A ∩ B).
   const reach = Math.max(100 * tolerance, 1e-3 * size)
+  const cutPoles = poles.filter((pole) =>
+    tracks.some((t) => t.closed && samePoint(t.points[0], pole))
+  )
   const atPole = (q: Vec3) =>
-    poles.some(
-      (pole) =>
-        length3(sub3(pole, q)) <= reach &&
-        Math.abs(la(pole).value) <= tolerance &&
-        Math.abs(lb(pole).value) <= tolerance
-    )
+    cutPoles.some((pole) => length3(sub3(pole, q)) <= reach)
   // WHY within `reach` along it, not only at its first and last points: the
   // loop leaves the apex along one ruling either way, its two branches
   // apart only as the 3/2 power of the distance, and where they run nearer
@@ -2086,9 +2095,7 @@ function withNodes(
   // of other cones, 1 of 3).
   const closing = (h: Hit) => {
     const t = tracks[h.track]
-    const start = t.points[0]
-    if (!t.closed || !poles.some((p) => length3(sub3(p, start)) <= tolerance))
-      return false
+    if (!t.closed || !startsAtPole(t, poles)) return false
     const run = along[h.track]
     const at = run[h.span] + h.s * (run[h.span + 1] - run[h.span])
     return at <= reach || run[run.length - 1] - at <= reach

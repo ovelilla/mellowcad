@@ -3,7 +3,7 @@ title: "Comanda INTERSECT în AutoCAD: intersecția corpurilor solide"
 metaTitle: "INTERSECT (IN) în AutoCAD: intersecția solidelor"
 description: "Cum păstrează INTERSECT (IN) din AutoCAD doar partea comună a două sau mai multe solide 3D sau regiuni dintr-un plan. Încercați-o gratuit în browser."
 figure: "Un paralelipiped și o sferă care îl depășește, intersectate: partea lor comună este o sferă cu șase fețe plane, văzută dinspre sud-est."
-sourceHash: "c6dde7215520"
+sourceHash: "c6f1f8c090ed"
 ---
 
 Comanda INTERSECT (intersecție) păstrează doar ce au în comun două sau mai multe solide 3D, sau două sau mai multe regiuni dintr-un plan, și șterge restul: un paralelipiped și o sferă care îl depășește lasă o sferă cu fețe plane. Cere obiecte până la Enter, ca <Command id="UNION" />, și le trece cu vederea pe cele care nu sunt nici solide, nici regiuni. Ca în AutoCAD 2027, un set selectat înaintea ei este abandonat și cerut din nou. Solidele și regiunile sunt calculate separat, regiunile plan cu plan.

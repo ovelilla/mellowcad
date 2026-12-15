@@ -1592,7 +1592,9 @@ checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again 
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
 from the origin, at its pinch, either here or before the 7d-11), a bar whose side passes 2e-8
 beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
-is measured; a second reading's finding), seven differences of a torus and a box returned open (a
+is measured; a second reading's finding), a ball inside another poking 1e-4 out at its pole at
+×0.01 (up to 6.3e-8 of the volume off, closed: the two spheres' closed-form meeting, no march; a
+second reading's finding, 2026-12-15), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured
 about one (a bar across a torus a hair from tangent to both its top and bottom, 1e4 from the origin
 up to 4.3e-9 and 2e-8 at 1e5), two extruded splines nudged apart by less than a

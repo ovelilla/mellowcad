@@ -3,7 +3,7 @@ title: "AutoCAD SUBTRACT komutu"
 metaTitle: "AutoCAD SUBTRACT komutu (SU): çıkarma"
 description: "AutoCAD SUBTRACT komutu (SU) nasıl kullanılır: kalacak katılar ya da bölgeler, Enter, sonra onlardan çıkarılacaklar; delikler ve alanlar. Ücretsiz deneyin."
 figure: "SUBTRACT ile bir kutudan çıkarılan silindir, içinden geçen bir delik: önce kutu, sonra silindir seçildi."
-sourceHash: "efd75d718b7c"
+sourceHash: "f14ad3b4e15d"
 ---
 
 SUBTRACT (çıkarma) 3D katıları başka katılardan ya da bölgeleri aynı düzlemdeki bölgelerden çıkarır: bir kutudan çıkarılan silindir içinden geçen bir delik bırakır, bir kareden çıkarılan çember de delikli bir kare. İki kez sorar. Önce <Message id="subtractFrom" /> der ve Enter'a kadar kalacak nesneleri ister; sonra <Message id="subtractWhat" /> der ve yine Enter'a kadar çıkarılacak nesneleri ister. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur.

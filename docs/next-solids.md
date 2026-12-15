@@ -1989,6 +1989,19 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      tangente dentro de una bola, la barra junto al ápice o junto a los polos: 8.400 booleanas) salta
      sobre un resultado erróneo con que ver dónde caen los malos a esa escala: sin regla, se deja.
      `placeOf`, el salto de rama y `refined`, sin tocar.
+     **Después, el mismo día**, el punto 4: los cuatro sitios que tomaban por corte de `atPoles` que
+     una pista empezara a la tolerancia de un polo (`seamSettled`, el lóbulo de `withNodes` y su
+     `atPole` y `closing`) preguntan ahora si empieza en el propio punto del polo, que `atPoles` pone
+     allí y que `refined` y `withNodes` conservan (`startsAtPole`); `atPole`, solo junto a un polo
+     donde empieza una pista cerrada. Sin cambio en las 2.100 bolas tangentes ni en las 1.260 de la
+     barra junto a los polos (idénticas al bit). Su segunda lectura, que siguió el punto por todos los
+     pasos: 8.778 booleanas por árbol en diez familias de polos y ápices, siete colocaciones, ninguna
+     cambia de clase; en una familia construida para alcanzarlo (el eje de la bola girado para que su
+     polo quede a δ del inicio del lazo, sin cortarse) `seamSettled` decide distinto 276 veces, y el
+     peor error baja de 1,6e-12 a 7e-15 en el origen: sin caso que falle sin el cambio, sin prueba
+     nueva. Vio, igual antes y después: el polo de una bola en el ápice de un cono, rehusado siempre;
+     una bola dentro de otra que asoma 1e-4 por su polo, a ×0,01, hasta 6,3e-8 fuera (la forma
+     cerrada de dos esferas, no la marcha), sin arreglar.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
