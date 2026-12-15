@@ -836,28 +836,12 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
         1
       )
     )!
-    // WHY the ball's face first: whether the next boolean makes the rods'
-    // touch a node depends on the order of its first solid's faces. Taken
-    // ball first, as `brepBoolean` listed them until it put the second
-    // solid's first (chamferedge/c26), the union and the difference are
-    // exact; the rod's hole first, its own order now, no node, each 5e-9
-    // off about another vertex (a second reading's finding).
-    const a = { ...holed, faces: [...holed.faces].reverse() }
-    expect(a.faces[0].surface.kind).toBe("sphere")
     for (const [op, exact] of [
       ["intersect", 15.094794593002408],
       ["union", 39.49743852254785],
       ["subtract", 13.952866253342947],
     ] as const) {
       const r = brepBoolean(op, holed, b)!
-      expect(Math.abs(brepVolume(r) - exact)).toBeLessThan(1e-8)
-    }
-    for (const [op, exact] of [
-      ["intersect", 15.094794593002408],
-      ["union", 39.49743852254785],
-      ["subtract", 13.952866253342947],
-    ] as const) {
-      const r = brepBoolean(op, a, b)!
       expect(brepIsClosed(r)).toBe(true)
       expect(brepVolume(r)).toBeCloseTo(exact, 9)
     }

@@ -1632,6 +1632,49 @@ function touchVertex(brep: Brep, faces: readonly BrepFace[]): Vec3 | null {
     if (parallel(a, b, trace.point((trace.t0 + trace.t1) / 2))) continue
     return brep.vertices[ends[0]]
   }
+  // Two curved faces that share no edge there touching at a vertex: a
+  // hole's side and a bar tangent to it, each pinched to the point where
+  // their surfaces touch. WHY: the ball holed by one rod and cut by another
+  // tangent to it (7d-9), the result's touch neither face's edge, was
+  // measured about its first vertex, wherever the input's face order put
+  // it: 5e-9 off with the hole's face first, 1e-13 about either touch (open
+  // by a sliver along the rods' common normal, which every point of their
+  // tangent plane measures as nought). Planes are measured exactly about
+  // any point, and a vertex where many meet (a pyramid's apex) cost the
+  // pairs' square.
+  const at = new Map<number, Map<BrepFace, Set<number>>>()
+  for (const face of faces) {
+    if (face.surface.kind === "plane") continue
+    for (const loop of face.loops) {
+      for (const { edge } of loop) {
+        const { start, end } = brep.edges[edge]
+        for (const v of [start, end]) {
+          let own = at.get(v)
+          if (!own) at.set(v, (own = new Map()))
+          let edges = own.get(face)
+          if (!edges) own.set(face, (edges = new Set()))
+          edges.add(edge)
+        }
+      }
+    }
+  }
+  for (const v of [...at.keys()].sort((x, y) => x - y)) {
+    const list = [...at.get(v)!]
+    if (list.length < 2) continue
+    const p = brep.vertices[v]
+    const normals = list.map(([f]) =>
+      normalize3(surfaceLevel(f.surface, p).gradient)
+    )
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const [[f, fe], [g, ge]] = [list[i], list[j]]
+        const [nf, ng] = [normals[i], normals[j]]
+        if (f.surface === g.surface || !nf || !ng) continue
+        if (length3(cross3(nf, ng)) > TOUCH_SINE) continue
+        if (![...fe].some((e) => ge.has(e))) return p
+      }
+    }
+  }
   return null
 }
 

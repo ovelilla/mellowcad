@@ -1845,6 +1845,30 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      retirado: doblar la zona como el tramo de un toque, sobre el punto del encuentro donde acaba
      (`touchReach`): otro caso a 1e4 1,4e-8 fuera; y, en la resiembra, un umbral de seno, el lado
      más cercano o un alcance de 1e-3 de la caja, que no cambian nada. Sin hacer.
+     **15/12/2026**, el nodo de toque que dependía del orden de caras (desde `eeff9177` la booleana
+     pone primero las del segundo sólido, y la bola cortada por dos barras tangentes de la 7d-9 pasó
+     de exacta a 5e-9 en la unión y la resta). No era la booleana: en los dos órdenes da las mismas
+     caras, aristas (a 2e-15) y vértices, solo numerados de otro modo, y medido desde un mismo punto
+     el volumen es el mismo. Lo que cambiaba era el punto de la medida: el toque de las dos barras no
+     es arista de ninguna cara (el lado del agujero y el de la barra se pinzan en él sin compartir
+     arista), `touchVertex` no lo veía y se medía desde el primer vértice, el que tocara. El
+     resultado queda abierto por una rendija a lo largo de la normal común de las barras (5,3e-9 por
+     unidad), que cualquier punto de su plano tangente, los dos toques entre ellos, mide como nada.
+     Ahora `touchVertex` toma también un vértice donde dos caras curvas sin arista común allí tienen
+     normales paralelas (los planos no, que se miden exactos desde cualquier punto; las normales, una
+     vez por cara y vértice: en el vértice de una pirámide de 1.024 caras el par costaba 122 ms).
+     Exacta en los dos órdenes (≤ 1,9e-13); la prueba, sin la cota ni el orden invertido.
+     Su segunda lectura (que halló la causa por su cuenta): ninguna prueba distinta; el punto se
+     mueve en 60 llamadas de las suites del motor, todas a menos de 1e-12 salvo la del caso; en un
+     barrido de bolas con agujero y barra tangente al azar (125 resultados, siete colocaciones),
+     mejor 20, peor 22 (hasta 4,9e-9, de 3,6e-9), igual 11, el peor relativo de 1,1e-9 a 3,5e-10:
+     es la misma política que en un ápice, que tapa la rendija y no la cierra. **Sin arreglar**: esa
+     rendija (cerrarla es cosa de la booleana, donde las barras salen de la bola); el mismo caso
+     trasladado 1e4, a ×0,01 o girado se rehúsa («failed»), como el 55 % de las booleanas de esas
+     bolas al azar.
+     Halló también un toro con una barra tangente por dentro del ecuador exterior que no acababa en
+     8 min (R 2,2573, ρ 0,83388, la barra de 0,47441 en 2,61677): no reproducido, 0,2 s cada
+     operación.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
