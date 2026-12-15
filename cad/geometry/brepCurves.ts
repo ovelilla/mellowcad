@@ -265,18 +265,34 @@ export function traceMeetings(
   // Round a closed curve, a point past its seam is one before it: a
   // meeting within a step of the seam and of the other's end (where one
   // marched loop's vertex lies on another marched alike) runs along it too.
-  const lo = Math.min(a.t0, a.t1)
-  const span = Math.abs(a.t1 - a.t0)
-  const closed = length3(sub3(a.point(a.t0), a.point(a.t1))) <= tolerance
-  const round = (x: number) =>
-    closed && span > 0 ? lo + ((((x - lo) % span) + span) % span) : x
+  const stepsAlong = (p: EdgeTrace, q: EdgeTrace) => {
+    const lo = Math.min(p.t0, p.t1)
+    const span = Math.abs(p.t1 - p.t0)
+    const closed = length3(sub3(p.point(p.t0), p.point(p.t1))) <= tolerance
+    const round = (x: number) =>
+      closed && span > 0 ? lo + ((((x - lo) % span) + span) % span) : x
+    const ahead = (p.t1 - p.t0) * 0.01
+    return (x: number) =>
+      [round(x - ahead), round(x + ahead)].some(
+        (y) =>
+          y >= lo &&
+          y <= lo + span &&
+          traceNearest(q, p.point(y)).distance <= tolerance
+      )
+  }
+  const aStepsAlong = stepsAlong(a, b)
+  const bStepsAlong = stepsAlong(b, a)
   // A piece lying wholly along the other meets it only at its ends, however
   // short: a step either way from a meeting inside it, at a hundredth of
   // the other, passed both its ends (a stretch 0.012 long of one marched
   // loop beside another, cut four times between them).
-  let wholly: boolean | undefined
-  const bAlongA = () =>
-    (wholly ??= pb.every((p) => traceNearest(a, p).distance <= tolerance))
+  const wholly = (p: Vec3[], q: EdgeTrace) => {
+    let found: boolean | undefined
+    return () =>
+      (found ??= p.every((x) => traceNearest(q, x).distance <= tolerance))
+  }
+  const bAlongA = wholly(pb, a)
+  const aAlongB = wholly(pa, b)
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < n; j++) {
       if (length3(sub3(pa[i], pb[j])) > 2 * reach) continue
@@ -319,15 +335,18 @@ export function traceMeetings(
         gap <= tolerance &&
         (settled || gap <= tolerance * 1e-6)
       ) {
-        // Running along each other, they meet nowhere but at the ends.
-        const ahead = (a.t1 - a.t0) * 0.01
-        const along = [round(s - ahead), round(s + ahead)].some(
-          (x) =>
-            x >= Math.min(a.t0, a.t1) &&
-            x <= Math.max(a.t0, a.t1) &&
-            traceNearest(b, a.point(x)).distance <= tolerance
-        )
-        if (!along && !bAlongA()) push(s)
+        // Running along each other, they meet nowhere but at the ends: a
+        // step either way along each stays on the other. WHY each, the
+        // pair's and not the order's: two loops marched apart of one meeting
+        // (trimmed tori on the cut between them, a circle swept along two
+        // arcs) ran together for 0.036 and crossed at 2.6e-15 inside it; a
+        // hundredth of the longer stepped past both ends, a hundredth of the
+        // shorter stayed on, and only the longer was cut there: the union,
+        // one torus's edge cut at a vertex no other edge reached, was
+        // refused. Cut now in both. Either's step alone would drop a short
+        // edge's true crossing at a few degrees (a second reading's find).
+        if (!(aStepsAlong(s) && bStepsAlong(t)) && !bAlongA() && !aAlongB())
+          push(s)
       }
     }
   }

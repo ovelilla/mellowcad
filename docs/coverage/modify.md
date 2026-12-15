@@ -1517,7 +1517,10 @@ two cylinders whose axes cross with radii apart by 1e-12 to 1e-9 of theirs, or w
 solids whose sides continue one into the other along an edge with their curves there 1e-12 to ten
 times the tolerance apart (an extruded rational circle on a cylinder a hair wider or narrower, or
 on another drawn from any point, a cone on a cylinder so: a step between them narrower than the tolerance, which no face here holds;
-their intersection and differences made); the
+their intersection and differences made); the intersection and the long one's difference of two
+extruded splines whose edges share a stretch shorter than a hundredth of the longer, 1e5 from the
+origin with the long one first (the meetings found all along the stretch cut both edges into
+pieces too small to sort; exact elsewhere and the other way round); the
 sheet between two extruded splines that reach their shared end nearly along one tangent and cross
 again by it (a difference that holds it, and every operation where it is thinner than the
 tolerance, the rest exact), and the difference that is the sheet alone between two extruded
@@ -1534,9 +1537,15 @@ they stand, each within 1e-12 of an integral of its own by the ball's latitudes,
 their size anywhere; the rest refused, where AutoCAD combines i52: a result whose meeting runs
 through a cone's apex on such a face is measured once more and refused unless its faces close;
 since the 7d-13, the loop's corner at the apex no longer counted among the nodes that make a
-meeting a tangency along a curve, 1,326 made before), and more than a third of those a hair
+meeting a tangency along a curve, 1,326 made before; of 50 others, 1,797 made, 1,720 before a
+loop's cut a hair from its seam no longer left a piece of no length cutting the ball's face
+1e5 from the origin; the rest refused, by cause: patches `placeOf` cannot sort, 117; an opening
+after a touch, 87, all but one 1e5 from the origin, each exact as measured past the check, up to
+1.3e-7 open where the tolerance is 1e-4; the meeting's branch jump or its spans after the nodes,
+87; the rest, 12), and more than a third of those a hair
 either side of that position (of 50 more, 1e-12 to 1e-7 off it, 1,312 of 2,100 made, 1,138
-before; earlier, of 150, 134 of 300 made, all within 1e-9; a pair once read 3.8e-9 off was
+before; of 50 others, 1,427, 1,364 before the seam's piece; refused besides where a span's check
+settles nowhere on the track, 195, or by a pole, 72; earlier, of 150, 134 of 300 made, all within 1e-9; a pair once read 3.8e-9 off was
 not found again in 200 against sections by the ball's latitudes, where sections by height, stalled
 at the poles, read one 3.7e-9; the rest refused within 3 s; fewer since the 7d-13, the rule's
 miss by the apex put back: of 1,260 booleans of 30 balls a hair, 1e-12 to 1e-6, either side of it

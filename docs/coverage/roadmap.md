@@ -102,7 +102,9 @@ us to walk again, whereas a command costs the same before or after it.
    the sheet between them refused (2026-12-06, modify.md); a touch between faces that share no edge
    measured about, balls tangent at a cone's apex no longer refused for their loop's corner, a ball's
    pole cut only where a meeting passes through it, a revolve far along its axis measured square to
-   it, the rest of the 7d-12's wrong figures measured and none found (2026-12-15, modify.md).
+   it, the rest of the 7d-12's wrong figures measured and none found (2026-12-15, modify.md); the
+   circle on the inside of a corner between two arcs no longer refused (draw.md), nor balls tangent
+   at a cone's apex 1e5 from the origin for a piece of no length by their loop's seam (modify.md).
    Next, the rest of 7d-13 (a pyramid's tip, the balls still refused, the corner where both offsets
    shrink, faces lying on each other in part, Hidden's cost), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings

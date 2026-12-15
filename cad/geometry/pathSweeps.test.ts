@@ -1099,11 +1099,12 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
   })
 
   it("holds a rectangle or a circle on the inside of a corner between two arcs closed, Euler's and exact, or a circle refused", () => {
-    // A circle may be refused (along VALLEY 4 of 30: the union of the two
-    // trimmed pieces, `1 boolean operation(s) failed.`), never a wrong
-    // figure; most are made. WHY 6 runs, a rectangle counted made (it never
-    // is refused): over 3, a circle refused and none made failed one gate in
-    // some 35 (the 7d-8's); over 6, one in some 60,000.
+    // A circle may be refused, never a wrong figure; most are made (along
+    // VALLEY 4 of 30 were refused, the union of the two trimmed pieces,
+    // none of 150 since the 7d-13: `traceMeetings`). WHY 6 runs, a
+    // rectangle counted made (it never is refused): over 3, a circle refused
+    // and none made failed one gate in some 35 (the 7d-8's); over 6, one in
+    // some 60,000.
     let made = 0
     let refused = 0
     withTimeLimit(SWEEPS_TIME_LIMIT, () =>
@@ -1190,6 +1191,42 @@ describe("pathSweepBrep, against MASSPROP's volumes", () => {
       )
     )
     expect(made).toBeGreaterThanOrEqual(refused)
+  })
+
+  it("sweeps a circle on the inside of the corner between two arcs along VALLEY, the tori's meeting cut alike in either piece, exact (the 7d-13's)", () => {
+    // WHY: the two trimmed tori meet the cut's cylinder along one loop,
+    // each marched apart; they run along each other only on a stretch 0.036
+    // long, where they cross at 2.6e-15. A step a hundredth of the longer
+    // piece passed both its ends and cut it there; one a hundredth of the
+    // shorter stayed on it and did not: the union, one torus's edge cut at
+    // a vertex no other edge reached, was refused (11 % of such circles).
+    const [c, rho, z] = [
+      3.6747347116470337, 1.2344668954610825, 0.4852256774902344,
+    ]
+    const ring: PlanarProfile = {
+      axes: level,
+      elevation: 0,
+      faces: [
+        {
+          loops: [
+            [
+              {
+                kind: "arc",
+                center: { x: -c, y: z },
+                radius: rho,
+                startAngle: 0,
+                sweep: 2 * Math.PI,
+              },
+            ],
+          ],
+        },
+      ],
+    }
+    const brep = swept(ring, p(0, 0), VALLEY)!
+    expect(brepIsClosed(brep)).toBe(true)
+    expect(eulerHolds(brep)).toBe(true)
+    const exact = roundIn(valleyOffset, c, rho)
+    expect(Math.abs(brepVolume(brep) / exact - 1)).toBeLessThan(1e-11)
   })
 
   it("holds a rectangle on a turn's inside beside an arc closed, Euler's and exact", () => {

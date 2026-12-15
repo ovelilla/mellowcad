@@ -1184,8 +1184,26 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
                   [trace.t0, s1 - (trace.t1 - trace.t0)],
                 ]
               : [[s0, s1]]
+          // WHY, of one cut across its seam, not a part whose ends are one
+          // vertex and that keeps within the tolerance of it: a ball tangent
+          // at a cone's apex 1e5 from the origin, its loop's one cut (the
+          // apex) 1.8e-11 along from its seam, left a part 1.6e-11 long,
+          // taken for the apex's point and cutting the ball's face there
+          // both ways, which no assembly closes (84 of 300 such booleans at
+          // 1e5 refused). The other part closes on that vertex.
+          const sliver = ([p0, p1]: [number, number]) => {
+            const start = pool.find(trace.point(p0))
+            return (
+              start >= 0 &&
+              pool.find(trace.point(p1)) === start &&
+              length3(sub3(trace.point((p0 + p1) / 2), trace.point(p0))) <=
+                tolerance
+            )
+          }
           const parts = split.filter(
-            ([p0, p1]) => p1 - p0 > 1e-12 * (trace.t1 - trace.t0)
+            (part) =>
+              part[1] - part[0] > 1e-12 * (trace.t1 - trace.t0) &&
+              (split.length === 1 || !sliver(part))
           )
           for (const [p0, p1] of parts) {
             const mid = trace.point((p0 + p1) / 2)

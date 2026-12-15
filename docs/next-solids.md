@@ -41,7 +41,8 @@ y diferencias exactas, la unión que pide un escalón más estrecho que la toler
 barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026), y el 15/12/2026
 el punto de medida que dependía del orden de caras, las bolas tangentes en el ápice que rehusaba el
 tope de nodos, el polo de una bola cortado solo donde el encuentro pasa por él, la revolución lejos
-a lo largo de su eje medida bien y lo demás de su punto 2 medido sin cifras erróneas; la 7c-2, en parte
+a lo largo de su eje medida bien y lo demás de su punto 2 medido sin cifras erróneas, y después el
+círculo entre dos arcos por VALLEY y las bolas tangentes a 1e5 que rehusaba el montaje; la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
 una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
@@ -1953,6 +1954,41 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      toros, sobre el plano bisector de la esquina, va partido en un vértice para la cara de un toro
      y entero para la del otro (un vértice al que no llega ninguna otra arista), sin arreglar; es la
      misma salida que 47 de las bolas tangentes en el ápice.
+     **Después, el mismo día**, el punto 1 de lo que quedaba (la unión de toros por VALLEY) y las
+     rehusadas en el montaje de las bolas tangentes, dos causas distintas. VALLEY: los dos toros
+     recortados tocan el cilindro del corte en un mismo lazo, marchado aparte en cada pieza; corren
+     juntos solo 0,036 y se cruzan dentro a 2,6e-15. `traceMeetings` descartaba el cruce si un paso
+     de una centésima de la primera curva seguía sobre la otra: desde la arista larga el paso salía
+     del tramo común y la cortaba, desde la corta no. Ahora la decisión es del par: se descarta solo
+     si los pasos de las dos siguen sobre la otra (o una va entera a lo largo de la otra), y se corta
+     en las dos. Rehusados 12 → 0 de 150 círculos, el peor a 1,3e-11 de su integral. La primera forma,
+     descartar si cualquiera de los dos pasos sigue, la rechazó su segunda lectura: pierde el cruce
+     verdadero de una arista corta a pocos grados (una región de spline de 0,1 que roza otra, rehusada
+     en el origen, 18 booleanas). La de ahora, la suya: 364 rehusadas → exactas, 14 exactas →
+     rehusadas, ninguna fuera ni abierta; las 14, dos extrusiones de splines con un tramo común más
+     corto que una centésima de la larga, a 1e5 y la larga primero (los cruces hallados a lo largo del
+     tramo cortan las dos aristas en piezas que no se pueden clasificar; antes solo una), anotadas.
+     Las 47 «assembled» de las bolas no eran esto (idénticas con y sin el cambio): 84 de 86 a 1e5, el
+     único corte del lazo (el ápice) a 1,8e-11 de su costura, y el lazo partido allí dejaba un tramo
+     de 1,6e-11 con los dos extremos en un vértice, tomado por el punto del ápice y cortando la cara
+     de la bola en los dos sentidos. Ahora, de un lazo partido por su costura, no es tramo la parte
+     cuyos extremos son un mismo vértice del conjunto y que no se aparta de él más que la
+     tolerancia (la identidad, propuesta por su segunda lectura en lugar de la distancia: cierra una
+     ventana de una a dos tolerancias). En 50 bolas tangentes y 50 a un pelo, sus seis booleanas en
+     siete colocaciones: hechas 1.720 → 1.797 y 1.364 → 1.427 de 2.100, el montaje 86 y 71 → 0, nada
+     peor. Su segunda lectura: 70 de 5.712 rehusadas → exactas, todas a 1e4 y 1e5, ninguna a peor.
+     Del punto 2, las rehusadas que quedan en esas 2.100 tangentes y 2.100 a un pelo, por causa:
+     `placeOf` 117 y 177; la apertura tras un toque 87 y 88; el salto de rama o los tramos tras los
+     nodos 87 y 72; el tope de nodos (`withNodes` sin resultado) 6 y 48; `refined` sin resultado
+     sobre la pista 0 y 195, junto a un polo 0 y 72, sobre un tramo añadido 0 y 21; el extremo de una
+     curva abierta dentro de las dos caras, 6 y 0 (a ×1.000). **Medido y descartado**: la apertura.
+     Las 175 rehusadas por ella, medidas saltándose el control, son exactas (la peor a 3,7e-11), con
+     aperturas de 3e-9 a 1,3e-7; 165 a 1e5, donde la tolerancia es 1e-4 y el ajuste de la marcha
+     crece con ella. Una cota proporcional a la tolerancia las haría casi todas, pero el control está
+     para lo que no se conoce, y en ninguna familia medida (el toro con una barra tangente, la barra
+     tangente dentro de una bola, la barra junto al ápice o junto a los polos: 8.400 booleanas) salta
+     sobre un resultado erróneo con que ver dónde caen los malos a esa escala: sin regla, se deja.
+     `placeOf`, el salto de rama y `refined`, sin tocar.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
