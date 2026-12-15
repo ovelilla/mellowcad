@@ -1426,7 +1426,10 @@ boxes at a corner unite into V20 E30 F12, 2375 (k01), side by side into one box 
 apart into one solid of two shells (k03), a box drilled through V10 E14 F7 (k04), a sphere cut by a
 box V1 E1 F2 (k07), two cylinders of one radius in four elliptical arcs (k06, 2474.9260), of two
 in ACIS's cubic through their quartic (k05); solids touching at a point or along a line unite into
-one (s04). **Where no closed form meets two faces** (phase 7d; ssi/i01–i32, MPDUMP and MASSPROP)
+one (s04), two touching along an edge keeping it one edge of four faces, as ACIS does (k09: boxes
+edge to edge, V14 E23 F12, one shell; ssi/i79: two extruded splines back to back along their shared
+stretch and touching along their shared end, V10 E17 F8, 14111.4583333), and such a solid combines
+again. **Where no closed form meets two faces** (phase 7d; ssi/i01–i32, MPDUMP and MASSPROP)
 the kernel marches their meeting (`geometry/surfaceMeetings.ts`): cylinders whose axes miss or
 cross askew (i01–i04, i20), a cone with a cylinder or a cone (i05, i06, i27), a torus with a
 cylinder (i24, i28), a sphere with a rod off its centre, a SWEEP along a spline with a box, a
@@ -1501,9 +1504,7 @@ leaves the solids as they were.
 
 **Missing:** surfaces (no such object here); two faces whose surfaces lie on each other over only
 part of where their faces overlap and part away but extrusions of splines (two general sweeps, NURBS
-or revolutions that run together and then apart), and two such extrusions touching face to face
-along their shared stretch, each on its own side (their union refused; their intersection and
-differences made); two faces a hair apart, within ten times the tolerance (two such prisms
+or revolutions that run together and then apart); two faces a hair apart, within ten times the tolerance (two such prisms
 whose tops lie 1e-5 apart), and faces taken to lie on each other, or two planes taken as one
 where either is bounded by a spline or a swept edge, that cross or part there by more than a
 hundredth of the tolerance, such planes by more than a ten-thousandth where a spline or swept edge

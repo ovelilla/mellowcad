@@ -565,6 +565,10 @@ el dueño dio a las sesiones el 6/11).
    coreano, ARRAYPOLAR, ARRAYRECT y ELLIPSE en inglés) hasta la cuota, en la duodécima
    (`/es/docs/commands/polygon`): 2.502 en la cola, rehecha del sitemap, que con el rumano tiene ya
    2.853 URL.
+   **15/12, 19:49 UTC (sesión de la 7d-13):** la tanda del día, 11 pedidas (POLYGON en español, COPY
+   y MOVE en italiano, LINE en japonés, ARC e INSERT en portugués y cinco ejercicios en portugués:
+   bearing-block, flange, gasket, isometric-block y l-bracket) hasta la cuota, en la duodécima
+   (`/pt-br/docs/exercises/link`): 2.491 en la cola, del mismo sitemap de 2.853 URL.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la

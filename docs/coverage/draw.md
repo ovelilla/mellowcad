@@ -2628,7 +2628,10 @@ twist round a turn (s93: 720 lists `0`; s99: −90 `270`). The palette's Geometr
 its history kept (a length scaled with it, **unverified**).
 
 **Missing:** the corner between two arcs reached through an offset shrinking into it where the
-second's shrinks too (s185, 90.8398: both pieces kept, cut by a rule no probe pinned), or with more
+second's shrinks too (s185: both pieces kept, each less what lies past the other's outer wall within
+the other's angles, `Brep.GetVolume` 90.8371223 where MASSPROP's 90.8398 is ACIS's own measure, but
+of 47 random such corners whose pieces cross AutoCAD keeps that in 22, and else the first piece up to
+the second's outer wall alone or a general surface swept round the corner, by no rule found), or with more
 pieces than those two arcs, or a profile not convex, leaning across itself or whose end at the corner
 does not lie in the second piece's hole (each **unverified** in AutoCAD), refused here with `Unable to
 sweep 1 selected objects.`; the tie of a level tangent along a spline, an ellipse or an arc out of

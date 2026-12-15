@@ -9,6 +9,7 @@ import {
   type BrepSurface,
   boxBrep,
   brepIsClosed,
+  brepMapped,
   brepVolume,
 } from "../geometry/solids"
 import { SolidBooleanError, brepBoolean } from "../geometry/solidBooleans"
@@ -201,6 +202,74 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     // A lies wholly in B: nothing is left of it.
     expect(brepBoolean("subtract", a, b)).toBeNull()
   })
+
+  it("unites two lying back to back along their stretch and touching along their shared end, either first, in seven placements, as AutoCAD does (ssi/i79)", () => {
+    // WHY: where both splines end the two solids touch along a line, which
+    // the union kept used twice each way and refused; AutoCAD unites them,
+    // V10 E17 F8, 14111.458333333334 (i79's MPDUMP).
+    const a = prism(A, 10)
+    const b = slab(B, 10)
+    const va = 10 * areaUnder(splineOf(A))
+    const vb = 10 * (1500 - areaUnder(splineOf(B)))
+    expect(va + vb).toBeCloseTo(14111.458333333, 8)
+    const c = Math.cos(0.7)
+    const s = Math.sin(0.7)
+    const turn = (v: { x: number; y: number; z: number }) => ({
+      x: c * v.x - s * v.z,
+      y: v.y,
+      z: s * v.x + c * v.z,
+    })
+    const flip = (v: { x: number; y: number; z: number }) => ({
+      ...turn(v),
+      y: -v.y,
+    })
+    const same = (v: { x: number; y: number; z: number }) => v
+    for (const [map, k, far, reflects] of [
+      [same, 1, 0, false],
+      [turn, 1, 0, false],
+      [flip, 1, 0, true],
+      [same, 0.01, 0, false],
+      [same, 1000, 0, false],
+      [turn, 1, 1e4, false],
+      [turn, 1, 1e5, false],
+    ] as const) {
+      const at = (x: Brep) =>
+        brepMapped(
+          x,
+          (p) => {
+            const q = map(p)
+            return {
+              x: k * q.x + far,
+              y: k * q.y - 0.7 * far,
+              z: k * q.z + 0.4 * far,
+            }
+          },
+          map,
+          reflects,
+          k
+        )
+      const [pa, pb] = [at(a), at(b)]
+      for (const [x, y] of [
+        [pa, pb],
+        [pb, pa],
+      ]) {
+        const both = brepBoolean("union", x, y)!
+        expect(sound(both) / k ** 3).toBeCloseTo(va + vb, 7)
+        expect([
+          both.vertices.length,
+          both.edges.length,
+          both.faces.length,
+        ]).toEqual([10, 17, 8])
+      }
+    }
+    // The rest at the origin: they never made the line an edge of four.
+    expect(brepBoolean("intersect", a, b)).toBeNull()
+    expect(brepBoolean("intersect", b, a)).toBeNull()
+    expect(sound(brepBoolean("subtract", a, b))).toBeCloseTo(va, 7)
+    expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(vb, 7)
+    // WHY 300 s: 14 unions of spline faces, 13 s alone; several times that
+    // under the gate's coverage beside every other file.
+  }, 300_000)
 
   it("unites one with the other cut by a slanted box across their stretch (a second reading's finding)", () => {
     // WHY: the union keeps two faces of A's surface across the box's cut; a

@@ -12,6 +12,7 @@ import {
   torusBrep,
   brepArea,
   brepIsClosed,
+  brepMapped,
   brepVolume,
   roundBrep,
   sphereBrep,
@@ -95,6 +96,92 @@ describe("booleans of solids", () => {
     expect(counts(r)).toEqual({ v: 16, e: 24, f: 12 })
     expect(solidInertia(brepMoments(r)).centroid.x).toBeCloseTo(15, 9)
   })
+
+  it("unites boxes touching along an edge into one, the edge one of four faces as ACIS keeps it (union/k09), and combines that again, in seven placements", () => {
+    // WHY: each piece of a result had to be used once each way; two solids
+    // touching along a line use it twice, and the union was refused.
+    const a = box(0, 0, 0, 10, 10, 10)
+    const b = box(10, 10, 0, 10, 10, 10)
+    // Rows are a rotation, then the scale, the shift and whether it reflects.
+    const c = Math.cos(1.1)
+    const s = Math.sin(1.1)
+    const turn = [
+      [c, -s, 0],
+      [s * 0.6, c * 0.6, -0.8],
+      [s * 0.8, c * 0.8, 0.6],
+    ]
+    const flip = turn.map(([x, y, z]) => [x, -y, z])
+    const one = [
+      [1, 0, 0],
+      [0, 1, 0],
+      [0, 0, 1],
+    ]
+    const places = [
+      [one, 1, 0, false],
+      [turn, 1, 0, false],
+      [flip, 1, 0, true],
+      [one, 0.01, 0, false],
+      [one, 1000, 0, false],
+      [turn, 1, 1e4, false],
+      [turn, 1, 1e5, false],
+    ] as const
+    for (const [m, k, far, reflects] of places) {
+      const rows = m as readonly (readonly number[])[]
+      const apply = (v: Vec3): Vec3 => ({
+        x: rows[0][0] * v.x + rows[0][1] * v.y + rows[0][2] * v.z,
+        y: rows[1][0] * v.x + rows[1][1] * v.y + rows[1][2] * v.z,
+        z: rows[2][0] * v.x + rows[2][1] * v.y + rows[2][2] * v.z,
+      })
+      const at = (b: Brep) =>
+        brepMapped(
+          b,
+          (p) => {
+            const q = apply(p)
+            return {
+              x: k * q.x + far,
+              y: k * q.y - 0.7 * far,
+              z: k * q.z + 0.4 * far,
+            }
+          },
+          apply,
+          reflects,
+          k
+        )
+      const both = brepBoolean("union", at(a), at(b))!
+      expect(brepIsClosed(both)).toBe(true)
+      expect(counts(both)).toEqual({ v: 14, e: 23, f: 12 })
+      const volume = (r: Brep | null) => (r ? brepVolume(r) / k ** 3 : 0)
+      expect(volume(both)).toBeCloseTo(2000, 6)
+      // A box across the edge, one through it, the top half off, the
+      // corner that fills an L, and the pair itself.
+      for (const [other, union, common] of [
+        [box(5, 5, 2.5, 10, 10, 5), 2250, 250],
+        [box(5, 5, -10, 10, 10, 30), 4500, 500],
+        [box(0, 0, 5, 20, 20, 10), 5000, 1000],
+        [box(10, 0, 0, 10, 10, 10), 3000, 0],
+        [both, 2000, 2000],
+      ] as const) {
+        const o = other === both ? both : at(other)
+        const v = brepVolume(o) / k ** 3
+        for (const [x, y] of [
+          [both, o],
+          [o, both],
+        ]) {
+          expect(volume(brepBoolean("union", x, y))).toBeCloseTo(union, 6)
+          expect(volume(brepBoolean("intersect", x, y))).toBeCloseTo(common, 6)
+        }
+        expect(volume(brepBoolean("subtract", both, o))).toBeCloseTo(
+          2000 - common,
+          6
+        )
+        expect(volume(brepBoolean("subtract", o, both))).toBeCloseTo(
+          v - common,
+          6
+        )
+      }
+    }
+    // WHY 120 s: 7 s alone, past the default under the gate's coverage.
+  }, 120_000)
 
   it("drills a cylinder through a box (union/k04, regions/p344)", () => {
     const r = brepBoolean(

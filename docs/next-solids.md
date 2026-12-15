@@ -2002,6 +2002,43 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      nueva. Vio, igual antes y después: el polo de una bola en el ápice de un cono, rehusado siempre;
      una bola dentro de otra que asoma 1e-4 por su polo, a ×0,01, hasta 6,3e-8 fuera (la forma
      cerrada de dos esferas, no la marcha), sin arreglar.
+     **Después, el mismo día** (otra sesión), del punto 1 de lo que quedaba (los 3 a 5 de la 7d-11).
+     La esquina de s185, sondada otra vez con MPDUMP: su `Brep.GetVolume` es 90.8371223, no el
+     90.8398 de MASSPROP (la medida de ACIS, como en FILLETEDGE); la regla candidata (cada tramo
+     menos lo que queda más allá de la pared exterior del otro, dentro de los ángulos del otro),
+     integrada por secciones, 90.8370720, con las mismas cuatro caras y vértices y la tapa de
+     salida a 1,3e-8 (1.0677404); las aristas de encuentro que guarda ACIS se apartan de los toros
+     hasta 5,3e-4 (su ajuste), de ahí los 5e-5. No había rebanada: era MASSPROP. Tres sondas más
+     (s191 un cuadrado, exacto a 1e-11, 113.6333576; s192 un círculo de 1,5; s193 otro segundo arco)
+     la confirman, y el núcleo la construía exacta (≤ 4e-12). Pero en 47 esquinas al azar de dos
+     desplazados que encogen cuyas piezas se cruzan, AutoCAD hace eso en 22 y en las otras 25 guarda
+     solo el primer tramo hasta la pared exterior del segundo, o barre la esquina con una superficie
+     general (caras NURBS), y rehúsa otras 26; ningún rasgo de la geometría (dónde se cruzan los
+     ejes y las paredes a lo largo de cada arco, el giro, los radios) las separa sin una cota
+     ajustada a la muestra. **Medido y descartado**: s185 sigue rehusada, con lo medido en
+     `arcsCut` y en la cobertura de SWEEP.
+     De las caras que se apoyan una en otra solo en parte: dos extrusiones de splines espalda con
+     espalda en su tramo compartido (la unión rehusada) no fallaban por el apoyo, sino porque las
+     dos splines acaban en un mismo punto y los sólidos se tocan allí a lo largo de una recta, una
+     arista que la unión usaba dos veces en cada sentido; lo mismo dos cajas arista con arista.
+     AutoCAD une los dos y deja esa arista con cuatro caras (union/k09, V14 E23 F12, un shell;
+     ssi/i79, V10 E17 F8, 14111.458333333334). Ahora el montaje acepta una pieza usada dos veces en
+     cada sentido si las cuatro caras que la rodean alternan sólido y vacío (`pinched`), y
+     `brepIsClosed` la admite: las dos uniones exactas, con la topología de AutoCAD, en las siete
+     colocaciones, y las booleanas siguientes sobre ese sólido (una caja a través de la arista, por
+     ella, la mitad de arriba, la esquina que completa la L, el sólido consigo mismo) exactas.
+     Su segunda lectura (18 familias en las siete colocaciones: cajas arista con arista de otros
+     tamaños, giradas sobre la arista o tocándose en parte de ella, prismas, cuñas, el borde de un
+     cilindro en el de un agujero, splines extruidas; y sobre la unión, cajas a través, por la línea,
+     la mitad, inclinadas, una varilla a lo largo, una bola, el sólido consigo mismo): de 1.536 casos
+     comunes, 210 pasan de rehusados a exactos y ninguno cambia más (idénticos al bit), el peor a
+     8e-12; seis caras en una arista, rehusado como antes; FILLETEDGE y CHAMFEREDGE sobre esa arista
+     rehusados. Halló que `eulerHolds` (las pruebas) tomaba por rota una arista circular de un solo
+     vértice o un lazo en ocho por el vértice pinzado: ahora separa cada arista de cuatro caras por
+     sus dos cuñas de sólido. **Sin arreglar**, igual antes y después: dos cajas que se solapan 1e-6
+     en la arista, 1,7e-5 fuera (a 1e-5, rehusadas), y una caja girada 89,99999° sobre la arista
+     común, rehusada después de la unión. Las revoluciones coaxiales cuyos perfiles comparten un tramo
+     y se separan se rehúsan («unsupported», de 9 a 70 s): el apoyo parcial solo conoce extrusiones.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

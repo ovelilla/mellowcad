@@ -2555,10 +2555,12 @@ export function brepIsClosed(brep: Brep): boolean {
       }
     }
   }
+  // An edge two solids touch along is used twice either way (`assembled`).
   return edges.every((edge, i) =>
     edge.curve.kind === "point"
       ? uses[i].along + uses[i].against === 1
-      : uses[i].along === 1 && uses[i].against === 1
+      : uses[i].along === uses[i].against &&
+        (uses[i].along === 1 || uses[i].along === 2)
   )
 }
 

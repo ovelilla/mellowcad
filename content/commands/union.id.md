@@ -3,7 +3,7 @@ title: "Perintah UNION di AutoCAD"
 metaTitle: "Perintah UNION (UNI) di AutoCAD: cara pakai"
 description: "Perintah UNION (UNI) menggabungkan solid 3D, atau region pada satu bidang, menjadi satu objek: apa yang dilewati dan kenapa perlu dua. Coba gratis."
 figure: "Dua kotak yang bertumpukan, digabung menjadi satu solid oleh UNION: dilihat dari arah tenggara, garis tersembunyi dihilangkan."
-sourceHash: "c2f9f8f8f8f1"
+sourceHash: "e7e179075330"
 ---
 
 Perintah UNION menggabungkan dua solid 3D atau lebih menjadi satu solid, atau dua region atau lebih yang terletak pada satu bidang menjadi satu region: bagian yang bertumpukan dihitung sekali, dan tepi di dalamnya hilang. Perintah ini meminta objek, sebanyak yang Anda mau, dan Enter menggabungkannya. Seperti di AutoCAD 2027, pilihan yang dibuat sebelumnya dibuang dan diminta lagi, dan apa pun yang bukan solid atau region dilewati. Solid dan region digabung terpisah: semua solid menjadi satu, region per bidang.
@@ -12,7 +12,7 @@ Objek yang diklik pertama menjadi hasilnya, dengan layer dan warnanya, dan yang 
 
 ## Missing
 
-Permukaan, yang belum ada di sini. Pertemuan yang belum dapat dihitung MellowCAD, sedangkan AutoCAD menggabungkan solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya sisi dari spline yang di-extrude, dan dua sisi seperti itu yang bersentuhan muka ke muka di sepanjang bagian yang sama. Pertemuan seperti itu ditolak, dan solidnya dibiarkan seperti semula; begitu pula irisan sangat tipis di antara potongan dan tepi. Tabung yang terletak di sepanjang sisi kotak tergabung menjadi volume yang benar, tetapi dengan satu tepi dan satu sisi lebih sedikit daripada di AutoCAD. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY).
+Permukaan, yang belum ada di sini. Pertemuan yang belum dapat dihitung MellowCAD, sedangkan AutoCAD menggabungkan solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya sisi dari spline yang di-extrude. Pertemuan seperti itu ditolak, dan solidnya dibiarkan seperti semula; begitu pula irisan sangat tipis di antara potongan dan tepi. Tabung yang terletak di sepanjang sisi kotak tergabung menjadi volume yang benar, tetapi dengan satu tepi dan satu sisi lebih sedikit daripada di AutoCAD. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

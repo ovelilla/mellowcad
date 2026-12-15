@@ -738,8 +738,7 @@ const HOLE_SAMPLES = 64
  * the volume came 1.5e-5 or 1e-8 off without a word (a second reading's
  * finding). Null for any other profile, where no such radius is (one
  * leaning across itself), where the first piece's end does not lie wholly
- * in the hole, or where both offsets shrink (s185 90.8398: both pieces
- * kept, cut otherwise, the rule not found).
+ * in the hole, or where both offsets shrink (refused: {@link arcsCut}).
  */
 function truncatedCorner(
   first: Extract<AnalyticPiece, { kind: "arc" }>,
@@ -995,7 +994,14 @@ function arcsCut(
   const [A, B] = sides
   // Where the first arc's offset shrinks into the corner and the second's
   // grows, AutoCAD keeps a solid cut short, its second arc's piece gone
-  // ({@link truncatedCorner}); both shrinking, its rule not found (s185);
+  // ({@link truncatedCorner}). Both shrinking, refused: s185 and its like
+  // keep both pieces, each less what lies past the other's outer wall
+  // within the other's angles (Brep.GetVolume 90.8371223, that region
+  // 90.8370720, ACIS's meetings fitted 4e-4 off; a square's 113.6333576 to
+  // 1e-11; MASSPROP's 90.8398 is ACIS's own measure), but of 47 random such
+  // corners that cross, AutoCAD keeps that in 22 and else the first piece
+  // up to the second's outer wall alone, or sweeps a general surface round
+  // the corner, by no rule found;
   // run the other way, the first growing, the rule here (s131, s159, s188),
   // as where both grow (s182, s183).
   if (A.s < 0) return B.s > 0 ? "truncated" : null

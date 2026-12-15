@@ -2688,8 +2688,9 @@ function sideOf(
 
 /**
  * The kept patches sewn into one B-rep on the pieces they share, each used
- * once each way; faces of one surface that meet across a piece merged, and
- * pieces of one curve joined where nothing else meets them.
+ * once each way, or twice where solids touch along it ({@link pinched});
+ * faces of one surface that meet across a piece merged, and pieces of one
+ * curve joined where nothing else meets them.
  */
 function assembled(
   base: Brep,
@@ -2732,7 +2733,7 @@ function assembled(
   faces = faces.map((face) => seamless(work, face))
   faces = merged(work, faces, tolerance)
   ;({ work, faces } = joinedPieces(work, faces, tolerance))
-  // Each piece used once along and once against.
+  // Each piece used as often along as against.
   const along = new Map<number, number>()
   const against = new Map<number, number>()
   for (const face of faces) {
@@ -2743,25 +2744,28 @@ function assembled(
       }
     }
   }
+  // Solids touching along a line keep it one edge of four faces, as ACIS
+  // does (two boxes edge to edge: V14 E23 F12, one shell): used twice each
+  // way, the faces round it parting solid from void in turn (`pinched`).
   for (const [piece, n] of along) {
     const point = work.edges[piece].curve.kind === "point"
     if (
       point
         ? n + (against.get(piece) ?? 0) !== 1
-        : n !== 1 || against.get(piece) !== 1
+        : n !== against.get(piece) || (n !== 1 && n !== 2)
     ) {
       throw new SolidBooleanError("failed")
     }
   }
   for (const [piece, n] of against) {
-    if (
-      work.edges[piece].curve.kind !== "point" &&
-      (n !== 1 || along.get(piece) !== 1)
-    ) {
+    if (work.edges[piece].curve.kind !== "point" && n !== along.get(piece)) {
       throw new SolidBooleanError("failed")
     }
   }
   const made = compacted(work, faces)
+  if ([...along.values()].some((n) => n === 2) && !pinched(made)) {
+    throw new SolidBooleanError("failed")
+  }
   // The second solid's faces first, its edges and vertices left as they
   // were: CHAMFEREDGE's first distance runs along the later of an edge's
   // faces (`chamferBase`), which across an edge the boolean made is then the
@@ -2772,6 +2776,49 @@ function assembled(
     .map((f, i) => ({ i, first: f.solid === 1 }))
     .sort((x, y) => Number(y.first) - Number(x.first) || x.i - y.i)
   return { ...made, faces: order.map(({ i }) => made.faces[i]) }
+}
+
+/**
+ * Whether every edge four faces meet at parts solid from void in turn round
+ * it: the faces, read at its middle by the way each runs into itself from
+ * it, apart and each with the solid on the side of the next that the next
+ * leaves void. WHY: a face kept twice, or one kept on the wrong side, uses
+ * its edges twice each way too.
+ */
+function pinched(brep: Brep): boolean {
+  const uses = brep.edges.map(
+    () => [] as { face: BrepFace; reversed: boolean }[]
+  )
+  for (const face of brep.faces) {
+    for (const loop of face.loops) {
+      for (const c of loop) uses[c.edge].push({ face, reversed: c.reversed })
+    }
+  }
+  return brep.edges.every((edge, i) => {
+    if (uses[i].length !== 4) return true
+    const trace = edgeTrace(brep, edge)
+    const t = (trace.t0 + trace.t1) / 2
+    const m = trace.point(t)
+    const along = normalize3(trace.derivative(t))
+    if (!along) return false
+    // Round it counter-clockwise: x, y and the edge's way right-handed.
+    const { x: e1, y: e2 } = arbitraryAxis(along)!
+    const round = uses[i].map(({ face, reversed }) => {
+      const n = faceNormal(brep, face, m)
+      // A face lies to the left of its loops, seen from outside.
+      const into = cross3(n, reversed ? scale3(along, -1) : along)
+      const angle = Math.atan2(dot3(into, e2), dot3(into, e1))
+      // Whether the solid lies on the side the angle grows to.
+      const ahead = dot3(n, cross3(along, into)) < 0
+      return { angle, ahead }
+    })
+    round.sort((p, q) => p.angle - q.angle)
+    return round.every((p, k) => {
+      const q = round[(k + 1) % round.length]
+      const gap = (q.angle - p.angle + 2 * Math.PI) % (2 * Math.PI)
+      return gap > 1e-9 && p.ahead !== q.ahead
+    })
+  })
 }
 
 type Built = {

@@ -398,8 +398,8 @@ describe("SWEEP", () => {
       expect(brepIsClosed(last(cad).brep)).toBe(true)
       expect(brepVolume(last(cad).brep)).toBeCloseTo(volume, digits)
     }
-    // Both offsets shrinking (s185, 90.8398): both pieces kept, cut by a
-    // rule no probe pinned.
+    // Both offsets shrinking (s185, Brep.GetVolume 90.8371223): refused,
+    // AutoCAD's choice of what to keep not found (`arcsCut`).
     const cad = console()
     answer(cad, ...path("30,10"), ...circle("1"), "ZOOM", "_E")
     answer(cad, "SWEEP", "_L", "", "_B", "-3,0")

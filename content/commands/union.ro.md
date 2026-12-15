@@ -3,7 +3,7 @@ title: "Comanda UNION în AutoCAD: reuniunea solidelor și regiunilor"
 metaTitle: "UNION (UNI) în AutoCAD: reuniune de solide"
 description: "Cum unește comanda UNION (UNI) din AutoCAD solide 3D sau regiuni dintr-un plan într-un singur obiect și de ce cere două. Încercați-o gratuit în browser."
 figure: "Două paralelipipede care se suprapun, unite într-un singur solid cu UNION: văzute dinspre sud-est, fără liniile ascunse."
-sourceHash: "c2f9f8f8f8f1"
+sourceHash: "e7e179075330"
 ---
 
 Comanda UNION (reuniune) unește două sau mai multe solide 3D într-un singur solid, sau două sau mai multe regiuni dintr-un același plan într-o singură regiune: ce se suprapune contează o singură dată, iar muchiile din interior dispar. Cere obiecte, câte doriți, iar Enter le combină. Ca în AutoCAD 2027, o selecție făcută înainte de comandă este abandonată și cerută din nou, iar ce nu este nici solid, nici regiune este ignorat. Solidele și regiunile se combină separat: toate solidele într-unul, regiunile plan cu plan.
@@ -12,7 +12,7 @@ Obiectul selectat primul devine rezultatul, cu stratul și culoarea lui, iar cel
 
 ## Missing
 
-Suprafețele, care nu există aici. Întâlnirile pe care MellowCAD nu le poate calcula încă, acolo unde AutoCAD combină solidele: două fețe curbe care se unesc și apoi se despart, în afară de cazul în care ambele sunt laturile unor curbe spline extrudate, și două astfel de laturi care se ating față în față pe porțiunea comună. Acestea sunt refuzate, iar solidele rămân cum erau; la fel o fâșie foarte subțire între o tăietură și o muchie. Un cilindru culcat de-a lungul feței unui paralelipiped se unește în volumul corect, dar cu o muchie și o față mai puțin decât în AutoCAD. Nu se păstrează istoricul solidelor (SOLIDHIST, SHOWHISTORY).
+Suprafețele, care nu există aici. Întâlnirile pe care MellowCAD nu le poate calcula încă, acolo unde AutoCAD combină solidele: două fețe curbe care se unesc și apoi se despart, în afară de cazul în care ambele sunt laturile unor curbe spline extrudate. Acestea sunt refuzate, iar solidele rămân cum erau; la fel o fâșie foarte subțire între o tăietură și o muchie. Un cilindru culcat de-a lungul feței unui paralelipiped se unește în volumul corect, dar cu o muchie și o față mai puțin decât în AutoCAD. Nu se păstrează istoricul solidelor (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 
