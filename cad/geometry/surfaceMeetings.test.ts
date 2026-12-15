@@ -952,6 +952,58 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     }
   })
 
+  it("combines a bar whose side passes a hair beside both poles of a ball, either first, exact, 1e5 from the origin too (the 7d-13's second reading)", () => {
+    // WHY: the meeting was cut at each pole within the tolerance of both
+    // surfaces, though the bar passes 2.6e-7 beside them, and each face,
+    // reading that vertex on its own surface, left a pinhole there: the bar
+    // first, the union 1.2e-7 off, closed. What they share by the ball's
+    // latitudes, the disc and the bar's circle.
+    const [R, q, delta] = [
+      2.0600723326206207, 1.077372045489028, 2.622591021165355e-7,
+    ]
+    const d = q + delta
+    const slice = (t: number) => lens(R * Math.cos(t), q, d) * R * Math.cos(t)
+    const cuts = [-Math.PI / 2, 0, Math.PI / 2]
+    for (const k of [d - q, d + q]) {
+      if (k > 0 && k < R) cuts.push(Math.acos(k / R), -Math.acos(k / R))
+    }
+    cuts.sort((a, b) => a - b)
+    let shared = 0
+    for (let i = 1; i < cuts.length; i++) {
+      shared += adaptive(slice, cuts[i - 1], cuts[i], 1e-15)
+    }
+    const vb = (4 * Math.PI * R ** 3) / 3
+    const vr = Math.PI * q * q * (2 * R + 2)
+    for (const o of [
+      { x: 0, y: 0, z: 0 },
+      { x: 15475.6, y: 1e5, z: -10932.7 },
+    ]) {
+      const ball = sphereBrep(o, Z, X, R)
+      const bar = roundBrep(
+        { x: o.x + d, y: o.y, z: o.z - R - 1 },
+        Z,
+        X,
+        q,
+        q,
+        2 * R + 2,
+        1
+      )
+      for (const [a, b, va] of [
+        [ball, bar, vb],
+        [bar, ball, vr],
+      ] as const) {
+        const measured = (op: "union" | "intersect" | "subtract") => {
+          const r = brepBoolean(op, a, b)!
+          expect(brepIsClosed(r)).toBe(true)
+          return brepVolume(r)
+        }
+        expect(measured("intersect")).toBeCloseTo(shared, 9)
+        expect(measured("union")).toBeCloseTo(vb + vr - shared, 9)
+        expect(measured("subtract")).toBeCloseTo(va - shared, 9)
+      }
+    }
+  })
+
   it("makes a bar a hair past tangent inside a ball exact or refuses it, either first (the 7d-9's second reading)", () => {
     // Within 1e-3 of the touch the ball and the bar lie within the
     // tolerance of each other. WHY: 1.6e-9 past, the ball first, the union

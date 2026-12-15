@@ -358,7 +358,10 @@ function profileOut(profile: SweptCurve, origin: Vec3, axis: Vec3): Vec3 {
       best = scale3(w, 1 / reach)
     }
   }
-  return best
+  // Taken off the axis again, as `revolutionOut` in faceRegions.ts: far
+  // along the axis the subtraction leaves the way out short of square.
+  const square = sub3(best, scale3(axis, dot3(best, axis)))
+  return scale3(square, 1 / length3(square))
 }
 
 function profileTrace(c: SweptCurve): EdgeTrace {

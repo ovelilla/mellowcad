@@ -1251,7 +1251,8 @@ export function marchedMeeting(
     const done = refined(la, lb, track, fit * tolerance)
     if (!done || done === "unresolved") return lost(track.points)
     const poles = [...polesOf(a), ...polesOf(b)]
-    for (const piece of atPoles(la, lb, done, poles, size, tolerance)) {
+    const apexes = [a, b].flatMap((x) => (x.kind === "cone" ? [x.apex] : []))
+    for (const piece of atPoles(la, lb, done, poles, apexes, size, tolerance)) {
       // A span put in to reach a pole is checked against the meeting too.
       const again =
         piece === done ? done : refined(la, lb, piece, fit * tolerance)
@@ -1533,7 +1534,8 @@ function seamSettled(
  * a rod through both poles of a ball, two edges from pole to pole; i38: a
  * rod through a cone's apex, one closed edge whose vertex is the apex). A
  * loop through one is a loop that starts and ends there. Only a pole on
- * both surfaces is one the curve passes through; one beside the curve is
+ * both surfaces is one the curve passes through (a ball's within
+ * `POLE_ON` of the meeting's size); one beside the curve is
  * left to the face's measure (`measuredFace` in `faceRegions.ts`).
  */
 function atPoles(
@@ -1541,6 +1543,7 @@ function atPoles(
   lb: Level,
   track: Track,
   poles: readonly Vec3[],
+  apexes: readonly Vec3[],
   size: number,
   tolerance: number
 ): Track[] {
@@ -1551,9 +1554,24 @@ function atPoles(
   let into = [...track.tangents]
   let out = [...track.tangents]
   const cuts = new Set<Vec3>()
-  const onBoth = (pole: Vec3) =>
-    Math.abs(la(pole).value) <= tolerance &&
-    Math.abs(lb(pole).value) <= tolerance
+  // WHY a ball's pole only within `POLE_ON` of the meeting's size, an apex
+  // within the tolerance: a pole the curve passes beside within the
+  // tolerance was cut as one it passes through, and each face, reading the
+  // vertex on its own surface, left a pinhole there as wide as the gap: a
+  // bar whose side passes 2.6e-7 from both poles of a ball, its union 1.2e-7
+  // off, closed (a second reading's finding). Left uncut, the face's measure
+  // takes the passage. The pinhole is as wide wherever the solids lie and
+  // whatever the tolerance there: a thousandth of the tolerance still cut a
+  // pole 1e-7 beside the curve 1e5 from the origin (1.5e-9 off) and 5e-10
+  // beside it at x0.01 (3e-9 of the volume). An apex keeps the tolerance: a
+  // bar passing a hair past one is exact only cut there (four tests).
+  const onBoth = (pole: Vec3) => {
+    const far = Math.max(Math.abs(pole.x), Math.abs(pole.y), Math.abs(pole.z))
+    const near = apexes.includes(pole)
+      ? tolerance
+      : Math.max(POLE_ON * size, POLE_ROUNDING * far)
+    return Math.abs(la(pole).value) <= near && Math.abs(lb(pole).value) <= near
+  }
   let closed = track.closed
   // Lost at an apex both ways, where neither surface's normal says where to
   // go (i38): a loop through it, closed there.
@@ -1671,6 +1689,12 @@ function atPoles(
   for (let k = 1; k < ends.length; k++) pieces.push(piece(ends[k - 1], ends[k]))
   return pieces
 }
+
+/** How near both surfaces a ball's pole lies, as a share of the meeting's size, to be cut as on it. */
+const POLE_ON = 1e-12
+
+/** The levels' rounding at a pole, as a share of its coordinates: a curve through it is cut there however far out. */
+const POLE_ROUNDING = 64 * Number.EPSILON
 
 /** Where a surface's parameters fold: a sphere's poles, a cone's apex. */
 function polesOf(s: BrepSurface): Vec3[] {

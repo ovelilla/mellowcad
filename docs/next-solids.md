@@ -1910,6 +1910,46 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      ninguna por encima de 3e-9, la peor aceptada a 1,5e-10. Y, sin pedirla, una familia vecina con
      cifras erróneas: la varilla vertical junto al polo de una bola que vio la segunda lectura (el
      commit siguiente).
+     **Después, el mismo día**, esa familia: una barra vertical cuyo lado pasa a δ de los dos polos
+     de una bola (40 casos, δ de 1e-9 a 1e-5, siete colocaciones): 13 de 240 fuera en el origen, la
+     barra primero (hasta 1,2e-7, cerradas), y 34 a ×0,01, 1e4 y 1e5 (hasta 2e-6). Medir desde el
+     polo, probado primero (como el ápice), arreglaba la mitad y su segunda lectura lo rechazó: tapa
+     el síntoma y empeora 28 casos. La causa, suya: `atPoles` tomaba un polo por punto del
+     encuentro con que las dos superficies pasaran a la tolerancia de él, cortaba la curva allí, y
+     cada cara, leyendo ese vértice en su superficie, dejaba un poro tan ancho como δ en cada polo.
+     Ahora el polo de una bola se corta solo a `POLE_ON` (1e-12) del tamaño del encuentro, o a su
+     redondeo lejos del origen (`POLE_ROUNDING`), y el paso junto a él queda a la medida de la cara,
+     como ya decía su comentario; el ápice de un cono conserva la tolerancia (cuatro pruebas de
+     barras un pelo pasado el ápice solo salen cortadas allí). Una milésima de la tolerancia, la
+     primera versión, aún cortaba a 1e5 (crece con las coordenadas) y a ×0,01. En la familia, δ de
+     1e-13 a 1e-7 y 0 (60 + 12 casos, siete colocaciones): todas exactas, antes 13 a 34 fuera por
+     colocación. Su segunda lectura (176 casos, 7.392 booleanas por modo: la barra, la barra con la
+     costura hacia los polos, δ a cada lado del umbral, varillas inclinadas junto a un polo o por los
+     dos, dos bolas que se tocan en un polo, el polo sobre el lado o el ápice de un cono, cajas que
+     pasan junto a un polo, las familias de las suites; δ hasta 5e-12; también a 1e6 y 1e7): fuera →
+     exacto 95, rehusado → exacto 6, nada a peor; a 1e7 quedan 8 fuera hasta 1,5e-9, iguales que
+     antes, donde el suelo de redondeo ya pasa de 1e-7. **Sin arreglar**, igual antes y después (no pasan por `atPoles`): a ×1.000, una caja
+     cuya tapa pasa 1e-7 a 1e-3 bajo el polo (la bola menos la caja, de 1,1e-9 a 4,3e-5 fuera) y una
+     bola dentro de otra que asoma 1e-7 por el polo (2,3e-5). Y cuatro sitios que aún preguntan si
+     una pista arranca a la tolerancia de un polo como señal de que `atPoles` la cortó allí
+     (`withNodes`, su lóbulo, `seamSettled`): ningún caso lo pisó.
+     **Después, el mismo día**, del punto 3 (el 5 de la 7d-11), la semilla 90905575 de
+     `sweeps.test.ts`: una revolución de un perfil de 0,04 a 1.030 a lo largo de su eje y 0,03 de
+     él, de 7e-7, salía 5,2e-8 de sí corta en unas escalas y exacta en otras. Mi primera lectura
+     (subir la cota de la propiedad al cubo de su tamaño) la rechazó su segunda lectura, que halló
+     la causa: `revolutionOut` saca la dirección hacia el perfil restando a un punto a 1.030 del
+     origen del eje su proyección, que deja 1,7e-12 sin escuadra; las aristas circulares de la cara
+     se leen entonces a v 2,2e-8 dentro de ella y cada columna se queda corta. Ahora se proyecta
+     otra vez fuera del eje: 1,3e-11 de su volumen (prueba fija contra Pappus); en 6.000 tiradas de
+     la propiedad, el peor error relativo de 1,1e-9 a 7e-10. Una tercera lectura confirmó la cifra de
+     Pappus por su cuenta (1,8e-12), halló otro caso así en 3.000 tiradas más (6,3e-9 → 1,6e-13) y el
+     mismo defecto en `profileOut` (`intersections.ts`), que da el meridiano de una revolución en sus
+     secciones: arreglado igual. Del mismo punto, el círculo entre dos
+     arcos por VALLEY, medido: 17 de 150 rehusados (11 %), todos en el montaje de la unión de las dos
+     piezas recortadas (`assembled`), una arista usada en un solo sentido: el encuentro de los dos
+     toros, sobre el plano bisector de la esquina, va partido en un vértice para la cara de un toro
+     y entero para la del otro (un vértice al que no llega ninguna otra arista), sin arreglar; es la
+     misma salida que 47 de las bolas tangentes en el ápice.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

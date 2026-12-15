@@ -717,6 +717,55 @@ describe("swept solids, any", () => {
     )
   }, 30_000)
 
+  it("measure a thin revolve a thousand along its axis as Pappus does (seed 90905575)", () => {
+    // WHY: its profile 1,030 along the axis and 0.03 off it, the way out to
+    // it (`revolutionOut` in faceRegions.ts) lost its square to the axis in
+    // the subtraction, its circles' edges read inside the face, and the
+    // volume came 5.2e-8 of itself short.
+    const profile: PlanarProfile = {
+      axes: {
+        x: { x: 0, y: 1, z: 0 },
+        y: { x: 0, y: 0, z: 1 },
+        z: { x: 1, y: 0, z: 0 },
+      },
+      elevation: -323,
+      faces: [
+        {
+          loops: [
+            [
+              {
+                kind: "spline",
+                curve: {
+                  degree: 3,
+                  knots: [0, 0, 0, 0, 1, 1, 1, 1],
+                  controlPoints: [
+                    { x: -1030.82, y: 506.54, z: 0 },
+                    { x: -1030.825, y: 506.56598076211355, z: 0 },
+                    { x: -1030.855, y: 506.56598076211355, z: 0 },
+                    { x: -1030.86, y: 506.54, z: 0 },
+                  ],
+                },
+                from: 0,
+                to: 1,
+              },
+              {
+                kind: "line",
+                start: { x: -1030.86, y: 506.54 },
+                end: { x: -1030.82, y: 506.54 },
+              },
+            ],
+          ],
+        },
+      ],
+    }
+    const origin = { x: -323, y: -0.034760270881789866, z: 506.6429089731946 }
+    const axis = { x: 0, y: 0.9999999976464016, z: 6.860901472089336e-5 }
+    const out = revolveSide(profile, origin, axis) as Vec3
+    const brep = revolutionBrep(profile, origin, axis, out, -1.2, 0.05)
+    // The angle times ∫ ρ dA over the profile, ρ its distance to the axis.
+    expect(brepVolume(brep) / 7.0209608903746e-7).toBeCloseTo(1, 9)
+  })
+
   it("box their every point", () => {
     withTimeLimit(SOLIDS_TIME_LIMIT, () =>
       fc.assert(

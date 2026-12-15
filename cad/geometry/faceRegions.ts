@@ -291,6 +291,12 @@ function revolutionOut(s: Extract<Curved, { kind: "revolution" }>): Vec3 {
     const w = sub3(q, scale3(s.axis, dot3(q, s.axis)))
     if (length3(w) > length3(best)) best = w
   }
+  // WHY taken off the axis again: a profile 1,030 along it and 0.03 off it
+  // loses its offset to the subtraction's rounding, the way out 1.7e-12 off
+  // square to the axis; its circles' edges then read v 2.2e-8 inside the
+  // face, and a revolve of 7e-7 came 3.7e-14 short (sweeps.test.ts, seed
+  // 90905575; a second reading's finding).
+  best = sub3(best, scale3(s.axis, dot3(best, s.axis)))
   const out = scale3(best, 1 / length3(best))
   outward.set(s, out)
   return out
