@@ -3,7 +3,7 @@ title: "Perintah SUBTRACT di AutoCAD"
 metaTitle: "Perintah SUBTRACT (SU) di AutoCAD: cara pakai"
 description: "Perintah SUBTRACT (SU) mengurangkan solid atau region: yang dipertahankan, Enter, lalu yang dikurangkan, termasuk lubang dan luas. Coba gratis di browser."
 figure: "Tabung yang dikurangkan dari kotak oleh SUBTRACT, menjadi lubang tembus: kotak diklik lebih dulu, lalu tabung."
-sourceHash: "a7e772ba63bb"
+sourceHash: "d8bf60586fd6"
 ---
 
 Perintah SUBTRACT mengurangkan solid 3D dari solid lain, atau region dari region pada bidang yang sama: tabung yang dikurangkan dari kotak meninggalkan lubang tembus, lingkaran yang dikurangkan dari persegi menghasilkan persegi berlubang. Perintah ini bertanya dua kali. Pertama ia menampilkan <Message id="subtractFrom" /> dan meminta objek yang dipertahankan, sampai Enter; lalu <Message id="subtractWhat" /> dan meminta objek yang dikurangkan, sampai Enter lagi. Seperti di AutoCAD 2027, pilihan yang dibuat sebelumnya dibuang dan diminta lagi.
@@ -12,7 +12,7 @@ Solid dari pilihan pertama menjadi satu solid, dan setiap solid dari pilihan ked
 
 ## Missing
 
-Permukaan, yang belum ada di sini. Pertemuan yang belum dapat dihitung MellowCAD, sedangkan AutoCAD menggabungkan solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya sisi dari spline yang di-extrude. Pertemuan seperti itu ditolak, dan solidnya dibiarkan seperti semula; begitu pula irisan sangat tipis di antara potongan dan tepi. Previous setelah SUBTRACT menyatakan tidak ada set pilihan sebelumnya, sedangkan AutoCAD tidak menemukan satu pun objek yang dihapus. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY).
+Permukaan, yang belum ada di sini. Pertemuan yang belum dapat dihitung MellowCAD, sedangkan AutoCAD menggabungkan solidnya: dua sisi lengkung yang menyatu lalu berpisah lagi, kecuali keduanya sisi dari spline yang di-extrude atau diputar mengelilingi satu sumbu yang sama. Pertemuan seperti itu ditolak, dan solidnya dibiarkan seperti semula; begitu pula irisan sangat tipis di antara potongan dan tepi. Previous setelah SUBTRACT menyatakan tidak ada set pilihan sebelumnya, sedangkan AutoCAD tidak menemukan satu pun objek yang dihapus. Riwayat solid tidak disimpan (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

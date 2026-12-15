@@ -3,7 +3,7 @@ title: "Lệnh SUBTRACT (trừ khối) trong AutoCAD"
 metaTitle: "Lệnh SUBTRACT (SU) trừ khối 3D trong CAD"
 description: "Lệnh SUBTRACT (SU) trừ khối: chọn khối rắn hoặc miền cần giữ, Enter, rồi những gì cần trừ đi, kể cả tạo lỗ và trừ diện tích. Dùng thử miễn phí trên trình duyệt."
 figure: "Một hình trụ được SUBTRACT trừ khỏi một hình hộp, tạo một lỗ xuyên qua: hình hộp được chọn trước, rồi đến hình trụ."
-sourceHash: "a7e772ba63bb"
+sourceHash: "d8bf60586fd6"
 ---
 
 Lệnh SUBTRACT (trừ khối) trừ các khối rắn 3D khỏi các khối rắn khác, hoặc các miền khỏi các miền trong cùng một mặt phẳng: một hình trụ trừ khỏi một hình hộp để lại một lỗ xuyên qua nó, một đường tròn trừ khỏi một hình vuông cho một hình vuông có lỗ. Lệnh hỏi hai lần. Trước hết nó báo <Message id="subtractFrom" /> và hỏi các đối tượng cần giữ, cho đến khi nhấn Enter; rồi báo <Message id="subtractWhat" /> và hỏi các đối tượng cần trừ đi, cho đến khi nhấn Enter lần nữa. Như trong AutoCAD 2027, tập chọn có trước khi chạy lệnh bị bỏ và được hỏi lại.
@@ -12,7 +12,7 @@ Các khối rắn của tập thứ nhất trở thành một khối rắn, và 
 
 ## Missing
 
-Bề mặt, chưa có ở đây. Những chỗ tiếp giáp MellowCAD chưa tính được, trong khi AutoCAD vẫn kết hợp được các khối rắn: hai mặt cong chạy sát nhau rồi tách ra, trừ khi cả hai là mặt bên của spline được đùn. Chúng bị từ chối, và các khối rắn được giữ nguyên; một lát rất mỏng giữa vết cắt và một cạnh cũng vậy. Previous sau SUBTRACT báo không có tập chọn trước đó, trong khi AutoCAD không tìm thấy đối tượng nào trong số đã bị xóa. Không giữ lịch sử khối rắn (SOLIDHIST, SHOWHISTORY).
+Bề mặt, chưa có ở đây. Những chỗ tiếp giáp MellowCAD chưa tính được, trong khi AutoCAD vẫn kết hợp được các khối rắn: hai mặt cong chạy sát nhau rồi tách ra, trừ khi cả hai là mặt bên của spline được đùn hoặc được xoay quanh cùng một trục. Chúng bị từ chối, và các khối rắn được giữ nguyên; một lát rất mỏng giữa vết cắt và một cạnh cũng vậy. Previous sau SUBTRACT báo không có tập chọn trước đó, trong khi AutoCAD không tìm thấy đối tượng nào trong số đã bị xóa. Không giữ lịch sử khối rắn (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

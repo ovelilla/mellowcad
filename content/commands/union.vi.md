@@ -3,7 +3,7 @@ title: "Lệnh UNION (cộng khối) trong AutoCAD"
 metaTitle: "Lệnh UNION (UNI) cộng khối 3D trong CAD"
 description: "Lệnh UNION (UNI) cộng khối rắn 3D, hoặc miền cùng mặt phẳng, thành một: những gì bị bỏ qua và vì sao cần hai đối tượng. Dùng thử miễn phí trên trình duyệt."
 figure: "Hai hình hộp chồng lên nhau, được UNION cộng thành một khối rắn: nhìn từ hướng đông nam, đã ẩn các đường khuất."
-sourceHash: "e7e179075330"
+sourceHash: "95d3a590e43f"
 ---
 
 Lệnh UNION (cộng khối) hợp hai hay nhiều khối rắn 3D thành một khối rắn, hoặc hai hay nhiều miền nằm trong cùng một mặt phẳng thành một miền: phần chồng lên nhau chỉ tính một lần, và các cạnh bên trong biến mất. Lệnh hỏi các đối tượng, bao nhiêu tùy ý, và Enter kết hợp chúng. Như trong AutoCAD 2027, tập chọn có trước khi chạy lệnh bị bỏ và được hỏi lại, và những gì không phải khối rắn hay miền đều bị bỏ qua. Khối rắn và miền được kết hợp riêng: tất cả khối rắn thành một, các miền theo từng mặt phẳng.
@@ -12,7 +12,7 @@ Lệnh UNION (cộng khối) hợp hai hay nhiều khối rắn 3D thành một 
 
 ## Missing
 
-Bề mặt, chưa có ở đây. Những chỗ tiếp giáp MellowCAD chưa tính được, trong khi AutoCAD vẫn kết hợp được các khối rắn: hai mặt cong chạy sát nhau rồi tách ra, trừ khi cả hai là mặt bên của spline được đùn. Chúng bị từ chối, và các khối rắn được giữ nguyên; một lát rất mỏng giữa vết cắt và một cạnh cũng vậy. Một hình trụ nằm dọc theo một mặt của hình hộp được cộng thành đúng thể tích, nhưng ít hơn AutoCAD một cạnh và một mặt. Không giữ lịch sử khối rắn (SOLIDHIST, SHOWHISTORY).
+Bề mặt, chưa có ở đây. Những chỗ tiếp giáp MellowCAD chưa tính được, trong khi AutoCAD vẫn kết hợp được các khối rắn: hai mặt cong chạy sát nhau rồi tách ra, trừ khi cả hai là mặt bên của spline được đùn hoặc được xoay quanh cùng một trục. Chúng bị từ chối, và các khối rắn được giữ nguyên; một lát rất mỏng giữa vết cắt và một cạnh cũng vậy. Một hình trụ nằm dọc theo một mặt của hình hộp được cộng thành đúng thể tích, nhưng ít hơn AutoCAD một cạnh và một mặt. Không giữ lịch sử khối rắn (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

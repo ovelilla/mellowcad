@@ -3,7 +3,7 @@ title: "AutoCAD UNION komutu"
 metaTitle: "AutoCAD UNION komutu (UNI): birleşim"
 description: "AutoCAD UNION komutu (UNI) nasıl kullanılır: 3D katılar ya da tek düzlemdeki bölgeler tek nesnede birleşir, neyi atlar, neden iki ister. Ücretsiz deneyin."
 figure: "Örtüşen iki kutu, UNION ile tek bir katıda birleştirildi: güneydoğudan, gizli çizgiler kaldırılmış görünüm."
-sourceHash: "e7e179075330"
+sourceHash: "95d3a590e43f"
 ---
 
 UNION (birleşim) iki ya da daha fazla 3D katıyı tek bir katıda, tek bir düzlemde duran iki ya da daha fazla bölgeyi de tek bir bölgede birleştirir: örtüştükleri yer bir kez sayılır ve içerideki kenarlar kaybolur. İstediğiniz kadar nesne sorar, Enter onları birleştirir. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur; ne katı ne bölge olan her şey atlanır. Katılar ve bölgeler ayrı birleştirilir: bütün katılar tek katıda, bölgeler düzlem düzlem.
@@ -12,7 +12,7 @@ UNION (birleşim) iki ya da daha fazla 3D katıyı tek bir katıda, tek bir düz
 
 ## Missing
 
-Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş spline'ların yan yüzleri değilse. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. Bir kutunun yüzü boyunca yatan silindir doğru hacimle birleşir, ama AutoCAD'inkinden bir kenar ve bir yüz eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
+Burada bulunmayan yüzey nesneleri (surface). AutoCAD'in katıları birleştirdiği ama MellowCAD'in henüz çözemediği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş ya da aynı eksen etrafında döndürülmüş spline'ların yan yüzleri değilse. Bunlar reddedilir ve katılar olduğu gibi bırakılır; bir kesikle bir kenar arasındaki çok ince bir şerit de öyle. Bir kutunun yüzü boyunca yatan silindir doğru hacimle birleşir, ama AutoCAD'inkinden bir kenar ve bir yüz eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

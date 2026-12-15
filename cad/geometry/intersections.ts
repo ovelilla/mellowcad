@@ -831,9 +831,24 @@ function coaxialMeets(
   for (const ca of ma) {
     for (const cb of mb) {
       const { meetings, overlaps } = curveMeetings(ca, cb)
-      if (overlaps.length > 0) return "unsupported"
-      for (const m of meetings) {
-        const q = curvePoint(ca, m.s)
+      // Two splines' meridians sharing a stretch: the revolutions lie on
+      // each other along it (`partlyLying`), and meet at its ends besides.
+      if (
+        overlaps.length > 0 &&
+        (ca.kind !== "spline" ||
+          cb.kind !== "spline" ||
+          axesApart(a, b, box) === null)
+      ) {
+        return "unsupported"
+      }
+      for (const s of [
+        ...meetings.map((m) => m.s),
+        ...overlaps.flatMap((o) => [o.s0, o.s1]),
+        ...overlaps.flatMap((o) =>
+          overlapCrossings(ca, cb, o.s0, o.s1, CROSS_FLOOR * tolerance)
+        ),
+      ]) {
+        const q = curvePoint(ca, s)
         if (!(q.x > tolerance)) continue
         if (
           circles.some(
@@ -1144,9 +1159,62 @@ function parallelSections(
 }
 
 /**
- * Whether two extrusions the same way, of different splines, lie on each
- * other along part of them: their sections share a stretch (ssi/i62–i64,
- * two CV splines through the same first four points, parting at a knot).
+ * Two surfaces that lie along each other as their sections do: two
+ * extrusions the same way (their sections across it) or two revolutions
+ * about one axis (their meridians in `(ρ, h)`), and how far apart their
+ * axes are, which the meridians, each read from its own profile, do not
+ * show.
+ */
+function sharedSections(
+  a: BrepSurface,
+  b: BrepSurface,
+  box: Box3
+): { sa: PlanarCurve; sb: PlanarCurve; offset: number } | "unsupported" | null {
+  if (a.kind === "revolution" && b.kind === "revolution") {
+    const offset = axesApart(a, b, box)
+    if (offset === null) return null
+    const one = turnedAxis(a) as { origin: Vec3; axis: Vec3 }
+    const frame = { origin: one.origin, axis: one.axis }
+    const out = arbitraryAxis(frame.axis)!.x
+    const reach = length3(sub3(box.max, box.min)) + 1
+    const middle = scale3(add3(box.min, box.max), 0.5)
+    const hMid = dot3(sub3(middle, frame.origin), frame.axis)
+    const ma = meridian(a, frame, out, hMid, reach)
+    const mb = meridian(b, frame, out, hMid, reach)
+    if (ma === null || mb === null || ma.length !== 1 || mb.length !== 1) {
+      return "unsupported"
+    }
+    return { sa: ma[0], sb: mb[0], offset }
+  }
+  const found = parallelSections(a, b, box)
+  if (found === null || found === "unsupported") return found
+  return { sa: found.sa, sb: found.sb, offset: 0 }
+}
+
+/**
+ * How far apart the axes of two revolutions are, where they run within a
+ * billionth of the box's size of each other, null where they do not. WHY:
+ * taken as one axis further than that, the meridians lay on each other
+ * where the surfaces part by twice the offset (the second reading's).
+ */
+function axesApart(a: BrepSurface, b: BrepSurface, box: Box3): number | null {
+  const one = turnedAxis(a)
+  const two = turnedAxis(b)
+  if (one === null || two === null || one === "any" || two === "any") {
+    return null
+  }
+  if (!parallel(one.axis, two.axis)) return null
+  const d = sub3(two.origin, one.origin)
+  const offset = length3(sub3(d, scale3(one.axis, dot3(d, one.axis))))
+  const size = Math.max(1, length3(sub3(box.max, box.min)))
+  return offset <= 1e-9 * size ? offset : null
+}
+
+/**
+ * Whether two extrusions the same way, or two revolutions about one axis,
+ * of different splines, lie on each other along part of them: their
+ * sections share a stretch (ssi/i62–i64, two CV splines through the same
+ * first four points, parting at a knot; i80–i82, two such revolved).
  * The booleans take them as faces lying on each other there, cut where
  * they part (`parallelMeets`' rulings at the stretch's ends).
  */
@@ -1156,17 +1224,22 @@ export function partlyLying(
   box: Box3,
   tolerance: number
 ): boolean {
-  if (a.kind !== "extrusion" || b.kind !== "extrusion") return false
+  const turned = a.kind === "revolution" && b.kind === "revolution"
+  if (!turned && (a.kind !== "extrusion" || b.kind !== "extrusion")) {
+    return false
+  }
   if (a.profile.kind !== "spline" || b.profile.kind !== "spline") return false
   // Faces whose boxes meet only across the way (two prisms stacked, one's
   // top edge the other's bottom) touch along an edge: they lie on nothing.
-  const d = a.direction
-  const deep =
-    Math.abs(d.x) * (box.max.x - box.min.x) +
-    Math.abs(d.y) * (box.max.y - box.min.y) +
-    Math.abs(d.z) * (box.max.z - box.min.z)
-  if (!(deep > 10 * tolerance)) return false
-  const found = parallelSections(a, b, box)
+  if (a.kind === "extrusion") {
+    const d = a.direction
+    const deep =
+      Math.abs(d.x) * (box.max.x - box.min.x) +
+      Math.abs(d.y) * (box.max.y - box.min.y) +
+      Math.abs(d.z) * (box.max.z - box.min.z)
+    if (!(deep > 10 * tolerance)) return false
+  }
+  const found = sharedSections(a, b, box)
   if (found === null || found === "unsupported") return false
   if (found.sa.kind !== "spline" || found.sb.kind !== "spline") return false
   return curveMeetings(found.sa, found.sb).overlaps.length > 0
@@ -1187,8 +1260,8 @@ const LYING_PIECE_SAMPLES = 4
 const LYING_REFINE_STEPS = 30
 
 /**
- * How far apart, at most, the sections of two extrusions that lie on each
- * other in part ({@link partlyLying}) run along the stretches they share.
+ * How far apart, at most, the sections of two extrusions or revolutions
+ * that lie on each other in part ({@link partlyLying}) run along the stretches they share.
  * WHY: those stretches are found where three points lie within the
  * tolerance, and two splines whose points were nudged a few hundred-
  * millionths apart passed as sharing one: the sheet between them was lost
@@ -1197,10 +1270,11 @@ const LYING_REFINE_STEPS = 30
  * other section, and closed in on round the farthest.
  */
 export function lyingApart(a: BrepSurface, b: BrepSurface, box: Box3): number {
-  const found = parallelSections(a, b, box)
+  const found = sharedSections(a, b, box)
   if (found === null || found === "unsupported") return 0
-  const { sa, sb } = found
-  let most = 0
+  const { sa, sb, offset } = found
+  // Two revolutions' axes apart part their surfaces by up to twice that.
+  let most = 2 * offset
   for (const o of curveMeetings(sa, sb).overlaps) {
     const at = lyingStations(sa, o.s0, o.s1)
     const read = at.map((s) => curveClosest(sb, curvePoint(sa, s)))

@@ -104,9 +104,10 @@ const ISLAND_MAX_BYTES = 1 * KB
  * planes across, a corner's third (2026-12-14), to 583 KB for the ball over
  * a narrow face beside an arc, and cut by the faces beyond it (2026-12-15),
  * to 584 KB for solids touching along a line, its edge one of four faces
- * (2026-12-15).
+ * (2026-12-15), to 585 KB for revolutions of splines lying on each other in
+ * part (2026-12-15).
  */
-const ENGINE_MAX_GZIP_BYTES = 584 * KB
+const ENGINE_MAX_GZIP_BYTES = 585 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

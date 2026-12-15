@@ -1032,3 +1032,107 @@ describe("two extrusions of splines sharing a stretch (ssi/i62–i64)", () => {
     }
   })
 })
+
+describe("two revolutions of splines sharing a stretch (ssi/i80–i82)", () => {
+  /** The CV spline through (5 + 2i, h_i), up from (5, 0) to (15, 0), closed by `back` and turned a quarter about Y. */
+  function turned(hs: readonly number[], back: readonly string[]): Brep {
+    const cad = createHarness({})
+    const points = hs.map((h, i) => `${5 + 2 * i},${h}`)
+    answer(cad, "SPLINE", "_M", "_CV", ...points, "")
+    answer(cad, ...back, "")
+    answer(cad, "ZOOM", "_E", "JOIN", "_ALL", "", "REVOLVE", "_ALL", "")
+    answer(cad, "_Y", "90")
+    return cad.entities().find((e): e is Solid3dEntity => e.type === "solid3d")!
+      .brep
+  }
+  /** A quarter turn of the area under the spline down to h = 0 (Pappus, ∫ ρ h dρ along it by Gauss on its pieces), exact. */
+  function underTurned(hs: readonly number[]): number {
+    const curve: BSplineCurve = {
+      ...splineOf(hs),
+      controlPoints: hs.map((h, i) => ({ x: 5 + 2 * i, y: h, z: 0 })),
+    }
+    const breaks = bsplineBreakpoints(curve)
+    let sum = 0
+    for (let k = 1; k < breaks.length; k++) {
+      for (const { t, w } of gaussRule(breaks[k - 1], breaks[k], 3)) {
+        const p = bsplinePoint(curve, t)
+        sum += w * p.x * p.y * bsplineDerivative(curve, t).x
+      }
+    }
+    return (Math.PI / 2) * sum
+  }
+
+  it("unites, intersects and subtracts them lying back to back or one inside the other, either first, in seven placements, as AutoCAD does (i80–i82)", () => {
+    // WHY: their faces lie on each other along the stretch and then part,
+    // which the booleans knew only of two extrusions: refused after 9 to
+    // 70 s. AutoCAD: back to back 2178.7490468 (V10 E17 F8), one inside
+    // the other 767.8030629 and 590.3576195 (i80–i82's MPDUMP).
+    const A = [0, 5, 5, 5, 5, 0]
+    const B = [0, 5, 5, 5, 10, 0]
+    const line = ["LINE", "15,0", "5,0"]
+    const a = turned(A, line)
+    const b = turned(B, line)
+    const top = turned(B, ["PLINE", "15,0", "15,15", "5,15", "5,0"])
+    const va = underTurned(A)
+    const vb = underTurned(B)
+    const vtop = (Math.PI / 2) * ((15 * (15 * 15 - 5 * 5)) / 2) - vb
+    expect(va + vtop).toBeCloseTo(2178.7490468, 6)
+    expect(vb).toBeCloseTo(767.8030629, 6)
+    const c = Math.cos(0.7)
+    const sn = Math.sin(0.7)
+    type P = { x: number; y: number; z: number }
+    const spin = (v: P) => ({
+      x: c * v.x - sn * v.z,
+      y: v.y,
+      z: sn * v.x + c * v.z,
+    })
+    const flip = (v: P) => ({ ...spin(v), y: -v.y })
+    const same = (v: P) => v
+    for (const [map, k, far, reflects] of [
+      [same, 1, 0, false],
+      [spin, 1, 0, false],
+      [flip, 1, 0, true],
+      [same, 0.01, 0, false],
+      [same, 1000, 0, false],
+      [spin, 1, 1e4, false],
+      [spin, 1, 1e5, false],
+    ] as const) {
+      const at = (x: Brep) =>
+        brepMapped(
+          x,
+          (p) => {
+            const q = map(p)
+            return {
+              x: k * q.x + far,
+              y: k * q.y - 0.7 * far,
+              z: k * q.z + 0.4 * far,
+            }
+          },
+          map,
+          reflects,
+          k
+        )
+      const [pa, pb, pt] = [at(a), at(b), at(top)]
+      const k3 = k ** 3
+      const both = brepBoolean("union", pa, pt)!
+      expect(sound(both) / k3).toBeCloseTo(va + vtop, 7)
+      expect([
+        both.vertices.length,
+        both.edges.length,
+        both.faces.length,
+      ]).toEqual([10, 17, 8])
+      expect(sound(brepBoolean("union", pb, pa)) / k3).toBeCloseTo(vb, 7)
+      expect(sound(brepBoolean("intersect", pa, pb)) / k3).toBeCloseTo(va, 7)
+    }
+    // The rest at the origin, and either first.
+    expect(sound(brepBoolean("union", top, a))).toBeCloseTo(va + vtop, 7)
+    expect(sound(brepBoolean("union", a, b))).toBeCloseTo(vb, 7)
+    expect(sound(brepBoolean("intersect", b, a))).toBeCloseTo(va, 7)
+    expect(brepBoolean("intersect", a, top)).toBeNull()
+    expect(sound(brepBoolean("subtract", top, a))).toBeCloseTo(vtop, 7)
+    expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(vb - va, 7)
+    expect(brepBoolean("subtract", a, b)).toBeNull()
+    // WHY 300 s: 28 booleans of spline faces, 30 s alone, several
+    // times that under the gate's coverage beside every other file.
+  }, 300_000)
+})

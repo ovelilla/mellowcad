@@ -1479,7 +1479,10 @@ extrusions of splines that share a stretch and part at a knot (i62–i64: CV spl
 first four points, C2 where they part) lie on each other along it and meet along the rulings where
 they part: 4646.875, 3758.3333 and 888.5417 as ACIS (the union is B, the intersection A), exact
 against the splines' own areas; the union keeps a face of each surface with the ruling between them,
-V6 E9 F5, where ACIS keeps B's one face, its top and bottom edges cut where they part (V6 E8 F4). Two
+V6 E9 F5, where ACIS keeps B's one face, its top and bottom edges cut where they part (V6 E8 F4).
+Two revolutions of such splines about one axis do the same along the circles where their meridians
+part (i80–i82, a quarter turn: back to back 2178.7490468, V10 E17 F8 as ACIS's; one inside the other
+767.8030629 and 590.3576195, ACIS's to the last digit; one face or two by the order taken). Two
 that cross between their shared ends combine too (i75–i78: CV splines crossing three times; ACIS
 4337.0692 for the union and 3179.5888 for what they share, 6216.2430 and 3179.6125 with one 15 high,
 its fitted curves' figures, 7 objects exploded; 4337.0778391, 3179.5888276 and 6216.2445057 here, exact
@@ -1507,9 +1510,10 @@ no closed form here, where their faces meet, says AutoCAD's `1 boolean operation
 leaves the solids as they were.
 
 **Missing:** surfaces (no such object here); two faces whose surfaces lie on each other over only
-part of where their faces overlap and part away but extrusions of splines (two general sweeps, NURBS
-or revolutions that run together and then apart); two faces a hair apart, within ten times the tolerance (two such prisms
-whose tops lie 1e-5 apart), and faces taken to lie on each other, or two planes taken as one
+part of where their faces overlap and part away but extrusions of splines the same way or
+revolutions of splines about one axis (two general sweeps or NURBS that run together and then
+apart); two faces a hair apart, within ten times the tolerance (two such prisms whose tops lie 1e-5
+apart), and faces taken to lie on each other, or two planes taken as one
 where either is bounded by a spline or a swept edge, that cross or part there by more than a
 hundredth of the tolerance, such planes by more than a ten-thousandth where a spline or swept edge
 of either runs inside the other (two

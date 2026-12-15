@@ -3,7 +3,7 @@ title: "Comanda SUBTRACT în AutoCAD: diferența solidelor și regiunilor"
 metaTitle: "SUBTRACT (SU) în AutoCAD: diferență"
 description: "Cum funcționează comanda SUBTRACT (SU) din AutoCAD: ce rămâne, Enter, apoi ce se scade, pentru găuri în solide și regiuni. Încercați-o gratuit în browser."
 figure: "Un cilindru scăzut dintr-un paralelipiped cu SUBTRACT, o gaură care îl străbate: întâi a fost selectat paralelipipedul, apoi cilindrul."
-sourceHash: "a7e772ba63bb"
+sourceHash: "d8bf60586fd6"
 ---
 
 Comanda SUBTRACT (diferență) scade solide 3D din alte solide sau regiuni din regiuni aflate în același plan: un cilindru scăzut dintr-un paralelipiped lasă o gaură prin el, un cerc scăzut dintr-un pătrat lasă un pătrat cu o gaură. Întreabă de două ori. Întâi spune <Message id="subtractFrom" /> și cere obiectele de păstrat, până la Enter; apoi <Message id="subtractWhat" /> și cere obiectele de scăzut, până la un nou Enter. Ca în AutoCAD 2027, o selecție făcută înainte de comandă este abandonată și cerută din nou.
@@ -12,7 +12,7 @@ Solidele primului set devin un singur solid, iar fiecare solid al celui de-al do
 
 ## Missing
 
-Suprafețele, care nu există aici. Întâlnirile pe care MellowCAD nu le poate calcula încă, acolo unde AutoCAD combină solidele: două fețe curbe care se unesc și apoi se despart, în afară de cazul în care ambele sunt laturile unor curbe spline extrudate. Acestea sunt refuzate, iar solidele rămân cum erau; la fel o fâșie foarte subțire între o tăietură și o muchie. Previous după SUBTRACT spune că nu există un set de selecție anterior, acolo unde AutoCAD nu găsește niciunul dintre obiectele șterse. Nu se păstrează istoricul solidelor (SOLIDHIST, SHOWHISTORY).
+Suprafețele, care nu există aici. Întâlnirile pe care MellowCAD nu le poate calcula încă, acolo unde AutoCAD combină solidele: două fețe curbe care se unesc și apoi se despart, în afară de cazul în care ambele sunt laturile unor curbe spline extrudate sau rotite în jurul aceleiași axe. Acestea sunt refuzate, iar solidele rămân cum erau; la fel o fâșie foarte subțire între o tăietură și o muchie. Previous după SUBTRACT spune că nu există un set de selecție anterior, acolo unde AutoCAD nu găsește niciunul dintre obiectele șterse. Nu se păstrează istoricul solidelor (SOLIDHIST, SHOWHISTORY).
 
 ## Questions
 

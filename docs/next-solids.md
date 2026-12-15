@@ -2063,6 +2063,27 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      en la arista (1,7e-5 fuera, de la segunda lectura del commit anterior): la arista de una a la
      tolerancia de las dos caras de la otra, la cuña entre ellas más fina que la tolerancia, la misma
      política (a 9e-7 exacta, de 1,1e-6 en adelante rehusada).
+     **Después, el mismo día**, del punto 1 (las caras que se apoyan una en otra solo en parte): dos
+     revoluciones de splines sobre un mismo eje cuyos meridianos comparten un tramo y se separan, que
+     todas las booleanas rehusaban («unsupported», de 9 a 70 s): el apoyo parcial solo conocía dos
+     extrusiones de una misma dirección. Ahora las secciones que se comparten son también los
+     meridianos de dos revoluciones coaxiales (`sharedSections`), y lo que las corta donde se separan,
+     círculos sobre el eje en vez de rectas. Contrastado con la consola (ssi/i80–i82, un cuarto de
+     vuelta sobre Y de splines de control): espalda con espalda 2178.7490468, V10 E17 F8 como el de
+     ACIS; una dentro de otra 767.8030629 y 590.3576195, los de ACIS al último dígito (una cara o dos
+     según el orden, como ACIS en cada operación); por Pappus exactas en el cuarto de vuelta y en la
+     vuelta entera, y en las siete colocaciones.
+     Su segunda lectura (familias con el tramo común al principio, al final o en medio, espalda con
+     espalda, una dentro de otra, que se cruzan después o a un pelo, de un cuarto, media, 300° o
+     una vuelta, de giros distintos que se solapan o se tocan en un plano meridiano; siete
+     colocaciones, seis booleanas; contra Pappus por Gauss, que da las tres cifras de AutoCAD a
+     3e-16): de rehusadas en 29 a 272 s a exactas (peor 4e-12), nada exacto a peor, y donde se tocan
+     en un plano meridiano, ya exactas antes, cinco veces más rápidas y con menos aristas. Vio que el
+     margen de los ejes (1e-9 del tamaño) no lo mide nada: los meridianos se leen cada uno de su
+     perfil; ahora `lyingApart` suma el doble de la distancia entre los ejes, y el encuentro coaxial
+     solo toma un tramo común con ese margen. **Sin arreglar**: el tramo común que empieza en el
+     eje con la vuelta entera (rehusado; el cuarto de vuelta, exacto), y un punto de control movido
+     1e-7 a ×0,01, una lámina más fina que la traza: la intersección 2,6e-9 fuera, antes rehusada.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

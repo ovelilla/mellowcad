@@ -3,7 +3,7 @@ title: "AutoCAD INTERSECT komutu"
 metaTitle: "AutoCAD INTERSECT komutu (IN): kesişim"
 description: "AutoCAD INTERSECT (IN) nasıl kullanılır: iki ya da daha çok 3D katı ya da tek düzlemdeki bölgeler ortak kısma indirilir, gerisi silinir. Ücretsiz deneyin."
 figure: "Bir kutu ve onunla örtüşen bir küre kesiştiriliyor: ortak kısımları altı düz yüzlü bir top; güneydoğudan görünüm."
-sourceHash: "165718c2269b"
+sourceHash: "b4c9e6a87211"
 ---
 
 INTERSECT (kesişim) iki ya da daha fazla 3D katının ya da aynı düzlemdeki iki ya da daha fazla bölgenin yalnızca ortak kısmını korur ve gerisini siler: bir kutu ve onunla örtüşen bir küre, düz yüzlü bir top bırakır. <Command id="UNION" /> gibi Enter tuşuna basılana kadar nesne ister ve katı ya da bölge olmayanları atlar. AutoCAD 2027'deki gibi, komuttan önce seçilmiş bir küme bırakılır ve yeniden sorulur. Katılar ve bölgeler ayrı ayrı, bölgeler de düzlem düzlem hesaplanır.
@@ -12,7 +12,7 @@ INTERSECT (kesişim) iki ya da daha fazla 3D katının ya da aynı düzlemdeki i
 
 ## Missing
 
-Burada bulunmayan yüzey nesneleri. MellowCAD'in henüz hesaplayamadığı, AutoCAD'in ise katıları birleştirdiği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş spline'ların yan yüzleri değilse. Bunlar bir boolean işlemin başarısız olduğunu bildiren bir iletiyle reddedilir ve katılar olduğu gibi bırakılır; bir kesim ile bir kenar arasında kalan çok ince bir şerit de öyle. Bir kutunun yüzü boyunca yatan bir silindir doğru hacimle birleşir, ancak AutoCAD'inkinden bir kenar ve bir yüz eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY) ve Fence ya da Previous ile seçimde hangi nesnenin korunduğu doğrulanmamıştır.
+Burada bulunmayan yüzey nesneleri. MellowCAD'in henüz hesaplayamadığı, AutoCAD'in ise katıları birleştirdiği buluşmalar: birlikte ilerleyip sonra ayrılan iki eğri yüz, ikisi de extrude edilmiş ya da aynı eksen etrafında döndürülmüş spline'ların yan yüzleri değilse. Bunlar bir boolean işlemin başarısız olduğunu bildiren bir iletiyle reddedilir ve katılar olduğu gibi bırakılır; bir kesim ile bir kenar arasında kalan çok ince bir şerit de öyle. Bir kutunun yüzü boyunca yatan bir silindir doğru hacimle birleşir, ancak AutoCAD'inkinden bir kenar ve bir yüz eksik olur. Katı geçmişi tutulmaz (SOLIDHIST, SHOWHISTORY) ve Fence ya da Previous ile seçimde hangi nesnenin korunduğu doğrulanmamıştır.
 
 ## Questions
 
