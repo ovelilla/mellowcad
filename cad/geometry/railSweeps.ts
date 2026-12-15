@@ -125,8 +125,19 @@ export function railTangent(rail: RailCurve, t: number): Vec3 {
   return normalize3(railFirst(rail, inside)) ?? { x: 1, y: 0, z: 0 }
 }
 
-/** How far the rail's points reach from the origin, at least 1. */
+const reaches = new WeakMap<RailCurve, number>()
+
+/** How far the rail's points reach from the origin, at least 1, found once per rail. */
 function railReach(rail: RailCurve): number {
+  let found = reaches.get(rail)
+  if (found === undefined) {
+    found = measuredReach(rail)
+    reaches.set(rail, found)
+  }
+  return found
+}
+
+function measuredReach(rail: RailCurve): number {
   const points =
     rail.kind === "line"
       ? [rail.start, rail.end]
@@ -243,8 +254,11 @@ interface FrameAt {
 }
 
 /** The rotation-minimizing frame's angular velocity, `T × dT/dv`, and the unit tangent. */
-function spin(rail: RailCurve, v: number): { tangent: Vec3; omega: Vec3 } {
-  const d1 = railFirst(rail, v)
+function spin(
+  rail: RailCurve,
+  v: number,
+  d1: Vec3 = railFirst(rail, v)
+): { tangent: Vec3; omega: Vec3 } {
   const speed = length3(d1)
   if (!(speed > 0)) return { tangent: { x: 1, y: 0, z: 0 }, omega: ZERO }
   const tangent = scale3(d1, 1 / speed)
@@ -358,11 +372,15 @@ function tableX(table: FrameTable, v: number, tangent: Vec3): Vec3 {
 }
 
 /** The frame at `v` without the twist: none for a fixed motion, round the rail's plane, or rotation-minimizing in space. */
-function frameAt(m: SweepMotion, v: number): FrameAt {
+function frameAt(
+  m: SweepMotion,
+  v: number,
+  d1: Vec3 = railFirst(m.rail, v)
+): FrameAt {
   const plane = m.fixed ? null : railPlane(m.rail)
-  const { tangent, omega } = spin(m.rail, v)
+  const { tangent, omega } = spin(m.rail, v, d1)
   if (plane === null) return { tangent, turn: (d) => d, omega: ZERO }
-  const t0 = railTangent(m.rail, m.range[0])
+  const t0 = motionTangent(m)
   if (plane !== undefined) {
     const angle = Math.atan2(
       dot3(cross3(t0, tangent), plane),
@@ -457,16 +475,32 @@ export function motionAt(m: SweepMotion, v: number): MotionAt {
   return made
 }
 
+const startTangents = new WeakMap<SweepMotion, Vec3>()
+
+/** The way the motion's rail leaves its start, found once per motion. */
+function motionTangent(m: SweepMotion): Vec3 {
+  let found = startTangents.get(m)
+  if (!found) {
+    found = railTangent(m.rail, m.range[0])
+    startTangents.set(m, found)
+  }
+  return found
+}
+
 function motionAtNow(m: SweepMotion, v: number): MotionAt {
   const [a, b] = m.range
   const span = b - a
   const share = (v - a) / span
   const twist = m.twist * share
-  const frame = frameAt(m, v)
-  const t0 = railTangent(m.rail, a)
+  // WHY once: Hidden's rays meet a general sweep by Newton, each step a
+  // motion at a new `v`, and the rail's derivative there and its tangent
+  // at the start were found twice a step (a third of a view's time).
+  const velocity = railFirst(m.rail, v)
+  const frame = frameAt(m, v, velocity)
+  const t0 = motionTangent(m)
   return {
     origin: railPoint(m.rail, v),
-    velocity: railFirst(m.rail, v),
+    velocity,
     tangent: frame.tangent,
     scale: 1 + (m.scale - 1) * share,
     growth: (m.scale - 1) / span,

@@ -2084,6 +2084,21 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      solo toma un tramo común con ese margen. **Sin arreglar**: el tramo común que empieza en el
      eje con la vuelta entera (rehusado; el cuarto de vuelta, exacto), y un punto de control movido
      1e-7 a ×0,01, una lámina más fina que la traza: la intersección 2,6e-9 fuera, antes rehusada.
+     **Después, el mismo día**, del punto 1, el coste de Hidden en el tubo de s05 unido a una caja:
+     medido con el perfilador, la mitad se iba en los rayos contra la cara del barrido (Newton, cada
+     paso el marco del barrido en una `v` nueva) y un sexto en buscar la semilla más cercana de la
+     rejilla para cada punto. Sin cambiar una sola cuenta: la tangente de salida del raíl y su alcance,
+     guardados por movimiento y por raíl; la derivada del raíl en `v`, una vez por paso en vez de dos;
+     el triángulo de la rejilla contra el rayo, por componentes, sin crear vectores; la semilla más
+     cercana, bloque a bloque, saltando los que no pueden mejorarla (el primero de los iguales, como
+     antes). De 318 a 205 ms por vista isométrica, de 640 a 438 en planta, de 508 a 332 rasante; las
+     líneas idénticas al bit en las cuatro vistas.
+     Su segunda lectura (18 sólidos con caras de barrido, de LOFT con trayectoria y de EXTRUDE por un
+     camino, sueltos, unidos o restados; Hidden desde cuatro vistas, MASSPROP, booleanas y unas
+     135.000 consultas de parámetros, cada número por su patrón de bits): ningún bit distinto; Hidden
+     de 1,3 a 1,8 veces más rápido en todos. Vio que con la consulta dentro de todas las cajas la
+     semilla se buscaba leyendo dos veces las filas compartidas (2× más lenta): ahora cada bloque lee
+     solo las suyas.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

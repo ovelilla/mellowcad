@@ -118,19 +118,37 @@ export function patchParams(
     const r = sub3(patch.frame(u, v).p, q)
     return dot3(r, r)
   }
+  // The nearest seed, the first of equals: block by block, past a block
+  // whose box lies further than the nearest yet. WHY: Hidden asks a sweep's
+  // face for a point's parameters for every ray, and read the whole grid
+  // each time.
   const seeded = (): [number, number] => {
     const grid = seedGrid(key, tag, patch)
     let best = Infinity
-    let at: [number, number] = [u0, v0]
-    for (let k = 0; k < grid.points.length; k++) {
+    let index = -1
+    const read = (k: number) => {
       const r = sub3(grid.points[k], q)
       const d = dot3(r, r)
-      if (d < best) {
+      if (d < best || (d === best && k < index)) {
         best = d
-        at = [grid.uv[k][0], grid.uv[k][1]]
+        index = k
       }
     }
-    return at
+    const found = gridBlocks(grid)
+    if (found.length === 0) {
+      for (let k = 0; k < grid.points.length; k++) read(k)
+    }
+    const rows = grid.points.length / grid.columns
+    for (const block of found) {
+      if (boxGap(q, block.min, block.max) > best) continue
+      // Its own rows and columns: the last is the next block's first.
+      const i1 = block.i1 === rows - 1 ? block.i1 : block.i1 - 1
+      const j1 = block.j1 === grid.columns - 1 ? block.j1 : block.j1 - 1
+      for (let i = block.i0; i <= i1; i++) {
+        for (let j = block.j0; j <= j1; j++) read(i * grid.columns + j)
+      }
+    }
+    return index < 0 ? [u0, v0] : [grid.uv[index][0], grid.uv[index][1]]
   }
   const descend = (u: number, v: number): { u: number; v: number } => {
     let e = gap(u, v)
@@ -361,24 +379,39 @@ export function patchLineHits(
       at.push({ u, v })
     }
   }
+  // WHY by components: Hidden's rays try a block's every triangle, and the
+  // vectors made for each were most of its time; the same sums in the same
+  // order as `sub3`, `cross3` and `dot3`, to the bit.
   const triangle = (a: number, b: number, c: number) => {
     const pa = points[a]
-    const e1 = sub3(points[b], pa)
-    const e2 = sub3(points[c], pa)
-    const h = cross3(w, e2)
-    const det = dot3(e1, h)
+    const pb = points[b]
+    const pc = points[c]
+    const e1x = pb.x - pa.x
+    const e1y = pb.y - pa.y
+    const e1z = pb.z - pa.z
+    const e2x = pc.x - pa.x
+    const e2y = pc.y - pa.y
+    const e2z = pc.z - pa.z
+    const hx = w.y * e2z - w.z * e2y
+    const hy = w.z * e2x - w.x * e2z
+    const hz = w.x * e2y - w.y * e2x
+    const det = e1x * hx + e1y * hy + e1z * hz
     if (!(Math.abs(det) > 1e-300)) return
-    const s = sub3(o, pa)
-    const bu = dot3(s, h) / det
-    const q = cross3(s, e1)
-    const bv = dot3(w, q) / det
+    const sx = o.x - pa.x
+    const sy = o.y - pa.y
+    const sz = o.z - pa.z
+    const bu = (sx * hx + sy * hy + sz * hz) / det
+    const qx = sy * e1z - sz * e1y
+    const qy = sz * e1x - sx * e1z
+    const qz = sx * e1y - sy * e1x
+    const bv = (w.x * qx + w.y * qy + w.z * qz) / det
     const lo = -CELL_SLACK
     const hi = 1 + CELL_SLACK
     if (bu < lo || bv < lo || bu + bv > hi) return
-    const t = dot3(e2, q) / det
+    const t = (e2x * qx + e2y * qy + e2z * qz) / det
     // A start closes in within its cell: one past the stretch asked would
     // end where it is refused.
-    const reach = length3(e1) + length3(e2)
+    const reach = Math.hypot(e1x, e1y, e1z) + Math.hypot(e2x, e2y, e2z)
     const slack = (reach + tolerance) / speed
     if (t < from - slack || t > to + slack) return
     const lerp = (i: 0 | 1) =>
@@ -483,6 +516,14 @@ function gridBlocks(grid: {
   }
   blocks.set(grid, out)
   return out
+}
+
+/** The square of how far `q` lies from the box, nought inside it. */
+function boxGap(q: Vec3, min: Vec3, max: Vec3): number {
+  const x = q.x < min.x ? min.x - q.x : q.x > max.x ? q.x - max.x : 0
+  const y = q.y < min.y ? min.y - q.y : q.y > max.y ? q.y - max.y : 0
+  const z = q.z < min.z ? min.z - q.z : q.z > max.z ? q.z - max.z : 0
+  return x * x + y * y + z * z
 }
 
 /** Whether the line `o + t w`, `t` from `from` to `to`, passes through the box (slabs). */
