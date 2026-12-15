@@ -208,6 +208,7 @@ Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
 | `1b0463cf` | las1, restaurada  |       49 |      200 |         88 | 647 (5.245; 123 ms/página)   | 1.020 |
 | `7bf5fc3c` | iad1, restaurada  |        4 |      138 |         58 | 694 (5.793; 120 ms/página)   |   934 |
 | `597d7605` | iad1, restaurada  |        3 |      107 |         43 | 528 (6.067; 87 ms/página)    |   709 |
+| `b69b4ffe` | iad1, restaurada  |        3 |       93 |         47 | 684 (6.067; 113 ms/página)   |   855 |
 
 De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
 («Previous build caches not available»: instalar, compilar y TypeScript en frío).
@@ -317,6 +318,26 @@ deployment (CLMsjtfPEMeasGL9k9tWEAmmgwbQ)», el de `7bf5fc3c`, el último constr
 vez también el último de la rama; su `buildCacheSummary`, `hit` con `source: branch`, y guardó la
 suya (602 MB). El build, 11 min 49 s: 6.067 páginas en 8,7 min con 2 workers, 87 ms por página, el
 ritmo más rápido de la tabla; compilar, 107 s.
+
+**El push del 15/12** a las 09:36, de `597d7605` a `b69b4ffe`, con la palabra del dueño y tras la
+lectura del 15/12 (§3), llevó LOFT con el cuadro Loft Settings en un punto (`d1815b98`), la nota
+del push del 14/12 (`da5cc151`), el emparejamiento de LOFT medido otra vez (`fbac8b49`), el
+tercer chaflán de una esquina (`71fc135b`), la bola de FILLETEDGE junto a un arco y la cara base de
+CHAMFEREDGE (`eeff9177`) y esa lectura. El despliegue, a las 09:50, y la purga de Cloudflare, a las
+09:51, en verde; en producción `/`, `/ro`, `/es/draw`, `/el/draw` y la página de FILLETEDGE
+responden 200 y el sitemap sigue en 2.853 URL. **El CI se canceló dos veces a sus 25 minutos**
+(el segundo, relanzado a las 10:07), sin una prueba en rojo: con todo lo demás en verde a los 18 y
+22 minutos, quedaban `content/figures.test.ts` (357 s en el CI de `597d7605`, el último en acabar
+entonces también) y, la segunda vez, dos ficheros de sólidos. No era el código: en local las
+figuras tardan lo mismo (3 min 16 s, ninguna por encima de 0,34 s), y en el runner todos los
+ficheros fueron más lentos que en `597d7605`, también los que no tocan sólidos (`drawing`,
+`generate`): ×1,24 y ×1,58 de media geométrica. A ×1 la suite ya iba en 19 de sus 25 minutos: el
+límite pasa a 35 en el commit siguiente, pendiente de push. **Su build, en iad1, confirma la
+región otra vez** (la fila `b69b4ffe` de la tabla): su log dice «Restored build cache from
+previous deployment (pcJcmaMQzLwu4XMMAHmxt33t39AN)», el de `597d7605`, el último construido en iad1
+y el último de la rama; su `buildCacheSummary`, `hit` con `source: branch`, y guardó la suya
+(521 MB). El build, 14 min 15 s: 6.067 páginas en 11,4 min con 2 workers, 113 ms por página;
+compilar, 93 s.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los

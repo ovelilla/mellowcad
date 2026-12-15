@@ -38,7 +38,10 @@ el tubo de s64 girado medido bien y construido girado exacto, las extrusiones de
 tangentes en su extremo común y las separadas menos de una centésima de la tolerancia exactas, la
 lámina entre ellas rehusada, el círculo racional extruido con un cilindro a un pelo (intersecciones
 y diferencias exactas, la unión que pide un escalón más estrecho que la tolerancia rehusada) y la
-barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026); la 7c-2, en parte
+barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026), y el 15/12/2026
+el punto de medida que dependía del orden de caras, las bolas tangentes en el ápice que rehusaba el
+tope de nodos, el polo de una bola cortado solo donde el encuentro pasa por él, la revolución lejos
+a lo largo de su eje medida bien y lo demás de su punto 2 medido sin cifras erróneas; la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
 una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
