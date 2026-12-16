@@ -3,7 +3,7 @@ title: "Lệnh UCS (hệ tọa độ người dùng) trong AutoCAD"
 metaTitle: "Lệnh UCS trong CAD: xoay hệ tọa độ, về World"
 description: "Lệnh UCS dời và xoay hệ tọa độ người dùng theo từng dòng nhắc: gốc và 3 điểm, Object, View, X, Y, Z, ZAxis, Named, World. Dùng thử miễn phí trên trình duyệt."
 figure: "Một hình hộp nhìn từ hướng đông nam: UCS dời gốc tọa độ lên mặt trên của nó, và đường tròn vẽ tại 30,20 sau đó nằm trên mặt trên, không nằm dưới nền."
-sourceHash: "d70280c9f3cf"
+sourceHash: "061756a0bbbb"
 ---
 
 Lệnh UCS đặt hệ tọa độ người dùng: một gốc tọa độ cùng các trục X và Y ở bất kỳ đâu trong không gian, nên mặt phẳng XY của nó có thể nghiêng. Các tọa độ bạn nhập được hiểu trong hệ này, và những gì bạn vẽ nằm trên mặt phẳng XY của nó: khi gốc được dời lên mặt trên của một hình hộp, đường tròn có tâm tại `30,20` nằm trên mặt trên. Trước hết lệnh báo tên của UCS hiện hành, `*WORLD*`, `*NO NAME*` hoặc tên đã lưu, rồi hỏi gốc mới hoặc một lựa chọn; Enter ở đó trở về World. Một điểm là gốc tọa độ, với Z của nó, và một điểm không có Z nằm ở cao độ hiện hành. Sau đó là một điểm trên chiều dương của trục X và một điểm trên mặt phẳng XY, được hiểu trong UCS hiện hành: Enter ở dòng nhắc nào cũng giữ nguyên các trục. Một điểm thì dời UCS; ba điểm thì xoay nó theo bất kỳ hướng nào.
@@ -54,7 +54,7 @@ Một gốc mới, Enter giữ gốc hiện hành, rồi một điểm trên chi
 
 ## Missing
 
-<Keyword id="Face" /> trên bề mặt và mặt lưới, mà MellowCAD chưa có, cùng các chế độ cửa sổ và Fence của nó trên khối rắn. Apply và SEction, được liệt kê ở dòng nhắc đầu tiên nhưng bị từ chối ở đây, vì chỉ có một khung nhìn và không có đối tượng tiết diện. Hộp thoại UCS (UCSMAN), các grip của biểu tượng và menu chuột phải của nó, và việc biểu tượng hiển thị UCS mới trong lúc bạn đặt nó. Sợi tóc con trỏ xoay theo UCS: nó vẫn đứng thẳng trên màn hình cho đến khi <Command id="PLAN" /> căn góc nhìn theo UCS. UCSFOLLOW và UCSVP. <Keyword id="OBject" /> trên kích thước, và Group khi chọn. Độ sâu mà một UCS hình chiếu vuông góc giữ. Lần dừng Press ENTER to continue trong một danh sách dài.
+<Keyword id="Face" /> trên bề mặt và mặt lưới, mà MellowCAD chưa có, cùng các chế độ cửa sổ và Fence của nó trên khối rắn. Apply và SEction, được liệt kê ở dòng nhắc đầu tiên nhưng bị từ chối ở đây, vì chỉ có một khung nhìn và không có đối tượng tiết diện. Hộp thoại UCS (UCSMAN), các grip của biểu tượng và menu chuột phải của nó, và việc biểu tượng hiển thị UCS mới trong lúc bạn đặt nó. UCSFOLLOW và UCSVP. <Keyword id="OBject" /> trên kích thước, và Group khi chọn. Độ sâu mà một UCS hình chiếu vuông góc giữ. Lần dừng Press ENTER to continue trong một danh sách dài.
 
 ## Questions
 

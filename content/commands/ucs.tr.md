@@ -3,7 +3,7 @@ title: "AutoCAD UCS komutu"
 metaTitle: "AutoCAD UCS komutu: seçenekler ve World'e dönüş"
 description: "AutoCAD UCS komutu kullanıcı koordinat sistemini nasıl taşır ve döndürür: orijin ve 3 nokta, Object, View, X, Y, Z, ZAxis, Named, World. Ücretsiz deneyin."
 figure: "Güneydoğudan görülen bir kutu: UCS orijini kutunun üstüne taşır; ardından 30,20'de çizilen çember zeminde değil, üst yüzünde durur."
-sourceHash: "d70280c9f3cf"
+sourceHash: "061756a0bbbb"
 ---
 
 UCS, kullanıcı koordinat sistemini ayarlar: uzayın herhangi bir yerinde bir orijin ve X ile Y eksenleri; böylece XY düzlemi eğilebilir. Yazdığınız koordinatlar ona göre okunur ve çizdiğiniz şey onun XY düzleminde durur: orijin bir kutunun üstüne taşındığında, merkezi `30,20` olan bir çember üst yüzünde durur. Önce geçerli UCS'nin adını söyler (`*WORLD*`, `*NO NAME*` ya da kaydedildiği ad), sonra yeni orijini ya da bir seçeneği sorar; orada Enter World'e döner. Bir nokta, Z'siyle birlikte orijin olur; Z'si olmayan bir nokta geçerli yükseltide durur. Ardından pozitif X ekseni üzerinde bir nokta ve XY düzlemi üzerinde bir nokta, geçerli UCS'de okunur: ikisinde de Enter eksenleri olduğu gibi bırakır. Tek nokta UCS'yi taşır; üç nokta onu istenen her yöne döndürür.
@@ -54,7 +54,7 @@ Yeni bir orijin (Enter geçerli olanı korur), sonra pozitif Z ekseni üzerinde 
 
 ## Missing
 
-MellowCAD'de olmayan yüzey nesneleri ve mesh'ler üzerinde <Keyword id="Face" />, bir katı üzerinde de pencere ve çit modları. İlk istemde listelenen ama burada reddedilen Apply ve SEction; tek bir görüntü penceresi olduğu ve kesit nesneleri bulunmadığı için. UCS iletişim kutusu (UCSMAN), simgenin tutamaçları ve sağ tık menüsü, yerleştirilirken yeni UCS'yi gösteren simge. UCS ile birlikte dönen artı imleci: <Command id="PLAN" /> görünümü onunla hizalayana kadar ekranda dik kalır. UCSFOLLOW ve UCSVP. Bir ölçü üzerinde <Keyword id="OBject" />, seçiminde de Group. Ortografik bir UCS'nin koruduğu derinlik. Uzun bir listedeki Press ENTER to continue duraklaması.
+MellowCAD'de olmayan yüzey nesneleri ve mesh'ler üzerinde <Keyword id="Face" />, bir katı üzerinde de pencere ve çit modları. İlk istemde listelenen ama burada reddedilen Apply ve SEction; tek bir görüntü penceresi olduğu ve kesit nesneleri bulunmadığı için. UCS iletişim kutusu (UCSMAN), simgenin tutamaçları ve sağ tık menüsü, yerleştirilirken yeni UCS'yi gösteren simge. UCSFOLLOW ve UCSVP. Bir ölçü üzerinde <Keyword id="OBject" />, seçiminde de Group. Ortografik bir UCS'nin koruduğu derinlik. Uzun bir listedeki Press ENTER to continue duraklaması.
 
 ## Questions
 

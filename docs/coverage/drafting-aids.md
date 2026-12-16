@@ -423,8 +423,10 @@ nothing (MOVE's base point, d11-5), on a curved face (About Aligning the UCS Dyn
 Faces), nor where the cursor has not moved over the face: a point typed without moving it is read
 in the UCS, as the console's, which has no cursor.
 
-**Missing:** the crosshair turned to the face's axes (here it stays upright on the screen, as with
-any UCS: coordinate-systems.md); planar mesh elements and point cloud segments (there are none
+The crosshair turns to the face's UCS, its Z along the face's outward normal (desktop
+crosshair3d/d04: the 3D crosshair, Selecting with no command).
+
+**Missing:** planar mesh elements and point cloud segments (there are none
 here); 3DALIGN, 3DMOVE's Respect Dynamic UCS and the other commands the
 help names with it, and those that draw here but are left out (SOLID, 3DFACE, LEADER, WIPEOUT,
 INSERT, the dimensions: **unverified** whether AutoCAD serves them); **unverified** the other
@@ -456,7 +458,14 @@ object shows a minus badge beside the crosshair, and only there: none over nothi
 selected, none at `Select objects:` (desktop erase/d14-1 to d14-6); a selected object keeps its colour and glows blue (the
 selection effect, desktop line/d15); the crosshair is CURSORSIZE 5's, 5 % of the screen end to end
 (here of the canvas's longer side), with the pick box at `Command:` and wherever objects are picked,
-none at a point prompt (d03, d20); the rollover tooltip (ROLLOVERTIPS 1): an object hovered at
+none at a point prompt (d03, d20); the 3D crosshair (desktop crosshair3d, 2026-12-16): wherever an axis of the UCS —
+the dynamic UCS's on a face too — lands on the screen neither horizontal, vertical nor end-on (a 3D
+view, a plan view twisted, a UCS turned about Z in plan; never FRONT's view of the WCS nor a
+horizontal view), an arm along each of the UCS's X, Y and Z (Show Z Axis in Crosshairs, on by
+default), 1.5 of the flat cross's half arm ahead and 0.75 behind in space, foreshortened as it
+turns away, an axis on the line of sight left out (AutoCAD's dot under the pick box), tinted red,
+green and blue (Tint for X, Y, Z, on by default in the 3D contexts) in every visual style, 2D
+Wireframe included, the pick box still white (d01-2, d01-3, d01-8, d02-1 to d02-4); the rollover tooltip (ROLLOVERTIPS 1): an object hovered at
 `Command:` names its type, Color, Layer and Linetype below and to the right of where the cursor came
 over it (es `Línea`, `Color PorCapa`, `Capa 0`, `Tipo de línea PorCapa`, d20), after half a second
 (**unverified** delay), in the editor's popover style
@@ -468,10 +477,11 @@ DIST's, AREA's and ID's prompts, desktop inquiry/d01-2, d08-1, e03-1); whether a
 PICKADD 0 (**unverified**); the crosshair hidden at `Select objects:` (AutoCAD shows the pick box
 alone there, desktop erase/d09-1); the rollover tooltip on a selected object, its other rows (QPMODE's
 properties per type, CUI's Rollover Tooltips), ROLLOVERTIPS and CURSORSIZE as variables; the 3D
-crosshair: off the plan view ours stays the flat screen-upright cross, where AutoCAD draws its arms
-along the UCS's X and Y and, with Show Z Axis in Crosshairs on, a third along Z, optionally labelled
-X, Y, Z or N, E, z (Options › 3D Modeling › 3D Crosshairs, help 2027; its default state, the visual
-styles that show the Z arm and the axes' tint **unverified**: to probe in the desktop); a copy by
+crosshair's labels: Options › 3D Modeling's Label Axes in Standard Crosshairs and Show Labels for
+Dynamic UCS (both off by default) and its X, Y, Z, N, E, z or custom letters, and Show Z Axis
+turned off (there is no Options dialog here: the defaults are drawn; labelled, each letter sits just
+past its arm's positive end in its tint, N on Y, E on X, z on Z, desktop crosshair3d/d03); the
+perspective projection's foreshortened arms (d01-10; there is no perspective here); a copy by
 a selection dragged with Ctrl (**unverified**: Ctrl held from the press drags nothing, it is the
 sub-object pick, desktop move/d09); the right-button drag's menu (workspace.md)
 

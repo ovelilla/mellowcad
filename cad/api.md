@@ -2618,6 +2618,14 @@ export declare const THEME: {
     readonly snapTooltipText: "#000000";
     /** The crosshair drawn in place of the OS cursor, and the tracked point's ✕. */
     readonly crosshair: "#e4e5e6";
+    /**
+     * The 3D crosshair's X, Y and Z arms: the crosshair's colour tinted as the
+     * Drawing Window Colors' Tint for X, Y, Z does, on by default in the 3D
+     * contexts (desktop crosshair3d/d01-2, 2D Wireframe's antialiased pixels).
+     */
+    readonly crosshairX: "#e47475";
+    readonly crosshairY: "#74e575";
+    readonly crosshairZ: "#7474e6";
     /** OTRACK's paths and acquired points, green as Polar's (desktop d13). */
     readonly tracking: "#049606";
     readonly trackingSolid: "#049606";

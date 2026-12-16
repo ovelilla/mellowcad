@@ -3,7 +3,7 @@ title: "Příkaz USS (UCS) v AutoCADu: uživatelský souřadnicový systém"
 metaTitle: "Příkaz USS (UCS) v AutoCADu"
 description: "Jak příkaz USS (UCS) v AutoCADu posouvá a otáčí uživatelský souřadnicový systém: počátek a 3 body, Objekt, Pohled, X, Y, Z, ZOsa, Pojmenovaný, Globální."
 figure: "Kvádr viděný od jihovýchodu: USS přesune počátek na jeho horní plochu a kružnice nakreslená potom v 30,20 leží na horní ploše, ne na zemi."
-sourceHash: "d70280c9f3cf"
+sourceHash: "061756a0bbbb"
 ---
 
 Příkaz USS (UCS) nastaví uživatelský souřadnicový systém: počátek a osy X a Y kdekoli v prostoru, takže jeho rovina XY může být skloněná. Zapsané souřadnice se v něm čtou a to, co kreslíte, leží v jeho rovině XY: po přesunu počátku na horní plochu kvádru leží kružnice se středem v `30,20` na horní ploše. Nejprve uvede název aktuálního USS – `*GLOBÁLNÍ*`, `*BEZ NÁZVU*` nebo název, pod kterým byl uložen – a pak se zeptá na nový počátek nebo možnost; Enter na tomto místě se vrátí ke globálnímu systému. Bod je počátkem, se svou souřadnicí Z, a bod bez Z leží v aktuální výšce. Pak se zeptá na bod na kladné ose X a bod v rovině XY, čtené v aktuálním USS: Enter v kterékoli z těchto výzev ponechá osy beze změny. Jeden bod USS posune, tři ho natočí libovolně.
@@ -54,7 +54,7 @@ Zeptá se na nový počátek (Enter ponechá aktuální) a pak na bod na kladné
 
 ## Missing
 
-<Keyword id="Face" /> u povrchů a sítí, které MellowCAD nemá, a její režimy Okno a Napříč u tělesa. Použít a Řez, vypsané v první výzvě a zde odmítnuté, protože je jen jeden výřez a neexistují objekty řezu. Dialog USS (SPRUSS), uzly ikony a její místní nabídka a ikona, která ukazuje nový USS při jeho umisťování. Nitkový kříž, který se otáčí spolu s USS: zůstává na obrazovce rovně, dokud <Command id="PLAN" /> nevyrovná pohled s USS. UCSFOLLOW a UCSVP. <Keyword id="OBject" /> u kóty a Skupina při výběru. Hloubka, kterou ortogonální USS zachovává. Pauza `Pokračujte stisknutím klávesy ENTER:` v dlouhém výpisu.
+<Keyword id="Face" /> u povrchů a sítí, které MellowCAD nemá, a její režimy Okno a Napříč u tělesa. Použít a Řez, vypsané v první výzvě a zde odmítnuté, protože je jen jeden výřez a neexistují objekty řezu. Dialog USS (SPRUSS), uzly ikony a její místní nabídka a ikona, která ukazuje nový USS při jeho umisťování. UCSFOLLOW a UCSVP. <Keyword id="OBject" /> u kóty a Skupina při výběru. Hloubka, kterou ortogonální USS zachovává. Pauza `Pokračujte stisknutím klávesy ENTER:` v dlouhém výpisu.
 
 ## Questions
 

@@ -2,7 +2,7 @@
 title: "Comando UCS in AutoCAD"
 description: "Come UCS di AutoCAD sposta e ruota il sistema di coordinate utente: origine e 3 punti, Oggetto, Vista, X, Y, Z, Asse-z, Nome, Globale. Provalo."
 figure: "Un parallelepipedo visto da sud-est: UCS sposta l'origine sulla sua sommità, e un cerchio disegnato in 30,20 dopo di esso giace sulla faccia superiore, non sul terreno."
-sourceHash: "d70280c9f3cf"
+sourceHash: "061756a0bbbb"
 ---
 
 UCS imposta il sistema di coordinate utente: un'origine e gli assi X e Y ovunque nello spazio, così il suo piano XY può inclinarsi. Le coordinate che digiti vengono lette in esso, e ciò che disegni giace nel suo piano XY: con l'origine spostata sulla sommità di un parallelepipedo, un cerchio centrato in `30,20` giace sulla sommità. Indica prima il nome dell'UCS corrente, `*WORLD*`, `*NO NAME*` o il nome con cui è stato salvato, poi chiede la nuova origine o un'opzione; Invio lì torna a Globale. Un punto è l'origine, con la sua Z, e un punto senza Z giace alla quota corrente. Poi un punto sull'asse X positivo e un punto sul piano XY, letti nell'UCS corrente: Invio all'uno o all'altro mantiene gli assi com'erano. Un punto sposta l'UCS; tre lo ruotano in qualsiasi modo.
@@ -53,7 +53,7 @@ Una nuova origine, con Invio che mantiene quella corrente, poi un punto sull'ass
 
 ## Missing
 
-<Keyword id="Face" /> su superfici e mesh, che MellowCAD non ha, e le sue modalità finestra e intercetta su un solido. Applica e SEzione, elencati alla prima richiesta e rifiutati qui, dato che c'è una sola vista e non ci sono oggetti sezione. La finestra UCS (UCSMAN), i grip dell'icona e il suo menu contestuale, e l'icona che mostra il nuovo UCS mentre lo posizioni. Il reticolo che ruota con l'UCS: resta in posizione verticale sullo schermo finché <Command id="PLAN" /> non allinea la vista a esso. UCSFOLLOW e UCSVP. <Keyword id="OBject" /> su una quota, e Gruppo alla sua selezione. La profondità che un UCS ortogonale conserva. La pausa, Premere INVIO per continuare, in un lungo elenco.
+<Keyword id="Face" /> su superfici e mesh, che MellowCAD non ha, e le sue modalità finestra e intercetta su un solido. Applica e SEzione, elencati alla prima richiesta e rifiutati qui, dato che c'è una sola vista e non ci sono oggetti sezione. La finestra UCS (UCSMAN), i grip dell'icona e il suo menu contestuale, e l'icona che mostra il nuovo UCS mentre lo posizioni. UCSFOLLOW e UCSVP. <Keyword id="OBject" /> su una quota, e Gruppo alla sua selezione. La profondità che un UCS ortogonale conserva. La pausa, Premere INVIO per continuare, in un lungo elenco.
 
 ## Questions
 

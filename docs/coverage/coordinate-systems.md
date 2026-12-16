@@ -165,7 +165,9 @@ point on X, an angle given by a point, Zdepth (p211, p213), nor Enter at Origin,
 at Face too; U the WCS's origin, but
 where a UCS made at the first prompt left it, REDO where the UCS left it (p163, p164); U after a
 run that changed nothing but moved it (OBject on nothing, Face's pick) the WCS's origin too (p166,
-p424). OBject on a 3D polyline says `3D Polyline object does not define a coordinate system` (es `El objeto polilínea 3D no define el sistema de coordenadas`, table 25596) and ends (3dpoly/p22); ZAxis Object refuses one as an object with no ends (**unverified**). Its ribbon buttons, View's and 3D Tools' Coordinates, run `^C^C_ucs` and their option (`_w`, `_x`, `_3`, …), a step U names `UCS GROUP` (`docs/coverage/workspace.md`, Ribbon).
+p424). The crosshair turns with the UCS wherever an axis of it lands off the screen's
+horizontal and vertical, the 3D crosshair (`docs/coverage/drafting-aids.md`, Selecting with no
+command; desktop crosshair3d/d02). OBject on a 3D polyline says `3D Polyline object does not define a coordinate system` (es `El objeto polilínea 3D no define el sistema de coordenadas`, table 25596) and ends (3dpoly/p22); ZAxis Object refuses one as an object with no ends (**unverified**). Its ribbon buttons, View's and 3D Tools' Coordinates, run `^C^C_ucs` and their option (`_w`, `_x`, `_3`, …), a step U names `UCS GROUP` (`docs/coverage/workspace.md`, Ribbon).
 
 **Missing:** the listing's `Press ENTER to continue:` (the console pauses there; no page is
 long enough here), Group at OBject's picks (p325); Face on a surface or a mesh (there are none
@@ -201,8 +203,7 @@ en origen, Propiedades...); its World `_ucs` `_w`, U `UCS`; d02-6c to d02-9, e01
 icon previewing the UCS being made — at the cursor at the origin prompts, turned towards it at X
 and the rotation, placed where OBject's hover would put it — and the crosshair turned to the new
 UCS at the XY point (d04-1 to d04-5, d06-1; the scene draws the icon of a UCS a command previews,
-Face's and the dynamic UCS's, and these prompts preview none, UCS-D101), UCSFOLLOW, UCSVP, the
-crosshair turning with the UCS (it stays upright on screen; PLAN makes the two agree),
+Face's and the dynamic UCS's, and these prompts preview none, UCS-D101), UCSFOLLOW, UCSVP,
 the X axis of a closed spline a mode finds at OBject (UCB-13): its first point is the origin, as here,
 but 2027's X on p434's is (0.5364, −0.8440), which is neither its start tangent (p438, here's
 (0.4148, −0.9099)) nor towards a control point (p439); no rule found yet

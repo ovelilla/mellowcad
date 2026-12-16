@@ -3,7 +3,7 @@ title: "Comanda UCS în AutoCAD: sistem de coordonate utilizator"
 metaTitle: "UCS în AutoCAD: sistem de coordonate utilizator"
 description: "Cum mută și rotește comanda UCS din AutoCAD sistemul de coordonate: origine, 3 puncte, Object, View, X, Y, Z, ZAxis, Named, World. Încercați-o gratuit."
 figure: "Un paralelipiped văzut dinspre sud-est: UCS mută originea pe fața lui de sus, iar un cerc desenat apoi în 30,20 stă pe această față, nu pe sol."
-sourceHash: "d70280c9f3cf"
+sourceHash: "061756a0bbbb"
 ---
 
 Comanda UCS stabilește sistemul de coordonate utilizator: o origine și axele X și Y oriunde în spațiu, astfel încât planul lui XY se poate înclina. Coordonatele pe care le tastați sunt citite în el, iar ce desenați stă în planul lui XY: cu originea mutată pe fața de sus a unui paralelipiped, un cerc cu centrul în `30,20` stă pe acea față. Comanda spune întâi numele UCS-ului curent — `*WORLD*`, `*NO NAME*` sau numele sub care a fost salvat —, apoi cere noua origine sau o opțiune; Enter acolo revine la World. Un punct este originea, cu Z-ul lui, iar un punct fără Z stă la elevația curentă. Apoi un punct pe axa X pozitivă și un punct în planul XY, citite în UCS-ul curent: Enter la oricare păstrează axele cum sunt. Un singur punct mută UCS-ul; trei îl rotesc în orice fel.
@@ -54,7 +54,7 @@ O nouă origine, Enter păstrând-o pe cea curentă, apoi un punct pe axa Z pozi
 
 ## Missing
 
-<Keyword id="Face" /> pe suprafețe și plase, pe care MellowCAD nu le are, și modurile ei de fereastră și gard pe un solid. Apply și SEction, listate la prima solicitare și refuzate aici, căci există o singură fereastră de vizualizare și nu există obiecte de secțiune. Caseta de dialog UCS (UCSMAN), manipulatoarele pictogramei și meniul ei contextual, precum și pictograma care arată noul UCS cât timp îl așezați. Cursorul în cruce care se rotește odată cu UCS-ul: rămâne drept pe ecran până când <Command id="PLAN" /> aliniază vederea cu el. UCSFOLLOW și UCSVP. <Keyword id="OBject" /> pe o cotă și Group la selecția ei. Adâncimea pe care o păstrează un UCS ortografic. Pauza Press ENTER to continue dintr-o listă lungă.
+<Keyword id="Face" /> pe suprafețe și plase, pe care MellowCAD nu le are, și modurile ei de fereastră și gard pe un solid. Apply și SEction, listate la prima solicitare și refuzate aici, căci există o singură fereastră de vizualizare și nu există obiecte de secțiune. Caseta de dialog UCS (UCSMAN), manipulatoarele pictogramei și meniul ei contextual, precum și pictograma care arată noul UCS cât timp îl așezați. UCSFOLLOW și UCSVP. <Keyword id="OBject" /> pe o cotă și Group la selecția ei. Adâncimea pe care o păstrează un UCS ortografic. Pauza Press ENTER to continue dintr-o listă lungă.
 
 ## Questions
 

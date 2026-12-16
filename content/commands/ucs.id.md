@@ -3,7 +3,7 @@ title: "Perintah UCS di AutoCAD"
 metaTitle: "Perintah UCS di AutoCAD: cara pakai dan World"
 description: "Perintah UCS memindah dan memutar sistem koordinat pengguna: titik asal dan 3 titik, Object, View, X, Y, Z, ZAxis, Named, World. Coba gratis di browser."
 figure: "Sebuah kotak dilihat dari arah tenggara: UCS memindahkan titik asal ke bagian atasnya, dan lingkaran yang digambar di 30,20 sesudahnya terletak di sisi atas, bukan di dasar."
-sourceHash: "d70280c9f3cf"
+sourceHash: "061756a0bbbb"
 ---
 
 Perintah UCS mengatur sistem koordinat pengguna (UCS): sebuah titik asal serta sumbu X dan Y di mana saja di ruang, sehingga bidang XY-nya dapat miring. Koordinat yang Anda ketik dibaca di dalamnya, dan apa yang Anda gambar terletak pada bidang XY-nya: dengan titik asal dipindah ke bagian atas kotak, lingkaran berpusat di `30,20` terletak di bagian atas itu. Pertama ia menyebutkan nama UCS aktif, `*WORLD*`, `*NO NAME*` atau nama tempat UCS itu disimpan, lalu meminta titik asal baru atau sebuah opsi; Enter di sana kembali ke World. Sebuah titik adalah titik asal, dengan Z-nya, dan titik tanpa Z terletak pada elevasi aktif. Lalu sebuah titik pada sumbu X positif dan sebuah titik pada bidang XY, dibaca dalam UCS aktif: Enter pada salah satunya mempertahankan sumbu seperti semula. Satu titik memindahkan UCS; tiga titik memutarnya ke arah mana pun.
@@ -54,7 +54,7 @@ Origin baru, Enter mempertahankan yang aktif, lalu sebuah titik pada sumbu Z pos
 
 ## Missing
 
-<Keyword id="Face" /> pada permukaan dan mesh, yang tidak dimiliki MellowCAD, serta mode window dan fence-nya pada solid. Apply dan SEction, didaftar pada prompt pertama dan ditolak di sini, karena hanya ada satu viewport dan tidak ada objek section. Kotak dialog UCS (UCSMAN), grip ikon dan menu klik kanannya, serta ikon yang menampilkan UCS baru selama Anda meletakkannya. Crosshair yang ikut berputar dengan UCS: crosshair tetap tegak di layar sampai <Command id="PLAN" /> menyejajarkan tampilan dengannya. UCSFOLLOW dan UCSVP. <Keyword id="OBject" /> pada dimensi, dan Group saat mengklik. Kedalaman yang dipertahankan UCS ortografis. Jeda, Press ENTER to continue, pada daftar yang panjang.
+<Keyword id="Face" /> pada permukaan dan mesh, yang tidak dimiliki MellowCAD, serta mode window dan fence-nya pada solid. Apply dan SEction, didaftar pada prompt pertama dan ditolak di sini, karena hanya ada satu viewport dan tidak ada objek section. Kotak dialog UCS (UCSMAN), grip ikon dan menu klik kanannya, serta ikon yang menampilkan UCS baru selama Anda meletakkannya. UCSFOLLOW dan UCSVP. <Keyword id="OBject" /> pada dimensi, dan Group saat mengklik. Kedalaman yang dipertahankan UCS ortografis. Jeda, Press ENTER to continue, pada daftar yang panjang.
 
 ## Questions
 

@@ -384,9 +384,7 @@ export function buildScene(input: SceneInput): Scene {
       )
     )
   }
-  if (input.cursor) {
-    pushCrosshair(primitives, camera.width, camera.height, input.cursor)
-  }
+  if (input.cursor) pushCrosshair(primitives, aid, input.ucs, input.cursor)
   if (input.cyclingBadge) pushCyclingBadge(primitives, input.cyclingBadge)
   if (input.removeBadge) {
     pushRemoveBadge(primitives, input.removeBadge, input.cyclingBadge !== null)
@@ -2960,34 +2958,77 @@ export const PICK_BOX_PX = 4
 const PICK_BOX_DRAWN_PX = 3
 
 /**
- * Draws the AutoCAD-style crosshair in place of the OS cursor: two continuous
- * lines that cross at the cursor (no centre gap), CURSORSIZE 5 (5 % of the
- * screen end to end; the canvas's larger side stands in for the screen), with
- * the pick box at its centre where one is wanted. It sits on the resolved
- * point, so when a snap engages the whole crosshair jumps onto the point and
- * clings there. Its colour never changes: the snap marker signals the lock.
+ * The 3D crosshair's arm towards an axis's positive end, and back towards its
+ * negative one, as multiples of the flat cross's half arm: about 96 and 48 px
+ * beside its 64 (desktop crosshair3d/d01-2, d01-8: measured in two views, so
+ * lengths in space, foreshortened as the axis turns away; a zoom leaves them).
+ */
+const CROSSHAIR_3D_AHEAD = 1.5
+const CROSSHAIR_3D_BEHIND = 0.75
+
+/** Below this a UCS axis's projected component is read as none: on a screen axis. */
+const SCREEN_ALIGNED = 1e-6
+
+/**
+ * Draws the AutoCAD-style crosshair in place of the OS cursor, CURSORSIZE 5
+ * (5 % of the screen end to end; the canvas's larger side stands in for the
+ * screen), with the pick box at its centre where one is wanted. It sits on the
+ * resolved point, so when a snap engages the whole crosshair jumps onto the
+ * point and clings there. Its colour never changes: the snap marker signals
+ * the lock.
+ *
+ * While each axis of the UCS (`ucs`, in the frame of `camera`, so the dynamic
+ * UCS on a face too) lands on the screen horizontal, vertical or end-on, it is
+ * the flat cross: two continuous lines crossing at the cursor. Otherwise
+ * AutoCAD draws the 3D crosshair (desktop crosshair3d/d01, d02): an arm along
+ * each of the UCS's X, Y and Z (Options › 3D Modeling's Show Z Axis, on by
+ * default), longer ahead than behind, tinted red, green and blue — in a 3D
+ * view, and in a plan view twisted, or under a UCS turned, off the screen's
+ * axes (d02-2, d02-3), whatever the visual style; a horizontal view with no
+ * axis on the line of sight (d01-7) and FRONT's view of the WCS (d01-6) stay
+ * flat.
  */
 function pushCrosshair(
   out: ScenePrimitive[],
-  width: number,
-  height: number,
+  camera: CameraTransform,
+  ucs: Ucs,
   cursor: CrosshairInput
 ): void {
   const stroke: StrokeStyle = { color: THEME.crosshair, width: 1 }
-  const { x, y } = pixelCentre(cursor.screen)
-  const arm = Math.max(12, Math.round(Math.max(width, height) * 0.025))
-  out.push({
-    kind: "segment",
-    a: { x: x - arm, y },
-    b: { x: x + arm, y },
-    stroke,
-  })
-  out.push({
-    kind: "segment",
-    a: { x, y: y - arm },
-    b: { x, y: y + arm },
-    stroke,
-  })
+  const centre = pixelCentre(cursor.screen)
+  const { x, y } = centre
+  const arm = Math.max(
+    12,
+    Math.round(Math.max(camera.width, camera.height) * 0.025)
+  )
+  const axes = crosshairAxes(camera, ucs)
+  if (axes) {
+    const colors = [THEME.crosshairX, THEME.crosshairY, THEME.crosshairZ]
+    axes.forEach((dir, index) => {
+      // WHY skipped: an axis on the line of sight is a dot under the pick
+      // box (d02-2's blue pixel), which a zero-length stroke would not draw.
+      if (!(V.length(dir) > END_ON)) return
+      out.push({
+        kind: "segment",
+        a: V.sub(centre, V.scale(dir, arm * CROSSHAIR_3D_BEHIND)),
+        b: V.add(centre, V.scale(dir, arm * CROSSHAIR_3D_AHEAD)),
+        stroke: { color: colors[index], width: 1 },
+      })
+    })
+  } else {
+    out.push({
+      kind: "segment",
+      a: { x: x - arm, y },
+      b: { x: x + arm, y },
+      stroke,
+    })
+    out.push({
+      kind: "segment",
+      a: { x, y: y - arm },
+      b: { x, y: y + arm },
+      stroke,
+    })
+  }
   if (!cursor.pickbox) return
   const s = PICK_BOX_DRAWN_PX
   out.push({
@@ -2997,6 +3038,34 @@ function pushCrosshair(
     height: s * 2,
     stroke,
   })
+}
+
+/**
+ * The UCS's X, Y and Z as screen vectors per screen pixel of length in space
+ * (each at most 1, shorter as it turns away), or `null` when every one lands
+ * horizontal, vertical or end-on and the flat cross is drawn.
+ */
+function crosshairAxes(
+  camera: CameraTransform,
+  ucs: Ucs
+): [Vec2, Vec2, Vec2] | null {
+  if (!(camera.scale > 0)) return null
+  const origin = camera.worldToScreen(ucs.origin)
+  const axisOf = (direction: Vec3) =>
+    V.scale(
+      V.sub(camera.worldToScreen(ucsPointToWorld(ucs, direction)), origin),
+      1 / camera.scale
+    )
+  const axes: [Vec2, Vec2, Vec2] = [
+    axisOf({ x: 1, y: 0, z: 0 }),
+    axisOf({ x: 0, y: 1, z: 0 }),
+    axisOf({ x: 0, y: 0, z: 1 }),
+  ]
+  const flat = axes.every(
+    (dir) =>
+      Math.abs(dir.x) < SCREEN_ALIGNED || Math.abs(dir.y) < SCREEN_ALIGNED
+  )
+  return flat ? null : axes
 }
 
 /** A screen point moved to the centre of its pixel, where a 1 px line is crisp. */

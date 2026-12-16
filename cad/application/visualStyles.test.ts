@@ -48,6 +48,9 @@ const solidStrokes = (cad: CadHarness) =>
       THEME.axisX,
       THEME.axisY,
       THEME.crosshair,
+      THEME.crosshairX,
+      THEME.crosshairY,
+      THEME.crosshairZ,
     ].some((aid) => aid === p.stroke.color)
       ? [p.stroke.color]
       : []
