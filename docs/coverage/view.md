@@ -282,7 +282,11 @@ outlines (p02 draws a sphere's as a polygon, the screen too, d02; here the exact
 silhouettes are as wide as its edges on the screen, 1 or 2 px, whatever VSSILHWIDTH 3 says, d02,
 d03, as here); Conceptual's smooth shading across a curved face (here flat per cell, 11.25° a
 step), and a painter's order that a long face beside a short one can get wrong where the cells
-overlap on the screen (the edges on top are exact); the faces' tint under the rollover, a preview,
+overlap on the screen (the edges on top are exact); a piece a boolean cut from a solid far longer
+than itself (a cylinder, cone or extrusion 1e4 long), which keeps the whole one's range along its
+axis: its faces' cells and Hidden's silhouettes fall between the grid's lines (a quarter of it
+meshed, two silhouettes lost; measured 2026-12-16, its range cut to its edges blocked until the
+plane–quadric meeting's degenerate cases do not depend on its frame); the faces' tint under the rollover, a preview,
 the selection and Ctrl: Hidden fills a solid's visible faces 49,71,112 hovered and 40,74,140
 selected, Conceptual turns them blue (a white box's top 184,201,224 hovered, 148,179,230 selected),
 Ctrl the one face, and a face taken shows no tint but the gizmo (d04, d05; here the lines alone);

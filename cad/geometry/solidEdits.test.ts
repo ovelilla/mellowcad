@@ -12,6 +12,7 @@ import {
   Brep,
   boxBrep,
   brepIsClosed,
+  brepIsolines,
   brepVolume,
   roundBrep,
   sphereBrep,
@@ -409,6 +410,26 @@ describe("a face pulled, pressed and offset", () => {
     const pressed = brepFaceOffset(drilled, faceAt(drilled, Z, 10), -3)
     expect(brepVolume(pressed)).toBeCloseTo(612.035405699482, 9)
     expect(brepIsClosed(pressed)).toBe(true)
+  })
+
+  it("moves the end of a round face's range its moved ring bounds, not the nearer one", () => {
+    // WHY: a piece cut above 13 from a cylinder 20 high keeps the range
+    // 0..20; its foot pushed down to 12, the nearer end, 20, was moved: the
+    // range 0..12 and the face 12..20 off it, its isolines gone (a second
+    // reading's finding).
+    const piece = brepBoolean(
+      "intersect",
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 20, 1),
+      box(-5, -5, 13, 10, 10, 10)
+    )!
+    const foot = faceAt(piece, { x: 0, y: 0, z: -1 }, -13)
+    const moved = brepFaceOffset(piece, foot, 1)
+    const side = moved.faces.find((f) => f.surface.kind === "cylinder")!
+    const [v0, v1] = side.domain!.v
+    expect(Math.min(v0, v1)).toBeCloseTo(12, 9)
+    expect(Math.max(v0, v1)).toBeCloseTo(20, 9)
+    const rulings = brepIsolines(moved, 16).filter((w) => w.kind === "line")
+    expect(rulings.length).toBe(16)
   })
 
   it("refuses a face pushed through the solid", () => {

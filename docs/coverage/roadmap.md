@@ -108,9 +108,12 @@ us to walk again, whereas a command costs the same before or after it.
    a spline on the inside of a corner, probed (AutoCAD's rule) and still refused, a pyramid's tip,
    the balls `placeOf` refuses and extruded splines sharing a short stretch 1e5 from the origin
    measured, no rule found, and every boolean of a whole turn of a profile ending on its axis, refused
-   before, made, half balls and their mirror images united (2026-12-16, draw.md, modify.md). Next,
-   what the 7d-13's second readings left (an apex 1e-5 off a pole, a box turned 89.99999°, a loft to
-   a point far from the origin), 7c-2 (sections of
+   before, made, half balls and their mirror images united (2026-12-16, draw.md, modify.md); then a
+   loft to a point far from the origin measured right, a ball whose pole lies near a cone's apex
+   combined, a pressed or offset face's range moved at its own end (draw.md), a box turned
+   89.99999° about a shared edge measured, no rule (modify.md), and a piece cut from a long
+   cylinder's range cut to its edges measured, blocked until the plane–quadric meeting's degenerate
+   cases do not depend on its frame. Next, those cases, 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

@@ -1429,7 +1429,10 @@ in ACIS's cubic through their quartic (k05); solids touching at a point or along
 one (s04), two touching along an edge keeping it one edge of four faces, as ACIS does (k09: boxes
 edge to edge, V14 E23 F12, one shell; ssi/i79: two extruded splines back to back along their shared
 stretch and touching along their shared end, V10 E17 F8, 14111.4583333), and such a solid combines
-again. **Where no closed form meets two faces** (phase 7d; ssi/i01–i32, MPDUMP and MASSPROP)
+again. A box turned about that edge 0.01° to 1e-5° short of lying on the other is refused, with one
+box as with the union: their far faces lie within the tolerance of each other over a sheet 10θ²
+thick, every point of it on both boundaries (taken as lying on one face, the patches closed but came
+5e-6 to 7.6e-6 off at 0.01°: measured 2026-12-16, no rule). **Where no closed form meets two faces** (phase 7d; ssi/i01–i32, MPDUMP and MASSPROP)
 the kernel marches their meeting (`geometry/surfaceMeetings.ts`): cylinders whose axes miss or
 cross askew (i01–i04, i20), a cone with a cylinder or a cone (i05, i06, i27), a torus with a
 cylinder (i24, i28), a sphere with a rod off its centre, a SWEEP along a spline with a box, a
@@ -1447,7 +1450,16 @@ and V3 E3 F3); a rod passing beside a pole is measured exactly too, however near
 is cut only where both surfaces pass within 1e-12 of the meeting's size (a bar 2.6e-7 beside both
 poles, cut at them as on the curve, came 1.2e-7 off, closed, before the 7d-13); a ball whose pole
 lies on a cone's apex, the cone aslant the ball's axis, combines exactly too, its meeting marched on
-the ball turned about another axis (every boolean refused before the 7d-13). A result a drawing
+the ball turned about another axis (every boolean refused before the 7d-13), and so does one whose
+apex lies off the pole within a tenth of the radius (1e-6 to 1e-3 off, beside, inside or outside the
+ball, refused before 2026-12-16: a second reading's 5,685 booleans, none worse); a cone tangent to the
+ball near a pole, its apex far off, is refused as before. A loft to a point (LOFT's POint) and a box
+through its axis 1e4 or 1e5 from the origin combine exactly or are refused (15.9 and 2.44e4 off
+before 2026-12-16: the point read off its pole by rounding); a box whose side passes the point
+within the tolerance but not through it is refused there, a sheet thinner than the tolerance. Two
+whole turns of a spline ending on the axis 1e4 or 1e5 from the origin, exact before 2026-12-16, are
+refused since (a coaxial bar, a ball on the pole: the face split at the pole into a piece of its
+seam alone). A result a drawing
 could not keep, a vertex off a face by more than a closed solid allows though within the boolean's
 tolerance, is refused rather than made and lost on reopening. Where the surfaces touch, their
 meeting crossing itself there, the node is the point whose normals run along each other, put once
@@ -1612,9 +1624,7 @@ beside a pyramid's tip (3.2e-7 off: a sliver along the faces through the tip, wh
 points within the tolerance of it are pooled into it, ten to thirteen times the distance in
 volume, 1.6e-8 with the bar 1e-9 clear of the tip and 1.6e-6 at 1e-7; exact about the tip, as a
 solid is measured about a cone's apex, but no rule here tells the tip from the other vertices; a
-second reading's finding, measured again 2026-12-16), a loft to a point (LOFT's POint after a circle) and a box
-through its axis, turned and 1e4 or 1e5 from the origin (15.9 and 2.44e4 off; a second reading's
-finding, 2026-12-16, not reproduced in another placement, where it is refused), a ball inside another poking 1e-4 out at its pole at
+second reading's finding, measured again 2026-12-16), a ball inside another poking 1e-4 out at its pole at
 ×0.01 (up to 6.3e-8 of the volume off, closed: the two spheres' closed-form meeting, no march; a
 second reading's finding, 2026-12-15), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured

@@ -3,6 +3,8 @@ import fc from "fast-check"
 import { Vec3 } from "./Vec3"
 import { LoftOptions, LoftSection, loftBrep } from "./lofts"
 import {
+  type Brep,
+  boxBrep,
   brepBox,
   brepIsClosed,
   roundBrep,
@@ -10,7 +12,7 @@ import {
   brepMapped,
   brepVolume,
 } from "./solids"
-import { brepBoolean } from "./solidBooleans"
+import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import { faceMesh, meshArea } from "./faceMesh"
 import { viewLines } from "./hiddenLines"
 import { brepMoments, centroidOf } from "./massProperties"
@@ -466,6 +468,107 @@ describe("a loft to a point (POint, loft/l35–l50)", () => {
     net.forEach((p, i) =>
       p.forEach((x, k) => expect(x).toBeCloseTo(pt2[i][k], 4))
     )
+  })
+
+  it("is halved exactly by a box through its axis far from the origin, its apex on its pole", () => {
+    // WHY: 1e4 out, the apex read from the meridian before it came 3.7e-10
+    // off the pole in `v`, and the loop joined the other meridian half a
+    // turn on: the half 15.9 short, the union 2.4e4 (or refused), each
+    // reading the other way round. Its radius 5 (v(1 − v)/2 + v²) up 8 v²:
+    // 245π/3, l42's scaled, half on each side of any plane through its axis.
+    const half = (245 * Math.PI) / 6
+    const [c, s] = [Math.cos(0.7), Math.sin(0.7)]
+    const axis = {
+      x: 1 / Math.sqrt(14),
+      y: 2 / Math.sqrt(14),
+      z: 3 / Math.sqrt(14),
+    }
+    const turn = (p: Vec3): Vec3 => {
+      const d = axis.x * p.x + axis.y * p.y + axis.z * p.z
+      return {
+        x: p.x * c + (axis.y * p.z - axis.z * p.y) * s + axis.x * d * (1 - c),
+        y: p.y * c + (axis.z * p.x - axis.x * p.z) * s + axis.y * d * (1 - c),
+        z: p.z * c + (axis.x * p.y - axis.y * p.x) * s + axis.z * d * (1 - c),
+      }
+    }
+    const box = boxBrep(
+      { x: 0, y: -40, z: -20 },
+      { x: 40, y: 0, z: 0 },
+      { x: 0, y: 80, z: 0 },
+      { x: 0, y: 0, z: 40 }
+    )
+    for (const sections of [
+      [circle(0, 0, 0, 5), apex(0, 0, 8)],
+      [apex(0, 0, 8), circle(0, 0, 0, 5)],
+    ]) {
+      const loft = lofted(sections)
+      for (const far of [1e4, 1e5]) {
+        const at = (b: Brep) =>
+          brepMapped(
+            b,
+            (p) => {
+              const q = turn(p)
+              return { x: q.x + far, y: q.y - 0.7 * far, z: q.z + 0.4 * far }
+            },
+            turn,
+            false,
+            1
+          )
+        const [a, h] = [at(loft), at(box)]
+        let halves = 0
+        for (const [op, x, y, want] of [
+          ["intersect", a, h, half],
+          ["intersect", h, a, half],
+          ["subtract", a, h, half],
+          ["union", h, a, 128000 + half],
+        ] as const) {
+          let made: Brep | null
+          try {
+            made = brepBoolean(op, x, y)
+          } catch (e) {
+            // Refused is no wrong figure; the rest are exact.
+            expect(e).toBeInstanceOf(SolidBooleanError)
+            continue
+          }
+          expect(Math.abs(brepVolume(made!) - want)).toBeLessThan(5e-10 * want)
+          if (op === "intersect") halves++
+        }
+        // The half, one way round or the other, made: wrong or refused
+        // every way before.
+        expect(halves).toBeGreaterThanOrEqual(1)
+      }
+    }
+    // A box a hair off the axis, within the tolerance 1e4 out: the meeting
+    // pooled onto the point, which came 1.6e-7 and 1e16 off, or never
+    // ended. Refused, or the half and the slab by the section through the
+    // axis, 2 ∫ r dz = 140/3 (flat there to second order).
+    const loft = lofted([circle(0, 0, 0, 5), apex(0, 0, 8)])
+    const at = (b: Brep) =>
+      brepMapped(
+        b,
+        (p) => {
+          const q = turn(p)
+          return { x: q.x + 1e4, y: q.y - 7e3, z: q.z + 4e3 }
+        },
+        turn,
+        false,
+        1
+      )
+    for (const off of [-1e-7, -1e-8, 1e-8]) {
+      const slab = boxBrep(
+        { x: off, y: -12, z: -7 },
+        { x: 12 - off, y: 0, z: 0 },
+        { x: 0, y: 24, z: 0 },
+        { x: 0, y: 0, z: 22 }
+      )
+      const want = half - (off * 140) / 3
+      try {
+        const made = brepBoolean("intersect", at(loft), at(slab))!
+        expect(Math.abs(brepVolume(made) - want)).toBeLessThan(5e-10 * want)
+      } catch (e) {
+        expect(e).toBeInstanceOf(SolidBooleanError)
+      }
+    }
   })
 
   it("refuses a point beside more sections and one at each end (l37, l45, l65)", () => {

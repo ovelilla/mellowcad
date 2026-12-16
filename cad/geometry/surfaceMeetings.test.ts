@@ -805,6 +805,70 @@ describe("the general meeting of two surfaces (phase 7d)", () => {
     // gate's coverage beside every other file.
   }, 240_000)
 
+  it("combines a ball whose pole lies near the apex of a cone aslant its axis, not on it, exact", () => {
+    // WHY: the ball was turned for the march only with the apex on its
+    // pole; 1e-6 to 1e-3 off it, inside or beside the ball, the march
+    // refused as on it, and every boolean with it.
+    const rho = 5
+    const center = { x: 0, y: 0, z: rho }
+    const ball = sphereBrep(center, Z, X, rho)
+    const [slope, tilt] = [0.3, 0.5]
+    const a = { x: Math.sin(tilt), y: 0, z: Math.cos(tilt) }
+    const e = { x: Math.cos(tilt), y: 0, z: -Math.sin(tilt) }
+    const turn = rotation(0.7, { x: 1, y: 2, z: 3 })
+    for (const apex of [
+      { x: 1e-5, y: 0, z: 0 },
+      { x: 1e-3, y: 0, z: 0 },
+      { x: 0, y: 0, z: 1e-5 },
+    ]) {
+      // What they share by rays from the apex: the cube of each chord's
+      // reach in the ball, a third, over the cone's solid angle.
+      const p = sub3(apex, center)
+      const off = p.x * p.x + p.y * p.y + p.z * p.z - rho * rho
+      let shared = 0
+      for (const { t, w } of gaussRule(0, slope, 48)) {
+        for (const { t: f, w: wf } of gaussRule(0, 2 * Math.PI, 128)) {
+          const [c, s] = [Math.cos(t), Math.sin(t) * Math.cos(f)]
+          const d = {
+            x: c * a.x + s * e.x,
+            y: Math.sin(t) * Math.sin(f),
+            z: c * a.z + s * e.z,
+          }
+          const b = d.x * p.x + d.y * p.y + d.z * p.z
+          const root = Math.sqrt(Math.max(0, b * b - off))
+          const [t1, t2] = [Math.max(0, -b - root), Math.max(0, -b + root)]
+          shared += (w * wf * Math.sin(t) * (t2 ** 3 - t1 ** 3)) / 3
+        }
+      }
+      const h = 40
+      const r = h * Math.tan(slope)
+      const cone = roundBrep(
+        { x: apex.x + h * a.x, y: 0, z: apex.z + h * a.z },
+        { x: -a.x, y: 0, z: -a.z },
+        { x: 0, y: 1, z: 0 },
+        r,
+        r,
+        h,
+        0
+      )
+      const vb = (4 * Math.PI * rho ** 3) / 3
+      for (const placed of [
+        (s: Brep) => s,
+        (s: Brep) => brepMapped(s, turn, turn, false, 1),
+      ]) {
+        const [x, y] = [placed(ball), placed(cone)]
+        for (const [op, want] of [
+          ["intersect", shared],
+          ["subtract", vb - shared],
+        ] as const) {
+          const made = brepBoolean(op, x, y)!
+          expect(brepIsClosed(made)).toBe(true)
+          expect(Math.abs(brepVolume(made) - want)).toBeLessThan(5e-10 * want)
+        }
+      }
+    }
+  })
+
   it("makes a bar whose side passes just past a cone's apex exact or refuses it, either first (a second reading's finding)", () => {
     // A bar of 2 at 1.999999 from the axis, the apex 1e-6 inside its side:
     // the bar first, its union, intersection and difference came 9.18e-3

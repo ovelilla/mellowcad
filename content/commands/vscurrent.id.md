@@ -3,7 +3,7 @@ title: "Perintah VSCURRENT di AutoCAD"
 metaTitle: "Perintah VSCURRENT (VS) di AutoCAD: gaya visual"
 description: "Perintah VSCURRENT (VS) mengatur gaya visual: 2D Wireframe, Hidden dan Conceptual, apa yang digambar masing-masing dan cara kembali. Coba gratis."
 figure: "Balok dengan lubang tembus, dilihat dari arah tenggara: VSCURRENT Conceptual mewarnai sisi-sisinya dan menggambar tepinya di atasnya."
-sourceHash: "d06873f62261"
+sourceHash: "b80e2e3ce960"
 ---
 
 Perintah VSCURRENT mengatur gaya visual: cara tampilan menggambar solid 3D. Perintah ini meminta gaya, dengan menawarkan gaya aktif sebagai default, dan Enter mempertahankannya. <Keyword id="2dwireframe" /> menggambar setiap tepi, termasuk yang di belakang; <Keyword id="Hidden" /> menyembunyikan apa yang tertutup sisi; <Keyword id="Conceptual" /> mewarnai sisi-sisinya, dengan bayangan. Gaya ini milik tampilan dan disimpan bersama gambar, dan setiap kali dijalankan adalah satu langkah undo. Perintah ini tidak dapat dipakai di dalam perintah lain.

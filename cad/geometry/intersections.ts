@@ -188,7 +188,8 @@ export function surfacesMeet(
     // WHY: a ball whose pole lies on a cone's apex, its axis aslant the
     // cone's, folds both surfaces' parameters at one point and the search
     // for loops refused it (the 7d-13); the meeting is the same on the ball
-    // turned about another axis, its pole away from the apex.
+    // turned about another axis, its pole away from the apex. Not only on
+    // the apex: 1e-6 to 1e-3 off it, the march refused as on it.
     const turned = poleOffApex(a, b, tolerance)
     if (turned) {
       const again = marchedMeeting(turned[0], turned[1], box, tolerance, apart)
@@ -204,9 +205,11 @@ export function surfacesMeet(
 }
 
 /**
- * Of a sphere and a cone whose apex lies on one of the sphere's poles, the
- * same two with the sphere turned about an axis square to its own, its
- * poles away from the apex; null for any other pair.
+ * Of a sphere and a cone whose apex lies on or near one of the sphere's
+ * poles, the same two with the sphere turned about an axis square to its
+ * own, its poles away from the cone; null for any other pair. The turn
+ * changes only where the sphere's parameters fold, never the surface, so
+ * the meeting found is the same one.
  */
 function poleOffApex(
   a: BrepSurface,
@@ -216,10 +219,16 @@ function poleOffApex(
   const flip = a.kind === "cone" && b.kind === "sphere"
   const [s, c] = flip ? [b, a] : [a, b]
   if (s.kind !== "sphere" || c.kind !== "cone") return null
+  // WHY within a tenth of the radius: where the two folds lie apart the
+  // turn rescued none of some 500 retries (a second reading's count), each
+  // a third of the refusal's time again, and a cone tangent inside the ball
+  // 0.021 rad from its pole, its apex far off, refused before, came out
+  // 2.5e-9 off at ×0.01.
+  const near = Math.max(tolerance, POLE_NEAR * s.radius)
   const onPole = [1, -1].some(
     (k) =>
       length3(sub3(add3(s.center, scale3(s.axis, k * s.radius)), c.apex)) <=
-      tolerance
+      near
   )
   if (!onPole) return null
   // WHY the axis whose poles lie furthest off the cone: the march cuts its
@@ -253,6 +262,9 @@ function poleOffApex(
   const turned: BrepSurface = { ...s, axis, xAxis: s.axis }
   return flip ? [c, turned] : [turned, c]
 }
+
+/** How near a pole, as a share of the sphere's radius, a cone's apex has {@link poleOffApex} turn the sphere. */
+const POLE_NEAR = 0.1
 
 /** Axes square to a sphere's own tried by {@link poleOffApex}, half a turn apart in all. */
 const POLE_TURNS = 8

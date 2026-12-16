@@ -45,7 +45,10 @@ a lo largo de su eje medida bien y lo demás de su punto 2 medido sin cifras err
 círculo entre dos arcos por VALLEY y las bolas tangentes a 1e5 que rehusaba el montaje, y el
 16/12/2026 la spline por dentro de la esquina sondeada (AutoCAD la hace por la misma regla; aquí
 sigue rehusada) y la punta de la pirámide, las bolas de `placeOf` y el tramo compartido corto a
-1e5 medidos, sin regla; la 7c-2, en parte
+1e5 medidos, sin regla, y después el LOFT a un punto lejos del origen medido bien, el ápice cerca
+del polo de una bola combinado, el extremo del dominio que mueve una cara desplazada, el dominio de
+un trozo de un cilindro largo medido (no entra: antes, las ramas degeneradas de `conicCurves`
+independientes del marco) y la caja girada 89,99999° descartada; la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
 una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
@@ -57,7 +60,8 @@ estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, 
 cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
 c12–c14), y el 15/12/2026 lo que quedaba (la bola junto a un arco o cortada por las caras de más
 allá, f17–f20; la cara base de una arista suelta, c25–c29), salvo el canto lejano oblicuo; lo
-siguiente es el punto 5 de la 7d-13 o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+siguiente es lo que pide el punto 2 de la 7d-13 (las ramas degeneradas de `conicCurves` sin
+depender del marco) o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -2176,7 +2180,60 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      de un defecto anterior: el LOFT a un punto ya sale mal ahí sin el cambio (hallazgo suyo, sin
      reproducir aquí con otra colocación, donde se rehúsa). Las columnas de `faceSamples` del polo a
      sí mismo, que no suman nada, se saltan.
-     El punto 5 restante (el ápice a 1e-5 del polo, la caja girada 89,99999°), sin examinar hoy.
+     **Después, el mismo día**, del orden que puso el dueño. El punto 1, el LOFT a un punto con una
+     caja por su eje a 1e4 y 1e5 (15,9 y 2,44e4 fuera, reproducido con la colocación de la segunda
+     lectura): no era la geometría, que vuelta al origen medía 128,2817000221 (245π/6, exacto),
+     sino la medida. Leído desde la muestra anterior, el ápice quedaba 3,7e-10 fuera de su polo en
+     `v` (la búsqueda se para en su redondeo), sin pinzamiento allí: el lazo no recorría el polo y
+     se unía al otro meridiano media vuelta más allá. Ahora el extremo que es el propio vértice de
+     su arista y cae en el punto del polo a 64 ulps de las coordenadas está en el polo
+     (`mapStretch`). Su primera lectura vio que con la holgura de antes, 1e-9 del tamaño, un
+     vértice o un corte a 1e-7–1e-4 del polo pasaba por él: 67 rehusadas a erróneas (hasta 2,6e16),
+     falta de memoria; y la segunda, que la red que lo frenaba (todo vértice en un polo sobre cada
+     cara a 64 ulps, y la apertura medida) rehusaba 490 exactas: la booleana funde en el polo a su
+     tolerancia lo que pasa a menos. Ahora la red mira solo donde la regla actuó (`snapped`: un
+     extremo puesto en el polo por su punto y no por el pinzamiento) y rehúsa un vértice allí que
+     otra cara no pasa a 64 ulps (`grazedPole`: la lámina más fina que la tolerancia), sin medir la
+     apertura. Su tercera lectura (19 familias de polos: LOFT a un punto, esferas, vueltas de
+     líneas, arcos y splines que acaban en el eje, conos, manzanas, limones; 26 a 40 compañeros
+     a 0–5e-5 del polo; siete colocaciones, seis booleanas; 17.216 y 2.376 de umbral): de
+     rehusadas a exactas 89, de erróneas a exactas 34 (32 groseras), de groseras a rehusadas 30,
+     ninguna a errónea, ni faltas de memoria ni desbordamientos nuevos, el tiempo igual. **Sin
+     arreglar**: 12 exactas a rehusadas, dos splines giradas una vuelta lejos del origen (CV
+     0,8 2,7.5 4.5,5 5,2 5,0 con una barra coaxial r 1,5 a 1e5; CV 0,8 2,8 4,6 5,3 5,0 con una bola
+     r 1,5 en su polo a 1e4): leído el polo, la cara se parte allí en una pieza que es solo la
+     costura subiendo y bajando, de área 0, y `placeOf` no le halla punto; por qué la parte así
+     `gathered`, sin examinar.
+     El punto 2, el trozo de un cilindro de 1e4 que guarda el dominio del primitivo: la regla es
+     entera (la `v` lineal de un cilindro, un cono o una extrusión no tiene extremo dentro de la
+     cara, salvo el ápice de un cono que sus lazos rodean), y recortado el dominio a lo que alcanzan
+     sus aristas la malla y Hidden salen como los de la misma pieza hecha corta (antes un 23–30 %,
+     un 0,03 % la punta de un cono) y 1.577 booleanas largas de erróneas a exactas; pero sus dos
+     lecturas hallaron lo que lee el dominio: `planeQuadric` centra su marco en el origen o el
+     ápice proyectado y ajusta la cuadrática a `size`, la caja, y con la caja estrecha y el origen a
+     5e4 el encuentro salía 6e-3 fuera (un segundo corte oblicuo rehusado o +67 %); centrado en la
+     caja sale a 1e-15, pero sus ramas degeneradas (`det`, `|dw| ≤ tol`, las rectas paralelas)
+     dependen del marco: un plano casi a lo largo de una generatriz, según la colocación, nada, una
+     recta o dos, 12 exactas a rehusadas, y un empalme cuyo volumen después no acababa (memoria).
+     Quedaban además Hidden de un taladro cruzado a ×1000 (0,047 fuera) y un cono elíptico cortado a
+     ×0,01 (5e-9). **No entra**: lo que falta antes es que las ramas degeneradas de `conicCurves`
+     no dependan del marco. Entra de ello, con su lectura propia, `movedRings`: el extremo del
+     dominio que mueve una cara desplazada es el que su anillo acota (el lado de las otras aristas
+     de la cara), no el más cercano; ya fallaba sin el recorte (el pie de un trozo cortado sobre
+     13 bajado a 12 dejaba la cara fuera de su dominio: sin isolíneas ni siluetas): 14 erróneas a
+     exactas, 1.232 dominios y 1.110 isolíneas arreglados, nada a peor, 6.906 de 8.278 idénticos al
+     bit.
+     El punto 3: el ápice cerca del polo. La esfera girada solo se probaba con el ápice en el polo
+     a la tolerancia; de 1e-6 a 1e-3 se rehusaba igual. Ahora también con el ápice a una décima
+     del radio del polo (`POLE_NEAR`): su segunda lectura, 5.685 booleanas de rehusadas a exactas,
+     ninguna a peor (cero exactas a otra cosa, cero rehusadas a erróneas en el barrido y en 15.480
+     de fuzz), los reintentos fallidos un 15 % del tiempo de su negativa; la primera versión
+     (un polo en la caja del encuentro) sacó una errónea, 2,5e-9 a ×0,01 en un cono tangente cerca
+     del polo con el ápice lejos, y reintentos inútiles lejos de los polos. La caja girada
+     89,99999° sobre la arista común: se rehúsa también contra una sola caja, de 89,99° a
+     89,99999° y a 1e-5° de cubrirla: las caras lejanas quedan a menos de la tolerancia sobre una
+     lámina de 10θ² de grueso, todo punto de ella en los dos bordes; tomada como apoyada en la
+     cara, el montaje cierra pero sale 5e-6 a 7,6e-6 fuera a 0,01°: **medido y descartado**.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

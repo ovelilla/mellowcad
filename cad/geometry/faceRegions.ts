@@ -421,6 +421,8 @@ export interface MappedLoop {
   readonly runs: readonly Run[]
   /** How often it turns round each closed parameter, in whole periods. */
   readonly winding: UV
+  /** Whether an end of it was put on a pole only by lying on its point ({@link mapStretch}), not by the surface pinching where it was read. */
+  readonly snapped: boolean
 }
 
 export interface FaceRegion {
@@ -562,6 +564,17 @@ function facePoles(s: Curved, domain: FaceDomain, periods: Periods): number[] {
   return [lo, hi].filter((v) => pinched(s, v, domain.u[0]))
 }
 
+/** How near a pole, as a share of the coordinates' size, a vertex is on it: their rounding, 64 units in the last place. */
+const POLE_ROUNDING = 64 * Number.EPSILON
+
+/** The points where a face's region pinches: a pole of its surface, an apex, at an end of its `v`. */
+export function regionPoles(region: FaceRegion): Vec3[] {
+  const { surface: s, domain, periods } = region
+  return facePoles(s, domain, periods).map((v) =>
+    surfacePoint(s, domain.u[0], v)
+  )
+}
+
 /** Golden sections that pin where an edge passes nearest a pole. */
 const POLE_STEPS = 80
 
@@ -688,15 +701,34 @@ function endsOnVertices(brep: Brep, e: BrepEdge, trace: EdgeTrace): EdgeTrace {
   }
 }
 
-/** A stretch of an edge sampled in the face's parameters, a pole's angle taken from its neighbour. */
+/**
+ * A stretch of an edge sampled in the face's parameters, a pole's angle
+ * taken from its neighbour. An end that is the edge's own vertex and lies
+ * on one of the face's poles (`poles`, each its `v` and point, within
+ * `near`, the rounding of the coordinates) is on it, at its `v`. WHY: read
+ * from the sample before it, the search stops within its rounding of the
+ * point, and 1e4 from the origin a loft's apex came 3.7e-10 off its pole in
+ * `v`, no pinch there: the loop did not run along the pole, and joined the
+ * next meridian half a turn on, a box through the loft's axis leaving its
+ * half 12 % short (the 7d-13's second reading of 16/12). Only within the
+ * rounding, and only at a vertex: a vertex or a cut 1e-7 to 1e-4 beside the
+ * pole, taken as on it, ran the loop round the pole either way and came
+ * out up to 1e16 off, or never ended (a second reading's finding).
+ */
 function mapStretch(
   s: Curved,
   edge: number,
   trace: EdgeTrace,
   from: number,
-  to: number
-): EdgeRun & { readonly ends: readonly [boolean, boolean] } {
+  to: number,
+  poles: readonly { readonly v: number; readonly at: Vec3 }[],
+  near: number
+): EdgeRun & {
+  readonly ends: readonly [boolean, boolean]
+  readonly snapped: boolean
+} {
   const n = sampleCount(trace, from, to)
+  let snapped = false
   const samples: { t: number; u: number; v: number }[] = []
   const pole: boolean[] = []
   const period = surfacePeriods(s).u
@@ -705,11 +737,17 @@ function mapStretch(
   for (let i = 0; i <= n; i++) {
     // The last exactly `to`: the trace's end is its vertex there.
     const t = i === n ? to : from + ((to - from) * i) / n
-    const uv = prev
+    const found = prev
       ? followed(s, trace, prevT, prev, t, period, 0)
       : surfaceParams(s, trace.point(t))
+    const vertex = (i === 0 || i === n) && (t === trace.t0 || t === trace.t1)
+    const onPole = vertex
+      ? poles.find((x) => length3(sub3(trace.point(t), x.at)) <= near)
+      : undefined
+    const uv = onPole ? { u: found.u, v: onPole.v } : found
+    if (onPole && !pinched(s, found.v, found.u)) snapped = true
     samples.push({ t, ...uv })
-    pole.push(pinched(s, uv.v, uv.u))
+    pole.push(onPole !== undefined || pinched(s, uv.v, uv.u))
     if (!pole[i]) {
       prev = uv
       prevT = t
@@ -755,6 +793,7 @@ function mapStretch(
     samples,
     iso,
     ends: [pole[0], pole[n]],
+    snapped,
   }
 }
 
@@ -788,8 +827,13 @@ function mapLoops(
     (m, p) => Math.max(m, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)),
     1
   )
+  const near = POLE_ROUNDING * scale
+  const ends = poles.map((v, i) => ({ v, at: polePoints[i] }))
   return face.loops.map((loop) => {
-    const stretches: (EdgeRun & { ends: readonly [boolean, boolean] })[] = []
+    const stretches: (EdgeRun & {
+      ends: readonly [boolean, boolean]
+      snapped: boolean
+    })[] = []
     for (const c of loop) {
       const e = brep.edges[c.edge]
       if (e.curve.kind === "point") continue
@@ -802,7 +846,9 @@ function mapLoops(
         to,
       ]
       for (let i = 1; i < cuts.length; i++) {
-        stretches.push(mapStretch(s, c.edge, trace, cuts[i - 1], cuts[i]))
+        stretches.push(
+          mapStretch(s, c.edge, trace, cuts[i - 1], cuts[i], ends, near)
+        )
       }
     }
     const runs: Run[] = []
@@ -881,6 +927,7 @@ function mapLoops(
     return {
       runs,
       winding: { u: turns(du, periods.u), v: turns(dvSum, periods.v) },
+      snapped: stretches.some((x) => x.snapped),
     }
   })
 }

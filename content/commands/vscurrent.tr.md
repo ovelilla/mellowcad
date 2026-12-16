@@ -3,7 +3,7 @@ title: "AutoCAD VSCURRENT komutu"
 metaTitle: "AutoCAD VSCURRENT komutu (VS): görsel stiller"
 description: "AutoCAD VSCURRENT komutu (VS) görsel stili nasıl ayarlar: 2D tel çerçeve, Gizli ve Kavramsal, neyi çizdikleri ve tel çerçeveye dönüş. Ücretsiz deneyin."
 figure: "İçinden delik geçen bir blok, güneydoğudan görünüm: VSCURRENT Conceptual yüzlerini gölgelendirir ve kenarlarını üzerlerine çizer."
-sourceHash: "d06873f62261"
+sourceHash: "b80e2e3ce960"
 ---
 
 VSCURRENT görsel stili, yani görünümün 3D katıları nasıl çizdiğini ayarlar. Bir stil sorar, geçerli olanı varsayılan olarak sunar; Enter onu korur. <Keyword id="2dwireframe" /> arkadakiler dahil her kenarı çizer; <Keyword id="Hidden" /> yüzlerin gizlediğini gizler; <Keyword id="Conceptual" /> yüzleri gölgeli olarak boyar. Stil görünüme aittir ve çizimle birlikte kaydedilir; her çalıştırma tek bir geri alma adımıdır. Başka bir komutun içinde kullanılamaz.

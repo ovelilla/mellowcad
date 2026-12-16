@@ -31,6 +31,7 @@ import {
   FaceRegion,
   UV,
   faceRegion,
+  regionPoles,
   measuredFace,
   primitiveDomain,
   regionContains,
@@ -1359,6 +1360,7 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
     kept,
     tolerance
   )
+  if (grazedPole(made)) throw new SolidBooleanError("unsupported")
   if (
     (touched || uneven || apexTouched(a, b, tolerance)) &&
     brepOpening(made) > MAX_OPENING
@@ -1475,6 +1477,62 @@ function apexTouched(a: Brep, b: Brep, tolerance: number): boolean {
   }
   return false
 }
+
+/**
+ * Whether a vertex of the result that a face's region put on its pole only
+ * by lying on its point ({@link MappedLoop}'s `snapped`: a loft's point, a
+ * ball's or a turned profile's pole, read off it by rounding far from the
+ * origin) lies off the surface of another face there by more than the
+ * coordinates' rounding. WHY: a meeting passing within the tolerance of a
+ * loft's point is pooled onto it, its edge running to a pole it never
+ * reaches, and read through the pole the face came closed and 1.6e-7 off,
+ * 1e16 off, or was measured without end (a box 1e-8 to 1e-5 off the loft's
+ * axis, 1e4 from the origin: the 7d-13's second reading). The sheet between
+ * is thinner than the tolerance: refused, as a lune is. Only where the
+ * region snapped: a pole the surface's pinch found, as near the origin, is
+ * read as before (asked of every pole, 490 booleans exact before were
+ * refused: its second reading).
+ */
+function grazedPole(made: Brep): boolean {
+  const scale = made.vertices.reduce(
+    (m, p) => Math.max(m, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)),
+    1
+  )
+  const near = POLE_ROUNDING * scale
+  const users = new Map<number, BrepFace[]>()
+  for (const face of made.faces) {
+    for (const loop of face.loops) {
+      for (const { edge } of loop) {
+        const e = made.edges[edge]
+        for (const v of [e.start, e.end]) {
+          const list = users.get(v) ?? []
+          if (!list.includes(face)) list.push(face)
+          users.set(v, list)
+        }
+      }
+    }
+  }
+  for (const face of made.faces) {
+    if (face.surface.kind === "plane") continue
+    const region = faceRegion(made, face)
+    if (!region?.loops.some((l) => l.snapped)) continue
+    const poles = regionPoles(region)
+    for (const [v, faces] of users) {
+      if (!faces.includes(face)) continue
+      const p = made.vertices[v]
+      if (!poles.some((q) => length3(sub3(p, q)) <= near)) continue
+      for (const g of faces) {
+        const level = surfaceLevel(g.surface, p)
+        const grad = length3(level.gradient)
+        if (grad > 0 && Math.abs(level.value) / grad > near) return true
+      }
+    }
+  }
+  return false
+}
+
+/** How near, as a share of the coordinates' size, a vertex lies on a pole and on the surfaces there: their rounding, 64 units in the last place. */
+const POLE_ROUNDING = 64 * Number.EPSILON
 
 /** The box where two boxes overlap, null when they do not. */
 function overlapOf(a: Box3, b: Box3, margin: number): Box3 | null {

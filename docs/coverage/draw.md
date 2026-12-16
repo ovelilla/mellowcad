@@ -2694,7 +2694,9 @@ normal the cursor stands where that normal is drawn, or typed, negative pressing
 face's prism is added or taken out (solidedit/e01: a box's top to 1200 or 700; e02: beside a slope
 it rises square, a new side, 950); offset, sloping planes beside it run on (e02: 960, six faces)
 and a cylinder or an extrusion square to it grows (e03: 1021.0176; a drilled box's top pressed 3,
-612.0354), the kernel's (`geometry/solidEdits.ts`). Ctrl held lights the face a click would take;
+612.0354), a piece of one a boolean cut too, its side's range along the axis moved at the end its
+moved ring bounds (before 2026-12-16 the nearer end: a piece's foot pushed down left its side off
+its range, its isolines and Hidden's silhouettes lost, a tapered tip up to 3.4e-9 off), the kernel's (`geometry/solidEdits.ts`). Ctrl held lights the face a click would take;
 the faces taken glow as selected, the whole solid for an offset. The solid keeps its object and
 loses what made it (LIST: `History = None`, no Solid type). Multiple, at either prompt, takes
 several clicks before one height, several faces of one solid among them, and is taken again

@@ -412,10 +412,33 @@ function movedRings(
       curve: { ...e.curve, center: unsigned0(center), radius },
     }
     if (g.domain) {
-      // Its range along the axis reaches the circle where it now is.
+      // Its range along the axis reaches the circle where it now is: the end
+      // on the circle's side of the face's other edges. WHY not the end
+      // nearer the circle: a cone's face whose range keeps its apex, 0, and
+      // ends a hair past its far edge had the wrong end moved, the face
+      // left outside its range (the 7d-13's second reading).
       const was = dot3(sub3(e.curve.center, base), round.axis)
       const v = g.domain.v
-      const near = Math.abs(v[0] - was) < Math.abs(v[1] - was) ? 0 : 1
+      const others = g.loops.flatMap((l) =>
+        l
+          .filter((c) => c.edge !== index)
+          .map((c) =>
+            dot3(
+              sub3(brep.vertices[brep.edges[c.edge].start], base),
+              round.axis
+            )
+          )
+      )
+      const low = v[0] <= v[1] ? 0 : 1
+      const nearer = Math.abs(v[0] - was) < Math.abs(v[1] - was) ? 0 : 1
+      const near =
+        others.length === 0
+          ? nearer
+          : others.every((x) => x > was)
+            ? low
+            : others.every((x) => x < was)
+              ? 1 - low
+              : nearer
       const next: [number, number] = [v[0], v[1]]
       next[near] = along
       faces[gi] = { ...g, domain: unsignedDomain({ u: g.domain.u, v: next }) }

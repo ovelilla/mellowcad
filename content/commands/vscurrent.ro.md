@@ -3,7 +3,7 @@ title: "Comanda VSCURRENT în AutoCAD: stiluri vizuale"
 metaTitle: "VSCURRENT (VS) în AutoCAD: stiluri vizuale"
 description: "Cum setează comanda VSCURRENT (VS) din AutoCAD stilul vizual: 2D Wireframe, Hidden, Conceptual și revenirea la 2D. Încercați-o gratuit în browser."
 figure: "Un bloc străbătut de o gaură, văzut dinspre sud-est: VSCURRENT Conceptual îi umbrește fețele și îi desenează muchiile peste ele."
-sourceHash: "d06873f62261"
+sourceHash: "b80e2e3ce960"
 ---
 
 Comanda VSCURRENT setează stilul vizual: cum desenează vederea solidele 3D. Cere un stil, propunându-l pe cel curent ca valoare implicită, iar Enter îl păstrează. <Keyword id="2dwireframe" /> desenează toate muchiile, și pe cele din spate; <Keyword id="Hidden" /> ascunde ce ascund fețele; <Keyword id="Conceptual" /> colorează fețele, umbrite. Stilul aparține vederii și se salvează cu desenul, iar fiecare rulare este un singur pas de anulare. Nu poate fi folosită în interiorul altei comenzi.
