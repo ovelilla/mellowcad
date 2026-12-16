@@ -2147,8 +2147,36 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      curvas yacen también a menos del redondeo a lo largo de √(2·umbral/Δκ), más que la tolerancia,
      y la decisión, tomada sobre la lista de cada arista, deja de ser la misma en las dos. A 1e5 ese
      tramo y el compartido miden lo mismo, unas decenas de tolerancias: ninguna longitud los separa.
-     **Medido y descartado**. El punto 5 (el ápice a 1e-5 del polo, la vuelta entera desde el eje,
-     la caja girada 89,99999°), sin examinar hoy.
+     **Medido y descartado**.
+     **Después, el mismo día**, del punto 5: el tramo de revolución que empieza en el eje con la
+     vuelta entera. Las seis booleanas se rehusaban en `placeOf` en 0,2 s: la cara de cada sólido
+     no tenía un solo punto interior, y `facePlace` leía fuera de ella todos sus puntos. Una vuelta
+     entera de un perfil que acaba en el eje llega al polo solo en lo alto de `v`, con su único lazo
+     abajo, el borde; `faceRegion` daba `top` (la cara sigue hasta lo alto de sus parámetros) solo
+     con polos en los dos extremos, y sin él la paridad del rayo hacia arriba no cruzaba nada.
+     Ahora también con el polo arriba solo, por la misma regla de vueltas. No era de los tramos
+     compartidos: **toda** booleana de una vuelta entera de un perfil que acaba en su eje se rehusaba
+     (una caja por el eje, cuatro perfiles en los dos sentidos, siete colocaciones: 168 de 168,
+     ahora exactas). Su segunda lectura (revoluciones de 360°, −360°, 120° y 300° sobre Y y X,
+     conos, bolas, toros, manzanas y LOFT a un punto, contra una caja por el eje, con taladros y
+     cortes previos, siete colocaciones): rehusadas de 4.098 a 897 y de 1.938 a 168, ninguna exacta a
+     peor, los volúmenes, áreas y momentos de las piezas idénticos al bit; pero dos familias de
+     rehusada a errónea. Dos medias bolas unidas daban 0: `merged` funde dos caras de una superficie
+     con el dominio de la primera, que llegaba solo a su polo; ahora el `v` de las dos (donde `v` no da
+     la vuelta), la propuesta de la lectura. La segunda lectura de eso (29 familias, siete
+     colocaciones, seis booleanas): 49 a mejor (de 0 o de −50 % a exactas, y de rehusadas a exactas),
+     ninguna a peor, los momentos exactos a 1e-15; y halló, anterior, que una media bola unida a su
+     imagen en un espejo o girada media vuelta (MIRROR3D, ROTATE3D) daba 0 sin aviso, antes y
+     después: `sameSurface` toma por una dos esferas de ejes distintos, y sus `v` son de marcos
+     distintos. Ahora la de una esfera es toda su latitud, y la de un cilindro, la del segundo leída
+     sobre el eje del primero (su propuesta): 28 de 28 exactas. Su lectura de esa versión: 77 de 1.218 booleanas a
+     mejor, ninguna a peor ni fuera; vio, de dibujo y anterior, que un trozo cortado de un cilindro
+     de 1e4 de largo guarda el dominio del primitivo y su malla no sale (−87 %), ahora en los dos
+     órdenes de una unión. Y un LOFT a un punto taladrado, a 1e4 y 1e5, 6 erróneas
+     de un defecto anterior: el LOFT a un punto ya sale mal ahí sin el cambio (hallazgo suyo, sin
+     reproducir aquí con otra colocación, donde se rehúsa). Las columnas de `faceSamples` del polo a
+     sí mismo, que no suman nada, se saltan.
+     El punto 5 restante (el ápice a 1e-5 del polo, la caja girada 89,99999°), sin examinar hoy.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

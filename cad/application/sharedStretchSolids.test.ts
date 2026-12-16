@@ -1135,4 +1135,151 @@ describe("two revolutions of splines sharing a stretch (ssi/i80–i82)", () => {
     // WHY 300 s: 28 booleans of spline faces, 30 s alone, several
     // times that under the gate's coverage beside every other file.
   }, 300_000)
+  it("combines two whole turns of splines from the axis sharing a stretch, either first, exact (the 7d-13's second reading)", () => {
+    // WHY: refused every way, the face of each reaching the axis's pole at
+    // the top of its parameters alone, every point of it read outside it
+    // (`faceRegion`'s top); a quarter turn, exact.
+    const whole = (hs: readonly number[]) => {
+      const cad = createHarness({})
+      answer(cad, "SPLINE", "_M", "_CV", ...hs.map((h, i) => `${2 * i},${h}`))
+      answer(cad, "", "LINE", "10,0", "0,0", "", "ZOOM", "_E")
+      answer(cad, "JOIN", "_ALL", "", "REVOLVE", "_ALL", "", "_Y", "360")
+      return cad
+        .entities()
+        .find((e): e is Solid3dEntity => e.type === "solid3d")!.brep
+    }
+    // 2π ∫ ρ h dρ along the spline, by Gauss on its pieces: exact.
+    const volume = (hs: readonly number[]) => {
+      const curve: BSplineCurve = {
+        ...splineOf(hs),
+        controlPoints: hs.map((h, i) => ({ x: 2 * i, y: h, z: 0 })),
+      }
+      const breaks = bsplineBreakpoints(curve)
+      let sum = 0
+      for (let k = 1; k < breaks.length; k++) {
+        for (const { t, w } of gaussRule(breaks[k - 1], breaks[k], 3)) {
+          const p = bsplinePoint(curve, t)
+          sum += w * p.x * p.y * bsplineDerivative(curve, t).x
+        }
+      }
+      return 2 * Math.PI * sum
+    }
+    const A = [0, 5, 5, 5, 5, 0]
+    const B = [0, 5, 5, 5, 10, 0]
+    const [a, b] = [whole(A), whole(B)]
+    const [va, vb] = [volume(A), volume(B)]
+    for (const [x, y] of [
+      [a, b],
+      [b, a],
+    ]) {
+      expect(sound(brepBoolean("union", x, y))).toBeCloseTo(vb, 7)
+      expect(sound(brepBoolean("intersect", x, y))).toBeCloseTo(va, 7)
+    }
+    expect(sound(brepBoolean("subtract", b, a))).toBeCloseTo(vb - va, 7)
+    expect(brepBoolean("subtract", a, b)).toBeNull()
+  })
+
+  it("unites two half balls turned whole from the axis into the ball, either first, one with the ball and with its mirror image", () => {
+    // WHY: refused once the faces read inside (above), then nought: the two
+    // half balls' faces of one sphere merged into one of no loops kept the
+    // first's domain, reaching only its own pole; with its mirror image,
+    // nought before as after (the 7d-13's second readings).
+    const half = (arc: string[], back: string[]) => {
+      const cad = createHarness({})
+      answer(cad, "ARC", "_C", ...arc, "PLINE", ...back, "", "ZOOM", "_E")
+      answer(cad, "JOIN", "_ALL", "", "REVOLVE", "_ALL", "", "_Y", "360")
+      return cad
+        .entities()
+        .find((e): e is Solid3dEntity => e.type === "solid3d")!.brep
+    }
+    const up = half(["0,0", "5,0", "0,5"], ["0,5", "0,0", "5,0"])
+    const down = half(["0,0", "0,-5", "5,0"], ["5,0", "0,0", "0,-5"])
+    const cad = createHarness({})
+    answer(cad, "SPHERE", "0,0,0", "5")
+    const ball = cad
+      .entities()
+      .find((e): e is Solid3dEntity => e.type === "solid3d")!.brep
+    const whole = (4 / 3) * Math.PI * 125
+    // Its mirror image and itself turned half round Z: the same sphere
+    // parametrized from the other pole (MIRROR3D's, ROTATE3D's).
+    type P = { x: number; y: number; z: number }
+    const mirror = (v: P) => ({ x: v.x, y: -v.y, z: v.z })
+    const spun = (v: P) => ({ x: -v.x, y: -v.y, z: v.z })
+    const mirrored = brepMapped(up, mirror, mirror, true)
+    const turned = brepMapped(up, spun, spun, false)
+    for (const [x, y] of [
+      [up, down],
+      [down, up],
+      [up, ball],
+      [ball, up],
+      [up, mirrored],
+      [mirrored, up],
+      [up, turned],
+    ]) {
+      expect(sound(brepBoolean("union", x, y))).toBeCloseTo(whole, 7)
+    }
+  })
+
+  it("combines a whole turn of a spline from the axis with a box through its axis, in seven placements, half of it each way", () => {
+    // WHY: refused, 168 of 168 (four profiles either way round, seven
+    // placements, six operations): read outside its own face, as above.
+    const cad = createHarness({})
+    answer(cad, "SPLINE", "_M", "_CV", "0,3", "2,6", "5,2", "7,4", "10,0")
+    answer(cad, "", "PLINE", "10,0", "0,0", "0,3", "", "ZOOM", "_E")
+    answer(cad, "JOIN", "_ALL", "", "REVOLVE", "_ALL", "", "_Y", "360")
+    const turned = cad
+      .entities()
+      .find((e): e is Solid3dEntity => e.type === "solid3d")!.brep
+    const half = brepVolume(turned) / 2
+    const slab = boxBrep(
+      { x: -20, y: -1, z: 0 },
+      { x: 40, y: 0, z: 0 },
+      { x: 0, y: 21, z: 0 },
+      { x: 0, y: 0, z: 20 }
+    )
+    const vs = 40 * 21 * 20
+    type P = { x: number; y: number; z: number }
+    const c = Math.cos(0.7)
+    const sn = Math.sin(0.7)
+    const spin = (v: P) => ({
+      x: c * v.x - sn * v.z,
+      y: v.y,
+      z: sn * v.x + c * v.z,
+    })
+    const flip = (v: P) => ({ ...spin(v), y: -v.y })
+    const same = (v: P) => v
+    for (const [map, k, far, reflects] of [
+      [same, 1, 0, false],
+      [spin, 1, 0, false],
+      [flip, 1, 0, true],
+      [same, 0.01, 0, false],
+      [same, 1000, 0, false],
+      [spin, 1, 1e4, false],
+      [spin, 1, 1e5, false],
+    ] as const) {
+      const at = (x: Brep) =>
+        brepMapped(
+          x,
+          (p) => {
+            const q = map(p)
+            return {
+              x: k * q.x + far,
+              y: k * q.y - 0.7 * far,
+              z: k * q.z + 0.4 * far,
+            }
+          },
+          map,
+          reflects,
+          k
+        )
+      const [t, b] = [at(turned), at(slab)]
+      const k3 = k ** 3
+      const near = (v: number, want: number) =>
+        expect(Math.abs(v / k3 - want)).toBeLessThan(5e-10 * want)
+      near(sound(brepBoolean("union", t, b)), vs + half)
+      near(sound(brepBoolean("intersect", b, t)), half)
+      near(sound(brepBoolean("subtract", t, b)), half)
+      near(sound(brepBoolean("subtract", b, t)), vs - half)
+    }
+  }, 120_000)
 })

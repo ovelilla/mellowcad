@@ -36,6 +36,7 @@ import {
   regionContains,
   regionLoopsArea,
   surfaceParams,
+  surfacePeriods,
 } from "./faceRegions"
 import { MODEL_TOLERANCE } from "./planarCurves"
 import { loopArea, pointInFaces } from "./planarRegions"
@@ -2904,15 +2905,16 @@ function merged(work: Brep, faces: Built[], tolerance: number): Built[] {
       const rest = [...f.loops.flat(), ...g.loops.flat()].filter(
         (u) => !both.has(u.piece)
       )
+      const domain = spanning(f.surface, f.domain, g.domain, g.surface)
       const loops = walked(
         work,
-        loneFace(f.surface, f.domain, f.loops),
-        f.domain,
+        loneFace(f.surface, domain, f.loops),
+        domain,
         rest
       )
       const together: Built = {
         surface: f.surface,
-        domain: f.domain,
+        domain,
         loops,
         solid: f.solid,
       }
@@ -2923,6 +2925,36 @@ function merged(work: Brep, faces: Built[], tolerance: number): Built[] {
     }
   }
   return list
+}
+
+/**
+ * The domain of two faces of one surface merged into one: the first's, its
+ * `v` stretched over both, run its way, where `v` does not come round. Two
+ * spheres or cylinders `sameSurface` takes for one may be parametrized
+ * apart (another axis, its origin elsewhere on it): a sphere's `v` is then
+ * its whole latitude, a cylinder's the second's read along the first's
+ * axis. WHY: two half balls united, each reaching one pole, merged into a
+ * face of no loops whose domain reached only the first's pole, measured as
+ * nought; and so a half ball with its mirror image, whose `v` runs from the
+ * other pole (the 7d-13's second readings).
+ */
+function spanning(
+  s: BrepSurface,
+  f: FaceDomain | undefined,
+  g: FaceDomain | undefined,
+  other: BrepSurface
+): FaceDomain | undefined {
+  if (!f || !g || s.kind === "plane" || surfacePeriods(s).v !== null) return f
+  let gv: readonly number[] = g.v
+  if (s.kind === "sphere") gv = [-Math.PI / 2, Math.PI / 2]
+  else if (s.kind === "cylinder" && other.kind === "cylinder") {
+    gv = g.v.map((v) =>
+      dot3(sub3(add3(other.origin, scale3(other.axis, v)), s.origin), s.axis)
+    )
+  }
+  const lo = Math.min(...f.v, ...gv)
+  const hi = Math.max(...f.v, ...gv)
+  return { u: f.u, v: f.v[0] <= f.v[1] ? [lo, hi] : [hi, lo] }
 }
 
 /** Whether two edges lie on one curve: a line through both, one circle or ellipse either way round. */

@@ -107,8 +107,10 @@ us to walk again, whereas a command costs the same before or after it.
    at a cone's apex 1e5 from the origin for a piece of no length by their loop's seam (modify.md);
    a spline on the inside of a corner, probed (AutoCAD's rule) and still refused, a pyramid's tip,
    the balls `placeOf` refuses and extruded splines sharing a short stretch 1e5 from the origin
-   measured, no rule found (2026-12-16, draw.md, modify.md). Next, what the 7d-13's second readings
-   left (an apex 1e-5 off a pole, a revolution's whole turn from its axis), 7c-2 (sections of
+   measured, no rule found, and every boolean of a whole turn of a profile ending on its axis, refused
+   before, made, half balls and their mirror images united (2026-12-16, draw.md, modify.md). Next,
+   what the 7d-13's second readings left (an apex 1e-5 off a pole, a box turned 89.99999°, a loft to
+   a point far from the origin), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

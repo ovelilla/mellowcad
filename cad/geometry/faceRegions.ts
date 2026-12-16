@@ -960,7 +960,12 @@ export function faceRegion(brep: Brep, face: BrepFace): FaceRegion | null {
     const poleHi = poles.includes(hi)
     const vRef = poleLo ? lo : poleHi ? hi : domain.v[0]
     let top: number | null = null
-    if (poleLo && poleHi) {
+    // WHY at the top alone too: a full turn of a spline that ends on the
+    // axis (REVOLVE's profile run to it) reaches a pole only at its top, its
+    // one loop the rim below; with no top every point of it read outside its
+    // own face, and each boolean of it was refused (a box through it, 168 of
+    // 168 in seven placements; two such sharing a stretch from the axis).
+    if (poleHi) {
       const winding = sense * loops.reduce((sum, l) => sum + l.winding.u, 0)
       const area = sense * loopsArea(loops, vRef, (v) => v)
       if (winding === 1 || (winding === 0 && area <= 0)) top = hi
@@ -1577,7 +1582,8 @@ function faceSamplesNow(
     }
   }
   const P = periods.u ?? 0
-  if (region.top !== null) {
+  // Up from the pole to itself, at the top alone, a column adds nothing.
+  if (region.top !== null && region.top !== vRef) {
     for (const { t, w } of foldedRule(
       pu,
       region.domain.u[0],

@@ -1482,7 +1482,13 @@ against the splines' own areas; the union keeps a face of each surface with the 
 V6 E9 F5, where ACIS keeps B's one face, its top and bottom edges cut where they part (V6 E8 F4).
 Two revolutions of such splines about one axis do the same along the circles where their meridians
 part (i80–i82, a quarter turn: back to back 2178.7490468, V10 E17 F8 as ACIS's; one inside the other
-767.8030629 and 590.3576195, ACIS's to the last digit; one face or two by the order taken). Two
+767.8030629 and 590.3576195, ACIS's to the last digit; one face or two by the order taken), a whole
+turn too, its stretch shared from the axis (exact by Pappus; refused before 2026-12-16, as was every
+boolean of a whole turn of a profile that ends on its axis: its face, reaching the axis's pole at
+the top of its parameters alone, was read as lying outside itself; a box through the axis of four
+such, 168 of 168 refused, now exact in the seven placements, and two half balls turned so united
+into the ball; a half ball with its mirror image or itself turned half round, faces of one sphere
+parametrized from its other pole, united into nought before, the ball now). Two
 that cross between their shared ends combine too (i75–i78: CV splines crossing three times; ACIS
 4337.0692 for the union and 3179.5888 for what they share, 6216.2430 and 3179.6125 with one 15 high,
 its fitted curves' figures, 7 objects exploded; 4337.0778391, 3179.5888276 and 6216.2445057 here, exact
@@ -1606,7 +1612,9 @@ beside a pyramid's tip (3.2e-7 off: a sliver along the faces through the tip, wh
 points within the tolerance of it are pooled into it, ten to thirteen times the distance in
 volume, 1.6e-8 with the bar 1e-9 clear of the tip and 1.6e-6 at 1e-7; exact about the tip, as a
 solid is measured about a cone's apex, but no rule here tells the tip from the other vertices; a
-second reading's finding, measured again 2026-12-16), a ball inside another poking 1e-4 out at its pole at
+second reading's finding, measured again 2026-12-16), a loft to a point (LOFT's POint after a circle) and a box
+through its axis, turned and 1e4 or 1e5 from the origin (15.9 and 2.44e4 off; a second reading's
+finding, 2026-12-16, not reproduced in another placement, where it is refused), a ball inside another poking 1e-4 out at its pole at
 ×0.01 (up to 6.3e-8 of the volume off, closed: the two spheres' closed-form meeting, no march; a
 second reading's finding, 2026-12-15), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured

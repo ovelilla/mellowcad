@@ -210,6 +210,7 @@ Hobby construye siempre en la máquina Basic, 2 vCPU y 8 GB, sin elegir otra
 | `7bf5fc3c` | iad1, restaurada  |        4 |      138 |         58 | 694 (5.793; 120 ms/página)   |   934 |
 | `597d7605` | iad1, restaurada  |        3 |      107 |         43 | 528 (6.067; 87 ms/página)    |   709 |
 | `b69b4ffe` | iad1, restaurada  |        3 |       93 |         47 | 684 (6.067; 113 ms/página)   |   855 |
+| `b47806e8` | las1, restaurada  |       13 |      190 |         76 | 990 (6.067; 163 ms/página)   | 1.306 |
 
 De los 1.241 s de más frente a `03d20955`, 844 son las páginas y unos 370 la caché que no estaba
 («Previous build caches not available»: instalar, compilar y TypeScript en frío).
@@ -339,6 +340,21 @@ previous deployment (pcJcmaMQzLwu4XMMAHmxt33t39AN)», el de `597d7605`, el últi
 y el último de la rama; su `buildCacheSummary`, `hit` con `source: branch`, y guardó la suya
 (521 MB). El build, 14 min 15 s: 6.067 páginas en 11,4 min con 2 workers, 113 ms por página;
 compilar, 93 s.
+
+**El push del 16/12** a las 11:34, de `b69b4ffe` a `b47806e8`, con la palabra del dueño y tras la
+lectura del 16/12 (§3), llevó el límite de 35 minutos del CI (`6577e9c4`), lo de la entrega 7d-13
+de `docs/next-solids.md` del 15/12 (`315c8d3e`, `52898732`, `9bf36f37`, `8024006e`, `9b627f3d`,
+`0779a2c3`, `ad02130d`, `f92d4587`, `9fa9fa26`), esa lectura y lo medido de la 7d-13 el 16/12. **El
+CI acabó dentro de sus 35 minutos**: en verde a las 12:00, en 25 min 52 s. El despliegue esperó en
+cola 6 min 30 s y quedó listo a las 12:03; la purga de Cloudflare, en verde a las 12:03, y en
+producción `/`, `/ro`, `/es/draw`, `/el/draw` y la página de UNION responden 200. **Su build, en
+las1, confirma la región otra vez** (la fila `b47806e8` de la tabla): su log dice «Restored build
+cache from previous deployment (ACiRktN1qj4cjuU6y8PTz5Bjq4AN)», el de `1b0463cf`, el último
+construido en las1, saltándose el de `b69b4ffe` (iad1, dpl_4jAknMZHUX5K3TB4AK4yhUfpcnhu), el
+último de la rama; su `buildCacheSummary`, `hit` con `source: branch`, y guardó la suya (512 MB).
+El build, 21 min 46 s, el más largo desde `188dbbfc`: 6.067 páginas en 16,5 min con 2 workers, 163
+ms por página (123 en las1 el 12/12 con 5.245), compilar 190 s; las1 sigue siendo la máquina lenta,
+y quedan 23 minutos de margen bajo los 45.
 
 **Cuántos idiomas caben**, al peor ritmo visto (280 ms por página con 1 worker, ~185 estimado con
 2) y contando solo las páginas: un idioma son ~276 (las de comando, sus `.md`, los ejercicios, los
