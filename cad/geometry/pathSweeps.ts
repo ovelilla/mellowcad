@@ -594,9 +594,14 @@ function insideCut(
     }
   }
   if (!(dMin > MODEL_TOLERANCE)) return undefined
-  // WHY: a spline's walls meet the trimming cylinder along general surfaces'
-  // meetings, 10 s and more, and the last union is refused (a rational
-  // spline's circle beside an arc turning the corner's way): refused at once.
+  // WHY refused at once, though AutoCAD makes it by this same rule
+  // (sweep/s194–s196: Brep.GetVolume within 7e-9 of the rule's integral,
+  // its fit): let through, of 294 random splines and rational circles
+  // (the 7d-13's, 16/12/2026) 162 were made, 12 of them up to 2.4e-9 off,
+  // the pieces' marched edges fit a quarter of the tolerance off; and the
+  // rest refused after 3 to 70 s each (beside an arc running on into a
+  // segment, every one: a spline's revolution and extrusion meeting tangent
+  // are never joined).
   const curved = profile.faces.some((face) =>
     face.loops.some((loop) => loop.some((c) => c.kind === "spline"))
   )

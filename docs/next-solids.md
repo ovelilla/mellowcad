@@ -42,7 +42,10 @@ barra un pelo por dentro de una bola medida desde el nodo del toque (6/12/2026),
 el punto de medida que dependía del orden de caras, las bolas tangentes en el ápice que rehusaba el
 tope de nodos, el polo de una bola cortado solo donde el encuentro pasa por él, la revolución lejos
 a lo largo de su eje medida bien y lo demás de su punto 2 medido sin cifras erróneas, y después el
-círculo entre dos arcos por VALLEY y las bolas tangentes a 1e5 que rehusaba el montaje; la 7c-2, en parte
+círculo entre dos arcos por VALLEY y las bolas tangentes a 1e5 que rehusaba el montaje, y el
+16/12/2026 la spline por dentro de la esquina sondeada (AutoCAD la hace por la misma regla; aquí
+sigue rehusada) y la punta de la pirámide, las bolas de `placeOf` y el tramo compartido corto a
+1e5 medidos, sin regla; la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
 una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
@@ -54,7 +57,7 @@ estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, 
 cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
 c12–c14), y el 15/12/2026 lo que quedaba (la bola junto a un arco o cortada por las caras de más
 allá, f17–f20; la cara base de una arista suelta, c25–c29), salvo el canto lejano oblicuo; lo
-siguiente es lo que queda de la 7d-13 o de la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+siguiente es el punto 5 de la 7d-13 o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -2099,6 +2102,53 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      de 1,3 a 1,8 veces más rápido en todos. Vio que con la consulta dentro de todas las cajas la
      semilla se buscaba leyendo dos veces las filas compartidas (2× más lenta): ahora cada bloque lee
      solo las suyas.
+     **16/12/2026**, del orden que puso el dueño, el punto 1: el perfil de spline por dentro de la
+     esquina, que `insideCut` rehúsa al momento. **AutoCAD lo hace por la misma regla** que el
+     rectángulo y el círculo, cada punto a lo largo de su desplazamiento, recortados donde se
+     cruzan: sweep/s194 (el recorrido de s120, una SPLINE cerrada por cinco puntos), s195 y s196 (las
+     esquinas entre dos arcos de s131 y s132), `Brep.GetVolume` 653.2676118, 571.6443804 y
+     751.0471732 contra la integral de la regla sobre la spline, 653.2676111, 571.6443843 y
+     751.0471722 (su ajuste; MASSPROP 653.2615, 571.6518 y 751.0488). Quitada la negativa, el núcleo
+     las hace por el camino de siempre, pero su segunda lectura (294 splines de ajuste, CV y círculos
+     racionales al azar, en ELL, LEFT, HILL, VALLEY y esquinas al azar, siete colocaciones) halló 162
+     hechas, **12 fuera** de 1,5e-9 a 2,4e-9 (splines no racionales: las aristas marchadas de las
+     piezas, ajustadas a un cuarto de la tolerancia), y las 132 rehusadas tras 3 a 70 s cada una,
+     antes al momento; LEFT, siempre (el arco que sigue tangente a un tramo recto: `pathSweepBrep`
+     nunca une la revolución y la extrusión de una spline donde se tocan tangentes, 0 de 19 al azar
+     en 3 a 48 s, también sin esquina, donde un recorrido liso cae después al barrido general). La
+     propia s194 junto a un arco se rehúsa por la apertura: la pieza recta, sola, 5,2e-9 abierta
+     por su arista marchada, y una regla que aceptara la apertura heredada de los operandos la medía
+     1,9e-9 fuera (el control acierta). **Medido y descartado**: la negativa se queda, con su porqué
+     y las sondas en el comentario y en la cobertura. El punto 2, la punta de la pirámide, medido
+     otra vez: no es un poro sino una rendija a lo largo de las caras que pasan por la punta, donde
+     la booleana funde en ella los puntos del encuentro a la tolerancia; el error crece con la
+     distancia de la barra a la punta, de diez a trece veces ella en volumen (2e-7 a 2e-8, 1,6e-6 a
+     1e-7, 1,6e-8 con la barra 1e-9 fuera de la punta), la resta barra − pirámide exacta, y medido
+     desde la punta, exacto en las dieciocho (≤ 4e-13). Pero nada del B-rep dice qué vértice es la
+     punta, y con varias fusiones ningún punto las cubre todas: **medido y descartado**, anotado en
+     la cobertura. Del punto 3, `placeOf` (117 de las 2.100 bolas tangentes y 177 de las 2.100 a un
+     pelo, la semilla 777 de la sesión anterior): **una causa única**, un trozo del cono (o de la
+     bola, 9 y 12) entre las dos ramas de la cúspide más estrecho que la holgura de cinco
+     tolerancias a cada lado que pide `insidePoints`, sin un solo punto interior que probar. Pero
+     sin regla que lo cierre: leído su lado en el medio de la lámina, entre sus dos bordes más
+     largos (como `sideOf`), cae dentro en 36 de 42 (8 bolas, siete colocaciones) y la booleana se
+     rehúsa igual, en el montaje, con piezas usadas de forma desigual. **Medido y descartado**. El
+     salto de rama y `refined`, sin tocar.
+     Del punto 4, las 14 booleanas de dos extrusiones de spline con un tramo compartido corto a 1e5,
+     reproducidas con pocos puntos (una spline sujeta de 20 tramos en x ∈ [0, 10]; A bajo ella en
+     [0, 6] o [3, 6], B sobre ella desde 6 − 0,002…0,05; 12 semillas, siete colocaciones: 21
+     rehusadas, todas a 1e5 con A primero, en 0,5 s). Newton se asienta en cualquier punto del tramo
+     y corta las dos aristas unas cincuenta veces, a 1,2e-4, la tolerancia allí. Probado: que un
+     encuentro dentro de un tramo donde las dos curvas yacen una sobre otra al redondeo (una
+     millonésima de la tolerancia, a los dos lados hasta sus vecinos) no corte, solo los extremos
+     del tramo: las 504 de la familia exactas, y en su segunda lectura 43 más de splines que se
+     separan en un nudo y 140 de tangencias, pero 250 booleanas exactas de dos discos tangentes por
+     dentro, de radios 4,98–4,9995 sobre 5, a ×20 y más, rehusadas: junto a una tangencia las
+     curvas yacen también a menos del redondeo a lo largo de √(2·umbral/Δκ), más que la tolerancia,
+     y la decisión, tomada sobre la lista de cada arista, deja de ser la misma en las dos. A 1e5 ese
+     tramo y el compartido miden lo mismo, unas decenas de tolerancias: ninguna longitud los separa.
+     **Medido y descartado**. El punto 5 (el ápice a 1e-5 del polo, la vuelta entera desde el eje,
+     la caja girada 89,99999°), sin examinar hoy.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

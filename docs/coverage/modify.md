@@ -1529,7 +1529,9 @@ on another drawn from any point, a cone on a cylinder so: a step between them na
 their intersection and differences made); the intersection and the long one's difference of two
 extruded splines whose edges share a stretch shorter than a hundredth of the longer, 1e5 from the
 origin with the long one first (the meetings found all along the stretch cut both edges into
-pieces too small to sort; exact elsewhere and the other way round); the
+pieces too small to sort; exact elsewhere and the other way round; not cutting inside a stretch
+where they lie on each other to the rounding made them, but refused internal tangencies of discs
+of near radii at ×20 and up, which lie so too over more than the tolerance: measured 2026-12-16); the
 sheet between two extruded splines that reach their shared end nearly along one tangent and cross
 again by it (a difference that holds it, and every operation where it is thinner than the
 tolerance, the rest exact), and the difference that is the sheet alone between two extruded
@@ -1600,8 +1602,11 @@ torus or one within 6.4e-4 of it with a box (10 % to 200 % off: a second reading
 checked once by a Monte Carlo of our own, 22 %; **unverified**: not found again by the 7d-12 in
 some 3,500 operations, boxes, slabs and planes, apples and lemons by a hair of it, tilted, 1,000
 from the origin, at its pinch, either here or before the 7d-11), a bar whose side passes 2e-8
-beside a pyramid's tip (3.2e-7 off: a pinhole at the tip, as at a cone's apex, about which a solid
-is measured; a second reading's finding), a ball inside another poking 1e-4 out at its pole at
+beside a pyramid's tip (3.2e-7 off: a sliver along the faces through the tip, where the meeting's
+points within the tolerance of it are pooled into it, ten to thirteen times the distance in
+volume, 1.6e-8 with the bar 1e-9 clear of the tip and 1.6e-6 at 1e-7; exact about the tip, as a
+solid is measured about a cone's apex, but no rule here tells the tip from the other vertices; a
+second reading's finding, measured again 2026-12-16), a ball inside another poking 1e-4 out at its pole at
 ×0.01 (up to 6.3e-8 of the volume off, closed: the two spheres' closed-form meeting, no march; a
 second reading's finding, 2026-12-15), seven differences of a torus and a box returned open (a
 second reading's finding, unverified here), a solid open by necks at several touches, measured

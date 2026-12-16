@@ -104,9 +104,11 @@ us to walk again, whereas a command costs the same before or after it.
    pole cut only where a meeting passes through it, a revolve far along its axis measured square to
    it, the rest of the 7d-12's wrong figures measured and none found (2026-12-15, modify.md); the
    circle on the inside of a corner between two arcs no longer refused (draw.md), nor balls tangent
-   at a cone's apex 1e5 from the origin for a piece of no length by their loop's seam (modify.md).
-   Next, the rest of 7d-13 (a pyramid's tip, the balls still refused, the corner where both offsets
-   shrink, faces lying on each other in part, Hidden's cost), 7c-2 (sections of
+   at a cone's apex 1e5 from the origin for a piece of no length by their loop's seam (modify.md);
+   a spline on the inside of a corner, probed (AutoCAD's rule) and still refused, a pyramid's tip,
+   the balls `placeOf` refuses and extruded splines sharing a short stretch 1e5 from the origin
+   measured, no rule found (2026-12-16, draw.md, modify.md). Next, what the 7d-13's second readings
+   left (an apex 1e-5 off a pole, a revolution's whole turn from its axis), 7c-2 (sections of
    different kinds, Normal to and the draft angles, Guides, Path, POint, the Loft Settings
    dialog) or 7e.
    The rest of the visual styles are wanted by the owner (2026-11-08), a delivery of their own

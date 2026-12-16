@@ -3,7 +3,7 @@ title: "Comanda UNION în AutoCAD: reuniunea solidelor și regiunilor"
 metaTitle: "UNION (UNI) în AutoCAD: reuniune de solide"
 description: "Cum unește comanda UNION (UNI) din AutoCAD solide 3D sau regiuni dintr-un plan într-un singur obiect și de ce cere două. Încercați-o gratuit în browser."
 figure: "Două paralelipipede care se suprapun, unite într-un singur solid cu UNION: văzute dinspre sud-est, fără liniile ascunse."
-sourceHash: "95d3a590e43f"
+sourceHash: "bc1a4b53060a"
 ---
 
 Comanda UNION (reuniune) unește două sau mai multe solide 3D într-un singur solid, sau două sau mai multe regiuni dintr-un același plan într-o singură regiune: ce se suprapune contează o singură dată, iar muchiile din interior dispar. Cere obiecte, câte doriți, iar Enter le combină. Ca în AutoCAD 2027, o selecție făcută înainte de comandă este abandonată și cerută din nou, iar ce nu este nici solid, nici regiune este ignorat. Solidele și regiunile se combină separat: toate solidele într-unul, regiunile plan cu plan.

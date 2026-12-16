@@ -2645,11 +2645,17 @@ closed path, a closed curve in space (whose rotation-minimizing frame comes back
 that turns a corner inside (a CV spline of degree 1, a knot repeated as often as its degree) or at a
 closed one's seam (each **unverified** in AutoCAD); a profile that at some height along a corner
 beside an arc reaches the turn's inside without reaching the path — wholly on the inside but with a
-spline in it (a SPLINE or JOIN's circle: its walls' meetings with the trimming cylinder take 10 s and
-more, and some are refused), a ring —, and between two arcs a corner sharper than some 145° where the ellipse's
+spline in it, a ring —, and between two arcs a corner sharper than some 145° where the ellipse's
 stretch ends short of what a piece loses, and two arcs whose offsets cross again within both, the
 pieces overlapping (AutoCAD unprobed): of 600 random corners 461 made, each within 1.2e-10 of its
-integral, 139 refused; each
+integral, 139 refused; the spline wholly on the inside, which AutoCAD sweeps by the rule of the
+rectangle and the circle (s194 beside an arc, s195 and s196 between two arcs: Brep.GetVolume
+653.2676118, 571.6443804 and 751.0471732 against the rule's 653.2676111, 571.6443843 and
+751.0471722, ACIS's fit; MASSPROP 653.2615, 571.6518 and 751.0488), refused at once here: made by
+the kernel, of 294 random splines and rational circles 162 came out, 12 up to 2.4e-9 off (the
+pieces' marched edges), and the rest were refused after 3 to 70 s, beside an arc that runs on
+tangent into a segment every time (no spline's revolution and extrusion are joined where they meet
+tangent, as at any such join, where a smooth path then falls to the general sweep); each
 refused with `Unable to sweep 1 selected objects.`, as AutoCAD refuses what it cannot sweep; some
 boxes with faces both in the plane where such a corner's torus and cylinder meet tangent and in the
 path's own (s64's with one at 39.25, 0, 0), which the booleans refuse (`1 boolean operation(s)
