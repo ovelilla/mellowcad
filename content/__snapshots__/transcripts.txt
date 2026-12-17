@@ -90,7 +90,7 @@ idle: Command:
 10969 +175 command |  | VSCURRENT
 11143 +61 input | Enter an option [2dwireframe/Hidden/Conceptual] <2dwireframe>: | H
 11205 +118 command |  | -VIEW
-11323 +90 input | Enter an option [Orthographic]: | SWI
+11323 +90 input | Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: | SWI
 ## osnap
 command |  | CIRCLE
 input | Specify center point for circle or [3P/2P/Ttr (tan tan radius)]: | 10,0
@@ -221,7 +221,7 @@ input | Select objects to extrude or [MOde]: | 1 found
 input | Select objects to extrude or [MOde]: | 
 input | Specify height of extrusion or [Direction/Path/Taper angle/Expression]: | 20
 command |  | -VIEW
-input | Enter an option [Orthographic]: | SEI
+input | Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: | SEI
 command |  | ZOOM
 input | Specify corner of window, enter a scale factor (nX or nXP), or [All/Extents/Previous/Scale/Window/Object]: | 0.8x
 command |  | VSCURRENT
@@ -245,7 +245,7 @@ input | Select objects to extrude or [MOde]: | 1 found
 input | Select objects to extrude or [MOde]: | 
 input | Specify height of extrusion or [Direction/Path/Taper angle/Expression]: | 20
 command |  | -VIEW
-input | Enter an option [Orthographic]: | SEI
+input | Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: | SEI
 command |  | ZOOM
 input | Specify corner of window, enter a scale factor (nX or nXP), or [All/Extents/Previous/Scale/Window/Object]: | 0.8x
 command |  | VSCURRENT
@@ -268,7 +268,7 @@ input | Select objects to extrude or [MOde]: | 1 found
 input | Select objects to extrude or [MOde]: | 
 input | Specify height of extrusion or [Direction/Path/Taper angle/Expression]: | 20
 command |  | -VIEW
-input | Enter an option [Orthographic]: | SEI
+input | Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: | SEI
 command |  | ZOOM
 input | Specify corner of window, enter a scale factor (nX or nXP), or [All/Extents/Previous/Scale/Window/Object]: | 0.8x
 command |  | VSCURRENT

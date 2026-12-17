@@ -1,4 +1,5 @@
 import type { Viewport, ViewState } from "../Viewport"
+import type { Vec3 } from "../../geometry/Vec3"
 import { Command } from "./Command"
 
 /** A unit direction's components, apart by rounding only. */
@@ -37,16 +38,20 @@ export class ViewChangeCommand implements Command {
   }
 
   /**
-   * Whether its line of sight differs before and after, which U and REDO
-   * regenerate for (probes view/p337, p339, p349, p350).
+   * Whether its line of sight or its twist differs before and after, which U
+   * and REDO regenerate for (probes view/p337, p339, p349, p350; the twist
+   * alone, -VIEW Restore of a turned plan, p386).
    */
   turns(): boolean {
-    const a = this.before.camera.direction
-    const b = this.after.camera.direction
-    return (
+    const apart = (a: Vec3, b: Vec3) =>
       Math.abs(a.x - b.x) > DIRECTION_TOLERANCE ||
       Math.abs(a.y - b.y) > DIRECTION_TOLERANCE ||
       Math.abs(a.z - b.z) > DIRECTION_TOLERANCE
+    const before = this.before.camera
+    const after = this.after.camera
+    return (
+      apart(before.direction, after.direction) ||
+      apart(before.right, after.right)
     )
   }
 }

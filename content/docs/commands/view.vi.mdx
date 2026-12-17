@@ -1,15 +1,15 @@
 ---
 title: "Lệnh VIEW (góc nhìn) trong AutoCAD"
-metaTitle: "Lệnh VIEW trong CAD: góc nhìn 3D, trục đo"
-description: "Lệnh VIEW (V, -VIEW) xoay vùng nhìn về sáu hình chiếu vuông góc và bốn góc nhìn trục đo, và UCS mỗi hình chiếu đặt. Dùng thử miễn phí trên trình duyệt."
+metaTitle: "Lệnh VIEW trong CAD: góc nhìn có tên, trục đo"
+description: "Lệnh VIEW (V, -VIEW) lưu và khôi phục góc nhìn có tên, xoay về hình chiếu vuông góc và trục đo, với UCS mỗi góc nhìn đặt. Dùng thử miễn phí trên trình duyệt."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"Cách xem 3D trục đo (isometric) trong CAD?","answer":"Gõ -VIEW, rồi SWIso cho trục đo tây nam; SEIso, NEIso và NWIso cho ba góc còn lại. Hoặc chọn SW Isometric trong điều khiển góc nhìn ở góc trên bên trái, hoặc nhấp vào một góc trên của ViewCube. VSCURRENT với Hidden ẩn các cạnh phía sau."},{"question":"Lệnh nhìn từ trên xuống (Top) trong CAD là gì?","answer":"-VIEW, rồi Top, lựa chọn này cũng đặt UCS theo các trục của hệ tọa độ thế giới. PLAN thì nhìn xuống UCS hiện hành, và giữ nguyên nó."},{"question":"Vì sao UCS bị thay đổi sau khi xem mặt trước (Front)?","answer":"Một hình chiếu vuông góc xoay UCS quay mặt về phía bạn, để những gì bạn vẽ nằm trên màn hình. UCS rồi Enter trở về World; U lấy lại góc nhìn cùng với UCS của nó."},{"question":"Góc nhìn trục đo có giống bản vẽ trục đo không?","answer":"Không. Góc nhìn trục đo nhìn một mô hình 3D từ một góc. Bản vẽ trục đo là 2D, vẽ trên các mặt phẳng trục đo bằng kiểu isometric của SNAP, mà MellowCAD chưa có."},{"question":"View Manager ở đâu?","answer":"VIEW chạy -VIEW ở dòng lệnh: không có View Manager, và các góc nhìn có tên (Save, Restore) chưa có ở đây."}]
+faq: [{"question":"Cách lưu góc nhìn (view) trong CAD?","answer":"Gõ -VIEW, rồi Save và một tên: góc nhìn trên màn hình được giữ lại, cùng với UCS của nó. -VIEW, Restore và tên đó đưa nó trở lại. Window thì lưu một cửa sổ của góc nhìn, chọn bằng hai góc."},{"question":"Cách xem 3D trục đo (isometric) trong CAD?","answer":"Gõ -VIEW, rồi SWIso cho trục đo tây nam; SEIso, NEIso và NWIso cho ba góc còn lại. Hoặc chọn SW Isometric trong điều khiển góc nhìn ở góc trên bên trái, hoặc nhấp vào một góc trên của ViewCube. VSCURRENT với Hidden ẩn các cạnh phía sau."},{"question":"Lệnh nhìn từ trên xuống (Top) trong CAD là gì?","answer":"-VIEW, rồi Top, lựa chọn này cũng đặt UCS theo các trục của hệ tọa độ thế giới. PLAN thì nhìn xuống UCS hiện hành, và giữ nguyên nó."},{"question":"Vì sao UCS bị thay đổi sau khi xem mặt trước (Front)?","answer":"Một hình chiếu vuông góc xoay UCS quay mặt về phía bạn, để những gì bạn vẽ nằm trên màn hình; một góc nhìn đã lưu đưa trở lại UCS đã lưu cùng nó. UCS rồi Enter trở về World; U lấy lại góc nhìn cùng với UCS của nó."},{"question":"View Manager ở đâu?","answer":"VIEW chạy -VIEW ở dòng lệnh: không có View Manager, nhưng các góc nhìn có tên thì có: Save, Restore, Window, Delete và ? để liệt kê chúng."}]
 ---
 
-Lệnh VIEW xoay vùng nhìn về một trong mười góc nhìn đặt sẵn của AutoCAD: sáu hình chiếu vuông góc, nhìn thẳng vào một mặt của mô hình, và bốn góc nhìn trục đo (isometric), nhìn xuống từ một góc. Không có gì trong bản vẽ di chuyển. VIEW chạy `-VIEW`, dạng dòng lệnh: dòng nhắc đầu tiên của nó liệt kê `Orthographic`, sau đó hỏi mặt cần nhìn, và nó cũng nhận ngay tên một góc nhìn, như các menu của AutoCAD trả lời nó: `-VIEW`, rồi `SWIso`. Mỗi góc nhìn bao trọn cả bản vẽ và báo `Regenerating model.`.
+Lệnh VIEW xoay vùng nhìn về một trong mười góc nhìn đặt sẵn của AutoCAD, sáu hình chiếu vuông góc, nhìn thẳng vào một mặt của mô hình, và bốn góc nhìn trục đo (isometric), nhìn xuống từ một góc, và giữ các góc nhìn của riêng bạn theo tên, để quay lại sau. Không có gì trong bản vẽ di chuyển. VIEW chạy `-VIEW`, dạng dòng lệnh: dòng nhắc đầu tiên của nó liệt kê `?`, `Delete`, `Orthographic`, `Restore`, `Save`, `sEttings` và `Window`, và nó cũng nhận ngay tên một góc nhìn đặt sẵn, như các menu của AutoCAD trả lời nó: `-VIEW`, rồi `SWIso`. Mỗi góc nhìn đặt sẵn bao trọn cả bản vẽ và báo `Regenerating model.`.
 
-Điều khiển góc nhìn ở góc trên bên trái vùng vẽ liệt kê cùng mười góc nhìn đó và chạy `-VIEW`, và các mặt và góc của ViewCube cũng xoay về chúng, giữ nguyên UCS. Mỗi lần VIEW là một bước hoàn tác, nên `U` lấy lại góc nhìn, cùng với UCS mà nó đã đặt. Khi nhập với dấu nháy đơn bên trong một lệnh khác, nó từ chối với `** Requires a regen, cannot be transparent.`. Phần 3D của MellowCAD chỉ có khối rắn và vẫn chưa đầy đủ.
+Điều khiển góc nhìn ở góc trên bên trái vùng vẽ liệt kê cùng mười góc nhìn đó và chạy `-VIEW`, và các mặt và góc của ViewCube cũng xoay về chúng, giữ nguyên UCS. Mỗi lần VIEW là một bước hoàn tác, nên `U` lấy lại góc nhìn, cùng với UCS mà nó đã đặt, và lấy lại một góc nhìn đã lưu hoặc đã xóa. Các góc nhìn có tên được lưu trong bản vẽ, và trong bảng view của file DXF. Khi nhập với dấu nháy đơn bên trong một lệnh khác, nó lưu và liệt kê, và khôi phục một góc nhìn nhìn cùng hướng; góc nhìn nào phải xoay vùng nhìn thì bị từ chối với `** Requires a regen, cannot be transparent.`. Phần 3D của MellowCAD chỉ có khối rắn và vẫn chưa đầy đủ.
 
 - **Lệnh:** `VIEW`
 - **Lệnh tắt:** `V`
@@ -24,11 +24,35 @@ Engine vẽ nó và ghi lịch sử đúng như bạn sẽ gõ: dòng nhắc the
 
 ## Các lựa chọn [#options]
 
+### `?` [#list]
+
+Liệt kê các góc nhìn đã lưu, theo tên: Enter liệt kê tất cả, hoặc gõ tên và ký tự đại diện (`*`, `?`), cách nhau bằng dấu phẩy. Mỗi góc nhìn đi kèm `M`, nghĩa là không gian mô hình, và khi không có góc nhìn nào khớp thì báo `  No matching views found.`.
+
+### `Delete` (`D`) [#delete]
+
+Xóa các góc nhìn bạn nêu tên: tên và ký tự đại diện, cách nhau bằng dấu phẩy, không phân biệt chữ hoa chữ thường. Nó không báo gì, hoặc báo `No matching view names found.` khi không có góc nhìn nào khớp; Enter không xóa gì.
+
 ### `Orthographic` (`O`) [#orthographic]
 
 Hỏi mặt cần nhìn, mặc định là `Top`, nên Enter ở đó cho hình chiếu bằng: `Top`, `Bottom`, `Front`, `BAck`, `Left` hoặc `RIght`. Mỗi hình chiếu đều đứng thẳng: Top hiện X sang phải và Y lên trên, Front hiện X sang phải và Z lên trên, còn Bottom, nhìn từ dưới lên, hiện X sang trái. Khi gõ ở dòng nhắc đầu tiên, mỗi mặt đều dùng được mà không cần chọn lựa chọn này.
 
 Mỗi hình chiếu cũng xoay UCS quay mặt về phía bạn, tính từ các trục của hệ tọa độ thế giới dù UCS trước đó là gì, với gốc tại `0,0,0`, như lựa chọn hình chiếu vuông góc của [`UCS`](/docs/commands/ucs): sau Front, mặt phẳng XY của nó là mặt trước, nên những gì bạn vẽ nằm phẳng trên màn hình, và UCS được đặt tên `*FRONT*`. Sau Top, nó có các trục của hệ tọa độ thế giới, tên là `*TOP*`.
+
+### `Restore` (`R`) [#restore]
+
+Khôi phục một góc nhìn đã lưu theo tên, không phân biệt chữ hoa chữ thường: hướng nhìn, góc xoắn, tâm, chiều cao và chiều rộng của nó, vừa khít với cửa sổ như hiện tại. Nó cũng khôi phục UCS đã lưu cùng góc nhìn, và dạng hiển thị của nó, trừ khi đó là một dạng 3D thì 2D Wireframe được giữ nguyên. Một tên chưa lưu bị từ chối và được hỏi lại, còn một ký tự đại diện thì báo `Invalid view name.`.
+
+### `Save` (`S`) [#save]
+
+Lưu góc nhìn trên màn hình dưới một tên, cùng với UCS và dạng hiển thị, và báo `UCSVIEW = 1  UCS will be saved with view`. Một tên đã lưu sẽ hỏi có thay thế không, mặc định là không. Một tên có ký tự đại diện, `<`, `>` hoặc dấu nháy thì báo `Invalid view name.` và hỏi lại; Enter không lưu gì.
+
+### `sEttings` (`E`) [#settings]
+
+Được liệt kê như trong AutoCAD, nhưng chưa có ở đây: nó báo `Invalid option keyword.`.
+
+### `Window` (`W`) [#window]
+
+Lưu một cửa sổ của góc nhìn dưới một tên, mà không hiển thị nó: nhập tên, rồi hai góc đối diện. Một góc nhìn Window không giữ UCS, và thay thế góc nhìn cùng tên mà không hỏi. Enter hoặc một câu trả lời sai ở một góc thì báo `Invalid window specification.` và bắt đầu lại cửa sổ.
 
 ### `SWIso` (`SWI`) [#swiso]
 
@@ -48,11 +72,15 @@ Trục đo tây bắc: nhìn xuống từ góc phía sau bên trái, thấy mặ
 
 ## Những gì chưa làm được [#missing]
 
-Các góc nhìn có tên: `Orthographic` là lựa chọn duy nhất dòng nhắc đầu tiên liệt kê, trong khi AutoCAD còn liệt kê `?`, Delete, Restore, Save, sEttings và Window, và một tên gõ ở đó bị từ chối. View Manager, mà VIEW mở trong AutoCAD. Khi chưa vẽ gì, góc nhìn giữ nguyên mức thu phóng, trong khi AutoCAD bao trọn giới hạn bản vẽ. UCSORTHO và UCSBASE dưới dạng biến: một hình chiếu vuông góc luôn căn UCS, tính từ các trục của hệ tọa độ thế giới. UCS đã căn trong danh sách `Previous` của [`UCS`](/docs/commands/ucs).
+`sEttings`: nền của góc nhìn, ảnh chụp trạng thái lớp, danh mục, mặt cắt trực tiếp (live section), dạng hiển thị đặt riêng, và việc góc nhìn có giữ UCS hay không (ở đây luôn giữ). View Manager, mà VIEW mở trong AutoCAD. Góc nhìn phối cảnh. Khi chưa vẽ gì, góc nhìn đặt sẵn giữ nguyên mức thu phóng, trong khi AutoCAD bao trọn giới hạn bản vẽ. UCSORTHO và UCSBASE dưới dạng biến: một hình chiếu vuông góc luôn căn UCS, tính từ các trục của hệ tọa độ thế giới. UCS đã căn trong danh sách `Previous` của [`UCS`](/docs/commands/ucs).
 
 [Những gì nó làm và còn thiếu, chi tiết (bằng tiếng Anh)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
 
 ## Câu hỏi [#questions]
+
+### Cách lưu góc nhìn (view) trong CAD?
+
+Gõ `-VIEW`, rồi `Save` và một tên: góc nhìn trên màn hình được giữ lại, cùng với UCS của nó. `-VIEW`, `Restore` và tên đó đưa nó trở lại. `Window` thì lưu một cửa sổ của góc nhìn, chọn bằng hai góc.
 
 ### Cách xem 3D trục đo (isometric) trong CAD?
 
@@ -64,15 +92,11 @@ Gõ `-VIEW`, rồi `SWIso` cho trục đo tây nam; `SEIso`, `NEIso` và `NWIso`
 
 ### Vì sao UCS bị thay đổi sau khi xem mặt trước (Front)?
 
-Một hình chiếu vuông góc xoay UCS quay mặt về phía bạn, để những gì bạn vẽ nằm trên màn hình. [`UCS`](/docs/commands/ucs) rồi Enter trở về World; `U` lấy lại góc nhìn cùng với UCS của nó.
-
-### Góc nhìn trục đo có giống bản vẽ trục đo không?
-
-Không. Góc nhìn trục đo nhìn một mô hình 3D từ một góc. Bản vẽ trục đo là 2D, vẽ trên các mặt phẳng trục đo bằng kiểu isometric của SNAP, mà MellowCAD chưa có.
+Một hình chiếu vuông góc xoay UCS quay mặt về phía bạn, để những gì bạn vẽ nằm trên màn hình; một góc nhìn đã lưu đưa trở lại UCS đã lưu cùng nó. [`UCS`](/docs/commands/ucs) rồi Enter trở về World; `U` lấy lại góc nhìn cùng với UCS của nó.
 
 ### View Manager ở đâu?
 
-VIEW chạy `-VIEW` ở dòng lệnh: không có View Manager, và các góc nhìn có tên (Save, Restore) chưa có ở đây.
+VIEW chạy `-VIEW` ở dòng lệnh: không có View Manager, nhưng các góc nhìn có tên thì có: `Save`, `Restore`, `Window`, `Delete` và `?` để liệt kê chúng.
 
 ## Lệnh liên quan [#related]
 

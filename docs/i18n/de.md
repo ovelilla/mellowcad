@@ -222,8 +222,9 @@ orthographic Bottom (`Unten`). Where one id still serves two wordings, one comma
 - EXTRUSION's path prompt declares its Taper `verJüngung`: it has no prompt id here yet.
 - `PLINE.Radius`, `REVOLVE.STart` and LEADER's None are worded two ways at one prompt
   (`RAdius`/`Radius`, `STartwinkel`/`Startwinkel`): the first stands.
-- **Copied as German prints them**: `1Region ignoriert.`, `gestutzer Bereich`, and TAN's not
-  found without its name.
+- **Copied as German prints them**: `1Region ignoriert.`, `gestutzer Bereich`, TAN's not
+  found without its name, and -AUSSCHNT's `Ungültiger Ansicht Name.` and `Bitte ersetzen.? <N>`
+  (view/p370, p374).
 
 ### The desktop
 

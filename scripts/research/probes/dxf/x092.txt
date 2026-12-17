@@ -1,0 +1,24 @@
+_-VIEW
+?
+*
+
+_-VIEW
+_R
+Iso view
+(list (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "UCSNAME") (getvar "UCSORG") (getvar "UCSXDIR"))
+_-VIEW
+_S
+zz
+(progn (setq e (entget (tblobjname "VIEW" "zz"))) (if (assoc 348 e) (cdr (assoc 2 (entget (cdr (assoc 348 e))))) "no348"))
+_-VIEW
+_R
+Twisted
+(list (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "UCSNAME") (getvar "UCSORG") (getvar "UCSXDIR"))
+_-VIEW
+_R
+Front
+(list (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "UCSNAME") (getvar "UCSORG") (getvar "UCSXDIR"))
+_-VIEW
+_R
+Win
+(list (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "UCSNAME"))

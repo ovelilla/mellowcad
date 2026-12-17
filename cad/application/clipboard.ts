@@ -162,8 +162,13 @@ export function clipboardSnapshot(
 
   return {
     // CELTYPE names no linetype of the fragment's, which a reader would add
-    // to its table: a paste takes no setting.
-    settings: { ...document.getSettings(), currentLinetype: LINETYPE_BYLAYER },
+    // to its table: a paste takes no setting. Nor does a fragment hold the
+    // VIEW table, which no object references, as WBLOCK's objects hold none.
+    settings: {
+      ...document.getSettings(),
+      currentLinetype: LINETYPE_BYLAYER,
+      namedViews: [],
+    },
     layers: Array.from(layers.values()),
     currentLayerId: document.getCurrentLayerId(),
     linetypes: Array.from(linetypes.values()),

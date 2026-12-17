@@ -167,7 +167,9 @@ import {
   DocumentSettings,
   LengthUnit,
   LENGTH_UNITS,
+  NamedView,
   SavedView,
+  SavedViewUcs,
   VISUAL_STYLES,
 } from "../domain/units"
 import { DRAWING_FILE_TYPE } from "./drawingSummary"
@@ -175,7 +177,7 @@ import { DRAWING_FILE_TYPE } from "./drawingSummary"
 export { DRAWING_FILE_TYPE }
 
 /** Current schema version written by {@link serializeDrawing}. */
-export const DRAWING_FILE_VERSION = 72
+export const DRAWING_FILE_VERSION = 73
 
 /** MIME type a serialised drawing is handed to the host as. */
 export const DRAWING_FILE_MIME_TYPE = "application/json"
@@ -222,6 +224,7 @@ export type StoredSettings = Omit<
   | "ucs"
   | "ucsOrthographic"
   | "namedUcs"
+  | "namedViews"
   | "viewCube"
   | "currentColor"
   | "currentLinetype"
@@ -244,6 +247,8 @@ export type StoredSettings = Omit<
     readonly polylineWidth?: number
     readonly ucs: StoredUcs
     readonly namedUcs: readonly { name: string; ucs: StoredUcs }[]
+    /** From 73; none written while the table is empty. */
+    readonly namedViews?: readonly StoredNamedView[]
     readonly navVCubeDisplay?: 0
     readonly homeView?: SavedView
   }
@@ -283,6 +288,11 @@ type SavedCommandSetting =
 export type StoredUcs =
   | { readonly origin: Vec3; readonly xAxis: Vec2 }
   | { readonly origin: Vec3; readonly xAxis: Vec3; readonly yAxis: Vec3 }
+
+/** A named view as the file holds it: its UCS stored as the current one is. */
+export type StoredNamedView = Omit<NamedView, "ucs"> & {
+  readonly ucs?: Omit<SavedViewUcs, "ucs"> & { readonly ucs: StoredUcs }
+}
 
 /** Shape of a serialised drawing on disk. */
 export interface DrawingFile {
@@ -1425,6 +1435,7 @@ function storedSettings(settings: DocumentSettings): StoredSettings {
     ucs,
     ucsOrthographic,
     namedUcs,
+    namedViews,
     viewCube,
     currentColor,
     currentLinetype,
@@ -1448,6 +1459,9 @@ function storedSettings(settings: DocumentSettings): StoredSettings {
       name: entry.name,
       ucs: storedUcs(entry.ucs),
     })),
+    ...(namedViews.length > 0
+      ? { namedViews: namedViews.map(storedNamedView) }
+      : {}),
     ...(anglePrecision ? { anglePrecision } : {}),
     ...(elevation ? { elevation } : {}),
     ...(thickness ? { thickness } : {}),
@@ -1493,6 +1507,17 @@ function storedSettings(settings: DocumentSettings): StoredSettings {
           },
         }
       : {}),
+  }
+}
+
+function storedNamedView(view: NamedView): StoredNamedView {
+  const { ucs, ...rest } = view
+  return {
+    ...rest,
+    center: { ...view.center },
+    direction: { ...view.direction },
+    right: { ...view.right },
+    ...(ucs ? { ucs: { ...ucs, ucs: storedUcs(ucs.ucs) } } : {}),
   }
 }
 
@@ -1567,6 +1592,8 @@ function parseSettings(value: unknown, version: number): DocumentSettings {
     ucsName,
     ucsOrthographic: ucsOrthographic ?? null,
     namedUcs,
+    // A drawing from before 73 has no VIEW table.
+    namedViews: parseNamedViews(value.namedViews),
     ucsIcon,
     elevation: isFiniteNumber(value.elevation) ? value.elevation : 0,
     thickness: isFiniteNumber(value.thickness) ? value.thickness : 0,
@@ -1748,6 +1775,70 @@ function parseNamedUcs(value: unknown): NamedUcs[] {
     if (name.length > 0 && ucs && !taken) table.push({ name, ucs })
   }
   return table
+}
+
+/**
+ * The VIEW table: an entry with no name, a name taken, a negative size or
+ * none at all, or a direction and right that are not square unit vectors is left
+ * out; a UCS that does not read is dropped from its view, which keeps the rest.
+ */
+function parseNamedViews(value: unknown): NamedView[] {
+  if (!Array.isArray(value)) return []
+  const table: NamedView[] = []
+  for (const raw of value) {
+    if (!isRecord(raw) || typeof raw.name !== "string") continue
+    const name = raw.name.trim()
+    const center = parseVec3(raw.center)
+    const direction = parseVec3(raw.direction)
+    const right = parseVec3(raw.right)
+    const { height, width } = raw
+    if (
+      name.length === 0 ||
+      !center ||
+      !direction ||
+      !right ||
+      !isFiniteNumber(height) ||
+      !isFiniteNumber(width) ||
+      // A Window of no height keeps its width, which Restore fits (view/p388).
+      !(height >= 0) ||
+      !(width >= 0) ||
+      !(height + width > 0) ||
+      Math.abs(length3(direction) - 1) > 1e-9 ||
+      Math.abs(length3(right) - 1) > 1e-9 ||
+      Math.abs(dot3(direction, right)) > 1e-9 ||
+      table.some((entry) => entry.name.toUpperCase() === name.toUpperCase())
+    ) {
+      continue
+    }
+    table.push({
+      name,
+      center,
+      height,
+      width,
+      direction,
+      right,
+      ucs: parseViewUcs(raw.ucs),
+      visualStyle:
+        VISUAL_STYLES.find((style) => style === raw.visualStyle) ??
+        "2dWireframe",
+    })
+  }
+  return table
+}
+
+function parseViewUcs(value: unknown): SavedViewUcs | null {
+  if (!isRecord(value)) return null
+  const ucs = parseUcs(value.ucs)
+  if (!ucs) return null
+  return {
+    ucs,
+    name:
+      typeof value.name === "string" && value.name.length > 0
+        ? value.name
+        : null,
+    orthographic:
+      ORTHOGRAPHIC_UCS.find((kind) => kind === value.orthographic) ?? null,
+  }
 }
 
 function parseEntities(value: unknown, version: number): Entity[] {

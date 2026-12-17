@@ -225,8 +225,9 @@ What English words alike and Italian words per command or per state needs a prom
 - `enterAnOption` is `Immettere un'opzione` at UCS and `Digitare un'opzione` at -LINETYPE, PLAN
   and UNDO: `Digitare` stands.
 - **Copied as Italian prints them**: `noUnusedBlocks` («nessun blocchi»), `regionObjectsRejected`
-  («non non valido»), `specifyIncrementingElevationBetweenRows` («trarighe»), and the untranslated
-  «Error Code Number is» of `modelingErrorCode`.
+  («non non valido»), `specifyIncrementingElevationBetweenRows` («trarighe»), the untranslated
+  «Error Code Number is» of `modelingErrorCode`, and -VISTA's `?` listing with one space before
+  `Spazio` and `m` for model space (26532, 26535; view/p370).
 
 ### The desktop
 

@@ -2204,7 +2204,16 @@ export const hu: EngineLocale = {
         "Rotate": "Forgat"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "Töröl",
         "Orthographic": "Ortografikus",
+        "Restore": "Visszaállít",
+        "Save": "elMent",
+        "sEttings": "Beállítások",
+        "Window": "ABlak",
+        "Categorize": "Kategória",
+        "lAyer": "fóliaállaPot",
+        "Ucs": "Fkr",
         "Top": "fElül",
         "Bottom": "ALul",
         "Front": "eLöl",
@@ -2214,7 +2223,9 @@ export const hu: EngineLocale = {
         "SWiso": "DNyizo",
         "SEiso": "DKizo",
         "NEiso": "ÉKizo",
-        "NWiso": "ÉNyizo"
+        "NWiso": "ÉNyizo",
+        "Yes": "Igen",
+        "No": "Nem"
       },
       "NAVVCUBE": {
         "ON": "BE",
@@ -2870,6 +2881,17 @@ export const hu: EngineLocale = {
       "zoomScaleFactor": "Adjon meg egy léptéktényezőt (nX vagy nXP)",
       "viewOption": "Válasszon az opciók közül",
       "viewOrthographic": "Válasszon az opciók közül",
+      "viewListNames": "Adja meg a listázni kívánt nézetek nevét",
+      "viewDeleteNames": "Adja meg a törölni kívánt nézetek nevét",
+      "viewRestoreName": "Adja meg a visszaállítani kívánt nézet nevét",
+      "viewSaveName": "Adja meg a menteni kívánt nézet nevét",
+      "viewReplace": [
+        "A(z) \"",
+        [
+          "name"
+        ],
+        "\" nézet már létezik. Felülírja?"
+      ],
       "elevDefaultElevation": "Adja meg az új alapértelmezés szerinti szintet",
       "elevDefaultThickness": "Adja meg az új aktuális vastagságot",
       "ltscaleFactor": "Adja meg a vonaltípus új léptéktényezőjét",
@@ -3469,6 +3491,7 @@ export const hu: EngineLocale = {
       "ucsZdepth": "spaced",
       "undoEverything": "open",
       "viewOrthographic": "spaced",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6110,6 +6133,26 @@ export const hu: EngineLocale = {
       "regeneratingModel": "Modell regenerálása.",
       "regenQueued": "Regen besorolva.",
       "requiresRegen": "** Regenerálás szükséges, a parancs nem lehet transzparens.",
+      "viewUcsSaved": "UCSVIEW = 1  Az FKR el lesz mentve a nézettel együtt",
+      "savedViewsHeader": "Mentett nézetek:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Tér"
+      ],
+      "viewNameColumn": "Nézet neve",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  Egyező nézet nem található.",
+      "noMatchingViewNames": "Egyező nézetnév nem található.",
+      "invalidViewName": "Érvénytelen Nézet név.",
+      "viewNotFound": [
+        "Nézet - \"",
+        [
+          "name"
+        ],
+        "\" nem található."
+      ],
       "panExit": "A kilépéshez ESC vagy ENTER, vagy kattintson a jobb gombbal a helyi menü aktiválásához.",
       "orbitExit": "A kilépéshez ESC vagy ENTER, vagy kattintson a jobb gombbal a helyi menü aktiválásához.",
       "requiresTwoPointsOrDisplacement": "Két pont vagy egy elmozdulás és utána ENTER megadása szükséges.",

@@ -202,9 +202,9 @@ describe("-VIEW asks as AutoCAD 2026", () => {
     cad.enter()
     expect(cad.commandLog()).toEqual([
       "-VIEW",
-      "Enter an option [Orthographic]: FOO",
+      "Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: FOO",
       "Invalid option keyword.",
-      "Enter an option [Orthographic]: O",
+      "Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: O",
       "Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>: FOO",
       "Invalid option keyword.",
       "Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>:",
@@ -232,7 +232,7 @@ describe("-VIEW asks as AutoCAD 2026", () => {
     answer(cad, "O", "U")
     expect(cad.commandLog()).toEqual([
       "-VISTA",
-      "Indique una opción [Ortogonal]: O",
+      "Indique una opción [?/Suprimir/Ortogonal/Restituir/Guardar/PArámetros/Ventana]: O",
       "Indique una opción [sUperior/Inferior/Frontal/Posterior/IZquierda/Derecha]<sUperior>: U",
       "Regenerando modelo.",
     ])

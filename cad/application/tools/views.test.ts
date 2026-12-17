@@ -181,7 +181,13 @@ describe("-VIEW", () => {
 
     cad.command("-VIEW")
     expect(cad.state().commandOptions.map((option) => option.id)).toEqual([
+      "?",
+      "Delete",
       "Orthographic",
+      "Restore",
+      "Save",
+      "sEttings",
+      "Window",
     ])
     for (const char of "_SWISO") cad.press(char)
     cad.press("Enter")

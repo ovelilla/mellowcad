@@ -1,0 +1,20 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_-VIEW
+_W
+V2
+0,0
+50,20
+_U
+(tblsearch "VIEW" "V2")
+_-VIEW
+_S
+ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJ
+_-VIEW
+?
+
+

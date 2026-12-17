@@ -128,7 +128,7 @@ describe("the other commands AutoCAD runs transparently", () => {
   it("refuses -VIEW's views, which need a regeneration", () => {
     const cad = lineThen(cad0(), "'-VIEW", "O", "F")
     expect(cad.commandLog().slice(-4)).toEqual([
-      ">>Enter an option [Orthographic]: O",
+      ">>Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: O",
       ">>Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>: F",
       "** Requires a regen, cannot be transparent.",
       "Resuming LINE command.",

@@ -2206,7 +2206,16 @@ export const fr: EngineLocale = {
         "Rotate": "rOtation"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "SUpprimer",
         "Orthographic": "orthoGonal",
+        "Restore": "Rappel",
+        "Save": "SAuver",
+        "sEttings": "Paramètres",
+        "Window": "Fenêtre",
+        "Categorize": "Classer",
+        "lAyer": "éTat",
+        "Ucs": "Scu",
         "Top": "Haut",
         "Bottom": "Bas",
         "Front": "AVant",
@@ -2216,7 +2225,9 @@ export const fr: EngineLocale = {
         "SWiso": "isoSO",
         "SEiso": "isoSE",
         "NEiso": "isoNE",
-        "NWiso": "isoNO"
+        "NWiso": "isoNO",
+        "Yes": "Oui",
+        "No": "Non"
       },
       "NAVVCUBE": {
         "ON": "Actif",
@@ -2872,6 +2883,17 @@ export const fr: EngineLocale = {
       "zoomScaleFactor": "Entrez un facteur d'échelle (nX ou nXP)",
       "viewOption": "Entrez une option",
       "viewOrthographic": "Entrez une option",
+      "viewListNames": "Entrez le nom de la vue à répertorier",
+      "viewDeleteNames": "Entrez le(s) nom(s) de vue à supprimer",
+      "viewRestoreName": "Entrez le nom de la vue à restaurer",
+      "viewSaveName": "Entrez le nom de la vue à enregistrer",
+      "viewReplace": [
+        "La vue \"",
+        [
+          "name"
+        ],
+        "\" existe déjà.  Voulez-vous la remplacer?"
+      ],
       "elevDefaultElevation": "Spécifiez la nouvelle élévation par défaut",
       "elevDefaultThickness": "Spécifiez la nouvelle hauteur par défaut",
       "ltscaleFactor": "Entrez le nouveau facteur d'échelle du type de ligne",
@@ -3470,6 +3492,7 @@ export const fr: EngineLocale = {
       "ucsZdepth": "tight",
       "undoEverything": "open",
       "viewOrthographic": "tight",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6133,6 +6156,26 @@ export const fr: EngineLocale = {
       "regeneratingModel": "Régénération du modèle.",
       "regenQueued": "Régénération en file d'attente.",
       "requiresRegen": "** Régénération nécessaire, commande transparente impossible.",
+      "viewUcsSaved": "VUESCU = 1  SCU sera enregistré avec la vue",
+      "savedViewsHeader": "Vues enregistrées:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Espace"
+      ],
+      "viewNameColumn": "Nom de la vue",
+      "viewModelSpace": "o",
+      "noMatchingViews": "  Pas de vue correspondante trouvée.",
+      "noMatchingViewNames": "Pas de nom de vue correspondant trouvé.",
+      "invalidViewName": "Nom vue incorrect.",
+      "viewNotFound": [
+        "Impossible de trouver le vue \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "panExit": "Appuyez sur Entrée ou Echap pour sortir ou cliquez avec le bouton droit de la souris pour afficher le menu contextuel.",
       "orbitExit": "Appuyez sur Entrée ou Echap pour sortir ou cliquez avec le bouton droit de la souris pour afficher le menu contextuel.",
       "requiresTwoPointsOrDisplacement": "Nécessite deux points ou un déplacement suivi de ENTREE.",

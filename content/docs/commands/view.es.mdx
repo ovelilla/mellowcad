@@ -1,15 +1,15 @@
 ---
 title: "Vistas en AutoCAD: comando VISTA (VIEW)"
-metaTitle: "Vista isométrica en AutoCAD: VISTA (VIEW)"
-description: "Cómo funciona VISTA (VIEW, alias VI) de AutoCAD en español: las seis vistas ortogonales, las cuatro isométricas y el SCP que fija cada ortogonal. Pruébalo."
+metaTitle: "Vistas guardadas e isométricas: VISTA (VIEW)"
+description: "Cómo funciona VISTA (VIEW, alias VI) de AutoCAD en español: guardar y restituir vistas con nombre, las ortogonales, las isométricas y su SCP. Pruébalo."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"¿Cómo se pone la vista isométrica en AutoCAD?","answer":"Escribe -VISTA y después SOIso para la isométrica suroeste; SEIso, NEIso y NOIso dan las otras tres esquinas. O elige Isométrica SO en los controles de vista de la esquina superior izquierda, o haz clic en una esquina superior del ViewCube. ESTVISACTUAL con ocUlto oculta las aristas de detrás."},{"question":"¿Cuál es el comando de la vista superior?","answer":"-VISTA y después sUperior, que además pone el SCP con los ejes universales. PLANTA, en cambio, mira en perpendicular al SCP actual y lo deja como está."},{"question":"¿Por qué ha cambiado el SCP después de una vista frontal?","answer":"Una vista ortogonal gira el SCP para que quede de cara a ti, de modo que lo que dibujas queda en el plano de la pantalla. SCP e Intro vuelven al Universal; H deshace la vista y su SCP a la vez."},{"question":"¿Una vista isométrica es lo mismo que un dibujo isométrico?","answer":"No. Una vista isométrica mira un modelo 3D desde una esquina. Un dibujo isométrico es 2D, dibujado sobre los planos isométricos con el estilo isométrico de FORZCURSOR, que MellowCAD aún no tiene."},{"question":"¿Dónde está el Administrador de vistas?","answer":"VISTA ejecuta -VISTA en la línea de comando: no hay Administrador de vistas, y las vistas con nombre (Guardar, Restituir) aún no están."}]
+faq: [{"question":"¿Cómo se guarda una vista en AutoCAD?","answer":"Escribe -VISTA, después Guardar y un nombre: se guarda la vista que hay en pantalla, con su SCP. -VISTA, Restituir y el nombre la recuperan. Ventana guarda en cambio una ventana de la vista, designada con dos esquinas."},{"question":"¿Cómo se pone la vista isométrica en AutoCAD?","answer":"Escribe -VISTA y después SOIso para la isométrica suroeste; SEIso, NEIso y NOIso dan las otras tres esquinas. O elige Isométrica SO en los controles de vista de la esquina superior izquierda, o haz clic en una esquina superior del ViewCube. ESTVISACTUAL con ocUlto oculta las aristas de detrás."},{"question":"¿Cuál es el comando de la vista superior?","answer":"-VISTA y después sUperior, que además pone el SCP con los ejes universales. PLANTA, en cambio, mira en perpendicular al SCP actual y lo deja como está."},{"question":"¿Por qué ha cambiado el SCP después de una vista frontal?","answer":"Una vista ortogonal gira el SCP para que quede de cara a ti, de modo que lo que dibujas queda en el plano de la pantalla; una vista guardada recupera el SCP con el que se guardó. SCP e Intro vuelven al Universal; H deshace la vista y su SCP a la vez."},{"question":"¿Dónde está el Administrador de vistas?","answer":"VISTA ejecuta -VISTA en la línea de comando: no hay Administrador de vistas, pero las vistas con nombre sí están: Guardar, Restituir, Ventana, Suprimir y ? para listarlas."}]
 ---
 
-VISTA (VIEW en inglés) gira la vista hacia una de las diez vistas predefinidas de AutoCAD: seis ortogonales, que miran de frente a un lado del modelo, y cuatro isométricas, que miran hacia abajo desde una esquina. Nada del dibujo se mueve. VISTA ejecuta `-VISTA`, la forma de la línea de comando: su primera solicitud ofrece `Ortogonal`, que después pide el lado, y también admite directamente el nombre de una vista, como hacen los menús de AutoCAD: `-VISTA` y después `SOIso`. Cada vista encuadra todo el dibujo y dice `Regenerando modelo.`.
+VISTA (VIEW en inglés) gira la vista hacia una de las diez vistas predefinidas de AutoCAD, seis ortogonales, que miran de frente a un lado del modelo, y cuatro isométricas, que miran hacia abajo desde una esquina, y guarda vistas tuyas con nombre, para volver a ellas. Nada del dibujo se mueve. VISTA ejecuta `-VISTA`, la forma de la línea de comando: su primera solicitud ofrece `?`, `Suprimir`, `Ortogonal`, `Restituir`, `Guardar`, `PArámetros` y `Ventana`, y también admite directamente el nombre de una vista predefinida, como hacen los menús de AutoCAD: `-VISTA` y después `SOIso`. Cada vista predefinida encuadra todo el dibujo y dice `Regenerando modelo.`.
 
-Los controles de vista de la esquina superior izquierda del dibujo listan las mismas diez vistas y ejecutan `-VISTA`, y las caras y las esquinas del ViewCube también giran hacia ellas, sin cambiar el SCP. Cada VISTA es un paso de deshacer, así que `H` deshace la vista junto con el SCP que fijó. Escrito con un apóstrofo dentro de otro comando, se niega con `** Regeneración necesaria, no puede ser transparente.`. El 3D de MellowCAD es solo de sólidos y aún parcial.
+Los controles de vista de la esquina superior izquierda del dibujo listan las mismas diez vistas y ejecutan `-VISTA`, y las caras y las esquinas del ViewCube también giran hacia ellas, sin cambiar el SCP. Cada VISTA es un paso de deshacer, así que `H` deshace la vista junto con el SCP que fijó, y también una vista guardada o suprimida. Las vistas con nombre se guardan en el dibujo, y en la tabla de vistas de un DXF. Escrito con un apóstrofo dentro de otro comando, guarda, lista y restituye una vista que mira hacia el mismo lado; una que gira la vista se niega con `** Regeneración necesaria, no puede ser transparente.`. El 3D de MellowCAD es solo de sólidos y aún parcial.
 
 - **Comando:** `VISTA`
 - **En inglés:** `VIEW`, que se escribe `_VIEW` en cualquier idioma
@@ -25,11 +25,35 @@ El motor lo dibuja y escribe su historial tal como lo teclearías: las solicitud
 
 ## Opciones [#options]
 
+### `?` [#list]
+
+Lista las vistas guardadas, por nombre: Intro las lista todas, o escribe nombres y comodines (`*`, `?`), separados por comas. Cada una aparece con `M`, de espacio modelo, y si ninguna coincide dice `  No se han encontrado las vistas.`.
+
+### `Suprimir` (`S`) [#delete]
+
+Suprime las vistas que nombres: nombres y comodines, separados por comas, sin distinguir mayúsculas. No dice nada, o `Nombres de vista no encontrados.` si ninguna coincide; Intro no suprime nada.
+
 ### `Ortogonal` (`O`) [#orthographic]
 
 Pide el lado al que mirar, `sUperior` por defecto, así que Intro ahí da la planta: `sUperior`, `Inferior`, `Frontal`, `Posterior`, `IZquierda` o `Derecha`. Todas se ven derechas: Superior muestra X a la derecha e Y arriba, Frontal X a la derecha y Z arriba, e Inferior, vista desde abajo, X a la izquierda. Escrito en la primera solicitud, cada lado funciona sin elegir la opción.
 
 Cada una gira además el SCP para que quede de cara a ti, a partir de los ejes universales sea cual sea el SCP, con su origen en `0,0,0`, como hace la opción ortogonal de [`SCP`](/docs/commands/ucs): después de Frontal su plano XY es la cara frontal, así que lo que dibujas queda plano en la pantalla, y el SCP se llama `*FRONTAL*`. Después de Superior tiene los ejes universales, y se llama `*SUPERIOR*`.
+
+### `Restituir` (`R`) [#restore]
+
+Restituye una vista guardada por su nombre, en mayúsculas o minúsculas: desde dónde miraba, su giro, su centro y su altura y anchura, encajadas en la ventana tal como está ahora. Restituye también el SCP guardado con ella y su estilo visual, salvo que uno 3D deja como está Estructura alámbrica 2D. Un nombre que no está guardado se rechaza y se vuelve a pedir, y un comodín dice `Nombre vista no válido.`.
+
+### `Guardar` (`G`) [#save]
+
+Guarda con un nombre la vista que hay en pantalla, con el SCP y el estilo visual, y dice `UCSVIEW = 1  SCP se guardará con la vista`. Un nombre ya guardado pregunta si se reemplaza, No por defecto. Un nombre con un comodín, `<`, `>` o comillas dice `Nombre vista no válido.` y se vuelve a pedir; Intro no guarda nada.
+
+### `PArámetros` (`PA`) [#settings]
+
+Aparece como en AutoCAD, pero aún no está: dice `Opción no válida.`.
+
+### `Ventana` (`V`) [#window]
+
+Guarda con un nombre una ventana de la vista, sin mostrarla: indica el nombre y después dos esquinas opuestas. Una vista de Ventana no guarda SCP, y reemplaza sin preguntar una vista con ese nombre. Intro o una respuesta incorrecta en una esquina dice `Designación de ventana no válida.` y empieza la ventana de nuevo.
 
 ### `SOIso` (`SOI`) [#swiso]
 
@@ -49,11 +73,15 @@ Isométrica noroeste: mira hacia abajo desde la esquina de detrás a la izquierd
 
 ## Lo que aún no hace [#missing]
 
-Las vistas con nombre: `Ortogonal` es la única opción que lista la primera solicitud, donde la de AutoCAD lista también `?`, Suprimir, Restituir, Guardar, Parámetros y Ventana, y un nombre escrito ahí se rechaza. El Administrador de vistas, que VISTA abre en AutoCAD. Sin nada dibujado, una vista conserva el zoom, donde AutoCAD encuadra los límites del dibujo. UCSORTHO y UCSBASE como variables: una vista ortogonal siempre alinea el SCP, a partir de los ejes universales. El SCP alineado en la lista de `PRev` de [`SCP`](/docs/commands/ucs).
+`PArámetros`: el fondo de una vista, su instantánea de capas, su categoría, su sección automática, un estilo visual fijado aparte, y si una vista guarda el SCP (aquí, siempre). El Administrador de vistas, que VISTA abre en AutoCAD. Las vistas en perspectiva. Sin nada dibujado, una vista predefinida conserva el zoom, donde AutoCAD encuadra los límites del dibujo. UCSORTHO y UCSBASE como variables: una vista ortogonal siempre alinea el SCP, a partir de los ejes universales. El SCP alineado en la lista de `PRev` de [`SCP`](/docs/commands/ucs).
 
 [Qué hace y qué le falta, en detalle (en inglés)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
 
 ## Preguntas frecuentes [#questions]
+
+### ¿Cómo se guarda una vista en AutoCAD?
+
+Escribe `-VISTA`, después `Guardar` y un nombre: se guarda la vista que hay en pantalla, con su SCP. `-VISTA`, `Restituir` y el nombre la recuperan. `Ventana` guarda en cambio una ventana de la vista, designada con dos esquinas.
 
 ### ¿Cómo se pone la vista isométrica en AutoCAD?
 
@@ -65,15 +93,11 @@ Escribe `-VISTA` y después `SOIso` para la isométrica suroeste; `SEIso`, `NEIs
 
 ### ¿Por qué ha cambiado el SCP después de una vista frontal?
 
-Una vista ortogonal gira el SCP para que quede de cara a ti, de modo que lo que dibujas queda en el plano de la pantalla. [`SCP`](/docs/commands/ucs) e Intro vuelven al Universal; `H` deshace la vista y su SCP a la vez.
-
-### ¿Una vista isométrica es lo mismo que un dibujo isométrico?
-
-No. Una vista isométrica mira un modelo 3D desde una esquina. Un dibujo isométrico es 2D, dibujado sobre los planos isométricos con el estilo isométrico de FORZCURSOR, que MellowCAD aún no tiene.
+Una vista ortogonal gira el SCP para que quede de cara a ti, de modo que lo que dibujas queda en el plano de la pantalla; una vista guardada recupera el SCP con el que se guardó. [`SCP`](/docs/commands/ucs) e Intro vuelven al Universal; `H` deshace la vista y su SCP a la vez.
 
 ### ¿Dónde está el Administrador de vistas?
 
-VISTA ejecuta `-VISTA` en la línea de comando: no hay Administrador de vistas, y las vistas con nombre (Guardar, Restituir) aún no están.
+VISTA ejecuta `-VISTA` en la línea de comando: no hay Administrador de vistas, pero las vistas con nombre sí están: `Guardar`, `Restituir`, `Ventana`, `Suprimir` y `?` para listarlas.
 
 ## Comandos relacionados [#related]
 

@@ -137,52 +137,79 @@ nothing drawn the zoom stays where it was, where AutoCAD frames LIMITS (p249: no
 
 ### `-VIEW` / `VIEW` / `-V` / `V` · es `-VISTA` / `VISTA` / `-VI` / `VI` · pt-BR `-VISTA` / `-V` / `VISTA` / `V` / `VISTADD` · fr `-VUE` / `-VU` / `VUE` / `VU` / `DDVIEW` · it `-VISTA` / `-V` / `VISTA` / `V` / `DDVIEW` · de `-AUSSCHNT` / `-AS` / `AUSSCHNT` / `AS` / `DDVIEW` · ru `-ВИД` / `ВИД` / `ДИАЛВИД` · pl `-WIDOK` / `-WID` / `WIDOK` / `WID` / `ODWIDOK` · cs `-POHLED` / `-PH` / `POHLED` / `PH` / `DIAPOHLED` · hu `-NÉZET` / `-N` / `NÉZET` / `N` / `DPNÉZET`
 
-**Implemented:** `Enter an option [Orthographic]:` (es `Indique una opción [Ortogonal]`), then
-`Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>:` (es
-`[sUperior/Inferior/Frontal/Posterior/IZquierda/Derecha]<sUperior>`; `Invalid option keyword.` at
-both); the presets are also answered at the first prompt without being listed, spelled as AutoCAD's
-table spells them there (`Top` … `RIght`, `SWIso` / `SEIso` / `NEIso` / `NWIso`; es `sUperior` …
-`SOIso`, `NOIso`), as AutoCAD's menus type them (`_-VIEW _SWISO`, which the history writes as
-answered); fits the extents and says `Regenerating model.`; an orthographic preset also aligns the
-UCS with the view from the WCS (UCSORTHO 1, UCSBASE the WCS), its origin at 0,0,0, in the same undo
-step, and names it as UCS orthoGraphic does (`*FRONT*`); each view at twist 0, the line of sight's
-arbitrary-axis X drawn right, so Bottom has the X to the left and its UCS X = -1,0,0 (p305, p332);
-the UCS names in Spanish `*SUPERIOR*` … `*DERECHA*` (p304–p309); an isometric one leaves the UCS,
-also a turned one, looking from the WCS's corner (p310–p313, p331), and an orthographic one aligns
-from the WCS whatever the UCS (p330); `'-VIEW` mid-command asks the same, and every view, which
-turns the view, says `** Requires a regen, cannot be transparent.` and changes nothing, as the
-console does (p324, p334); VIEW runs -VIEW; U takes the view back with its UCS (`-VIEW Regenerating model.`,
-p342, p343), REDO and MREDO regenerating last, only when the line of sight turned: the view already
-shown says it as it runs, not on U or REDO (Top in Top, SW Isometric twice, p350, p369); Enter at
-the first prompt is an undo step too (p366)
+**Implemented:** `Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]:` (es
+`Indique una opción [?/Suprimir/Ortogonal/Restituir/Guardar/PArámetros/Ventana]`; `Invalid option
+keyword.`), Orthographic's `Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>:` (es
+`[sUperior/Inferior/Frontal/Posterior/IZquierda/Derecha]<sUperior>`); the presets are also answered
+at the first prompt without being listed, spelled as AutoCAD's table spells them there (`Top` …
+`RIght`, `SWIso` / `SEIso` / `NEIso` / `NWIso`; es `sUperior` … `SOIso`, `NOIso`), as AutoCAD's
+menus type them (`_-VIEW _SWISO`, which the history writes as answered); fits the extents and says
+`Regenerating model.`; an orthographic preset also aligns the UCS with the view from the WCS
+(UCSORTHO 1, UCSBASE the WCS), its origin at 0,0,0, in the same undo step, and names it as UCS
+orthoGraphic does (`*FRONT*`); each view at twist 0, the line of sight's arbitrary-axis X drawn
+right, so Bottom has the X to the left and its UCS X = -1,0,0 (p305, p332); the UCS names in
+Spanish `*SUPERIOR*` … `*DERECHA*` (p304–p309); an isometric one leaves the UCS, also a turned one,
+looking from the WCS's corner (p310–p313, p331), and an orthographic one aligns from the WCS
+whatever the UCS (p330); `'-VIEW` mid-command asks the same, and every preset, which turns the
+view, says `** Requires a regen, cannot be transparent.` and changes nothing, as the console does
+(p324, p334); VIEW runs -VIEW; U takes the view back with its UCS (`-VIEW Regenerating model.`,
+p342, p343), REDO and MREDO regenerating last, only when the line of sight or the twist turned (a
+twist alone, p386): the view already shown says it as it runs, not on U or REDO (Top in Top, SW
+Isometric twice, p350, p369); Enter at the first prompt is an undo step too (p366).
 
-**Missing:** the named views, refused as any word: `?` (`Enter view name(s) to list <*>:`,
-`Saved views:`, `  No matching views found.`; es `Indique nombre(s) de vista a listar <*>:`,
-`Vistas guardadas:`, `  No se han encontrado las vistas.`, p316), Save
-(`Enter view name to save:`, then `UCSVIEW = 1  UCS will be saved with view`; es
-`Indique nombre de vista a guardar:`, `UCSVIEW = 1  SCP se guardará con la vista`, p317), Restore
-(`Enter view name to restore:`, es `Indique nombre de vista a restituir:`, p318) — a view keeps
-the visual style current when it was saved and Restore makes it current again
-(solid-inquiry/p212, p218; restored from 2D Wireframe it stayed 2D Wireframe in the console, p214,
-p217: **unverified**) —, Delete
-(`Enter view name(s) to delete:`, es `Indique nombre(s) de vista a suprimir:`, p319), Window (the
-name, then `Specify first corner:` and `Specify opposite corner:`, es `Designe primera esquina:`,
-`Designe esquina opuesta:`, p320), sEttings
-(`Enter an option [Background/Categorize/Layer snapshot/live Section/Ucs/Visual style]:`, es
-`[Fondo/Categorizar/Instantánea de capa/sección Automática/Scp/Estilo visual]`, p315); the hidden
-Categorize (`Enter view name to Categorize or [?]:`, es
-`Indique nombre de vista a categorizar o [?]:`, p321), lAyer
-(`Enter view name to edit Layer snapshot or [?]:`, es
-`Indique nombre de vista para editar instantánea de capa o [?]:`; both refusing an unknown name
-with `No matching view names found.`, es `Nombres de vista no encontrados.`, p322) and Ucs
-(`Save current UCS with named views?[Yes/No]<Yes>:`, es
-`¿Guardar SCP actual con vistas mencionadas? [Sí/No]<Sí>:`, p323); so the first prompt lists only
-`[Orthographic]` where AutoCAD's lists `[?/Delete/Orthographic/Restore/Save/sEttings/Window]`
-(es `[?/Suprimir/Ortogonal/Restituir/Guardar/PArámetros/Ventana]`); with nothing drawn a preset
-leaves the zoom where AutoCAD frames LIMITS (p333: no LIMITS here); the View Manager (VIEW runs
--VIEW: the console knows no VIEW, p326), UCSORTHO and UCSBASE as variables, the aligned UCS in UCS
-Previous's list; the UCS named `*TOP*` after U of an orthographic preset from the WCS (AutoCAD
-keeps the WCS's axes under that name, p351, and 2027 still does, ucs/p260; here `*WORLD*`)
+The named views, the drawing's VIEW table (`namedViews`, saved in the file from version 73, in
+DXF's VIEW table and read from it): Save (`Enter view name to save:`, then `UCSVIEW = 1  UCS will be
+saved with view`; es `Indique nombre de vista a guardar:`, `UCSVIEW = 1  SCP se guardará con la
+vista`, p317) keeps the view shown — its centre, height and width, line of sight and twist —, the
+UCS with its name or orthographic kind, and the visual style (solid-inquiry/p212); a name taken,
+whatever its case, asks `View "aBC" already exists.  Replace it? <N>` (es `La vista "aBC" ya
+existe.  Reemplácela.? <N>`, refusing with `Yes or No, please.`), and Yes keeps the name as saved
+(`Abc`, p370, p371); a wild card, `<`, a quote or the like is `Invalid view name.` and asked again
+(es `Nombre vista no válido.`, p373, p376, p385); Enter saves nothing (p372). Window (the name,
+then `Specify first corner:` and `Specify opposite corner:`, es `Designe primera esquina:`,
+`Designe esquina opuesta:`, p320) keeps a window of the view shown, with no UCS and no word, and
+replaces a view of the name without asking (p387); Enter or a wrong answer at either corner is
+`Invalid window specification.` and the first corner again (p387, p390); a window of no size is
+`*Invalid*` and saves nothing, one of no height keeps its width (p388); it draws AutoCAD's white
+band. Restore (`Enter view name to restore:`, es `Indique nombre de vista a restituir:`, p318)
+brings back the line of sight and twist, the centre, the height and width fitted in the window
+(p382: 50 by 20 shows 28.3209 high in a 942 by 534 window), the UCS, named as it was while that
+name is saved (p379, p380), and the visual style, but a 3D one leaves 2D Wireframe as it is (2D
+Wireframe from Hidden, Hidden from Conceptual or Realistic: solid-inquiry/p212–p218, desktop
+view/d10); it says `Regenerating model.` when the line of sight or the twist turns or 2D Wireframe
+comes back (p380, p386, solid-inquiry/p212); a name not saved is `Cannot find view "FOO".`, a wild
+card `Invalid view name.`, both asked again (es `No se puede encontrar vista "FOO".`, p374,
+p376); Enter ends (p375). Delete (`Enter view name(s) to delete:`, es `Indique nombre(s) de vista a
+suprimir:`, p319) takes names and wild cards, case-blind, separated by commas, saying nothing, or
+`No matching view names found.` (es `Nombres de vista no encontrados.`, p377); Enter ends (p378).
+`?` (`Enter view name(s) to list <*>:`, es `Indique nombre(s) de vista a listar <*>:`) lists the
+views the patterns match, by name (dxf/x092), under `Saved views:` and `View name` / `Space`, each
+`"V1"` and `M` (es `Vistas guardadas:`, `Nombre de la vista` / `Espacio`), or `  No matching views
+found.` (es `  No se han encontrado las vistas.`, p316, p377, p384). Each run is one undo step U
+names `-VIEW` (p381). Transparently, Save, `?` and a Restore that keeps the line of sight and
+twist run, and one that turns says `** Requires a regen, cannot be transparent.` twice, as the
+console does, and changes nothing (p383); a transparent Restore leaves the UCS as it is, where
+AutoCAD makes the view's current and the suspended command reads its next point in it (p389).
+WHY: a tool here holds its points in the UCS plane's frame, so a UCS changed under it would move
+the points it has.
+
+**Missing:** sEttings (`Enter an option [Background/Categorize/Layer snapshot/live Section/Ucs/Visual
+style]:`, es `[Fondo/Categorizar/Instantánea de capa/sección Automática/Scp/Estilo visual]`, p315)
+and the hidden Categorize (`Enter view name to Categorize or [?]:`, es `Indique nombre de vista a
+categorizar o [?]:`, p321), lAyer (`Enter view name to edit Layer snapshot or [?]:`, es `Indique
+nombre de vista para editar instantánea de capa o [?]:`; both refusing an unknown name with `No
+matching view names found.`, es `Nombres de vista no encontrados.`, p322) and Ucs (`Save current
+UCS with named views?[Yes/No]<Yes>:`, es `¿Guardar SCP actual con vistas mencionadas?
+[Sí/No]<Sí>:`, p323), refused as `Invalid option keyword.`: so UCSVIEW is always 1 and a view keeps
+no layer snapshot, category, background or live section; the console's `Press ENTER to continue:`
+in a long `?` listing (its pager, left out as UCS's listing does); perspective views; with nothing
+drawn a preset leaves the zoom where AutoCAD frames LIMITS (p333: no LIMITS here); the View Manager
+(VIEW runs -VIEW: the console knows no VIEW, p326), UCSORTHO and UCSBASE as variables, the aligned
+UCS in UCS Previous's list; the UCS named `*TOP*` after U of an orthographic preset from the WCS
+(AutoCAD keeps the WCS's axes under that name, p351, and 2027 still does, ucs/p260; here
+`*WORLD*`); a view's visual style in DXF's 348 (no VISUALSTYLE object is written: only the render
+mode, 281, which this reader reads back; what AutoCAD restores from a file without 348 is
+**unverified**).
 
 ### `3DORBIT` / `3DO` / `ORBIT` · es `3DORBITA` / `3DO` / `ORBIT` · pt-BR `ORBITA3D` / `O3D` · fr `ORBITE3D` / `3O` · it `3DORBITA` / `3DO` / `ORBIT` · de `3DORBIT` · ru `3DОРБИТА` / `3О` / `ОРБИТА` / `3-ОРБИТА` · pl `3DORBITA` / `3DO` / `OR` · cs `3DORBIT` / `3DO` / `ORBIT` · hu `3DKERINGÉS` / `3DK` / `3DO` / `KERING`
 

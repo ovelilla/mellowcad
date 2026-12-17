@@ -2247,7 +2247,16 @@ export const ru: EngineLocale = {
         "Rotate": "Повернуть"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "Удалить",
         "Orthographic": "Ортогонально",
+        "Restore": "Восстановить",
+        "Save": "Сохранить",
+        "sEttings": "Настройка",
+        "Window": "Рамка",
+        "Categorize": "Категории",
+        "lAyer": "сЛои",
+        "Ucs": "Пск",
         "Top": "сВЕрху",
         "Bottom": "сНИзу",
         "Front": "сПЕреди",
@@ -2257,7 +2266,9 @@ export const ru: EngineLocale = {
         "SWiso": "ЮЗизо",
         "SEiso": "ЮВизо",
         "NEiso": "СВизо",
-        "NWiso": "СЗизо"
+        "NWiso": "СЗизо",
+        "Yes": "Да",
+        "No": "Нет"
       },
       "NAVVCUBE": {
         "ON": "Вкл",
@@ -2913,6 +2924,17 @@ export const ru: EngineLocale = {
       "zoomScaleFactor": "Масштабный коэффициент (nX или nXП)",
       "viewOption": "Задайте параметр",
       "viewOrthographic": "Задайте параметр",
+      "viewListNames": "Имена каких видов вывести",
+      "viewDeleteNames": "Имена видов для удаления",
+      "viewRestoreName": "Имя вида для восстановления",
+      "viewSaveName": "Имя вида для сохранения",
+      "viewReplace": [
+        "Вид \"",
+        [
+          "name"
+        ],
+        "\" уже существует.  Заменить его?"
+      ],
       "elevDefaultElevation": "Новый уровень по умолчанию",
       "elevDefaultThickness": "Новая толщина по умолчанию",
       "ltscaleFactor": "Новый масштаб типа линий",
@@ -3511,6 +3533,7 @@ export const ru: EngineLocale = {
       "ucsZdepth": "tight",
       "undoEverything": "open",
       "viewOrthographic": "tight",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6607,6 +6630,26 @@ export const ru: EngineLocale = {
       "regeneratingModel": "Выполняется регенерация модели.",
       "regenQueued": "Регенерация отложена.",
       "requiresRegen": "** Не может быть прозрачной, - требуется регенерация.",
+      "viewUcsSaved": "UCSVIEW = 1  ПСК будет сохранена с видом",
+      "savedViewsHeader": "Сохраненные виды:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Пространство"
+      ],
+      "viewNameColumn": "Имя вида",
+      "viewModelSpace": "М",
+      "noMatchingViews": "  Не найдены соответствующие виды.",
+      "noMatchingViewNames": "Не найдены соответствующие имена видов.",
+      "invalidViewName": "вид -- неверное имя.",
+      "viewNotFound": [
+        "Не удается найти вид \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "panExit": "Нажмите ESC или ENTER для выхода, или правую кнопку мыши для вывода контекстного меню.",
       "orbitExit": "Нажмите ESC или ENTER для выхода, либо щелкните правой кнопкой мыши для вызова контекстного меню.",
       "requiresTwoPointsOrDisplacement": "Требуется две точки, либо смещение и нажатие ENTER.",

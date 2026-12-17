@@ -40,9 +40,10 @@ import { DEFAULT_TEXT_STYLE_ID } from "../../domain/textStyles"
 import { LINEWEIGHT_BYLAYER } from "../../domain/lineweights"
 import { COLOR_BYLAYER } from "../../domain/colors"
 import { DEFAULT_LAYER_ID } from "../../domain/layers"
-import { LengthUnit } from "../../domain/units"
+import { LengthUnit, NamedView } from "../../domain/units"
 import { DrawingSnapshot } from "../drawingFile"
 import { DxfOut } from "./dxfOut"
+import { dxfViewGeometry } from "./dxfViews"
 import { dxfColorCodes } from "./dxfColors"
 import {
   DxfWriteContext,
@@ -688,13 +689,30 @@ export function writeDxf(
   }
   out.str(0, "ENDTAB")
 
-  table(out, "VIEW", T.views, 0)
+  // A named view names its UCS by the record's handle (345), so the UCS
+  // table's handles come first.
+  const ucsHandles = new Map(
+    drawing.settings.namedUcs.map((n) => [n.name.toUpperCase(), handle()])
+  )
+  const { namedViews } = drawing.settings
+  table(out, "VIEW", T.views, namedViews.length)
+  for (const view of namedViews) {
+    viewRecord(out, handle(), T.views, view, (name) =>
+      ucsHandles.get(name.toUpperCase())
+    )
+  }
   out.str(0, "ENDTAB")
   // Each saved UCS as AutoCAD's DXFOUT writes one, its name as typed and its
   // origin and axes whole at any precision (x023, x024).
   table(out, "UCS", T.ucs, drawing.settings.namedUcs.length)
   for (const { name, ucs } of drawing.settings.namedUcs) {
-    record(out, "UCS", handle(), T.ucs, "AcDbUCSTableRecord")
+    record(
+      out,
+      "UCS",
+      ucsHandles.get(name.toUpperCase())!,
+      T.ucs,
+      "AcDbUCSTableRecord"
+    )
     out.str(2, name)
     out.int(70, 0)
     out.point(10, ucs.origin.x, ucs.origin.y, ucs.origin.z, true)
@@ -1109,6 +1127,49 @@ function activeViewport(
   out.point(112, yAxis.x, yAxis.y, yAxis.z, true)
   out.int(79, 0)
   out.real(146, 0)
+}
+
+/**
+ * A VIEW record as AutoCAD's DXFOUT writes one (view/x090): the centre in
+ * the DCS about a target at the origin, the twist in degrees, the UCS with
+ * the view when it keeps one (72), and the render mode for its visual style
+ * (281). WHY no 348: no VISUALSTYLE object is written for it to name.
+ */
+function viewRecord(
+  out: DxfOut,
+  handle: string,
+  owner: string,
+  view: NamedView,
+  ucsHandle: (name: string) => string | undefined
+): void {
+  const { center, twist, renderMode, orthographic } = dxfViewGeometry(view)
+  const { direction } = view
+  record(out, "VIEW", handle, owner, "AcDbViewTableRecord")
+  out.str(2, view.name)
+  out.int(70, 0)
+  out.real(40, view.height)
+  out.point(10, center.x, center.y)
+  out.real(41, view.width)
+  out.point(11, direction.x, direction.y, direction.z, true)
+  out.point(12, 0, 0, 0)
+  out.real(42, 50)
+  out.real(43, 0)
+  out.real(44, 0)
+  out.real(50, twist)
+  out.int(71, 0)
+  out.int(281, renderMode)
+  out.int(72, view.ucs ? 1 : 0)
+  if (view.ucs) {
+    const { origin, xAxis, yAxis } = view.ucs.ucs
+    out.point(110, origin.x, origin.y, origin.z, true)
+    out.point(111, xAxis.x, xAxis.y, xAxis.z, true)
+    out.point(112, yAxis.x, yAxis.y, yAxis.z, true)
+    const named = view.ucs.name === null ? undefined : ucsHandle(view.ucs.name)
+    if (named) out.str(345, named)
+    out.int(79, orthographic)
+    out.real(146, 0)
+  }
+  out.int(73, 0)
 }
 
 /**

@@ -1,14 +1,15 @@
 ---
 title: "Příkaz POHLED (VIEW) v AutoCADu"
-description: "Jak v AutoCADu otočit pohled příkazem POHLED (VIEW, -POHLED): šest pravoúhlých pohledů a čtyři izometrické a USS, který nastaví každý pravoúhlý."
+metaTitle: "POHLED (VIEW) v AutoCADu: pojmenované, izometrie"
+description: "Jak v AutoCADu příkaz POHLED (VIEW, -POHLED) ukládá a obnovuje pojmenované pohledy a natáčí na pravoúhlé a izometrické, s USS, který každý nastaví."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"Jak v AutoCADu získat izometrický pohled?","answer":"Zadejte -POHLED, pak JZiso pro jihozápadní izometrii; JViso, SViso a SZiso dají zbylé tři rohy. Nebo zvolte JZ iso v ovládacím prvku pohledu vlevo nahoře, nebo klikněte na horní roh krychle ViewCube. AKTUÁLNÍVS s možností Skryté skryje hrany vzadu."},{"question":"Jakým příkazem získat pohled shora?","answer":"-POHLED, pak Horní, který také nastaví USS na osy globálního systému. PŮDORYS místo toho ukáže shora aktuální USS a ponechá ho beze změny."},{"question":"Proč se po pohledu zepředu změnil USS?","answer":"Pravoúhlý pohled natočí USS čelem k vám, aby to, co kreslíte, leželo na obrazovce. USS a Enter se vrátí ke globálnímu systému; Z vrátí pohled spolu s jeho USS."},{"question":"Je izometrický pohled totéž co izometrický výkres?","answer":"Ne. Izometrický pohled se dívá na 3D model od rohu. Izometrický výkres je 2D, kreslený v izometrických rovinách s izometrickým stylem příkazu KROK, který MellowCAD zatím nemá."},{"question":"Kde je Správce zobrazení?","answer":"POHLED spustí -POHLED v příkazovém řádku: Správce zobrazení zde není a pojmenované pohledy (ULož, oBnov) zatím také ne."}]
+faq: [{"question":"Jak v AutoCADu uložit pohled?","answer":"Zadejte -POHLED, pak ULož a název: pohled na obrazovce se uchová i s jeho USS. -POHLED, oBnov a název ho vrátí. Okno místo toho uloží výřez pohledu určený dvěma rohy."},{"question":"Jak v AutoCADu získat izometrický pohled?","answer":"Zadejte -POHLED, pak JZiso pro jihozápadní izometrii; JViso, SViso a SZiso dají zbylé tři rohy. Nebo zvolte JZ iso v ovládacím prvku pohledu vlevo nahoře, nebo klikněte na horní roh krychle ViewCube. AKTUÁLNÍVS s možností Skryté skryje hrany vzadu."},{"question":"Jakým příkazem získat pohled shora?","answer":"-POHLED, pak Horní, který také nastaví USS na osy globálního systému. PŮDORYS místo toho ukáže shora aktuální USS a ponechá ho beze změny."},{"question":"Proč se po pohledu zepředu změnil USS?","answer":"Pravoúhlý pohled natočí USS čelem k vám, aby to, co kreslíte, leželo na obrazovce; uložený pohled obnoví USS, se kterým byl uložen. USS a Enter se vrátí ke globálnímu systému; Z vrátí pohled spolu s jeho USS."},{"question":"Kde je Správce zobrazení?","answer":"POHLED spustí -POHLED v příkazovém řádku: Správce zobrazení zde není, ale pojmenované pohledy ano: ULož, oBnov, Okno, odsTraň a ? pro jejich výpis."}]
 ---
 
-Příkaz POHLED (VIEW) nastaví pohled na jeden z deseti předdefinovaných pohledů AutoCADu: šest pravoúhlých, které se dívají přímo na jednu stranu modelu, a čtyři izometrické, které se dívají shora od rohu. Ve výkresu se nic neposune. POHLED spustí `-POHLED`, verzi pro příkazový řádek: jeho první výzva vypisuje možnost `oRto`, která se pak zeptá na stranu, a výzva přijme i rovnou název pohledu, tak jak ho zadávají nabídky AutoCADu: `-POHLED`, pak `JZiso`. Každý pohled zobrazí celý výkres a vypíše `Regeneruji model.`.
+Příkaz POHLED (VIEW) nastaví pohled na jeden z deseti předdefinovaných pohledů AutoCADu, šest pravoúhlých, které se dívají přímo na jednu stranu modelu, a čtyři izometrické, které se dívají shora od rohu, a uchová vaše vlastní pohledy pod názvem, abyste se k nim mohli vrátit. Ve výkresu se nic neposune. POHLED spustí `-POHLED`, verzi pro příkazový řádek: jeho první výzva vypisuje možnosti `?`, `odsTraň`, `oRto`, `oBnov`, `ULož`, `Nastavení` a `Okno`, a výzva přijme i rovnou název předdefinovaného pohledu, tak jak ho zadávají nabídky AutoCADu: `-POHLED`, pak `JZiso`. Každý předdefinovaný pohled zobrazí celý výkres a vypíše `Regeneruji model.`.
 
-Ovládací prvek pohledu v levém horním rohu výkresu vypisuje stejných deset pohledů a spouští `-POHLED`, a na tyto pohledy natáčejí i stěny a rohy krychle ViewCube, které USS ponechají beze změny. Každé spuštění příkazu POHLED je jeden krok, který lze vrátit zpět, takže `Z` vrátí pohled i s USS, který nastavil. Zadaný s apostrofem uvnitř jiného příkazu odmítne se zprávou `** Vyžaduje regeneraci, nemůže být transparentní.`. 3D v MellowCAD jsou jen 3D tělesa, zatím částečně.
+Ovládací prvek pohledu v levém horním rohu výkresu vypisuje stejných deset pohledů a spouští `-POHLED`, a na tyto pohledy natáčejí i stěny a rohy krychle ViewCube, které USS ponechají beze změny. Každé spuštění příkazu POHLED je jeden krok, který lze vrátit zpět, takže `Z` vrátí pohled i s USS, který nastavil, a vrátí i uložení nebo odstranění pohledu. Pojmenované pohledy se ukládají do výkresu a do tabulky pohledů v souboru DXF. Zadaný s apostrofem uvnitř jiného příkazu pohledy ukládá a vypisuje a obnoví pohled, který se dívá stejným směrem; kde by měl pohled natočit, odmítne se zprávou `** Vyžaduje regeneraci, nemůže být transparentní.`. 3D v MellowCAD jsou jen 3D tělesa, zatím částečně.
 
 - **Příkaz:** `POHLED`
 - **Anglicky:** `VIEW`, zadávaný jako `_VIEW` v libovolném jazyce
@@ -24,11 +25,35 @@ Jádro ho nakreslí a zapíše jeho historii tak, jak byste ji zadali: výzvy v 
 
 ## Možnosti [#options]
 
+### `?` [#list]
+
+Vypíše uložené pohledy podle názvu: Enter vypíše všechny, nebo zadejte názvy a zástupné znaky (`*`, `?`) oddělené čárkami. U každého je `M` pro modelový prostor, a když žádný neodpovídá, vypíše `  Žádné odpovídající pohledy nenalezeny.`.
+
+### `odsTraň` (`T`) [#delete]
+
+Odstraní pohledy, které zadáte: názvy a zástupné znaky oddělené čárkami, bez ohledu na velikost písmen. Nevypíše nic, nebo `Nebyly nalezeny žádné odpovídající názvy pohledů.`, když žádný neodpovídá; Enter nic neodstraní.
+
 ### `oRto` (`R`) [#orthographic]
 
 Zeptá se, na kterou stranu se dívat, ve výchozím nastavení `Horní`, takže Enter dá půdorys: `Horní`, `Dolní`, `Přední`, `Zadní`, `Levý` nebo `PRavý`. Každý je postavený rovně: `Horní` ukazuje X doprava a Y nahoru, `Přední` X doprava a Z nahoru a `Dolní`, viděný zespodu, X doleva. Každá strana zapsaná v první výzvě funguje i bez této možnosti.
 
 Každý také natočí USS čelem k vám, od os globálního systému bez ohledu na předchozí USS, s počátkem v `0,0,0`, jako to dělá pravoúhlá možnost příkazu [`USS`](/docs/commands/ucs): po pohledu zepředu je rovinou XY přední strana, takže to, co kreslíte, leží na obrazovce rovně, a USS se jmenuje `*PŘEDNÍ*`. Po pohledu shora má osy globálního systému a jmenuje se `*HORNÍ*`.
+
+### `oBnov` (`B`) [#restore]
+
+Obnoví uložený pohled podle názvu, bez ohledu na velikost písmen: odkud se díval, jeho natočení, jeho střed a jeho výšku a šířku, přizpůsobené oknu v jeho nynější velikosti. Obnoví i USS uložený s ním a jeho vizuální styl, jen 3D styl ponechá 2D drátový model beze změny. Název, který není uložen, se odmítne a výzva se zeptá znovu, a zástupný znak vypíše `Neplatný název pohled.`.
+
+### `ULož` (`UL`) [#save]
+
+Uloží pohled na obrazovce pod názvem, s USS a vizuálním stylem, a vypíše `UCSVIEW = 1  USS bude uložen s pohledem`. U názvu, který už je uložen, se zeptá, zda ho nahradit, ve výchozím nastavení `Ne`. Název se zástupným znakem, `<`, `>` nebo uvozovkou vypíše `Neplatný název pohled.` a výzva se zeptá znovu; Enter nic neuloží.
+
+### `Nastavení` (`N`) [#settings]
+
+Vypsaná jako v AutoCADu, ale zde zatím není: vypíše `Neplatné klíčové slovo.`.
+
+### `Okno` (`O`) [#window]
+
+Uloží pod názvem výřez pohledu určený oknem, aniž by ho zobrazila: zadejte název, pak dva protilehlé rohy. Pohled uložený oknem si neuchová USS a pohled stejného názvu nahradí bez dotazu. Enter nebo chybná odpověď u rohu vypíše `Neplatné určení okna.` a okno začne znovu.
 
 ### `JZiso` (`JZ`) [#swiso]
 
@@ -48,11 +73,15 @@ Severozápadní izometrie: dívá se shora od rohu vzadu vlevo a vidí zadní st
 
 ## Co zatím neumí [#missing]
 
-Pojmenované pohledy: `oRto` je jediná možnost, kterou první výzva vypisuje, zatímco v AutoCADu jsou na seznamu i `?`, odsTraň, oBnov, ULož, Nastavení a Okno, a název zapsaný na tomto místě se odmítne. Správce zobrazení, který v AutoCADu otevře příkaz POHLED. Když není nic nakreslené, pohled ponechá zvětšení, zatímco AutoCAD zobrazí meze výkresu. UCSORTHO a UCSBASE jako proměnné: pravoúhlý pohled vždy zarovná USS, od os globálního systému. Zarovnaný USS v seznamu `Předchozí` příkazu [`USS`](/docs/commands/ucs).
+`Nastavení`: pozadí pohledu, snímek hladin, kategorie, živý řez, samostatně nastavený vizuální styl a to, zda si pohled uchová USS (zde vždy). Správce zobrazení, který v AutoCADu otevře příkaz POHLED. Perspektivní pohledy. Když není nic nakreslené, předdefinovaný pohled ponechá zvětšení, zatímco AutoCAD zobrazí meze výkresu. UCSORTHO a UCSBASE jako proměnné: pravoúhlý pohled vždy zarovná USS, od os globálního systému. Zarovnaný USS v seznamu `Předchozí` příkazu [`USS`](/docs/commands/ucs).
 
 [Co dělá a co mu zatím chybí, podrobně (anglicky)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
 
 ## Otázky [#questions]
+
+### Jak v AutoCADu uložit pohled?
+
+Zadejte `-POHLED`, pak `ULož` a název: pohled na obrazovce se uchová i s jeho USS. `-POHLED`, `oBnov` a název ho vrátí. `Okno` místo toho uloží výřez pohledu určený dvěma rohy.
 
 ### Jak v AutoCADu získat izometrický pohled?
 
@@ -64,15 +93,11 @@ Zadejte `-POHLED`, pak `JZiso` pro jihozápadní izometrii; `JViso`, `SViso` a `
 
 ### Proč se po pohledu zepředu změnil USS?
 
-Pravoúhlý pohled natočí USS čelem k vám, aby to, co kreslíte, leželo na obrazovce. [`USS`](/docs/commands/ucs) a Enter se vrátí ke globálnímu systému; `Z` vrátí pohled spolu s jeho USS.
-
-### Je izometrický pohled totéž co izometrický výkres?
-
-Ne. Izometrický pohled se dívá na 3D model od rohu. Izometrický výkres je 2D, kreslený v izometrických rovinách s izometrickým stylem příkazu KROK, který MellowCAD zatím nemá.
+Pravoúhlý pohled natočí USS čelem k vám, aby to, co kreslíte, leželo na obrazovce; uložený pohled obnoví USS, se kterým byl uložen. [`USS`](/docs/commands/ucs) a Enter se vrátí ke globálnímu systému; `Z` vrátí pohled spolu s jeho USS.
 
 ### Kde je Správce zobrazení?
 
-POHLED spustí `-POHLED` v příkazovém řádku: Správce zobrazení zde není a pojmenované pohledy (ULož, oBnov) zatím také ne.
+POHLED spustí `-POHLED` v příkazovém řádku: Správce zobrazení zde není, ale pojmenované pohledy ano: `ULož`, `oBnov`, `Okno`, `odsTraň` a `?` pro jejich výpis.
 
 ## Související příkazy [#related]
 

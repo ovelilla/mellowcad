@@ -207,7 +207,8 @@ The Loft Settings dialog (LOFT's Settings, 13/12/2026), «Nastavení šablonová
   loads on demand). Our own commands take the base name and the letters of their option:
   `KRUŽNICEP`, `KRUŽNICE2B`, `KRUŽNICE3B`, `OBLOUKPSK`, `OBLOUKSPK`, `ELIPSAS`, `ELIPSAOBLOUK` (†).
 - Copied as AutoCAD prints them, faults included: `segmentsAddedToPolylines` (its labels swapped,
-  not its values), `facesFoundRemoved` (`nalezeno,;`, table 22463).
+  not its values), `facesFoundRemoved` (`nalezeno,;`, table 22463), -POHLED's `Neplatný název
+  pohled.` (view/p374).
 
 ### Per command
 

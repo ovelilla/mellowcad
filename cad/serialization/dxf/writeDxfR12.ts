@@ -12,6 +12,7 @@ import { DxfOut } from "./dxfOut"
 import { isRealDimGroup } from "./dxfDimVariables"
 import { dxfColorCodes } from "./dxfColors"
 import { R12Names, R12Source, r12Conversion, r12Name } from "./dxfR12"
+import { dxfViewGeometry } from "./dxfViews"
 import { R12_GRADIENT_COLOR_APPS, writeR12HatchXdata } from "./writeDxfR12Hatch"
 import {
   DxfWriteContext,
@@ -234,7 +235,27 @@ export function writeDxfR12(plan: R12Plan): Uint8Array {
   }
   out.str(0, "ENDTAB")
 
-  table(out, "VIEW", 0)
+  // R12's VIEW record ends at the view mode (71): no UCS, no visual style
+  // (view/x090's R12), its name as R12 names one.
+  const viewNames = new R12Names()
+  table(out, "VIEW", s.namedViews.length)
+  for (const view of s.namedViews) {
+    const { center, twist } = dxfViewGeometry(view)
+    const { direction } = view
+    out.str(0, "VIEW")
+    out.str(2, viewNames.of(view.name))
+    out.int(70, 0)
+    out.real(40, view.height)
+    out.point(10, center.x, center.y)
+    out.real(41, view.width)
+    out.point(11, direction.x, direction.y, direction.z, true)
+    out.point(12, 0, 0, 0)
+    out.real(42, 50)
+    out.real(43, 0)
+    out.real(44, 0)
+    out.real(50, twist)
+    out.int(71, 0)
+  }
   out.str(0, "ENDTAB")
   table(out, "UCS", s.namedUcs.length)
   for (const { name, ucs } of s.namedUcs) {

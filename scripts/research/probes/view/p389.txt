@@ -1,0 +1,24 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_UCS
+_Z
+30
+_-VIEW
+_S
+U30
+_UCS
+_W
+_LINE
+5,5
+'_-VIEW
+_R
+U30
+10,0
+
+(getvar "UCSXDIR")
+(cdr (assoc 10 (entget (entlast))))
+(cdr (assoc 11 (entget (entlast))))

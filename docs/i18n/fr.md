@@ -245,6 +245,9 @@ with the console's lines by `frenchPrompts.test.ts`, `promptForms.test.ts` or `l
   array type, ARRAYPATH's method and alignment, COTANG's first prompt and SPLINE's third CV point
   (`[annUler]:`), so the history writes `<4>:5` there (arrays/p100, p256, p257, p304, p334,
   p419; dimensions/p349; inquiry/p429).
+- **-VUE's named views**, as French prints them (view/p317, p370, p374): `Impossible de trouver
+  le vue "FOO".` (26294 given «vue»), `VUESCU = 1  SCU sera enregistré avec la vue` and `o` for
+  model space in the `?` listing (26535).
 - **LIST's polyline lines**: a fitted polyline (PEDIT's Fit or Spline, a POLYLINE) and its VERTEX
   entries are written a column short of an LWPOLYLINE's, in words of their own (`Largeur de
   départ`, the header's `Largeur de fin` and a VERTEX's `largeur de fin`, `courbure`, `angle de

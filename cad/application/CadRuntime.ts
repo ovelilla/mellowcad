@@ -3969,9 +3969,9 @@ export class CadRuntime extends Observable {
     if (sameView(before, after)) return false
     const change = new ViewChangeCommand(this.viewport, before, after)
     // WHY: U and REDO of a view step say `Regenerating model.` only when its
-    // line of sight turned: never after a ZOOM, nor after PLAN in plan or
+    // line of sight or twist turned: never after a ZOOM, nor after PLAN in plan or
     // -VIEW to the view shown, though their runs said it (view/p337, p339,
-    // p349, p350, p369). A twist alone is unprobed.
+    // p349, p350, p369). A twist alone turns too (p386).
     if (change.turns()) this.history.markRegenerated()
     this.history.execute(change)
     return true

@@ -681,7 +681,16 @@ export const KEYWORD_IDS: Readonly<Record<string, readonly string[]>> = {
     "Rotate"
   ],
   "VIEW": [
+    "?",
+    "Delete",
     "Orthographic",
+    "Restore",
+    "Save",
+    "sEttings",
+    "Window",
+    "Categorize",
+    "lAyer",
+    "Ucs",
     "Top",
     "Bottom",
     "Front",
@@ -691,7 +700,9 @@ export const KEYWORD_IDS: Readonly<Record<string, readonly string[]>> = {
     "SWiso",
     "SEiso",
     "NEiso",
-    "NWiso"
+    "NWiso",
+    "Yes",
+    "No"
   ],
   "NAVVCUBE": [
     "ON",

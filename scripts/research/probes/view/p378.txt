@@ -1,0 +1,16 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_-VIEW
+_S
+A1
+_-VIEW
+_D
+
+(getvar "CMDNAMES")
+_-VIEW
+?
+Q*

@@ -43,6 +43,8 @@ export interface DocumentSettings {
   readonly ucsOrthographic: OrthographicUcs | null
   /** The UCS table: every UCS saved by name. */
   readonly namedUcs: readonly NamedUcs[]
+  /** The VIEW table: every view saved by name (-VIEW Save and Window). */
+  readonly namedViews: readonly NamedView[]
   /** UCSICON: bit 1 shows the icon, bit 2 puts it at the origin when in view. */
   readonly ucsIcon: UcsIconSetting
   /** ELEVATION: the Z above the UCS's XY plane of a point given without one. */
@@ -179,6 +181,34 @@ export interface SavedView {
   readonly up: Vec3
 }
 
+/**
+ * A view saved by name, as AutoCAD's VIEW table keeps one: what Restore
+ * brings back, whatever the window's size then.
+ */
+export interface NamedView {
+  readonly name: string
+  /** The WCS point at the view's centre, on the plane through the origin facing the viewer. */
+  readonly center: Vec3
+  /** The height and width it shows, in drawing units: Restore fits both. */
+  readonly height: number
+  readonly width: number
+  /** Unit vector from the target towards the viewer. */
+  readonly direction: Vec3
+  /** Unit vector square to it, drawn pointing right: the twist. */
+  readonly right: Vec3
+  /** The UCS saved with it (UCSVIEW 1), `null` for a Window's, which saves none (view/x090). */
+  readonly ucs: SavedViewUcs | null
+  /** The visual style current when it was saved (solid-inquiry/p212). */
+  readonly visualStyle: VisualStyle
+}
+
+/** A named view's UCS, with the name and orthographic kind it had then. */
+export interface SavedViewUcs {
+  readonly ucs: Ucs
+  readonly name: string | null
+  readonly orthographic: OrthographicUcs | null
+}
+
 export const DEFAULT_DOCUMENT_SETTINGS: DocumentSettings = {
   unit: LengthUnit.Millimeter,
   // WHY 2, not acadiso.dwt's LUPREC 4: a starting drawing's precision is the
@@ -198,6 +228,7 @@ export const DEFAULT_DOCUMENT_SETTINGS: DocumentSettings = {
   ucsName: null,
   ucsOrthographic: null,
   namedUcs: [],
+  namedViews: [],
   ucsIcon: { visible: true, atOrigin: true },
   elevation: 0,
   thickness: 0,

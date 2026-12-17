@@ -1,0 +1,23 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_-VIEW
+_S
+Abc
+_ZOOM
+2X
+_-VIEW
+_S
+aBC
+_Y
+_-VIEW
+?
+*
+(getvar "VIEWSIZE")
+_-VIEW
+_R
+ABC
+(getvar "VIEWSIZE")

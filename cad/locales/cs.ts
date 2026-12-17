@@ -2265,7 +2265,16 @@ export const cs: EngineLocale = {
         "Rotate": "oToč"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "odsTraň",
         "Orthographic": "oRto",
+        "Restore": "oBnov",
+        "Save": "ULož",
+        "sEttings": "Nastavení",
+        "Window": "Okno",
+        "Categorize": "Kategorie",
+        "lAyer": "hlAdina",
+        "Ucs": "Uss",
         "Top": "Horní",
         "Bottom": "Dolní",
         "Front": "Přední",
@@ -2275,7 +2284,9 @@ export const cs: EngineLocale = {
         "SWiso": "JZiso",
         "SEiso": "JViso",
         "NEiso": "SViso",
-        "NWiso": "SZiso"
+        "NWiso": "SZiso",
+        "Yes": "Ano",
+        "No": "Ne"
       },
       "NAVVCUBE": {
         "ON": "ANO",
@@ -2931,6 +2942,17 @@ export const cs: EngineLocale = {
       "zoomScaleFactor": "Zadejte faktor měřítka (nX nebo nXP)",
       "viewOption": "Zadejte možnost",
       "viewOrthographic": "Zadejte možnost",
+      "viewListNames": "Zadejte názvy pohledů pro výpis",
+      "viewDeleteNames": "Zadejte názvy pohledů, které chcete odstranit",
+      "viewRestoreName": "Zadejte název pohledu pro obnovení",
+      "viewSaveName": "Zadejte název pohledu pro uložení",
+      "viewReplace": [
+        "Pohled \"",
+        [
+          "name"
+        ],
+        "\" již existuje. Nahradit jej?"
+      ],
       "elevDefaultElevation": "Určete nový implicitní zdvih",
       "elevDefaultThickness": "Určete novou implicitní výšku",
       "ltscaleFactor": "Zadejte nový faktor měřítka",
@@ -3529,6 +3551,7 @@ export const cs: EngineLocale = {
       "ucsZdepth": "spaced",
       "undoEverything": "open",
       "viewOrthographic": "spaced",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6251,6 +6274,26 @@ export const cs: EngineLocale = {
       "regeneratingModel": "Regeneruji model.",
       "regenQueued": "Regenerace je pozdržena.",
       "requiresRegen": "** Vyžaduje regeneraci, nemůže být transparentní.",
+      "viewUcsSaved": "UCSVIEW = 1  USS bude uložen s pohledem",
+      "savedViewsHeader": "Uložené pohledy:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Prostor"
+      ],
+      "viewNameColumn": "Název pohledu",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  Žádné odpovídající pohledy nenalezeny.",
+      "noMatchingViewNames": "Nebyly nalezeny žádné odpovídající názvy pohledů.",
+      "invalidViewName": "Neplatný název pohled.",
+      "viewNotFound": [
+        "Nemohu nalézt pohled \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "panExit": "Ukončete pomocí ESC nebo ENTER nebo pravým tlačítkem vyvolejte místní nabídku.",
       "orbitExit": "Ukončete pomocí ESC nebo ENTER nebo pravým tlačítkem vyvolejte místní nabídku.",
       "requiresTwoPointsOrDisplacement": "Vyžaduje dva body nebo přemístění následované stisknutím klávesy ENTER.",

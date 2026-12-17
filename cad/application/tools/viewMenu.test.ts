@@ -30,7 +30,7 @@ describe("the view menu", () => {
       expect(cad.state().view.preset).toBe(preset)
       expect(cad.commandLog().slice(-3)).toEqual([
         "'_-view",
-        `Enter an option [Orthographic]: _${preset.toLowerCase()}`,
+        `Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: _${preset.toLowerCase()}`,
         "Regenerating model.",
       ])
       expect(cad.activeToolId()).toBe("select")
@@ -103,7 +103,7 @@ describe("the view menu", () => {
     expect(cad.state().view.preset).toBe("NWiso")
     expect(cad.commandLog().slice(-3)).toEqual([
       "'_-view",
-      "Indique una opción [Ortogonal]: _nwiso",
+      "Indique una opción [?/Suprimir/Ortogonal/Restituir/Guardar/PArámetros/Ventana]: _nwiso",
       "Regenerando modelo.",
     ])
   })
@@ -143,7 +143,7 @@ describe("the viewport controls and the navigation bar (desktop view/d06, d07, e
     const from = cad.commandLog().length
     cad.runtime.applyViewPreset("SWiso")
     expect(cad.commandLog().slice(from).join(" ")).toBe(
-      `'_-view Enter an option [Orthographic]: _swiso ${REGEN}`
+      `'_-view Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: _swiso ${REGEN}`
     )
     expect(written(cad, "U")).toEqual(["U", `'-VIEW ${REGEN}`])
     const spanish = answer(

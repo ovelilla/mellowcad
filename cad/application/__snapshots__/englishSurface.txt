@@ -10494,16 +10494,16 @@ Specify next point or
   prompt| Enter angle from XY plane <35>: 35
   info| Regenerating model.
 > -VIEW
-  prompt: -VIEW Enter an option [Orthographic]:
+  prompt: -VIEW Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]:
   asks: 
   tip: Enter an option
   dyn: 
-  options: [O] Orthographic
+  options: [?] ?, [D] Delete, [O] Orthographic, [R] Restore, [S] Save, [E] sEttings, [W] Window
   command| -VIEW
 > O
   prompt: -VIEW Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>:
   options: [T] Top, [B] Bottom, [F] Front, [BA] BAck, [L] Left, [R] Right
-  prompt| Enter an option [Orthographic]: O
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: O
 > F
   prompt: Command:
   asks: -
@@ -10513,11 +10513,11 @@ Specify next point or
   prompt| Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>: F
   info| Regenerating model.
 > -VIEW _SWISO
-  prompt: -VIEW Enter an option [Orthographic]:
+  prompt: -VIEW Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]:
   asks: 
   tip: Enter an option
   dyn: 
-  options: [O] Orthographic
+  options: [?] ?, [D] Delete, [O] Orthographic, [R] Restore, [S] Save, [E] sEttings, [W] Window
   command| -VIEW
 > _SWISO
   prompt: Command:
@@ -10525,19 +10525,166 @@ Specify next point or
   tip: -
   dyn: -
   options: -
-  prompt| Enter an option [Orthographic]: _SWISO
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: _SWISO
   info| Regenerating model.
-> VIEW O enter
-  prompt: VIEW Enter an option [Orthographic]:
+> -VIEW S
+  prompt: -VIEW Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]:
   asks: 
   tip: Enter an option
   dyn: 
-  options: [O] Orthographic
+  options: [?] ?, [D] Delete, [O] Orthographic, [R] Restore, [S] Save, [E] sEttings, [W] Window
+  command| -VIEW
+> S
+  prompt: -VIEW Enter view name to save:
+  asks: "Enter view name to save"
+  tip: Enter view name to save:
+  dyn: "Enter view name to save"=""||*
+  options: -
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: S
+> V1
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| Enter view name to save: V1
+  info| UCSVIEW = 1  UCS will be saved with view
+> -VIEW S replace
+  prompt: -VIEW View "v1" already exists.  Replace it? <N>
+  asks: 
+  tip: View "v1" already exists.  Replace it?
+  dyn: 
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: S
+  prompt| Enter view name to save: v1
+> FOO
+  prompt| View "v1" already exists.  Replace it? <N> FOO
+  error| Yes or No, please.
+> Yes
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| View "v1" already exists.  Replace it? <N> Y
+  info| UCSVIEW = 1  UCS will be saved with view
+> -VIEW S invalid
+  prompt: -VIEW Enter view name to save:
+  asks: "Enter view name to save"
+  tip: Enter view name to save:
+  dyn: "Enter view name to save"=""||*
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: S
+  prompt| Enter view name to save: V*
+  error| Invalid view name.
+> escape
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| Enter view name to save: *Cancel*
+> -VIEW W
+  prompt: -VIEW Specify first corner:
+  asks: "Specify first corner"
+  tip: Specify first corner:
+  dyn: "X,Y"=""||*
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: W
+  prompt| Enter view name to save: V2
+> first corner
+  prompt: -VIEW Specify opposite corner:
+  asks: "Specify opposite corner"
+  tip: Specify opposite corner:
+  prompt| Specify first corner: 0,0
+> enter refused
+  prompt: -VIEW Specify first corner:
+  asks: "Specify first corner"
+  tip: Specify first corner:
+  prompt| Specify opposite corner:
+  error| Invalid window specification.
+> corners
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| Specify first corner: 0,0
+  prompt| Specify opposite corner: 50,20
+> -VIEW ?
+  prompt: -VIEW Enter view name(s) to list <*>:
+  asks: "Enter view name(s) to list"
+  tip: Enter view name(s) to list
+  dyn: "Enter view name(s) to list"=""||*
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: ?
+> list all
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| Enter view name(s) to list <*>:
+  info| Saved views:
+        
+        View name                        Space
+        
+        "V1"                               M
+        "V2"                               M
+> -VIEW R
+  prompt: -VIEW Enter view name to restore:
+  asks: "Enter view name to restore"
+  tip: Enter view name to restore:
+  dyn: "Enter view name to restore"=""||*
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: R
+> not found
+  prompt| Enter view name to restore: FOO
+  error| Cannot find view "FOO".
+> V1
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| Enter view name to restore: V1
+> -VIEW D
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: D
+  prompt| Enter view name(s) to delete: ZZ
+  info| No matching view names found.
+> -VIEW D V*
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: D
+  prompt| Enter view name(s) to delete: V*
+> -VIEW ? none
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: ?
+  prompt| Enter view name(s) to list <*>: *
+  info| Saved views:
+        
+          No matching views found.
+> -VIEW sEttings
+  prompt: -VIEW Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [?] ?, [D] Delete, [O] Orthographic, [R] Restore, [S] Save, [E] sEttings, [W] Window
+  command| -VIEW
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: E
+  error| Invalid option keyword.
+> escape
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  options: -
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: *Cancel*
+> VIEW O enter
+  prompt: VIEW Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [?] ?, [D] Delete, [O] Orthographic, [R] Restore, [S] Save, [E] sEttings, [W] Window
   command| VIEW
 > O
   prompt: VIEW Enter an option [Top/Bottom/Front/BAck/Left/Right]<Top>:
   options: [T] Top, [B] Bottom, [F] Front, [BA] BAck, [L] Left, [R] Right
-  prompt| Enter an option [Orthographic]: O
+  prompt| Enter an option [?/Delete/Orthographic/Restore/Save/sEttings/Window]: O
 > enter is Top
   prompt: Command:
   asks: -

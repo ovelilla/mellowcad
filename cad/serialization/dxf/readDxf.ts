@@ -33,6 +33,7 @@ import {
   dxfTextStyles,
 } from "./dxfTables"
 import { dxfSettings } from "./dxfHeader"
+import { dxfNamedViews } from "./dxfViews"
 import { finite, int, point, str } from "./dxfValues"
 import type { TextStyleId } from "../../domain/textStyles"
 
@@ -335,8 +336,21 @@ export function parseDxf(file: Uint8Array | string): ParsedDxf {
       return handle && name ? [[handle, name] as const] : []
     })
   )
+  const handleNames = (records: readonly DxfRecord[]) =>
+    new Map(
+      records.flatMap((record) => {
+        const handle = str(record, 5)?.trim().toUpperCase()
+        const name = str(record, 2)?.trim()
+        return handle && name ? [[handle, name] as const] : []
+      })
+    )
   const settings = {
     ...dxfSettings(dxf.header, active, table("UCS"), linetype),
+    namedViews: dxfNamedViews(
+      table("VIEW"),
+      handleNames(table("UCS")),
+      handleNames(dxf.objects.filter((o) => o.type === "VISUALSTYLE"))
+    ),
     ...(wipeoutFrame === 0 || wipeoutFrame === 1 || wipeoutFrame === 2
       ? { wipeoutFrame: wipeoutFrame as 0 | 1 | 2 }
       : {}),

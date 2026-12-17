@@ -106,6 +106,79 @@ function namedUcsDrawing() {
   })
 }
 
+/**
+ * view/x090's views as -VIEW saves them: a plan, an isometric one with a
+ * named UCS and Hidden, a turned plan with an unnamed UCS in Conceptual, a
+ * Window's with no UCS and -VIEW Front's.
+ */
+function namedViewsDrawing() {
+  const base = namedUcsDrawing()
+  const r3 = 1 / Math.sqrt(3)
+  const r2 = Math.SQRT1_2
+  const ucs = base.settings.namedUcs[0].ucs
+  const front = {
+    origin: { x: 0, y: 0, z: 0 },
+    xAxis: { x: 1, y: 0, z: 0 },
+    yAxis: { x: 0, y: 0, z: 1 },
+  }
+  const plan = {
+    center: { x: 50, y: 25, z: 0 },
+    height: 57.0024,
+    width: 100.6364,
+    direction: { x: 0, y: 0, z: 1 },
+    right: { x: 1, y: 0, z: 0 },
+  }
+  return {
+    ...base,
+    settings: {
+      ...base.settings,
+      namedViews: [
+        {
+          name: "Plan",
+          ...plan,
+          ucs: { ucs: base.settings.ucs, name: null, orthographic: null },
+          visualStyle: "2dWireframe" as const,
+        },
+        {
+          name: "Iso view",
+          center: { x: 25, y: 0, z: 25 },
+          height: 30.9627,
+          width: 54.6639,
+          direction: { x: -r3, y: -r3, z: r3 },
+          right: { x: r2, y: -r2, z: 0 },
+          ucs: { ucs, name: "Third", orthographic: null },
+          visualStyle: "hidden" as const,
+        },
+        {
+          name: "Twisted",
+          ...plan,
+          right: { x: r2, y: r2, z: 0 },
+          ucs: { ucs, name: null, orthographic: null },
+          visualStyle: "conceptual" as const,
+        },
+        {
+          name: "Win",
+          ...plan,
+          height: 20,
+          width: 50,
+          ucs: null,
+          visualStyle: "2dWireframe" as const,
+        },
+        {
+          name: "Front",
+          center: { x: 50, y: 0, z: 0 },
+          height: 57,
+          width: 100,
+          direction: { x: 0, y: -1, z: 0 },
+          right: { x: 1, y: 0, z: 0 },
+          ucs: { ucs: front, name: null, orthographic: "front" as const },
+          visualStyle: "2dWireframe" as const,
+        },
+      ],
+    },
+  }
+}
+
 /** Points flat, thick, turned (DXF 50) and tilted, PDMODE 35 and PDSIZE -7. */
 function pointsDrawing() {
   const flat = withThickness(createPoint({ x: 1, y: 2, z: 3 }), 2.5)
@@ -1029,6 +1102,41 @@ describe("writeDxf", () => {
     expect(unnamed).toContain(" 74\r\n     3\r\n")
   })
 
+  // view/x090: AutoCAD's VIEW record, read back as written; R12's keeps
+  // neither the UCS nor the visual style, its names as R12 names them.
+  it("writes the named views, read back the same", () => {
+    const drawing = namedViewsDrawing()
+    for (const version of VERSIONS) {
+      for (const binary of [false, true]) {
+        const { bytes } = writeDxf(drawing, { version, binary, precision: 16 })
+        const back = parseDxf(bytes).drawing.settings
+        expect(shape(back.namedViews)).toEqual(
+          shape(drawing.settings.namedViews)
+        )
+      }
+    }
+    const text = new TextDecoder().decode(
+      writeDxf(drawing, { version: "2018", binary: false, precision: 16 }).bytes
+    )
+    expect(text).toContain(" 50\r\n315.0\r\n")
+    expect(text).toContain("281\r\n     6\r\n")
+    expect(text).toContain(" 79\r\n     3\r\n")
+    const r12 = parseDxf(
+      writeDxf(drawing, { version: "R12", binary: false, precision: 16 }).bytes
+    ).drawing.settings.namedViews
+    expect(r12.map((view) => view.name)).toEqual([
+      "PLAN",
+      "ISO_VIEW",
+      "TWISTED",
+      "WIN",
+      "FRONT",
+    ])
+    expect(r12.every((view) => view.ucs === null)).toBe(true)
+    expect(shape(r12.map((view) => view.right))).toEqual(
+      shape(drawing.settings.namedViews.map((view) => view.right))
+    )
+  })
+
   it("keeps the world saved by name named, and names nothing the table lacks", () => {
     const world = snapshotOf([]).settings
     const named = snapshotOf([], {
@@ -1091,6 +1199,7 @@ describe("writeDxf", () => {
       "mleaders-2018",
       "ucs-2018",
       "named-ucs",
+      "named-views",
       // AutoCAD's own R12 of the hatch probes (x034–x046), read as hatches.
       "hatch-lines-R12",
       "hatch-arcs-R12",
@@ -1113,7 +1222,9 @@ describe("writeDxf", () => {
                 ? linetypesDrawing()
                 : name === "named-ucs"
                   ? namedUcsDrawing()
-                  : parseDxf(fixture(name)).drawing
+                  : name === "named-views"
+                    ? namedViewsDrawing()
+                    : parseDxf(fixture(name)).drawing
       for (const version of ["R12", ...VERSIONS] as const) {
         for (const binary of [false, true]) {
           const { bytes } = writeDxf(drawing, {

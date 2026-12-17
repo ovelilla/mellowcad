@@ -2206,7 +2206,16 @@ export const ptBR: EngineLocale = {
         "Rotate": "Rotacionar"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "Excluir",
         "Orthographic": "Ortogonal",
+        "Restore": "Restaurar",
+        "Save": "Salvar",
+        "sEttings": "Configurações",
+        "Window": "Janela",
+        "Categorize": "caTegorizar",
+        "lAyer": "CAmada",
+        "Ucs": "Ucs",
         "Top": "SUperior",
         "Bottom": "Inferior",
         "Front": "Frontal",
@@ -2216,7 +2225,9 @@ export const ptBR: EngineLocale = {
         "SWiso": "isoSO",
         "SEiso": "isoSE",
         "NEiso": "isoNE",
-        "NWiso": "isoNO"
+        "NWiso": "isoNO",
+        "Yes": "Sim",
+        "No": "Não"
       },
       "NAVVCUBE": {
         "ON": "Ativar",
@@ -2873,6 +2884,17 @@ export const ptBR: EngineLocale = {
       "zoomScaleFactor": "Inserir um fator de escala (nX ou nXP)",
       "viewOption": "Inserir uma opção",
       "viewOrthographic": "Inserir uma opção",
+      "viewListNames": "Inserir nome(s) da vista a relacionar",
+      "viewDeleteNames": "Inserir nome(s) da vista a excluir",
+      "viewRestoreName": "Inserir nome da vista a restaurar",
+      "viewSaveName": "Inserir nome da vista a salvar",
+      "viewReplace": [
+        "Vista \"",
+        [
+          "name"
+        ],
+        "\" já existe. Substituir?"
+      ],
       "elevDefaultElevation": "Especificar nova elevação padrão",
       "elevDefaultThickness": "Especificar nova espessura padrão",
       "ltscaleFactor": "Inserir novo fator de escala do tipo de linha",
@@ -3471,6 +3493,7 @@ export const ptBR: EngineLocale = {
       "ucsZdepth": "spaced",
       "undoEverything": "open",
       "viewOrthographic": "spaced",
+      "viewReplace": "open",
       "sliceStartOr": "open",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6121,6 +6144,26 @@ export const ptBR: EngineLocale = {
       "regeneratingModel": "Regenerando modelo.",
       "regenQueued": "Regeneração em fila.",
       "requiresRegen": "** Exige uma regeneração, não pode ser transparente.",
+      "viewUcsSaved": "UCSVIEW = 1  O UCS será salvo com a vista",
+      "savedViewsHeader": "Vistas gravadas:",
+      "viewListHeader": [
+        "Espaço ",
+        [
+          "column"
+        ]
+      ],
+      "viewNameColumn": "Nome da vista",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  Não foram encontradas vistas correspondentes.",
+      "noMatchingViewNames": "Não foram encontrados nomes de vistas correspondentes.",
+      "invalidViewName": "Nome vista inválido.",
+      "viewNotFound": [
+        "Não é possível localizar vista \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "panExit": "Pressione ESC ou ENTER para sair ou clique com o botão direito do mouse para exibir o menu de atalho.",
       "orbitExit": "Pressione ESC ou ENTER para sair ou clique com o botão direito do mouse para exibir o menu de atalho.",
       "requiresTwoPointsOrDisplacement": "Requer dois pontos ou um deslocamento seguido por ENTER.",

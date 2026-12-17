@@ -125,10 +125,10 @@ objects:` pick found), only a line written since the running command started.
 - Run transparently (`'ZOOM`), a tool's prompt (`ctx.report(text, "prompt")` too) gets the `>>`
   head, a `nested` question always (solid-edits/d04-c); plain reports do not. Ask
   `ctx.runsTransparently()` only for what AutoCAD does differently then (ZOOM leaves out
-  `Regenerating model.`, -VIEW refuses views). A change AutoCAD regenerates for is said with
+  `Regenerating model.`, -VIEW refuses to turn). A change AutoCAD regenerates for is said with
   `ctx.regenerate()`, never by reporting `regeneratingModel`: the runtime writes `Regen queued.` or
-  `Regenerating model.` and marks the undo step, which U and REDO repeat (a view step, only if its
-  line of sight turned: view/p339, p350).
+  `Regenerating model.` and marks the undo step, which U and REDO repeat (a view step, only if it
+  turned: view/p339, p350, p386).
 
 ## System variables
 

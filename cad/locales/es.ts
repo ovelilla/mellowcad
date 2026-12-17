@@ -2195,7 +2195,16 @@ export const es: EngineLocale = {
         "Rotate": "Rotación"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "Suprimir",
         "Orthographic": "Ortogonal",
+        "Restore": "Restituir",
+        "Save": "Guardar",
+        "sEttings": "PArámetros",
+        "Window": "Ventana",
+        "Categorize": "Categorizar",
+        "lAyer": "cApa",
+        "Ucs": "SCP",
         "Top": "sUperior",
         "Bottom": "Inferior",
         "Front": "Frontal",
@@ -2205,7 +2214,9 @@ export const es: EngineLocale = {
         "SWiso": "SOIso",
         "SEiso": "SEIso",
         "NEiso": "NEIso",
-        "NWiso": "NOIso"
+        "NWiso": "NOIso",
+        "Yes": "Sí",
+        "No": "No"
       },
       "NAVVCUBE": {
         "ON": "ACT",
@@ -2861,6 +2872,17 @@ export const es: EngineLocale = {
       "zoomScaleFactor": "Indique factor de escala (nX o nXP)",
       "viewOption": "Indique una opción",
       "viewOrthographic": "Indique una opción",
+      "viewListNames": "Indique nombre(s) de vista a listar",
+      "viewDeleteNames": "Indique nombre(s) de vista a suprimir",
+      "viewRestoreName": "Indique nombre de vista a restituir",
+      "viewSaveName": "Indique nombre de vista a guardar",
+      "viewReplace": [
+        "La vista \"",
+        [
+          "name"
+        ],
+        "\" ya existe.  Reemplácela.?"
+      ],
       "elevDefaultElevation": "Precise nueva elevación por defecto",
       "elevDefaultThickness": "Precise nueva altura de objeto por defecto",
       "ltscaleFactor": "Indique nuevo factor de escala del tipo de línea",
@@ -3459,6 +3481,7 @@ export const es: EngineLocale = {
       "ucsZdepth": "tight",
       "undoEverything": "open",
       "viewOrthographic": "tight",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6116,6 +6139,26 @@ export const es: EngineLocale = {
       "regeneratingModel": "Regenerando modelo.",
       "regenQueued": "La regeneración está en espera.",
       "requiresRegen": "** Regeneración necesaria, no puede ser transparente.",
+      "viewUcsSaved": "UCSVIEW = 1  SCP se guardará con la vista",
+      "savedViewsHeader": "Vistas guardadas:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Espacio"
+      ],
+      "viewNameColumn": "Nombre de la vista",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  No se han encontrado las vistas.",
+      "noMatchingViewNames": "Nombres de vista no encontrados.",
+      "invalidViewName": "Nombre vista no válido.",
+      "viewNotFound": [
+        "No se puede encontrar vista \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "currentOsnapModes": [
         "Modos refent actuales: ",
         [

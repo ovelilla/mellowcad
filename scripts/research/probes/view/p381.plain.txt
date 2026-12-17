@@ -1,0 +1,31 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_-VIEW
+_S
+V1
+_U
+(tblsearch "VIEW" "V1")
+_REDO
+(tblsearch "VIEW" "V1")
+_-VIEW
+_D
+V1
+_U
+(tblsearch "VIEW" "V1")
+_REDO
+(tblsearch "VIEW" "V1")
+_U
+_-VIEW
+_SWISO
+_-VIEW
+_R
+V1
+(getvar "VIEWDIR")
+_U
+(getvar "VIEWDIR")
+_REDO
+(getvar "VIEWDIR")

@@ -1,0 +1,30 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE"))
+_-VIEW
+_W
+V2
+0,0
+50,20
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE"))
+_-VIEW
+_R
+V2
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "SCREENSIZE"))
+_-VIEW
+_W
+V3
+0,0
+100,10
+_-VIEW
+_R
+V3
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE"))
+_-VIEW
+?
+
+

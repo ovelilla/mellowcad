@@ -1,0 +1,16 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_VSCURRENT
+_C
+_-VIEW
+_S
+Conc
+_VSCURRENT
+_2
+_DXFOUT
+C:\Users\oveli\AppData\Local\Temp\mcaddxf\x091-2018.dxf
+16

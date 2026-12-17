@@ -262,6 +262,28 @@ describe("round trip", () => {
       ucsName: "Plot",
       ucsOrthographic: "front" as const,
       namedUcs: [{ name: "Plot", ucs }],
+      namedViews: [
+        {
+          name: "Iso",
+          center: { x: 10, y: -5, z: 2.5 },
+          height: 30.5,
+          width: 54,
+          direction: { x: -0.6, y: 0, z: 0.8 },
+          right: { x: 0, y: -1, z: 0 },
+          ucs: { ucs, name: "Plot", orthographic: null },
+          visualStyle: "conceptual" as const,
+        },
+        {
+          name: "Win",
+          center: { x: 25, y: 10, z: 0 },
+          height: 20,
+          width: 50,
+          direction: { x: 0, y: 0, z: 1 },
+          right: { x: 1, y: 0, z: 0 },
+          ucs: null,
+          visualStyle: "2dWireframe" as const,
+        },
+      ],
       ucsIcon: { visible: true, atOrigin: false },
       elevation: 3,
       thickness: -1.5,
@@ -2743,6 +2765,60 @@ describe("tolerates damaged content in the later types and tables", () => {
     expect(skewed.xAxis).toEqual({ x: 1, y: 0, z: 0 })
     expect(skewed.yAxis.x).toBeCloseTo(0)
     expect(viewCube.home).toBeNull()
+  })
+
+  it("keeps the named views that are whole, once each; a view's bad UCS leaves the view without one", () => {
+    const plan = {
+      center: { x: 1, y: 2, z: 0 },
+      height: 10,
+      width: 20,
+      direction: { x: 0, y: 0, z: 1 },
+      right: { x: 1, y: 0, z: 0 },
+    }
+    const parsed = parseDrawingFile(
+      file({
+        settings: {
+          namedViews: [
+            "bad",
+            { name: 7, ...plan },
+            { name: " ", ...plan },
+            { name: "Dot", ...plan, height: 0, width: 0 },
+            { name: "Flat", ...plan, height: 0 },
+            { name: "Narrow", ...plan, width: -1 },
+            { name: "Lost", ...plan, center: { x: 1 } },
+            { name: "Long", ...plan, direction: { x: 0, y: 0, z: 2 } },
+            { name: "Skew", ...plan, right: { x: 1, y: 0, z: 1 } },
+            { name: "Up", ...plan, right: { x: 0, y: 0, z: 1 } },
+            {
+              name: " A ",
+              ...plan,
+              ucs: { ucs: { origin: { x: 0, y: 0 } }, name: "U" },
+              visualStyle: "sketchy",
+            },
+            { name: "a", ...plan },
+            {
+              name: "B",
+              ...plan,
+              ucs: {
+                ucs: { origin: { x: 0, y: 0, z: 0 }, xAxis: { x: 1, y: 0 } },
+                name: "",
+                orthographic: "sideways",
+              },
+              visualStyle: "hidden",
+            },
+          ],
+        },
+      })
+    )
+    const views = parsed.settings.namedViews
+    expect(views.map((view) => view.name)).toEqual(["Flat", "A", "B"])
+    const [, a, b] = views
+    expect(a).toMatchObject({ ucs: null, visualStyle: "2dWireframe" })
+    expect(b).toMatchObject({
+      ucs: { name: null, orthographic: null },
+      visualStyle: "hidden",
+    })
+    expect(parseDrawingFile(file({})).settings.namedViews).toEqual([])
   })
 
   it("skips malformed and repeated style entries, keeping the base ones", () => {

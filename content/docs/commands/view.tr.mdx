@@ -1,15 +1,15 @@
 ---
 title: "AutoCAD VIEW komutu"
-metaTitle: "AutoCAD VIEW komutu: izometrik ve üst görünüm"
-description: "AutoCAD VIEW komutu (V, -VIEW) altı ortografik ve dört izometrik görünüme nasıl geçer, her ortografik görünüm hangi UCS'yi ayarlar. Ücretsiz deneyin."
+metaTitle: "AutoCAD VIEW komutu: adlı ve izometrik görünüm"
+description: "AutoCAD VIEW komutu (V, -VIEW) adlı görünümleri nasıl kaydeder ve geri yükler, ortografik ve izometrik görünümlere geçer ve UCS'yi ayarlar. Ücretsiz deneyin."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"AutoCAD'de izometrik görünüm nasıl alınır?","answer":"-VIEW yazın, sonra güneybatı izometrik için SWIso; SEIso, NEIso ve NWIso diğer üç köşeyi verir. Ya da sol üstteki görünüm denetiminde Güneybatı izometrik'i seçin ya da ViewCube'un bir üst köşesine tıklayın. VSCURRENT ile Hidden arkadaki kenarları gizler."},{"question":"Üst görünüm komutu nedir?","answer":"-VIEW, ardından Top; bu UCS'yi de dünya eksenlerine ayarlar. PLAN ise geçerli UCS'ye yukarıdan bakar ve onu olduğu gibi bırakır."},{"question":"Ön görünümden sonra UCS neden değişti?","answer":"Ortografik bir görünüm, çizdiğiniz şey ekranda dursun diye UCS'yi size doğru çevirir. UCS ve Enter World'e döner; U görünümü ve UCS'sini birlikte geri alır."},{"question":"İzometrik görünüm ile izometrik çizim aynı şey mi?","answer":"Hayır. İzometrik görünüm bir 3D modele bir köşeden bakar. İzometrik çizim ise 2D'dir; SNAP'in, MellowCAD'de henüz olmayan izometrik stiliyle izometrik düzlemler üzerinde çizilir."},{"question":"View Manager nerede?","answer":"VIEW, komut satırında -VIEW komutunu çalıştırır: View Manager yoktur ve adlı görünümler (Save, Restore) burada henüz yok."}]
+faq: [{"question":"AutoCAD'de görünüm nasıl kaydedilir?","answer":"-VIEW yazın, ardından Save ve bir ad: ekrandaki görünüm UCS'siyle birlikte saklanır. -VIEW, Restore ve ad onu geri getirir. Window ise bunun yerine görünümün iki köşeyle seçilen bir penceresini kaydeder."},{"question":"AutoCAD'de izometrik görünüm nasıl alınır?","answer":"-VIEW yazın, sonra güneybatı izometrik için SWIso; SEIso, NEIso ve NWIso diğer üç köşeyi verir. Ya da sol üstteki görünüm denetiminde Güneybatı izometrik'i seçin ya da ViewCube'un bir üst köşesine tıklayın. VSCURRENT ile Hidden arkadaki kenarları gizler."},{"question":"Üst görünüm komutu nedir?","answer":"-VIEW, ardından Top; bu UCS'yi de dünya eksenlerine ayarlar. PLAN ise geçerli UCS'ye yukarıdan bakar ve onu olduğu gibi bırakır."},{"question":"Ön görünümden sonra UCS neden değişti?","answer":"Ortografik bir görünüm, çizdiğiniz şey ekranda dursun diye UCS'yi size doğru çevirir; kaydedilmiş bir görünüm ise onunla kaydedilen UCS'yi geri getirir. UCS ve Enter World'e döner; U görünümü ve UCS'sini birlikte geri alır."},{"question":"View Manager nerede?","answer":"VIEW, komut satırında -VIEW komutunu çalıştırır: View Manager yoktur, ama adlı görünümler vardır: Save, Restore, Window, Delete ve onları listelemek için ?."}]
 ---
 
-VIEW görünümü AutoCAD'in on hazır görünümünden birine çevirir: modelin bir yüzüne doğrudan bakan altı ortografik görünüm ve bir köşeden aşağı bakan dört izometrik görünüm. Çizimdeki hiçbir şey kıpırdamaz. VIEW, komut satırı biçimi olan `-VIEW` komutunu çalıştırır: ilk istemi `Orthographic` seçeneğini listeler, o da ardından yüzü sorar; AutoCAD'in menülerinin yanıtladığı gibi bir görünümün adını da doğrudan kabul eder: `-VIEW`, ardından `SWIso`. Her görünüm çizimin tamamını çerçeveler ve `Regenerating model.` der.
+VIEW görünümü AutoCAD'in on hazır görünümünden birine çevirir (modelin bir yüzüne doğrudan bakan altı ortografik görünüm ve bir köşeden aşağı bakan dört izometrik görünüm) ve kendi görünümlerinizi, onlara geri dönmek için adla saklar. Çizimdeki hiçbir şey kıpırdamaz. VIEW, komut satırı biçimi olan `-VIEW` komutunu çalıştırır: ilk istemi `?`, `Delete`, `Orthographic`, `Restore`, `Save`, `sEttings` ve `Window` seçeneklerini listeler; AutoCAD'in menülerinin yanıtladığı gibi hazır bir görünümün adını da doğrudan kabul eder: `-VIEW`, ardından `SWIso`. Her hazır görünüm çizimin tamamını çerçeveler ve `Regenerating model.` der.
 
-Çizim alanının sol üstündeki görünüm denetimi aynı on görünümü listeler ve `-VIEW` komutunu çalıştırır; ViewCube'un yüzleri ve köşeleri de UCS'yi olduğu gibi bırakarak onlara çevirir. Her VIEW tek bir geri alma adımıdır, bu yüzden `U` görünümü, ayarladığı UCS ile birlikte geri alır. Başka bir komutun içinde kesme işaretiyle yazıldığında `** Requires a regen, cannot be transparent.` ile reddeder. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
+Çizim alanının sol üstündeki görünüm denetimi aynı on görünümü listeler ve `-VIEW` komutunu çalıştırır; ViewCube'un yüzleri ve köşeleri de UCS'yi olduğu gibi bırakarak onlara çevirir. Her VIEW tek bir geri alma adımıdır, bu yüzden `U` görünümü, ayarladığı UCS ile birlikte geri alır; kaydedilen ya da silinen bir görünümü de geri alır. Adlı görünümler çizimde ve bir DXF'in görünüm tablosunda saklanır. Başka bir komutun içinde kesme işaretiyle yazıldığında kaydeder ve listeler, aynı yöne bakan bir görünümü de geri yükler; görünümü döndürecek olanı ise `** Requires a regen, cannot be transparent.` ile reddeder. MellowCAD'in 3D'si yalnızca katılardan oluşur ve henüz kısmidir.
 
 - **Komut:** `VIEW`
 - **Kısayollar:** `V`
@@ -24,11 +24,35 @@ Motor onu çizer ve geçmişini sizin yazacağınız gibi yazar: istemler AutoCA
 
 ## Seçenekler [#options]
 
+### `?` [#list]
+
+Kaydedilmiş görünümleri adlarıyla listeler: Enter hepsini listeler; ya da virgülle ayrılmış adlar ve joker karakterler (`*`, `?`) yazın. Her birinin yanında model alanı için `M` yer alır; hiçbiri eşleşmezse `  No matching views found.` der.
+
+### `Delete` (`D`) [#delete]
+
+Adını verdiğiniz görünümleri siler: virgülle ayrılmış adlar ve joker karakterler, büyük ya da küçük harfle. Hiçbir şey demez ya da hiçbiri eşleşmezse `No matching view names found.` der; Enter hiçbir şey silmez.
+
 ### `Orthographic` (`O`) [#orthographic]
 
 Bakılacak yüzü sorar, varsayılan `Top`; bu yüzden orada Enter planı verir: `Top`, `Bottom`, `Front`, `BAck`, `Left` ya da `RIght`. Her biri diktir: Top X'i sağa, Y'yi yukarı; Front X'i sağa, Z'yi yukarı gösterir; alttan görülen Bottom ise X'i sola. İlk istemde yazıldığında her yüz seçenek olmadan da çalışır.
 
 Her biri, [`UCS`](/docs/commands/ucs) komutunun ortografik seçeneğinin yaptığı gibi, UCS'yi de önceki UCS ne olursa olsun dünya eksenlerinden, orijini `0,0,0`'da olacak şekilde size doğru çevirir: Front'tan sonra XY düzlemi ön yüzdür, böylece çizdiğiniz şey ekranda düz durur ve UCS'nin adı `*FRONT*` olur. Top'tan sonra dünya eksenlerine sahiptir ve adı `*TOP*` olur.
+
+### `Restore` (`R`) [#restore]
+
+Kaydedilmiş bir görünümü, büyük ya da küçük harfle yazılmış adıyla geri getirir: nereden baktığını, burulmasını (twist), merkezini, yüksekliğini ve genişliğini, pencerenin şimdiki hâline sığdırarak. Onunla kaydedilen UCS'yi ve görsel stilini de geri getirir; yalnız 3D bir stil 2D tel çerçeveyi olduğu gibi bırakır. Kaydedilmemiş bir ad reddedilir ve yeniden sorulur; joker karakter `Invalid view name.` der.
+
+### `Save` (`S`) [#save]
+
+Ekrandaki görünümü UCS ve görsel stille birlikte bir ad altında kaydeder ve `UCSVIEW = 1  UCS will be saved with view` der. Önceden kaydedilmiş bir ad, değiştirilip değiştirilmeyeceğini sorar; varsayılan No'dur. Joker karakter, `<`, `>` ya da tırnak içeren bir ad `Invalid view name.` der ve yeniden sorulur; Enter hiçbir şey kaydetmez.
+
+### `sEttings` (`E`) [#settings]
+
+AutoCAD'deki gibi listelenir ama burada henüz yoktur: `Invalid option keyword.` der.
+
+### `Window` (`W`) [#window]
+
+Görünümün bir penceresini, göstermeden, bir ad altında kaydeder: adı, ardından iki karşı köşeyi verin. Window görünümü UCS saklamaz ve aynı addaki bir görünümü sormadan değiştirir. Bir köşede Enter ya da yanlış bir yanıt `Invalid window specification.` der ve pencereye baştan başlar.
 
 ### `SWIso` (`SWI`) [#swiso]
 
@@ -48,11 +72,15 @@ Kuzeybatı izometrik: arkada ve solda kalan köşeden aşağı bakar; arka yüz�
 
 ## Henüz yapmadıkları [#missing]
 
-Adlı görünümler: ilk istemin listelediği tek seçenek `Orthographic` seçeneğidir; AutoCAD'inki `?`, Delete, Restore, Save, sEttings ve Window seçeneklerini de listeler; orada yazılan bir ad reddedilir. AutoCAD'de VIEW'un açtığı View Manager. Hiçbir şey çizilmemişken görünüm yakınlaştırmayı korur; AutoCAD ise çizim sınırlarını çerçeveler. Değişken olarak UCSORTHO ve UCSBASE: ortografik bir görünüm UCS'yi her zaman dünya eksenlerinden hizalar. Hizalanan UCS'nin [`UCS`](/docs/commands/ucs) komutunun `Previous` listesinde yer alması.
+`sEttings`: bir görünümün arka planı, katman anlık görüntüsü, kategorisi, canlı kesiti, ayrıca ayarlanan görsel stili ve görünümün UCS'yi saklayıp saklamadığı (burada her zaman saklar). AutoCAD'de VIEW'un açtığı View Manager. Perspektif görünümler. Hiçbir şey çizilmemişken hazır görünüm yakınlaştırmayı korur; AutoCAD ise çizim sınırlarını çerçeveler. Değişken olarak UCSORTHO ve UCSBASE: ortografik bir görünüm UCS'yi her zaman dünya eksenlerinden hizalar. Hizalanan UCS'nin [`UCS`](/docs/commands/ucs) komutunun `Previous` listesinde yer alması.
 
 [Ne yaptığı ve hâlâ eksikleri, ayrıntılı olarak (İngilizce)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
 
 ## Sorular [#questions]
+
+### AutoCAD'de görünüm nasıl kaydedilir?
+
+`-VIEW` yazın, ardından `Save` ve bir ad: ekrandaki görünüm UCS'siyle birlikte saklanır. `-VIEW`, `Restore` ve ad onu geri getirir. `Window` ise bunun yerine görünümün iki köşeyle seçilen bir penceresini kaydeder.
 
 ### AutoCAD'de izometrik görünüm nasıl alınır?
 
@@ -64,15 +92,11 @@ Adlı görünümler: ilk istemin listelediği tek seçenek `Orthographic` seçen
 
 ### Ön görünümden sonra UCS neden değişti?
 
-Ortografik bir görünüm, çizdiğiniz şey ekranda dursun diye UCS'yi size doğru çevirir. [`UCS`](/docs/commands/ucs) ve Enter World'e döner; `U` görünümü ve UCS'sini birlikte geri alır.
-
-### İzometrik görünüm ile izometrik çizim aynı şey mi?
-
-Hayır. İzometrik görünüm bir 3D modele bir köşeden bakar. İzometrik çizim ise 2D'dir; SNAP'in, MellowCAD'de henüz olmayan izometrik stiliyle izometrik düzlemler üzerinde çizilir.
+Ortografik bir görünüm, çizdiğiniz şey ekranda dursun diye UCS'yi size doğru çevirir; kaydedilmiş bir görünüm ise onunla kaydedilen UCS'yi geri getirir. [`UCS`](/docs/commands/ucs) ve Enter World'e döner; `U` görünümü ve UCS'sini birlikte geri alır.
 
 ### View Manager nerede?
 
-VIEW, komut satırında `-VIEW` komutunu çalıştırır: View Manager yoktur ve adlı görünümler (Save, Restore) burada henüz yok.
+VIEW, komut satırında `-VIEW` komutunu çalıştırır: View Manager yoktur, ama adlı görünümler vardır: `Save`, `Restore`, `Window`, `Delete` ve onları listelemek için `?`.
 
 ## İlgili komutlar [#related]
 

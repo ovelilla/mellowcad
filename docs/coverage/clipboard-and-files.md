@@ -244,7 +244,9 @@ units, in Standard, at its insertion point, moved, scaled, stretched and mirrore
 an xref nested in it (flag 16) and its `xref|` layers left out as AutoCAD drops them; PURGE
 deletes an unused one, COPY copies one and DIVIDE and MEASURE's Block place one, as AutoCAD's do
 (p12, p13, p18; EXPLODE, -INSERT, -BLOCK and LIST in their entries) (probes xref/p01–p06, p14, p16; the 36 references of 16 of AutoCAD's samples, the sheets of its sheet
-sets, whose model is in references); the tables: layers (on,
+sets, whose model is in references); the named views (the VIEW table: its centre, height,
+width, line of sight, twist and UCS, the visual style by its VISUALSTYLE's name, else by 281,
+view/x090; a paper space one left out); the tables: layers (on,
 off, locked), the drawing's linetypes (each with its description, its lengths and a complex one's
 text or shapes, the text's style or the shape file found by its 340; ACAD_ISO02W100, HIDDEN2,
 Spanish AutoCAD's TRAZOS, LibreCAD's K5LT ones, each drawn as its file defines it, a complex one's text too: 49 of the 52 of
@@ -371,7 +373,7 @@ style's current overrides (`Current dimension overrides:`, x051, x053) and here 
 its record's (no current overrides: dimensions.md's Dimension overrides); a text
 style's font, width and obliquing (text is
 measured with Arial's metrics), TEXT's `%%c`, `%%d` and `%%p` drawn as their characters (as TEXT
-lacks them typed); named views, the drawing opened at its saved view, its visual style; DXFIN's FILEDIA 0
+lacks them typed); the drawing opened at its saved view, its visual style; DXFIN's FILEDIA 0
 prompt; CONVERT (its Hatch has nothing to convert here, above; its Polyline none either, an old
 POLYLINE being read as the polyline it is), and a hatch that R12 itself wrote, its `HATCH` xdata and
 `ASC_BOUNDS` with no `R14_HATCH_DATA`, which CONVERT makes again from its boundary objects (x045's
@@ -401,7 +403,12 @@ UCS as typed, 70 0, its origin and axes, 79 and 146 0) and `$UCSNAME` (empty for
 whole at any precision in the header and the viewport (110–112) and UCSICON in the viewport's 74,
 as AutoCAD's DXFOUT (x023, x024: the console reads the 12 files of x023's drawing and of a tilted
 UCS named `front wall` with no AUDIT error, lists their tables and restores each by name, ucs.sh),
-an object's own linetype scale (48), the active viewport framing the drawing's box in space as
+the VIEW table, each named view as AutoCAD's DXFOUT writes one (view/x090: its centre in the DCS
+about a target at the origin, height, width, line of sight, twist in degrees, 281 for its visual
+style, and from 2000 the UCS when it keeps one, 345 naming a saved one and 79 an orthographic
+one; R12's ends at 71, its name as R12 names one; the console reads all 14 files with no AUDIT
+error, lists them and restores each with its line of sight, twist, centre, size and UCS, x092,
+views.sh), an object's own linetype scale (48), the active viewport framing the drawing's box in space as
 ZOOM Extents does (x058: an object facing down or tilted where it is, not where its own plane
 reads it), and every
 object the model has, as AutoCAD writes it: a fitted polyline as a POLYLINE with its fit or curve
@@ -580,8 +587,8 @@ reckoning (r12.sh's xlines); the thumbnail preview (DXFOUT's Preview, a THUMBNAI
 bitmap, 19,832 bytes for x060's circle), left out as nothing reads it: AutoCAD's DXFOUT writes
 none unless asked (`Preview= No`, x060), Windows has no thumbnail handler for a DXF (Autodesk
 says so; only `.dwg` has one), and 30 of the 731 real files carry one, 27 of one LibreCAD
-library; named views; the visual style (the viewport's 281 and 348 and the
-VISUALSTYLE objects) and the ViewCube's display (`ACAD_NAV_VCDISPLAY` xdata on the viewport), x023;
+library; the visual style (the viewport's 281 and 348 and the
+VISUALSTYLE objects, so a named view's style goes as its 281 alone: view.md's -VIEW) and the ViewCube's display (`ACAD_NAV_VCDISPLAY` xdata on the viewport), x023;
 DXFOUT's and SAVEAS's FILEDIA 0 prompts
 (`Enter decimal places of accuracy (0 to 16) or [Binary/select Objects/Preview/Version] <16>:`,
 x002, x003, x016–x019). **Unverified:** whether Select objects starts from a set selected before

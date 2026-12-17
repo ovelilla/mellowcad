@@ -1,0 +1,29 @@
+_LINE
+0,0
+100,50
+
+_ZOOM
+_E
+_UCS
+_Z
+30
+_UCS
+_S
+U1
+_-VIEW
+_SWISO
+_ZOOM
+2X
+_-VIEW
+_S
+V1
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "UCSNAME") (getvar "UCSORG") (getvar "UCSXDIR") (getvar "TARGET"))
+_-VIEW
+_FRONT
+_ZOOM
+0.5X
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "UCSNAME") (getvar "UCSORG") (getvar "UCSXDIR"))
+_-VIEW
+_R
+V1
+(list (getvar "VIEWCTR") (getvar "VIEWSIZE") (getvar "VIEWDIR") (getvar "VIEWTWIST") (getvar "UCSNAME") (getvar "UCSORG") (getvar "UCSXDIR"))

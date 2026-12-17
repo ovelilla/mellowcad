@@ -1733,3 +1733,83 @@ describe("parseDxf: AutoCAD 2027's named UCSs (dxf/x023)", () => {
     expect(settings.ucsIcon).toEqual({ visible: false, atOrigin: true })
   })
 })
+
+/** A 3D point within `10^-digits / 2` per axis, Z included. */
+function expectClose3(
+  received: Vec3 | undefined,
+  expected: Vec3,
+  digits = 9
+): void {
+  expect(received).toBeDefined()
+  expect(received!.x).toBeCloseTo(expected.x, digits)
+  expect(received!.y).toBeCloseTo(expected.y, digits)
+  expect(received!.z).toBeCloseTo(expected.z, digits)
+}
+
+describe("the named views", () => {
+  // view/x090: Plan saved at ZOOM Extents, Iso in SW Isometric zoomed 2X with
+  // the UCS U1 (Z 30) and Hidden, Twisted in the plan of a UCS at 10,20 turned
+  // 45°, Win a Window 0,0–50,20 of that view, Front -VIEW Front's.
+  const views = (name: string) =>
+    parseDxf(fixture(name)).drawing.settings.namedViews
+
+  it("opens the VIEW table: centre, size, line of sight, twist, UCS and visual style", () => {
+    const [plan, iso, twisted, win, front] = views("views-2018")
+    expect(plan.name).toBe("Plan")
+    expectClose3(plan.center, { x: 50, y: 25, z: 0 }, 5)
+    expect(plan.height).toBeCloseTo(57.0024, 4)
+    expect(plan.width).toBeCloseTo(100.6364, 4)
+    expectClose3(plan.right, { x: 1, y: 0, z: 0 })
+    expect(plan.ucs).toMatchObject({ name: null, orthographic: null })
+    expect(plan.visualStyle).toBe("2dWireframe")
+
+    const r3 = 1 / Math.sqrt(3)
+    expectClose3(iso.direction, { x: -r3, y: -r3, z: r3 })
+    expectClose3(iso.right, {
+      x: Math.SQRT1_2,
+      y: -Math.SQRT1_2,
+      z: 0,
+    })
+    // 50,25 seen along the line of sight, on the plane through the origin.
+    expectClose3(iso.center, { x: 25, y: 0, z: 25 }, 5)
+    expect(iso.ucs?.name).toBe("U1")
+    expect(iso.ucs?.ucs.xAxis.x).toBeCloseTo(Math.sqrt(3) / 2, 12)
+    expect(iso.visualStyle).toBe("hidden")
+
+    expectClose3(twisted.right, {
+      x: Math.SQRT1_2,
+      y: Math.SQRT1_2,
+      z: 0,
+    })
+    expectClose3(twisted.center, { x: 50, y: 25, z: 0 }, 5)
+    expect(twisted.ucs).toMatchObject({
+      name: null,
+      ucs: { origin: { x: 10, y: 20, z: 0 } },
+    })
+
+    expect(win).toMatchObject({ name: "Win", width: 50, ucs: null })
+    expect(win.height).toBeCloseTo(20, 12)
+    expectClose3(win.center, { x: 20.6066, y: 44.7487, z: 0 }, 3)
+
+    expectClose3(front.direction, { x: 0, y: -1, z: 0 })
+    expect(front.ucs?.orthographic).toBe("front")
+  })
+
+  it("opens 2000's the same, and R12's with neither UCS nor visual style", () => {
+    expect(views("views-2000")).toEqual(views("views-2018"))
+    const r12 = views("views-R12")
+    expect(r12.map((view) => view.name)).toEqual([
+      "PLAN",
+      "ISO",
+      "TWISTED",
+      "WIN",
+      "FRONT",
+    ])
+    expectClose3(r12[2].right, {
+      x: Math.SQRT1_2,
+      y: Math.SQRT1_2,
+      z: 0,
+    })
+    expect(r12.every((view) => view.ucs === null)).toBe(true)
+  })
+})

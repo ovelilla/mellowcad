@@ -2074,6 +2074,17 @@ export const en: EngineCatalog = {
       "zoomScaleFactor": "Enter a scale factor (nX or nXP)",
       "viewOption": "Enter an option",
       "viewOrthographic": "Enter an option",
+      "viewListNames": "Enter view name(s) to list",
+      "viewDeleteNames": "Enter view name(s) to delete",
+      "viewRestoreName": "Enter view name to restore",
+      "viewSaveName": "Enter view name to save",
+      "viewReplace": [
+        "View \"",
+        [
+          "name"
+        ],
+        "\" already exists.  Replace it?"
+      ],
       "elevDefaultElevation": "Specify new default elevation",
       "elevDefaultThickness": "Specify new default thickness",
       "ltscaleFactor": "Enter new linetype scale factor",
@@ -2693,6 +2704,7 @@ export const en: EngineCatalog = {
       "ucsZdepth": "tight",
       "undoEverything": "open",
       "viewOrthographic": "tight",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "sweepAlign": "tight",
@@ -5286,6 +5298,26 @@ export const en: EngineCatalog = {
       "regeneratingModel": "Regenerating model.",
       "regenQueued": "Regen queued.",
       "requiresRegen": "** Requires a regen, cannot be transparent.",
+      "viewUcsSaved": "UCSVIEW = 1  UCS will be saved with view",
+      "savedViewsHeader": "Saved views:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Space"
+      ],
+      "viewNameColumn": "View name",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  No matching views found.",
+      "noMatchingViewNames": "No matching view names found.",
+      "invalidViewName": "Invalid view name.",
+      "viewNotFound": [
+        "Cannot find view \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "panExit": "Press ESC or ENTER to exit, or right-click to display shortcut menu.",
       "orbitExit": "Press ESC or ENTER to exit, or right-click to display shortcut-menu.",
       "requiresTwoPointsOrDisplacement": "Requires two points, or a displacement followed by ENTER.",

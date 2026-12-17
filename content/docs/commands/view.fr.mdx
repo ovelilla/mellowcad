@@ -1,14 +1,15 @@
 ---
 title: "Commande VUE (VIEW) dans AutoCAD"
-description: "Comment VUE (VIEW, alias VU, -VUE) d'AutoCAD passe aux six vues orthogonales et aux quatre isométriques, et le SCU que fixe chaque vue orthogonale. Essayez-le."
+metaTitle: "VUE dans AutoCAD : vues nommées et isométriques"
+description: "Comment VUE (VIEW, alias VU, -VUE) d'AutoCAD enregistre et rappelle les vues nommées et passe aux vues orthogonales et isométriques, avec leur SCU. Essayez-le."
 type: "reference"
 generated: "lib/docs/generate.test.ts"
-faq: [{"question":"Comment avoir une vue isométrique dans AutoCAD ?","answer":"Tapez -VUE, puis isoSO pour l'isométrique sud-ouest ; isoSE, isoNE et isoNO donnent les trois autres coins. Ou choisissez Isométrique orientée S-O dans les contrôles de la vue, en haut à gauche, ou cliquez sur un coin supérieur du ViewCube. STYLVISCOURANT avec Masqué masque les arêtes situées derrière."},{"question":"Quelle est la commande de la vue de dessus ?","answer":"-VUE, puis Haut, qui met aussi le SCU sur les axes du SCG. REPERE regarde au contraire le SCU courant à la verticale, et le laisse tel quel."},{"question":"Pourquoi mon SCU a-t-il changé après une vue de face ?","answer":"Une vue orthogonale oriente le SCU face à vous, pour que ce que vous dessinez se trouve dans le plan de l'écran. SCU puis Entrée ramènent au SCG ; U défait la vue et son SCU ensemble."},{"question":"Une vue isométrique est-elle la même chose qu'un dessin isométrique ?","answer":"Non. Une vue isométrique regarde un modèle 3D depuis un coin. Un dessin isométrique est en 2D, dessiné sur les plans isométriques avec le style isométrique de RESOL, que MellowCAD n'a pas encore."},{"question":"Où est le Gestionnaire de vues ?","answer":"VUE lance -VUE sur la ligne de commande : il n'y a pas de Gestionnaire de vues, et les vues nommées (Sauver, Rappel) ne sont pas encore là."}]
+faq: [{"question":"Comment enregistrer une vue dans AutoCAD ?","answer":"Tapez -VUE, puis SAuver et un nom : la vue à l'écran est gardée, avec son SCU. -VUE, Rappel et le nom la rappellent. Fenêtre enregistre plutôt une fenêtre de la vue, désignée par deux coins."},{"question":"Comment avoir une vue isométrique dans AutoCAD ?","answer":"Tapez -VUE, puis isoSO pour l'isométrique sud-ouest ; isoSE, isoNE et isoNO donnent les trois autres coins. Ou choisissez Isométrique orientée S-O dans les contrôles de la vue, en haut à gauche, ou cliquez sur un coin supérieur du ViewCube. STYLVISCOURANT avec Masqué masque les arêtes situées derrière."},{"question":"Quelle est la commande de la vue de dessus ?","answer":"-VUE, puis Haut, qui met aussi le SCU sur les axes du SCG. REPERE regarde au contraire le SCU courant à la verticale, et le laisse tel quel."},{"question":"Pourquoi mon SCU a-t-il changé après une vue de face ?","answer":"Une vue orthogonale oriente le SCU face à vous, pour que ce que vous dessinez se trouve dans le plan de l'écran ; une vue enregistrée rappelle le SCU avec lequel elle a été enregistrée. SCU puis Entrée ramènent au SCG ; U défait la vue et son SCU ensemble."},{"question":"Où est le Gestionnaire de vues ?","answer":"VUE lance -VUE sur la ligne de commande : il n'y a pas de Gestionnaire de vues, mais les vues nommées sont là : SAuver, Rappel, Fenêtre, SUpprimer et ? pour les lister."}]
 ---
 
-VUE (VIEW) oriente la vue vers l'une des dix vues prédéfinies d'AutoCAD : six vues orthogonales, qui regardent un côté du modèle de face, et quatre vues isométriques, qui regardent vers le bas depuis un coin. Rien ne bouge dans le dessin. VUE lance `-VUE`, la forme en ligne de commande : sa première invite propose `orthoGonal`, qui demande ensuite le côté, et elle accepte aussi directement le nom d'une vue, comme y répondent les menus d'AutoCAD : `-VUE`, puis `isoSO`. Chaque vue cadre tout le dessin et affiche `Régénération du modèle.`.
+VUE (VIEW) oriente la vue vers l'une des dix vues prédéfinies d'AutoCAD, six vues orthogonales, qui regardent un côté du modèle de face, et quatre vues isométriques, qui regardent vers le bas depuis un coin, et garde vos propres vues sous un nom, pour y revenir. Rien ne bouge dans le dessin. VUE lance `-VUE`, la forme en ligne de commande : sa première invite propose `?`, `SUpprimer`, `orthoGonal`, `Rappel`, `SAuver`, `Paramètres` et `Fenêtre`, et elle accepte aussi directement le nom d'une vue prédéfinie, comme y répondent les menus d'AutoCAD : `-VUE`, puis `isoSO`. Chaque vue prédéfinie cadre tout le dessin et affiche `Régénération du modèle.`.
 
-Les contrôles de la vue, en haut à gauche du dessin, listent les mêmes dix vues et lancent `-VUE`, et les faces et les coins du ViewCube y mènent aussi, en laissant le SCU tel quel. Chaque VUE est une étape d'annulation : `U` défait donc la vue, avec le SCU qu'elle a fixé. Tapée avec une apostrophe à l'intérieur d'une autre commande, elle refuse avec `** Régénération nécessaire, commande transparente impossible.`. La 3D de MellowCAD ne connaît que les solides et reste partielle.
+Les contrôles de la vue, en haut à gauche du dessin, listent les mêmes dix vues et lancent `-VUE`, et les faces et les coins du ViewCube y mènent aussi, en laissant le SCU tel quel. Chaque VUE est une étape d'annulation : `U` défait donc la vue, avec le SCU qu'elle a fixé, et défait une vue enregistrée ou supprimée. Les vues nommées sont enregistrées dans le dessin, et dans la table des vues d'un DXF. Tapée avec une apostrophe à l'intérieur d'une autre commande, elle enregistre et liste, et rappelle une vue qui regarde dans la même direction ; celle qui oriente la vue autrement refuse avec `** Régénération nécessaire, commande transparente impossible.`. La 3D de MellowCAD ne connaît que les solides et reste partielle.
 
 - **Commande :** `VUE`
 - **En anglais :** `VIEW`, tapé `_VIEW` dans toutes les langues
@@ -24,11 +25,35 @@ Le moteur la dessine et écrit son historique tel que vous le taperiez : les in
 
 ## Options [#options]
 
+### `?` [#list]
+
+Liste les vues enregistrées, par nom : Entrée les liste toutes, ou tapez des noms et des caractères génériques (`*`, `?`), séparés par des virgules. Chacune est suivie de `o`, pour l'espace objet, et quand aucune ne correspond elle affiche `  Pas de vue correspondante trouvée.`.
+
+### `SUpprimer` (`SU`) [#delete]
+
+Supprime les vues que vous nommez : des noms et des caractères génériques, séparés par des virgules, majuscules ou minuscules. Elle n'affiche rien, ou `Pas de nom de vue correspondant trouvé.` quand aucune ne correspond ; Entrée ne supprime rien.
+
 ### `orthoGonal` (`G`) [#orthographic]
 
 Demande le côté à regarder, `Haut` par défaut, si bien qu'Entrée y donne la vue en plan : `Haut`, `Bas`, `AVant`, `ARrière`, `GAuche` ou `Droite`. Chacune est droite : la vue Haut montre X vers la droite et Y vers le haut, la vue Avant X vers la droite et Z vers le haut, et la vue Bas, vue d'en dessous, X vers la gauche. Tapé à la première invite, chaque côté fonctionne sans l'option.
 
 Chacune oriente aussi le SCU face à vous, à partir des axes du SCG quel qu'ait été le SCU, avec son origine en `0,0,0`, comme le fait l'option orthogonale de [`SCU`](/docs/commands/ucs) : après Avant, son plan XY est la face avant, si bien que ce que vous dessinez se trouve à plat sur l'écran, et le SCU s'appelle `*AVANT*`. Après Haut, il a les axes du SCG, et s'appelle `*HAUT*`.
+
+### `Rappel` (`R`) [#restore]
+
+Rappelle une vue enregistrée par son nom, majuscules ou minuscules : d'où elle regardait, son basculement, son centre, sa hauteur et sa largeur, ajustées à la fenêtre telle qu'elle est maintenant. Elle rappelle aussi le SCU enregistré avec elle, et son style visuel, sauf qu'un style 3D laisse Filaire 2D tel quel. Un nom non enregistré est refusé et demandé à nouveau, et un caractère générique affiche `Nom vue incorrect.`.
+
+### `SAuver` (`SA`) [#save]
+
+Enregistre la vue à l'écran sous un nom, avec le SCU et le style visuel, et affiche `VUESCU = 1  SCU sera enregistré avec la vue`. Un nom déjà enregistré demande s'il faut le remplacer, ce qu'il ne fait pas par défaut. Un nom avec un caractère générique, `<`, `>` ou un guillemet affiche `Nom vue incorrect.` et est demandé à nouveau ; Entrée n'enregistre rien.
+
+### `Paramètres` (`P`) [#settings]
+
+Proposée comme dans AutoCAD, mais pas encore là : elle affiche `Choix de l'option incorrect.`.
+
+### `Fenêtre` (`F`) [#window]
+
+Enregistre une fenêtre de la vue sous un nom, sans l'afficher : donnez le nom, puis deux coins opposés. Une vue enregistrée ainsi ne garde pas de SCU, et remplace sans demander une vue du même nom. Entrée ou une mauvaise réponse à un coin affiche `Spécification de fenêtre non valable.` et reprend la fenêtre depuis le début.
 
 ### `isoSO` (`SO`) [#swiso]
 
@@ -48,11 +73,15 @@ Isométrique nord-ouest : regarde vers le bas depuis le coin arrière gauche, e
 
 ## Ce qu'elle ne fait pas encore [#missing]
 
-Les vues nommées : `orthoGonal` est la seule option que liste la première invite, là où celle d'AutoCAD liste aussi `?`, Supprimer, Rappel, Sauver, Paramètres et Fenêtre, et un nom tapé là est refusé. Le Gestionnaire de vues, que VUE ouvre dans AutoCAD. Sans rien de dessiné, une vue garde le zoom, là où AutoCAD cadre les limites du dessin. UCSORTHO et UCSBASE comme variables : une vue orthogonale aligne toujours le SCU, à partir des axes du SCG. Le SCU aligné dans la liste `Précédent` de [`SCU`](/docs/commands/ucs).
+`Paramètres` : l'arrière-plan d'une vue, son cliché des calques, sa catégorie, sa coupe 3D, un style visuel à part, et si une vue garde le SCU (toujours, ici). Le Gestionnaire de vues, que VUE ouvre dans AutoCAD. Les vues en perspective. Sans rien de dessiné, une vue prédéfinie garde le zoom, là où AutoCAD cadre les limites du dessin. UCSORTHO et UCSBASE comme variables : une vue orthogonale aligne toujours le SCU, à partir des axes du SCG. Le SCU aligné dans la liste `Précédent` de [`SCU`](/docs/commands/ucs).
 
 [Ce qu'elle fait et ce qui lui manque, en détail (en anglais)](https://github.com/ovelilla/mellowcad/blob/main/docs/coverage/view.md#-view--view---v--v--es--vista--vista---vi--vi--pt-br--vista---v--vista--v--vistadd--fr--vue---vu--vue--vu--ddview--it--vista---v--vista--v--ddview--de--ausschnt---as--ausschnt--as--ddview--ru--вид--вид--диалвид--pl--widok---wid--widok--wid--odwidok--cs--pohled---ph--pohled--ph--diapohled--hu--nézet---n--nézet--n--dpnézet)
 
 ## Questions [#questions]
+
+### Comment enregistrer une vue dans AutoCAD ?
+
+Tapez `-VUE`, puis `SAuver` et un nom : la vue à l'écran est gardée, avec son SCU. `-VUE`, `Rappel` et le nom la rappellent. `Fenêtre` enregistre plutôt une fenêtre de la vue, désignée par deux coins.
 
 ### Comment avoir une vue isométrique dans AutoCAD ?
 
@@ -64,15 +93,11 @@ Tapez `-VUE`, puis `isoSO` pour l'isométrique sud-ouest ; `isoSE`, `isoNE` et 
 
 ### Pourquoi mon SCU a-t-il changé après une vue de face ?
 
-Une vue orthogonale oriente le SCU face à vous, pour que ce que vous dessinez se trouve dans le plan de l'écran. [`SCU`](/docs/commands/ucs) puis Entrée ramènent au SCG ; `U` défait la vue et son SCU ensemble.
-
-### Une vue isométrique est-elle la même chose qu'un dessin isométrique ?
-
-Non. Une vue isométrique regarde un modèle 3D depuis un coin. Un dessin isométrique est en 2D, dessiné sur les plans isométriques avec le style isométrique de RESOL, que MellowCAD n'a pas encore.
+Une vue orthogonale oriente le SCU face à vous, pour que ce que vous dessinez se trouve dans le plan de l'écran ; une vue enregistrée rappelle le SCU avec lequel elle a été enregistrée. [`SCU`](/docs/commands/ucs) puis Entrée ramènent au SCG ; `U` défait la vue et son SCU ensemble.
 
 ### Où est le Gestionnaire de vues ?
 
-VUE lance `-VUE` sur la ligne de commande : il n'y a pas de Gestionnaire de vues, et les vues nommées (Sauver, Rappel) ne sont pas encore là.
+VUE lance `-VUE` sur la ligne de commande : il n'y a pas de Gestionnaire de vues, mais les vues nommées sont là : `SAuver`, `Rappel`, `Fenêtre`, `SUpprimer` et `?` pour les lister.
 
 ## Commandes associées [#related]
 

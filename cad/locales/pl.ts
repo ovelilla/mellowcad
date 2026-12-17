@@ -2254,7 +2254,16 @@ export const pl: EngineLocale = {
         "Rotate": "Obróć"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "USuń",
         "Orthographic": "prostoKątny",
+        "Restore": "przyWróć",
+        "Save": "zApisz",
+        "sEttings": "usTawienia",
+        "Window": "Okno",
+        "Categorize": "kLasyfikuj",
+        "lAyer": "waRstwa",
+        "Ucs": "LUW",
         "Top": "Góra",
         "Bottom": "Dół",
         "Front": "Przód",
@@ -2264,7 +2273,9 @@ export const pl: EngineLocale = {
         "SWiso": "SWIzo",
         "SEiso": "SEIzo",
         "NEiso": "NEIzo",
-        "NWiso": "NWIzo"
+        "NWiso": "NWIzo",
+        "Yes": "Tak",
+        "No": "Nie"
       },
       "NAVVCUBE": {
         "ON": "Tak",
@@ -2920,6 +2931,17 @@ export const pl: EngineLocale = {
       "zoomScaleFactor": "Podaj współczynnik skali (nX lub nXP)",
       "viewOption": "Podaj opcję",
       "viewOrthographic": "Podaj opcję",
+      "viewListNames": "Podaj nazwy widoków do wyświetlenia",
+      "viewDeleteNames": "Podaj nazwy widoków do usunięcia",
+      "viewRestoreName": "Podaj nazwę widoku do przywrócenia",
+      "viewSaveName": "Podaj nazwę widoku do zapisania",
+      "viewReplace": [
+        "Widok \"",
+        [
+          "name"
+        ],
+        "\" już istnieje. Zastąpić go?"
+      ],
       "elevDefaultElevation": "Określ nowy poziom domyślny",
       "elevDefaultThickness": "Określ nową grubość domyślną",
       "ltscaleFactor": "Podaj nowy współczynnik skali rodzaju linii",
@@ -3518,6 +3540,7 @@ export const pl: EngineLocale = {
       "ucsZdepth": "spaced",
       "undoEverything": "open",
       "viewOrthographic": "spaced",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "spaced",
       "enterPatternNameOrVaries": "open",
@@ -6252,6 +6275,26 @@ export const pl: EngineLocale = {
       "regeneratingModel": "Ponowne generowanie modelu.",
       "regenQueued": "Oczekiwanie na ponowne generowanie.",
       "requiresRegen": "** Wymagane ponowne wygenerowanie, niemożliwy tryb nakładkowy.",
+      "viewUcsSaved": "UCSVIEW = 1  LUW zostanie zapisany z widokami",
+      "savedViewsHeader": "Zapisane widoki:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Obszar"
+      ],
+      "viewNameColumn": "Nazwa widoku",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  Nie znaleziono pasujących widoków.",
+      "noMatchingViewNames": "Nie znaleziono widoków o pasujących nazwach.",
+      "invalidViewName": "Niewłaściwa nazwa obiektu typu widok.",
+      "viewNotFound": [
+        "Nie można znaleźć elementu widok \"",
+        [
+          "name"
+        ],
+        "\"."
+      ],
       "panExit": "Naciśnij klawisz ESC lub ENTER, aby wyjść, lub kliknij prawym przyciskiem myszy, aby wyświetlić menu skrótów.",
       "orbitExit": "Naciśnij klawisz ESC lub ENTER, aby wyjść, lub kliknij prawym przyciskiem myszy, aby wyświetlić menu skrótów.",
       "requiresTwoPointsOrDisplacement": "Wymagane dwa punkty lub przesunięcie i naciśnięcie klawisza ENTER.",

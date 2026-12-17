@@ -38,8 +38,9 @@ export interface DxfFile {
  * RASTERVARIABLES and ACAD_IMAGE_DICT, which names them, found through the
  * root dictionary; the tables' (table/t00), each TABLESTYLE and
  * ACAD_TABLESTYLE, which names them, found so too; the multileaders'
- * (mleader/m02), each MLEADERSTYLE and ACAD_MLEADERSTYLE. Every other object
- * is skipped.
+ * (mleader/m02), each MLEADERSTYLE and ACAD_MLEADERSTYLE; the visual styles,
+ * which a named view names by handle (view/x090). Every other object is
+ * skipped.
  */
 const OBJECTS_READ: ReadonlySet<string> = new Set([
   "WIPEOUTVARIABLES",
@@ -48,6 +49,7 @@ const OBJECTS_READ: ReadonlySet<string> = new Set([
   "RASTERVARIABLES",
   "TABLESTYLE",
   "MLEADERSTYLE",
+  "VISUALSTYLE",
 ])
 
 /**

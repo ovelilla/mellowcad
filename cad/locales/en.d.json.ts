@@ -1479,7 +1479,16 @@ declare const source: {
         "Rotate": string
       }
       "VIEW": {
+        "?": string
+        "Delete": string
         "Orthographic": string
+        "Restore": string
+        "Save": string
+        "sEttings": string
+        "Window": string
+        "Categorize": string
+        "lAyer": string
+        "Ucs": string
         "Top": string
         "Bottom": string
         "Front": string
@@ -1490,6 +1499,8 @@ declare const source: {
         "SEiso": string
         "NEiso": string
         "NWiso": string
+        "Yes": string
+        "No": string
       }
       "NAVVCUBE": {
         "ON": string
@@ -2092,6 +2103,11 @@ declare const source: {
       "zoomScaleFactor": string
       "viewOption": string
       "viewOrthographic": string
+      "viewListNames": string
+      "viewDeleteNames": string
+      "viewRestoreName": string
+      "viewSaveName": string
+      "viewReplace": string
       "elevDefaultElevation": string
       "elevDefaultThickness": string
       "ltscaleFactor": string
@@ -2644,6 +2660,7 @@ declare const source: {
       "ucsZdepth": string
       "undoEverything": string
       "viewOrthographic": string
+      "viewReplace": string
       "sliceStartOr": string
       "solidHeightTopOr": string
       "sweepAlign": string
@@ -3045,6 +3062,15 @@ declare const source: {
       "regeneratingModel": string
       "regenQueued": string
       "requiresRegen": string
+      "viewUcsSaved": string
+      "savedViewsHeader": string
+      "viewListHeader": string
+      "viewNameColumn": string
+      "viewModelSpace": string
+      "noMatchingViews": string
+      "noMatchingViewNames": string
+      "invalidViewName": string
+      "viewNotFound": string
       "panExit": string
       "orbitExit": string
       "requiresTwoPointsOrDisplacement": string

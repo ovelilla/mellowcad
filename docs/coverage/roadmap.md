@@ -20,7 +20,7 @@ us to walk again, whereas a command costs the same before or after it.
    the viewport controls' view menu and the navigation bar (Pan, Zoom, Orbit). Left, each a gap of
    its own: perspective,
    the ViewCube Settings dialog and its variables, SteeringWheels and
-   ShowMotion, named views, the dynamic UCS (UCSDETECT), UCSFOLLOW, and the tracking label of
+   ShowMotion, the View Manager and -VIEW's sEttings, the dynamic UCS (UCSDETECT), UCSFOLLOW, and the tracking label of
    OTRACK.
 
 4. **3D solids** — under way: a B-rep kernel of our own (no third-party one), drawn on the canvas

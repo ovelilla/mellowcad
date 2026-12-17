@@ -2201,7 +2201,16 @@ export const de: EngineLocale = {
         "Rotate": "Drehen"
       },
       "VIEW": {
+        "?": "?",
+        "Delete": "LÖschen",
         "Orthographic": "Orthogonal",
+        "Restore": "Holen",
+        "Save": "Speichern",
+        "sEttings": "Einstellungen",
+        "Window": "Fenster",
+        "Categorize": "Kategorisieren",
+        "lAyer": "LAyerstatus",
+        "Ucs": "Bks",
         "Top": "OBen",
         "Bottom": "Unten",
         "Front": "Vorne",
@@ -2211,7 +2220,9 @@ export const de: EngineLocale = {
         "SWiso": "SWIso",
         "SEiso": "SOIso",
         "NEiso": "NOIso",
-        "NWiso": "NWIso"
+        "NWiso": "NWIso",
+        "Yes": "Ja",
+        "No": "Nein"
       },
       "NAVVCUBE": {
         "ON": "EIN",
@@ -2867,6 +2878,17 @@ export const de: EngineLocale = {
       "zoomScaleFactor": "Skalierfaktor eingeben (nX oder nXP)",
       "viewOption": "Option eingeben",
       "viewOrthographic": "Option eingeben",
+      "viewListNames": "Aufzulistende(n) Ansichtsnamen eingeben",
+      "viewDeleteNames": "Zu löschende(n) Ansichtsnamen eingeben",
+      "viewRestoreName": "Zu holenden Ansichtsnamen eingeben",
+      "viewSaveName": "Zu speichernden Ansichtsnamen eingeben",
+      "viewReplace": [
+        "Ansicht \"",
+        [
+          "name"
+        ],
+        "\" ist bereits vorhanden. Bitte ersetzen.?"
+      ],
       "elevDefaultElevation": "Neue Standard-Erhebung angeben",
       "elevDefaultThickness": "Neue Standard-Objekthöhe angeben",
       "ltscaleFactor": "Neuen Linientyp für Skalierfaktor eingeben",
@@ -3466,6 +3488,7 @@ export const de: EngineLocale = {
       "ucsZdepth": "tight",
       "undoEverything": "open",
       "viewOrthographic": "tight",
+      "viewReplace": "open",
       "sliceStartOr": "spaced",
       "solidHeightTopOr": "beforeTail",
       "enterPatternNameOrVaries": "open",
@@ -6134,6 +6157,26 @@ export const de: EngineLocale = {
       "regeneratingModel": "Regeneriert Modell.",
       "regenQueued": "Regen auf Warteschlange gesetzt.",
       "requiresRegen": "** Regenerierung erforderlich, kann nicht transparent sein.",
+      "viewUcsSaved": "UCSVIEW = 1  BKS wird mit Ansicht gespeichert",
+      "savedViewsHeader": "Gesicherte Ansichten:",
+      "viewListHeader": [
+        [
+          "column"
+        ],
+        "  Bereich"
+      ],
+      "viewNameColumn": "Ansichtsname",
+      "viewModelSpace": "M",
+      "noMatchingViews": "  Keine entsprechenden Ansichten gefunden.",
+      "noMatchingViewNames": "Keine passenden Ansichtsnamen gefunden.",
+      "invalidViewName": "Ungültiger Ansicht Name.",
+      "viewNotFound": [
+        "Kann Ansicht \"",
+        [
+          "name"
+        ],
+        "\" nicht finden."
+      ],
       "panExit": "Mit ESC oder EINGABETASTE beenden oder rechte Maustaste klicken, um das Kontextmenü zu aktivieren.",
       "orbitExit": "Mit ESC oder EINGABETASTE beenden oder rechte Maustaste klicken, um das Kontextmenü zu aktivieren.",
       "requiresTwoPointsOrDisplacement": "Benötigt zwei Punkte oder eine Verschiebung gefolgt von der Eingabetaste.",

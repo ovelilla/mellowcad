@@ -107,12 +107,13 @@ Decisions added or changed in the execution:
 What stays **unverified** or **Missing** is in `docs/coverage/view.md` and
 `docs/coverage/workspace.md`. Worth a later probe:
 
-- whether a twist alone (PLAN in a turned view) regenerates on U;
+- ~~whether a twist alone regenerates on U~~: it does (p386, 2026-12-17, with the named views);
 - the Shift orbit's words inside a command, and a ViewCube drag's own undo step (VIEW-D64);
 - the ViewCube's landing after a drag, if ViewCube Settings is ever built.
 
 Built here only in part: ZOOM's Realtime, Dynamic, Center, Left and Vmax; the real-time menus of
-PAN and 3DORBIT; perspective; named views and the View Manager; VPOINT's dialog and tripod; LIMITS.
+PAN and 3DORBIT; perspective; the View Manager and -VIEW's sEttings (the named views came on
+2026-12-17, p370–p388, d10); VPOINT's dialog and tripod; LIMITS.
 
 **Analogues for the reviews that follow** (roadmap): the UCS review takes UCS Restore's
 not-found words (`ucsUndefined`, VIEW-D23) and the `*TOP*` name after U (VUN-06); the Workspace
