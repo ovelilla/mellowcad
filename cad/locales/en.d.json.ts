@@ -142,6 +142,7 @@ declare const source: {
       "face3d": string
       "mesh3d": string
       "leader": string
+      "mleader": string
       "wipeout": string
       "xline": string
       "ray": string
@@ -795,6 +796,7 @@ declare const source: {
       "PTYPE": string[]
       "SOLID": string[]
       "LEADER": string[]
+      "MLEADER": string[]
       "WIPEOUT": string[]
     }
     "keywords": {
@@ -1738,6 +1740,27 @@ declare const source: {
         "Copy": string
         "Mtext": string
       }
+      "MLEADER": {
+        "Text": string
+        "Landing": string
+        "Content": string
+        "Options": string
+        "arrowHead": string
+        "Mtext": string
+        "End": string
+        "Leader": string
+        "lAnding": string
+        "Maxpoints": string
+        "First": string
+        "Second": string
+        "eXit": string
+        "Straight": string
+        "sPline": string
+        "None": string
+        "Yes": string
+        "No": string
+        "Block": string
+      }
       "WIPEOUT": {
         "Frames": string
         "Polyline": string
@@ -1751,6 +1774,29 @@ declare const source: {
       }
     }
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": string
+        "arrowHead": string
+        "Landing": string
+        "Options": string
+      }
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": string
+        "Landing": string
+        "Options": string
+      }
+      "mleaderBlockInsertionOr": {
+        "arrowHead": string
+        "Landing": string
+        "Options": string
+      }
+      "mleaderOption": {
+        "Content": string
+      }
+      "mleaderContentType": {
+        "Mtext": string
+        "None": string
+      }
       "loftOption": {
         "MOde": string
       }
@@ -2631,6 +2677,46 @@ declare const source: {
       "leaderNextLine": string
       "leaderAnnotationOption": string
       "leaderCopyObject": string
+      "mleaderArrowheadOr": string
+      "mleaderArrowheadOrTyped": string
+      "mleaderLandingOr": string
+      "mleaderLandingOrTyped": string
+      "mleaderTextCornerOr": string
+      "mleaderTextCornerOrTyped": string
+      "mleaderBlockInsertionOr": string
+      "mleaderOption": string
+      "mleaderNextPointOrEnd": string
+      "mleaderLeaderType": string
+      "mleaderUseLanding": string
+      "mleaderContentType": string
+      "mleaderNextPoint": string
+      "mleaderArrowhead": string
+      "mleaderLanding": string
+      "mleaderOppositeCorner": string
+      "mleaderLandingDistance": string
+      "mleaderMaxPoints": string
+      "mleaderFirstAngle": string
+      "mleaderSecondAngle": string
+      "mleaderBlockName": string
+      "mleaderSelectMtext": string
+      "mleaderDefaultLandingFirst": string
+      "mleaderDefaultArrowheadFirst": string
+      "mleaderDefaultContentFirst": string
+      "mleaderDefaultOptions": string
+      "mleaderDefaultLeaderType": string
+      "mleaderDefaultLanding": string
+      "mleaderDefaultContentType": string
+      "mleaderDefaultMaxpoints": string
+      "mleaderDefaultFirstAngle": string
+      "mleaderDefaultSecondAngle": string
+      "mleaderDefaultExit": string
+      "mleaderDefaultEnd": string
+      "mleaderDefaultYes": string
+      "mleaderDefaultStraight": string
+      "mleaderDefaultSpline": string
+      "mleaderDefaultNone": string
+      "mleaderDefaultBlock": string
+      "mleaderDefaultMtext": string
       "wipeoutFirstPoint": string
       "wipeoutSecondPoint": string
       "wipeoutNextPointOr": string
@@ -3524,6 +3610,8 @@ declare const source: {
       "cannotFindBlock": string
       "blockNameNotValid": string
       "leaderCopyRefused": string
+      "mleaderMtextReplaced": string
+      "requiresPositiveIntegerOnly": string
       "listLeaderNormal": string
       "listLeaderHorizontal": string
       "listLeaderVertex": string
@@ -3596,6 +3684,19 @@ declare const source: {
       "measurePerimeter": string
     }
     "keywordLabels": {
+      "MLEADER": {
+        "Text": string
+        "Landing": string
+        "Content": string
+        "arrowHead": string
+        "Mtext": string
+        "Leader": string
+        "lAnding": string
+        "Maxpoints": string
+        "First": string
+        "Second": string
+        "eXit": string
+      }
       "CIRCLE": {
         "Ttr": string
       }
@@ -3792,6 +3893,35 @@ declare const source: {
       }
     }
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": string
+      }
+      "mleaderLandingOrTyped": {
+        "arrowHead": string
+      }
+      "mleaderTextCornerOr": {
+        "Text": string
+        "arrowHead": string
+        "Landing": string
+        "Options": string
+      }
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": string
+        "Landing": string
+        "Options": string
+      }
+      "mleaderBlockInsertionOr": {
+        "arrowHead": string
+        "Landing": string
+        "Options": string
+      }
+      "mleaderOption": {
+        "Content": string
+      }
+      "mleaderContentType": {
+        "Mtext": string
+        "None": string
+      }
       "extrudePathOr": {
         "Taper": string
       }

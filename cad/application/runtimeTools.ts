@@ -79,6 +79,7 @@ import { SolidTool } from "./tools/SolidTool"
 import { Face3dTool } from "./tools/Face3dTool"
 import { Mesh3dTool } from "./tools/Mesh3dTool"
 import { LeaderTool } from "./tools/LeaderTool"
+import { MLeaderTool } from "./tools/MLeaderTool"
 import { WipeoutTool } from "./tools/WipeoutTool"
 import { DivideTool } from "./tools/DivideTool"
 import { ListTool } from "./tools/ListTool"
@@ -160,6 +161,7 @@ export function defaultTools(
     new Face3dTool(),
     new Mesh3dTool(),
     new LeaderTool(),
+    new MLeaderTool(),
     new WipeoutTool(),
     new DivideTool("divide", "divide"),
     new DivideTool("measure", "measuresegments"),

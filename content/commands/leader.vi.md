@@ -3,7 +3,7 @@ title: "Lệnh LEADER (đường dẫn chú thích) trong AutoCAD"
 metaTitle: "Lệnh LEADER (LEAD) ghi chú thích trong CAD"
 description: "Lệnh LEADER (LEAD): đường dẫn từ mũi tên đến dòng chú thích, đoạn móc ngang, các lựa chọn định dạng và khác gì MLEADER. Dùng thử miễn phí trên trình duyệt."
 figure: "Một lỗ và ghi chú của nó: LEADER từ mép đường tròn, hai điểm, rồi hai dòng chữ; đoạn cuối đi lên, nên một đoạn móc ngang nối nó với chữ."
-sourceHash: "3e9e26bfe826"
+sourceHash: "1d4fa0367f4f"
 ---
 
 Lệnh LEADER vẽ một đường từ mũi tên đến một ghi chú. Chọn điểm đầu, nơi đặt mũi tên, rồi bao nhiêu điểm tùy ý; từ điểm thứ hai, dòng nhắc đưa ra <Keyword id="Annotation" />, mà Enter cũng chọn, <Keyword id="Format" /> và <Keyword id="Undo" />. Enter ở hai điểm đầu tiên kết thúc lệnh và không vẽ gì. Sau đó nhập ghi chú từng dòng một, Enter sau mỗi dòng, và Enter ở một dòng trống để kết thúc: đường dẫn và chữ của nó, một văn bản nhiều dòng, được tạo cùng nhau trong một bước, trên lớp hiện hành với màu, kiểu đường và độ dày nét hiện hành.
@@ -28,7 +28,7 @@ Hủy điểm cuối cùng và hỏi lại điểm đó. Ở điểm thứ hai k
 
 ## Missing
 
-Các chú thích Tolerance và Block: MellowCAD không có đối tượng dung sai hình học, và không chèn được khối từ bên trong LEADER, nên dòng nhắc lựa chọn liệt kê Copy, None và Mtext. Các kiểu mũi tên khác ngoài tam giác kín tô đặc, và màu, độ dày nét riêng của đường dẫn lấy từ kiểu kích thước. QLEADER và MLEADER, đường dẫn nhanh và đa đường dẫn chú thích (multileader), chưa có: các đa đường dẫn chú thích của file DXF vẫn mở và lưu lại được, nhưng không lệnh nào tạo hay sửa đường dẫn của chúng.
+Các chú thích Tolerance và Block: MellowCAD không có đối tượng dung sai hình học, và không chèn được khối từ bên trong LEADER, nên dòng nhắc lựa chọn liệt kê Copy, None và Mtext. Các kiểu mũi tên khác ngoài tam giác kín tô đặc, và màu, độ dày nét riêng của đường dẫn lấy từ kiểu kích thước. QLEADER, đường dẫn nhanh, chưa có; MLEADER tạo đa đường dẫn chú thích (multileader).
 
 ## Questions
 
@@ -38,7 +38,7 @@ Các chú thích Tolerance và Block: MellowCAD không có đối tượng dung 
 
 ### LEADER và MLEADER khác nhau thế nào?
 
-LEADER là lệnh cũ hơn: một đường dẫn và một chữ riêng mà đường dẫn đi theo. MLEADER, lệnh AutoCAD hiện khuyên dùng, tạo một đối tượng đa đường dẫn chú thích (multileader) duy nhất, có kiểu riêng và nhiều đường dẫn tới một ghi chú. MellowCAD có LEADER; nó mở và lưu cả đường dẫn chú thích lẫn đa đường dẫn chú thích của file DXF, nhưng không có MLEADER để tạo hay sửa chúng.
+LEADER là lệnh cũ hơn: một đường dẫn và một chữ riêng mà đường dẫn đi theo. MLEADER, lệnh AutoCAD hiện khuyên dùng, tạo một đối tượng đa đường dẫn chú thích (multileader) duy nhất, có kiểu riêng và nhiều đường dẫn tới một ghi chú. MellowCAD có cả hai lệnh, và mở, lưu cả đường dẫn chú thích lẫn đa đường dẫn chú thích của file DXF; MLEADEREDIT, lệnh thêm và bớt đường dẫn của một đa đường dẫn chú thích, chưa có.
 
 ### Cách ghi chú thích có đường dẫn trong CAD?
 

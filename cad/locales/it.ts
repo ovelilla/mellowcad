@@ -145,6 +145,7 @@ export const it: EngineLocale = {
       "solid": "Solido 2D",
       "face3d": "Faccia 3D",
       "leader": "Direttrice",
+      "mleader": "Multidirettrice",
       "wipeout": "Entità coprente",
       "xline": "Linea di costruzione",
       "ray": "Raggio",
@@ -1517,6 +1518,10 @@ export const it: EngineLocale = {
       "LEADER": [
         "DIRETTRICE"
       ],
+      "MLEADER": [
+        "MULTIDIR",
+        "MLD"
+      ],
       "WIPEOUT": [
         "ENTCOPR"
       ]
@@ -2462,6 +2467,27 @@ export const it: EngineLocale = {
         "Copy": "Copia",
         "Mtext": "testoM"
       },
+      "MLEADER": {
+        "Text": "Testo",
+        "Landing": "Linea",
+        "Content": "Contenuto",
+        "Options": "Opzioni",
+        "arrowHead": "Punta",
+        "Mtext": "Testom",
+        "End": "FIne",
+        "Leader": "DIrettrice",
+        "lAnding": "COllegamento",
+        "Maxpoints": "Punti",
+        "First": "priMo",
+        "Second": "seconDO",
+        "eXit": "UScita",
+        "Straight": "DRitta",
+        "sPline": "SPline",
+        "None": "NEssuno",
+        "Yes": "Sì",
+        "No": "No",
+        "Block": "BLocco"
+      },
       "WIPEOUT": {
         "Frames": "Cornici",
         "Polyline": "Polilinea",
@@ -2475,6 +2501,29 @@ export const it: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "PReimmettere",
+        "arrowHead": "Punta",
+        "Landing": "Linea",
+        "Options": "Opzioni"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Punta",
+        "Landing": "Linea",
+        "Options": "Opzioni"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Punta",
+        "Landing": "Linea",
+        "Options": "OPzioni"
+      },
+      "mleaderOption": {
+        "Content": "Contenuto"
+      },
+      "mleaderContentType": {
+        "Mtext": "TEstom",
+        "None": "NEssuno"
+      },
       "loftOption": {
         "MOde": "MOdalità"
       },
@@ -3462,6 +3511,46 @@ export const it: EngineLocale = {
       "leaderNextLine": "Digitare la riga successiva del testo di annotazione",
       "leaderAnnotationOption": "Digitare un'opzione di annotazione",
       "leaderCopyObject": "Selezionare un oggetto da copiare",
+      "mleaderArrowheadOr": "Specificare la posizione della punta della freccia della direttrice o",
+      "mleaderArrowheadOrTyped": "Specificare la posizione della punta della freccia della direttrice o",
+      "mleaderLandingOr": "Specificare la posizione del punto di collegamento della direttrice o",
+      "mleaderLandingOrTyped": "Specificare la posizione del punto di collegamento della direttrice o",
+      "mleaderTextCornerOr": "Specificare il primo angolo del testo o",
+      "mleaderTextCornerOrTyped": "Specificare il primo angolo del testo o",
+      "mleaderBlockInsertionOr": "Specificare il punto di inserimento del blocco o",
+      "mleaderOption": "Immettere un'opzione",
+      "mleaderNextPointOrEnd": "Specificare il punto successivo o",
+      "mleaderLeaderType": "Selezionare un tipo di direttrice",
+      "mleaderUseLanding": "Utilizzare la linea di collegamento",
+      "mleaderContentType": "Selezionare un tipo di contenuto",
+      "mleaderNextPoint": "Specificare il punto successivo",
+      "mleaderArrowhead": "Specificare la posizione della punta della freccia della direttrice",
+      "mleaderLanding": "Specificare la posizione della linea di collegamento della direttrice",
+      "mleaderOppositeCorner": "Specificare angolo opposto",
+      "mleaderLandingDistance": "Specificare la distanza fissa della linea di collegamento",
+      "mleaderMaxPoints": "Immettere il numero massimo di punti per la linea direttrice",
+      "mleaderFirstAngle": "Immettere il primo vincolo angolo",
+      "mleaderSecondAngle": "Immettere il secondo vincolo angolo",
+      "mleaderBlockName": "Digitare il nome del blocco",
+      "mleaderSelectMtext": "Selezionare un oggetto Testom",
+      "mleaderDefaultLandingFirst": "Linea di collegamento direttrice prima",
+      "mleaderDefaultArrowheadFirst": "Punta della freccia direttrice prima",
+      "mleaderDefaultContentFirst": "Contenuto prima",
+      "mleaderDefaultOptions": "OPzioni",
+      "mleaderDefaultLeaderType": "tipo di DIrettrice",
+      "mleaderDefaultLanding": "linea di COllegamento direttrice",
+      "mleaderDefaultContentType": "tipo di Contenuto",
+      "mleaderDefaultMaxpoints": "max Punti",
+      "mleaderDefaultFirstAngle": "priMo angolo",
+      "mleaderDefaultSecondAngle": "seconDO angolo",
+      "mleaderDefaultExit": "opzioni di UScita",
+      "mleaderDefaultEnd": "Fine",
+      "mleaderDefaultYes": "Sì",
+      "mleaderDefaultStraight": "DRitta",
+      "mleaderDefaultSpline": "SPline",
+      "mleaderDefaultNone": "NEssuno",
+      "mleaderDefaultBlock": "BLocco",
+      "mleaderDefaultMtext": "TEstom",
       "wipeoutFirstPoint": "Specificare il primo punto o",
       "wipeoutSecondPoint": "Specificare punto successivo",
       "wipeoutNextPointOr": "Specificare punto successivo o",
@@ -9013,6 +9102,17 @@ export const it: EngineLocale = {
       ],
       "blockNameNotValid": "Il nome blocco non è valido.",
       "leaderCopyRefused": "Selezionare un oggetto testom, testo, riferimento di blocco o tolleranza.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " oggetto Testom rimosso, ",
+        [
+          "added"
+        ],
+        " oggetto Multidirettrice aggiunto."
+      ],
+      "requiresPositiveIntegerOnly": "Richiede un numero intero positivo.",
       "listLeaderNormal": [
         "Normale:               X=",
         [
@@ -9472,6 +9572,19 @@ export const it: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "preimmettere Testo",
+        "Landing": "Linea di collegamento direttrice prima",
+        "Content": "Contenuto prima",
+        "arrowHead": "Punta della freccia direttrice prima",
+        "Mtext": "selezionare Testom",
+        "Leader": "tipo di DIrettrice",
+        "lAnding": "linea di COllegamento",
+        "Maxpoints": "max Punti",
+        "First": "priMo angolo",
+        "Second": "seconDO angolo",
+        "eXit": "opzioni di UScita"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (tangente tangente raggio)"
       },
@@ -9668,6 +9781,35 @@ export const it: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "Linea di collegamento direttrice prima"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "Punta della freccia direttrice prima"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "PReimmettere testo",
+        "arrowHead": "Punta della freccia direttrice prima",
+        "Landing": "Linea di collegamento direttrice prima",
+        "Options": "Opzioni"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Punta della freccia direttrice prima",
+        "Landing": "Linea di collegamento direttrice prima",
+        "Options": "Opzioni"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Punta della freccia direttrice prima",
+        "Landing": "Linea di collegamento direttrice prima",
+        "Options": "OPzioni"
+      },
+      "mleaderOption": {
+        "Content": "tipo di Contenuto"
+      },
+      "mleaderContentType": {
+        "Mtext": "TEstom",
+        "None": "NEssuno"
+      },
       "extrudePathOr": {
         "Taper": "Angolo di rastremazione"
       },

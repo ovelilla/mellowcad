@@ -9,6 +9,7 @@ SOLID ["SO"] "2D Solid"
 3DFACE ["3F"] "3D Face"
 3DMESH [] "3D Mesh"
 LEADER ["LEAD"] "Leader"
+MLEADER ["MLD"] "Multileader"
 WIPEOUT [] "Wipeout"
 DIVIDE ["DIV"] "Divide"
 MEASURE ["ME"] "Measure"
@@ -193,6 +194,7 @@ solid "2D Solid" SO
 face3d "3D Face" 3F
 mesh3d "3D Mesh" 3DMESH
 leader "Leader" LEAD
+mleader "Multileader" MLD
 wipeout "Wipeout" WIPEOUT
 divide "Divide" DIV
 measuresegments "Measure" ME
@@ -9992,6 +9994,252 @@ Specify next point or
 > copy refused
   prompt| Select an object to copy:
   error| Please select an mtext, text, block reference, or tolerance object.
+
+## MLEADER
+> start
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  options: -
+  canvas: -
+  properties: -
+  cycling: -
+> MLEADER
+  prompt: MLEADER Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>:
+  asks: ""
+  tip: Specify leader arrowhead location or
+  dyn: "X,Y"=""||*
+  options: [T] pre enter Text, [L] leader Landing first, [C] Content first, [O] Options
+  command| MLD MLEADER
+> refused
+  prompt| Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>: FOO
+  error| Invalid Input.
+> Options
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <eXit options>:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>:
+> Leader type
+  prompt: MLEADER Select a leader type [Straight/sPline/None] <Straight>:
+  tip: Select a leader type
+  options: [S] Straight, [P] sPline, [N] None
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <eXit options>: L
+> sPline
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Leader type>:
+  tip: Enter an option
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Select a leader type [Straight/sPline/None] <Straight>: P
+> leader lAnding
+  prompt: MLEADER Use landing [Yes/No] <Yes>:
+  tip: Use landing
+  options: [Y] Yes, [N] No
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Leader type>: A
+> Yes
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <leader lAnding>:
+  tip: Enter an option
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Use landing [Yes/No] <Yes>: Y
+> Content type
+  prompt: MLEADER Select a content type [Block/Mtext/None] <Mtext>:
+  tip: Select a content type
+  options: [B] Block, [M] Mtext, [N] None
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <leader lAnding>: C
+> Block
+  prompt: MLEADER Enter block name:
+  asks: "Enter block name"
+  tip: Enter block name:
+  dyn: "Enter block name"=""||*
+  options: -
+  prompt| Select a content type [Block/Mtext/None] <Mtext>: B
+> no such block
+  prompt| Enter block name: NOPE
+  error| Invalid Input.
+> Mtext instead
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Content type>:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Enter block name: *Cancel*
+  command| MLEADER
+  prompt| Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>:
+> Maxpoints
+  prompt: MLEADER Enter the maximum points for leader line <2>:
+  asks: "Enter the maximum points for leader line"
+  tip: Enter the maximum points for leader line
+  dyn: "Enter the maximum points for leader line"=""||*
+  options: -
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Content type>: M
+> refused count
+  prompt| Enter the maximum points for leader line <2>: FOO
+  error| Requires a positive integer.
+> negative
+  prompt| Enter the maximum points for leader line <2>: -5
+  error| Value must be positive.
+> none
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Maxpoints>:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Enter the maximum points for leader line <2>: 0
+> First angle
+  prompt: MLEADER Enter first angle constraint <0>:
+  asks: "Enter first angle constraint"
+  tip: Enter first angle constraint
+  dyn: "Enter first angle constraint"=""||°*
+  options: -
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Maxpoints>: F
+> angle
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <First angle>:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Enter first angle constraint <0>: 15
+> Second angle
+  prompt: MLEADER Enter second angle constraint <0>:
+  asks: "Enter second angle constraint"
+  tip: Enter second angle constraint
+  dyn: "Enter second angle constraint"=""||°*
+  options: -
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <First angle>: S
+> angle
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Second angle>:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Enter second angle constraint <0>: 30
+> lAnding
+  prompt: MLEADER Use landing [Yes/No] <Yes>:
+  tip: Use landing
+  options: [Y] Yes, [N] No
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <Second angle>: A
+> Yes
+  prompt: MLEADER Specify fixed landing distance <8.0000>:
+  asks: "Specify fixed landing distance"
+  tip: Specify fixed landing distance
+  dyn: "Specify fixed landing distance"=""||mm*
+  options: -
+  prompt| Use landing [Yes/No] <Yes>: Y
+> distance
+  prompt: MLEADER Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <leader lAnding>:
+  asks: 
+  tip: Enter an option
+  dyn: 
+  options: [L] Leader type, [A] leader lAnding, [C] Content type, [M] Maxpoints, [F] First angle, [S] Second angle, [X] eXit options
+  prompt| Specify fixed landing distance <8.0000>:
+> eXit
+  prompt: MLEADER Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>:
+  asks: ""
+  tip: Specify leader arrowhead location or
+  dyn: "X,Y"=""||*
+  options: [T] pre enter Text, [L] leader Landing first, [C] Content first, [O] Options
+  prompt| Enter an option [Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options] <leader lAnding>: X
+> arrowhead
+  prompt: MLEADER Specify next point or [End] <End>:
+  tip: Specify next point or
+  options: [E] End
+  prompt| Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>: 0,0
+> next
+  prompt| Specify next point or [End] <End>: @20,10
+> End
+  prompt: MLEADER:
+  asks: "Text"
+  tip: -
+  dyn: "Text"=""||*
+  options: -
+  prompt| Specify next point or [End] <End>: E
+> text
+  prompt: Command:
+  asks: -
+  dyn: -
+> landing first
+  prompt: MLEADER Specify leader landing location or [pre enter Text/leader arrowHead first/Content first/Options] <Options>:
+  asks: ""
+  tip: Specify leader landing location or
+  dyn: "X,Y"=""||*
+  options: [T] pre enter Text, [H] leader arrowHead first, [C] Content first, [O] Options
+  command| MLEADER
+  prompt| Specify leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options] <Options>: L
+> Content first
+  prompt: MLEADER Specify first corner of text or [pre enter Text/select Mtext/leader arrowHead first/leader Landing first/Options] <Options>:
+  tip: Specify first corner of text or
+  options: [T] pre enter Text, [M] select Mtext, [H] leader arrowHead first, [L] leader Landing first, [O] Options
+  prompt| Specify leader landing location or [pre enter Text/leader arrowHead first/Content first/Options] <Options>: C
+> corner
+  prompt: MLEADER Specify opposite corner:
+  tip: Specify opposite corner:
+  options: -
+  prompt| Specify first corner of text or [pre enter Text/select Mtext/leader arrowHead first/leader Landing first/Options] <Options>: 50,50
+> opposite
+  prompt: MLEADER:
+  asks: "Text"
+  tip: -
+  dyn: "Text"=""||*
+  prompt| Specify opposite corner: @80,40
+> text
+  prompt: MLEADER Specify leader arrowhead location:
+  asks: ""
+  tip: Specify leader arrowhead location:
+  dyn: "X,Y"=""||*
+> arrowhead
+  prompt: Command:
+  asks: -
+  tip: -
+  dyn: -
+  prompt| Specify leader arrowhead location: 100,20
+> select Mtext
+  prompt: MLEADER Select an mtext object:
+  command| MLEADER
+  prompt| Specify first corner of text or [pre enter Text/select Mtext/leader arrowHead first/leader Landing first/Options] <Options>: M
+> pick
+  prompt| Select an mtext object:
+> pre enter Text
+  prompt: MLEADER:
+  asks: "Text"
+  dyn: "Text"=""||*
+  prompt| Select an mtext object: *Cancel*
+  command| MLEADER
+  prompt| Specify first corner of text or [pre enter Text/select Mtext/leader arrowHead first/leader Landing first/Options] <Mtext>: T
+> typed
+  prompt: MLEADER Specify first corner of text or [select Mtext/leader arrowHead first/leader Landing first/Options] <Mtext>:
+  asks: ""
+  tip: Specify first corner of text or
+  dyn: "X,Y"=""||*
+  options: [M] select Mtext, [H] leader arrowHead first, [L] leader Landing first, [O] Options
+> LIST
+  prompt: LIST Select objects:
+  asks: -
+  tip: Select objects:
+  dyn: 
+  options: -
+  prompt| Specify first corner of text or [select Mtext/leader arrowHead first/leader Landing first/Options] <Mtext>: *Cancel*
+  command| LIST
+> Last
+  properties: Multileader (1) {Linetype scale=1.00~} 
+  prompt| Select objects: L
+  info| 1 found
+> enter
+  prompt: Command:
+  tip: -
+  dyn: -
+  properties: -
+  prompt| Select objects:
+  info|                   MULTILEADER  Layer: "0"
+                                    Space: Model space
+        Leader Type:        StraightLeader
+        Content Type:       MTextContent
+        Landing:            ON
+        Leader Number:      0
+        Vertex:             X =    100.00, Y =     20.00, Z =      0.00
+        Vertex:             X =     71.23, Y =     47.97, Z =      0.00
+        Multileader style:  Standard
+        Annotative:         NO
 
 ## DIVIDE
 > start

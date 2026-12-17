@@ -145,6 +145,7 @@ export const zhCN: EngineLocale = {
       "solid": "二维实体",
       "face3d": "三维面",
       "leader": "引线",
+      "mleader": "多重引线",
       "wipeout": "区域覆盖",
       "xline": "构造线",
       "ray": "射线",

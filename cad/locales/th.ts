@@ -145,6 +145,7 @@ export const th: EngineLocale = {
       "face3d": "หน้า 3D",
       "mesh3d": "เมช 3D",
       "leader": "เส้นชี้",
+      "mleader": "เส้นชี้หลายเส้น",
       "wipeout": "ไวป์เอาต์",
       "xline": "เส้นช่วยสร้าง",
       "ray": "เส้นรังสี",

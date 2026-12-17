@@ -139,6 +139,7 @@
   "interface.tool.solid": "2D Solid",
   "interface.tool.face3d": "3D Face",
   "interface.tool.leader": "Leader",
+  "interface.tool.mleader": "Multileader",
   "interface.tool.wipeout": "Wipeout",
   "interface.tool.xline": "Construction Line",
   "interface.tool.ray": "Ray",

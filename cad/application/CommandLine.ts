@@ -271,6 +271,7 @@ export const TOOL_COMMANDS: Readonly<Record<string, string>> = {
   face3d: "3DFACE",
   mesh3d: "3DMESH",
   leader: "LEADER",
+  mleader: "MLEADER",
   wipeout: "WIPEOUT",
   divide: "DIVIDE",
   measuresegments: "MEASURE",

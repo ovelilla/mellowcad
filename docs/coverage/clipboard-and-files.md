@@ -351,9 +351,7 @@ greyed, 3D Visualization's Material, Table's style, rows and columns greyed, dir
 height, Geometry's Position X, Y and Z, Table Breaks), TABLESTYLE, TABLEEXPORT,
 fields and formulas, data links, a table broken into fragments, a cell's colours, fill, borders
 and rotation drawn, a table as an edge TRIM and EXTEND cut or reach to (unprobed); of a
-multileader, MLEADER (`Specify leader arrowhead location or [pre enter Text/leader Landing
-first/Content first/Options] <Options>:`, AcDimRes 1201–1261, m00, m02, m03), MLEADEREDIT
-(1301–1354, m12), MLEADERALIGN, MLEADERCOLLECT, MLEADERSTYLE, its grips' menus (the landing's Stretch, Lengthen
+multileader (MLEADER makes one: dimensions.md), MLEADEREDIT (1301–1354, m12), MLEADERALIGN, MLEADERCOLLECT, MLEADERSTYLE, its grips' menus (the landing's Stretch, Lengthen
 Landing, Add Leader; a vertex's Stretch, Add Vertex, Remove Leader: desktop objects/d05, d06;
 42419–42424), its text frame's four grips (d04, d12: the top left moves the content, the top
 right by the drag's Y, the bottom left by its X, the bottom right sizes the frame), its

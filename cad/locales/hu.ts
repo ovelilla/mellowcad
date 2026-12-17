@@ -145,6 +145,7 @@ export const hu: EngineLocale = {
       "solid": "2D tömör",
       "face3d": "3D lap",
       "leader": "Mutató",
+      "mleader": "Többszörös mutató",
       "wipeout": "Kitakarás",
       "xline": "Szerkesztővonal",
       "ray": "Sugár",
@@ -1518,6 +1519,9 @@ export const hu: EngineLocale = {
         "MUTATÓ",
         "MUT"
       ],
+      "MLEADER": [
+        "TMUTATÓ"
+      ],
       "WIPEOUT": [
         "KITAKAR"
       ]
@@ -2463,6 +2467,27 @@ export const hu: EngineLocale = {
         "Copy": "Másol",
         "Mtext": "Bszöveg"
       },
+      "MLEADER": {
+        "Text": "Előre",
+        "Landing": "Mutatóvége",
+        "Content": "tArtalom",
+        "Options": "Beállítások",
+        "arrowHead": "NYílfeje",
+        "Mtext": "bSZöveg",
+        "End": "Vége",
+        "Leader": "Mutató",
+        "lAnding": "vízSZintes",
+        "Maxpoints": "MAxpont",
+        "First": "Első",
+        "Second": "MÁsodik",
+        "eXit": "Kilépési",
+        "Straight": "Egyenes",
+        "sPline": "sPline",
+        "None": "Nincs",
+        "Yes": "Igen",
+        "No": "Nem",
+        "Block": "Blokk"
+      },
       "WIPEOUT": {
         "Frames": "Keretek",
         "Polyline": "Vonallánc",
@@ -2476,6 +2501,29 @@ export const hu: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Előre",
+        "arrowHead": "NYílfeje",
+        "Landing": "Mutatóvége",
+        "Options": "Beállítások"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "NYílfeje",
+        "Landing": "Mutatóvége",
+        "Options": "Beállítások"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "NYílfeje",
+        "Landing": "Mutatóvége",
+        "Options": "Beállítások"
+      },
+      "mleaderOption": {
+        "Content": "tArtalom"
+      },
+      "mleaderContentType": {
+        "Mtext": "BSzöveg",
+        "None": "Nincs"
+      },
       "loftOption": {
         "MOde": "MÓd"
       },
@@ -3464,6 +3512,46 @@ export const hu: EngineLocale = {
       "leaderNextLine": "A feliratozás szövegének következő sora",
       "leaderAnnotationOption": "Válasszon a feliratozási opciók közül",
       "leaderCopyObject": "Válassza ki a másolni kívánt objektumot",
+      "mleaderArrowheadOr": "Adja meg a mutató nyílfejének helyét, vagy",
+      "mleaderArrowheadOrTyped": "Adja meg a mutató nyílfejének helyét, vagy",
+      "mleaderLandingOr": "Adja meg a mutató vízszintes mutatóvégének helyét, vagy",
+      "mleaderLandingOrTyped": "Adja meg a mutató vízszintes mutatóvégének helyét, vagy",
+      "mleaderTextCornerOr": "Adja meg a szöveg első sarkát, vagy",
+      "mleaderTextCornerOrTyped": "Adja meg a szöveg első sarkát, vagy",
+      "mleaderBlockInsertionOr": "Adja meg a blokk beszúrási pontját, vagy",
+      "mleaderOption": "Válasszon az opciók közül, vagy",
+      "mleaderNextPointOrEnd": "Adja meg a következő pontot, vagy",
+      "mleaderLeaderType": "Válasszon mutatótípust",
+      "mleaderUseLanding": "Mutatóvég használata",
+      "mleaderContentType": "Válasszon tartalomtípust",
+      "mleaderNextPoint": "Adja meg a következő pontot",
+      "mleaderArrowhead": "Adja meg a mutató nyílfejének helyét",
+      "mleaderLanding": "Adja meg a mutató vízszintes mutatóvégének helyét",
+      "mleaderOppositeCorner": "Adja meg az ellentétes sarokpontot",
+      "mleaderLandingDistance": "Adja meg a mutatóvég rögzített hosszát",
+      "mleaderMaxPoints": "Adja meg a mutatóvonal pontjainak maximális számát",
+      "mleaderFirstAngle": "Adja meg az első szögkényszert",
+      "mleaderSecondAngle": "Adja meg a második szögkényszert",
+      "mleaderBlockName": "Adjon meg blokknevet",
+      "mleaderSelectMtext": "Válasszon Bszöveg objektumot",
+      "mleaderDefaultLandingFirst": "először a mutató vízszintes Mutatóvége",
+      "mleaderDefaultArrowheadFirst": "először a mutató NYílfeje",
+      "mleaderDefaultContentFirst": "először tArtalom",
+      "mleaderDefaultOptions": "Beállítások",
+      "mleaderDefaultLeaderType": "Mutatótípus",
+      "mleaderDefaultLanding": "mutató víZszintes mutatóvége",
+      "mleaderDefaultContentType": "tArtalom típusa",
+      "mleaderDefaultMaxpoints": "MAxpont",
+      "mleaderDefaultFirstAngle": "ELső szög",
+      "mleaderDefaultSecondAngle": "MÁsodik szög",
+      "mleaderDefaultExit": "Kilépési beállítások",
+      "mleaderDefaultEnd": "Vége",
+      "mleaderDefaultYes": "Igen",
+      "mleaderDefaultStraight": "EGyenes",
+      "mleaderDefaultSpline": "sPline",
+      "mleaderDefaultNone": "Nincs",
+      "mleaderDefaultBlock": "blOkk",
+      "mleaderDefaultMtext": "BSzöveg",
       "wipeoutFirstPoint": "Adja meg az első pontot vagy",
       "wipeoutSecondPoint": "Adja meg a következő pontot",
       "wipeoutNextPointOr": "Adja meg a következő pontot vagy",
@@ -8999,6 +9087,17 @@ export const hu: EngineLocale = {
       ],
       "blockNameNotValid": "Érvénytelen blokknév.",
       "leaderCopyRefused": "Válasszon egy Bszöveg, szöveg, blokk referencia vagy tűrés objektumot.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " bszövegobjektum eltávolítva, ",
+        [
+          "added"
+        ],
+        " tmutató objektum hozzáadva."
+      ],
+      "requiresPositiveIntegerOnly": "Adjon meg egy pozitív egész számot.",
       "listLeaderNormal": [
         "Normális:             X=",
         [
@@ -9460,6 +9559,19 @@ export const hu: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "szöveg megadása Előre",
+        "Landing": "először a mutató vízszintes Mutatóvége",
+        "Content": "először tArtalom",
+        "arrowHead": "először a mutató NYílfeje",
+        "Mtext": "bSZöveg kijelölése",
+        "Leader": "Mutató típus",
+        "lAnding": "mutató vízSZintes mutatóvége",
+        "Maxpoints": "MAxpont",
+        "First": "Első szög",
+        "Second": "MÁsodik szög",
+        "eXit": "Kilépési beállítások"
+      },
       "CIRCLE": {
         "Ttr": "Éés (érintő érintő sugár)"
       },
@@ -9656,6 +9768,35 @@ export const hu: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "először a mutató vízszintes Mutatóvége"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "először mutató NYílfeje"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "szöveg megadása Előre",
+        "arrowHead": "először a mutató NYílfeje",
+        "Landing": "először a mutató vízszintes Mutatóvége",
+        "Options": "Beállítások"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "először a mutató NYílfeje",
+        "Landing": "először a mutató vízszintes Mutatóvége",
+        "Options": "Beállítások"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "először mutató NYílfeje",
+        "Landing": "először mutató vízszintes Mutatóvége",
+        "Options": "Beállítások"
+      },
+      "mleaderOption": {
+        "Content": "tArtalom"
+      },
+      "mleaderContentType": {
+        "Mtext": "BSzöveg",
+        "None": "Nincs"
+      },
       "extrudePathOr": {
         "Taper": "sZűkítési szög"
       },

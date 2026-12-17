@@ -145,6 +145,7 @@ export const de: EngineLocale = {
       "solid": "2D-Volumenkörper",
       "face3d": "3D-Fläche",
       "leader": "Führung",
+      "mleader": "Multi-Führungslinie",
       "wipeout": "Abdeckung",
       "xline": "Konstruktionslinie",
       "ray": "Strahl",
@@ -1515,6 +1516,10 @@ export const de: EngineLocale = {
       "LEADER": [
         "FÜHRUNG"
       ],
+      "MLEADER": [
+        "MFÜHRUNG",
+        "MF"
+      ],
       "WIPEOUT": [
         "ABDECKEN"
       ]
@@ -2460,6 +2465,27 @@ export const de: EngineLocale = {
         "Copy": "KOpieren",
         "Mtext": "Mtext"
       },
+      "MLEADER": {
+        "Text": "Text",
+        "Landing": "führungslinienVerlängerung",
+        "Content": "Inhalt",
+        "Options": "Optionen",
+        "arrowHead": "führungslinienPfeilspitze",
+        "Mtext": "Mtext",
+        "End": "Ende",
+        "Leader": "Führungslinientyp",
+        "lAnding": "führungslinienVerlängerung",
+        "Maxpoints": "Maxpunkte",
+        "First": "Erster",
+        "Second": "Zweiter",
+        "eXit": "Beenden",
+        "Straight": "Gerade",
+        "sPline": "sPline",
+        "None": "Keine",
+        "Yes": "Ja",
+        "No": "Nein",
+        "Block": "blOck"
+      },
       "WIPEOUT": {
         "Frames": "Rahmen",
         "Polyline": "Polylinie",
@@ -2473,6 +2499,29 @@ export const de: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Text",
+        "arrowHead": "Pfeilspitze",
+        "Landing": "Verlängerung",
+        "Options": "Optionen"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Pfeilspitze",
+        "Landing": "Verlängerung",
+        "Options": "Optionen"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "führungslinienPfeilspitze",
+        "Landing": "führungslinienVerlängerung",
+        "Options": "Optionen"
+      },
+      "mleaderOption": {
+        "Content": "inhaltstYp"
+      },
+      "mleaderContentType": {
+        "Mtext": "Mtext",
+        "None": "Keine"
+      },
       "loftOption": {
         "MOde": "MOdus"
       },
@@ -3461,6 +3510,46 @@ export const de: EngineLocale = {
       "leaderNextLine": "Nächste Zeile des Beschriftungs-Texts eingeben",
       "leaderAnnotationOption": "Option für Beschriftung eingeben",
       "leaderCopyObject": "Zu kopierendes Objekt auswählen",
+      "mleaderArrowheadOr": "Position für Führungslinienpfeilspitze angeben oder",
+      "mleaderArrowheadOrTyped": "Position für Führungslinienpfeilspitze angeben oder",
+      "mleaderLandingOr": "Position für Führungslinienverlängerung angeben oder",
+      "mleaderLandingOrTyped": "Position für Führungslinienverlängerung angeben oder",
+      "mleaderTextCornerOr": "Erste Ecke des Texts angeben oder",
+      "mleaderTextCornerOrTyped": "Erste Ecke des Texts angeben oder",
+      "mleaderBlockInsertionOr": "Einfügungspunkt für Block angeben oder",
+      "mleaderOption": "Option eingeben",
+      "mleaderNextPointOrEnd": "Nächsten Punkt wählen oder",
+      "mleaderLeaderType": "Führungslinien-Typ wählen",
+      "mleaderUseLanding": "Verlängerung verwenden",
+      "mleaderContentType": "Inhaltstyp wählen",
+      "mleaderNextPoint": "Nächsten Punkt angeben",
+      "mleaderArrowhead": "Position der Führungslinienpfeilspitze wählen",
+      "mleaderLanding": "Position der Führungslinienverlängerung wählen",
+      "mleaderOppositeCorner": "Entgegengesetzte Ecke angeben",
+      "mleaderLandingDistance": "Festen Verlängerungsabstand angeben",
+      "mleaderMaxPoints": "Maximale Punkte für Führungslinie eingeben",
+      "mleaderFirstAngle": "Erste Winkelbeschränkung eingeben",
+      "mleaderSecondAngle": "Zweite Winkelbeschränkung eingeben",
+      "mleaderBlockName": "Blockname eingeben",
+      "mleaderSelectMtext": "MText-Objekt auswählen",
+      "mleaderDefaultLandingFirst": "führungslinienVerlängerung zuerst",
+      "mleaderDefaultArrowheadFirst": "führungslinienPfeilspitze zuerst",
+      "mleaderDefaultContentFirst": "Inhalt zuerst",
+      "mleaderDefaultOptions": "Optionen",
+      "mleaderDefaultLeaderType": "Führungslinientyp",
+      "mleaderDefaultLanding": "führungslinienVerlängerung",
+      "mleaderDefaultContentType": "inhaltstYp",
+      "mleaderDefaultMaxpoints": "Maxpunkte",
+      "mleaderDefaultFirstAngle": "Erster winkel",
+      "mleaderDefaultSecondAngle": "Zweiter winkel",
+      "mleaderDefaultExit": "optionen Beenden",
+      "mleaderDefaultEnd": "Ende",
+      "mleaderDefaultYes": "Ja",
+      "mleaderDefaultStraight": "Gerade",
+      "mleaderDefaultSpline": "sPline",
+      "mleaderDefaultNone": "Keine",
+      "mleaderDefaultBlock": "blOck",
+      "mleaderDefaultMtext": "Mtext",
       "wipeoutFirstPoint": "Ersten Punkt wählen oder",
       "wipeoutSecondPoint": "Nächsten Punkt angeben",
       "wipeoutNextPointOr": "Nächsten Punkt angeben oder",
@@ -9018,6 +9107,17 @@ export const de: EngineLocale = {
       ],
       "blockNameNotValid": "Ungültiger Blockname.",
       "leaderCopyRefused": "Wählen Sie ein MText-, Text-, Blockreferenz- oder Toleranzobjekt.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " MText-Objekt entfernt, ",
+        [
+          "added"
+        ],
+        " MFührungs-Objekt hinzugefügt."
+      ],
+      "requiresPositiveIntegerOnly": "Erfordert eine positive Ganzzahl.",
       "listLeaderNormal": [
         "Normale:              X=",
         [
@@ -9477,6 +9577,19 @@ export const de: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "Text voreingeben",
+        "Landing": "führungslinienVerlängerung zuerst",
+        "Content": "Inhalt zuerst",
+        "arrowHead": "führungslinienPfeilspitze zuerst",
+        "Mtext": "Mtext",
+        "Leader": "Führungslinientyp",
+        "lAnding": "führungslinienVerlängerung",
+        "Maxpoints": "Maxpunkte",
+        "First": "Erster winkel",
+        "Second": "Zweiter winkel",
+        "eXit": "optionen Beenden"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (Tangente Tangente Radius)"
       },
@@ -9673,6 +9786,35 @@ export const de: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "führungslinienVerlängerung zuerst"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "führungslinienPfeilspitze zuerst"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "Text voreingeben",
+        "arrowHead": "führungslinien Pfeilspitze zuerst",
+        "Landing": "führungslinien Verlängerung zuerst",
+        "Options": "Optionen auswählen"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "führungslinien Pfeilspitze zuerst",
+        "Landing": "führungslinien Verlängerung zuerst",
+        "Options": "Optionen auswählen"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "führungslinienPfeilspitze zuerst",
+        "Landing": "führungslinienVerlängerung zuerst",
+        "Options": "Optionen"
+      },
+      "mleaderOption": {
+        "Content": "inhaltstYp"
+      },
+      "mleaderContentType": {
+        "Mtext": "Mtext",
+        "None": "Keine"
+      },
       "extrudePathOr": {
         "Taper": "verJüngung"
       },

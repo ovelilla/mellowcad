@@ -37,7 +37,8 @@
 > el sólido de caras curvas, el 23/11, y la caja de un sólido con una arista de
 > normal −Z (§5, punto 2.6), el 24/11 (todo eso, desde la malla, publicado el 24/11 a las 08:40), y las vistas preliminares, investigadas y
 > descartadas el 24/11 (§5, punto 3: nadie las lee); de la fase 5 solo queda ACIS (punto 4),
-> que espera a que el dueño retome `docs/next-solids.md`.
+> que espera a que el dueño retome `docs/next-solids.md`. El comando MLEADER, de la fase 4,
+> hecho el 16/12 (`docs/coverage/dimensions.md`).
 > Se borra cuando la fase 5 esté hecha; hasta entonces cada fase cerrada se marca aquí.
 
 ## 1. Objetivo
@@ -439,8 +440,9 @@ Cada una se entrega terminada (skill `finish-feature`), con su investigación an
       piezas que los suyos (`same.sh`). El corpus: abren el de las muestras (en un bloque de
       Mechanical - Text and Tables) y los 4 de dxf-parser (ficheros que AutoCAD rechaza, m01);
       muestras sin nada fuera, de 152 a 153 de 154 (queda la malla de VBA_Tower); ficheros de
-      otros, de 575 a 577 de 577. Se anotan: el comando MLEADER (sus solicitudes, AcDimRes
-      1201–1261, sondeadas; su texto abre el editor en sitio, que la consola no maneja),
+      otros, de 575 a 577 de 577. Se anotan: el comando MLEADER (hecho el 16/12/2026: sus
+      tres órdenes, sus opciones salvo Capa y el editor de texto, sondas `mleader/a1`–`c4`, `n01`
+      en las diez consolas y el escritorio; `docs/coverage/dimensions.md`),
       MLEADEREDIT, MLEADERALIGN, MLEADERCOLLECT, MLEADERSTYLE, los menús de sus pinzamientos,
       otras flechas, los atributos de un bloque, el marco y el fondo del texto, la escala
       anotativa, las filas de la paleta tras General. **En el escritorio** (19/11/2026, sonda

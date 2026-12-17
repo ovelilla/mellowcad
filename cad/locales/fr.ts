@@ -145,6 +145,7 @@ export const fr: EngineLocale = {
       "solid": "Solide 2D",
       "face3d": "Face 3D",
       "leader": "Ligne de repère",
+      "mleader": "Ligne de repère multiple",
       "wipeout": "Nettoyer",
       "xline": "Ligne de construction",
       "ray": "Demi-droite",
@@ -1520,6 +1521,10 @@ export const fr: EngineLocale = {
       "LEADER": [
         "LREPERE"
       ],
+      "MLEADER": [
+        "LIGNEDEREPMULT",
+        "LIG"
+      ],
       "WIPEOUT": [
         "NETTOYER"
       ]
@@ -2465,6 +2470,27 @@ export const fr: EngineLocale = {
         "Copy": "Copier",
         "Mtext": "textMult"
       },
+      "MLEADER": {
+        "Text": "Texte",
+        "Landing": "Ligne",
+        "Content": "Contenu",
+        "Options": "Options",
+        "arrowHead": "Pointe",
+        "Mtext": "textMult",
+        "End": "Fin",
+        "Leader": "Type",
+        "lAnding": "Ligne",
+        "Maxpoints": "Nombre",
+        "First": "Premier",
+        "Second": "Second",
+        "eXit": "Options",
+        "Straight": "Rectiligne",
+        "sPline": "Spline",
+        "None": "Aucun",
+        "Yes": "Oui",
+        "No": "Non",
+        "Block": "Bloc"
+      },
       "WIPEOUT": {
         "Frames": "Cadres",
         "Polyline": "Polyligne",
@@ -2478,6 +2504,29 @@ export const fr: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Texte",
+        "arrowHead": "Pointe",
+        "Landing": "Ligne",
+        "Options": "Options"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Pointe",
+        "Landing": "Ligne",
+        "Options": "Options"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Pointe",
+        "Landing": "Ligne",
+        "Options": "Options"
+      },
+      "mleaderOption": {
+        "Content": "Contenu"
+      },
+      "mleaderContentType": {
+        "Mtext": "Textmult",
+        "None": "Aucun"
+      },
       "loftOption": {
         "MOde": "MOde"
       },
@@ -3465,6 +3514,46 @@ export const fr: EngineLocale = {
       "leaderNextLine": "Entrez la ligne suivante du texte annotation",
       "leaderAnnotationOption": "Entrez une option d'annotation",
       "leaderCopyObject": "Sélectionnez un objet à copier",
+      "mleaderArrowheadOr": "Spécifiez l'emplacement de la pointe de flèche de la ligne de repère ou",
+      "mleaderArrowheadOrTyped": "Spécifiez l'emplacement de la pointe de flèche de la ligne de repère ou",
+      "mleaderLandingOr": "Spécifiez l'emplacement de la ligne de guidage de la ligne de repère ou",
+      "mleaderLandingOrTyped": "Spécifiez l'emplacement de la ligne de guidage de la ligne de repère ou",
+      "mleaderTextCornerOr": "Spécifiez le premier coin de texte ou",
+      "mleaderTextCornerOrTyped": "Spécifiez le premier coin du texte ou",
+      "mleaderBlockInsertionOr": "Spécifiez le point d'insertion du bloc ou",
+      "mleaderOption": "Entrez une option",
+      "mleaderNextPointOrEnd": "Spécifiez le point suivant ou",
+      "mleaderLeaderType": "Sélectionnez un type de ligne de repère",
+      "mleaderUseLanding": "Utiliser une ligne de guidage",
+      "mleaderContentType": "Sélectionnez un type de contenu",
+      "mleaderNextPoint": "Spécifiez le point suivant",
+      "mleaderArrowhead": "Spécifiez l'emplacement de la pointe de flèche de la ligne de repère",
+      "mleaderLanding": "Spécifiez l'emplacement de la ligne de guidage de la ligne de repère",
+      "mleaderOppositeCorner": "Spécifiez le coin opposé",
+      "mleaderLandingDistance": "Spécifiez une distance de ligne de guidage fixe",
+      "mleaderMaxPoints": "Entrez le nombre maximal de points pour la ligne de repère",
+      "mleaderFirstAngle": "Entrez la contrainte du premier angle",
+      "mleaderSecondAngle": "Entrez la contrainte du second angle",
+      "mleaderBlockName": "Entrez un nom de bloc",
+      "mleaderSelectMtext": "Sélectionnez un objet TextMult",
+      "mleaderDefaultLandingFirst": "Ligne de guidage de la ligne de repère en premier",
+      "mleaderDefaultArrowheadFirst": "Pointe de flèche de la ligne de repère en premier",
+      "mleaderDefaultContentFirst": "Contenu en premier",
+      "mleaderDefaultOptions": "Options",
+      "mleaderDefaultLeaderType": "Type de ligne de repère",
+      "mleaderDefaultLanding": "Ligne de guidage de la ligne repère",
+      "mleaderDefaultContentType": "type de Contenu",
+      "mleaderDefaultMaxpoints": "Nombre maximal de points",
+      "mleaderDefaultFirstAngle": "Premier angle",
+      "mleaderDefaultSecondAngle": "Second angle",
+      "mleaderDefaultExit": "Options quitter",
+      "mleaderDefaultEnd": "Fin",
+      "mleaderDefaultYes": "Oui",
+      "mleaderDefaultStraight": "Rectiligne",
+      "mleaderDefaultSpline": "Spline",
+      "mleaderDefaultNone": "Aucun",
+      "mleaderDefaultBlock": "Bloc",
+      "mleaderDefaultMtext": "Textmult",
       "wipeoutFirstPoint": "Spécifiez le premier point ou",
       "wipeoutSecondPoint": "Spécifiez le point suivant",
       "wipeoutNextPointOr": "Spécifiez le point suivant ou",
@@ -9028,6 +9117,17 @@ export const fr: EngineLocale = {
       ],
       "blockNameNotValid": "Nom bloc incorrect.",
       "leaderCopyRefused": "Sélectionnez un objet textmult, texte, référence de bloc ou tolérance.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " objet TextMult supprimé, ",
+        [
+          "added"
+        ],
+        " objet de ligne de repère multiple ajouté."
+      ],
+      "requiresPositiveIntegerOnly": "Nécessite un nombre entier positif.",
       "listLeaderNormal": [
         "Normal:               X=",
         [
@@ -9487,6 +9587,19 @@ export const fr: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "présaisissez un Texte",
+        "Landing": "Ligne de guidage de la ligne de repère en premier",
+        "Content": "Contenu en premier",
+        "arrowHead": "Pointe de flèche de la ligne de repère en premier",
+        "Mtext": "sélectionnez textMult",
+        "Leader": "Type de repère",
+        "lAnding": "Ligne de guidage de repère",
+        "Maxpoints": "Nombre maximal de points",
+        "First": "Premier angle",
+        "Second": "Second angle",
+        "eXit": "Options quitter"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (tangente tangente rayon)"
       },
@@ -9683,6 +9796,35 @@ export const fr: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "Ligne de guidage de la ligne de repère en premier"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "Pointe de flèche de la ligne de repère en premier"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "présaisissez un Texte",
+        "arrowHead": "Pointe de flèche de la ligne de repère en premier",
+        "Landing": "Ligne de guidage de la ligne de repère en premier",
+        "Options": "Options"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Pointe de flèche de la ligne de repère en premier",
+        "Landing": "Ligne de guidage de la ligne de repère en premier",
+        "Options": "Options"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Pointe de flèche de la ligne de repère en premier",
+        "Landing": "Ligne de guidage de la ligne de repère en premier",
+        "Options": "Options"
+      },
+      "mleaderOption": {
+        "Content": "type de Contenu"
+      },
+      "mleaderContentType": {
+        "Mtext": "Textmult",
+        "None": "Aucun"
+      },
       "extrudePathOr": {
         "Taper": "Angle d'extrusion"
       },

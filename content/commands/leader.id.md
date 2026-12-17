@@ -3,7 +3,7 @@ title: "Perintah LEADER di AutoCAD"
 metaTitle: "Perintah LEADER di AutoCAD: leader dengan teks"
 description: "Cara kerja LEADER (LEAD) di AutoCAD: garis dari anak panah ke teks keterangannya, kait, opsi format, dan bedanya dengan MLEADER. Coba gratis di browser."
 figure: "Sebuah lubang dan keterangannya: LEADER dari tepi lingkaran, dua titik, lalu dua baris teks; segmen terakhir naik, jadi sebuah kait menyambungkannya ke teks."
-sourceHash: "3e9e26bfe826"
+sourceHash: "1d4fa0367f4f"
 ---
 
 LEADER menggambar garis dari anak panah ke sebuah catatan. Klik titik awal, tempat anak panah berada, lalu titik sebanyak yang Anda mau; mulai titik kedua, prompt menawarkan <Keyword id="Annotation" />, yang juga dipilih oleh Enter, <Keyword id="Format" /> dan <Keyword id="Undo" />. Enter pada dua titik pertama mengakhiri perintah tanpa menggambar apa pun. Lalu ketik catatannya baris demi baris, Enter setelah setiap baris, dan Enter pada baris kosong untuk selesai: leader dan teksnya, sebuah teks multibaris, dibuat bersama sebagai satu langkah, di layer aktif dengan warna, jenis garis dan tebal garis aktif.
@@ -28,7 +28,7 @@ Membatalkan titik terakhir dan memintanya lagi. Pada titik kedua tidak ada yang 
 
 ## Missing
 
-Anotasi Tolerance dan Block: MellowCAD tidak memiliki objek toleransi geometris, dan blok tidak disisipkan dari dalam LEADER, jadi prompt opsi mencantumkan Copy, None dan Mtext. Anak panah selain yang tertutup dan diisi, serta warna garis dan tebal garis leader sendiri dari gaya dimensi. QLEADER dan MLEADER, quick leader dan multileader, belum ada: multileader dari file DXF dapat dibuka dan disimpan lagi, tetapi belum ada perintah yang membuatnya atau mengedit leader-nya.
+Anotasi Tolerance dan Block: MellowCAD tidak memiliki objek toleransi geometris, dan blok tidak disisipkan dari dalam LEADER, jadi prompt opsi mencantumkan Copy, None dan Mtext. Anak panah selain yang tertutup dan diisi, serta warna garis dan tebal garis leader sendiri dari gaya dimensi. QLEADER, quick leader, belum ada; MLEADER membuat multileader.
 
 ## Questions
 
@@ -38,7 +38,7 @@ Anotasi Tolerance dan Block: MellowCAD tidak memiliki objek toleransi geometris,
 
 ### Apa perbedaan LEADER dan MLEADER?
 
-LEADER adalah perintah yang lebih lama: garis leader dan teks terpisah yang diikuti garisnya. MLEADER, yang kini dianjurkan AutoCAD, membuat satu objek multileader, dengan gayanya sendiri dan beberapa garis leader ke satu catatan. MellowCAD memiliki LEADER; MellowCAD membuka dan menyimpan leader maupun multileader dari file DXF, tetapi tidak memiliki MLEADER untuk membuat atau mengeditnya.
+LEADER adalah perintah yang lebih lama: garis leader dan teks terpisah yang diikuti garisnya. MLEADER, yang kini dianjurkan AutoCAD, membuat satu objek multileader, dengan gayanya sendiri dan beberapa garis leader ke satu catatan. MellowCAD memiliki keduanya, dan membuka serta menyimpan leader maupun multileader dari file DXF; MLEADEREDIT, yang menambah dan menghapus leader sebuah multileader, belum ada.
 
 ### Cara membuat leader dengan teks di AutoCAD?
 

@@ -145,6 +145,7 @@ export const el: EngineLocale = {
       "face3d": "Έδρα 3D",
       "mesh3d": "Πλέγμα 3D",
       "leader": "Γραμμή οδήγησης",
+      "mleader": "Πολλαπλή γραμμή οδήγησης",
       "wipeout": "Κάλυψη",
       "xline": "Ευθεία κατασκευής",
       "ray": "Ημιευθεία",

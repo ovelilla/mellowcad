@@ -145,6 +145,7 @@ export const ko: EngineLocale = {
       "solid": "2D 솔리드",
       "face3d": "3D 면",
       "leader": "지시선",
+      "mleader": "다중 지시선",
       "wipeout": "객체 가리기",
       "xline": "구성선",
       "ray": "광선",

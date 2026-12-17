@@ -3,7 +3,7 @@ title: "AutoCAD LEADER（引线）命令"
 metaTitle: "CAD 引线命令（LEADER）用法与快捷键 LEAD"
 description: "CAD 引线怎么画：AutoCAD LEADER（引线，快捷键 LEAD）从箭头到注释文字的引线、钩线、格式选项，以及与 MLEADER 的区别。在浏览器中免费试用。"
 figure: "一个孔和它的注释：从圆的边缘开始 LEADER，指定两点，再输入两行文字；最后一段向上倾斜，因此用一段钩线把它连到文字。"
-sourceHash: "3e9e26bfe826"
+sourceHash: "1d4fa0367f4f"
 ---
 
 LEADER（引线）命令绘制一条从箭头指向注释的线。先指定起点，即箭头所在的位置，再指定任意多个点；从第二个点起，提示提供 <Keyword id="Annotation" />（按 Enter 键也选择它）、<Keyword id="Format" /> 和 <Keyword id="Undo" />。在前两个点处按 Enter 键会结束命令，不绘制任何对象。然后逐行输入注释，每行后按 Enter 键，在空行上按 Enter 键结束：引线和它的文字（一个多行文字）作为一步一起创建，位于当前图层，使用当前的颜色、线型和线宽。
@@ -28,7 +28,7 @@ LEADER（引线）命令绘制一条从箭头指向注释的线。先指定起�
 
 ## Missing
 
-公差和块注释：MellowCAD 没有形位公差对象，也不能在 LEADER 中插入块，因此选项提示只列出副本、无和多行文字。实心闭合以外的箭头，以及取自标注样式的引线线条颜色和线宽。QLEADER（快速引线）和 MLEADER（多重引线）尚未提供：DXF 文件中的多重引线可以打开并重新保存，但没有命令能创建多重引线或编辑其引线。
+公差和块注释：MellowCAD 没有形位公差对象，也不能在 LEADER 中插入块，因此选项提示只列出副本、无和多行文字。实心闭合以外的箭头，以及取自标注样式的引线线条颜色和线宽。QLEADER（快速引线）尚未提供；多重引线可用 MLEADER 创建。
 
 ## Questions
 
@@ -38,7 +38,7 @@ LEADER（引线）命令绘制一条从箭头指向注释的线。先指定起�
 
 ### CAD 中 LEADER 和 MLEADER 有什么区别？
 
-LEADER 是较早的命令：一条引线加一个独立的文字，引线跟随文字。AutoCAD 现在推荐的 MLEADER 创建一个多重引线对象，有自己的样式，可以用多条引线指向同一个注释。MellowCAD 提供 LEADER；它可以打开和保存 DXF 文件中的引线和多重引线，但没有可用于创建或编辑多重引线的 MLEADER。
+LEADER 是较早的命令：一条引线加一个独立的文字，引线跟随文字。AutoCAD 现在推荐的 MLEADER 创建一个多重引线对象，有自己的样式，可以用多条引线指向同一个注释。MellowCAD 两个命令都提供，并可以打开和保存 DXF 文件中的引线和多重引线；用于给多重引线添加和删除引线的 MLEADEREDIT 尚未提供。
 
 ### CAD 引线标注怎么带文字？
 

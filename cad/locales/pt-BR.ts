@@ -145,6 +145,7 @@ export const ptBR: EngineLocale = {
       "solid": "Sólido 2D",
       "face3d": "Face 3D",
       "leader": "Linha de chamada",
+      "mleader": "Linha de chamada múltipla",
       "wipeout": "Cobertura",
       "xline": "Linha de construção",
       "ray": "Raio",
@@ -1520,6 +1521,10 @@ export const ptBR: EngineLocale = {
         "LCHAM",
         "LEAD"
       ],
+      "MLEADER": [
+        "LINCHMULT",
+        "MLD"
+      ],
       "WIPEOUT": [
         "COBERTURA"
       ]
@@ -2465,6 +2470,27 @@ export const ptBR: EngineLocale = {
         "Copy": "Cópia",
         "Mtext": "textoM"
       },
+      "MLEADER": {
+        "Text": "Pré-inserir",
+        "Landing": "Segmento",
+        "Content": "Conteúdo",
+        "Options": "Opções",
+        "arrowHead": "linHa",
+        "Mtext": "textoM",
+        "End": "Fim",
+        "Leader": "Linhadechamada",
+        "lAnding": "dAlinhadechamada",
+        "Maxpoints": "Máximodepontos",
+        "First": "Primeiro",
+        "Second": "Segundo",
+        "eXit": "saIr",
+        "Straight": "Reto",
+        "sPline": "sPline",
+        "None": "Nenhum",
+        "Yes": "Sim",
+        "No": "Não",
+        "Block": "Bloco"
+      },
       "WIPEOUT": {
         "Frames": "Molduras",
         "Polyline": "Polilinha",
@@ -2478,6 +2504,29 @@ export const ptBR: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Pré-inserir",
+        "arrowHead": "linHa",
+        "Landing": "Segmento",
+        "Options": "Opções"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "linHa",
+        "Landing": "Segmento",
+        "Options": "Opções"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Pontadeseta",
+        "Landing": "Segmentodeconexão",
+        "Options": "Opções"
+      },
+      "mleaderOption": {
+        "Content": "Conteúdo"
+      },
+      "mleaderContentType": {
+        "Mtext": "textoM",
+        "None": "Nenhum"
+      },
       "loftOption": {
         "MOde": "MOdo"
       },
@@ -3466,6 +3515,46 @@ export const ptBR: EngineLocale = {
       "leaderNextLine": "Inserir a próxima linha do texto de anotação",
       "leaderAnnotationOption": "Insira uma opção de anotação",
       "leaderCopyObject": "Selecione um objeto a ser copiado",
+      "mleaderArrowheadOr": "Especificar local da ponta de seta da linha de chamada ou",
+      "mleaderArrowheadOrTyped": "Especifique o local da ponta de seta da linha de chamada ou",
+      "mleaderLandingOr": "Especificar local do segmento de conexão da linha de chamada ou",
+      "mleaderLandingOrTyped": "Especifique o local do segmento de conexão da linha de chamada ou",
+      "mleaderTextCornerOr": "Especificar primeiro canto do texto ou",
+      "mleaderTextCornerOrTyped": "Especificar primeiro canto do texto ou",
+      "mleaderBlockInsertionOr": "Especifique ponto de inserção para o bloco ou",
+      "mleaderOption": "Insira uma opção",
+      "mleaderNextPointOrEnd": "Especifique o próximo ponto ou",
+      "mleaderLeaderType": "Selecione um tipo de linha de chamada",
+      "mleaderUseLanding": "Usar segmento de conexão",
+      "mleaderContentType": "Selecione um tipo de conteúdo",
+      "mleaderNextPoint": "Especifique o próximo ponto",
+      "mleaderArrowhead": "Especifique a localização da ponta de seta da linha de chamada",
+      "mleaderLanding": "Especifique a localização do segmento de conexão da linha de chamada",
+      "mleaderOppositeCorner": "Especifique o canto oposto",
+      "mleaderLandingDistance": "Especifique a distância fixa do segmento de conexão",
+      "mleaderMaxPoints": "Insira o máximo de pontos para a linha da linha de chamada",
+      "mleaderFirstAngle": "Insira a restrição do primeiro diedro",
+      "mleaderSecondAngle": "Insira a restrição do segundo diedro",
+      "mleaderBlockName": "Insira o nome do bloco",
+      "mleaderSelectMtext": "Selecione um objeto textoM",
+      "mleaderDefaultLandingFirst": "primeiro o segmento de conexão da Linha de chamada",
+      "mleaderDefaultArrowheadFirst": "primeiro a ponta de seta da linHa de chamada",
+      "mleaderDefaultContentFirst": "primeiro o Conteúdo",
+      "mleaderDefaultOptions": "Opções",
+      "mleaderDefaultLeaderType": "Tipo de Linha de chamada",
+      "mleaderDefaultLanding": "segmento de conexão dA linha de chamada",
+      "mleaderDefaultContentType": "tipo de Conteúdo",
+      "mleaderDefaultMaxpoints": "Máximo de pontos",
+      "mleaderDefaultFirstAngle": "Primeiro diedro",
+      "mleaderDefaultSecondAngle": "Segundo diedro",
+      "mleaderDefaultExit": "opções de saIr",
+      "mleaderDefaultEnd": "Fim",
+      "mleaderDefaultYes": "Sim",
+      "mleaderDefaultStraight": "Reto",
+      "mleaderDefaultSpline": "sPline",
+      "mleaderDefaultNone": "Nenhum",
+      "mleaderDefaultBlock": "Bloco",
+      "mleaderDefaultMtext": "TextoM",
       "wipeoutFirstPoint": "Especificar primeiro ponto ou",
       "wipeoutSecondPoint": "Especificar próximo ponto",
       "wipeoutNextPointOr": "Especificar próximo ponto ou",
@@ -9034,6 +9123,17 @@ export const ptBR: EngineLocale = {
       ],
       "blockNameNotValid": "Nome bloco inválido.",
       "leaderCopyRefused": "Selecione um textom, texto, referência de bloco ou objeto de tolerância.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " objeto TextoM removido, ",
+        [
+          "added"
+        ],
+        " objeto de linha de chamada múltipla adicionado."
+      ],
+      "requiresPositiveIntegerOnly": "Requer um número inteiro positivo.",
       "listLeaderNormal": [
         "Normal:               X=",
         [
@@ -9493,6 +9593,19 @@ export const ptBR: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "Pré-inserir texto",
+        "Landing": "primeiro o Segmento de conexão da linha de chamada",
+        "Content": "primeiro o Conteúdo",
+        "arrowHead": "primeiro a ponta de seta da linHa de chamada",
+        "Mtext": "selecionar textoM",
+        "Leader": "tipo de Linha de chamada",
+        "lAnding": "segmento de conexão dA linha de chamada",
+        "Maxpoints": "Máximo de pontos",
+        "First": "Primeiro diedro",
+        "Second": "Segundo diedro",
+        "eXit": "opções de saIr"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (tan tan raio)"
       },
@@ -9689,6 +9802,35 @@ export const ptBR: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "primeiro o segmento de conexão da Linha de chamada"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "primeiro a ponta de seta da linha de chamada"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "Pré-inserir texto",
+        "arrowHead": "primeiro a ponta de seta da linHa de chamada",
+        "Landing": "primeiro o Segmento de conexão da linha de chamada",
+        "Options": "Opções"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "primeiro a ponta de seta da linHa de chamada",
+        "Landing": "primeiro o segmento de conexão da Linha de chamada",
+        "Options": "Opções"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "primeiro a ponta de seta da linHa de chamada",
+        "Landing": "primeiro o segmento de conexão da Linha de chamada",
+        "Options": "Opções"
+      },
+      "mleaderOption": {
+        "Content": "tipo de Conteúdo"
+      },
+      "mleaderContentType": {
+        "Mtext": "textoM",
+        "None": "Nenhum"
+      },
       "extrudePathOr": {
         "Taper": "ângulo de COnicidade"
       },

@@ -145,6 +145,7 @@ export const en: EngineCatalog = {
       "face3d": "3D Face",
       "mesh3d": "3D Mesh",
       "leader": "Leader",
+      "mleader": "Multileader",
       "wipeout": "Wipeout",
       "xline": "Construction Line",
       "ray": "Ray",
@@ -1522,6 +1523,10 @@ export const en: EngineCatalog = {
         "LEADER",
         "LEAD"
       ],
+      "MLEADER": [
+        "MLEADER",
+        "MLD"
+      ],
       "WIPEOUT": [
         "WIPEOUT"
       ]
@@ -1688,6 +1693,29 @@ export const en: EngineCatalog = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Text",
+        "arrowHead": "arrowHead",
+        "Landing": "Landing",
+        "Options": "Options"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "arrowHead",
+        "Landing": "Landing",
+        "Options": "Options"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "arrowHead",
+        "Landing": "Landing",
+        "Options": "Options"
+      },
+      "mleaderOption": {
+        "Content": "Content"
+      },
+      "mleaderContentType": {
+        "Mtext": "Mtext",
+        "None": "None"
+      },
       "loftOption": {
         "MOde": "MOde"
       },
@@ -2675,6 +2703,46 @@ export const en: EngineCatalog = {
       "leaderNextLine": "Enter next line of annotation text",
       "leaderAnnotationOption": "Enter an annotation option",
       "leaderCopyObject": "Select an object to copy",
+      "mleaderArrowheadOr": "Specify leader arrowhead location or",
+      "mleaderArrowheadOrTyped": "Specify leader arrowhead location or",
+      "mleaderLandingOr": "Specify leader landing location or",
+      "mleaderLandingOrTyped": "Specify leader landing location or",
+      "mleaderTextCornerOr": "Specify first corner of text or",
+      "mleaderTextCornerOrTyped": "Specify first corner of text or",
+      "mleaderBlockInsertionOr": "Specify insertion point for block or",
+      "mleaderOption": "Enter an option",
+      "mleaderNextPointOrEnd": "Specify next point or",
+      "mleaderLeaderType": "Select a leader type",
+      "mleaderUseLanding": "Use landing",
+      "mleaderContentType": "Select a content type",
+      "mleaderNextPoint": "Specify next point",
+      "mleaderArrowhead": "Specify leader arrowhead location",
+      "mleaderLanding": "Specify leader landing location",
+      "mleaderOppositeCorner": "Specify opposite corner",
+      "mleaderLandingDistance": "Specify fixed landing distance",
+      "mleaderMaxPoints": "Enter the maximum points for leader line",
+      "mleaderFirstAngle": "Enter first angle constraint",
+      "mleaderSecondAngle": "Enter second angle constraint",
+      "mleaderBlockName": "Enter block name",
+      "mleaderSelectMtext": "Select an mtext object",
+      "mleaderDefaultLandingFirst": "leader Landing first",
+      "mleaderDefaultArrowheadFirst": "leader arrowHead first",
+      "mleaderDefaultContentFirst": "Content first",
+      "mleaderDefaultOptions": "Options",
+      "mleaderDefaultLeaderType": "Leader type",
+      "mleaderDefaultLanding": "leader lAnding",
+      "mleaderDefaultContentType": "Content type",
+      "mleaderDefaultMaxpoints": "Maxpoints",
+      "mleaderDefaultFirstAngle": "First angle",
+      "mleaderDefaultSecondAngle": "Second angle",
+      "mleaderDefaultExit": "eXit options",
+      "mleaderDefaultEnd": "End",
+      "mleaderDefaultYes": "Yes",
+      "mleaderDefaultStraight": "Straight",
+      "mleaderDefaultSpline": "sPline",
+      "mleaderDefaultNone": "None",
+      "mleaderDefaultBlock": "Block",
+      "mleaderDefaultMtext": "Mtext",
       "wipeoutFirstPoint": "Specify first point or",
       "wipeoutSecondPoint": "Specify next point",
       "wipeoutNextPointOr": "Specify next point or",
@@ -8217,6 +8285,17 @@ export const en: EngineCatalog = {
       ],
       "blockNameNotValid": "Invalid block name.",
       "leaderCopyRefused": "Please select an mtext, text, block reference, or tolerance object.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " MText object removed, ",
+        [
+          "added"
+        ],
+        " MLeader object added."
+      ],
+      "requiresPositiveIntegerOnly": "Requires a positive integer.",
       "listLeaderNormal": [
         "Normal:               X=",
         [
@@ -8676,6 +8755,19 @@ export const en: EngineCatalog = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "pre enter Text",
+        "Landing": "leader Landing first",
+        "Content": "Content first",
+        "arrowHead": "leader arrowHead first",
+        "Mtext": "select Mtext",
+        "Leader": "Leader type",
+        "lAnding": "leader lAnding",
+        "Maxpoints": "Maxpoints",
+        "First": "First angle",
+        "Second": "Second angle",
+        "eXit": "eXit options"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (tan tan radius)"
       },
@@ -8872,6 +8964,35 @@ export const en: EngineCatalog = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "leader Landing first"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "leader arrowHead first"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "pre enter Text",
+        "arrowHead": "leader arrowHead first",
+        "Landing": "leader Landing first",
+        "Options": "Options"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "leader arrowHead first",
+        "Landing": "leader Landing first",
+        "Options": "Options"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "leader arrowHead first",
+        "Landing": "leader Landing first",
+        "Options": "Options"
+      },
+      "mleaderOption": {
+        "Content": "Content type"
+      },
+      "mleaderContentType": {
+        "Mtext": "Mtext",
+        "None": "None"
+      },
       "extrudePathOr": {
         "Taper": "Taper angle"
       },

@@ -1,0 +1,33 @@
+_MLEADER
+_H
+_O
+_C
+_N
+_X
+10,10
+@0,20
+(entget (entlast))
+_MLEADER
+40,30
+10,10
+(entget (entlast))
+_MLEADER
+_O
+_A
+_Y
+0
+_X
+10,10
+40,30
+(entget (entlast))
+_MLEADER
+_O
+_A
+_Y
+5
+_L
+_P
+_X
+10,10
+40,30
+(entget (entlast))

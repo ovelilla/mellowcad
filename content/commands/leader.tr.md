@@ -3,7 +3,7 @@ title: "AutoCAD LEADER komutu"
 metaTitle: "AutoCAD LEADER komutu (LEAD): kılavuz çizgi"
 description: "AutoCAD LEADER (LEAD) nasıl kullanılır: ok ucundan nota uzanan kılavuz çizgi, kanca, biçim seçenekleri ve MLEADER'dan farkı. Tarayıcıda ücretsiz deneyin."
 figure: "Bir delik ve notu: çemberin kenarından LEADER, iki nokta, ardından iki satır yazı; son segment yükseldiği için bir kanca onu yazıya bağlıyor."
-sourceHash: "3e9e26bfe826"
+sourceHash: "1d4fa0367f4f"
 ---
 
 LEADER (kılavuz çizgi) bir ok ucundan bir nota uzanan bir çizgi çizer. Okun geleceği başlangıç noktasını, ardından istediğiniz kadar noktayı seçin; ikinci noktadan itibaren istem, Enter'ın da seçtiği <Keyword id="Annotation" /> ile <Keyword id="Format" /> ve <Keyword id="Undo" /> seçeneklerini sunar. İlk iki noktada Enter komutu bitirir ve hiçbir şey çizmez. Ardından notu satır satır, her satırdan sonra Enter tuşuna basarak yazın; bitirmek için boş bir satırda Enter tuşuna basın: kılavuz çizgi ve yazısı (çok satırlı bir yazı) tek adımda, geçerli katmanda, geçerli renk, çizgi tipi ve çizgi kalınlığıyla birlikte oluşturulur.
@@ -28,7 +28,7 @@ Son noktayı geri alır ve onu yeniden ister. İkinci noktada geri alınacak bir
 
 ## Missing
 
-Tolerance ve Block açıklamaları: MellowCAD'de geometrik tolerans nesnesi yoktur ve LEADER içinden blok eklenmez; bu yüzden seçenek istemi Copy, None ve Mtext'i listeler. Kapalı dolu ok dışındaki ok uçları ve kılavuzun ölçülendirme stilinden gelen kendi çizgi rengi ve çizgi kalınlığı. Hızlı kılavuz QLEADER ve çoklu kılavuz MLEADER henüz yoktur: bir DXF'in çoklu kılavuzları açılır ve yeniden kaydedilir, ancak hiçbir komut çoklu kılavuz oluşturmaz ya da kılavuz çizgilerini düzenlemez.
+Tolerance ve Block açıklamaları: MellowCAD'de geometrik tolerans nesnesi yoktur ve LEADER içinden blok eklenmez; bu yüzden seçenek istemi Copy, None ve Mtext'i listeler. Kapalı dolu ok dışındaki ok uçları ve kılavuzun ölçülendirme stilinden gelen kendi çizgi rengi ve çizgi kalınlığı. Hızlı kılavuz QLEADER henüz yoktur; çoklu kılavuzu MLEADER oluşturur.
 
 ## Questions
 
@@ -38,7 +38,7 @@ Tolerance ve Block açıklamaları: MellowCAD'de geometrik tolerans nesnesi yokt
 
 ### LEADER ile MLEADER arasındaki fark nedir?
 
-LEADER eski komuttur: bir kılavuz çizgi ve çizginin izlediği ayrı bir yazı. AutoCAD'in artık önerdiği MLEADER, kendi stilleri olan ve tek bir nota birden fazla kılavuz çizgi bağlayabilen tek bir çoklu kılavuz nesnesi oluşturur. MellowCAD'de LEADER vardır; bir DXF dosyasının hem kılavuzlarını hem çoklu kılavuzlarını açar ve kaydeder, ancak çoklu kılavuz oluşturacak ya da düzenleyecek bir MLEADER'ı yoktur.
+LEADER eski komuttur: bir kılavuz çizgi ve çizginin izlediği ayrı bir yazı. AutoCAD'in artık önerdiği MLEADER, kendi stilleri olan ve tek bir nota birden fazla kılavuz çizgi bağlayabilen tek bir çoklu kılavuz nesnesi oluşturur. MellowCAD'de ikisi de vardır; bir DXF dosyasının hem kılavuzlarını hem çoklu kılavuzlarını açar ve kaydeder. Bir çoklu kılavuza kılavuz çizgisi ekleyip çıkaran MLEADEREDIT henüz yoktur.
 
 ### Yazılı kılavuz çizgi nasıl çizilir?
 

@@ -325,6 +325,21 @@ export {
   mleaderStretched,
   mleaderStretchPoints,
 } from "./multileaders"
+export type {
+  MLeaderContentSource,
+  MLeaderMaking,
+  MLeaderTextSource,
+} from "./multileaderPlacement"
+export {
+  mleaderFromPoints,
+  mleaderPlacedBlock,
+  mleaderPlacedText,
+  mleaderSide,
+  mleaderTextBox,
+  mleaderTextFromMText,
+  mleaderToContent,
+  mleaderTopLineMiddle,
+} from "./multileaderPlacement"
 
 export type { HatchGeometry } from "./hatch"
 export {

@@ -139,6 +139,7 @@
   "interface.tool.face3d": "3D Face",
   "interface.tool.mesh3d": "3D Mesh",
   "interface.tool.leader": "Leader",
+  "interface.tool.mleader": "Multileader",
   "interface.tool.wipeout": "Wipeout",
   "interface.tool.xline": "Construction Line",
   "interface.tool.ray": "Ray",

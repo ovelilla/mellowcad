@@ -146,6 +146,12 @@ const FROM_SCRATCH: ReadonlyArray<
         .enter()
         .enter(),
   ],
+  // MLEADER: the multileader in the current properties (desktop).
+  [
+    "MLEADER",
+    (c) =>
+      c.command("MLEADER").click(p(0, 50)).click(p(40, 90)).type("A").enter(),
+  ],
   [
     "DIVIDE",
     (c) => c.command("DIVIDE").click(p(50, 0)).type("2").enter(),

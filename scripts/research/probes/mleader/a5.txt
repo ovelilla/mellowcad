@@ -1,0 +1,33 @@
+_MLEADER
+_H
+_O
+_C
+_N
+_M
+4
+_X
+10,10
+20,20
+
+(entget (entlast))
+_MLEADER
+10,10
+20,20
+30,20
+FOO
+40,30
+(entget (entlast))
+_MLEADER
+_O
+_M
+3
+_X
+10,10
+20,20
+_E
+(entget (entlast))
+_MLEADER
+_L
+50,50
+
+(princ "landing")

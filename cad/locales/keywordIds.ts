@@ -940,6 +940,27 @@ export const KEYWORD_IDS: Readonly<Record<string, readonly string[]>> = {
     "Copy",
     "Mtext"
   ],
+  "MLEADER": [
+    "Text",
+    "Landing",
+    "Content",
+    "Options",
+    "arrowHead",
+    "Mtext",
+    "End",
+    "Leader",
+    "lAnding",
+    "Maxpoints",
+    "First",
+    "Second",
+    "eXit",
+    "Straight",
+    "sPline",
+    "None",
+    "Yes",
+    "No",
+    "Block"
+  ],
   "WIPEOUT": [
     "Frames",
     "Polyline",

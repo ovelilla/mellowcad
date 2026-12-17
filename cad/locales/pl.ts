@@ -145,6 +145,7 @@ export const pl: EngineLocale = {
       "solid": "Obszar",
       "face3d": "Powierzchnia 3D",
       "leader": "Linia odniesienia",
+      "mleader": "Wielolinia odniesienia",
       "wipeout": "Przykryj",
       "xline": "Linia konstrukcyjna",
       "ray": "Półprosta",
@@ -1568,6 +1569,10 @@ export const pl: EngineLocale = {
         "LO",
         "LODN"
       ],
+      "MLEADER": [
+        "WIELOLODN",
+        "WODN"
+      ],
       "WIPEOUT": [
         "PRZYKRYJ"
       ]
@@ -2513,6 +2518,27 @@ export const pl: EngineLocale = {
         "Copy": "Kopiuj",
         "Mtext": "Wtekst"
       },
+      "MLEADER": {
+        "Text": "Tekst",
+        "Landing": "Linia",
+        "Content": "Zawartość",
+        "Options": "Opcje",
+        "arrowHead": "Grot",
+        "Mtext": "Wtekst",
+        "End": "Koniec",
+        "Leader": "Typ",
+        "lAnding": "ODniesienia",
+        "Maxpoints": "PUnkty",
+        "First": "pIerwszy",
+        "Second": "Drugi",
+        "eXit": "zaKończenia",
+        "Straight": "Prosta",
+        "sPline": "Splajn",
+        "None": "BRak",
+        "Yes": "Tak",
+        "No": "Nie",
+        "Block": "Blok"
+      },
       "WIPEOUT": {
         "Frames": "Ramki",
         "Polyline": "Polilinia",
@@ -2526,6 +2552,29 @@ export const pl: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Tekst",
+        "arrowHead": "Grot",
+        "Landing": "Linia",
+        "Options": "Opcje"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Grot",
+        "Landing": "Linia",
+        "Options": "Opcje"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Grot",
+        "Landing": "Linia",
+        "Options": "Opcje"
+      },
+      "mleaderOption": {
+        "Content": "Zawartości"
+      },
+      "mleaderContentType": {
+        "Mtext": "Wtekst",
+        "None": "BRak"
+      },
       "loftOption": {
         "MOde": "TRyb"
       },
@@ -3513,6 +3562,46 @@ export const pl: EngineLocale = {
       "leaderNextLine": "Podaj następną linię tekstu opisu",
       "leaderAnnotationOption": "Podaj opcję opisu",
       "leaderCopyObject": "Wybierz obiekt do skopiowania",
+      "mleaderArrowheadOr": "Określ położenie grotu strzałki linii odniesienia lub",
+      "mleaderArrowheadOrTyped": "Określ położenie grotu strzałki linii odniesienia lub",
+      "mleaderLandingOr": "Określ położenie linii łączącej linii odniesienia lub",
+      "mleaderLandingOrTyped": "Określ położenie linii łączącej linii odniesienia lub",
+      "mleaderTextCornerOr": "Określ pierwszy narożnik tekstu lub",
+      "mleaderTextCornerOrTyped": "Określ pierwszy narożnik tekstu lub",
+      "mleaderBlockInsertionOr": "Określ punkt wstawienia bloku lub",
+      "mleaderOption": "Podaj opcję",
+      "mleaderNextPointOrEnd": "Określ następny punkt lub",
+      "mleaderLeaderType": "Wybierz typ linii odniesienia",
+      "mleaderUseLanding": "Użyj linii łączącej",
+      "mleaderContentType": "Wybierz typ zawartości",
+      "mleaderNextPoint": "Określ następny punkt",
+      "mleaderArrowhead": "Określ położenie grotu strzałki linii odniesienia",
+      "mleaderLanding": "Określ położenie linii łączącej linii odniesienia",
+      "mleaderOppositeCorner": "Określ przeciwległy narożnik",
+      "mleaderLandingDistance": "Określ stałą odległość linii łączącej",
+      "mleaderMaxPoints": "Wprowadź punkty maksymalne linii odniesienia",
+      "mleaderFirstAngle": "Wprowadź wiązanie pierwszego kąta",
+      "mleaderSecondAngle": "Wprowadź wiązanie drugiego kąta",
+      "mleaderBlockName": "Wprowadź nazwę bloku",
+      "mleaderSelectMtext": "Wybierz tekst wielowierszowy",
+      "mleaderDefaultLandingFirst": "najpierw Linia łącząca linii odniesienia",
+      "mleaderDefaultArrowheadFirst": "najpierw Grot strzałki linii odniesienia",
+      "mleaderDefaultContentFirst": "najpierw Zawartość",
+      "mleaderDefaultOptions": "Opcje",
+      "mleaderDefaultLeaderType": "Typ linii odniesienia",
+      "mleaderDefaultLanding": "linia łącząca linii ODniesienia",
+      "mleaderDefaultContentType": "typ Zawartości",
+      "mleaderDefaultMaxpoints": "PUnkty maksymalne",
+      "mleaderDefaultFirstAngle": "Europejski",
+      "mleaderDefaultSecondAngle": "Drugi kąt",
+      "mleaderDefaultExit": "opcje zaKończenia",
+      "mleaderDefaultEnd": "Koniec",
+      "mleaderDefaultYes": "Tak",
+      "mleaderDefaultStraight": "Prosta",
+      "mleaderDefaultSpline": "Splajn",
+      "mleaderDefaultNone": "BRak",
+      "mleaderDefaultBlock": "Blok",
+      "mleaderDefaultMtext": "Wtekst",
       "wipeoutFirstPoint": "Wskaż pierwszy punkt lub",
       "wipeoutSecondPoint": "Określ kolejny punkt",
       "wipeoutNextPointOr": "Określ następny punkt lub",
@@ -9141,6 +9230,18 @@ export const pl: EngineLocale = {
       ],
       "blockNameNotValid": "Niewłaściwa nazwa bloku.",
       "leaderCopyRefused": "Proszę wybrać tekst wielowierszowy, tekst, odniesienie do bloku lub tolerancję.",
+      "mleaderMtextReplaced": [
+        "Usunięto obiekt tekstu wielowierszowego: ",
+        [
+          "removed"
+        ],
+        ", dodano wielolinię odniesienia: ",
+        [
+          "added"
+        ],
+        "."
+      ],
+      "requiresPositiveIntegerOnly": "Wymaga dodatniej liczby całkowitej.",
       "listLeaderNormal": [
         "Normalna:             X=",
         [
@@ -9600,6 +9701,19 @@ export const pl: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "wprowadź Tekst",
+        "Landing": "najpierw Linia łącząca linii odniesienia",
+        "Content": "najpierw Zawartość",
+        "arrowHead": "najpierw Grot strzałki linii odniesienia",
+        "Mtext": "wybierz Wtekst",
+        "Leader": "Typ linii odniesienia",
+        "lAnding": "linia łącząca linii ODniesienia",
+        "Maxpoints": "PUnkty maksymalne",
+        "First": "pIerwszy ką",
+        "Second": "Drugi kąt",
+        "eXit": "opcje zaKończenia"
+      },
       "CIRCLE": {
         "Ttr": "Ssr (sty sty promień)"
       },
@@ -9796,6 +9910,35 @@ export const pl: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "najpierw Linia łącząca linii odniesienia"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "najpierw Grot strzałki linii odniesienia"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "wprowadź Tekst",
+        "arrowHead": "najpierw Grot strzałki linii odniesienia",
+        "Landing": "najpierw Linia łącząca linii odniesienia",
+        "Options": "Opcje"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "najpierw Grot strzałki linii odniesienia",
+        "Landing": "najpierw Linia łącząca linii odniesienia",
+        "Options": "Opcje"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "najpierw Grot strzałki linii odniesienia",
+        "Landing": "najpierw Linia łącząca linii odniesienia",
+        "Options": "Opcje"
+      },
+      "mleaderOption": {
+        "Content": "typ Zawartości"
+      },
+      "mleaderContentType": {
+        "Mtext": "Wtekst",
+        "None": "BRak"
+      },
       "extrudePathOr": {
         "Taper": "kąT zwężania"
       },

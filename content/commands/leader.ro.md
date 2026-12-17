@@ -3,7 +3,7 @@ title: "Comanda LEADER în AutoCAD: linie de indicație cu text"
 metaTitle: "LEADER (LEAD) în AutoCAD: linie de indicație"
 description: "LEADER (LEAD) din AutoCAD: linia de indicație de la săgeată la text, segmentul orizontal, formatul, diferența față de MLEADER. Încercați-o gratuit în browser."
 figure: "O gaură și nota ei: LEADER de pe circumferința cercului, două puncte, apoi două rânduri de text; ultimul segment urcă, așa că un segment orizontal îl leagă de text."
-sourceHash: "3e9e26bfe826"
+sourceHash: "1d4fa0367f4f"
 ---
 
 Comanda LEADER (linie de indicație) trasează o linie de la o săgeată la o notă. Indicați punctul de start, unde vine săgeata, apoi câte puncte doriți; de la al doilea încolo, solicitarea propune <Keyword id="Annotation" />, pe care o alege și Enter, <Keyword id="Format" /> și <Keyword id="Undo" />. Enter la primele două puncte încheie comanda fără să deseneze nimic. Tastați apoi nota rând cu rând, cu Enter după fiecare, și Enter pe un rând gol ca să terminați: linia de indicație și textul ei, un text multilinie, sunt create împreună într-un singur pas, pe stratul curent, cu culoarea, tipul de linie și grosimea de linie curente.
@@ -28,7 +28,7 @@ Anulează ultimul punct și îl cere din nou. La al doilea punct nu este nimic d
 
 ## Missing
 
-Adnotările Tolerance și Block: MellowCAD nu are obiect de toleranță geometrică, iar un bloc nu se inserează din interiorul comenzii LEADER, așa că solicitarea de opțiuni listează Copy, None și Mtext. Celelalte săgeți în afară de cea închisă și plină, precum și culoarea și grosimea de linie proprii ale liniei de indicație din stilul de cotare. QLEADER și MLEADER, linia de indicație rapidă și linia de indicație multiplă, nu există încă: liniile de indicație multiple dintr-un DXF se deschid și se salvează din nou, dar nicio comandă nu creează una și nu îi editează liniile.
+Adnotările Tolerance și Block: MellowCAD nu are obiect de toleranță geometrică, iar un bloc nu se inserează din interiorul comenzii LEADER, așa că solicitarea de opțiuni listează Copy, None și Mtext. Celelalte săgeți în afară de cea închisă și plină, precum și culoarea și grosimea de linie proprii ale liniei de indicație din stilul de cotare. QLEADER, linia de indicație rapidă, nu există încă; MLEADER creează o linie de indicație multiplă.
 
 ## Questions
 
@@ -38,7 +38,7 @@ Adnotările Tolerance și Block: MellowCAD nu are obiect de toleranță geometri
 
 ### Care este diferența dintre LEADER și MLEADER?
 
-LEADER este comanda mai veche: o linie de indicație și un text separat, pe care linia îl urmează. MLEADER, pe care AutoCAD o recomandă acum, creează un singur obiect de tip linie de indicație multiplă, cu stiluri proprii și mai multe linii de indicație spre aceeași notă. MellowCAD are LEADER; deschide și salvează atât liniile de indicație, cât și liniile de indicație multiple ale unui fișier DXF, dar nu are MLEADER ca să creeze sau să editeze una.
+LEADER este comanda mai veche: o linie de indicație și un text separat, pe care linia îl urmează. MLEADER, pe care AutoCAD o recomandă acum, creează un singur obiect de tip linie de indicație multiplă, cu stiluri proprii și mai multe linii de indicație spre aceeași notă. MellowCAD le are pe amândouă și deschide și salvează atât liniile de indicație, cât și liniile de indicație multiple ale unui fișier DXF; MLEADEREDIT, care adaugă și elimină liniile unei linii de indicație multiple, nu există încă.
 
 ### Cum fac o linie de indicație cu text în AutoCAD?
 

@@ -1,0 +1,40 @@
+_CIRCLE
+0,0
+3
+_-BLOCK
+B1
+0,0
+_L
+
+_MLEADER
+_H
+_O
+_C
+_B
+B1
+_X
+10,10
+40,30
+(entget (entlast))
+_MLEADER
+_C
+FOO
+60,60
+70,70
+(entget (entlast))
+_MLEADER
+_O
+_C
+
+_B
+
+_X
+_O
+_C
+_M
+_X
+_C
+_M
+FOO
+_U
+(princ "x")

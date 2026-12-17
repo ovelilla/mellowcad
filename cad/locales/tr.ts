@@ -145,6 +145,7 @@ export const tr: EngineLocale = {
       "face3d": "3D yüz",
       "mesh3d": "3D mesh",
       "leader": "Kılavuz çizgi",
+      "mleader": "Çoklu kılavuz çizgi",
       "wipeout": "Maske",
       "xline": "Yardımcı çizgi",
       "ray": "Işın",

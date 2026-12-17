@@ -1,0 +1,33 @@
+_MLEADER
+_L
+_O
+_M
+3
+_C
+_N
+_X
+100,100
+80,80
+70,70
+(entget (entlast))
+_MLEADER
+_H
+_O
+_C
+_N
+_X
+10,10
+
+(princ "x")
+(entget (entlast))
+_MLEADER
+_O
+_M
+3
+_C
+_N
+_X
+10,10
+20,20
+
+(entget (entlast))

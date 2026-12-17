@@ -81,6 +81,13 @@ export function mleaderGeometry(mleader: MLeaderEntity): Entity[] {
 
 const GEOMETRY = new WeakMap<MLeaderEntity, Entity[]>()
 
+/**
+ * The id each piece is made with before `piece` names it after its object:
+ * a factory left to mint one burnt an entity id per piece, per frame of a
+ * preview (previewIds.test.ts).
+ */
+const PIECE_ID = "mleader-piece"
+
 function drawnPieces(mleader: MLeaderEntity): Entity[] {
   let n = 0
   const piece = <T extends Entity>(
@@ -102,6 +109,7 @@ function drawnPieces(mleader: MLeaderEntity): Entity[] {
     out.push(
       piece(
         createMText(content.position, content.contents, {
+          id: PIECE_ID,
           height: content.height,
           width: content.width,
           rotation: content.rotation,
@@ -117,6 +125,7 @@ function drawnPieces(mleader: MLeaderEntity): Entity[] {
     out.push(
       piece(
         createInsert(content.blockId, content.position, {
+          id: PIECE_ID,
           scaleX: content.scaleX,
           scaleY: content.scaleY,
           rotation: content.rotation,
@@ -131,7 +140,18 @@ function drawnPieces(mleader: MLeaderEntity): Entity[] {
     const doglegDrawn =
       mleader.dogleg && mleader.path !== "spline" && branch.doglegLength > 0
     if (doglegDrawn) {
-      out.push(piece(createPolyline([branch.landing, end]), lineColor))
+      out.push(
+        piece(
+          createPolyline(
+            [branch.landing, end],
+            false,
+            undefined,
+            undefined,
+            PIECE_ID
+          ),
+          lineColor
+        )
+      )
     }
     if (mleader.path === "none") continue
     for (const line of branch.lines) {
@@ -151,6 +171,7 @@ function drawnPieces(mleader: MLeaderEntity): Entity[] {
         out.push(
           piece(
             createSpline("fit", [base, ...points.slice(1)], {
+              id: PIECE_ID,
               knots: "chord",
               ...(startTangent ? { startTangent } : {}),
               endTangent: branch.direction,
@@ -159,13 +180,31 @@ function drawnPieces(mleader: MLeaderEntity): Entity[] {
           )
         )
       } else {
-        out.push(piece(createPolyline([base, ...points.slice(1)]), lineColor))
+        out.push(
+          piece(
+            createPolyline(
+              [base, ...points.slice(1)],
+              false,
+              undefined,
+              undefined,
+              PIECE_ID
+            ),
+            lineColor
+          )
+        )
       }
       if (arrowed && dir) {
         const half = V.scale(V.perpendicular(dir), size / 6)
         const left = V.add(base, half)
         out.push(
-          piece(createSolid2d([V.sub(base, half), tip, left, left]), lineColor)
+          piece(
+            createSolid2d(
+              [V.sub(base, half), tip, left, left],
+              undefined,
+              PIECE_ID
+            ),
+            lineColor
+          )
         )
       }
     }

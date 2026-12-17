@@ -145,6 +145,7 @@ export const ro: EngineLocale = {
       "face3d": "Față 3D",
       "mesh3d": "Plasă 3D",
       "leader": "Linie de indicație",
+      "mleader": "Linie de indicație multiplă",
       "wipeout": "Mascare",
       "xline": "Linie de construcție",
       "ray": "Semidreaptă",

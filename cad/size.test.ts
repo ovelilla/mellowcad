@@ -106,9 +106,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * to 584 KB for solids touching along a line, its edge one of four faces
  * (2026-12-15), to 585 KB for revolutions of splines lying on each other in
  * part (2026-12-15), to 588 KB for -VIEW's named views, in the drawing and
- * in a DXF's VIEW table (2026-12-17).
+ * in a DXF's VIEW table (2026-12-17), to 595 KB for MLEADER, its three
+ * orders, options and editor, and the placing of a multileader's content
+ * (2026-12-17).
  */
-const ENGINE_MAX_GZIP_BYTES = 588 * KB
+const ENGINE_MAX_GZIP_BYTES = 595 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

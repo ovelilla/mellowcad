@@ -166,6 +166,8 @@ export const TIP_SOURCES = {
   defineAttributes: "ID_Attdef",
   multilineText: "ID_Mtext",
   dimensionsLinear: "ID_Dimlinear",
+  mleader: "ID_Mleader",
+  multileader: "ID_Mleader",
   dimensionsAligned: "ID_Dimaligne",
   dimensionsAngular: "ID_Dimangula",
   dimensionsRadius: "ID_Dimradius",

@@ -145,6 +145,7 @@ export const ar: EngineLocale = {
       "solid": "مجسم ثنائي الأبعاد",
       "face3d": "وجه ثلاثي الأبعاد",
       "leader": "خط إشارة",
+      "mleader": "خط إشارة متعدد",
       "wipeout": "قناع",
       "xline": "خط إنشائي",
       "ray": "شعاع",

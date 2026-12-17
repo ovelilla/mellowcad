@@ -145,6 +145,7 @@ export const es: EngineLocale = {
       "solid": "Sólido 2D",
       "face3d": "Cara 3D",
       "leader": "Directriz",
+      "mleader": "Directriz múltiple",
       "wipeout": "Cobertura",
       "xline": "Línea de construcción",
       "ray": "Rayo",
@@ -1509,6 +1510,10 @@ export const es: EngineLocale = {
         "DIRECTRIZ",
         "DIREC"
       ],
+      "MLEADER": [
+        "DIRECTRIZM",
+        "DM"
+      ],
       "WIPEOUT": [
         "COBERTURA"
       ]
@@ -2454,6 +2459,27 @@ export const es: EngineLocale = {
         "Copy": "Copiar",
         "Mtext": "textoM"
       },
+      "MLEADER": {
+        "Text": "Texto",
+        "Landing": "SEgmento",
+        "Content": "Contenido",
+        "Options": "Opciones",
+        "arrowHead": "Extremo",
+        "Mtext": "textoM",
+        "End": "Terminar",
+        "Leader": "Directriz",
+        "lAnding": "SEgmento",
+        "Maxpoints": "Máximo",
+        "First": "Primer",
+        "Second": "seGundo",
+        "eXit": "sAlida",
+        "Straight": "Recto",
+        "sPline": "sPline",
+        "None": "Ninguno",
+        "Yes": "Sí",
+        "No": "No",
+        "Block": "Bloque"
+      },
       "WIPEOUT": {
         "Frames": "Marcos",
         "Polyline": "Polilínea",
@@ -2467,6 +2493,29 @@ export const es: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Texto",
+        "arrowHead": "Extremo",
+        "Landing": "SEgmento",
+        "Options": "Opciones"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Extremo",
+        "Landing": "SEgmento",
+        "Options": "Opciones"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Extremo",
+        "Landing": "SEgmento",
+        "Options": "Opciones"
+      },
+      "mleaderOption": {
+        "Content": "Contenido"
+      },
+      "mleaderContentType": {
+        "Mtext": "textoM",
+        "None": "Ninguno"
+      },
       "loftOption": {
         "MOde": "MOdo"
       },
@@ -3454,6 +3503,46 @@ export const es: EngineLocale = {
       "leaderNextLine": "Indique línea siguiente de texto de anotación",
       "leaderAnnotationOption": "Indique opción de anotación",
       "leaderCopyObject": "Designe un objeto a copiar",
+      "mleaderArrowheadOr": "Precise ubicación de extremo de cota de directriz o",
+      "mleaderArrowheadOrTyped": "Precise ubicación de extremo de cota de directriz o",
+      "mleaderLandingOr": "Precise ubicación de segmento de conexión de directriz o",
+      "mleaderLandingOrTyped": "Precise ubicación de segmento de conexión de directriz o",
+      "mleaderTextCornerOr": "Precise primera esquina de texto o",
+      "mleaderTextCornerOrTyped": "Precise primera esquina de texto o",
+      "mleaderBlockInsertionOr": "Precise punto de inserción de bloque o",
+      "mleaderOption": "Indique una opción",
+      "mleaderNextPointOrEnd": "Precise siguiente punto o",
+      "mleaderLeaderType": "Designe un tipo de directriz",
+      "mleaderUseLanding": "Usar segmento de conexión",
+      "mleaderContentType": "Designe un tipo de contenido",
+      "mleaderNextPoint": "Precise siguiente punto",
+      "mleaderArrowhead": "Precise ubicación de extremo de cota de directriz",
+      "mleaderLanding": "Precise ubicación de segmento de conexión de directriz",
+      "mleaderOppositeCorner": "Precise esquina opuesta",
+      "mleaderLandingDistance": "Precise distancia de segmento de conexión fija",
+      "mleaderMaxPoints": "Indique los puntos máximos para la línea de directriz",
+      "mleaderFirstAngle": "Indique la restricción de primer ángulo",
+      "mleaderSecondAngle": "Indique la restricción de segundo ángulo",
+      "mleaderBlockName": "Indique el nombre de bloque",
+      "mleaderSelectMtext": "Designe un objeto TextoM",
+      "mleaderDefaultLandingFirst": "SEgmento de conexión de directriz primero",
+      "mleaderDefaultArrowheadFirst": "Extremo de cota de directriz primero",
+      "mleaderDefaultContentFirst": "Contenido primero",
+      "mleaderDefaultOptions": "Opciones",
+      "mleaderDefaultLeaderType": "tipo de Directriz",
+      "mleaderDefaultLanding": "SEgmento de conexión de directriz",
+      "mleaderDefaultContentType": "tipo de Contenido",
+      "mleaderDefaultMaxpoints": "Máximo puntos",
+      "mleaderDefaultFirstAngle": "Primer ángulo",
+      "mleaderDefaultSecondAngle": "Segundo ángulo",
+      "mleaderDefaultExit": "opciones de sAlida",
+      "mleaderDefaultEnd": "Terminar",
+      "mleaderDefaultYes": "Sí",
+      "mleaderDefaultStraight": "Recto",
+      "mleaderDefaultSpline": "sPline",
+      "mleaderDefaultNone": "Ninguno",
+      "mleaderDefaultBlock": "Bloque",
+      "mleaderDefaultMtext": "textoM",
       "wipeoutFirstPoint": "Precise primer punto o",
       "wipeoutSecondPoint": "Precise el punto siguiente",
       "wipeoutNextPointOr": "Precise el punto siguiente o",
@@ -9016,6 +9105,17 @@ export const es: EngineLocale = {
       ],
       "blockNameNotValid": "Nombre bloque no válido.",
       "leaderCopyRefused": "Seleccione un objeto de textom, texto, referencia a bloque o tolerancia.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " objeto de textoM eliminado, ",
+        [
+          "added"
+        ],
+        " objeto de directriz múltiple añadido."
+      ],
+      "requiresPositiveIntegerOnly": "Requiere un número entero positivo.",
       "listLeaderNormal": [
         "Normal:               X=",
         [
@@ -9475,6 +9575,19 @@ export const es: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "introducción previa de Texto",
+        "Landing": "SEgmento de conexión de directriz primero",
+        "Content": "Contenido primero",
+        "arrowHead": "Extremo de cota de directriz primero",
+        "Mtext": "seleccionar textoM",
+        "Leader": "tipo de Directriz",
+        "lAnding": "SEgmento de conexión de directriz",
+        "Maxpoints": "Máximo puntos",
+        "First": "Primer ángulo",
+        "Second": "seGundo ángulo",
+        "eXit": "opciones de sAlida"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (Tangente tangente radio)"
       },
@@ -9671,6 +9784,35 @@ export const es: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "SEgmento de conexión de directriz primero"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "Extremo de cota de directriz primero"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "introducción previa de Texto",
+        "arrowHead": "Extremo de cota de directriz primero",
+        "Landing": "SEgmento de conexión de directriz primero",
+        "Options": "Opciones"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Extremo de cota de directriz primero",
+        "Landing": "SEgmento de conexión de directriz primero",
+        "Options": "Opciones"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Extremo de cota de directriz primero",
+        "Landing": "SEgmento de conexión de directriz primero",
+        "Options": "Opciones"
+      },
+      "mleaderOption": {
+        "Content": "tipo de Contenido"
+      },
+      "mleaderContentType": {
+        "Mtext": "textoM",
+        "None": "Ninguno"
+      },
       "extrudePathOr": {
         "Taper": "ángulo Inclinación"
       },

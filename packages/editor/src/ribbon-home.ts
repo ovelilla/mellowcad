@@ -274,6 +274,7 @@ const ITEM_ACTIONS: Partial<Record<ItemId, string>> = {
   defineAttributes: "attdef",
   multilineText: "mtext",
   dimensionsLinear: "dimlinear",
+  multileader: "mleader",
   dimensionsAligned: "dimaligned",
   dimensionsAngular: "dimangular",
   dimensionsRadius: "dimradius",
@@ -456,22 +457,33 @@ export const HOME: readonly RibbonPanel[] = [
         text: "text",
         members: ["mtext", "text"],
       },
-      column({
-        kind: "split",
-        id: "dimension",
-        size: "small",
-        behaviour: "follow",
-        // Linear, Aligned, Angular | Arc Length, Radius, Diameter |
-        // Ordinate, Jogged, with what is built.
-        members: [
-          "dimlinear",
-          "dimaligned",
-          "dimangular",
-          null,
-          "dimradius",
-          "dimdiameter",
-        ],
-      }),
+      column(
+        {
+          kind: "split",
+          id: "dimension",
+          size: "small",
+          behaviour: "follow",
+          // Linear, Aligned, Angular | Arc Length, Radius, Diameter |
+          // Ordinate, Jogged, with what is built.
+          members: [
+            "dimlinear",
+            "dimaligned",
+            "dimangular",
+            null,
+            "dimradius",
+            "dimdiameter",
+          ],
+        },
+        {
+          kind: "split",
+          id: "mleader",
+          size: "small",
+          behaviour: "follow",
+          // Leader | Add Leader, Remove Leader | Align, Collect, with what is
+          // built.
+          members: ["mleader"],
+        }
+      ),
     ],
     // Each style's button, a Spacer and its list; Multileader Style and
     // Table Style, the other two rows, are not built.

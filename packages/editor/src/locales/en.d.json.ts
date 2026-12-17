@@ -121,6 +121,7 @@ declare const source: {
       "text": string
       "dimensions": string
       "markup": string
+      "leaders": string
       "viewportTools": string
       "visualStyles": string
       "coordinates": string
@@ -196,6 +197,7 @@ declare const source: {
       "mtext": string
       "text": string
       "dimlinear": string
+      "mleader": string
       "dimaligned": string
       "dimangular": string
       "dimradius": string
@@ -277,6 +279,7 @@ declare const source: {
       "defineAttributes": string
       "multilineText": string
       "dimensionsLinear": string
+      "multileader": string
       "dimensionsAligned": string
       "dimensionsAngular": string
       "dimensionsRadius": string
@@ -384,6 +387,7 @@ declare const source: {
       "mtext": string
       "text": string
       "dimlinear": string
+      "mleader": string
       "dimaligned": string
       "dimangular": string
       "dimradius": string
@@ -463,6 +467,7 @@ declare const source: {
       "defineAttributes": string
       "multilineText": string
       "dimensionsLinear": string
+      "multileader": string
       "dimensionsAligned": string
       "dimensionsAngular": string
       "dimensionsRadius": string
@@ -610,6 +615,7 @@ declare const source: {
       "mtext": string
       "text": string
       "dimlinear": string
+      "mleader": string
       "dimaligned": string
       "dimangular": string
       "dimradius": string
@@ -689,6 +695,7 @@ declare const source: {
       "defineAttributes": string
       "multilineText": string
       "dimensionsLinear": string
+      "multileader": string
       "dimensionsAligned": string
       "dimensionsAngular": string
       "dimensionsRadius": string
@@ -754,6 +761,7 @@ declare const source: {
       "mtext": string
       "text": string
       "dimlinear": string
+      "mleader": string
       "dimaligned": string
       "dimangular": string
       "dimradius": string
@@ -821,6 +829,7 @@ declare const source: {
       "defineAttributes": string
       "multilineText": string
       "dimensionsLinear": string
+      "multileader": string
       "dimensionsAligned": string
       "dimensionsAngular": string
       "dimensionsRadius": string

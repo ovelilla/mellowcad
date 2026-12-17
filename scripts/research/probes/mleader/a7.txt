@@ -1,0 +1,42 @@
+_MLEADER
+_H
+_O
+_L
+_P
+_C
+_N
+_X
+10,10
+40,30
+(entget (entlast))
+_MLEADER
+_O
+_L
+_N
+_X
+50,50
+80,60
+(entget (entlast))
+_MLEADER
+_O
+_L
+_S
+_A
+_N
+_X
+100,100
+130,110
+(entget (entlast))
+_MLEADER
+_O
+_A
+_Y
+3
+_F
+30
+_X
+200,200
+@10<10
+(entget (entlast))
+(getvar "MLEADERLAYER")
+(getvar "LASTPOINT")

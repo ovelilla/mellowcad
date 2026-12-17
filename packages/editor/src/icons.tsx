@@ -159,6 +159,17 @@ export const DimLinearIcon: LucideIcon = createLucideIcon("DimLinear", [
   ["path", { d: "M17 8.5 L20 11 L17 13.5", key: "head2" }],
 ])
 
+/**
+ * Multileader: an arrowhead at its tip, the leader up to a horizontal
+ * landing, and the lines of its text beside it.
+ */
+export const MLeaderIcon: LucideIcon = createLucideIcon("MLeader", [
+  ["path", { d: "M3 21 L11 10 H14", key: "leader" }],
+  ["path", { d: "M3 21 L3.5 16 M3 21 L7.5 18.5", key: "head" }],
+  ["path", { d: "M17 7 H22", key: "line1" }],
+  ["path", { d: "M17 12 H21", key: "line2" }],
+])
+
 /** Aligned dimension: the same assembly, parallel to a sloping measured edge. */
 export const DimAlignedIcon: LucideIcon = createLucideIcon("DimAligned", [
   ["path", { d: "M3 21 L8 16", key: "ext1" }],

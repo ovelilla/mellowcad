@@ -145,6 +145,7 @@ export const cs: EngineLocale = {
       "solid": "2D těleso",
       "face3d": "3D plocha",
       "leader": "Odkaz",
+      "mleader": "Multiodkaz",
       "wipeout": "Překrytí",
       "xline": "Konstrukční přímka",
       "ray": "Polopřímka",
@@ -1579,6 +1580,10 @@ export const cs: EngineLocale = {
         "ODKAZ",
         "ODK"
       ],
+      "MLEADER": [
+        "MODKAZ",
+        "MO"
+      ],
       "WIPEOUT": [
         "PŘEKRÝT"
       ]
@@ -2524,6 +2529,27 @@ export const cs: EngineLocale = {
         "Copy": "Kopie",
         "Mtext": "Mtext"
       },
+      "MLEADER": {
+        "Text": "Text",
+        "Landing": "pRodloužení",
+        "Content": "oBsah",
+        "Options": "Možnosti",
+        "arrowHead": "šiPka",
+        "Mtext": "Mtext",
+        "End": "Konec",
+        "Leader": "oDkaz",
+        "lAnding": "prodLoužení",
+        "Maxpoints": "Maxbodů",
+        "First": "První",
+        "Second": "dRuhý",
+        "eXit": "kOnec",
+        "Straight": "Přímá",
+        "sPline": "Spline",
+        "None": "žáDná",
+        "Yes": "Ano",
+        "No": "Ne",
+        "Block": "Blok"
+      },
       "WIPEOUT": {
         "Frames": "Rámečky",
         "Polyline": "Křivka",
@@ -2537,6 +2563,29 @@ export const cs: EngineLocale = {
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Text",
+        "arrowHead": "šiPka",
+        "Landing": "pRodloužení",
+        "Options": "mOžnosti"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "šiPka",
+        "Landing": "pRodloužení",
+        "Options": "mOžnosti"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "šiPka",
+        "Landing": "pRodloužení",
+        "Options": "Možnosti"
+      },
+      "mleaderOption": {
+        "Content": "oBsah"
+      },
+      "mleaderContentType": {
+        "Mtext": "Mtext",
+        "None": "Žádná"
+      },
       "loftOption": {
         "MOde": "režiM"
       },
@@ -3524,6 +3573,46 @@ export const cs: EngineLocale = {
       "leaderNextLine": "Zadejte další řádek textu poznámky",
       "leaderAnnotationOption": "Zadejte volbu poznámky",
       "leaderCopyObject": "Vyberte kopírovaný objekt",
+      "mleaderArrowheadOr": "Zadejte umístění šipky odkazu nebo",
+      "mleaderArrowheadOrTyped": "Zadejte umístění šipky odkazu nebo",
+      "mleaderLandingOr": "Zadejte umístění prodloužení odkazové čáry nebo",
+      "mleaderLandingOrTyped": "Zadejte umístění prodloužení odkazové čáry nebo",
+      "mleaderTextCornerOr": "Zadejte první roh textu nebo",
+      "mleaderTextCornerOrTyped": "Zadejte první roh textu nebo",
+      "mleaderBlockInsertionOr": "Zadejte bod vložení bloku nebo",
+      "mleaderOption": "Zadejte možnost",
+      "mleaderNextPointOrEnd": "Zadejte další bod nebo",
+      "mleaderLeaderType": "Zadejte typ odkazu",
+      "mleaderUseLanding": "Použít prodloužení",
+      "mleaderContentType": "Vybrat typ obsahu",
+      "mleaderNextPoint": "Zadejte další bod",
+      "mleaderArrowhead": "Zadejte umístění šipky odkazu",
+      "mleaderLanding": "Zadejte umístění prodloužení odkazu",
+      "mleaderOppositeCorner": "Zadejte protější roh",
+      "mleaderLandingDistance": "Zadejte pevnou vzdálenost prodloužení",
+      "mleaderMaxPoints": "Zadejte maximum bodů pro odkazovou čáru",
+      "mleaderFirstAngle": "Zadejte omezení prvního úhlu",
+      "mleaderSecondAngle": "Zadejte vazbu druhého úhlu",
+      "mleaderBlockName": "Zadejte název bloku",
+      "mleaderSelectMtext": "Vyberte MText objekt",
+      "mleaderDefaultLandingFirst": "pRodloužení",
+      "mleaderDefaultArrowheadFirst": "šiPka",
+      "mleaderDefaultContentFirst": "oBsah",
+      "mleaderDefaultOptions": "Možnosti",
+      "mleaderDefaultLeaderType": "oDkaz",
+      "mleaderDefaultLanding": "prOdloužení",
+      "mleaderDefaultContentType": "oBsah",
+      "mleaderDefaultMaxpoints": "Maxbodů",
+      "mleaderDefaultFirstAngle": "První",
+      "mleaderDefaultSecondAngle": "dRuhý",
+      "mleaderDefaultExit": "kOnec",
+      "mleaderDefaultEnd": "Konec",
+      "mleaderDefaultYes": "Ano",
+      "mleaderDefaultStraight": "Přímá",
+      "mleaderDefaultSpline": "Spline",
+      "mleaderDefaultNone": "Žádná",
+      "mleaderDefaultBlock": "Blok",
+      "mleaderDefaultMtext": "Mtext",
       "wipeoutFirstPoint": "Zadejte první bod nebo",
       "wipeoutSecondPoint": "Zadejte další bod",
       "wipeoutNextPointOr": "Zadejte další bod nebo",
@@ -9266,6 +9355,17 @@ export const cs: EngineLocale = {
       ],
       "blockNameNotValid": "Neplatný název blok.",
       "leaderCopyRefused": "Vyberte mtext, text, referenci bloku nebo objekt tolerance.",
+      "mleaderMtextReplaced": [
+        [
+          "removed"
+        ],
+        " objekt víceřádkového textu byl odstraněn, ",
+        [
+          "added"
+        ],
+        " objekt modkaz byl přidán."
+      ],
+      "requiresPositiveIntegerOnly": "Vyžaduje kladné celé číslo.",
       "listLeaderNormal": [
         "Normála:              X=",
         [
@@ -9725,6 +9825,19 @@ export const cs: EngineLocale = {
       ]
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "předběžný Text",
+        "Landing": "pRodloužení",
+        "Content": "oBsah",
+        "arrowHead": "šiPka",
+        "Mtext": "Mtext",
+        "Leader": "typ oDkaz",
+        "lAnding": "prodLoužení odkazu",
+        "Maxpoints": "Maxbodů",
+        "First": "První úhel",
+        "Second": "dRuhý úhel",
+        "eXit": "kOnec"
+      },
       "CIRCLE": {
         "Ttr": "Ttr (tan tan poloměr)"
       },
@@ -9921,6 +10034,35 @@ export const cs: EngineLocale = {
       }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "pRodloužení čáry"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "šiPka"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "předběžný Text",
+        "arrowHead": "šiPka",
+        "Landing": "pRodloužení",
+        "Options": "mOžnosti"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "šiPka",
+        "Landing": "pRodloužení",
+        "Options": "mOžnosti"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "šiPka",
+        "Landing": "pRodloužení čáry",
+        "Options": "Možnosti"
+      },
+      "mleaderOption": {
+        "Content": "typ oBsah"
+      },
+      "mleaderContentType": {
+        "Mtext": "Mtext",
+        "None": "Žádná"
+      },
       "extrudePathOr": {
         "Taper": "úhel ZEšikmení"
       },

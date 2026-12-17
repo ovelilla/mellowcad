@@ -259,6 +259,16 @@ export const LARGE_TOOL_ICONS: Readonly<Record<string, LargeIcon>> = {
       "M23 11 L27 15 L23 19",
     ],
   }),
+  // Multileader: the leader from its arrowhead to a landing, the text beside.
+  mleader: largeIcon("MLeader", {
+    d: [
+      "M4 28 L14 13 H18",
+      "M4 28 L5 21",
+      "M4 28 L10 24.5",
+      "M21 9 H28",
+      "M21 16 H26",
+    ],
+  }),
   dimaligned: largeIcon("DimAligned", {
     d: [
       "M10 28 L4 22",

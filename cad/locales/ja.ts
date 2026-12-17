@@ -145,6 +145,7 @@ export const ja: EngineLocale = {
       "solid": "2D 塗り潰し",
       "face3d": "3D 面",
       "leader": "引出線記入",
+      "mleader": "マルチ引出線",
       "wipeout": "ワイプアウト",
       "xline": "構築線",
       "ray": "放射線",

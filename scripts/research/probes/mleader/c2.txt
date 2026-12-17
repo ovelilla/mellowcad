@@ -1,0 +1,27 @@
+_-MTEXT
+40,30
+_J
+_ML
+@30,0
+HELLO WORLD
+
+_MLEADER
+_C
+_M
+_L
+10,10
+(entget (entlast))
+_-MTEXT
+40,80
+_H
+2.5
+@20,0
+AB
+CD
+
+_MLEADER
+_C
+_M
+_L
+90,60
+(entget (entlast))

@@ -141,6 +141,7 @@
       "solid": "2D-фигура",
       "face3d": "3D-грань",
       "leader": "Выноска",
+      "mleader": "Мультивыноска",
       "wipeout": "Маскировка",
       "xline": "Вспомогательная линия",
       "ray": "Луч",
@@ -768,6 +769,7 @@
       "PTYPE": ["ТИПТОЧКИ", "ДИАЛТТОЧ"],
       "SOLID": ["ФИГУРА", "ФИ"],
       "LEADER": ["ВЫНОСКА"],
+      "MLEADER": ["МВЫНОСКА"],
       "WIPEOUT": ["МАСКИРОВКА"]
     },
     "keywords": {
@@ -1705,6 +1707,27 @@
         "Copy": "Копировать",
         "Mtext": "Мтекст"
       },
+      "MLEADER": {
+        "Text": "Текста",
+        "Landing": "пОлка",
+        "Content": "Вначале",
+        "Options": "Параметры",
+        "arrowHead": "Стрелка",
+        "Mtext": "Мтекст",
+        "End": "Конец",
+        "Leader": "Тип",
+        "lAnding": "пОлка",
+        "Maxpoints": "Максимум",
+        "First": "Первый",
+        "Second": "Второй",
+        "eXit": "выХода",
+        "Straight": "Прямая",
+        "sPline": "Сплайн",
+        "None": "Нет",
+        "Yes": "Да",
+        "No": "Нет",
+        "Block": "Блок"
+      },
       "WIPEOUT": {
         "Frames": "Контуры",
         "Polyline": "Полилиния",
@@ -1718,6 +1741,29 @@
       }
     },
     "promptKeywords": {
+      "mleaderTextCornerOr": {
+        "Text": "Текста",
+        "arrowHead": "Стрелка",
+        "Landing": "пОлка",
+        "Options": "Параметры"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "Стрелка",
+        "Landing": "пОлка",
+        "Options": "Параметры"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "Стрелка",
+        "Landing": "пОлка",
+        "Options": "Параметры"
+      },
+      "mleaderOption": {
+        "Content": "Содержимого"
+      },
+      "mleaderContentType": {
+        "Mtext": "Мтекст",
+        "None": "Нет"
+      },
       "loftOption": { "MOde": "РЕжим" },
       "extrudePathOr": { "Taper": "Угол" },
       "loftGuideProfiles": { "Join": "Добавить" },
@@ -2588,6 +2634,46 @@
       "leaderNextLine": "Следующая строка текста надписи",
       "leaderAnnotationOption": "Задайте параметр для аннотативного текста",
       "leaderCopyObject": "Выберите копируемый объект",
+      "mleaderArrowheadOr": "Укажите местоположение стрелки выноски или",
+      "mleaderArrowheadOrTyped": "Укажите местоположение стрелки выноски или",
+      "mleaderLandingOr": "Укажите местоположение полки выноски или",
+      "mleaderLandingOrTyped": "Укажите местоположение полки выноски или",
+      "mleaderTextCornerOr": "Укажите первый угол текста или",
+      "mleaderTextCornerOrTyped": "Укажите первый угол текста или",
+      "mleaderBlockInsertionOr": "Укажите точку вставки блока или",
+      "mleaderOption": "Задайте параметр",
+      "mleaderNextPointOrEnd": "Следующая точка или",
+      "mleaderLeaderType": "Выберите тип выноски",
+      "mleaderUseLanding": "Использовать полку",
+      "mleaderContentType": "Выберите тип содержимого",
+      "mleaderNextPoint": "Следующая точка",
+      "mleaderArrowhead": "Положение стрелки выноски",
+      "mleaderLanding": "Положение полки выноски",
+      "mleaderOppositeCorner": "Противоположный угол",
+      "mleaderLandingDistance": "Фиксированная величина полки",
+      "mleaderMaxPoints": "Максимум точек для линии выноски",
+      "mleaderFirstAngle": "Зависимость первого угла",
+      "mleaderSecondAngle": "Зависимость второго угла",
+      "mleaderBlockName": "Введите имя блока",
+      "mleaderSelectMtext": "Выберите многострочный текст",
+      "mleaderDefaultLandingFirst": "вначале пОлка выноски",
+      "mleaderDefaultArrowheadFirst": "вначале Стрелка выноски",
+      "mleaderDefaultContentFirst": "Вначале содержимое",
+      "mleaderDefaultOptions": "Параметры",
+      "mleaderDefaultLeaderType": "Тип выноски",
+      "mleaderDefaultLanding": "пОлка выноски",
+      "mleaderDefaultContentType": "Содержимого",
+      "mleaderDefaultMaxpoints": "Максимум",
+      "mleaderDefaultFirstAngle": "Первый",
+      "mleaderDefaultSecondAngle": "Второй угол",
+      "mleaderDefaultExit": "параметры выХода",
+      "mleaderDefaultEnd": "Конец",
+      "mleaderDefaultYes": "Да",
+      "mleaderDefaultStraight": "Прямая",
+      "mleaderDefaultSpline": "Сплайн",
+      "mleaderDefaultNone": "Нет",
+      "mleaderDefaultBlock": "Блок",
+      "mleaderDefaultMtext": "Мтекст",
       "wipeoutFirstPoint": "Первая точка или",
       "wipeoutSecondPoint": "Следующая точка",
       "wipeoutNextPointOr": "Следующая точка или",
@@ -3479,6 +3565,8 @@
       "cannotFindBlock": "Не удается найти блок \"{name}\".",
       "blockNameNotValid": "Неверное имя блока.",
       "leaderCopyRefused": "Выберите Мтекст, текст, вхождение блока или рамку допуска.",
+      "mleaderMtextReplaced": "Удален объект мтекста: {removed}. Добавлен объект мвыноски: {added}.",
+      "requiresPositiveIntegerOnly": "Требуется положительное целое число.",
       "listLeaderNormal": "Нормаль:              X={x}  Y={y}  Z={z}",
       "listLeaderHorizontal": "Горизонтальное направление: X={x}  Y={y}  Z={z}",
       "listLeaderVertex": "Вершина:       X={x}  Y={y}  Z={z}",
@@ -3551,6 +3639,19 @@
       "measurePerimeter": "Периметр {value} {unit}"
     },
     "keywordLabels": {
+      "MLEADER": {
+        "Text": "сначала ввод Текста",
+        "Landing": "вначале пОлка выноски",
+        "Content": "Вначале содержимое",
+        "arrowHead": "вначале Стрелка выноски",
+        "Mtext": "выберите Мтекст",
+        "Leader": "Тип выноски",
+        "lAnding": "пОлка выноски",
+        "Maxpoints": "Максимум точек",
+        "First": "Первый угол",
+        "Second": "Второй угол",
+        "eXit": "параметры выХода"
+      },
       "CIRCLE": {
         "Ttr": "ККР (кас кас радиус)"
       },
@@ -3743,6 +3844,35 @@
       "SWEEP": { "Base": "Базовая точка" }
     },
     "promptKeywordLabels": {
+      "mleaderArrowheadOrTyped": {
+        "Landing": "вначале пОлка выноски"
+      },
+      "mleaderLandingOrTyped": {
+        "arrowHead": "вначале Стрелка выноски"
+      },
+      "mleaderTextCornerOr": {
+        "Text": "сначала ввод Текста",
+        "arrowHead": "вначале Стрелка выноски",
+        "Landing": "вначале пОлка выноски",
+        "Options": "Параметры"
+      },
+      "mleaderTextCornerOrTyped": {
+        "arrowHead": "вначале Стрелка выноски",
+        "Landing": "вначале пОлка выноски",
+        "Options": "Параметры"
+      },
+      "mleaderBlockInsertionOr": {
+        "arrowHead": "вначале Стрелка выноски",
+        "Landing": "вначале пОлка выноски",
+        "Options": "Параметры"
+      },
+      "mleaderOption": {
+        "Content": "тип Содержимого"
+      },
+      "mleaderContentType": {
+        "Mtext": "Мтекст",
+        "None": "Нет"
+      },
       "extrudePathOr": { "Taper": "Угол сужения" },
       "loftGuideProfiles": { "Join": "Соединить несколько кромок" },
       "specifyMovePointOr": { "Base point": "Базовая точка", "eXit": "выХод" },

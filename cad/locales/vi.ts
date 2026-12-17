@@ -145,6 +145,7 @@ export const vi: EngineLocale = {
       "face3d": "Mặt 3D",
       "mesh3d": "Mặt lưới 3D",
       "leader": "Đường dẫn chú thích",
+      "mleader": "Đa đường dẫn chú thích",
       "wipeout": "Che phủ",
       "xline": "Đường dựng hình",
       "ray": "Tia",

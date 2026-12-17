@@ -145,6 +145,7 @@ export const id: EngineLocale = {
       "face3d": "Sisi 3D",
       "mesh3d": "Mesh 3D",
       "leader": "Leader",
+      "mleader": "Multileader",
       "wipeout": "Wipeout",
       "xline": "Garis konstruksi",
       "ray": "Sinar",

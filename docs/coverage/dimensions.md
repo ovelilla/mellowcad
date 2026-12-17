@@ -336,10 +336,79 @@ not offered, so the prompt lists `[Copy/None/Mtext]` where AutoCAD's lists
 draws the closed filled one), DIMCLRD and DIMLWD, the box of a negative DIMGAP, a leader's
 overrides of the other dimension variables; DIVIDE and MEASURE along it (they take it in AutoCAD,
 p15); the grips' hover menus; annotative scaling. QLEADER (`LE`: `Specify first leader point, or
-[Settings] <Settings>:`, AcDimRes 8200–8203, and its Leader Settings dialog) and MLEADER (`Specify
-leader arrowhead location or [pre enter Text/leader Landing first/Content first/Options]
-<Options>:`, AcDimRes 1201–1261, probes mleader/m00–m03) are not built; a DXF's MULTILEADER opens,
-is drawn and edited as AutoCAD's and saves back (DXFIN's entry, clipboard-and-files.md).
+[Settings] <Settings>:`, AcDimRes 8200–8203, and its Leader Settings dialog) is not built; MLEADER
+is, below.
+
+### `MLEADER` / `MLD` · es `DIRECTRIZM` / `DM` · pt-BR `LINCHMULT` / `MLD` · fr `LIGNEDEREPMULT` / `LIG` · it `MULTIDIR` / `MLD` · de `MFÜHRUNG` / `MF` · ru `МВЫНОСКА` · pl `WIELOLODN` / `WODN` · cs `MODKAZ` / `MO` · hu `TMUTATÓ`
+
+**Implemented:** MLEADER as AutoCAD 2027 asks it, with the Standard multileader style (probes
+mleader/a1–c4 and n01, traced in the ten consoles; desktop 2026-12-16; AcDimRes 1101–1261, 6224,
+19054, 33485, 38266, 43047; names by `getcname`). Its first prompt is its leader order's, which
+the next run starts in: `Specify leader arrowhead location or [pre enter Text/leader Landing
+first/Content first/Options]`, `Specify leader landing location or [pre enter Text/leader arrowHead
+first/Content first/Options]`, Content first's `Specify first corner of text or [pre enter
+Text/select Mtext/leader arrowHead first/leader Landing first/Options]` and, with a block,
+`Specify insertion point for block or [leader arrowHead first/leader Landing first/Options]`; a
+word there is `Invalid Input.`, at Content first's `Point or option keyword required.` Each
+keyword prompt's `<default>` is the keyword last answered there this session, Options before any
+(Spanish's `<Contenido primero>` after Content first and arrowHead, a6's `<leader arrowHead
+first>` at Content first's next run, n01), written in AcDimRes 1101–1121's words (French's `<Ligne
+de guidage de la ligne repère>`). The leader's points: `Specify next point:` to the maximum, the last
+`Specify leader landing location:` (`Specify leader arrowhead location:` landing first, which runs
+its points from the landing, c3); no maximum, `Specify next point or [End] <End>:`; Enter ends the
+leader at the last point, or with the first alone ends the command with nothing (b1, b2, c3). The
+dogleg runs along the UCS's X away from the leader coming in (+X straight up or down, b5): a
+straight leader with a landing ends at the landing, a spline or no landing where the dogleg ends,
+the landing kept a dogleg short of it (a7, b3). The text is typed in the editor opened past the
+landing (desktop): Top Left a landing gap past the dogleg's end or Top Right before it, width 0,
+4 high, in the style's Standard text style, its top line's middle on the landing (`PRE` 2 below
+its top; with a letter's overshoot below the line, `HELLO`, `AB\PCD`, 2.0341); Ctrl+Enter, a click
+outside it or Close Text Editor keeps it; Escape keeps the multileader with an empty text, first
+asking `Do you want to save your text changes?` when something was typed, No keeping it empty too
+(desktop). `pre enter Text` types it before the points, the prompts then without the keyword.
+Content first: a box from two corners (`Specify opposite corner:`), Top Left at its left and top,
+as wide as they are apart, and the editor; a block's insertion point; or select Mtext, `Select an
+mtext object:`, anything else passed over, the MTEXT replaced and `1 MText object removed, 1
+MLeader object added.` said (c2, c4). Then `Specify leader arrowhead location:`, and the leader
+comes to the content's side nearer it, past its middle: a text left of it stays Top Left, right of
+it turns Top Right at its widest line's ink (desktop); a selected MTEXT keeps its height, width and
+style and lands as for a text of the style's height at its old top, hung from the landing by its
+own (c2: 29.2594 and 30.5307). A block's extents touch the dogleg's end, their middle on the
+landing, with no gap, by arrowhead or landing first too (a6, c1). Options' `Enter an option
+[Leader type/leader lAnding/Content type/Maxpoints/First angle/Second angle/eXit options]`, each
+choice back at it: Leader type `[Straight/sPline/None]` (None goes Content first, the multileader
+with no leader, c4); leader lAnding `Use landing [Yes/No] <Yes>:`, Yes asking `Specify fixed
+landing distance <8.0000>:` (none for a spline, n01); Content type `[Block/Mtext/None]`, Block's
+`Enter block name:` (`<B1>` once answered, a name the drawing lacks `Invalid Input.`); Maxpoints
+(`Requires a positive integer.`, `Value must be positive.`, 0 none); First and Second angle, the
+segment turned to the nearest multiple and the point projected onto it (b4). They set this run's
+multileader, each run starting from the style again while its prompts offer their last answers
+(a4, a5, a7, b2). What the multileader holds as AutoCAD writes it: the dogleg's end as the
+context's base point, the first point picked as its plane's origin, the overrides its 90 sets
+(1024, spline 1025, no landing 1088, a text's 279552, a block's 6816768). One undo step, the
+current layer and properties. Jig: the leader and its dogleg to the cursor, the arrowhead there
+landing first, the content and its leader Content first (desktop). Not transparent (n01). Home ›
+Annotation's Leader drop-down and Annotate › Leaders' Multileader, with acad.CUIX's words and
+tooltips in each language.
+
+**Deviations:** the leader order and the prompts' last answers last the session, where AutoCAD
+keeps them in the profile; Escape in the text pre-entered or Content first's ends the command
+(**unverified**); Enter at Content first's arrowhead ends it with nothing (**unverified**); the
+second angle and the landing-first order's segments, and a maximum of 1, read as for arrowhead
+first (**unverified**); Content first with content None asks as arrowhead first (**unverified**:
+n01 shows it in English and Spanish, not what it makes), and leader type None with content None
+asks Content first's text and makes it (**unverified**); landing first's `<default>` after `pre
+enter Text` is its first keyword (desktop shows arrowhead first's), and `pre enter Text` is never a
+prompt's `<default>` (AcDimRes has no phrase for it, **unverified**); a turned MTEXT taken by select
+Mtext is placed in its own frame, the landing along its baseline (**unverified**); the overshoot
+below a line is Arimo's (2.0273 at 4, `measureTextInk`'s WHY).
+
+**Missing:** laYer and MLEADERLAYER, so Options lists `[…/Second angle/eXit options]`; the
+multileader styles (MLEADERSTYLE, CMLEADERSTYLE, MLEADERSCALE), so every multileader is Standard's;
+`pre enter Text`'s editor where AutoCAD opens it (here the text shows at the cursor); a text's justification,
+columns and other formats in the editor; block attributes and the Overwrite default text prompt
+(1213); QLEADER; MLEADEREDIT, MLEADERALIGN, MLEADERCOLLECT; the grips' hover menus (DXFIN's entry,
+clipboard-and-files.md).
 
 ### `DIMSTYLE` / `D` / `DIMSTY` / `DST` / `DDIM` · es `ACOESTIL` / `ACES` / `ACOEST` / `AES` / `DCOTA` · pt-BR `ESTILOCOTA` / `EC` / `DIMSTY` · fr `COTSTYLE` / `CST` / `CSTY` / `DDIM` · it `DIMSTILE` / `D` / `DST` / `DDIM` · de `BEMSTIL` · ru `РЗМСТИЛЬ` / `РСТ` / `ДИАЛРАЗМ` · pl `WYMSTYL` / `WST` / `WYMST` / `ODWYM` · cs `KÓTYSTYL` / `KSL` / `KOTYSL` / `DIAKÓTY` · hu `MÉRETSTÍLUS` / `D` / `MSTIL` / `MST` / `DPMÉRET`
 

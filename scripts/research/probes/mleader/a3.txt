@@ -1,0 +1,16 @@
+_MLEADER
+_H
+_O
+_C
+_N
+_X
+FOO
+10,10
+FOO
+40,30
+(setq ml (entlast))
+(entget ml)
+(entget (cdr (assoc 340 (entget ml))))
+_ID
+@
+_MLEADER

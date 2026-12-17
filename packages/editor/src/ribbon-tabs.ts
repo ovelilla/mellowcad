@@ -51,9 +51,9 @@ export const INSERT: readonly RibbonPanel[] = [
 ]
 
 /**
- * Annotate (`--tab Annotate --built`): Text, Dimensions and Markup, each
- * style's list in its panel and its dialog launcher on its title bar.
- * Centerlines, Leaders, Tables and Annotation Scaling hold nothing built.
+ * Annotate (`--tab Annotate --built`): Text, Dimensions, Leaders and Markup,
+ * each style's list in its panel and its dialog launcher on its title bar.
+ * Centerlines, Tables and Annotation Scaling hold nothing built.
  */
 export const ANNOTATE: readonly RibbonPanel[] = [
   {
@@ -112,6 +112,14 @@ export const ANNOTATE: readonly RibbonPanel[] = [
       ),
     ],
     launcher: "dimensionStyle",
+  },
+  {
+    id: "leaders",
+    icon: "mleader",
+    // Multileader, then a sub-panel of [style list], [layer combo] and
+    // [Align, Collect, Add Leader, Remove Leader], none built; its dialog
+    // launcher is MLEADERSTYLE's, not built.
+    slots: [tool("multileader", "large")],
   },
   {
     id: "markup",

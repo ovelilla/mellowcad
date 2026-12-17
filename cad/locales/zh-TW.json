@@ -141,6 +141,7 @@
       "solid": "2D 實面",
       "face3d": "3D 面",
       "leader": "引線",
+      "mleader": "多重引線",
       "wipeout": "遮蔽",
       "xline": "作圖線",
       "ray": "射線",

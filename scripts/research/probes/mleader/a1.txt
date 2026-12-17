@@ -1,0 +1,7 @@
+_MLEADER
+_T
+HELLO
+10,10
+40,30
+(setq ml (entlast))
+(entget ml)

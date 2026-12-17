@@ -1,0 +1,26 @@
+_MLEADER
+_H
+_O
+_F
+15
+_C
+_N
+_X
+10,10
+40,31
+(entget (entlast))
+_MLEADER
+_O
+_F
+45
+_S
+90
+_M
+3
+_X
+10,10
+22,30
+50,35
+(entget (entlast))
+_ID
+@
