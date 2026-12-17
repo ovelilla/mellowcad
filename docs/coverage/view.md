@@ -267,7 +267,10 @@ desktop d01; 3DORBIT and the ViewCube keep the same rule here, **unverified**).
 hides them, in the object's colour, and no isolines (plotted with Shade plot As displayed, p02;
 `cad/geometry/hiddenLines.ts`); a solid behind another is hidden by it, also along an edge they
 share; the outline of a SWEEP's or a LOFT's face, traced through its parameters a hair inside the
-true one, is not hidden by its own face where a ray from it only grazes it. **Conceptual** paints the faces towards the viewer back to front, cut into cells halved
+true one, is not hidden by its own face where a ray from it only grazes it, nor an edge by its
+plane, cylinder, cone, sphere or torus where the ray runs no deeper under it than the edge's own
+point lies off it (a cross drill's rim, up to where it passes behind the outline; on other faces
+it is not, and the same rim of a LOFT's face hides up to 0.07 early). **Conceptual** paints the faces towards the viewer back to front, cut into cells halved
 along their edges, a plane's last cut to the face exactly, so a round edge or a hole is never
 stepped (`cad/geometry/faceMesh.ts`, never saved), in the object's colour with Gooch's cool blue on the side
 turned from the light (VSFACESTYLE 2, v06), the light following the viewpoint (DEFAULTLIGHTING 1),
@@ -312,8 +315,8 @@ step), and a painter's order that a long face beside a short one can get wrong w
 overlap on the screen (the edges on top are exact); a piece a boolean cut from a solid far longer
 than itself (a cylinder, cone or extrusion 1e4 long), which keeps the whole one's range along its
 axis: its faces' cells and Hidden's silhouettes fall between the grid's lines (a quarter of it
-meshed, two silhouettes lost; measured 2026-12-16, its range cut to its edges blocked until the
-plane–quadric meeting's degenerate cases do not depend on its frame); the faces' tint under the rollover, a preview,
+meshed, two silhouettes lost; measured 2026-12-16, its range cut to its edges blocked: a plane
+through a cylinder in closed form, measured, not landed, and a cone's frame, docs/next-solids.md §4); the faces' tint under the rollover, a preview,
 the selection and Ctrl: Hidden fills a solid's visible faces 49,71,112 hovered and 40,74,140
 selected, Conceptual turns them blue (a white box's top 184,201,224 hovered, 148,179,230 selected),
 Ctrl the one face, and a face taken shows no tint but the gizmo (d04, d05; here the lines alone);

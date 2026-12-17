@@ -11,6 +11,8 @@ import {
   brepIsClosed,
   brepMapped,
   brepVolume,
+  roundBrep,
+  sphereBrep,
 } from "../geometry/solids"
 import { SolidBooleanError, brepBoolean } from "../geometry/solidBooleans"
 import { brepMoments } from "../geometry/massProperties"
@@ -1282,4 +1284,93 @@ describe("two revolutions of splines sharing a stretch (ssi/i80–i82)", () => {
       near(sound(brepBoolean("subtract", b, t)), vs - half)
     }
   }, 120_000)
+
+  it("combines a whole turn of a spline ending on the axis with a bar along it or a ball on its pole far from the origin, as at the origin", () => {
+    // WHY: refused (`placeOf`), once the pole was read exactly far out: a
+    // cut round the pole splits off the seam run up to it and back, a loop
+    // that bounds nothing, its area rounding (5.8e-24), taken for an outline
+    // when that came out positive (the 7d-13's third reading of 16/12).
+    const turned = (cv: string[]) => {
+      const cad = createHarness({})
+      answer(cad, "SPLINE", "_M", "_CV", ...cv, "")
+      answer(cad, "PLINE", "5,0", "0,0", "0,8", "", "ZOOM", "_E")
+      answer(cad, "JOIN", "_ALL", "", "REVOLVE", "_ALL", "", "_Y", "360")
+      return cad
+        .entities()
+        .find((e): e is Solid3dEntity => e.type === "solid3d")!.brep
+    }
+    type P = { x: number; y: number; z: number }
+    const toZ = (p: P) => ({ x: p.x, y: -p.z, z: p.y })
+    const a = turned(["0,8", "2,7.5", "4.5,5", "5,2", "5,0"])
+    const b = turned(["0,8", "2,8", "4,6", "5,3", "5,0"])
+    const Z = { x: 0, y: 0, z: 1 }
+    const X = { x: 1, y: 0, z: 0 }
+    const bar = roundBrep({ x: 0, y: 0, z: -7 }, Z, X, 1.5, 1.5, 22, 1)
+    const ball = sphereBrep({ x: 0, y: 0, z: 8 }, Z, X, 1.5)
+    // Turned 0.7 rad about (1, 2, 3), and moved `far` out.
+    const n = Math.sqrt(14)
+    const [ax, ay, az] = [1 / n, 2 / n, 3 / n]
+    const [c, sn] = [Math.cos(0.7), Math.sin(0.7)]
+    const turn = (p: P): P => {
+      const d = ax * p.x + ay * p.y + az * p.z
+      return {
+        x: p.x * c + (ay * p.z - az * p.y) * sn + ax * d * (1 - c),
+        y: p.y * c + (az * p.x - ax * p.z) * sn + ay * d * (1 - c),
+        z: p.z * c + (ax * p.y - ay * p.x) * sn + az * d * (1 - c),
+      }
+    }
+    const at = (x: Brep, far: number) =>
+      brepMapped(
+        x,
+        (p) => {
+          const q = turn(toZ(p))
+          return { x: q.x + far, y: q.y - 0.7 * far, z: q.z + 0.4 * far }
+        },
+        (d) => turn(toZ(d)),
+        false,
+        1
+      )
+    for (const [solid, other, far] of [
+      [
+        a,
+        brepMapped(
+          bar,
+          (p) => ({ x: p.x, y: p.z, z: -p.y }),
+          (d) => ({ x: d.x, y: d.z, z: -d.y }),
+          false,
+          1
+        ),
+        1e5,
+      ],
+      [
+        b,
+        brepMapped(
+          ball,
+          (p) => ({ x: p.x, y: p.z, z: -p.y }),
+          (d) => ({ x: d.x, y: d.z, z: -d.y }),
+          false,
+          1
+        ),
+        1e4,
+      ],
+    ] as const) {
+      for (const [op, swapped] of [
+        ["union", false],
+        ["union", true],
+        ["intersect", false],
+        ["intersect", true],
+        ["subtract", false],
+        ["subtract", true],
+      ] as const) {
+        const run = (d: number) => {
+          const [x, y] = [at(solid, d), at(other, d)]
+          return sound(swapped ? brepBoolean(op, y, x) : brepBoolean(op, x, y))
+        }
+        const want = run(0)
+        expect(Math.abs(run(far) - want)).toBeLessThan(
+          5e-10 * Math.max(1, want)
+        )
+      }
+    }
+  })
 })

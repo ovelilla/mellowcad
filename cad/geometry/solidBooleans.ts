@@ -2459,12 +2459,26 @@ function gathered(
   const essential = figures.filter(
     (f) => f.winding.u !== 0 || f.winding.v !== 0
   )
+  // WHY a slit is never an outline: a loop that runs each of its pieces
+  // once each way (a seam up to a pole and back, split off the cap a cut
+  // round the pole bounds) bounds nothing, and its area is rounding, either
+  // sign. Read as an outline, its patch had no point inside it: two whole
+  // turns of a spline ending on the axis, 1e4 and 1e5 out, refused once the
+  // pole was read exactly (the 7d-13's third reading of 16/12).
   const outlines = figures
-    .filter((f) => f.winding.u === 0 && f.winding.v === 0 && f.area > 0)
+    .filter(
+      (f) =>
+        f.winding.u === 0 && f.winding.v === 0 && f.area > 0 && !slit(f.loop)
+    )
     .sort((p, q) => p.area - q.area)
   const holes = [
     ...figures
-      .filter((f) => f.winding.u === 0 && f.winding.v === 0 && f.area <= 0)
+      .filter(
+        (f) =>
+          f.winding.u === 0 &&
+          f.winding.v === 0 &&
+          (f.area <= 0 || slit(f.loop))
+      )
       .map((f) => f.loop),
     ...points,
   ]
@@ -2540,6 +2554,15 @@ function gathered(
   if (rest) all.push(rest)
   void tolerance
   return all.map(patch)
+}
+
+/** Whether the loop runs each of its pieces once each way, and so bounds nothing. */
+function slit(loop: readonly Use[]): boolean {
+  const ways = new Map<number, number>()
+  for (const u of loop) {
+    ways.set(u.piece, (ways.get(u.piece) ?? 0) + (u.reversed ? 2 : 1))
+  }
+  return [...ways.values()].every((k) => k === 3)
 }
 
 /** Where a loop crosses the line `u = at` (or `v = at`), along the other parameter. */

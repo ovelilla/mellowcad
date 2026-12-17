@@ -3,7 +3,7 @@ title: "AutoCAD の CHAMFEREDGE[面取りエッジ]コマンド"
 metaTitle: "AutoCAD 面取りエッジ(CHAMFEREDGE)の使い方"
 description: "AutoCAD で 3D ソリッドのエッジを面取りする CHAMFEREDGE の使い方をプロンプト順に解説します。1 つの面のエッジ、Loop、2 つの距離。ブラウザで無料で試せます。"
 figure: "南東から見た直方体。CHAMFEREDGE で距離を両方 6 にして、手前の角で接する上面の 2 本のエッジを面取りすると、面取り同士が線で交わります。"
-sourceHash: "9663e7fa4d2d"
+sourceHash: "a40d87df177e"
 ---
 
 CHAMFEREDGE[面取りエッジ]コマンドは、3D ソリッドのエッジを面取りします。現在の 2 つの距離を表示し、エッジを尋ねます。1 本目の後は、[Enter]を押すまで同じ面のほかのエッジを尋ねます。クリックするとカーソルの下のエッジが、点を入力するとその点を通るエッジが選ばれます。最初のエッジと面を共有しないエッジでは <Message id="edgesOneFace" />、別のソリッドのエッジでは <Message id="chamferMultipleBodies" /> と表示されます。エッジを選ぶにつれて、ソリッドは完成後の形で表示されます。[Enter]を押すと、もう一度[Enter]を押して確定するか、この面取りの距離を変更するかを尋ねられ、その[Enter]で面取りが作成されます。

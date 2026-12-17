@@ -2,7 +2,7 @@
 title: "Commande ARETERACCORD (FILLETEDGE) dans AutoCAD"
 description: "Comment ARETERACCORD (FILLETEDGE) d'AutoCAD en français arrondit les arêtes d'un solide 3D : Chaîne, Boucle, Rayon et la poignée en flèche. Essayez-le en ligne."
 figure: "Une boîte vue du sud-est : ARETERACCORD avec un rayon de 8 arrondit ses deux arêtes verticales de droite."
-sourceHash: "eebdf9776066"
+sourceHash: "a2882b6bbd54"
 ---
 
 ARETERACCORD (FILLETEDGE) arrondit les arêtes d'un solide 3D. Elle indique le rayon courant, puis demande des arêtes, jusqu'à Entrée : un clic prend l'arête sous le curseur, mise en surbrillance à son passage, et un point tapé prend l'arête qui passe par lui. À mesure que les arêtes sont prises, le solide se dessine tel qu'il sera, les raccords en place. Entrée compte les arêtes et vous demande d'appuyer de nouveau sur Entrée pour accepter, ou de changer le rayon ; ce second appui sur Entrée crée les raccords. Les arêtes d'un seul solide : celle d'un autre dit <Message id="filletMultipleBodies" />, une arête prise deux fois <Message id="edgeAlreadyPicked" />.
@@ -25,7 +25,7 @@ Demande le rayon, tapé ou donné par la distance entre deux points ; 0 ou moin
 
 ## Missing
 
-Un raccord plus large qu'une face dont l'arête opposée s'écarte en biais de l'arête, qu'AutoCAD fait rouler le long de cette arête : ici, il échoue sur une erreur de modélisation. De même pour un raccord qu'une face courbe au-delà couperait, et pour un raccord qui se termine là où se rencontrent deux chanfreins ou raccords antérieurs. Certains coins où des raccords se rencontrent sur des arêtes de pentes différentes. La poignée en flèche sur toute arête autre que la première, et la ligne qui va d'elle au curseur. <Command id="FILLET" /> sélectionnant l'arête d'un solide, ce qu'AutoCAD permet aussi. Le raccord dessiné en maillage pendant la sélection, et les surfaces.
+Un raccord plus large qu'une face dont l'arête opposée s'écarte en biais de l'arête, qu'AutoCAD fait rouler le long de cette arête : ici, il échoue sur une erreur de modélisation. De même pour un raccord qu'une face courbe au-delà couperait, et pour un raccord qui se termine là où se rencontrent deux chanfreins ou raccords antérieurs. Certains coins où des raccords se rencontrent sur des arêtes de pentes différentes. La poignée en flèche sur toute arête autre que la première, et la ligne qui va d'elle au curseur. <Command id="FILLET" /> sélectionnant l'arête d'un solide, ce qu'AutoCAD permet aussi. Le raccord dessiné en maillage pendant la sélection, et les surfaces. Un raccord le long de l'arête où un plan incliné coupe un cône peut sortir avec un volume faux, qui dépend de l'endroit où se trouve le solide.
 
 ## Questions
 

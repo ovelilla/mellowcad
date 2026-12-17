@@ -908,7 +908,7 @@ function hidden(
   frame: ViewFrame,
   shadows: readonly Shadow[],
   gap: number,
-  own?: { readonly face: BrepFace; readonly graze: number }
+  own?: readonly OwnFace[]
 ): boolean {
   const a = dot3(p, frame.e1)
   const b = dot3(p, frame.e2)
@@ -935,15 +935,15 @@ function hidden(
     for (let k = 0; k < hits.length; k++) {
       const t = hits[k]
       if (!(t > gap)) continue
-      if (
-        own &&
-        sh.face === own.face &&
-        t <= own.graze &&
-        Math.abs(
-          surfaceLevel(sh.face.surface, add3(p, scale3(frame.w, t / 2))).value
-        ) <= GRAZE_DEPTH
-      ) {
-        continue
+      const mine = own?.find((o) => o.face === sh.face && t <= o.graze)
+      if (mine) {
+        const middle = add3(p, scale3(frame.w, t / 2))
+        const deep = Math.abs(surfaceLevel(sh.face.surface, middle).value)
+        const limit =
+          mine.noise === undefined
+            ? GRAZE_DEPTH
+            : 2 * Math.abs(surfaceLevel(sh.face.surface, p).value) + mine.noise
+        if (deep <= limit) continue
       }
       const q = add3(p, scale3(frame.w, t))
       const place = facePlace(sh.brep, sh.face, q, MODEL_TOLERANCE, params[k])
@@ -962,6 +962,42 @@ function hidden(
     }
   }
   return false
+}
+
+/**
+ * The faces whose level is in closed form, the point's own offset off them
+ * read exactly. WHY only these: on an extrusion, a sweep or a NURBS the level
+ * comes from a search for the foot, which on a thin profile's own cap edge
+ * read 0.034 to 0.177 off; taken as the edge's offset it let rays through a
+ * crescent's wall 1e-4 thick (its second and third readings).
+ */
+const CLOSED_LEVEL = new Set<BrepFace["surface"]["kind"]>([
+  "plane",
+  "cylinder",
+  "cone",
+  "sphere",
+  "torus",
+])
+
+/**
+ * A face a curve lies on, which a ray from the curve may graze near its
+ * start: an outline's own face, by {@link GRAZE_DEPTH}; an edge's two faces
+ * of {@link CLOSED_LEVEL}, by `noise`, where the chord to the hit runs no
+ * deeper under the face than the point it starts from lies off it. WHY: a
+ * ray from an edge where it is nearly tangent to one of the edge's faces met
+ * that face again at the root of the point's own offset (a fitted edge 2e-8
+ * off, a coordinate's rounding 1e4 out) times the curvature, well past
+ * `gap`: a cross drill's rim hid from 0.035 short of where it passes behind
+ * an elliptic cylinder's outline (rays marched through the solid's
+ * equations), and its Hidden moved with the scene's size, which sets `gap`
+ * (the 7d-13's point 2). Not by {@link GRAZE_DEPTH}: an edge is no outline,
+ * and a ray crossing its face at a small angle is a real hide, which that
+ * depth missed by 0.06 along it.
+ */
+interface OwnFace {
+  readonly face: BrepFace
+  readonly graze: number
+  readonly noise?: number
 }
 
 /**
@@ -1238,13 +1274,23 @@ export function viewLines(
       ...edges.filter((c): c is NonNullable<typeof c> => c !== null),
       ...brep.faces.flatMap((face) => outlines.get(face) ?? []),
     ]
-    // An outline's own face, and how near along the ray it is grazed.
-    const ownFace = new Map<Curve, { face: BrepFace; graze: number }>()
+    // The faces a curve lies on, and how near along the ray each is grazed.
+    const ownFace = new Map<Curve, OwnFace[]>()
+    const own = (c: Curve | null, o: OwnFace) => {
+      if (!c) return
+      const list = ownFace.get(c)
+      if (list) list.push(o)
+      else ownFace.set(c, [o])
+    }
+    const noise = 64 * Number.EPSILON * reach
     for (const face of brep.faces) {
       const box = faceBox(brep, face)
       const graze = OUTLINE_GRAZE * length3(sub3(box.max, box.min))
-      for (const c of outlines.get(face) ?? []) {
-        ownFace.set(c, { face, graze })
+      for (const c of outlines.get(face) ?? []) own(c, { face, graze })
+      if (CLOSED_LEVEL.has(face.surface.kind)) {
+        for (const loop of face.loops) {
+          for (const co of loop) own(edges[co.edge], { face, graze, noise })
+        }
       }
     }
     const out: ViewLine[] = []

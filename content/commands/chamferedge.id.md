@@ -3,7 +3,7 @@ title: "Perintah CHAMFEREDGE di AutoCAD"
 metaTitle: "Chamfer tepi solid 3D di AutoCAD: CHAMFEREDGE"
 description: "Cara CHAMFEREDGE di AutoCAD memangkas tepi solid 3D, prompt demi prompt: tepi-tepi satu sisi, Loop, Distance1 dan Distance2. Coba gratis di browser."
 figure: "Sebuah kotak dilihat dari tenggara: CHAMFEREDGE dengan kedua jarak 6 memangkas dua tepi atas di sudut depannya, yang bertemu dalam satu garis."
-sourceHash: "9663e7fa4d2d"
+sourceHash: "a40d87df177e"
 ---
 
 CHAMFEREDGE memangkas tepi-tepi solid 3D dengan potongan miring. Perintah ini menyebutkan dua jarak yang aktif, lalu meminta sebuah tepi dan, setelah yang pertama, tepi-tepi lain pada sisi yang sama, sampai Enter: klik mengambil tepi di bawah kursor, titik yang diketik mengambil tepi yang melaluinya. Tepi yang tidak berbagi sisi dengan tepi-tepi pertama menampilkan <Message id="edgesOneFace" />, tepi dari solid lain <Message id="chamferMultipleBodies" />. Saat tepi-tepi diambil, solid digambar seperti hasil akhirnya. Enter lalu meminta Anda menekan Enter lagi untuk menerima, atau mengubah jarak untuk chamfer ini; Enter itu yang membuatnya.

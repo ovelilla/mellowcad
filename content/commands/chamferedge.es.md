@@ -3,7 +3,7 @@ title: "Chaflán de aristas en AutoCAD 3D: ACHAFLANAARISTA (CHAMFEREDGE)"
 metaTitle: "Chaflán en AutoCAD 3D: comando ACHAFLANAARISTA"
 description: "Cómo funciona ACHAFLANAARISTA (CHAMFEREDGE) de AutoCAD en español: achaflanar las aristas de una cara de un sólido 3D, Bucle, Distancia1 y Distancia2. Pruébalo."
 figure: "Un prisma visto desde el sureste: ACHAFLANAARISTA con las dos distancias a 6 achaflana las dos aristas superiores de su esquina frontal, que se encuentran en una línea."
-sourceHash: "9663e7fa4d2d"
+sourceHash: "a40d87df177e"
 ---
 
 ACHAFLANAARISTA (CHAMFEREDGE en inglés) achaflana las aristas de un sólido 3D. Dice las dos distancias actuales y después pide una arista y, tras la primera, otras de la misma cara, hasta Intro: un clic toma la arista bajo el cursor, y un punto escrito, la arista que pasa por él. Una arista que no comparte ninguna cara con las primeras dice <Message id="edgesOneFace" />, y una de otro sólido, <Message id="chamferMultipleBodies" />. A medida que tomas aristas, el sólido se dibuja como quedará. Después, Intro te pide que pulses Intro otra vez para aceptar, o que cambies las distancias de este chaflán; ese Intro lo crea.

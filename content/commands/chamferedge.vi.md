@@ -3,7 +3,7 @@ title: "Lệnh CHAMFEREDGE (vát mép khối 3D) trong AutoCAD"
 metaTitle: "Lệnh CHAMFEREDGE: vát mép cạnh khối 3D trong CAD"
 description: "Lệnh CHAMFEREDGE trong AutoCAD vát cạnh của khối rắn 3D theo từng dòng nhắc: các cạnh của một mặt, Loop, Distance1 và Distance2. Dùng thử miễn phí."
 figure: "Một hình hộp nhìn từ hướng đông nam: CHAMFEREDGE với cả hai khoảng cách bằng 6 vát hai cạnh trên ở góc trước, gặp nhau theo một đường."
-sourceHash: "9663e7fa4d2d"
+sourceHash: "a40d87df177e"
 ---
 
 CHAMFEREDGE vát các cạnh của một khối rắn 3D. Lệnh cho biết hai khoảng cách hiện hành, rồi hỏi một cạnh và, sau cạnh đầu tiên, các cạnh khác trên cùng một mặt, cho đến khi nhấn Enter: một cú nhấp lấy cạnh dưới con trỏ, một điểm gõ vào lấy cạnh đi qua điểm đó. Một cạnh không chung mặt nào với các cạnh đầu báo <Message id="edgesOneFace" />, một cạnh của khối rắn khác báo <Message id="chamferMultipleBodies" />. Khi các cạnh được chọn, khối rắn được vẽ như kết quả sẽ có. Sau đó Enter yêu cầu bạn nhấn Enter lần nữa để chấp nhận, hoặc đổi khoảng cách cho lần vát này; lần Enter đó tạo đường vát.

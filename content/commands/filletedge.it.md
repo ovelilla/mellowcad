@@ -2,7 +2,7 @@
 title: "Comando RACCORDASPIGOLO (FILLETEDGE) in AutoCAD"
 description: "Come funziona RACCORDASPIGOLO (FILLETEDGE) di AutoCAD in italiano: raccordare gli spigoli di un solido 3D con Raggio, Catena e Anello. Provalo nel browser."
 figure: "Un parallelepipedo visto da sud-est: RACCORDASPIGOLO con raggio 8 arrotonda i suoi due spigoli verticali a destra."
-sourceHash: "eebdf9776066"
+sourceHash: "a2882b6bbd54"
 ---
 
 RACCORDASPIGOLO (FILLETEDGE in inglese) arrotonda gli spigoli di un solido 3D. Mostra il raggio corrente, poi chiede gli spigoli, fino a Invio: un clic sceglie lo spigolo sotto il cursore, illuminato al suo passaggio, e un punto digitato sceglie lo spigolo che passa per esso. Man mano che gli spigoli vengono scelti, il solido è disegnato come sarà, con i raccordi al loro posto. Invio conta gli spigoli e ti chiede di premere di nuovo Invio per accettare, oppure di cambiare il raggio; quel secondo Invio crea i raccordi. Spigoli di un solo solido: quello di un altro mostra <Message id="filletMultipleBodies" />, uno scelto due volte <Message id="edgeAlreadyPicked" />.
@@ -25,7 +25,7 @@ Chiede il raggio, digitato o come distanza tra due punti; 0 o meno mostra <Messa
 
 ## Missing
 
-Un raccordo più largo di una faccia il cui spigolo opposto si allontana in obliquo dallo spigolo, che AutoCAD fa scorrere lungo quello spigolo: qui fallisce con un errore di modellazione. Lo stesso vale per uno che una faccia curva più in là taglierebbe, e per un raccordo che termina dove si incontrano due smussi o raccordi precedenti. Alcuni spigoli in cui i raccordi si incontrano su spigoli con pendenze diverse. Il grip a freccia su qualunque spigolo tranne il primo, e la linea da esso al cursore. <Command id="FILLET" /> che seleziona lo spigolo di un solido, cosa che AutoCAD consente. Il raccordo disegnato come mesh mentre selezioni, e le superfici.
+Un raccordo più largo di una faccia il cui spigolo opposto si allontana in obliquo dallo spigolo, che AutoCAD fa scorrere lungo quello spigolo: qui fallisce con un errore di modellazione. Lo stesso vale per uno che una faccia curva più in là taglierebbe, e per un raccordo che termina dove si incontrano due smussi o raccordi precedenti. Alcuni spigoli in cui i raccordi si incontrano su spigoli con pendenze diverse. Il grip a freccia su qualunque spigolo tranne il primo, e la linea da esso al cursore. <Command id="FILLET" /> che seleziona lo spigolo di un solido, cosa che AutoCAD consente. Il raccordo disegnato come mesh mentre selezioni, e le superfici. Un raccordo lungo lo spigolo in cui un piano inclinato taglia un cono può risultare con un volume errato, che dipende da dove si trova il solido.
 
 ## Questions
 

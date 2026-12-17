@@ -48,7 +48,9 @@ sigue rehusada) y la punta de la pirámide, las bolas de `placeOf` y el tramo co
 1e5 medidos, sin regla, y después el LOFT a un punto lejos del origen medido bien, el ápice cerca
 del polo de una bola combinado, el extremo del dominio que mueve una cara desplazada, el dominio de
 un trozo de un cilindro largo medido (no entra: antes, las ramas degeneradas de `conicCurves`
-independientes del marco) y la caja girada 89,99999° descartada; la 7c-2, en parte
+independientes del marco) y la caja girada 89,99999° descartada, y esa noche la rendija de la
+costura que `gathered` tomaba por contorno, el roce de una arista con sus caras en Hidden y el
+plano por un cilindro en forma cerrada medido (no entra todavía); la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
 una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
@@ -60,8 +62,8 @@ estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, 
 cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
 c12–c14), y el 15/12/2026 lo que quedaba (la bola junto a un arco o cortada por las caras de más
 allá, f17–f20; la cara base de una arista suelta, c25–c29), salvo el canto lejano oblicuo; lo
-siguiente es lo que pide el punto 2 de la 7d-13 (las ramas degeneradas de `conicCurves` sin
-depender del marco) o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+siguiente es lo que pide el plano por un cilindro en forma cerrada de la 7d-13 (la barra fina,
+el área de una región lejos del origen, el empalme sobre un corte oblicuo) o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -2234,6 +2236,82 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      89,99999° y a 1e-5° de cubrirla: las caras lejanas quedan a menos de la tolerancia sobre una
      lámina de 10θ² de grueso, todo punto de ella en los dos bordes; tomada como apoyada en la
      cara, el montaje cierra pero sale 5e-6 a 7,6e-6 fuera a 0,01°: **medido y descartado**.
+     **El 16/12/2026 por la noche**, del orden que puso el dueño. El punto 1, el retroceso de
+     `042d264e`: las 12 booleanas de dos vueltas enteras de splines que acaban en el eje, lejos
+     del origen, rehusadas en `placeOf`. Leído el polo, `walked` empieza un lazo por la costura y
+     lo cierra al volver por ella, apartado del círculo que corta el casquete: un lazo que recorre
+     cada pieza una vez en cada sentido, una rendija, de área 5,8e-24, que con el polo leído
+     exacto salió positiva y `gathered` tomó por contorno de una pieza sin punto interior. Una
+     rendija no acota nada: nunca es contorno (`slit`). Las 12, exactas otra vez (≤ 2,1e-10). Su
+     segunda lectura (28 familias de polos con 9 nuevas, siete colocaciones, seis booleanas,
+     unas 35.000; dos loterías de giros al azar a 0 a 1e5): 554 y 846 de rehusadas a exactas,
+     ninguna a peor, solo en caras de revolución de splines. Vio, anterior: la misma decisión
+     por el signo en `faceRegion`, donde una vuelta entera de un perfil con los dos extremos en
+     el eje (su único lazo, la costura de polo a polo) mide 0 según el giro (15 a 21 de 39
+     colocaciones, también en el origen girado). La misma regla allí (sin rendijas en el área
+     que decide `top`): sus medidas, 108 de mal a bien y ninguna a peor; pero sus booleanas, de
+     un sólido que antes medía 0, llegan a defectos del núcleo que ya estaban: 72 de rehusadas
+     a erróneas (66 cajas casi en el eje a 1e4 y 1e5, 6e-10 a 2,5e-5, como revSplA y B en
+     main; 6 groseras, una barra a 1e-7 del eje por los dos polos a 1e5, una resta de volumen
+     negativo) y 21 exactas a rehusadas (una tapa de 1e-4 lejos, como revSplA y B en main).
+     **No entra**: medida, con su parche en `research/proposals/7d-13-slit-faceRegion.patch`.
+     Del punto 2, lo que quedaba sin causa del recorte: Hidden de un taladro cruzado a ×1000
+     (0,047 fuera). Un rayo desde la arista, casi tangente a una de sus caras, la cortaba de nuevo
+     a la raíz del desvío del propio punto (su ajuste, 2e-8; el redondeo lejos) por la curvatura,
+     más allá de `gap`, que crece con el tamaño de la escena: con el dominio sin recortar la
+     escena era mayor y no se veía, pero ya a ×1 el borde de un taladro en un cilindro elíptico
+     se ocultaba 0,035 antes de pasar tras su silueta (rayos marchados por las ecuaciones del
+     sólido). Ahora una arista roza sus dos caras como ya lo hacía una silueta, sin
+     `GRAZE_DEPTH` (perdía ocultaciones reales a 0,06): la cuerda que no se hunde más que el
+     desvío del propio punto, leído solo en las caras de nivel en forma cerrada (`CLOSED_LEVEL`).
+     Tres lecturas: la primera (37 sólidos, siete colocaciones, seis vistas, contra una verdad
+     implícita propia) 281 a mejor y ninguna a peor, pero una media luna de 0,05 extruida 1000
+     dejaba ver aristas tras su pared: `surfaceLevel` de una extrusión, por búsqueda del pie, lee
+     0,074 fuera en su propia arista; la segunda, con ese desvío acotado a 10 `gap`, 38 de 234
+     perfiles finos a peor; la tercera, solo en planos, cilindros, conos, esferas y toros: 281 a
+     mejor, 0 a peor, los 234 perfiles finos como en main, sin coste. Queda: las aristas sobre
+     extrusiones, revoluciones, barridos y NURBS como en main (el mismo taladro hecho por LOFT,
+     0,010 a 0,069 según la colocación), el gemelo de abajo del mismo borde (su vértice cae a
+     0,0185 de la transición y el medio tramo junto a él no se muestrea, `runsWhere`) y una
+     vista rasante a ×0,01 (el mínimo de `gap`).
+     El punto 2, las ramas degeneradas de `conicCurves` que dependían del marco. Las 12 exactas
+     que el marco en la caja rehusaba eran una sola decisión: `|dw| ≤ tol` daba dos rectas a lo
+     largo del eje para un plano a 1e-6 rad de él, 3,3e-6 fuera del cilindro en los extremos de
+     la pieza; desde el pie del cilindro su `dw` pasaba la tolerancia y salía la parábola,
+     exacta. Probado y leído tres veces: (1) rectas solo si la deriva de la parábola cabe (su
+     lectura: 2.342 rehusadas a exactas, pero 64 exactas a rehusadas y 204 rehusadas a fuera:
+     cerca de la tangencia esa deriva es grande y las rectas yacen a 2e-8, y la parábola, con
+     sus puntos a 1e11, no se corta); (2) rectas solo si están en la superficie en toda la
+     caja, y el marco del cilindro en el punto de su eje más cercano a la caja (9.209 a
+     exactas; 92 exactas a rehusadas, 125 a fuera y 615 rehusadas a fuera, y parábolas de `dw`
+     nulo); (3) **sin ajuste para el cilindro** (`planeCylinder`): su elipse en forma cerrada
+     por sus propios parámetros (semidiámetros conjugados `r X − r (nX / n·a) a` y `k r Y − k r
+     (nY / n·a) a`), entera salvo que sea más de mil veces la caja, entonces sus arcos en la
+     caja como cuadráticas racionales de puntos tomados allí, y cuerdas solo donde se apartan
+     menos que el redondeo de las coordenadas. Su lectura: las curvas siempre sobre las dos
+     superficies (en main 5.555 fuera, hasta 0,76), las rectas tangentes halladas en las siete
+     colocaciones (en main 16 de 26 a 1e4), 15.984 rehusadas y 1.633 erróneas a exactas, los
+     conos idénticos al bit, Steinmetz exacto; y 141 exactas a rehusadas (una astilla de 1e-9
+     de hondo, su cuerda 2,8e-6 leída como dos rectas; ahora el toque se decide por la
+     profundidad a los dos lados, y exactas), un `TypeError` (dos barras a 5e-9 rad, el cruce
+     de sus ejes NaN; ahora rehusadas, como en main), 336 secciones de rehusadas a fuera, casi
+     todas a 1e4 y 1e5 (mediana 4,5e-9: el área de una región se integra con sus coordenadas
+     del mundo, `facesArea`, que allí cancelan), 44 de una barra de radio 1e-3 por la tapa de
+     una caja cuyo volumen por momentos es exacto y por flujo 8e-5 fuera, y un empalme de 0,3
+     sobre la elipse de un corte a 1,2 rad, que en main medía 280,7513 o 280,7452 según dónde
+     estuviera el origen del cilindro y con la elipse exacta −2,4e7 en las dos (el defecto de
+     FILLETEDGE anotado en la cobertura, la bola sobre el corte oblicuo de un tronco). **No
+     entra todavía**: su parche, con esas dos correcciones, en
+     `research/proposals/7d-13-point2-plane-cylinder.patch`; lo que falta antes, esa barra, el
+     área de una región lejos del origen y el empalme. El marco de un cono no puede ir a su
+     ápice si la caja queda lejos (un cono de 5e4 cortado junto a su pie: 1,7e-2 fuera), y en
+     la caja vuelven sus ramas: el marco híbrido (el ápice si está a menos de un tamaño de caja)
+     deja sus secciones idénticas al bit, en `research/proposals/7d-13-point2-frame.patch` con el
+     recorte. Del recorte quedan además el cono elíptico a ×0,01 (5e-9 fuera: su medida depende
+     de dónde empieza `v`, −8e-9 a +5e-9 según el margen, exacta desde el ápice; sin causa
+     hallada), dos PRESSPULL de exactos a rehusados (`surfacesMeet` «unsupported» entre el lado
+     del prisma y el cono, con la caja del dominio recortado) y el empalme del tronco de 1e5, que
+     ya en main mide 207,461, 207,515 o −3e31 según la colocación.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

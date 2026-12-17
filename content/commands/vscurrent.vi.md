@@ -3,7 +3,7 @@ title: "Lệnh VSCURRENT (dạng hiển thị) trong AutoCAD"
 metaTitle: "Lệnh VSCURRENT (VS): chế độ hiển thị 3D CAD"
 description: "Lệnh VSCURRENT (VS) đặt dạng hiển thị: Khung dây 2D, Ẩn nét khuất và Khái niệm, mỗi dạng vẽ gì và cách trở về khung dây. Dùng thử miễn phí trên trình duyệt."
 figure: "Một khối có lỗ xuyên qua, nhìn từ hướng đông nam: VSCURRENT Conceptual tô bóng các mặt và vẽ các cạnh đè lên chúng."
-sourceHash: "b80e2e3ce960"
+sourceHash: "1dd720f07121"
 ---
 
 Lệnh VSCURRENT đặt dạng hiển thị (visual style): cách vùng nhìn vẽ các khối rắn 3D. Lệnh hỏi một dạng, đề xuất dạng hiện hành làm mặc định, và Enter giữ nguyên nó. <Keyword id="2dwireframe" /> vẽ mọi cạnh, kể cả các cạnh phía sau; <Keyword id="Hidden" /> ẩn những gì bị các mặt che khuất; <Keyword id="Conceptual" /> tô màu các mặt, có đổ bóng. Dạng hiển thị thuộc về vùng nhìn và được lưu cùng bản vẽ, và mỗi lần chạy là một bước hoàn tác. Lệnh không dùng được bên trong một lệnh khác.

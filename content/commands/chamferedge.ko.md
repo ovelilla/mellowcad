@@ -3,7 +3,7 @@ title: "AutoCAD CHAMFEREDGE(모서리 모따기) 명령"
 metaTitle: "오토캐드 모서리 모따기(CHAMFEREDGE) 3D 솔리드"
 description: "AutoCAD 모서리 모따기(CHAMFEREDGE)로 3D 솔리드의 모서리를 모따기하는 방법을 프롬프트 순서대로 설명합니다: 한 면의 모서리, 루프, 거리1과 거리2. 브라우저에서 무료로 해 볼 수 있습니다."
 figure: "남동쪽에서 본 상자입니다. 두 거리를 모두 6으로 한 CHAMFEREDGE가 앞쪽 구석의 위쪽 모서리 두 개를 모따기하고, 두 모따기는 한 선에서 만납니다."
-sourceHash: "9663e7fa4d2d"
+sourceHash: "a40d87df177e"
 ---
 
 CHAMFEREDGE(모서리 모따기) 명령은 3D 솔리드의 모서리를 모따기합니다. 현재 거리 두 개를 표시한 다음 모서리를 묻고, 첫 번째 모서리 다음에는 같은 면의 다른 모서리를 Enter 키를 누를 때까지 묻습니다. 클릭하면 커서 아래의 모서리를, 점을 입력하면 그 점을 지나는 모서리를 선택합니다. 앞서 선택한 모서리와 면을 공유하지 않는 모서리는 <Message id="edgesOneFace" /> 메시지를, 다른 솔리드의 모서리는 <Message id="chamferMultipleBodies" /> 메시지를 표시합니다. 모서리를 선택할 때마다 솔리드가 결과 모양으로 그려집니다. 그런 다음 Enter 키를 누르면 수락하려면 Enter 키를 한 번 더 누르거나 이번 모따기의 거리를 바꾸라고 묻고, 그 Enter 키로 모따기가 작성됩니다.

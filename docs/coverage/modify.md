@@ -1873,6 +1873,10 @@ face takes a lone edge's first distance where neither a primitive, a boolean nor
 (an extrusion's, a revolution's, an earlier blend's, PRESSPULL's; not probed: here the later face),
 so unequal distances there may swap; a corner where two fillets'
 tangent lines meet the edge between at different points (non-square corners of unequal slopes);
+a fillet of 0.3 on a frustum's edge cut by a plane 1.2 rad off its axis is measured wrong, by
+placement (207.461 at the origin, 207.515 turned 1e5 out, −3e31 1e4 out, out of memory in a sweep):
+its rolling ball's face maps the run of its contact on the cone ending 0.43 rad short of the
+seam (found 2026-12-16, the 7d-13's point 2; not fixed);
 CHAMFEREDGE's grips, its two arrows at the accept prompt, one per distance (d04-g), and FILLETEDGE's
 grip on a later edge; the line from FILLETEDGE's arrow to the cursor while its grip asks; a number
 typed at the grip's prompt, here getpoint's direct distance from the arrow towards the cursor, then

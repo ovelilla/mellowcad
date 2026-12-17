@@ -3,7 +3,7 @@ title: "Comanda CHAMFEREDGE în AutoCAD: teșirea muchiilor unui solid"
 metaTitle: "CHAMFEREDGE: teșirea muchiilor unui solid 3D"
 description: "Cum teșește CHAMFEREDGE din AutoCAD muchiile unui solid 3D, solicitare cu solicitare: muchiile unei fețe, Loop, Distance1 și Distance2. Încercați-o gratuit."
 figure: "Un paralelipiped văzut dinspre sud-est: CHAMFEREDGE cu ambele distanțe 6 teșește cele două muchii de sus de la colțul din față, care se întâlnesc într-o linie."
-sourceHash: "9663e7fa4d2d"
+sourceHash: "a40d87df177e"
 ---
 
 Comanda CHAMFEREDGE teșește muchiile unui solid 3D. Spune cele două distanțe curente, apoi cere o muchie și, după prima, altele de pe aceeași față, până la Enter: un clic ia muchia de sub cursor, un punct tastat muchia desenată prin el. O muchie cu care primele nu au nicio față comună afișează <Message id="edgesOneFace" />, una a altui solid <Message id="chamferMultipleBodies" />. Pe măsură ce muchiile sunt luate, solidul se desenează așa cum va fi. Enter cere apoi să apăsați din nou Enter pentru a accepta sau să schimbați distanțele pentru această teșire; acel Enter o creează.

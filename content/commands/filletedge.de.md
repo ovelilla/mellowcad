@@ -2,7 +2,7 @@
 title: "Befehl ABRUNDKANTE (FILLETEDGE) in AutoCAD"
 description: "Wie ABRUNDKANTE (FILLETEDGE) in AutoCAD die Kanten eines 3D-Volumenkörpers abrundet: Kanten, Kette, Schleife, Radius, Pfeilgriff."
 figure: "Ein Quader aus Südosten gesehen: ABRUNDKANTE mit einem Radius von 8 rundet seine zwei senkrechten Kanten rechts ab."
-sourceHash: "eebdf9776066"
+sourceHash: "a2882b6bbd54"
 ---
 
 ABRUNDKANTE (FILLETEDGE) rundet die Kanten eines 3D-Volumenkörpers ab. Der Befehl meldet den aktuellen Radius und fragt dann bis zur Eingabetaste nach Kanten: Ein Klick nimmt die Kante unter dem Cursor, die beim Überfahren hervorgehoben wird, und ein eingegebener Punkt nimmt die Kante, die durch ihn verläuft. Während Kanten gewählt werden, wird der Volumenkörper so gezeichnet, wie er wird, die Verrundungen an Ort und Stelle. Die Eingabetaste zählt die Kanten und bittet Sie, zur Annahme erneut die Eingabetaste zu drücken oder den Radius zu ändern; diese Eingabe erzeugt die Verrundungen. Nur Kanten eines Volumenkörpers: Die eines anderen ergeben <Message id="filletMultipleBodies" />, eine zweimal gewählte <Message id="edgeAlreadyPicked" />.
@@ -25,7 +25,7 @@ Fragt nach dem Radius, eingegeben oder als Abstand zwischen zwei Punkten; 0 oder
 
 ## Missing
 
-Eine Verrundung, die breiter ist als eine Fläche, deren gegenüberliegende Kante schräg von der Kante wegläuft, und die AutoCAD an dieser Kante entlangrollt: Hier schlägt sie mit einem Modellierungsfehler fehl. Ebenso eine, die eine gekrümmte Fläche dahinter beschneiden würde, und eine Verrundung, die dort endet, wo zwei frühere Fasen oder Verrundungen zusammentreffen. Einige Ecken, an denen Verrundungen an Kanten mit unterschiedlichen Neigungen zusammentreffen. Der Pfeilgriff an einer anderen Kante als der ersten und die Linie von ihm zum Cursor. <Command id="FILLET" />, das die Kante eines Volumenkörpers wählt, was AutoCAD ebenfalls erlaubt. Die Verrundung als Netz gezeichnet, während Sie wählen, und Flächen.
+Eine Verrundung, die breiter ist als eine Fläche, deren gegenüberliegende Kante schräg von der Kante wegläuft, und die AutoCAD an dieser Kante entlangrollt: Hier schlägt sie mit einem Modellierungsfehler fehl. Ebenso eine, die eine gekrümmte Fläche dahinter beschneiden würde, und eine Verrundung, die dort endet, wo zwei frühere Fasen oder Verrundungen zusammentreffen. Einige Ecken, an denen Verrundungen an Kanten mit unterschiedlichen Neigungen zusammentreffen. Der Pfeilgriff an einer anderen Kante als der ersten und die Linie von ihm zum Cursor. <Command id="FILLET" />, das die Kante eines Volumenkörpers wählt, was AutoCAD ebenfalls erlaubt. Die Verrundung als Netz gezeichnet, während Sie wählen, und Flächen. Eine Verrundung entlang der Kante, an der eine schräge Ebene einen Kegel schneidet, kann ein falsches Volumen bekommen, das davon abhängt, wo der Volumenkörper liegt.
 
 ## Questions
 

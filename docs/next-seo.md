@@ -569,6 +569,10 @@ el dueño dio a las sesiones el 6/11).
    y MOVE en italiano, LINE en japonés, ARC e INSERT en portugués y cinco ejercicios en portugués:
    bearing-block, flange, gasket, isometric-block y l-bracket) hasta la cuota, en la duodécima
    (`/pt-br/docs/exercises/link`): 2.491 en la cola, del mismo sitemap de 2.853 URL.
+   **16/12, 19:54 UTC (sesión de la 7d-13):** la tanda del día, 11 pedidas (`/pt-br/docs/exercises/link`
+   y otros seis ejercicios en portugués: mounting-plate, plot-of-land, pulley, round-table, shaft y
+   stairs; MIRROR en español, ARRAY y TRIM en francés, MTEXT en polaco) hasta la cuota, en la
+   duodécima (`/zh-cn/docs/commands/mtext`): 2.480 en la cola, del mismo sitemap de 2.853 URL.
 3. **Bing Webmaster Tools**: la clave responde ya en producción
    (`https://mellowcad.com/1eb5d0fec5dc99d5695b010f04667a07.txt`, 5/11); enviar el sitemap a IndexNow:
    `npm run indexnow` lista lo que enviaría y `npm run indexnow -- --send` lo envía (se niega si la

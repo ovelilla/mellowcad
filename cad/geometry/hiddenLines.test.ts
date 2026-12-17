@@ -690,4 +690,45 @@ describe("hidden lines of any solids", () => {
     }
     expectNothingInFront([rod, across], toViewer, "extrude/box")
   })
+
+  it("show a cross drill's rim up to where it passes behind the cylinder's outline, at x1 and x1000 (the 7d-13's point 2)", () => {
+    // WHY: from a point of the rim where a ray towards the viewer is nearly
+    // tangent to the drill's wall, the ray met that wall again at the root
+    // of the rim's own offset (its fit, 2e-8) times the curvature, past the
+    // gap: the rim hid 0.035 short of the outline at x1, more at x1000. The
+    // transition, from rays marched through the solid's own equations:
+    // (−2.96692, −0.22215, 10.39135), within the root of the rim's fit
+    // times the radius (3e-4) of where it crosses the outline's ruling.
+    const w = normalize3({ x: 0.3, y: -1, z: 0.2 })!
+    for (const k of [1, 1000]) {
+      const piece = roundBrep(
+        { x: 0, y: 0, z: 5 * k },
+        Z,
+        X,
+        3 * k,
+        1.5 * k,
+        10 * k,
+        1
+      )
+      const drill = roundBrep(
+        { x: -40 * k, y: 0, z: 10 * k },
+        X,
+        Y,
+        0.45 * k,
+        0.45 * k,
+        80 * k,
+        1
+      )
+      const drilled = brepBoolean("subtract", piece, drill)!
+      const ends = viewLines([drilled], w)[0].flatMap((l) => {
+        if (!l.visible || l.wire.kind !== "curve") return []
+        const c = l.wire.curve
+        const { start, end } = bsplineDomain(c)
+        return [bsplinePoint(c, start), bsplinePoint(c, end)]
+      })
+      const want = { x: -2.96692 * k, y: -0.22215 * k, z: 10.39135 * k }
+      const nearest = Math.min(...ends.map((q) => length3(sub3(q, want))))
+      expect(nearest).toBeLessThan(5e-4 * k)
+    }
+  })
 })
