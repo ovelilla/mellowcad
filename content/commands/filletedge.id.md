@@ -3,7 +3,7 @@ title: "Perintah FILLETEDGE di AutoCAD"
 metaTitle: "FILLETEDGE di AutoCAD: fillet tepi solid 3D"
 description: "Cara perintah FILLETEDGE membulatkan tepi solid 3D, prompt demi prompt: tepi, Chain, Loop, Radius, dan grip panah. Coba gratis di browser."
 figure: "Sebuah kotak dilihat dari arah tenggara: FILLETEDGE dengan jari-jari 8 membulatkan dua tepi tegaknya di sebelah kanan."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 FILLETEDGE (fillet tepi) membulatkan tepi solid 3D. Perintah ini menyebutkan jari-jari aktif, lalu meminta tepi, sampai Enter: klik mengambil tepi di bawah kursor, yang menyala saat kursor melewatinya, dan titik yang diketik mengambil tepi yang digambar melaluinya. Saat tepi diambil, solid digambar seperti hasil akhirnya, dengan fillet di tempatnya. Enter menghitung tepi dan meminta Anda menekan Enter lagi untuk menerima, atau mengubah jari-jari; Enter itu membuat fillet. Hanya tepi dari satu solid: tepi solid lain memunculkan <Message id="filletMultipleBodies" />, tepi yang diambil dua kali <Message id="edgeAlreadyPicked" />.

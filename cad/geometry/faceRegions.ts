@@ -25,11 +25,11 @@ import {
   withMotionMemo,
 } from "./railSweeps"
 import {
-  nurbsIsoCurve,
   nurbsSurfaceBreaks,
   nurbsSurfaceDomain,
   nurbsSurfaceParams,
   nurbsSurfacePeriods,
+  nurbsSurfacePoint,
 } from "./nurbsSurfaces"
 import { MODEL_TOLERANCE } from "./planarCurves"
 import {
@@ -703,7 +703,8 @@ function endsOnVertices(brep: Brep, e: BrepEdge, trace: EdgeTrace): EdgeTrace {
 
 /**
  * A stretch of an edge sampled in the face's parameters, a pole's angle
- * taken from its neighbour. An end that is the edge's own vertex and lies
+ * taken from its neighbour; `row`, the surface's own row the edge is
+ * ({@link boundaryRow}), read at the edge's parameter with no search. An end that is the edge's own vertex and lies
  * on one of the face's poles (`poles`, each its `v` and point, within
  * `near`, the rounding of the coordinates) is on it, at its `v`. WHY: read
  * from the sample before it, the search stops within its rounding of the
@@ -722,12 +723,29 @@ function mapStretch(
   from: number,
   to: number,
   poles: readonly { readonly v: number; readonly at: Vec3 }[],
-  near: number
+  near: number,
+  row: { readonly v: number; readonly turn: number | null } | null = null
 ): EdgeRun & {
   readonly ends: readonly [boolean, boolean]
   readonly snapped: boolean
 } {
   const n = sampleCount(trace, from, to)
+  if (row !== null) {
+    return {
+      kind: "edge",
+      edge,
+      trace,
+      from,
+      to,
+      samples: Array.from({ length: n + 1 }, (_, i) => {
+        const t = i === n ? to : from + ((to - from) * i) / n
+        return { t, u: row.turn === null ? t : row.turn - t, v: row.v }
+      }),
+      iso: "v",
+      ends: [false, false],
+      snapped: false,
+    }
+  }
   let snapped = false
   const samples: { t: number; u: number; v: number }[] = []
   const pole: boolean[] = []
@@ -845,9 +863,10 @@ function mapLoops(
         ...passages(trace, from, to, polePoints, 1e-9 * scale),
         to,
       ]
+      const row = s.kind === "nurbs" ? boundaryRow(e, s) : null
       for (let i = 1; i < cuts.length; i++) {
         stretches.push(
-          mapStretch(s, c.edge, trace, cuts[i - 1], cuts[i], ends, near)
+          mapStretch(s, c.edge, trace, cuts[i - 1], cuts[i], ends, near, row)
         )
       }
     }
@@ -2665,13 +2684,87 @@ function meetingSurface(
   return other
 }
 
-/** Whether each edge was found to be a NURBS face's boundary row, by edge. */
-const boundaryRows = new WeakMap<BrepEdge, Map<BrepSurface, boolean>>()
+/** A NURBS's boundary row an edge is: its `v`, and `u` at the edge's `t`, `t` itself or `turn − t`. */
+interface BoundaryRow {
+  readonly v: number
+  readonly turn: number | null
+}
+
+/** The NURBS's boundary row each edge was found to be, or null, by edge. */
+const boundaryRows = new WeakMap<
+  BrepEdge,
+  Map<BrepSurface, BoundaryRow | null>
+>()
+
+/** Places along an edge read against a NURBS's row. */
+const ROW_SAMPLES = 16
 
 /**
- * Whether the edge is a row of the NURBS across it, its first or its last
- * along `v`: where a fillet or a chamfer meets the face it was cut back
- * from (`rollingBall.ts`, whose contact curves are its net's outer rows).
+ * The NURBS's first or last row along `v` that the edge is, or null: its
+ * curve's point at each parameter the row's at the same one, to the
+ * rounding of their evaluation, or at the one as far from the other end of
+ * `u`, as a reflected solid's runs (`brepMapped` turns the surface's `u`
+ * and leaves the edge its own). Where a fillet or a chamfer meets the face
+ * it was cut back from (`rollingBall.ts`, whose contact curves are its
+ * net's outer rows, or a piece of them along an open run).
+ * WHY at the same parameter, not the surface searched for the edge's
+ * points: the row is the edge's own curve, and its `v` read back from its
+ * points strays by the search's error over the face's width, 3.7e-9 1e4
+ * from the origin and 6e-7 beside a tight turn. Past 1e-9 the edge was no
+ * row of its face, which then measured it as the meeting of two surfaces
+ * tangent all along it, nodes 370 off and a volume of 1e106: a bar's
+ * oblique cut filleted 0.5, 1e4 out, where the same fillet measured right
+ * at the origin and 1e5 out; and a filleted solid mirrored, at the origin
+ * too, 7.7e51 (the 7d-13's point 2 and its second readings).
+ */
+function boundaryRow(
+  e: BrepEdge,
+  s: Extract<BrepSurface, { kind: "nurbs" }>
+): BoundaryRow | null {
+  if (e.curve.kind !== "spline") return null
+  let rows = boundaryRows.get(e)
+  if (!rows) {
+    rows = new Map()
+    boundaryRows.set(e, rows)
+  }
+  let found = rows.get(s)
+  if (found === undefined) {
+    const curve = e.curve.curve
+    const { start, end } = bsplineDomain(curve)
+    const { u, v } = nurbsSurfaceDomain(s.surface)
+    const [u0, u1] = [Math.min(u[0], u[1]), Math.max(u[0], u[1])]
+    const runs = (at: number, turn: number | null) => {
+      for (let i = 0; i <= ROW_SAMPLES; i++) {
+        const t = start + ((end - start) * i) / ROW_SAMPLES
+        const p = bsplinePoint(curve, t)
+        const on = nurbsSurfacePoint(
+          s.surface,
+          turn === null ? t : turn - t,
+          at
+        )
+        if (length3(sub3(on, p)) > 1e-12 * Math.max(1, length3(p))) {
+          return false
+        }
+      }
+      return true
+    }
+    found = null
+    if (start >= u0 && end <= u1) {
+      for (const turn of [null, u0 + u1]) {
+        const at = v.find((x) => runs(x, turn))
+        if (at !== undefined) {
+          found = { v: at, turn }
+          break
+        }
+      }
+    }
+    rows.set(s, found)
+  }
+  return found
+}
+
+/**
+ * Whether the edge is a row of the NURBS across it ({@link boundaryRow}).
  * WHY: the face across measures that row exactly, so this face's curve is
  * the edge's own; found again on the meeting of the two surfaces it was
  * tens of seconds a MASSPROP (a chamfer, at an angle to the face), and none
@@ -2679,36 +2772,9 @@ const boundaryRows = new WeakMap<BrepEdge, Map<BrepSurface, boolean>>()
  * find a point of.
  */
 function nurbsRow(brep: Brep, edge: number, across: BrepSurface): boolean {
-  const e = brep.edges[edge]
-  if (across.kind !== "nurbs" || e.curve.kind !== "spline") return false
-  // By the face across too: an edge between two NURBS is asked from both.
-  let rows = boundaryRows.get(e)
-  if (!rows) {
-    rows = new Map()
-    boundaryRows.set(e, rows)
-  }
-  let found = rows.get(across)
-  if (found === undefined) {
-    const curve = e.curve.curve
-    const s = across.surface
-    const { v } = nurbsSurfaceDomain(s)
-    found = v.some((at) => {
-      const row = nurbsIsoCurve(s, "u", at)
-      return (
-        !row.weights &&
-        !curve.weights &&
-        row.knots.length === curve.knots.length &&
-        row.knots.every((k, i) => k === curve.knots[i]) &&
-        row.controlPoints.every(
-          (q, i) =>
-            length3(sub3(q, curve.controlPoints[i])) <=
-            1e-12 * Math.max(1, length3(q))
-        )
-      )
-    })
-    rows.set(across, found)
-  }
-  return found
+  return (
+    across.kind === "nurbs" && boundaryRow(brep.edges[edge], across) !== null
+  )
 }
 
 /** Each brep's plane edges measured on their meetings, from start to end, by edge. */

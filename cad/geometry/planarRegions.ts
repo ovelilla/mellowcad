@@ -30,10 +30,18 @@ export interface RegionFace {
 
 export type RegionOperation = "union" | "intersect" | "subtract"
 
-/** The signed area a loop encloses, positive counter-clockwise. */
+/**
+ * The signed area a loop encloses, positive counter-clockwise: swept about
+ * its own start, never the origin. WHY: about the origin a section 1e5 from
+ * it lost its area to the rounding of terms 1e10 large (4e-7 of 113, half of
+ * a reading's sections there off), and a loop whose arc ends a hair off its
+ * line's vertex is off by the gap times how far it lies (`curveSweptArea`).
+ */
 export function loopArea(loop: RegionLoop): number {
+  if (loop.length === 0) return 0
+  const about = curveStart(loop[0])
   let sum = 0
-  for (const edge of loop) sum += curveSweptArea(edge)
+  for (const edge of loop) sum += curveSweptArea(edge, about)
   return sum
 }
 

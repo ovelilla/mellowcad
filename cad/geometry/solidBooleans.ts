@@ -44,6 +44,8 @@ import { loopArea, pointInFaces } from "./planarRegions"
 import {
   FacePlace,
   boxesOverlap,
+  faceAxisReach,
+  faceBeyond,
   faceBox,
   faceNormal,
   facePlace,
@@ -53,6 +55,7 @@ import {
   solidBox,
 } from "./brepQueries"
 import {
+  FaceReach,
   SpaceCurve,
   onBoth,
   lyingApart,
@@ -1050,7 +1053,14 @@ export function brepBoolean(op: SolidOperation, a: Brep, b: Brep): Brep | null {
         const inG = facePlace(b, g, q, tolerance)
         return inG === "outside" || (inF === "boundary" && inG === "boundary")
       }
-      const meeting = surfacesMeet(f.surface, g.surface, box, tolerance, apart)
+      const meeting = surfacesMeet(
+        f.surface,
+        g.surface,
+        box,
+        tolerance,
+        apart,
+        [cylinderReach(a, f), cylinderReach(b, g)]
+      )
       // The search for loops between the seeds' lines refused: thrown
       // whatever the faces' samples say, which miss such a loop as the
       // seeds did (a second reading's finding).
@@ -2722,6 +2732,17 @@ function placeOf(
     if (where !== "boundary") return where
   }
   throw new SolidBooleanError("failed")
+}
+
+/** A cylinder's face as its own edges bound it, for a plane's touch on it (`planeCylinder`). */
+function cylinderReach(brep: Brep, face: BrepFace): FaceReach | null {
+  const along = faceAxisReach(brep, face)
+  return (
+    along && {
+      along,
+      beyond: (origin, normal) => faceBeyond(brep, face, origin, normal),
+    }
+  )
 }
 
 /** Points of a patch tried for one clear of the other solid's boundary. */

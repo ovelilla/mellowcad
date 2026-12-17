@@ -42,6 +42,7 @@ interface FaceCache {
   readonly boxes: Box3[]
   flat?: PlanarFace
   box?: Box3
+  reach?: readonly [number, number] | null
 }
 
 const caches = new WeakMap<BrepFace, FaceCache>()
@@ -103,6 +104,96 @@ export function inBox(p: Vec3, box: Box3, margin: number): boolean {
     p.z >= box.min.z - margin &&
     p.z <= box.max.z + margin
   )
+}
+
+/**
+ * How far along its axis, from its surface's origin, a cylinder's face
+ * runs: what its edges reach, a height along the axis having no extreme
+ * inside a face of rulings; null for any other surface. A sampled edge's
+ * by its samples and the most the height changes between two of them; a
+ * line's by its ends.
+ */
+export function faceAxisReach(
+  brep: Brep,
+  face: BrepFace
+): readonly [number, number] | null {
+  const s = face.surface
+  if (s.kind !== "cylinder") return null
+  const cache = cacheOf(brep, face)
+  if (cache.reach !== undefined) return cache.reach
+  let lo = Infinity
+  let hi = -Infinity
+  cache.traces.forEach((trace, k) => {
+    const heights = Array.from({ length: BOX_SAMPLES + 1 }, (_, i) =>
+      dot3(
+        sub3(
+          trace.point(trace.t0 + ((trace.t1 - trace.t0) * i) / BOX_SAMPLES),
+          s.origin
+        ),
+        s.axis
+      )
+    )
+    let step = 0
+    if (cache.curves[k].kind !== "line") {
+      for (let i = 1; i < heights.length; i++) {
+        step = Math.max(step, Math.abs(heights[i] - heights[i - 1]))
+      }
+    }
+    lo = Math.min(lo, Math.min(...heights) - step)
+    hi = Math.max(hi, Math.max(...heights) + step)
+  })
+  cache.reach = lo <= hi ? [lo, hi] : null
+  return cache.reach
+}
+
+/** Golden sections that pin an edge's farthest point past a plane. */
+const BEYOND_STEPS = 48
+
+const GOLDEN_SHARE = (Math.sqrt(5) - 1) / 2
+
+/**
+ * How far past the plane through `origin` its boundary reaches, along the
+ * plane's `normal`: the most of `normal · (p − origin)` over its edges,
+ * each sampled and its highest samples pinned between their neighbours. On
+ * a cylinder's or a cone's face that is the face's own most: along a ruling
+ * the height over a plane runs straight, so it has no extreme inside.
+ */
+export function faceBeyond(
+  brep: Brep,
+  face: BrepFace,
+  origin: Vec3,
+  normal: Vec3
+): number {
+  const cache = cacheOf(brep, face)
+  let most = -Infinity
+  cache.traces.forEach((trace, k) => {
+    const over = (t: number) => dot3(sub3(trace.point(t), origin), normal)
+    if (cache.curves[k].kind === "line") {
+      most = Math.max(most, over(trace.t0), over(trace.t1))
+      return
+    }
+    const at = (i: number) =>
+      trace.t0 + ((trace.t1 - trace.t0) * i) / BOX_SAMPLES
+    const values = Array.from({ length: BOX_SAMPLES + 1 }, (_, i) =>
+      over(at(i))
+    )
+    values.forEach((value, i) => {
+      most = Math.max(most, value)
+      const before = values[Math.max(0, i - 1)]
+      const after = values[Math.min(BOX_SAMPLES, i + 1)]
+      if (value < before || value < after) return
+      let lo = at(Math.max(0, i - 1))
+      let hi = at(Math.min(BOX_SAMPLES, i + 1))
+      for (let step = 0; step < BEYOND_STEPS; step++) {
+        const a = hi - GOLDEN_SHARE * (hi - lo)
+        const b = lo + GOLDEN_SHARE * (hi - lo)
+        if (over(a) >= over(b)) hi = b
+        else lo = a
+      }
+      most = Math.max(most, over((lo + hi) / 2))
+    })
+  })
+  return most
 }
 
 /** Samples each way a curved face's box is taken over. */

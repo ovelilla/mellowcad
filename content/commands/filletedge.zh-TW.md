@@ -3,7 +3,7 @@ title: "AutoCAD FILLETEDGE（圓角邊）指令"
 metaTitle: "CAD 圓角邊（FILLETEDGE）：3D 實體邊倒圓角"
 description: "AutoCAD 圓角邊指令 FILLETEDGE 如何將 3D 實體的邊倒圓角，逐一提示說明：邊、鏈、迴路、半徑與箭頭掣點。可在瀏覽器中免費線上試用。"
 figure: "從東南方檢視的方塊：以半徑 8 的 FILLETEDGE 將右側兩條垂直邊倒成圓角。"
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 FILLETEDGE（圓角邊）指令將 3D 實體的邊倒成圓角。指令先顯示目前的半徑，再要求選取邊，直到按 Enter：按一下可選取游標下的邊，游標經過時邊會亮顯；輸入一點則選取通過該點的邊。選取邊的同時，實體會以完成後的樣子繪製，圓角已在其位置上。按 Enter 會計算邊的數目，並要求再按一次 Enter 接受，或變更半徑；這次按 Enter 就會建立圓角。只能選取同一個實體的邊：另一個實體的邊會顯示 <Message id="filletMultipleBodies" />，同一條邊選取兩次則顯示 <Message id="edgeAlreadyPicked" />。

@@ -12,6 +12,7 @@ import {
   brepMeasureParts,
   loopHeights,
   planarFace,
+  planeFacePoint,
   planeSplineEdge,
   sweptSpan,
   tubeHalfAngle,
@@ -160,10 +161,18 @@ function faceFlux(brep: Brep, face: BrepFace, about: Vec3, flux: Flux): void {
   }
   switch (s.kind) {
     case "plane": {
-      const flat = planarFace(brep, face, about)
-      const m = planeFaceMoments(brep, face, flat, about)
-      const e = flat.elevation
+      // About the face's own point, then carried to `about` (the parallel
+      // axis theorem): `planeFacePoint`'s WHY.
+      const own = planeFacePoint(brep, face) ?? about
+      const flat = planarFace(brep, face, own)
       const { x: ex, y: ey, z: ez } = flat.axes
+      const to = sub3(own, about)
+      const m = planarMomentsMoved(
+        planeFaceMoments(brep, face, flat, own),
+        dot3(to, ex),
+        dot3(to, ey)
+      )
+      const e = dot3(sub3(s.origin, about), ez)
       // Every point of it lies `e` out along its normal: the flux is `e` dA.
       flux.measure += (e * m.area) / 3
       flux.first = add3(
@@ -289,6 +298,22 @@ export interface PlanarMoments {
   readonly uu: number
   readonly uv: number
   readonly vv: number
+}
+
+/** The moments about a point `(x, y)` behind the one they were taken about. */
+function planarMomentsMoved(
+  m: PlanarMoments,
+  x: number,
+  y: number
+): PlanarMoments {
+  return {
+    area: m.area,
+    u: m.u + x * m.area,
+    v: m.v + y * m.area,
+    uu: m.uu + 2 * x * m.u + x * x * m.area,
+    uv: m.uv + x * m.v + y * m.u + x * y * m.area,
+    vv: m.vv + 2 * y * m.v + y * y * m.area,
+  }
 }
 
 export function planarMoments(

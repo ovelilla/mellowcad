@@ -3,7 +3,7 @@ title: "AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancs"
 metaTitle: "Élek lekerekítése: ÉLLEKEREKÍT (FILLETEDGE)"
 description: "3D szilárdtest éleinek lekerekítése az AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancsával: élek, Lánc, Hurok, Sugár és a nyíl alakú fogó. Próbálja ki ingyen, online."
 figure: "Délkeletről nézett téglatest: az ÉLLEKEREKÍT 8-as sugárral lekerekíti a jobb oldali két függőleges élét."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 Az ÉLLEKEREKÍT (FILLETEDGE) parancs egy 3D szilárdtest éleit kerekíti le. Kiírja az aktuális sugarat, majd éleket kér az Enter billentyűig: a kattintás a kurzor alatti élt választja ki, amely kiemelve jelenik meg, amikor a kurzor áthalad rajta, a beírt pont pedig azt az élt, amelyen átmegy. Az élek kiválasztása közben a szilárdtest úgy jelenik meg, ahogy majd lesz, a lekerekítésekkel együtt. Az Enter megszámolja az éleket, és kéri, hogy az elfogadáshoz nyomja meg ismét az Enter billentyűt, vagy módosítsa a sugarat; ez az Enter hozza létre a lekerekítéseket. Csak egyetlen szilárdtest élei választhatók: egy másikéra a válasz <Message id="filletMultipleBodies" />, a kétszer kiválasztott élre <Message id="edgeAlreadyPicked" />.

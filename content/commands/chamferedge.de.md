@@ -2,7 +2,7 @@
 title: "Befehl GEFASTEKANTE (CHAMFEREDGE) in AutoCAD"
 description: "Wie GEFASTEKANTE (CHAMFEREDGE) in AutoCAD die Kanten eines 3D-Volumenkörpers fast, Schritt für Schritt: Kanten einer Fläche, Schleife, Abstand 1 und 2."
 figure: "Ein Quader aus Südosten gesehen: GEFASTEKANTE mit beiden Abständen 6 fast die zwei oberen Kanten an seiner vorderen Ecke, die sich in einer Linie treffen."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 GEFASTEKANTE (CHAMFEREDGE) fast die Kanten eines 3D-Volumenkörpers. Der Befehl meldet die zwei aktuellen Abstände und fragt dann nach einer Kante und, nach der ersten, nach weiteren auf derselben Fläche, bis zur Eingabetaste: Ein Klick nimmt die Kante unter dem Cursor, ein eingegebener Punkt die Kante, die durch ihn verläuft. Eine Kante, mit der die ersten keine Fläche teilen, ergibt <Message id="edgesOneFace" />, eine eines anderen Volumenkörpers <Message id="chamferMultipleBodies" />. Während Kanten gewählt werden, wird der Volumenkörper so gezeichnet, wie er wird. Die Eingabetaste bittet dann, zur Annahme erneut die Eingabetaste zu drücken oder die Abstände für diese Fase zu ändern; diese Eingabe erzeugt sie.

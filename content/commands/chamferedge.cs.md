@@ -3,7 +3,7 @@ title: "Zkosení hrany tělesa v AutoCADu: příkaz ZKOSHRANU (CHAMFEREDGE)"
 metaTitle: "Zkosení hrany v AutoCADu: ZKOSHRANU"
 description: "Jak zkosit hrany 3D tělesa v AutoCADu příkazem ZKOSHRANU (CHAMFEREDGE): hrany jedné plochy, Smyčka, dvě vzdálenosti. Vyzkoušejte zdarma online."
 figure: "Kvádr z jihovýchodu: ZKOSHRANU s oběma vzdálenostmi 6 zkosí dvě horní hrany u jeho předního rohu, které se setkají v čáře."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 Příkaz ZKOSHRANU (CHAMFEREDGE) zkosí hrany 3D tělesa. Uvede dvě aktuální vzdálenosti, pak se zeptá na hranu a po první na další na téže ploše, dokud nestisknete Enter: kliknutí vezme hranu pod kurzorem, zadaný bod hranu, která jím prochází. Hrana, která nemá s předchozími společnou plochu, vypíše <Message id="edgesOneFace" />, hrana jiného tělesa <Message id="chamferMultipleBodies" />. Jak hrany přibývají, těleso se kreslí tak, jak bude vypadat. Enter pak požádá o další Enter, kterým zkosení potvrdíte, nebo o změnu vzdáleností pro toto zkosení; tento Enter ho vytvoří.

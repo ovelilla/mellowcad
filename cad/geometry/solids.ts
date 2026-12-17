@@ -1200,6 +1200,20 @@ function planeFaceArea(
 }
 
 /**
+ * The point a plane face's region is measured about: its first loop's first
+ * vertex. WHY not the point the solid is measured about: Green's sum round a
+ * loop that does not close, an ellipse ending a hair off the vertex its
+ * line starts at, is off by the gap times its distance from the point
+ * measured about. A bar of radius 1e-3 cut by a box's top and side, the
+ * cut's vertex 1.6e-10 off its ellipse: its top's area 8.6e-10 off about the
+ * bar's foot, 7 away, its volume 8e-5 of itself (the 7d-13's point 2).
+ */
+export function planeFacePoint(brep: Brep, face: BrepFace): Vec3 | null {
+  const first = face.loops[0]?.[0]
+  return first ? brep.vertices[coedgeStart(brep, first)] : null
+}
+
+/**
  * A face's area and its flux `∫ (x − about) · n dA` (three times the volume
  * it bounds with `about`): a plane's by its region, a cylinder's or cone's
  * between its loops' heights in closed form.
@@ -1223,9 +1237,10 @@ function faceMeasures(
       // Never without its domain (brepIsClosed).
       return { area: 0, flux: 0 }
     case "plane": {
-      const flat = planarFace(brep, face, about)
-      const area = planeFaceArea(brep, face, flat, about)
-      return { area, flux: flat.elevation * area }
+      const own = planeFacePoint(brep, face) ?? about
+      const flat = planarFace(brep, face, own)
+      const area = planeFaceArea(brep, face, flat, own)
+      return { area, flux: dot3(sub3(s.origin, about), flat.axes.z) * area }
     }
     case "cylinder": {
       const [t0, t1] = loopHeights(brep, face, s.origin, s.axis)

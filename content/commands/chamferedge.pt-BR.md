@@ -3,7 +3,7 @@ title: "Comando CHAMFEREDGE (CHANFRARARESTA) no AutoCAD 3D"
 metaTitle: "Chanfro de arestas 3D no AutoCAD: CHAMFEREDGE"
 description: "Como o CHAMFEREDGE do AutoCAD em português, CHANFRARARESTA, faz o chanfro de arestas de sólidos 3D: as arestas de uma face, Loop e Distância. Teste grátis."
 figure: "Uma caixa vista do sudeste: o CHANFRARARESTA com as duas distâncias 6 chanfra as duas arestas de cima no seu canto da frente, que se encontram numa linha."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 O CHAMFEREDGE, CHANFRARARESTA no AutoCAD em português, faz o chanfro das arestas de um sólido 3D. Ele diz as duas distâncias atuais e depois pede uma aresta e, depois da primeira, outras da mesma face, até o Enter: um clique pega a aresta sob o cursor, e um ponto digitado, a aresta desenhada por ele. Uma aresta que não tem nenhuma face em comum com as primeiras diz <Message id="edgesOneFace" />, e uma de outro sólido, <Message id="chamferMultipleBodies" />. À medida que as arestas são selecionadas, o sólido é desenhado como vai ficar. O Enter então pede que você pressione Enter de novo para aceitar, ou que mude as distâncias deste chanfro; esse Enter o faz.

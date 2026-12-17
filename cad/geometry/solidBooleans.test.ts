@@ -21,6 +21,7 @@ import { brepMoments, solidInertia } from "./massProperties"
 import { SolidBooleanError, brepBoolean } from "./solidBooleans"
 import { conicArcCurve } from "./nurbs"
 import { extrusionBrep, revolutionBrep } from "./sweeps"
+import { gaussRule } from "./quadrature"
 
 const X: Vec3 = { x: 1, y: 0, z: 0 }
 const Y: Vec3 = { x: 0, y: 1, z: 0 }
@@ -725,4 +726,92 @@ describe("booleans of any solids", () => {
     // About 1 in 1000 sampled pairs, a sliver between a cut and an edge.
     expect(refused).toBeLessThanOrEqual(Math.max(1, made / 10))
   }, 120_000)
+
+  it("cuts an elliptic cylinder by a plane 1e-6 rad off its axis, the side kept exact, turned and reflected too (the 7d-13's point 2)", () => {
+    // WHY: refused. Its meeting, read off a quadratic fitted in the plane,
+    // came as two lines along the axis 3.3e-6 off the cylinder at the
+    // piece's ends; now the cylinder's own ellipse, in closed form.
+    const piece = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 1.5, 20, 1)
+    const phi = Math.PI / 2 - 1e-6
+    const n = { x: Math.sin(phi), y: 0, z: Math.cos(phi) }
+    const c = Math.sin(phi) + Math.cos(phi) * 10
+    // Kept: n·p ≤ c, the ellipse left of x0(z) = (c − nz z) / nx.
+    const left = (x0: number) =>
+      0.5 *
+      (9 * Math.PI - (9 * Math.acos(x0 / 3) - x0 * Math.sqrt(9 - x0 * x0)))
+    let want = 0
+    for (const { t, w } of gaussRule(0, 20, 4)) {
+      want += w * left((c - n.z * t) / n.x)
+    }
+    // A box on the kept side: n, and two axes across it.
+    const e1 = { x: 0, y: 1, z: 0 }
+    const e2 = { x: -n.z, y: 0, z: n.x }
+    const at = (k: number) => ({
+      x: n.x * k - 60 * e1.x - 60 * e2.x,
+      y: n.y * k - 60 * e1.y - 60 * e2.y,
+      z: n.z * k - 60 * e1.z - 60 * e2.z + 10,
+    })
+    const corner = at(c - 10 * n.z - 100)
+    const kept = boxBrep(
+      corner,
+      { x: n.x * 100, y: 0, z: n.z * 100 },
+      { x: 0, y: 120, z: 0 },
+      { x: e2.x * 120, y: 0, z: e2.z * 120 }
+    )
+    type P = { x: number; y: number; z: number }
+    const turn = (v: P): P => ({
+      x: 0.6 * v.x - 0.8 * v.z,
+      y: v.y,
+      z: 0.8 * v.x + 0.6 * v.z,
+    })
+    const mirror = (v: P): P => ({ x: v.x, y: -v.y, z: v.z })
+    for (const [map, reflects] of [
+      [(v: P) => v, false],
+      [turn, false],
+      [mirror, true],
+    ] as const) {
+      const [a, b] = [piece, kept].map((x) => brepMapped(x, map, map, reflects))
+      const made = brepBoolean("intersect", a, b)!
+      expect(brepIsClosed(made)).toBe(true)
+      expect(Math.abs(brepVolume(made) - want)).toBeLessThan(5e-10 * want)
+    }
+  })
+
+  it("measures a bar a thousandth across cut by a box's top and side: each plane face about its own point", () => {
+    // WHY: 2.4e-9 off, 8e-5 of it. The cut's vertex lies 1.6e-10 off its
+    // ellipse, the top's loop open by that, and its area about the bar's
+    // foot, 7 away, came off by the gap times the distance (`planeFacePoint`).
+    const r = 1e-3
+    const half = r / 2
+    const phi = 0.8
+    const n = { x: Math.sin(phi), y: 0, z: Math.cos(phi) }
+    const bar = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, r, r, 20, 1)
+    // Kept: under the plane through (0, 0, 10) whose normal is `n`, and
+    // x ≤ r / 2. The box's edges, the dual of its faces' normals n, X and Y.
+    const along = { x: 0, y: 0, z: 1 / n.z }
+    const across = { x: 1, y: 0, z: -n.x / n.z }
+    const corner = {
+      x: -60,
+      y: -60,
+      z: 10 + (-100 + 60 * n.x) / n.z,
+    }
+    const kept = boxBrep(
+      corner,
+      { x: across.x * (60 + half), y: 0, z: across.z * (60 + half) },
+      { x: 0, y: 120, z: 0 },
+      { x: 0, y: 0, z: along.z * 100 }
+    )
+    const made = brepBoolean("intersect", bar, kept)!
+    expect(brepIsClosed(made)).toBe(true)
+    // The segment x ≤ r / 2 up to where the plane reaches it, then the
+    // plane's own x = (10 − z) / tan φ down to −r: with t = x / r,
+    // ∫ r² (π − acos t + t √(1 − t²)) r tan φ dt from −1 to ½.
+    const segment = r * r * (Math.PI - Math.PI / 3 + Math.sqrt(3) / 4)
+    const tail =
+      Math.PI / 2 - (Math.PI / 6 - Math.sqrt(0.75)) - Math.pow(0.75, 1.5) / 3
+    const want =
+      segment * (10 - half * Math.tan(phi)) + r * r * r * Math.tan(phi) * tail
+    expect(Math.abs(brepVolume(made) - want)).toBeLessThan(5e-12)
+    expect(Math.abs(brepMoments(made).measure - want)).toBeLessThan(5e-12)
+  })
 })

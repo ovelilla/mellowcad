@@ -279,17 +279,25 @@ export function curveCentroid(c: PlanarCurve): Vec2 {
   }
 }
 
+const ORIGIN: Vec2 = { x: 0, y: 0 }
+
 /**
- * Half `∫ (x dy − y dx)` along the curve: summed round a closed loop, its
- * signed area, positive counter-clockwise (Green). Exact for every kind but a
- * rational spline, which {@link bsplineSweptArea} integrates to convergence.
+ * Half `∫ (x dy − y dx)` along the curve, about `about` (the origin): summed
+ * round a closed loop, its signed area, positive counter-clockwise (Green).
+ * Exact for every kind but a rational spline, which {@link bsplineSweptArea}
+ * integrates to convergence. WHY `about`: the sum's terms are as large as
+ * the curve's distance from it times its length, so a loop far from it loses
+ * its area to their rounding, and one that does not close, an arc ending a
+ * hair off the vertex its line starts at, is off by the gap times that
+ * distance: taken about a point of the loop, by the gap times its own size.
  */
-export function curveSweptArea(c: PlanarCurve): number {
+export function curveSweptArea(c: PlanarCurve, about: Vec2 = ORIGIN): number {
   switch (c.kind) {
     case "line":
-      return V.cross(c.start, c.end) / 2
+      return V.cross(V.sub(c.start, about), V.sub(c.end, about)) / 2
     case "arc": {
-      const { center: o, radius: r, startAngle: a0, sweep } = c
+      const { radius: r, startAngle: a0, sweep } = c
+      const o = V.sub(c.center, about)
       const a1 = a0 + sweep
       return (
         (r *
@@ -302,17 +310,18 @@ export function curveSweptArea(c: PlanarCurve): number {
     case "ellipse": {
       const m = c.majorAxis
       const n = minorAxis(c)
+      const o = V.sub(c.center, about)
       const t0 = c.startParam
       const t1 = t0 + c.sweep
       return (
-        (V.cross(c.center, m) * (Math.cos(t1) - Math.cos(t0)) +
-          V.cross(c.center, n) * (Math.sin(t1) - Math.sin(t0)) +
+        (V.cross(o, m) * (Math.cos(t1) - Math.cos(t0)) +
+          V.cross(o, n) * (Math.sin(t1) - Math.sin(t0)) +
           V.cross(m, n) * c.sweep) /
         2
       )
     }
     case "spline":
-      return bsplineSweptArea(c.curve, c.from, c.to)
+      return bsplineSweptArea(c.curve, c.from, c.to, about)
   }
 }
 

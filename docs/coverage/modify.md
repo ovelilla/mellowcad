@@ -1706,7 +1706,14 @@ Every solid of the set is cut in the set's order, ALL's newest first as `ssget` 
 picked, the new halves added so (p175, p176); one the plane misses, or touches on a face, along an
 edge or at a vertex, stays, said after the side (`Slicing plane does not intersect the selected
 solid.`, es `El plano cortante no se interseca con el sólido designado.`; `… 1 selected solid.`
-among several, p140, p179). Every point answered sets LASTPOINT, Enter's `<0,0,0>` and the keywords
+among several, p140, p179); so does one a plane enters no deeper than 1e-6, ACIS's tangency
+wherever the solid lies (a cylinder of 3 by a plane along its axis 1e-9, 1e-7 and 9e-7 inside its
+side, a sliver 4.6e-3 wide, the same 1e5 from the origin: whole, s14–s16, s19; 1.05e-6 and deeper
+cut, and at 1e-6 itself SECTION leaves a region and SLICE does not cut, s17, s18, s20–s26). Here a
+cylinder's cut deeper than that is refused until the sliver is as deep as the tolerance the
+boolean works to there, 5e-5 at the origin; and a plane within 1e-6 of a vertex is taken through
+it, as ACIS takes it (a box of 10 cut 3e-7 from two of its edges: 500.000015, where the exact cut
+leaves 500.00003, s27; 3e-6 from them cut as it lies, s28). Every point answered sets LASTPOINT, Enter's `<0,0,0>` and the keywords
 keep it, and the third of 3points is asked on the first, which it becomes (p100, p114–p119;
 EDITS-D3); a click that takes planar Object's plane sets it to the cursor's point on the work plane
 (desktop d06). The cut is the kernel's (`geometry/solidEdits.ts`), its halves adding up to the
@@ -1739,7 +1746,7 @@ pick (**unverified**).
 
 ### `CHAMFEREDGE` · es `ACHAFLANAARISTA` · pt-BR `CHANFRARARESTA` · fr `ARETECHANFREIN` · it `CIMASPIGOLO` · de `GEFASTEKANTE` · ru `ФАСКАКРОМКИ` · pl `FAZOWKRAW` · cs `ZKOSHRANU` · hu `ÉLLETÖR`
 
-**Implemented** (filletedge/f01–f20, chamferedge/c01–c29, solid-edits/p200–p239, p265, p266, en, es
+**Implemented** (filletedge/f01–f21, chamferedge/c01–c29, solid-edits/p200–p239, p265, p266, en, es
 and pt-BR; desktop solid-edits/d04, d06): FILLETEDGE says `Radius = 1.0000` (es `Radio =`, pt-BR
 `Raio =`), FILLETRAD3D, saved in the drawing (an OPEN keeps it, p225; file version 49), and asks
 `Select an edge or [Chain/Loop/Radius]:` until Enter (es `Designe una arista o
@@ -1802,7 +1809,7 @@ ball leaves or a ruled one (`geometry/rollingBall.ts`): round a closed one cut a
 by the ball's arc or a line, which its one loop runs both ways as ACIS's does (f08's and c10's boss
 on a cylinder, f11's and c11's slanted cut of one), along an open one rolled on past its ends and
 cut off where it crosses the faces across, ACIS's NurbCurve3d (f14's and c13's bar rising out of a
-box's side, f15's and c14's laid along one, f16's slanted groove), its contact curves fitted where
+box's side, f15's and c14's laid along one, f16's slanted groove), each ball in the plane square to the edge, or, where it would run back along its centre's curve there (past the edge's centre of curvature: f21's 0.3 round a bar cut 1.2 rad off its axis, the ball 1.63 from a tip that turns in 1.09), in the plane of its own arc over the edge's point, its contact curves fitted where
 ACIS's are ellipses beside a plane (f14); the faces beside trimmed, an end closed in the face
 across by an arc, an ellipse or a line, a face across a concave blend grown over its end (f14: the
 box's side up the bar to the fillet, the bar's arc there with it); beside a curved face a chamfer's distance is the chord
@@ -1833,7 +1840,7 @@ topology as the console's: 991.4159 (f01), 970.9938 (f02), 991.7994 (f03), 778.9
 245.0368, 839.0612 (f13), 662.9818 (c12's cut), 1053.7392 (c13), 588.9442 (c14); beside a fitted
 face as AutoCAD's B-rep measures it, AcBr's `Brep.GetVolume`, which MPDUMP prints beside MASSPROP's,
 to 5e-8: 1611.5221 (f08), 1613.1670 (c10), 989.5234 (f01's second), 722.3163, 749.3399, 668.9609
-(f12), 715.1651, 744.0110 (c12), 1052.9221 (f14), 588.1697 (f15), 923.8465, 924.7973 (f16), each
+(f12), 715.1651, 744.0110 (c12), 1052.9221 (f14), 588.1697 (f15), 923.8465, 924.7973 (f16), 280.7317 (f21; f16's bevel and f21 to 3e-7, their fit's, of the 2e-6 and 5e-6 a quarter of the tolerance over their faces allows), each
 face's area as MPDUMP's to the seventh digit. MASSPROP there says ACIS's own measure, which strays
 from the B-rep's: 1611.5223, 1613.1227, 989.5235, 722.3134, 749.3442, 668.9716, 715.1676,
 744.0162, the others the same to the fourth decimal (below). CHAMFEREDGE's first distance runs along the face the edges share, a lone edge's
@@ -1873,10 +1880,6 @@ face takes a lone edge's first distance where neither a primitive, a boolean nor
 (an extrusion's, a revolution's, an earlier blend's, PRESSPULL's; not probed: here the later face),
 so unequal distances there may swap; a corner where two fillets'
 tangent lines meet the edge between at different points (non-square corners of unequal slopes);
-a fillet of 0.3 on a frustum's edge cut by a plane 1.2 rad off its axis is measured wrong, by
-placement (207.461 at the origin, 207.515 turned 1e5 out, −3e31 1e4 out, out of memory in a sweep):
-its rolling ball's face maps the run of its contact on the cone ending 0.43 rad short of the
-seam (found 2026-12-16, the 7d-13's point 2; not fixed);
 CHAMFEREDGE's grips, its two arrows at the accept prompt, one per distance (d04-g), and FILLETEDGE's
 grip on a later edge; the line from FILLETEDGE's arrow to the cursor while its grip asks; a number
 typed at the grip's prompt, here getpoint's direct distance from the arrow towards the cursor, then

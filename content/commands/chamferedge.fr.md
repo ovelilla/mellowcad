@@ -3,7 +3,7 @@ title: "Commande ARETECHANFREIN (CHAMFEREDGE) dans AutoCAD"
 metaTitle: "ARETECHANFREIN (CHAMFEREDGE) dans AutoCAD"
 description: "Chanfreiner les arêtes d'un solide 3D dans AutoCAD en français : ARETECHANFREIN (CHAMFEREDGE), arêtes d'une face, Boucle, Distance. Essayez-le gratuitement."
 figure: "Une boîte vue du sud-est : ARETECHANFREIN, avec les deux distances à 6, biseaute les deux arêtes supérieures de son coin avant, qui se rejoignent en une ligne."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 ARETECHANFREIN (CHAMFEREDGE en anglais) biseaute les arêtes d'un solide 3D. Elle indique les deux distances courantes, puis demande une arête et, après la première, d'autres arêtes de la même face, jusqu'à Entrée : un clic prend l'arête sous le curseur, un point tapé l'arête qui passe par lui. Une arête qui ne partage aucune face avec les premières affiche <Message id="edgesOneFace" />, une arête d'un autre solide <Message id="chamferMultipleBodies" />. À mesure que les arêtes sont prises, le solide est dessiné tel qu'il sera. Entrée vous demande ensuite d'appuyer de nouveau sur Entrée pour accepter, ou de changer les distances pour ce chanfrein ; c'est cette Entrée qui le crée.

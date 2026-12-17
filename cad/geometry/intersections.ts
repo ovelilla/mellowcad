@@ -19,6 +19,7 @@ import {
 } from "./nurbs"
 import { EdgeTrace, splineFirst } from "./brepCurves"
 import {
+  MODEL_TOLERANCE,
   PlanarCurve,
   curveClosest,
   curveDerivative,
@@ -172,16 +173,19 @@ function ellipseOf(center: Vec3, a: Vec3, b: Vec3): SpaceCurve {
  * The surfaces' meeting near `box` (the faces' boxes' overlap), the
  * model's `tolerance` deciding tangency. Equal surfaces are not asked here.
  * `apart` says of a point where the surfaces touch whether the faces asked
- * about do not touch there (`marchedMeeting`).
+ * about do not touch there (`marchedMeeting`); `reaches`, each face asked
+ * about as its edges bound it, where it is a cylinder's
+ * ({@link FaceReach}).
  */
 export function surfacesMeet(
   a: BrepSurface,
   b: BrepSurface,
   box: Box3,
   tolerance: number,
-  apart?: (p: Vec3) => boolean
+  apart?: (p: Vec3) => boolean,
+  reaches?: readonly [FaceReach | null, FaceReach | null]
 ): Meeting {
-  const closed = closedFormMeets(a, b, box, tolerance)
+  const closed = closedFormMeets(a, b, box, tolerance, reaches)
   if (closed !== "unsupported") return closed
   let marched = marchedMeeting(a, b, box, tolerance, apart)
   if (marched === "unsupported" || marched === "unresolved") {
@@ -274,10 +278,11 @@ function closedFormMeets(
   a: BrepSurface,
   b: BrepSurface,
   box: Box3,
-  tolerance: number
+  tolerance: number,
+  reaches?: readonly [FaceReach | null, FaceReach | null]
 ): Meeting {
-  if (a.kind === "plane") return planeMeets(a, b, box, tolerance)
-  if (b.kind === "plane") return planeMeets(b, a, box, tolerance)
+  if (a.kind === "plane") return planeMeets(a, b, box, tolerance, reaches?.[1])
+  if (b.kind === "plane") return planeMeets(b, a, box, tolerance, reaches?.[0])
   const [torus, cylinder] =
     a.kind === "torus" && b.kind === "cylinder"
       ? [a, b]
@@ -302,11 +307,27 @@ function closedFormMeets(
 
 type Plane = Extract<BrepSurface, { kind: "plane" }>
 
+/**
+ * A cylinder's face as its own edges bound it: `along`, how far along its
+ * axis it runs from its surface's origin, and `beyond`, how far past a
+ * plane its boundary reaches. WHY beside the box: a face's box is padded by
+ * a share of its size for what bulges between its samples, and a plane
+ * tilted 3e-5 rad that enters a bar 0.05 long by 7.5e-7 enters its box, 0.4
+ * long, by 6e-6; and a face cut aslant ends, on the side the plane grazes,
+ * short of where its box does: read as cuts where AutoCAD's tangency
+ * leaves the solid whole (`planeCylinder`).
+ */
+export interface FaceReach {
+  readonly along: readonly [number, number]
+  readonly beyond: (origin: Vec3, normal: Vec3) => number
+}
+
 function planeMeets(
   p: Plane,
   s: BrepSurface,
   box: Box3,
-  tolerance: number
+  tolerance: number,
+  reach?: FaceReach | null
 ): Meeting {
   const n = p.normal
   switch (s.kind) {
@@ -334,7 +355,7 @@ function planeMeets(
     }
     case "cylinder":
     case "cone":
-      return planeQuadric(p, s, box, tolerance)
+      return planeQuadric(p, s, box, tolerance, reach)
     case "torus": {
       const h = dot3(sub3(p.origin, s.center), s.axis)
       if (parallel(n, s.axis)) {
@@ -530,7 +551,8 @@ function planeQuadric(
   p: Plane,
   s: Quadric,
   box: Box3,
-  tolerance: number
+  tolerance: number,
+  reach?: FaceReach | null
 ): Meeting {
   const n = p.normal
   const base = s.kind === "cylinder" ? s.origin : s.apex
@@ -541,6 +563,9 @@ function planeQuadric(
     if (!(r > tolerance)) return []
     const at = add3(base, scale3(s.axis, h))
     return [ellipseOf(at, scale3(s.xAxis, r), scale3(y, r * s.ratio))]
+  }
+  if (s.kind === "cylinder") {
+    return planeCylinder(p, s, box, tolerance, reach)
   }
   const axes = arbitraryAxis(n)!
   const size = Math.max(1, length3(sub3(box.max, box.min)))
@@ -568,6 +593,250 @@ function planeQuadric(
   return conicCurves(a, b, c, dx, ey, f, tol).map((curve) =>
     lift(curve, to3, vec3, n)
   )
+}
+
+/**
+ * How many times the box's reach a plane's ellipse on a cylinder may be long
+ * and still be taken whole: its points are sums of terms that long, and lose
+ * that many times the coordinates' rounding (a plane 3e-7 rad off the axis
+ * meets it 1e7 out, and a section through its ellipse came 8e-8 off).
+ * Beyond, its arcs within the box.
+ */
+const ELLIPSE_SPAN = 1e3
+
+/** Heights along a cylinder's axis where a plane's cut is checked to run straight. */
+const CHORD_CHECKS = 4
+
+/**
+ * A plane through a cylinder, not square to its axis, by the cylinder's own
+ * parameters, in closed form: the point at `θ` round the axis lies at the
+ * height `h(θ) = (n·(o − base) − r R cos(θ − ψ)) / n·a` up it, an ellipse
+ * whose conjugate semi-diameters are `r X − r (nX / n·a) a` and
+ * `k r Y − k r (nY / n·a) a` about where the plane meets the axis: whole,
+ * unless far longer than the box ({@link ELLIPSE_SPAN}), then its arcs within
+ * the box's reach along the axis, as rational quadratics whose points are
+ * taken there; and
+ * where those arcs bow from their chords less than the coordinates' own
+ * rounding, the chords. A plane along the axis: its rulings, where the
+ * section's line crosses the section, one where it touches it within the
+ * tolerance. WHY not the conic of a quadratic fitted in the plane: its
+ * degenerate branches depended on where the fit's frame lay (a plane 1e-6 rad
+ * off the axis read as lines 3.3e-6 off the cylinder from a frame half the
+ * piece up, as its parabola from the foot), a frame far from the box (a piece
+ * cut from a cylinder 1e4 long) fitted it 6e-3 off, and lines or a parabola
+ * within the tolerance of the arms put a section's area 1e-8 to 1e-6 off (the
+ * 7d-13's point 2).
+ */
+function planeCylinder(
+  p: Plane,
+  s: Extract<Quadric, { kind: "cylinder" }>,
+  box: Box3,
+  tolerance: number,
+  own?: FaceReach | null
+): SpaceCurve[] {
+  const n = p.normal
+  const a = s.axis
+  const X = s.xAxis
+  const Y = cross3(a, X)
+  const { radius: r, ratio: k } = s
+  // WHY: two bars whose axes lie 5e-9 rad apart reach here with the point
+  // where they cross at NaN (`cylindersMeet`), which the fitted conic read
+  // as nothing and the closed form turned into curves of NaN.
+  if (
+    ![p.origin, n, s.origin, a, X].every(
+      (v) =>
+        Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z)
+    )
+  ) {
+    return []
+  }
+  const nX = dot3(n, X)
+  const nY = dot3(n, Y)
+  const na = dot3(n, a)
+  // Heights from the point of the axis nearest the box's middle.
+  const middle = scale3(add3(box.min, box.max), 0.5)
+  const base = add3(s.origin, scale3(a, dot3(sub3(middle, s.origin), a)))
+  const level = dot3(sub3(p.origin, base), n)
+  const reach = Math.max(
+    ...boxCorners3(box).map((c) => Math.abs(dot3(sub3(c, base), a)))
+  )
+  const R = Math.hypot(nX, k * nY)
+  const psi = Math.atan2(k * nY, nX)
+  const at = (h: number, theta: number) =>
+    add3(
+      base,
+      add3(
+        scale3(a, h),
+        add3(scale3(X, r * Math.cos(theta)), scale3(Y, k * r * Math.sin(theta)))
+      )
+    )
+  const across = Math.hypot(nX, nY)
+  // How far the plane's line lies outside the section at `h` (inside,
+  // below nought).
+  const gapAt = (h: number) =>
+    ((Math.abs((level - h * na) / r) - R) * r) / across
+  // How deep the plane may enter and only touch. WHY the model's own
+  // tolerance, not the box's, which grows with the coordinates: AutoCAD's
+  // tangency is 1e-6 wherever the solid lies. A plane 9e-7 inside a
+  // cylinder of 3, a sliver 4.6e-3 wide, `Slicing plane does not intersect
+  // the selected solid`, at the origin and 1e5 from it; 1.05e-6 inside it
+  // is cut, and at 1e-6 itself SECTION leaves a region and SLICE says that
+  // (slice/s14–s26). Outside, apart is past the box's tolerance, as the
+  // boolean reads the faces there.
+  const touch = Math.min(tolerance, MODEL_TOLERANCE)
+  // Read over the face's own reach, where the box's is longer
+  // ({@link FaceReach}).
+  const shift = dot3(sub3(base, s.origin), a)
+  const low = own ? Math.max(-reach, own.along[0] - shift) : -reach
+  const high = own ? Math.min(reach, own.along[1] - shift) : reach
+  const [from, to] = low <= high ? [low, high] : [-reach, reach]
+  const ends = [gapAt(from), gapAt(to)]
+  // How deep the plane enters: past it from the axis' side, the face's own
+  // boundary's most; without the face, the section's at those ends, as deep
+  // as it is wide where the plane passes through the axis between them.
+  const deepest = own
+    ? -own.beyond(p.origin, level >= 0 ? n : scale3(n, -1))
+    : (level - from * na) * (level - to * na) < 0
+      ? (-R * r) / across
+      : Math.min(...ends)
+  if (deepest >= -touch) {
+    // Never deeper than a touch within the face: the ruling it touches,
+    // where it keeps within a touch of the side all along; apart for a
+    // stretch, nothing. WHY not the arc of its ellipse there: a sliver
+    // under the tolerance bounds nothing the boolean can part, and a plane
+    // tilted 1e-8 rad that left a bar of 200 whole and exact was refused
+    // (a second reading's finding).
+    if (Math.max(...ends) > tolerance) return []
+    return [
+      {
+        kind: "line",
+        origin: at(0, level >= 0 ? psi : psi + Math.PI),
+        direction: a,
+      },
+    ]
+  }
+  // The section's crossings at `h`: two, or one where the line passes
+  // within the tolerance outside the section or a touch inside it.
+  const crossings = (h: number): number[] => {
+    const c = (level - h * na) / r
+    const gap = gapAt(h)
+    if (gap > tolerance) return []
+    if (gap >= -touch) return [c >= 0 ? psi : psi + Math.PI]
+    const d = Math.acos(Math.max(-1, Math.min(1, c / R)))
+    return [psi - d, psi + d]
+  }
+  // The chords from the box's foot to its top, where the runs bow from
+  // them no more than the coordinates' rounding.
+  const wide = r * Math.max(1, k)
+  const rounding = 64 * Number.EPSILON * (Math.max(reach, wide) + length3(base))
+  // What a crossing's own angle is out by: its cosine's last bits, over
+  // its sine. WHY: a plane 3e-7 of the radius inside the flat side of an
+  // elliptic bar, its normal 6e-17 off square to the axis (a quarter turn's
+  // cosine), crosses at 6e-4 rad, where those bits move the point 5e-10 at
+  // x1000, past the rounding: read as bowed, its arcs were taken, and the
+  // cut refused (a third reading's finding).
+  const slackAt = (h: number) => {
+    const c = (level - h * na) / (r * R)
+    const sine = Math.sqrt(Math.max(0, 1 - c * c))
+    return sine > 0 ? (8 * Number.EPSILON * wide) / sine : 0
+  }
+  const foot = crossings(-reach)
+  const top = crossings(reach)
+  if (foot.length > 0 && foot.length === top.length) {
+    const runs = foot.map((phi, i) => ({
+      from: at(-reach, phi),
+      to: at(reach, top[i]),
+    }))
+    const straight = runs.every((run, i) => {
+      const dir = normalize3(sub3(run.to, run.from))
+      if (!dir) return false
+      for (let j = 1; j < CHORD_CHECKS; j++) {
+        const h = -reach + (2 * reach * j) / CHORD_CHECKS
+        const here = crossings(h)
+        if (here.length !== foot.length) return false
+        const q = sub3(at(h, here[i]), run.from)
+        const off = sub3(q, scale3(dir, dot3(q, dir)))
+        if (length3(off) > rounding + slackAt(h)) return false
+      }
+      return true
+    })
+    if (straight || na === 0) {
+      return runs.map((run) => ({
+        kind: "line" as const,
+        origin: run.from,
+        direction: normalize3(sub3(run.to, run.from)) ?? a,
+      }))
+    }
+  }
+  if (na === 0) return []
+  // `cos(θ − ψ)` over the box's reach along the axis.
+  const lo = (level - reach * Math.abs(na)) / (r * R)
+  const hi = (level + reach * Math.abs(na)) / (r * R)
+  if (lo > 1 || hi < -1) return []
+  if (
+    (lo <= -1 && hi >= 1) ||
+    wide <= ELLIPSE_SPAN * Math.abs(na) * Math.max(reach, wide)
+  ) {
+    const centre = add3(base, scale3(a, level / na))
+    return [
+      ellipseOf(
+        centre,
+        sub3(scale3(X, r), scale3(a, (r * nX) / na)),
+        sub3(scale3(Y, k * r), scale3(a, (k * r * nY) / na))
+      ),
+    ]
+  }
+  const point = (theta: number) =>
+    at((level - r * R * Math.cos(theta - psi)) / na, theta)
+  const near = Math.acos(Math.min(1, hi))
+  const far = Math.acos(Math.max(-1, lo))
+  const spans: [number, number][] =
+    hi >= 1
+      ? [[-far, far]]
+      : lo <= -1
+        ? [[near, 2 * Math.PI - near]]
+        : [
+            [near, far],
+            [-far, -near],
+          ]
+  return spans.map(([from, to]) => {
+    const pieces = Math.max(1, Math.ceil((to - from) / (Math.PI / 2)))
+    const step = (to - from) / pieces
+    const w = Math.cos(step / 2)
+    const controlPoints: Vec3[] = [point(psi + from)]
+    const weights = [1]
+    const knots = [0, 0, 0]
+    for (let i = 0; i < pieces; i++) {
+      const t0 = psi + from + step * i
+      const ends = [controlPoints[controlPoints.length - 1], point(t0 + step)]
+      const mid = point(t0 + step / 2)
+      // The span's middle `(P0 + 2w P1 + P2) / (2 + 2w)` is the arc's.
+      const p1 = scale3(
+        sub3(scale3(mid, 2 + 2 * w), add3(ends[0], ends[1])),
+        1 / (2 * w)
+      )
+      controlPoints.push(p1, ends[1])
+      weights.push(w, 1)
+      if (i > 0) knots.push(i, i)
+    }
+    knots.push(pieces, pieces, pieces)
+    return {
+      kind: "spline" as const,
+      curve: { degree: 2, knots, controlPoints, weights },
+      closed: false,
+    }
+  })
+}
+
+/** A box's eight corners. */
+function boxCorners3(box: Box3): Vec3[] {
+  const out: Vec3[] = []
+  for (const x of [box.min.x, box.max.x]) {
+    for (const y of [box.min.y, box.max.y]) {
+      for (const z of [box.min.z, box.max.z]) out.push({ x, y, z })
+    }
+  }
+  return out
 }
 
 /** A conic of the plane's own coordinates, before it is carried into space. */

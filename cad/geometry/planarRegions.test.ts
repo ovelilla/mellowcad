@@ -236,6 +236,46 @@ const pair = fc
     )
   )
 
+describe("a loop's area", () => {
+  const ellipse = (center: { x: number; y: number }): PlanarCurve => ({
+    kind: "ellipse",
+    center,
+    majorAxis: { x: 1.2, y: 2.7 },
+    ratio: 0.4,
+    startParam: 0.3,
+    sweep: 2.5,
+  })
+  const closed = (center: { x: number; y: number }): PlanarCurve[] => {
+    const arc = ellipse(center)
+    return [arc, { kind: "line", start: curveEnd(arc), end: curveStart(arc) }]
+  }
+
+  it("is swept about its own start: the same 1e5 from the origin as at it", () => {
+    // WHY: about the origin its terms are 1e10 large there, and a section's
+    // area came 4e-7 off.
+    const at = loopArea(closed({ x: 0, y: 0 }))
+    const far = loopArea(closed({ x: 1e5, y: -7e4 }))
+    expect(Math.abs(far - at)).toBeLessThan(1e-10)
+  })
+
+  it("is off by a gap in it times its own size, not the distance from the origin", () => {
+    const center = { x: 1e5, y: -7e4 }
+    const [arc, chord] = closed(center)
+    const open: PlanarCurve[] = [
+      arc,
+      {
+        kind: "line",
+        start: curveEnd(arc),
+        end: {
+          x: curveStart(arc).x + 6e-10,
+          y: curveStart(arc).y - 8e-10,
+        },
+      },
+    ]
+    expect(Math.abs(loopArea(open) - loopArea([arc, chord]))).toBeLessThan(1e-8)
+  })
+})
+
 describe("the region booleans' invariants", () => {
   it("area(A ∪ B) = area(A) + area(B) − area(A ∩ B)", () => {
     fc.assert(

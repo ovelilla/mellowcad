@@ -2747,7 +2747,8 @@ a region where it cuts it, in the plane and facing its normal (c01: 100 at Z 5; 
 its axis 100, askew an ellipse of 84.5900; c05: a drilled box's ring 87.4336; a tilted circle's
 plane, p167); a plane holding a face gives that face, facing out of the solid as the face does (c06,
 p177: a bottom face's region faces −Z); one it misses says `Sectioning plane does not intersect the
-selected solid.` (`… 1 selected solid.`, `… 2 selected solids.` among several, c04, p140). The
+selected solid.` (`… 1 selected solid.`, `… 2 selected solids.` among several, c04, p140), as one
+no deeper than 1e-6 inside a cylinder's side does (slice/s14–s26, SLICE's entry). The
 regions wear the current layer and properties, not the solid's (c09, p151), made in the set's order,
 ALL's newest first (p151, p175); the solids stay. Every point answered sets LASTPOINT as SLICE's
 (p120, p135), and so does a click that takes Object's plane (desktop d06); its dashed bands are

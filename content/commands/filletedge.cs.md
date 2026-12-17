@@ -2,7 +2,7 @@
 title: "Příkaz ZAOBLIHRANU (FILLETEDGE) v AutoCADu"
 description: "Jak v AutoCADu zaoblit hrany 3D tělesa příkazem ZAOBLIHRANU (FILLETEDGE): hrany, řetěz, smyčka, poloměr a šipkový uzel. Vyzkoušejte zdarma online."
 figure: "Kvádr viděný od jihovýchodu: ZAOBLIHRANU s poloměrem 8 zaoblí jeho dvě svislé hrany vpravo."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 Příkaz ZAOBLIHRANU (FILLETEDGE) zaoblí hrany 3D tělesa. Uvede aktuální poloměr a pak se ptá na hrany, až do Enter: kliknutí vezme hranu pod kurzorem, zvýrazněnou, když nad ní kurzor přejde, a zadaný bod vezme hranu, která jím prochází. Jak hrany přibývají, kreslí se těleso tak, jak bude vypadat, se zaobleními na místě. Enter hrany spočítá a vyzve vás, abyste znovu stiskli Enter pro potvrzení, nebo změnili poloměr; tento Enter zaoblení vytvoří. Jen hrany jednoho tělesa: hrana jiného vyvolá <Message id="filletMultipleBodies" />, hrana vybraná dvakrát <Message id="edgeAlreadyPicked" />.

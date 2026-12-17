@@ -2,7 +2,7 @@
 title: "Polecenie ZAOKRĄGLKRAW (FILLETEDGE) w AutoCADzie"
 description: "Jak zaokrąglić krawędzie bryły 3D w AutoCADzie poleceniem ZAOKRĄGLKRAW (FILLETEDGE): krawędzie, łańcuch, pętla, promień i uchwyt strzałkowy. Wypróbuj za darmo."
 figure: "Prostopadłościan widziany z południowego wschodu: ZAOKRĄGLKRAW z promieniem 8 zaokrągla jego dwie pionowe krawędzie po prawej."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 Polecenie ZAOKRĄGLKRAW (FILLETEDGE) zaokrągla krawędzie bryły 3D. Podaje bieżący promień, a potem pyta o krawędzie, aż do Enter: kliknięcie bierze krawędź pod kursorem, podświetlaną, gdy kursor nad nią przechodzi, a wpisany punkt – krawędź, która przez niego przechodzi. W miarę wybierania krawędzi bryła jest rysowana tak, jak będzie wyglądać, z zaokrągleniami na miejscu. Enter liczy krawędzie i prosi o ponowne naciśnięcie Enter, aby przyjąć, albo o zmianę promienia; ten Enter tworzy zaokrąglenia. Tylko krawędzie jednej bryły: krawędź innej daje <Message id="filletMultipleBodies" />, a wybrana dwa razy <Message id="edgeAlreadyPicked" />.

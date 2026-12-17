@@ -4,7 +4,7 @@ metaTitle: "FILLETEDGE in AutoCAD: fillet 3D solid edges"
 description: "How AutoCAD's FILLETEDGE rounds the edges of a 3D solid, prompt by prompt: the edges, Chain, Loop, Radius and the arrow grip. Try it free in your browser."
 figure: "A box seen from the south-east: FILLETEDGE with a radius of 8 rounds its two upright edges on the right."
 related: ["CHAMFEREDGE", "FILLET", "SOLIDEDIT", "BOX"]
-coverage: "4aadf410bcb0"
+coverage: "ce0bc1843cf7"
 ---
 
 FILLETEDGE rounds the edges of a 3D solid. It says the current radius, then asks for edges, until Enter: a click takes the edge under the cursor, lit as it passes over, and a point typed takes the edge drawn through it. As edges are taken, the solid is drawn as it will be, the fillets in place. Enter counts the edges and asks you to press Enter again to accept, or to change the radius; that Enter makes the fillets. Edges of one solid only: another's says <Message id="filletMultipleBodies" />, one taken twice <Message id="edgeAlreadyPicked" />.

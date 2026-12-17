@@ -103,6 +103,87 @@ export function ballAt(
   return { center: c, feet: [fa, fb] }
 }
 
+/** Of the ball's radius, the step along its centre's curve over which that curve's turn is read. */
+const SPINE_STEP = 1e-5
+
+/**
+ * The ball rolling between two surfaces whose own arc passes over `p`: its
+ * centre where the plane through it and its two feet, square to the curve
+ * its centre runs along, holds `p`. Newton from the ball {@link ballAt}
+ * puts in the plane square to the edge (`t`), else from `guess`, the third
+ * row's slope read along the centre's curve alone: the other two hold the
+ * centre to it. Null where it does not settle, or `p` lies at that curve's
+ * centre of curvature.
+ *
+ * WHY: the plane square to the edge through `p` holds three balls where the
+ * ball's centre lies beyond the edge's centre of curvature, and the ball
+ * `ballAt` puts there runs back along its curve as `p` runs on: 0.3 on the
+ * ellipse a plane 1.2 rad off a bar's axis cuts in it, the ball 1.63 from
+ * the tip whose radius of curvature is 1.09, the net fitted through
+ * sections that ran back 0.8 rad of the turn, and the fillet's volume came
+ * 280.7513 or 280.7452 by where the cylinder's origin lay, where it is
+ * 280.7317319 (the removed wedge integrated in the planes square to the
+ * centre's curve). The centre's curve itself, the offsets' meeting, is
+ * smooth there, and the edge on its convex side: its own planes do not
+ * fold.
+ */
+export function ballOver(
+  sides: readonly [BallSide, BallSide],
+  level: number,
+  p: Vec3,
+  t: Vec3,
+  guess: Vec3
+): Ball | null {
+  const signs = sides.map(({ surface, out }) =>
+    dot3(surfaceLevel(surface, p).gradient, out) < 0 ? -1 : 1
+  )
+  const size = Math.max(1, Math.abs(level), length3(p))
+  const h = SPINE_STEP * Math.abs(level)
+  // The surfaces' levels at `c`, and the way its centre's curve runs there.
+  const read = (c: Vec3) => {
+    const [la, lb] = sides.map((x) => surfaceLevel(x.surface, c))
+    const ga = scale3(la.gradient, signs[0])
+    const gb = scale3(lb.gradient, signs[1])
+    return { la, lb, ga, gb, along: normalize3(cross3(ga, gb)) }
+  }
+  let c = ballAt(sides, level, p, t, guess)?.center ?? guess
+  for (let step = 0; ; step++) {
+    const { la, lb, ga, gb, along } = read(c)
+    if (!along) return null
+    const f = [
+      signs[0] * la.value - level,
+      signs[1] * lb.value - level,
+      dot3(sub3(c, p), along),
+    ]
+    const ahead = add3(c, scale3(along, h))
+    const there = read(ahead).along
+    if (!there) return null
+    const slope = (dot3(sub3(ahead, p), there) - f[2]) / h
+    const row = scale3(along, slope)
+    const det = dot3(ga, cross3(gb, row))
+    if (!(Math.abs(det) > 1e-12)) return null
+    // Cramer's rule on the rows ga, gb and the plane's.
+    const dx = scale3(
+      add3(
+        add3(scale3(cross3(gb, row), f[0]), scale3(cross3(row, ga), f[1])),
+        scale3(cross3(ga, gb), f[2])
+      ),
+      1 / det
+    )
+    c = sub3(c, dx)
+    if (length3(dx) <= 1e-15 * size) break
+    if (step === BALL_STEPS) {
+      if (length3(dx) > 1e-12 * size) return null
+      break
+    }
+  }
+  const [fa, fb] = sides.map(({ surface }) => {
+    const l = surfaceLevel(surface, c)
+    return sub3(c, scale3(l.gradient, l.value))
+  })
+  return { center: c, feet: [fa, fb] }
+}
+
 /** Newton steps that find a chamfer's foot on a surface: from the tangent plane's guess, a handful. */
 const FOOT_STEPS = 40
 
@@ -243,7 +324,8 @@ const ROWS: readonly Row[] = [
  * surface is run so `∂u × ∂v` does. Not `closed`, the blend along `t0` to
  * `t1` alone (an edge's run, past its ends, filletedge/f14). Null where a
  * section cannot be found or it needs more than {@link MAX_ROLL_POINTS}
- * places.
+ * places; `"folded"` where a ball's centre runs back as the edge runs on
+ * ({@link ballOver}'s WHY): no net is fitted through those.
  */
 export function rolledLoop(
   trace: Pick<EdgeTrace, "t0" | "t1">,
@@ -251,7 +333,7 @@ export function rolledLoop(
   fit: number,
   outwards: (p: Vec3, n: Vec3) => boolean,
   closed = true
-): RolledLoop | null {
+): RolledLoop | "folded" | null {
   const { t0, t1 } = trace
   const ts: number[] = []
   const places: Section[] = []
@@ -287,6 +369,7 @@ export function rolledLoop(
     return { start: d(e0, e1, e2, 1), end: d(last, f1, f2, -1) }
   }
   for (;;) {
+    if (folds([...places, last])) return "folded"
     const params = [...ts, t1]
     const curves = ROWS.map((row) => {
       const data = [...places, last].map(row)
@@ -344,6 +427,23 @@ export function rolledLoop(
       places.splice(k + 1, 0, x)
     }
   }
+}
+
+/**
+ * Whether a ball's centre runs back between two of these places: against
+ * the way its curve runs there, square to its two feet, as most of them run.
+ */
+function folds(places: readonly Section[]): boolean {
+  const steps: number[] = []
+  for (let k = 0; k + 1 < places.length; k++) {
+    const { center, a, b } = places[k]
+    const next = places[k + 1].center
+    if (!center || !next) return false
+    const along = normalize3(cross3(sub3(a, center), sub3(b, center)))
+    if (along) steps.push(dot3(sub3(next, center), along))
+  }
+  const forward = steps.reduce((sum, x) => sum + x, 0) < 0 ? -1 : 1
+  return steps.some((x) => x * forward < 0)
 }
 
 /** The net of three rows, each interpolated as a weighted point and its weight; null where a weight is not positive. */

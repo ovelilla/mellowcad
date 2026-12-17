@@ -3,7 +3,7 @@ title: "AutoCAD CHAMFEREDGE（倒角边）命令"
 metaTitle: "CAD 三维倒角边命令（CHAMFEREDGE）怎么用"
 description: "CAD 三维实体怎么倒角？CHAMFEREDGE 按提示顺序讲解：一个面上的边、环、距离 1 和距离 2，为三维实体的边倒角。在浏览器中免费试用。"
 figure: "从东南方向观察的长方体：CHAMFEREDGE 以两个距离均为 6，对前角处的两条顶边倒角，两个倒角交于一条线。"
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 CHAMFEREDGE（倒角边）命令为三维实体的边倒角。命令先显示当前的两个距离，然后要求选择一条边，选择第一条之后继续选择同一个面上的其他边，直到按 Enter 键：单击选择光标下的边，输入一个点则选择通过该点的边。与已选的边不共享面的边会显示 <Message id="edgesOneFace" />，属于另一个实体的边会显示 <Message id="chamferMultipleBodies" />。选择边的同时，实体按倒角后的样子显示。然后按 Enter 键，命令要求再按一次 Enter 键接受倒角，或者为本次倒角更改距离；这次按 Enter 键即完成倒角。

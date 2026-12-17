@@ -3,7 +3,7 @@ title: "Comanda FILLETEDGE în AutoCAD: racordarea muchiilor"
 metaTitle: "FILLETEDGE în AutoCAD: racordarea muchiilor 3D"
 description: "Cum racordează comanda FILLETEDGE din AutoCAD muchiile unui solid 3D: muchiile, Chain, Loop, Radius și manipulatorul săgeată. Încercați-o gratuit în browser."
 figure: "Un paralelipiped văzut dinspre sud-est: FILLETEDGE cu raza 8 racordează cele două muchii verticale din dreapta."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 Comanda FILLETEDGE (racordarea muchiilor) rotunjește muchiile unui solid 3D. Spune raza curentă, apoi cere muchii, până la Enter: un clic ia muchia de sub cursor, evidențiată când treceți peste ea, iar un punct tastat ia muchia desenată prin el. Pe măsură ce muchiile sunt luate, solidul este desenat cum va fi, cu racordările la locul lor. Enter numără muchiile și vă cere să apăsați din nou Enter ca să acceptați sau să schimbați raza; acel Enter creează racordările. Doar muchiile unui singur solid: cea a altui solid primește <Message id="filletMultipleBodies" />, una luată de două ori <Message id="edgeAlreadyPicked" />.

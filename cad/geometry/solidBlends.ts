@@ -24,6 +24,7 @@ import {
   Section,
   arcSection,
   ballAt,
+  ballOver,
   chordFoot,
   lineSection,
   sectionPoint,
@@ -1298,11 +1299,13 @@ function stripOf(
       throw new SolidBooleanError("failed")
     }
   }
-  const ballThere = (at: Vec3, along?: Vec3): Ball | null => {
+  // `over`: the ball whose own arc passes over `at`, where the one in the
+  // plane square to the edge runs back along its curve (`ballOver`).
+  const ballThere = (at: Vec3, along?: Vec3, over = false): Ball | null => {
     const d = directions(at, along)
     const mid = normalize3(add3(d.da, d.db)) ?? d.da
     const r = (blend as Extract<EdgeBlend, { kind: "fillet" }>).radius
-    return ballAt(
+    return (over ? ballOver : ballAt)(
       [
         { surface: fa.surface, out: d.na },
         { surface: fb.surface, out: d.nb },
@@ -1333,14 +1336,23 @@ function stripOf(
     )
     return fa0 && fb0 ? [fa0, fb0] : null
   }
-  const sectionThere = (at: Vec3, along?: Vec3): Section | null => {
+  const sectionThere = (
+    at: Vec3,
+    along?: Vec3,
+    over = false
+  ): Section | null => {
     if (blend.kind === "chamfer") {
       const feet = feetThere(at, along)
       return feet && lineSection(feet[0], feet[1])
     }
-    const ball = ballThere(at, along)
+    const ball = ballThere(at, along, over)
     return ball && arcSection(ball)
   }
+  // A fillet whose ball square to the edge runs back, or is not found (at
+  // the fold's rim that plane touches its centre's curve), is rolled again
+  // with each ball over the edge's point.
+  const retried = (made: object | "folded" | null) =>
+    blend.kind === "fillet" && (made === "folded" || made === null)
   let loop: RolledLoop | null | undefined
   let run: RolledRun | null | undefined
   return {
@@ -1358,14 +1370,18 @@ function stripOf(
         const trace = general
         const way = (t: number) => normalize3(trace.derivative(t)) ?? undefined
         const edgeMid = trace.point((trace.t0 + trace.t1) / 2)
-        loop = rolledLoop(
-          trace,
-          (t) => sectionThere(trace.point(t), way(t)),
-          fit,
-          // Out of the solid: towards the edge it replaces on a convex
-          // corner, away from it on a concave one.
-          (p, n) => dot3(n, sub3(edgeMid, p)) * (convex ? 1 : -1) > 0
-        )
+        const roll = (over: boolean) =>
+          rolledLoop(
+            trace,
+            (t) => sectionThere(trace.point(t), way(t), over),
+            fit,
+            // Out of the solid: towards the edge it replaces on a convex
+            // corner, away from it on a concave one.
+            (p, n) => dot3(n, sub3(edgeMid, p)) * (convex ? 1 : -1) > 0
+          )
+        let made = roll(false)
+        if (retried(made)) made = roll(true)
+        loop = made === "folded" ? null : made
       }
       return loop
     },
@@ -1383,18 +1399,22 @@ function stripOf(
           const d = trace.derivative(t1)
           return { p: add3(trace.point(t1), scale3(d, t - t1)), d }
         }
-        run = rolledRun(
-          trace,
-          guide,
-          (t) => {
-            const g = guide(t)
-            return sectionThere(g.p, normalize3(g.d) ?? undefined)
-          },
-          fit,
-          across,
-          convex,
-          reachA + reachB + offset
-        )
+        const roll = (over: boolean) =>
+          rolledRun(
+            trace,
+            guide,
+            (t) => {
+              const g = guide(t)
+              return sectionThere(g.p, normalize3(g.d) ?? undefined, over)
+            },
+            fit,
+            across,
+            convex,
+            reachA + reachB + offset
+          )
+        let made = roll(false)
+        if (retried(made)) made = roll(true)
+        run = made === "folded" ? null : made
       }
       return run
     },
@@ -1858,7 +1878,7 @@ function rolledRun(
   across: readonly [BrepSurface, BrepSurface],
   convex: boolean,
   width: number
-): RolledRun | null {
+): RolledRun | "folded" | null {
   const { t0, t1 } = trace
   const span = t1 - t0
   const bounds: { inner: number; outer: number; inside: number }[] = []
@@ -1913,7 +1933,7 @@ function rolledRun(
     (p, n) => dot3(n, sub3(middle, p)) * (convex ? 1 : -1) > 0,
     false
   )
-  if (!loop) return null
+  if (!loop || loop === "folded") return loop
   const ends = bounds.map(({ inner, outer, inside }, k) => {
     const g = across[k]
     // The net's run where its point across at `v` (0 on A) leaves the face.

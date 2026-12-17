@@ -50,7 +50,7 @@ del polo de una bola combinado, el extremo del dominio que mueve una cara despla
 un trozo de un cilindro largo medido (no entra: antes, las ramas degeneradas de `conicCurves`
 independientes del marco) y la caja girada 89,99999° descartada, y esa noche la rendija de la
 costura que `gathered` tomaba por contorno, el roce de una arista con sus caras en Hidden y el
-plano por un cilindro en forma cerrada medido (no entra todavía); la 7c-2, en parte
+plano por un cilindro en forma cerrada medido, y el 17/12/2026 ese plano dentro, con el toque de AutoCAD (1e-6 de hondo, donde esté el sólido), las caras planas medidas desde un punto propio, el empalme que se plegaba pasada la curvatura de la arista y la cara de un empalme medida por sus propias filas (lejos del origen, y reflejada); la 7c-2, en parte
 (12/12/2026): POint con un punto y una sección, y lo demás de LOFT investigado y anotado, y el
 13/12/2026 Path (salvo la polilínea de varios tramos y el recorrido fuera de un plano) y Guides con
 una guía por secciones que son una forma trasladada (lo demás de Guides, medido y anotado), y el
@@ -62,8 +62,8 @@ estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, 
 cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
 c12–c14), y el 15/12/2026 lo que quedaba (la bola junto a un arco o cortada por las caras de más
 allá, f17–f20; la cara base de una arista suelta, c25–c29), salvo el canto lejano oblicuo; lo
-siguiente es lo que pide el plano por un cilindro en forma cerrada de la 7d-13 (la barra fina,
-el área de una región lejos del origen, el empalme sobre un corte oblicuo) o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+siguiente es el recorte del dominio de la 7d-13 con el plano por un cono en forma cerrada (medido
+el 17/12/2026: el marco híbrido no basta, §4), la rendija en `faceRegion` o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -2312,6 +2312,68 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      hallada), dos PRESSPULL de exactos a rehusados (`surfacesMeet` «unsupported» entre el lado
      del prisma y el cono, con la caja del dominio recortado) y el empalme del tronco de 1e5, que
      ya en main mide 207,461, 207,515 o −3e31 según la colocación.
+     **El 17/12/2026, el plano por un cilindro entra**, con lo que faltaba antes y lo que hallaron
+     sus cuatro lecturas. (1) La barra de radio 1e-3 por la tapa y el lado de una caja: el
+     vértice del corte queda 1,6e-10 fuera de su elipse, el lazo de la tapa abierto por eso, y
+     su área por Green desde el punto de medida del sólido, a 7 de distancia, salía mal por el
+     hueco por esa distancia (8e-5 del volumen). Una cara plana se mide ahora desde su propio
+     primer vértice (`planeFacePoint`), área y momentos, y un lazo plano desde su propio
+     inicio (`loopArea`): las secciones a 1e4 y 1e5 perdían su área en términos de 1e10 (4e-7
+     de 113). (2) El empalme de 0,3 sobre el corte a 1,2 rad, y el del tronco: la bola se
+     colocaba en el plano normal a la arista, y donde su centro pasa del centro de curvatura
+     de la arista (1,63 de una punta que gira en 1,09) ese plano contiene tres bolas y la que
+     se tomaba corría hacia atrás por su curva 0,8 rad: la red se ajustaba a secciones
+     desordenadas. Ahora se detecta (`folds`) y la bola se coloca con el plano de su propio
+     arco sobre el punto de la arista (`ballOver`): 280,7317316 con el cilindro en cualquier
+     origen, 207,5148965 el tronco. Referencia sin ajuste: la cuña que deja la bola integrada
+     en los planos normales a la curva de su centro (280,73173185001514, y AcBr de la sonda
+     nueva filletedge/f21, 280,7317318500151). (3) Lejos del origen el empalme medía 1e106: la
+     curva de contacto, fila exacta de su NURBS, dejaba de leerse como fila (su `v`, buscada
+     desde sus puntos, se mueve 3,7e-9 a 1e4 y 6e-7 junto a un giro cerrado) y se medía como
+     encuentro de dos superficies tangentes. Ahora se lee en el propio parámetro de la arista,
+     sin buscar (`boundaryRow`), también recorrida al revés: un sólido empalmado y reflejado
+     (MIRROR) medía 7,7e51 en el origen, ya en main. (4) El toque: AutoCAD no corta un cilindro
+     con un plano hasta 1e-6 dentro de su lado, en el origen y a 1e5 (`Slicing plane does not
+     intersect the selected solid.`; a 1,05e-6 corta; en 1,0e-6 justo SECTION deja región y
+     SLICE no corta; slice/s14–s26), así que el toque se decide a 1e-6 fijo, no a la
+     tolerancia que crece con las coordenadas, y por cuánto pasa del plano el borde de la
+     propia cara (`faceBeyond`), no su caja, acolchada un 3 %: un plano inclinado que roza una
+     barra corta, o una cara cortada en oblicuo, quedaban rehusados. Más hondo y hasta lo que la
+     booleana separa (5e-5 en el origen) se rehúsa, nunca sale entero. El test del bisel de
+     f16 queda a 5e-10·V con su medida: apretando el ajuste 5, 25 y 125 veces el bisel va a
+     924,79734528656, la cifra de AcBr a 4e-10, y lo que se mueve 1,8e-7 es nuestro ajuste
+     (de los 2e-6 que su área de 8 permite). Sus lecturas (dos lectores, cuatro pasadas cada
+     uno; 112.646 booleanas, cortes, secciones y PRESSPULL de 22 sólidos en las siete
+     colocaciones, y 1.092 empalmes con su espejo): en sólidos, 18.387 de rehusadas y 3.520 de
+     erróneas a exactas, ninguna de exacta a errónea; 20 de exactas a rehusadas (13 PRESSPULL
+     sueltos, 4 de una barra escalonada a 1e5 a 1,5705 rad, 3 de una barra de 200 a 3e-5 rad,
+     en el borde de `ELLIPSE_SPAN`); en los empalmes, 79 de rehusados y 55 de erróneos a
+     buenos y ninguno a peor. Queda, medido y sin tocar: 104 secciones de rehusadas a fuera
+     por 5e-10 a 6,5e-9 a 1e4 y 1e5, que contra los números del sólido colocado (en
+     doble-doble) son 6 exactas y las demás el corte de un plano movido 0,25 ulp de mediana y
+     2,6 de máximo, el redondeo de sus coordenadas; un plano por el eje inclinado 1e-8 a 1e-7
+     rad pasa a menos de 1e-6 de los vértices de las tapas y la booleana lo funde con ellos,
+     cada mitad 0,707 de esa inclinación fuera, igual en main y de rehusada a fuera en 7
+     colocaciones donde main rehusaba (AutoCAD funde así: una caja de 10 cortada a 3e-7 de dos
+     aristas da 500,000015 donde el corte exacto es 500,00003, slice/s27, s28; a 1e-7 rad
+     justo, en el filo, la sección se rehúsa donde main la daba); barras de 1e-3 con una
+     elipse entera mil veces su caja (`ELLIPSE_SPAN`, hasta 8,7e-8; en main 1,6e-7); un
+     PRESSPULL de una barra corta a ×0,01 que pasa de 0,3 a 8 s; los empalmes son un ajuste
+     (un cuarto de la tolerancia por su área, 2e-7 de 280 en el origen) y el cilindro elíptico
+     sigue sin empalme (112 de 112 rehusados, como en main).
+     **Del recorte del dominio, medido ese día sobre lo anterior**: el marco híbrido del cono no
+     basta. Con las cajas recortadas, 13 secciones de un tronco por planos a 1e-6 y 1e-5 rad de
+     una generatriz pasan de exactas a erróneas (1e-9 a 7e-8, giradas, reflejadas y a 1e4), 13
+     PRESSPULL de exactos a rehusados y 14 secciones rehusadas a nada: las ramas degeneradas
+     de la cónica ajustada siguen al marco, como en el cilindro. La cura es la misma, el plano
+     por un cono por sus propios parámetros (cada generatriz corta el plano a la altura
+     `L / (n·a + k R cos(θ − ψ))`: la cónica en el parámetro racional del círculo, sus puntos
+     y pesos los de los arcos del círculo llevados por una sola aplicación); su borrador, en
+     `research/review/7d-13/intersections.planeCone.ts`, deja sus curvas a 9e-15 de las dos
+     superficies en 20.000 planos al azar hasta 1e5, y con el recorte el arco redondeado 1,8
+     de f19, que la booleana rehusaba, sale con la cifra de AcBr (159,82262015). El cono
+     elíptico a ×0,01 ya no sale fuera (era la medida de las caras planas) y las isolíneas
+     más lentas son las de PRESSPULL a 1e4 y 1e5, que ya tardan 3 a 13 s sin el recorte.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).

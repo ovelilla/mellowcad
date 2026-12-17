@@ -2,7 +2,7 @@
 title: "Comando RACCORDASPIGOLO (FILLETEDGE) in AutoCAD"
 description: "Come funziona RACCORDASPIGOLO (FILLETEDGE) di AutoCAD in italiano: raccordare gli spigoli di un solido 3D con Raggio, Catena e Anello. Provalo nel browser."
 figure: "Un parallelepipedo visto da sud-est: RACCORDASPIGOLO con raggio 8 arrotonda i suoi due spigoli verticali a destra."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 RACCORDASPIGOLO (FILLETEDGE in inglese) arrotonda gli spigoli di un solido 3D. Mostra il raggio corrente, poi chiede gli spigoli, fino a Invio: un clic sceglie lo spigolo sotto il cursore, illuminato al suo passaggio, e un punto digitato sceglie lo spigolo che passa per esso. Man mano che gli spigoli vengono scelti, il solido è disegnato come sarà, con i raccordi al loro posto. Invio conta gli spigoli e ti chiede di premere di nuovo Invio per accettare, oppure di cambiare il raggio; quel secondo Invio crea i raccordi. Spigoli di un solo solido: quello di un altro mostra <Message id="filletMultipleBodies" />, uno scelto due volte <Message id="edgeAlreadyPicked" />.

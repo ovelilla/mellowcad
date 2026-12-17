@@ -3,7 +3,7 @@ title: "Szilárdtest élének letörése az AutoCAD-ben: ÉLLETÖR (CHAMFEREDGE)
 metaTitle: "3D él letörése az AutoCAD-ben: ÉLLETÖR parancs"
 description: "3D szilárdtest éleinek letörése az AutoCAD-ben az ÉLLETÖR (CHAMFEREDGE) paranccsal: egy lap élei, Hurok, Távolság1 és Távolság2. Próbálja ki ingyen, online."
 figure: "Egy téglatest délkelet felől: az ÉLLETÖR mindkét 6-os távolsággal letöri az elülső sarkánál lévő két felső élt, amelyek egy vonalban találkoznak."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 Az ÉLLETÖR (CHAMFEREDGE) parancs egy 3D szilárdtest éleit töri le. Kiírja a két aktuális távolságot, majd bekér egy élt, az első után pedig további éleket ugyanazon a lapon, amíg az Enter meg nem állítja: a kattintás a kurzor alatti élt veszi, a beírt pont azt az élt, amelyen a pont átmegy. Ha egy él nem osztozik lapon az előzőekkel, az üzenet <Message id="edgesOneFace" />, ha másik szilárdtesté, <Message id="chamferMultipleBodies" />. Ahogy az éleket kiválasztja, a szilárdtest úgy rajzolódik ki, ahogy lesz. Ezután az Enter arra kéri, hogy az elfogadáshoz nyomja meg ismét az Enter billentyűt, vagy módosítsa a távolságokat erre a letörésre; ez az Enter hozza létre.

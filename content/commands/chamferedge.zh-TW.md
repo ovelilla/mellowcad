@@ -3,7 +3,7 @@ title: "AutoCAD CHAMFEREDGE（倒角邊）指令"
 metaTitle: "CAD 倒角邊（CHAMFEREDGE）：3D 實體邊倒角"
 description: "AutoCAD 倒角邊（CHAMFEREDGE）依提示逐步說明如何將 3D 實體的邊倒角：一個面的邊、迴路、距離 1 與距離 2。可在瀏覽器中免費試用。"
 figure: "從東南方檢視的方塊：兩個距離都為 6 的 CHAMFEREDGE 將其前方角點的兩條頂邊倒角，兩者交於一條線。"
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 CHAMFEREDGE（倒角邊）指令將 3D 實體的邊倒角。它會顯示目前的兩個距離，然後要求選取邊，選取第一條之後，再要求同一個面上的其他邊，直到按 Enter：按一下會選取游標下的邊，輸入的點則選取通過該點的邊。與前面各邊沒有共用面的邊會顯示 <Message id="edgesOneFace" />，屬於其他實體的邊則顯示 <Message id="chamferMultipleBodies" />。每選取一條邊，實體就會以完成後的樣子顯示。接著按 Enter 會要求再按一次 Enter 接受，或變更此倒角的距離；該次 Enter 即建立倒角。

@@ -23,6 +23,7 @@ import {
   Brep,
   boxBrep,
   brepIsClosed,
+  brepMapped,
   brepOpening,
   brepVolume,
   roundBrep,
@@ -752,6 +753,75 @@ describe("a fillet beside a curved face", () => {
     ).toBeCloseTo(16.572678, 6)
   })
 
+  // The volumes: the cut solid's less the wedge the ball leaves, integrated
+  // in the planes square to the curve its centre runs along (the offsets'
+  // meeting, an ellipse), `|c′| ∫ ((R² − r²) / 2 − κ·d (R³ − r³) / 3) dφ dθ`
+  // with R the nearer of the two faces along `d` from the centre: no fit in
+  // it, and AcBr's of filletedge/f21 to its last digit (280.7317318500151;
+  // MASSPROP's 280.7317). The fillets here lie within their fit of them, a
+  // quarter of the tolerance over a face of 19.
+  it("rolls round a cut so steep the ball's centre passes the ellipse's centre of curvature, each ball over the edge's point", () => {
+    // WHY: 280.7513, or 280.7452 turned, and 207.461 on the frustum: in the
+    // plane square to the edge the ball ran back along its curve round the
+    // sharp tip (1.63 from an edge that turns in 1.09), and the net was
+    // fitted through sections out of order (`ballOver`).
+    const steep = { x: -Math.sin(1.2), y: 0, z: -Math.cos(1.2) }
+    const cutOf = (bar: Brep) =>
+      brepSliced(bar, { origin: { x: 0, y: 0, z: 10 }, normal: steep }).front!
+    const tip = { x: 3, y: 0, z: 10 - 3 * Math.tan(1.2) }
+    const bar = cutOf(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 20, 1))
+    const round = blended(bar, [edgeNear(bar, tip)], fillet(0.3))
+    expect(brepVolume(round)).toBeCloseTo(280.73173185001514, 6)
+    expect(kinds(round)).toEqual(["cylinder", "nurbs", "plane", "plane"])
+    expect(brepOpening(round)).toBeLessThan(1e-12)
+    // Wider, which no ball square to the edge was found for: refused.
+    const wide = blended(bar, [edgeNear(bar, tip)], fillet(0.5))
+    expect(brepVolume(wide)).toBeCloseTo(277.20414871672534, 6)
+    // The frustum of the coverage's note, its apex 40 up.
+    const frustum = cutOf(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 20, 0.5))
+    const low = {
+      x: 3 * (1 - 2.829361055818983 / 40),
+      y: 0,
+      z: 2.829361055818983,
+    }
+    const cone = blended(frustum, [edgeNear(frustum, low)], fillet(0.3))
+    expect(brepVolume(cone)).toBeCloseTo(207.51489661593587, 6)
+  }, 90_000)
+
+  it("measures that fillet the same 1e5 from the origin, its contact curves the rows of its net within the coordinates' rounding", () => {
+    // WHY: −1e106. A contact curve is its NURBS's own row at `v` 0, and
+    // 1e5 out the rounding of its points moves the `v` read back from them
+    // by 2e-9 where the face is 0.02 wide: read as no row, it was measured
+    // as the meeting of two surfaces tangent all along it (`mapStretch`).
+    const at = { x: 1e5, y: -7e4, z: 4e4 }
+    const steep = { x: -Math.sin(1.2), y: 0, z: -Math.cos(1.2) }
+    const bar = brepSliced(roundBrep(at, Z, X, 3, 3, 20, 1), {
+      origin: { x: at.x, y: at.y, z: at.z + 10 },
+      normal: steep,
+    }).front!
+    const tip = { x: at.x + 3, y: at.y, z: at.z + 10 - 3 * Math.tan(1.2) }
+    const round = blended(bar, [edgeNear(bar, tip)], fillet(0.3))
+    // The tolerance is a hundred times the origin's there, and the fit with it.
+    expect(brepVolume(round)).toBeCloseTo(280.73173185001514, 4)
+  }, 90_000)
+
+  it("measures a filleted solid the same mirrored, its contact curves read as its net's rows the other way along", () => {
+    // WHY: 7.7e51. A reflection turns the net's `u` and leaves the edge its
+    // parameter (`brepMapped`): the row read at the same parameter was not
+    // the edge, and it was sought on the surface again (`boundaryRow`).
+    const steep = { x: -Math.sin(0.9), y: 0, z: -Math.cos(0.9) }
+    const bar = brepSliced(roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 20, 1), {
+      origin: { x: 0, y: 0, z: 10 },
+      normal: steep,
+    }).front!
+    const tip = { x: 3, y: 0, z: 10 - 3 * Math.tan(0.9) }
+    const round = blended(bar, [edgeNear(bar, tip)], fillet(0.5))
+    const flip = (p: Vec3) => ({ x: p.x, y: -p.y, z: p.z })
+    const mirrored = brepMapped(round, flip, flip, true)
+    expect(brepVolume(mirrored)).toBeCloseTo(brepVolume(round), 9)
+    expect(brepOpening(mirrored)).toBeLessThan(1e-12)
+  }, 90_000)
+
   it("rolls round where a boss meets a cylinder (f08)", () => {
     const tee = brepBoolean(
       "union",
@@ -855,7 +925,17 @@ describe("a fillet beside a curved face", () => {
       distance1: 0.5,
       distance2: 0.5,
     })
-    expect(brepVolume(bevel)).toBeCloseTo(924.7973452861944, 7)
+    // WHY within 5e-10 of it, the bar every volume is held to, not 7
+    // digits: AcBr's figure is the bevel's own (fitted five, twenty-five
+    // and a hundred and twenty-five times closer the volume runs to
+    // 924.79734528656, 4e-10 from it), and what moves is this fit, the ruled
+    // face within a quarter of the tolerance of its sections: 1.8e-7 with
+    // the last bits of the ellipses it is fitted between (the groove's, in
+    // closed form since the 7d-13), as 6e-7 with the edges renumbered (the
+    // 7e), of the 2e-6 its area of 8 allows. Seven digits held by chance.
+    expect(Math.abs(brepVolume(bevel) - 924.7973452861944)).toBeLessThan(
+      5e-10 * 924.7973452861944
+    )
     expect(counts(bevel).f).toBe(9)
   }, 90_000)
 

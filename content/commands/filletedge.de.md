@@ -2,7 +2,7 @@
 title: "Befehl ABRUNDKANTE (FILLETEDGE) in AutoCAD"
 description: "Wie ABRUNDKANTE (FILLETEDGE) in AutoCAD die Kanten eines 3D-Volumenkörpers abrundet: Kanten, Kette, Schleife, Radius, Pfeilgriff."
 figure: "Ein Quader aus Südosten gesehen: ABRUNDKANTE mit einem Radius von 8 rundet seine zwei senkrechten Kanten rechts ab."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 ABRUNDKANTE (FILLETEDGE) rundet die Kanten eines 3D-Volumenkörpers ab. Der Befehl meldet den aktuellen Radius und fragt dann bis zur Eingabetaste nach Kanten: Ein Klick nimmt die Kante unter dem Cursor, die beim Überfahren hervorgehoben wird, und ein eingegebener Punkt nimmt die Kante, die durch ihn verläuft. Während Kanten gewählt werden, wird der Volumenkörper so gezeichnet, wie er wird, die Verrundungen an Ort und Stelle. Die Eingabetaste zählt die Kanten und bittet Sie, zur Annahme erneut die Eingabetaste zu drücken oder den Radius zu ändern; diese Eingabe erzeugt die Verrundungen. Nur Kanten eines Volumenkörpers: Die eines anderen ergeben <Message id="filletMultipleBodies" />, eine zweimal gewählte <Message id="edgeAlreadyPicked" />.

@@ -3,7 +3,7 @@ title: "AutoCAD FILLETEDGE(모서리 모깎기) 명령"
 metaTitle: "AutoCAD 모서리 모깎기(FILLETEDGE): 3D 솔리드 필렛"
 description: "AutoCAD 모서리 모깎기(FILLETEDGE)로 3D 솔리드의 모서리를 둥글게 만드는 방법을 프롬프트 순서대로 설명합니다: 모서리, 체인, 루프, 반지름, 화살표 그립. 브라우저에서 무료로 해 볼 수 있습니다."
 figure: "남동쪽에서 본 상자. 반지름 8의 FILLETEDGE로 오른쪽의 수직 모서리 2개를 둥글게 만듭니다."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 FILLETEDGE(모서리 모깎기) 명령은 3D 솔리드의 모서리를 둥글게 만듭니다. 현재 반지름을 표시한 다음 Enter 키를 누를 때까지 모서리를 묻습니다. 클릭하면 커서 아래의 모서리가 선택되며, 모서리는 커서가 지나갈 때 강조 표시됩니다. 점을 입력하면 그 점을 지나는 모서리가 선택됩니다. 모서리를 고를 때마다 솔리드가 모깎기된 결과대로 미리 그려집니다. Enter 키를 누르면 모서리 수를 세고, 수락하려면 Enter 키를 한 번 더 누르거나 반지름을 바꾸라고 묻습니다. 그 Enter 키로 모깎기가 만들어집니다. 모서리는 솔리드 하나의 것만 됩니다. 다른 솔리드의 모서리는 <Message id="filletMultipleBodies" /> 메시지가, 두 번 고른 모서리는 <Message id="edgeAlreadyPicked" /> 메시지가 표시됩니다.

@@ -3,7 +3,7 @@ title: "AutoCAD CHAMFEREDGE komutu"
 metaTitle: "AutoCAD CHAMFEREDGE komutu: 3D kenara pah kırma"
 description: "AutoCAD CHAMFEREDGE ile 3D katı kenarlarına pah kırma, istem istem: bir yüzün kenarları, Loop, Distance1 ve Distance2. Tarayıcıda ücretsiz deneyin."
 figure: "Güneydoğudan görülen bir kutu: iki mesafesi de 6 olan CHAMFEREDGE, ön köşesindeki iki üst kenara pah kırar; pahlar bir çizgide buluşur."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 CHAMFEREDGE (kenara pah kır), bir 3D katının kenarlarına pah kırar. Geçerli iki mesafeyi söyler, ardından bir kenar ve ilkinden sonra Enter tuşuna kadar aynı yüz üzerindeki diğer kenarları sorar: bir tıklama imlecin altındaki kenarı, yazılan bir nokta da içinden geçen kenarı alır. İlk kenarlarla ortak yüzü olmayan bir kenar <Message id="edgesOneFace" />, başka bir katıya ait bir kenar <Message id="chamferMultipleBodies" /> der. Kenarlar alındıkça katı, alacağı hâliyle çizilir. Ardından Enter, kabul etmek için yeniden Enter tuşuna basmanızı ya da bu pah için mesafeleri değiştirmenizi ister; o Enter pahı oluşturur.

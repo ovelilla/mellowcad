@@ -2,7 +2,7 @@
 title: "Comando CIMASPIGOLO (CHAMFEREDGE) in AutoCAD"
 description: "Come CIMASPIGOLO (CHAMFEREDGE) di AutoCAD smussa gli spigoli di un solido 3D: spigoli di una faccia, Anello, Distanza1 e Distanza2. Provalo."
 figure: "Un parallelepipedo visto da sud-est: CIMASPIGOLO con entrambe le distanze 6 smussa i due spigoli superiori al suo angolo anteriore, che si incontrano in una linea."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 CIMASPIGOLO smussa gli spigoli di un solido 3D. Mostra le due distanze correnti, poi chiede uno spigolo e, dopo il primo, altri sulla stessa faccia, fino a Invio: un clic prende lo spigolo sotto il cursore, un punto digitato lo spigolo che passa per esso. Uno spigolo che con i primi non condivide alcuna faccia mostra <Message id="edgesOneFace" />, uno di un altro solido <Message id="chamferMultipleBodies" />. Man mano che gli spigoli sono presi, il solido è disegnato come sarà. Invio chiede poi di premere di nuovo Invio per accettare, o di cambiare le distanze per questo smusso; quell'Invio lo crea.

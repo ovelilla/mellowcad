@@ -13,6 +13,7 @@ import {
   boxBrep,
   brepIsClosed,
   brepIsolines,
+  brepMapped,
   brepVolume,
   roundBrep,
   sphereBrep,
@@ -199,6 +200,101 @@ describe("a solid cut by a plane", () => {
     const past = brepSliced(b, { origin: { x: 0, y: 0, z: 20 }, normal: Z })
     expect(past.front).toBeNull()
     expect(brepVolume(past.back!)).toBeCloseTo(1000, 9)
+  })
+
+  it("leaves a bar whole where the plane enters its side no deeper than 1e-6, at the origin and 1e5 from it (s14–s26)", () => {
+    // AutoCAD's tangency: `Slicing plane does not intersect the selected
+    // solid.` and no section 1e-9, 1e-7 and 9e-7 inside, a sliver 4.6e-3
+    // wide, the same 1e5 out; cut from 1.05e-6.
+    const whole = Math.PI * 9 * 20
+    for (const far of [0, 1e5]) {
+      const at = { x: far, y: -0.7 * far, z: 0.4 * far }
+      const bar = roundBrep(at, Z, X, 3, 3, 20, 1)
+      for (const depth of [1e-9, 1e-7, 9e-7]) {
+        const plane = {
+          origin: { x: at.x + 3 - depth, y: at.y, z: at.z + 10 },
+          normal: X,
+        }
+        const cut = brepSliced(bar, plane)
+        expect(cut.front).toBeNull()
+        expect(Math.abs(brepVolume(cut.back!) - whole)).toBeLessThan(
+          5e-10 * whole
+        )
+        expect(brepSection(bar, plane)).toBeNull()
+      }
+    }
+    // Aslant, in by 9.7e-7 at one end of a bar of 200 and out at the other:
+    // read over the face's own reach, not its box's, 6 longer either way.
+    const long = roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 200, 1)
+    const grazed = brepSliced(long, {
+      origin: { x: 3 + 3e-8, y: 0, z: 100 },
+      normal: { x: Math.cos(1e-8), y: 0, z: Math.sin(1e-8) },
+    })
+    expect(grazed.front).toBeNull()
+    expect(brepVolume(grazed.back!)).toBeCloseTo(Math.PI * 9 * 200, 9)
+    // A face cut aslant ends, on the side the plane grazes, short of where
+    // its box does: in by 3.8e-7 where the face ends, by 1.6e-6 only past
+    // it. Read by how far the face's own boundary passes the plane.
+    const slanted = brepSliced(
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 20, 1),
+      {
+        origin: { x: 0, y: 0, z: 10 },
+        normal: { x: Math.sin(0.8), y: 0, z: Math.cos(0.8) },
+      }
+    ).back!
+    const kept = brepSliced(slanted, {
+      origin: { x: 3 + 1e-6, y: 0, z: 0 },
+      normal: normalize3({ x: 1, y: 0, z: 2e-7 })!,
+    })
+    expect(kept.front).toBeNull()
+    expect(brepVolume(kept.back!)).toBeCloseTo(brepVolume(slanted), 9)
+    // Deeper, a cut: exact once the sliver is as deep as the boolean parts.
+    const deep = brepSliced(
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 3, 20, 1),
+      {
+        origin: { x: 3 - 5e-4, y: 0, z: 10 },
+        normal: X,
+      }
+    )
+    const sliver =
+      (9 * Math.acos(1 - 5e-4 / 3) -
+        (3 - 5e-4) * Math.sqrt(2 * 3 * 5e-4 - 5e-4 * 5e-4)) *
+      20
+    expect(brepVolume(deep.front!)).toBeCloseTo(sliver, 12)
+  })
+
+  it("cuts an elliptic bar a thousand times larger along its axis by a plane a quarter turn's cosine off it", () => {
+    // WHY: refused. 6e-17 off square to the axis, the plane 3e-7 of the
+    // radius inside the flat side crosses at 6e-4 rad, where its cosine's
+    // last bits move the point 5e-10: read as bowed, not as the rulings it
+    // is (`planeCylinder`'s `slackAt`).
+    const k = 1000
+    const grow = (p: Vec3) => ({ x: p.x * k, y: p.y * k, z: p.z * k })
+    const bar = brepMapped(
+      roundBrep({ x: 0, y: 0, z: 0 }, Z, X, 3, 1.5, 20, 1),
+      grow,
+      (v) => v,
+      false,
+      k
+    )
+    const cut = brepSliced(bar, {
+      origin: { x: 0, y: 1500 - 3e-4, z: 10000 },
+      normal: { x: 0, y: 1, z: Math.cos(Math.PI / 2) },
+    })
+    // The segment past y = b − d of the ellipse a × b, times the length:
+    // a b (θ − sin θ cos θ) over the half angle θ, by its series, whose
+    // closed form cancels to three digits this shallow.
+    const [a, b, d] = [3000, 1500, 3e-4]
+    const theta = 2 * Math.asin(Math.sqrt(d / b / 2))
+    const segment =
+      a *
+      b *
+      ((2 * theta ** 3) / 3 - (2 * theta ** 5) / 15 + (4 * theta ** 7) / 315)
+    const whole = Math.PI * a * b * 20000
+    expect(brepVolume(cut.front!)).toBeCloseTo(segment * 20000, 6)
+    expect(
+      Math.abs(brepVolume(cut.back!) - (whole - segment * 20000))
+    ).toBeLessThan(5e-10 * whole)
   })
 
   it("cuts round solids into their closed forms (s10)", () => {

@@ -108,9 +108,11 @@ const ISLAND_MAX_BYTES = 1 * KB
  * part (2026-12-15), to 588 KB for -VIEW's named views, in the drawing and
  * in a DXF's VIEW table (2026-12-17), to 595 KB for MLEADER, its three
  * orders, options and editor, and the placing of a multileader's content
- * (2026-12-17).
+ * (2026-12-17), to 597 KB for a plane through a cylinder in closed form,
+ * its touch read on the face's own boundary, and a fillet's ball placed by
+ * its own arc past its edge's centre of curvature (2026-12-17).
  */
-const ENGINE_MAX_GZIP_BYTES = 595 * KB
+const ENGINE_MAX_GZIP_BYTES = 597 * KB
 
 /**
  * A language's catalog, gzipped, against English's, which the engine carries:

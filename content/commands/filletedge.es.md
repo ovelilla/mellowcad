@@ -3,7 +3,7 @@ title: "Empalme de aristas en AutoCAD 3D: ARISTAEMPALME (FILLETEDGE)"
 metaTitle: "Empalme en AutoCAD 3D: comando ARISTAEMPALME"
 description: "Cómo funciona ARISTAEMPALME (FILLETEDGE) de AutoCAD en español: redondear aristas de un sólido 3D con Cadena, Bucle, Radio y el pinzamiento de flecha. Pruébalo."
 figure: "Un prisma visto desde el sureste: ARISTAEMPALME con un radio de 8 redondea sus dos aristas verticales de la derecha."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 ARISTAEMPALME (FILLETEDGE en inglés) redondea las aristas de un sólido 3D. Dice el radio actual y después pide aristas, hasta Intro: un clic toma la arista bajo el cursor, que se ilumina al pasar por encima, y un punto escrito toma la arista que pasa por él. A medida que tomas aristas, el sólido se dibuja como quedará, con los empalmes en su sitio. Intro cuenta las aristas y te pide que pulses Intro otra vez para aceptar, o que cambies el radio; ese Intro crea los empalmes. Solo aristas de un mismo sólido: una de otro dice <Message id="filletMultipleBodies" />, y una tomada dos veces, <Message id="edgeAlreadyPicked" />.

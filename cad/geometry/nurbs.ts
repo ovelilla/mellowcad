@@ -1,4 +1,4 @@
-import { V } from "./Vec2"
+import { V, type Vec2 } from "./Vec2"
 import { GAUSS } from "./quadrature"
 import { Vec3, add3, length3, scale3, sub3 } from "./Vec3"
 
@@ -434,14 +434,23 @@ const LENGTH_TABLE_STEPS = 6
 
 /**
  * Half `∫ (x y′ − y x′) du` from `from` to `to`: the signed area the curve
- * sweeps about the origin, in plan.
+ * sweeps about `about` (the origin), in plan.
  */
 export function bsplineSweptArea(
   curve: BSplineCurve,
   from: number,
-  to: number
+  to: number,
+  about: Vec2 = { x: 0, y: 0 }
 ): number {
-  return bsplineIntegral(curve, from, to, (p, d) => V.cross(p, d), 1) / 2
+  return (
+    bsplineIntegral(
+      curve,
+      from,
+      to,
+      (p, d) => (p.x - about.x) * d.y - (p.y - about.y) * d.x,
+      1
+    ) / 2
+  )
 }
 
 /**

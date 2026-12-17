@@ -3,7 +3,7 @@ title: "Fazowanie krawędzi bryły w AutoCADzie: polecenie FAZOWKRAW (CHAMFEREDG
 metaTitle: "Fazowanie krawędzi w AutoCADzie: FAZOWKRAW"
 description: "Jak sfazować krawędzie bryły 3D w AutoCADzie poleceniem FAZOWKRAW (CHAMFEREDGE): krawędzie jednej ściany, Pętla, dwie odległości. Wypróbuj za darmo."
 figure: "Prostopadłościan widziany od południowego wschodu: FAZOWKRAW z obiema odległościami 6 ścina dwie górne krawędzie przy jego przednim narożniku, które spotykają się w linii."
-sourceHash: "a40d87df177e"
+sourceHash: "9663e7fa4d2d"
 ---
 
 Polecenie FAZOWKRAW (CHAMFEREDGE) ścina krawędzie bryły 3D. Podaje dwie bieżące odległości, a potem pyta o krawędź i, po pierwszej, o kolejne na tej samej ścianie, aż do Enter: kliknięcie bierze krawędź pod kursorem, a wpisany punkt – krawędź, która przez niego przechodzi. Krawędź, która nie ma wspólnej ściany z wcześniej wybranymi, daje komunikat <Message id="edgesOneFace" />, a krawędź innej bryły <Message id="chamferMultipleBodies" />. W miarę wskazywania krawędzi bryła jest rysowana tak, jak będzie wyglądać. Enter prosi potem o ponowne naciśnięcie Enter, aby zaakceptować fazowanie, albo o zmianę odległości dla tej fazy; ten Enter ją tworzy.

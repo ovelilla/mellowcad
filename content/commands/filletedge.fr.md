@@ -2,7 +2,7 @@
 title: "Commande ARETERACCORD (FILLETEDGE) dans AutoCAD"
 description: "Comment ARETERACCORD (FILLETEDGE) d'AutoCAD en français arrondit les arêtes d'un solide 3D : Chaîne, Boucle, Rayon et la poignée en flèche. Essayez-le en ligne."
 figure: "Une boîte vue du sud-est : ARETERACCORD avec un rayon de 8 arrondit ses deux arêtes verticales de droite."
-sourceHash: "a2882b6bbd54"
+sourceHash: "339454c64b04"
 ---
 
 ARETERACCORD (FILLETEDGE) arrondit les arêtes d'un solide 3D. Elle indique le rayon courant, puis demande des arêtes, jusqu'à Entrée : un clic prend l'arête sous le curseur, mise en surbrillance à son passage, et un point tapé prend l'arête qui passe par lui. À mesure que les arêtes sont prises, le solide se dessine tel qu'il sera, les raccords en place. Entrée compte les arêtes et vous demande d'appuyer de nouveau sur Entrée pour accepter, ou de changer le rayon ; ce second appui sur Entrée crée les raccords. Les arêtes d'un seul solide : celle d'un autre dit <Message id="filletMultipleBodies" />, une arête prise deux fois <Message id="edgeAlreadyPicked" />.
