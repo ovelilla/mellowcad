@@ -3,7 +3,7 @@ title: "Empalme de aristas en AutoCAD 3D: ARISTAEMPALME (FILLETEDGE)"
 metaTitle: "Empalme en AutoCAD 3D: comando ARISTAEMPALME"
 description: "Cómo funciona ARISTAEMPALME (FILLETEDGE) de AutoCAD en español: redondear aristas de un sólido 3D con Cadena, Bucle, Radio y el pinzamiento de flecha. Pruébalo."
 figure: "Un prisma visto desde el sureste: ARISTAEMPALME con un radio de 8 redondea sus dos aristas verticales de la derecha."
-sourceHash: "339454c64b04"
+sourceHash: "eebdf9776066"
 ---
 
 ARISTAEMPALME (FILLETEDGE en inglés) redondea las aristas de un sólido 3D. Dice el radio actual y después pide aristas, hasta Intro: un clic toma la arista bajo el cursor, que se ilumina al pasar por encima, y un punto escrito toma la arista que pasa por él. A medida que tomas aristas, el sólido se dibuja como quedará, con los empalmes en su sitio. Intro cuenta las aristas y te pide que pulses Intro otra vez para aceptar, o que cambies el radio; ese Intro crea los empalmes. Solo aristas de un mismo sólido: una de otro dice <Message id="filletMultipleBodies" />, y una tomada dos veces, <Message id="edgeAlreadyPicked" />.
@@ -26,7 +26,7 @@ Pide el radio, escrito o como la distancia entre dos puntos; 0 o menos dice <Mes
 
 ## Missing
 
-Un empalme más ancho que una cara cuya arista opuesta se aleja oblicuamente de la arista, que AutoCAD hace rodar a lo largo de esa arista: aquí falla con un error de modelado. También fallan uno que cortaría una cara curva de más allá y un empalme que termina donde se encuentran dos chaflanes o empalmes anteriores. Algunas esquinas donde se encuentran empalmes sobre aristas de distinta pendiente. El pinzamiento de flecha en cualquier arista que no sea la primera, y la línea que va de él al cursor. <Command id="FILLET" /> designando la arista de un sólido, que AutoCAD también permite. El empalme dibujado como malla mientras designas, y las superficies. Un empalme a lo largo de la arista donde un plano inclinado corta un cono puede salir con un volumen erróneo, que depende de dónde esté el sólido.
+Un empalme más ancho que una cara cuya arista opuesta se aleja oblicuamente de la arista, que AutoCAD hace rodar a lo largo de esa arista: aquí falla con un error de modelado. También fallan uno que cortaría una cara curva de más allá y un empalme que termina donde se encuentran dos chaflanes o empalmes anteriores. Algunas esquinas donde se encuentran empalmes sobre aristas de distinta pendiente. El pinzamiento de flecha en cualquier arista que no sea la primera, y la línea que va de él al cursor. <Command id="FILLET" /> designando la arista de un sólido, que AutoCAD también permite. El empalme dibujado como malla mientras designas, y las superficies.
 
 ## Questions
 

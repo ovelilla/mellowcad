@@ -3,7 +3,7 @@ title: "AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancs"
 metaTitle: "Élek lekerekítése: ÉLLEKEREKÍT (FILLETEDGE)"
 description: "3D szilárdtest éleinek lekerekítése az AutoCAD ÉLLEKEREKÍT (FILLETEDGE) parancsával: élek, Lánc, Hurok, Sugár és a nyíl alakú fogó. Próbálja ki ingyen, online."
 figure: "Délkeletről nézett téglatest: az ÉLLEKEREKÍT 8-as sugárral lekerekíti a jobb oldali két függőleges élét."
-sourceHash: "339454c64b04"
+sourceHash: "eebdf9776066"
 ---
 
 Az ÉLLEKEREKÍT (FILLETEDGE) parancs egy 3D szilárdtest éleit kerekíti le. Kiírja az aktuális sugarat, majd éleket kér az Enter billentyűig: a kattintás a kurzor alatti élt választja ki, amely kiemelve jelenik meg, amikor a kurzor áthalad rajta, a beírt pont pedig azt az élt, amelyen átmegy. Az élek kiválasztása közben a szilárdtest úgy jelenik meg, ahogy majd lesz, a lekerekítésekkel együtt. Az Enter megszámolja az éleket, és kéri, hogy az elfogadáshoz nyomja meg ismét az Enter billentyűt, vagy módosítsa a sugarat; ez az Enter hozza létre a lekerekítéseket. Csak egyetlen szilárdtest élei választhatók: egy másikéra a válasz <Message id="filletMultipleBodies" />, a kétszer kiválasztott élre <Message id="edgeAlreadyPicked" />.
@@ -26,7 +26,7 @@ A sugarat kéri, beírva vagy két pont távolságaként; 0 vagy kisebb érték 
 
 ## Missing
 
-Olyan lapnál szélesebb lekerekítés, amelynek túlsó éle ferdén távolodik az éltől, és amelyet az AutoCAD végiggördít ezen az élen: itt modellezési hibával meghiúsul. Ugyanígy az is, amelyet egy mögötte lévő ívelt lap elvágna, és az a lekerekítés is, amely ott ér véget, ahol két korábbi letörés vagy lekerekítés találkozik. Néhány sarok, ahol a lekerekítések eltérő dőlésű éleken találkoznak. A nyíl alakú fogó az elsőn kívül bármely más élen, és a tőle a kurzorig húzódó vonal. A szilárdtest élének kiválasztása a <Command id="FILLET" /> paranccsal, amit az AutoCAD szintén lehetővé tesz. A lekerekítés hálóként való megjelenítése kiválasztás közben, és a felületek. Annak az élnek a mentén, ahol egy ferde sík elmetsz egy kúpot, a lekerekítés hibás térfogatot kaphat, amely attól függ, hol van a test.
+Olyan lapnál szélesebb lekerekítés, amelynek túlsó éle ferdén távolodik az éltől, és amelyet az AutoCAD végiggördít ezen az élen: itt modellezési hibával meghiúsul. Ugyanígy az is, amelyet egy mögötte lévő ívelt lap elvágna, és az a lekerekítés is, amely ott ér véget, ahol két korábbi letörés vagy lekerekítés találkozik. Néhány sarok, ahol a lekerekítések eltérő dőlésű éleken találkoznak. A nyíl alakú fogó az elsőn kívül bármely más élen, és a tőle a kurzorig húzódó vonal. A szilárdtest élének kiválasztása a <Command id="FILLET" /> paranccsal, amit az AutoCAD szintén lehetővé tesz. A lekerekítés hálóként való megjelenítése kiválasztás közben, és a felületek.
 
 ## Questions
 

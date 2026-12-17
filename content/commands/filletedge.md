@@ -27,7 +27,7 @@ Asks for the radius, typed or as the distance between two points; 0 or less says
 
 ## Missing
 
-A fillet wider than a face whose far edge slants away from the edge, which AutoCAD rolls along that edge: here it fails with a modeling error. So do one that a curved face beyond would cut, and a fillet that ends where two earlier chamfers or fillets meet. Some corners where fillets meet on edges at different slopes. The arrow grip on any edge but the first, and the line from it to the cursor. <Command id="FILLET" /> picking a solid's edge, which AutoCAD also allows. The fillet drawn as a mesh while you pick, and surfaces. A fillet along the edge where a slanted plane cuts a cone can come out with a wrong volume, which depends on where the solid lies.
+A fillet wider than a face whose far edge slants away from the edge, which AutoCAD rolls along that edge: here it fails with a modeling error. So do one that a curved face beyond would cut, and a fillet that ends where two earlier chamfers or fillets meet. Some corners where fillets meet on edges at different slopes. The arrow grip on any edge but the first, and the line from it to the cursor. <Command id="FILLET" /> picking a solid's edge, which AutoCAD also allows. The fillet drawn as a mesh while you pick, and surfaces.
 
 ## Questions
 

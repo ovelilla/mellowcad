@@ -2,7 +2,7 @@
 title: "Příkaz ZAOBLIHRANU (FILLETEDGE) v AutoCADu"
 description: "Jak v AutoCADu zaoblit hrany 3D tělesa příkazem ZAOBLIHRANU (FILLETEDGE): hrany, řetěz, smyčka, poloměr a šipkový uzel. Vyzkoušejte zdarma online."
 figure: "Kvádr viděný od jihovýchodu: ZAOBLIHRANU s poloměrem 8 zaoblí jeho dvě svislé hrany vpravo."
-sourceHash: "339454c64b04"
+sourceHash: "eebdf9776066"
 ---
 
 Příkaz ZAOBLIHRANU (FILLETEDGE) zaoblí hrany 3D tělesa. Uvede aktuální poloměr a pak se ptá na hrany, až do Enter: kliknutí vezme hranu pod kurzorem, zvýrazněnou, když nad ní kurzor přejde, a zadaný bod vezme hranu, která jím prochází. Jak hrany přibývají, kreslí se těleso tak, jak bude vypadat, se zaobleními na místě. Enter hrany spočítá a vyzve vás, abyste znovu stiskli Enter pro potvrzení, nebo změnili poloměr; tento Enter zaoblení vytvoří. Jen hrany jednoho tělesa: hrana jiného vyvolá <Message id="filletMultipleBodies" />, hrana vybraná dvakrát <Message id="edgeAlreadyPicked" />.
@@ -25,7 +25,7 @@ Zeptá se na poloměr, zadaný nebo jako vzdálenost mezi dvěma body; 0 nebo m�
 
 ## Missing
 
-Zaoblení širší než plocha, jejíž protější hrana se šikmo vzdaluje od hrany, které AutoCAD převalí podél této hrany: zde skončí chybou modelování. Totéž platí pro zaoblení, které by ořízla zakřivená plocha za ní, a pro zaoblení, které končí tam, kde se setkávají dvě dřívější zkosení nebo zaoblení. Některé rohy, kde se zaoblení setkávají na hranách s různým sklonem. Šipkový uzel na jiné než první hraně a čára od něj ke kurzoru. Výběr hrany tělesa v příkazu <Command id="FILLET" />, který AutoCAD také umožňuje. Zaoblení kreslené jako síť během výběru a povrchy. Zaoblení podél hrany, kde šikmá rovina řeže kužel, může mít chybný objem, který závisí na tom, kde těleso leží.
+Zaoblení širší než plocha, jejíž protější hrana se šikmo vzdaluje od hrany, které AutoCAD převalí podél této hrany: zde skončí chybou modelování. Totéž platí pro zaoblení, které by ořízla zakřivená plocha za ní, a pro zaoblení, které končí tam, kde se setkávají dvě dřívější zkosení nebo zaoblení. Některé rohy, kde se zaoblení setkávají na hranách s různým sklonem. Šipkový uzel na jiné než první hraně a čára od něj ke kurzoru. Výběr hrany tělesa v příkazu <Command id="FILLET" />, který AutoCAD také umožňuje. Zaoblení kreslené jako síť během výběru a povrchy.
 
 ## Questions
 

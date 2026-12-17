@@ -62,8 +62,9 @@ estrecha (f05), y el 13/12/2026 el extremo de un círculo sobre una cara curva, 
 cara estrecha junto a un círculo o en un rincón y la arista abierta sin forma cerrada (f12–f16,
 c12–c14), y el 15/12/2026 lo que quedaba (la bola junto a un arco o cortada por las caras de más
 allá, f17–f20; la cara base de una arista suelta, c25–c29), salvo el canto lejano oblicuo; lo
-siguiente es el recorte del dominio de la 7d-13 con el plano por un cono en forma cerrada (medido
-el 17/12/2026: el marco híbrido no basta, §4), la rendija en `faceRegion` o la 7c-2, m(u) (§4). Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
+siguiente, de la 7d-13 (§4): la cara de un cono elíptico medida según dónde empieza su `v`, que
+es lo que le falta al recorte del dominio con el plano por un cono en forma cerrada (escrito y
+leído el 17/12/2026, en su parche), y los tres defectos que la rendija en `faceRegion` alcanza. Las fases 1 a 6, hechas (la 6c el 27/11/2026). Se borra cuando la fase 7 esté hecha; hasta entonces cada entrega cerrada se marca
 > aquí.
 
 ## 1. Objetivo
@@ -2255,6 +2256,22 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      main; 6 groseras, una barra a 1e-7 del eje por los dos polos a 1e5, una resta de volumen
      negativo) y 21 exactas a rehusadas (una tapa de 1e-4 lejos, como revSplA y B en main).
      **No entra**: medida, con su parche en `research/proposals/7d-13-slit-faceRegion.patch`.
+     Su segunda lectura del 17/12/2026, sobre lo de ese día (19 perfiles de vuelta entera con
+     los dos extremos en el eje y sus controles, siete colocaciones y 700 al azar; 1.089
+     booleanas y cortes): sola, la medida pasa de errónea a exacta en 394 filas y ninguna a
+     peor (la malla de 0 a su área, las isolíneas y Hidden de nada a algo); en booleanas, 116
+     de rehusadas y 74 de erróneas a exactas, 11 de exactas a rehusadas (el casquete de 1e-4
+     junto a un polo que main no cortaba y cabía en la tolerancia) y **15 de rehusadas a
+     erróneas**, cada una un defecto anterior que main ya da donde lee bien el sólido: (A) una
+     barra con el eje a 1e-6 del eje de la revolución, en el origen: los dos sólidos se dan
+     por separados, la unión 540,75 donde 460,06 (en main, con el perfil 0,-4 6,-3 2,1 4,5 0,7
+     y la barra a 1e-6: 482,27 donde 409,96); (B) un plano por el polo de arriba a 1e4 (en
+     main, 3,5 a 4,7 donde 8,11 en tres giros, y 126,307 donde 127,626 en el origen a 80°);
+     (C) la cara de una caja a 1e-3 y 1e-6 del eje a 1e5 (−6,6e-7 y 5e-5; en main ±9e-7); (D)
+     una bola a 1e-9 del polo a ×0,01, 5,3e-10, en el filo. Además, anteriores e iguales con y
+     sin la regla: un perfil con los extremos a 1e-8–1e-6 del eje mide 0 (201 de 201), un
+     elipsoide hecho por REGION mide −5e-14 (su cara sin lazos) y un perfil con un vértice
+     doble junto al polo no acaba a 1e4. Sigue sin entrar: antes, A, B y C.
      Del punto 2, lo que quedaba sin causa del recorte: Hidden de un taladro cruzado a ×1000
      (0,047 fuera). Un rayo desde la arista, casi tangente a una de sus caras, la cortaba de nuevo
      a la raíz del desvío del propio punto (su ajuste, 2e-8; el redondeo lejos) por la curvatura,
@@ -2361,19 +2378,47 @@ CIRCLE concéntricos) cae en esa bisectriz, no se construye; lo siguiente de la 
      PRESSPULL de una barra corta a ×0,01 que pasa de 0,3 a 8 s; los empalmes son un ajuste
      (un cuarto de la tolerancia por su área, 2e-7 de 280 en el origen) y el cilindro elíptico
      sigue sin empalme (112 de 112 rehusados, como en main).
-     **Del recorte del dominio, medido ese día sobre lo anterior**: el marco híbrido del cono no
-     basta. Con las cajas recortadas, 13 secciones de un tronco por planos a 1e-6 y 1e-5 rad de
-     una generatriz pasan de exactas a erróneas (1e-9 a 7e-8, giradas, reflejadas y a 1e4), 13
-     PRESSPULL de exactos a rehusados y 14 secciones rehusadas a nada: las ramas degeneradas
-     de la cónica ajustada siguen al marco, como en el cilindro. La cura es la misma, el plano
-     por un cono por sus propios parámetros (cada generatriz corta el plano a la altura
-     `L / (n·a + k R cos(θ − ψ))`: la cónica en el parámetro racional del círculo, sus puntos
-     y pesos los de los arcos del círculo llevados por una sola aplicación); su borrador, en
-     `research/review/7d-13/intersections.planeCone.ts`, deja sus curvas a 9e-15 de las dos
-     superficies en 20.000 planos al azar hasta 1e5, y con el recorte el arco redondeado 1,8
-     de f19, que la booleana rehusaba, sale con la cifra de AcBr (159,82262015). El cono
-     elíptico a ×0,01 ya no sale fuera (era la medida de las caras planas) y las isolíneas
-     más lentas son las de PRESSPULL a 1e4 y 1e5, que ya tardan 3 a 13 s sin el recorte.
+     **Del recorte del dominio, ese día y sobre lo anterior: no entra todavía.** El marco
+     híbrido del cono no basta: con las cajas recortadas, 13 secciones de un tronco por planos
+     a 1e-6 y 1e-5 rad de una generatriz pasan de exactas a erróneas (1e-9 a 7e-8, giradas,
+     reflejadas y a 1e4): las ramas degeneradas de la cónica ajustada siguen al marco, como
+     en el cilindro. La cura, escrita y leída dos veces (su parche, con el recorte, en
+     `research/proposals/7d-13-point2-cone-domain.patch`): el plano por un cono por sus propios
+     parámetros (`planeCone`), desde el punto del eje más cercano a la caja, donde el radio
+     del cono es r₀: la generatriz en θ corta el plano a la altura
+     `−(ℓ + r₀ R cos(θ − ψ)) / (n·a + k R cos(θ − ψ))`, el corte del cilindro cuando la
+     pendiente va a cero; el toque, como el del cilindro (el borde de la propia cara a no más
+     de 1e-6 del plano); una elipse entera por su centro y dos semidiámetros conjugados; una
+     rama de hipérbola que gira dentro de la caja, por los suyos (`cosh`, `sinh`), y por sus
+     asíntotas donde dista de ellas menos que la tolerancia (A·B/√(A²+B²)); lo demás, tramos
+     racionales desde los propios puntos y tangentes del corte, y su cuerda donde el tramo es
+     recto al redondeo. Lo que da: curvas a 9e-15 de las dos superficies (la cónica ajustada,
+     982 de 114.048 llamadas fuera de tolerancia, hasta 1,0), 7.534 booleanas, cortes y
+     secciones de conos de rehusadas a exactas y 3.143 de erróneas a exactas, cuatro veces
+     más rápido; con el recorte, la malla, las isolíneas y Hidden de un trozo de un sólido de
+     1e4 como los del mismo trozo hecho corto (la malla de un trozo de barra, −77 % en main),
+     y el arco redondeado 1,8 de f19, que la booleana rehusaba, con la cifra de AcBr
+     (159,82262015). **Lo que falta, de su segunda lectura** (51.822 pares de 12 conos): (1)
+     la cara de un cono elíptico a ×0,01 se mide según dónde empieza su `v`, el resto que el
+     recorte ya traía, ahora con su ley: la mitad delantera de un cono 0,03 × 0,015 × 0,2
+     cortado a 1,5705 rad del eje, con la rama de hipérbola girando a 4,97 del ápice, sale
+     a·(v*² − v₀²) fuera, v₀ el inicio del dominio y v* la altura del giro (1,4e-5 del volumen
+     con el dominio recortado a 2,65; exacta desde el ápice, donde el polo parte las piezas de
+     la regla; exacta a ×1 y ×0,1 desde cualquier v₀): lo que se pierde es un du en el giro,
+     sin causa hallada (16 de exactas a erróneas); (2) un plano por el eje a 1e-6 rad pasa a
+     1e-7 del ápice y se toma por él, las dos mitades iguales, 2,1e-5 fuera a ×0,01 y a 1e5
+     (26 de rehusadas a erróneas: la misma fusión a la tolerancia que la del vértice, que a
+     esa escala pesa); (3) un cono de 5e4 de largo cortado junto a su pie, 58 de rehusadas a
+     fuera por hasta 1,2e-7, y troncos casi cilíndricos, 48 por hasta 4,6e-9, sin mirar; (4)
+     de exactas a rehusadas, 1.462: 1.066 son planos que solo quitan una punta de 2e-6 a 1e-3
+     del ápice, que main dejaba entera (su volumen dentro del listón, la punta sin cortar) y
+     la booleana no sabe cortar; 277 casi tangentes a ×1000; 56 de un cono de radio 1e-3
+     junto a su ápice; (5) el recorte cambia cajas, y con ellas qué rehúsa la booleana: el
+     arco de f19 con otros radios, 6 de rehusados a exactos y 4 de exactos a rehusados; el
+     borde de un agujero en una bola desde ×200 pedía 2.069 puntos de ajuste con el tope en
+     2.048 (subido a 4.096 en el parche); PRESSPULL de barras de 1e-3, 29 de exactos a
+     rehusados. El cono elíptico a ×0,01 de la lista anterior es (1), y las isolíneas más
+     lentas, las de PRESSPULL a 1e4 y 1e5, que ya tardan 3 a 13 s sin el recorte.
    - **7e — empalmes y chaflanes sobre caras cualesquiera**: la bola que rueda (una superficie de
      barrido de 7b a lo largo de la curva de contacto), FILLETEDGE y CHAMFEREDGE junto a caras
      curvas y generales, los dos radios que se encuentran (f01) y la cara estrecha (f05).
